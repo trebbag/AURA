@@ -2,14 +2,17 @@
   "name": "aura-clinicos",
   "version": "0.0.0-starter",
   "private": true,
+  "packageManager": "pnpm@9.15.0",
   "type": "module",
   "scripts": {
     "codex:index": "node tools/spec-indexer/src/index.mjs",
     "spec:index": "node tools/spec-indexer/src/index.mjs",
-    "test": "node tools/spec-indexer/src/index.mjs --check",
-    "lint": "echo 'Lint scaffold: configure after app scaffold is generated.'",
-    "typecheck": "echo 'Typecheck scaffold: configure after TypeScript projects are generated.'",
-    "build": "echo 'Build scaffold: configure after apps/packages are generated.'"
+    "contracts:generate": "node tools/contract-generator/src/index.mjs",
+    "contracts:check": "node tools/contract-generator/src/index.mjs --check",
+    "test": "node tools/spec-indexer/src/index.mjs --check && node tools/contract-generator/src/index.mjs --check",
+    "lint": "node --check tools/spec-indexer/src/index.mjs && node --check tools/contract-generator/src/index.mjs",
+    "typecheck": "node --check tools/spec-indexer/src/index.mjs && node --check tools/contract-generator/src/index.mjs",
+    "build": "node tools/spec-indexer/src/index.mjs --check && node tools/contract-generator/src/index.mjs --check"
   },
   "devDependencies": {}
 }

@@ -1,0 +1,19 @@
+{
+  "name": "@aura/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.mjs"
+    },
+    "./generated/spec-contracts.json": "./src/generated/spec-contracts.json"
+  },
+  "scripts": {
+    "generate": "node ../../tools/contract-generator/src/index.mjs",
+    "check": "node ../../tools/contract-generator/src/index.mjs --check"
+  }
+}

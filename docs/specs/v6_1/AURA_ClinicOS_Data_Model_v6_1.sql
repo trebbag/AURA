@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS aura.tenant (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   row_version BIGINT NOT NULL DEFAULT 1
 );
-CREATE INDEX IF NOT EXISTS idx_tenant_tenant ON aura.tenant(tenant_id);
+CREATE INDEX IF NOT EXISTS idx_tenant_azure_tenant_id ON aura.tenant(azure_tenant_id) WHERE azure_tenant_id IS NOT NULL;
 DROP TRIGGER IF EXISTS trg_tenant_updated_at ON aura.tenant;
 CREATE TRIGGER trg_tenant_updated_at BEFORE UPDATE ON aura.tenant FOR EACH ROW EXECUTE FUNCTION aura.set_updated_at();
 
@@ -105,7 +105,7 @@ CREATE TABLE IF NOT EXISTS aura.patient (
   row_version BIGINT NOT NULL DEFAULT 1
 );
 CREATE INDEX IF NOT EXISTS idx_patient_tenant ON aura.patient(tenant_id);
-CREATE INDEX IF NOT EXISTS idx_patient_patient ON aura.patient(patient_id);
+CREATE INDEX IF NOT EXISTS idx_patient_ehr_patient_id ON aura.patient(tenant_id, ehr_patient_id) WHERE ehr_patient_id IS NOT NULL;
 DROP TRIGGER IF EXISTS trg_patient_updated_at ON aura.patient;
 CREATE TRIGGER trg_patient_updated_at BEFORE UPDATE ON aura.patient FOR EACH ROW EXECUTE FUNCTION aura.set_updated_at();
 
