@@ -1,0 +1,34 @@
+{
+  "package": "AURA ClinicOS Starter Repository - Codex Controlled",
+  "version": "starter-v1",
+  "createdFor": "AURA ClinicOS v6.1 QA-Controlled and Front-End v6.1 packages",
+  "generatedAt": "2026-05-15T21:57:00-04:00",
+  "keyFiles": [
+    "AGENTS.md",
+    ".codex/config.toml",
+    "CODEX_START_HERE.md",
+    "README.md",
+    "docs/specs/v6_1/AURA_ClinicOS_v6_1_QA_Controlled_Full_Functional_Technical_Codex_Specification.md",
+    "docs/specs/frontend_v6_1/AURA_ClinicOS_Front_End_Elements_Extreme_Detail_Specification_v6_1.md"
+  ],
+  "indexerStats": {
+    "modules": 36,
+    "screens": 180,
+    "routes": 180,
+    "openapiOperations": 1278,
+    "tables": 262,
+    "events": 152,
+    "components": 14,
+    "aiAgents": 135,
+    "backlogItems": 180,
+    "tests": 338,
+    "gaps": 0
+  },
+  "safetyPosture": {
+    "sandbox": "workspace-write",
+    "approval_policy": "on-request",
+    "network_access": "false by default",
+    "data": "synthetic only",
+    "specGapRule": "missing behavior becomes SPEC_GAP, never invention"
+  }
+}

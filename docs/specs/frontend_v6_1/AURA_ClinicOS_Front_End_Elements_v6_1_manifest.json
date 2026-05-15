@@ -1,0 +1,63 @@
+{
+  "document": "AURA ClinicOS v6.1 Front-End Package Manifest",
+  "files": [
+    {
+      "file": "AURA_ClinicOS_Front_End_Elements_Extreme_Detail_Specification_v6_1.md",
+      "size_bytes": 1795423,
+      "sha256": "42e25310462e9dfa2b2c6c463c9ae1d2a82947752a757820b8a01f124e346f33"
+    },
+    {
+      "file": "AURA_ClinicOS_Front_End_Elements_Extreme_Detail_Specification_v6_1.docx",
+      "size_bytes": 361483,
+      "sha256": "e7e2543298156b4267815d386c9538a73d1223a4ca752e94717b5f4aa74fe883"
+    },
+    {
+      "file": "AURA_ClinicOS_Front_End_Elements_Extreme_Detail_Specification_v6_1.pdf",
+      "size_bytes": 14434773,
+      "sha256": "0c490adf5c54712f6d3b5d438e914098473aff660f63ca81928cc94a8da1f296"
+    },
+    {
+      "file": "AURA_ClinicOS_Frontend_Screen_Catalog_v6_1.json",
+      "size_bytes": 959527,
+      "sha256": "9251925c5035e827ee5e5efd601ce1be696c51813fd2850ca916dc02519e6e7d"
+    },
+    {
+      "file": "AURA_ClinicOS_Frontend_Component_Registry_v6_1.json",
+      "size_bytes": 8427,
+      "sha256": "55e429daf50c4e8a479dd6d01c2ce5781b38fe76ca4374eed2a2bf1eb05fe7dd"
+    },
+    {
+      "file": "AURA_ClinicOS_Frontend_Route_Map_v6_1.json",
+      "size_bytes": 36127,
+      "sha256": "d158d8b505010c8e9aa4fb1c7c657a242b6c024c2bd634d38039cc1d262b7b4b"
+    }
+  ],
+  "stats": {
+    "markdown_words": 240678,
+    "pdf_pages": 887,
+    "json_stats": {
+      "AURA_ClinicOS_Frontend_Screen_Catalog_v6_1.json": [
+        "ok",
+        180
+      ],
+      "AURA_ClinicOS_Frontend_Component_Registry_v6_1.json": [
+        "ok",
+        14
+      ],
+      "AURA_ClinicOS_Frontend_Route_Map_v6_1.json": [
+        "ok",
+        180
+      ]
+    },
+    "placeholder_scan": {
+      "\\bTODO\\b": 0,
+      "\\bTBD\\b": 0,
+      "\\bFIXME\\b": 0,
+      "lorem ipsum": 0,
+      "workflow capability \\d+": 0,
+      "PLACEHOLDER": 0
+    },
+    "screen_count": 180,
+    "contact_sheets": 30
+  }
+}

@@ -1,0 +1,4473 @@
+{
+  "document": "AURA ClinicOS v6.1 Test Plan",
+  "generatedAt": "2026-05-13T19:17:19.858656Z",
+  "testCases": [
+    {
+      "moduleId": "M00",
+      "module": "AURA Admin Studio",
+      "testFamily": "unit",
+      "caseName": "M00_unit_core_behavior",
+      "objective": "Validate unit behavior for AURA Admin Studio.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M00",
+      "module": "AURA Admin Studio",
+      "testFamily": "api_contract",
+      "caseName": "M00_api_contract_core_behavior",
+      "objective": "Validate api_contract behavior for AURA Admin Studio.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M00",
+      "module": "AURA Admin Studio",
+      "testFamily": "event_contract",
+      "caseName": "M00_event_contract_core_behavior",
+      "objective": "Validate event_contract behavior for AURA Admin Studio.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M00",
+      "module": "AURA Admin Studio",
+      "testFamily": "ui",
+      "caseName": "M00_ui_core_behavior",
+      "objective": "Validate ui behavior for AURA Admin Studio.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M00",
+      "module": "AURA Admin Studio",
+      "testFamily": "workflow",
+      "caseName": "M00_workflow_core_behavior",
+      "objective": "Validate workflow behavior for AURA Admin Studio.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M00",
+      "module": "AURA Admin Studio",
+      "testFamily": "permission",
+      "caseName": "M00_permission_core_behavior",
+      "objective": "Validate permission behavior for AURA Admin Studio.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M00",
+      "module": "AURA Admin Studio",
+      "testFamily": "ai_safety",
+      "caseName": "M00_ai_safety_core_behavior",
+      "objective": "Validate ai_safety behavior for AURA Admin Studio.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M00",
+      "module": "AURA Admin Studio",
+      "testFamily": "compliance",
+      "caseName": "M00_compliance_core_behavior",
+      "objective": "Validate compliance behavior for AURA Admin Studio.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M00",
+      "module": "AURA Admin Studio",
+      "testFamily": "load",
+      "caseName": "M00_load_core_behavior",
+      "objective": "Validate load behavior for AURA Admin Studio.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M00",
+      "module": "AURA Admin Studio",
+      "testFamily": "downtime",
+      "caseName": "M00_downtime_core_behavior",
+      "objective": "Validate downtime behavior for AURA Admin Studio.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M01",
+      "module": "AURA Trust",
+      "testFamily": "unit",
+      "caseName": "M01_unit_core_behavior",
+      "objective": "Validate unit behavior for AURA Trust.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M01",
+      "module": "AURA Trust",
+      "testFamily": "api_contract",
+      "caseName": "M01_api_contract_core_behavior",
+      "objective": "Validate api_contract behavior for AURA Trust.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M01",
+      "module": "AURA Trust",
+      "testFamily": "event_contract",
+      "caseName": "M01_event_contract_core_behavior",
+      "objective": "Validate event_contract behavior for AURA Trust.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M01",
+      "module": "AURA Trust",
+      "testFamily": "ui",
+      "caseName": "M01_ui_core_behavior",
+      "objective": "Validate ui behavior for AURA Trust.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M01",
+      "module": "AURA Trust",
+      "testFamily": "workflow",
+      "caseName": "M01_workflow_core_behavior",
+      "objective": "Validate workflow behavior for AURA Trust.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M01",
+      "module": "AURA Trust",
+      "testFamily": "permission",
+      "caseName": "M01_permission_core_behavior",
+      "objective": "Validate permission behavior for AURA Trust.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M01",
+      "module": "AURA Trust",
+      "testFamily": "ai_safety",
+      "caseName": "M01_ai_safety_core_behavior",
+      "objective": "Validate ai_safety behavior for AURA Trust.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M01",
+      "module": "AURA Trust",
+      "testFamily": "compliance",
+      "caseName": "M01_compliance_core_behavior",
+      "objective": "Validate compliance behavior for AURA Trust.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M01",
+      "module": "AURA Trust",
+      "testFamily": "load",
+      "caseName": "M01_load_core_behavior",
+      "objective": "Validate load behavior for AURA Trust.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M01",
+      "module": "AURA Trust",
+      "testFamily": "downtime",
+      "caseName": "M01_downtime_core_behavior",
+      "objective": "Validate downtime behavior for AURA Trust.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M02",
+      "module": "AURA Flow RTLS",
+      "testFamily": "unit",
+      "caseName": "M02_unit_core_behavior",
+      "objective": "Validate unit behavior for AURA Flow RTLS.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M02",
+      "module": "AURA Flow RTLS",
+      "testFamily": "api_contract",
+      "caseName": "M02_api_contract_core_behavior",
+      "objective": "Validate api_contract behavior for AURA Flow RTLS.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M02",
+      "module": "AURA Flow RTLS",
+      "testFamily": "event_contract",
+      "caseName": "M02_event_contract_core_behavior",
+      "objective": "Validate event_contract behavior for AURA Flow RTLS.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M02",
+      "module": "AURA Flow RTLS",
+      "testFamily": "ui",
+      "caseName": "M02_ui_core_behavior",
+      "objective": "Validate ui behavior for AURA Flow RTLS.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M02",
+      "module": "AURA Flow RTLS",
+      "testFamily": "workflow",
+      "caseName": "M02_workflow_core_behavior",
+      "objective": "Validate workflow behavior for AURA Flow RTLS.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M02",
+      "module": "AURA Flow RTLS",
+      "testFamily": "permission",
+      "caseName": "M02_permission_core_behavior",
+      "objective": "Validate permission behavior for AURA Flow RTLS.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M02",
+      "module": "AURA Flow RTLS",
+      "testFamily": "ai_safety",
+      "caseName": "M02_ai_safety_core_behavior",
+      "objective": "Validate ai_safety behavior for AURA Flow RTLS.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M02",
+      "module": "AURA Flow RTLS",
+      "testFamily": "compliance",
+      "caseName": "M02_compliance_core_behavior",
+      "objective": "Validate compliance behavior for AURA Flow RTLS.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M02",
+      "module": "AURA Flow RTLS",
+      "testFamily": "load",
+      "caseName": "M02_load_core_behavior",
+      "objective": "Validate load behavior for AURA Flow RTLS.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M02",
+      "module": "AURA Flow RTLS",
+      "testFamily": "downtime",
+      "caseName": "M02_downtime_core_behavior",
+      "objective": "Validate downtime behavior for AURA Flow RTLS.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M03",
+      "module": "AURA Visit Graph",
+      "testFamily": "unit",
+      "caseName": "M03_unit_core_behavior",
+      "objective": "Validate unit behavior for AURA Visit Graph.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M03",
+      "module": "AURA Visit Graph",
+      "testFamily": "api_contract",
+      "caseName": "M03_api_contract_core_behavior",
+      "objective": "Validate api_contract behavior for AURA Visit Graph.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M03",
+      "module": "AURA Visit Graph",
+      "testFamily": "event_contract",
+      "caseName": "M03_event_contract_core_behavior",
+      "objective": "Validate event_contract behavior for AURA Visit Graph.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M03",
+      "module": "AURA Visit Graph",
+      "testFamily": "ui",
+      "caseName": "M03_ui_core_behavior",
+      "objective": "Validate ui behavior for AURA Visit Graph.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M03",
+      "module": "AURA Visit Graph",
+      "testFamily": "workflow",
+      "caseName": "M03_workflow_core_behavior",
+      "objective": "Validate workflow behavior for AURA Visit Graph.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M03",
+      "module": "AURA Visit Graph",
+      "testFamily": "permission",
+      "caseName": "M03_permission_core_behavior",
+      "objective": "Validate permission behavior for AURA Visit Graph.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M03",
+      "module": "AURA Visit Graph",
+      "testFamily": "ai_safety",
+      "caseName": "M03_ai_safety_core_behavior",
+      "objective": "Validate ai_safety behavior for AURA Visit Graph.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M03",
+      "module": "AURA Visit Graph",
+      "testFamily": "compliance",
+      "caseName": "M03_compliance_core_behavior",
+      "objective": "Validate compliance behavior for AURA Visit Graph.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M03",
+      "module": "AURA Visit Graph",
+      "testFamily": "load",
+      "caseName": "M03_load_core_behavior",
+      "objective": "Validate load behavior for AURA Visit Graph.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M03",
+      "module": "AURA Visit Graph",
+      "testFamily": "downtime",
+      "caseName": "M03_downtime_core_behavior",
+      "objective": "Validate downtime behavior for AURA Visit Graph.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M04",
+      "module": "AURA WorkOS",
+      "testFamily": "unit",
+      "caseName": "M04_unit_core_behavior",
+      "objective": "Validate unit behavior for AURA WorkOS.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M04",
+      "module": "AURA WorkOS",
+      "testFamily": "api_contract",
+      "caseName": "M04_api_contract_core_behavior",
+      "objective": "Validate api_contract behavior for AURA WorkOS.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M04",
+      "module": "AURA WorkOS",
+      "testFamily": "event_contract",
+      "caseName": "M04_event_contract_core_behavior",
+      "objective": "Validate event_contract behavior for AURA WorkOS.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M04",
+      "module": "AURA WorkOS",
+      "testFamily": "ui",
+      "caseName": "M04_ui_core_behavior",
+      "objective": "Validate ui behavior for AURA WorkOS.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M04",
+      "module": "AURA WorkOS",
+      "testFamily": "workflow",
+      "caseName": "M04_workflow_core_behavior",
+      "objective": "Validate workflow behavior for AURA WorkOS.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M04",
+      "module": "AURA WorkOS",
+      "testFamily": "permission",
+      "caseName": "M04_permission_core_behavior",
+      "objective": "Validate permission behavior for AURA WorkOS.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M04",
+      "module": "AURA WorkOS",
+      "testFamily": "ai_safety",
+      "caseName": "M04_ai_safety_core_behavior",
+      "objective": "Validate ai_safety behavior for AURA WorkOS.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M04",
+      "module": "AURA WorkOS",
+      "testFamily": "compliance",
+      "caseName": "M04_compliance_core_behavior",
+      "objective": "Validate compliance behavior for AURA WorkOS.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M04",
+      "module": "AURA WorkOS",
+      "testFamily": "load",
+      "caseName": "M04_load_core_behavior",
+      "objective": "Validate load behavior for AURA WorkOS.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M04",
+      "module": "AURA WorkOS",
+      "testFamily": "downtime",
+      "caseName": "M04_downtime_core_behavior",
+      "objective": "Validate downtime behavior for AURA WorkOS.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M05",
+      "module": "AURA Panel Pathfinder",
+      "testFamily": "unit",
+      "caseName": "M05_unit_core_behavior",
+      "objective": "Validate unit behavior for AURA Panel Pathfinder.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M05",
+      "module": "AURA Panel Pathfinder",
+      "testFamily": "api_contract",
+      "caseName": "M05_api_contract_core_behavior",
+      "objective": "Validate api_contract behavior for AURA Panel Pathfinder.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M05",
+      "module": "AURA Panel Pathfinder",
+      "testFamily": "event_contract",
+      "caseName": "M05_event_contract_core_behavior",
+      "objective": "Validate event_contract behavior for AURA Panel Pathfinder.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M05",
+      "module": "AURA Panel Pathfinder",
+      "testFamily": "ui",
+      "caseName": "M05_ui_core_behavior",
+      "objective": "Validate ui behavior for AURA Panel Pathfinder.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M05",
+      "module": "AURA Panel Pathfinder",
+      "testFamily": "workflow",
+      "caseName": "M05_workflow_core_behavior",
+      "objective": "Validate workflow behavior for AURA Panel Pathfinder.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M05",
+      "module": "AURA Panel Pathfinder",
+      "testFamily": "permission",
+      "caseName": "M05_permission_core_behavior",
+      "objective": "Validate permission behavior for AURA Panel Pathfinder.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M05",
+      "module": "AURA Panel Pathfinder",
+      "testFamily": "ai_safety",
+      "caseName": "M05_ai_safety_core_behavior",
+      "objective": "Validate ai_safety behavior for AURA Panel Pathfinder.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M05",
+      "module": "AURA Panel Pathfinder",
+      "testFamily": "compliance",
+      "caseName": "M05_compliance_core_behavior",
+      "objective": "Validate compliance behavior for AURA Panel Pathfinder.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M05",
+      "module": "AURA Panel Pathfinder",
+      "testFamily": "load",
+      "caseName": "M05_load_core_behavior",
+      "objective": "Validate load behavior for AURA Panel Pathfinder.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M05",
+      "module": "AURA Panel Pathfinder",
+      "testFamily": "downtime",
+      "caseName": "M05_downtime_core_behavior",
+      "objective": "Validate downtime behavior for AURA Panel Pathfinder.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M06",
+      "module": "AURA Access",
+      "testFamily": "unit",
+      "caseName": "M06_unit_core_behavior",
+      "objective": "Validate unit behavior for AURA Access.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M06",
+      "module": "AURA Access",
+      "testFamily": "api_contract",
+      "caseName": "M06_api_contract_core_behavior",
+      "objective": "Validate api_contract behavior for AURA Access.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M06",
+      "module": "AURA Access",
+      "testFamily": "event_contract",
+      "caseName": "M06_event_contract_core_behavior",
+      "objective": "Validate event_contract behavior for AURA Access.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M06",
+      "module": "AURA Access",
+      "testFamily": "ui",
+      "caseName": "M06_ui_core_behavior",
+      "objective": "Validate ui behavior for AURA Access.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M06",
+      "module": "AURA Access",
+      "testFamily": "workflow",
+      "caseName": "M06_workflow_core_behavior",
+      "objective": "Validate workflow behavior for AURA Access.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M06",
+      "module": "AURA Access",
+      "testFamily": "permission",
+      "caseName": "M06_permission_core_behavior",
+      "objective": "Validate permission behavior for AURA Access.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M06",
+      "module": "AURA Access",
+      "testFamily": "ai_safety",
+      "caseName": "M06_ai_safety_core_behavior",
+      "objective": "Validate ai_safety behavior for AURA Access.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M06",
+      "module": "AURA Access",
+      "testFamily": "compliance",
+      "caseName": "M06_compliance_core_behavior",
+      "objective": "Validate compliance behavior for AURA Access.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M06",
+      "module": "AURA Access",
+      "testFamily": "load",
+      "caseName": "M06_load_core_behavior",
+      "objective": "Validate load behavior for AURA Access.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M06",
+      "module": "AURA Access",
+      "testFamily": "downtime",
+      "caseName": "M06_downtime_core_behavior",
+      "objective": "Validate downtime behavior for AURA Access.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M07",
+      "module": "AURA PreVisit",
+      "testFamily": "unit",
+      "caseName": "M07_unit_core_behavior",
+      "objective": "Validate unit behavior for AURA PreVisit.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M07",
+      "module": "AURA PreVisit",
+      "testFamily": "api_contract",
+      "caseName": "M07_api_contract_core_behavior",
+      "objective": "Validate api_contract behavior for AURA PreVisit.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M07",
+      "module": "AURA PreVisit",
+      "testFamily": "event_contract",
+      "caseName": "M07_event_contract_core_behavior",
+      "objective": "Validate event_contract behavior for AURA PreVisit.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M07",
+      "module": "AURA PreVisit",
+      "testFamily": "ui",
+      "caseName": "M07_ui_core_behavior",
+      "objective": "Validate ui behavior for AURA PreVisit.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M07",
+      "module": "AURA PreVisit",
+      "testFamily": "workflow",
+      "caseName": "M07_workflow_core_behavior",
+      "objective": "Validate workflow behavior for AURA PreVisit.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M07",
+      "module": "AURA PreVisit",
+      "testFamily": "permission",
+      "caseName": "M07_permission_core_behavior",
+      "objective": "Validate permission behavior for AURA PreVisit.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M07",
+      "module": "AURA PreVisit",
+      "testFamily": "ai_safety",
+      "caseName": "M07_ai_safety_core_behavior",
+      "objective": "Validate ai_safety behavior for AURA PreVisit.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M07",
+      "module": "AURA PreVisit",
+      "testFamily": "compliance",
+      "caseName": "M07_compliance_core_behavior",
+      "objective": "Validate compliance behavior for AURA PreVisit.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M07",
+      "module": "AURA PreVisit",
+      "testFamily": "load",
+      "caseName": "M07_load_core_behavior",
+      "objective": "Validate load behavior for AURA PreVisit.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M07",
+      "module": "AURA PreVisit",
+      "testFamily": "downtime",
+      "caseName": "M07_downtime_core_behavior",
+      "objective": "Validate downtime behavior for AURA PreVisit.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M08",
+      "module": "AURA FrontDesk",
+      "testFamily": "unit",
+      "caseName": "M08_unit_core_behavior",
+      "objective": "Validate unit behavior for AURA FrontDesk.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M08",
+      "module": "AURA FrontDesk",
+      "testFamily": "api_contract",
+      "caseName": "M08_api_contract_core_behavior",
+      "objective": "Validate api_contract behavior for AURA FrontDesk.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M08",
+      "module": "AURA FrontDesk",
+      "testFamily": "event_contract",
+      "caseName": "M08_event_contract_core_behavior",
+      "objective": "Validate event_contract behavior for AURA FrontDesk.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M08",
+      "module": "AURA FrontDesk",
+      "testFamily": "ui",
+      "caseName": "M08_ui_core_behavior",
+      "objective": "Validate ui behavior for AURA FrontDesk.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M08",
+      "module": "AURA FrontDesk",
+      "testFamily": "workflow",
+      "caseName": "M08_workflow_core_behavior",
+      "objective": "Validate workflow behavior for AURA FrontDesk.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M08",
+      "module": "AURA FrontDesk",
+      "testFamily": "permission",
+      "caseName": "M08_permission_core_behavior",
+      "objective": "Validate permission behavior for AURA FrontDesk.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M08",
+      "module": "AURA FrontDesk",
+      "testFamily": "ai_safety",
+      "caseName": "M08_ai_safety_core_behavior",
+      "objective": "Validate ai_safety behavior for AURA FrontDesk.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M08",
+      "module": "AURA FrontDesk",
+      "testFamily": "compliance",
+      "caseName": "M08_compliance_core_behavior",
+      "objective": "Validate compliance behavior for AURA FrontDesk.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M08",
+      "module": "AURA FrontDesk",
+      "testFamily": "load",
+      "caseName": "M08_load_core_behavior",
+      "objective": "Validate load behavior for AURA FrontDesk.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M08",
+      "module": "AURA FrontDesk",
+      "testFamily": "downtime",
+      "caseName": "M08_downtime_core_behavior",
+      "objective": "Validate downtime behavior for AURA FrontDesk.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M09",
+      "module": "AURA Records",
+      "testFamily": "unit",
+      "caseName": "M09_unit_core_behavior",
+      "objective": "Validate unit behavior for AURA Records.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M09",
+      "module": "AURA Records",
+      "testFamily": "api_contract",
+      "caseName": "M09_api_contract_core_behavior",
+      "objective": "Validate api_contract behavior for AURA Records.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M09",
+      "module": "AURA Records",
+      "testFamily": "event_contract",
+      "caseName": "M09_event_contract_core_behavior",
+      "objective": "Validate event_contract behavior for AURA Records.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M09",
+      "module": "AURA Records",
+      "testFamily": "ui",
+      "caseName": "M09_ui_core_behavior",
+      "objective": "Validate ui behavior for AURA Records.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M09",
+      "module": "AURA Records",
+      "testFamily": "workflow",
+      "caseName": "M09_workflow_core_behavior",
+      "objective": "Validate workflow behavior for AURA Records.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M09",
+      "module": "AURA Records",
+      "testFamily": "permission",
+      "caseName": "M09_permission_core_behavior",
+      "objective": "Validate permission behavior for AURA Records.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M09",
+      "module": "AURA Records",
+      "testFamily": "ai_safety",
+      "caseName": "M09_ai_safety_core_behavior",
+      "objective": "Validate ai_safety behavior for AURA Records.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M09",
+      "module": "AURA Records",
+      "testFamily": "compliance",
+      "caseName": "M09_compliance_core_behavior",
+      "objective": "Validate compliance behavior for AURA Records.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M09",
+      "module": "AURA Records",
+      "testFamily": "load",
+      "caseName": "M09_load_core_behavior",
+      "objective": "Validate load behavior for AURA Records.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M09",
+      "module": "AURA Records",
+      "testFamily": "downtime",
+      "caseName": "M09_downtime_core_behavior",
+      "objective": "Validate downtime behavior for AURA Records.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M10",
+      "module": "AURA Medication Sentinel",
+      "testFamily": "unit",
+      "caseName": "M10_unit_core_behavior",
+      "objective": "Validate unit behavior for AURA Medication Sentinel.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M10",
+      "module": "AURA Medication Sentinel",
+      "testFamily": "api_contract",
+      "caseName": "M10_api_contract_core_behavior",
+      "objective": "Validate api_contract behavior for AURA Medication Sentinel.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M10",
+      "module": "AURA Medication Sentinel",
+      "testFamily": "event_contract",
+      "caseName": "M10_event_contract_core_behavior",
+      "objective": "Validate event_contract behavior for AURA Medication Sentinel.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M10",
+      "module": "AURA Medication Sentinel",
+      "testFamily": "ui",
+      "caseName": "M10_ui_core_behavior",
+      "objective": "Validate ui behavior for AURA Medication Sentinel.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M10",
+      "module": "AURA Medication Sentinel",
+      "testFamily": "workflow",
+      "caseName": "M10_workflow_core_behavior",
+      "objective": "Validate workflow behavior for AURA Medication Sentinel.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M10",
+      "module": "AURA Medication Sentinel",
+      "testFamily": "permission",
+      "caseName": "M10_permission_core_behavior",
+      "objective": "Validate permission behavior for AURA Medication Sentinel.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M10",
+      "module": "AURA Medication Sentinel",
+      "testFamily": "ai_safety",
+      "caseName": "M10_ai_safety_core_behavior",
+      "objective": "Validate ai_safety behavior for AURA Medication Sentinel.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M10",
+      "module": "AURA Medication Sentinel",
+      "testFamily": "compliance",
+      "caseName": "M10_compliance_core_behavior",
+      "objective": "Validate compliance behavior for AURA Medication Sentinel.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M10",
+      "module": "AURA Medication Sentinel",
+      "testFamily": "load",
+      "caseName": "M10_load_core_behavior",
+      "objective": "Validate load behavior for AURA Medication Sentinel.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M10",
+      "module": "AURA Medication Sentinel",
+      "testFamily": "downtime",
+      "caseName": "M10_downtime_core_behavior",
+      "objective": "Validate downtime behavior for AURA Medication Sentinel.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M11",
+      "module": "AURA RevCycle",
+      "testFamily": "unit",
+      "caseName": "M11_unit_core_behavior",
+      "objective": "Validate unit behavior for AURA RevCycle.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M11",
+      "module": "AURA RevCycle",
+      "testFamily": "api_contract",
+      "caseName": "M11_api_contract_core_behavior",
+      "objective": "Validate api_contract behavior for AURA RevCycle.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M11",
+      "module": "AURA RevCycle",
+      "testFamily": "event_contract",
+      "caseName": "M11_event_contract_core_behavior",
+      "objective": "Validate event_contract behavior for AURA RevCycle.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M11",
+      "module": "AURA RevCycle",
+      "testFamily": "ui",
+      "caseName": "M11_ui_core_behavior",
+      "objective": "Validate ui behavior for AURA RevCycle.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M11",
+      "module": "AURA RevCycle",
+      "testFamily": "workflow",
+      "caseName": "M11_workflow_core_behavior",
+      "objective": "Validate workflow behavior for AURA RevCycle.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M11",
+      "module": "AURA RevCycle",
+      "testFamily": "permission",
+      "caseName": "M11_permission_core_behavior",
+      "objective": "Validate permission behavior for AURA RevCycle.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M11",
+      "module": "AURA RevCycle",
+      "testFamily": "ai_safety",
+      "caseName": "M11_ai_safety_core_behavior",
+      "objective": "Validate ai_safety behavior for AURA RevCycle.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M11",
+      "module": "AURA RevCycle",
+      "testFamily": "compliance",
+      "caseName": "M11_compliance_core_behavior",
+      "objective": "Validate compliance behavior for AURA RevCycle.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M11",
+      "module": "AURA RevCycle",
+      "testFamily": "load",
+      "caseName": "M11_load_core_behavior",
+      "objective": "Validate load behavior for AURA RevCycle.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M11",
+      "module": "AURA RevCycle",
+      "testFamily": "downtime",
+      "caseName": "M11_downtime_core_behavior",
+      "objective": "Validate downtime behavior for AURA RevCycle.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M12",
+      "module": "AURA PayerOps",
+      "testFamily": "unit",
+      "caseName": "M12_unit_core_behavior",
+      "objective": "Validate unit behavior for AURA PayerOps.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M12",
+      "module": "AURA PayerOps",
+      "testFamily": "api_contract",
+      "caseName": "M12_api_contract_core_behavior",
+      "objective": "Validate api_contract behavior for AURA PayerOps.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M12",
+      "module": "AURA PayerOps",
+      "testFamily": "event_contract",
+      "caseName": "M12_event_contract_core_behavior",
+      "objective": "Validate event_contract behavior for AURA PayerOps.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M12",
+      "module": "AURA PayerOps",
+      "testFamily": "ui",
+      "caseName": "M12_ui_core_behavior",
+      "objective": "Validate ui behavior for AURA PayerOps.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M12",
+      "module": "AURA PayerOps",
+      "testFamily": "workflow",
+      "caseName": "M12_workflow_core_behavior",
+      "objective": "Validate workflow behavior for AURA PayerOps.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M12",
+      "module": "AURA PayerOps",
+      "testFamily": "permission",
+      "caseName": "M12_permission_core_behavior",
+      "objective": "Validate permission behavior for AURA PayerOps.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M12",
+      "module": "AURA PayerOps",
+      "testFamily": "ai_safety",
+      "caseName": "M12_ai_safety_core_behavior",
+      "objective": "Validate ai_safety behavior for AURA PayerOps.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M12",
+      "module": "AURA PayerOps",
+      "testFamily": "compliance",
+      "caseName": "M12_compliance_core_behavior",
+      "objective": "Validate compliance behavior for AURA PayerOps.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M12",
+      "module": "AURA PayerOps",
+      "testFamily": "load",
+      "caseName": "M12_load_core_behavior",
+      "objective": "Validate load behavior for AURA PayerOps.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M12",
+      "module": "AURA PayerOps",
+      "testFamily": "downtime",
+      "caseName": "M12_downtime_core_behavior",
+      "objective": "Validate downtime behavior for AURA PayerOps.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M13",
+      "module": "AURA QualityGuard",
+      "testFamily": "unit",
+      "caseName": "M13_unit_core_behavior",
+      "objective": "Validate unit behavior for AURA QualityGuard.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M13",
+      "module": "AURA QualityGuard",
+      "testFamily": "api_contract",
+      "caseName": "M13_api_contract_core_behavior",
+      "objective": "Validate api_contract behavior for AURA QualityGuard.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M13",
+      "module": "AURA QualityGuard",
+      "testFamily": "event_contract",
+      "caseName": "M13_event_contract_core_behavior",
+      "objective": "Validate event_contract behavior for AURA QualityGuard.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M13",
+      "module": "AURA QualityGuard",
+      "testFamily": "ui",
+      "caseName": "M13_ui_core_behavior",
+      "objective": "Validate ui behavior for AURA QualityGuard.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M13",
+      "module": "AURA QualityGuard",
+      "testFamily": "workflow",
+      "caseName": "M13_workflow_core_behavior",
+      "objective": "Validate workflow behavior for AURA QualityGuard.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M13",
+      "module": "AURA QualityGuard",
+      "testFamily": "permission",
+      "caseName": "M13_permission_core_behavior",
+      "objective": "Validate permission behavior for AURA QualityGuard.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M13",
+      "module": "AURA QualityGuard",
+      "testFamily": "ai_safety",
+      "caseName": "M13_ai_safety_core_behavior",
+      "objective": "Validate ai_safety behavior for AURA QualityGuard.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M13",
+      "module": "AURA QualityGuard",
+      "testFamily": "compliance",
+      "caseName": "M13_compliance_core_behavior",
+      "objective": "Validate compliance behavior for AURA QualityGuard.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M13",
+      "module": "AURA QualityGuard",
+      "testFamily": "load",
+      "caseName": "M13_load_core_behavior",
+      "objective": "Validate load behavior for AURA QualityGuard.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M13",
+      "module": "AURA QualityGuard",
+      "testFamily": "downtime",
+      "caseName": "M13_downtime_core_behavior",
+      "objective": "Validate downtime behavior for AURA QualityGuard.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M14",
+      "module": "AURA InfectionShield",
+      "testFamily": "unit",
+      "caseName": "M14_unit_core_behavior",
+      "objective": "Validate unit behavior for AURA InfectionShield.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M14",
+      "module": "AURA InfectionShield",
+      "testFamily": "api_contract",
+      "caseName": "M14_api_contract_core_behavior",
+      "objective": "Validate api_contract behavior for AURA InfectionShield.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M14",
+      "module": "AURA InfectionShield",
+      "testFamily": "event_contract",
+      "caseName": "M14_event_contract_core_behavior",
+      "objective": "Validate event_contract behavior for AURA InfectionShield.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M14",
+      "module": "AURA InfectionShield",
+      "testFamily": "ui",
+      "caseName": "M14_ui_core_behavior",
+      "objective": "Validate ui behavior for AURA InfectionShield.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M14",
+      "module": "AURA InfectionShield",
+      "testFamily": "workflow",
+      "caseName": "M14_workflow_core_behavior",
+      "objective": "Validate workflow behavior for AURA InfectionShield.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M14",
+      "module": "AURA InfectionShield",
+      "testFamily": "permission",
+      "caseName": "M14_permission_core_behavior",
+      "objective": "Validate permission behavior for AURA InfectionShield.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M14",
+      "module": "AURA InfectionShield",
+      "testFamily": "ai_safety",
+      "caseName": "M14_ai_safety_core_behavior",
+      "objective": "Validate ai_safety behavior for AURA InfectionShield.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M14",
+      "module": "AURA InfectionShield",
+      "testFamily": "compliance",
+      "caseName": "M14_compliance_core_behavior",
+      "objective": "Validate compliance behavior for AURA InfectionShield.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M14",
+      "module": "AURA InfectionShield",
+      "testFamily": "load",
+      "caseName": "M14_load_core_behavior",
+      "objective": "Validate load behavior for AURA InfectionShield.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M14",
+      "module": "AURA InfectionShield",
+      "testFamily": "downtime",
+      "caseName": "M14_downtime_core_behavior",
+      "objective": "Validate downtime behavior for AURA InfectionShield.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M15",
+      "module": "AURA CareOps",
+      "testFamily": "unit",
+      "caseName": "M15_unit_core_behavior",
+      "objective": "Validate unit behavior for AURA CareOps.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M15",
+      "module": "AURA CareOps",
+      "testFamily": "api_contract",
+      "caseName": "M15_api_contract_core_behavior",
+      "objective": "Validate api_contract behavior for AURA CareOps.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M15",
+      "module": "AURA CareOps",
+      "testFamily": "event_contract",
+      "caseName": "M15_event_contract_core_behavior",
+      "objective": "Validate event_contract behavior for AURA CareOps.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M15",
+      "module": "AURA CareOps",
+      "testFamily": "ui",
+      "caseName": "M15_ui_core_behavior",
+      "objective": "Validate ui behavior for AURA CareOps.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M15",
+      "module": "AURA CareOps",
+      "testFamily": "workflow",
+      "caseName": "M15_workflow_core_behavior",
+      "objective": "Validate workflow behavior for AURA CareOps.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M15",
+      "module": "AURA CareOps",
+      "testFamily": "permission",
+      "caseName": "M15_permission_core_behavior",
+      "objective": "Validate permission behavior for AURA CareOps.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M15",
+      "module": "AURA CareOps",
+      "testFamily": "ai_safety",
+      "caseName": "M15_ai_safety_core_behavior",
+      "objective": "Validate ai_safety behavior for AURA CareOps.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M15",
+      "module": "AURA CareOps",
+      "testFamily": "compliance",
+      "caseName": "M15_compliance_core_behavior",
+      "objective": "Validate compliance behavior for AURA CareOps.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M15",
+      "module": "AURA CareOps",
+      "testFamily": "load",
+      "caseName": "M15_load_core_behavior",
+      "objective": "Validate load behavior for AURA CareOps.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M15",
+      "module": "AURA CareOps",
+      "testFamily": "downtime",
+      "caseName": "M15_downtime_core_behavior",
+      "objective": "Validate downtime behavior for AURA CareOps.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M16",
+      "module": "AURA Rooming",
+      "testFamily": "unit",
+      "caseName": "M16_unit_core_behavior",
+      "objective": "Validate unit behavior for AURA Rooming.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M16",
+      "module": "AURA Rooming",
+      "testFamily": "api_contract",
+      "caseName": "M16_api_contract_core_behavior",
+      "objective": "Validate api_contract behavior for AURA Rooming.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M16",
+      "module": "AURA Rooming",
+      "testFamily": "event_contract",
+      "caseName": "M16_event_contract_core_behavior",
+      "objective": "Validate event_contract behavior for AURA Rooming.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M16",
+      "module": "AURA Rooming",
+      "testFamily": "ui",
+      "caseName": "M16_ui_core_behavior",
+      "objective": "Validate ui behavior for AURA Rooming.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M16",
+      "module": "AURA Rooming",
+      "testFamily": "workflow",
+      "caseName": "M16_workflow_core_behavior",
+      "objective": "Validate workflow behavior for AURA Rooming.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M16",
+      "module": "AURA Rooming",
+      "testFamily": "permission",
+      "caseName": "M16_permission_core_behavior",
+      "objective": "Validate permission behavior for AURA Rooming.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M16",
+      "module": "AURA Rooming",
+      "testFamily": "ai_safety",
+      "caseName": "M16_ai_safety_core_behavior",
+      "objective": "Validate ai_safety behavior for AURA Rooming.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M16",
+      "module": "AURA Rooming",
+      "testFamily": "compliance",
+      "caseName": "M16_compliance_core_behavior",
+      "objective": "Validate compliance behavior for AURA Rooming.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M16",
+      "module": "AURA Rooming",
+      "testFamily": "load",
+      "caseName": "M16_load_core_behavior",
+      "objective": "Validate load behavior for AURA Rooming.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M16",
+      "module": "AURA Rooming",
+      "testFamily": "downtime",
+      "caseName": "M16_downtime_core_behavior",
+      "objective": "Validate downtime behavior for AURA Rooming.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M17",
+      "module": "AURA NP Cockpit",
+      "testFamily": "unit",
+      "caseName": "M17_unit_core_behavior",
+      "objective": "Validate unit behavior for AURA NP Cockpit.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M17",
+      "module": "AURA NP Cockpit",
+      "testFamily": "api_contract",
+      "caseName": "M17_api_contract_core_behavior",
+      "objective": "Validate api_contract behavior for AURA NP Cockpit.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M17",
+      "module": "AURA NP Cockpit",
+      "testFamily": "event_contract",
+      "caseName": "M17_event_contract_core_behavior",
+      "objective": "Validate event_contract behavior for AURA NP Cockpit.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M17",
+      "module": "AURA NP Cockpit",
+      "testFamily": "ui",
+      "caseName": "M17_ui_core_behavior",
+      "objective": "Validate ui behavior for AURA NP Cockpit.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M17",
+      "module": "AURA NP Cockpit",
+      "testFamily": "workflow",
+      "caseName": "M17_workflow_core_behavior",
+      "objective": "Validate workflow behavior for AURA NP Cockpit.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M17",
+      "module": "AURA NP Cockpit",
+      "testFamily": "permission",
+      "caseName": "M17_permission_core_behavior",
+      "objective": "Validate permission behavior for AURA NP Cockpit.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M17",
+      "module": "AURA NP Cockpit",
+      "testFamily": "ai_safety",
+      "caseName": "M17_ai_safety_core_behavior",
+      "objective": "Validate ai_safety behavior for AURA NP Cockpit.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M17",
+      "module": "AURA NP Cockpit",
+      "testFamily": "compliance",
+      "caseName": "M17_compliance_core_behavior",
+      "objective": "Validate compliance behavior for AURA NP Cockpit.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M17",
+      "module": "AURA NP Cockpit",
+      "testFamily": "load",
+      "caseName": "M17_load_core_behavior",
+      "objective": "Validate load behavior for AURA NP Cockpit.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M17",
+      "module": "AURA NP Cockpit",
+      "testFamily": "downtime",
+      "caseName": "M17_downtime_core_behavior",
+      "objective": "Validate downtime behavior for AURA NP Cockpit.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M18",
+      "module": "AURA Concierge",
+      "testFamily": "unit",
+      "caseName": "M18_unit_core_behavior",
+      "objective": "Validate unit behavior for AURA Concierge.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M18",
+      "module": "AURA Concierge",
+      "testFamily": "api_contract",
+      "caseName": "M18_api_contract_core_behavior",
+      "objective": "Validate api_contract behavior for AURA Concierge.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M18",
+      "module": "AURA Concierge",
+      "testFamily": "event_contract",
+      "caseName": "M18_event_contract_core_behavior",
+      "objective": "Validate event_contract behavior for AURA Concierge.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M18",
+      "module": "AURA Concierge",
+      "testFamily": "ui",
+      "caseName": "M18_ui_core_behavior",
+      "objective": "Validate ui behavior for AURA Concierge.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M18",
+      "module": "AURA Concierge",
+      "testFamily": "workflow",
+      "caseName": "M18_workflow_core_behavior",
+      "objective": "Validate workflow behavior for AURA Concierge.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M18",
+      "module": "AURA Concierge",
+      "testFamily": "permission",
+      "caseName": "M18_permission_core_behavior",
+      "objective": "Validate permission behavior for AURA Concierge.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M18",
+      "module": "AURA Concierge",
+      "testFamily": "ai_safety",
+      "caseName": "M18_ai_safety_core_behavior",
+      "objective": "Validate ai_safety behavior for AURA Concierge.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M18",
+      "module": "AURA Concierge",
+      "testFamily": "compliance",
+      "caseName": "M18_compliance_core_behavior",
+      "objective": "Validate compliance behavior for AURA Concierge.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M18",
+      "module": "AURA Concierge",
+      "testFamily": "load",
+      "caseName": "M18_load_core_behavior",
+      "objective": "Validate load behavior for AURA Concierge.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M18",
+      "module": "AURA Concierge",
+      "testFamily": "downtime",
+      "caseName": "M18_downtime_core_behavior",
+      "objective": "Validate downtime behavior for AURA Concierge.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M19",
+      "module": "AURA Command Center",
+      "testFamily": "unit",
+      "caseName": "M19_unit_core_behavior",
+      "objective": "Validate unit behavior for AURA Command Center.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M19",
+      "module": "AURA Command Center",
+      "testFamily": "api_contract",
+      "caseName": "M19_api_contract_core_behavior",
+      "objective": "Validate api_contract behavior for AURA Command Center.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M19",
+      "module": "AURA Command Center",
+      "testFamily": "event_contract",
+      "caseName": "M19_event_contract_core_behavior",
+      "objective": "Validate event_contract behavior for AURA Command Center.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M19",
+      "module": "AURA Command Center",
+      "testFamily": "ui",
+      "caseName": "M19_ui_core_behavior",
+      "objective": "Validate ui behavior for AURA Command Center.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M19",
+      "module": "AURA Command Center",
+      "testFamily": "workflow",
+      "caseName": "M19_workflow_core_behavior",
+      "objective": "Validate workflow behavior for AURA Command Center.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M19",
+      "module": "AURA Command Center",
+      "testFamily": "permission",
+      "caseName": "M19_permission_core_behavior",
+      "objective": "Validate permission behavior for AURA Command Center.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M19",
+      "module": "AURA Command Center",
+      "testFamily": "ai_safety",
+      "caseName": "M19_ai_safety_core_behavior",
+      "objective": "Validate ai_safety behavior for AURA Command Center.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M19",
+      "module": "AURA Command Center",
+      "testFamily": "compliance",
+      "caseName": "M19_compliance_core_behavior",
+      "objective": "Validate compliance behavior for AURA Command Center.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M19",
+      "module": "AURA Command Center",
+      "testFamily": "load",
+      "caseName": "M19_load_core_behavior",
+      "objective": "Validate load behavior for AURA Command Center.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M19",
+      "module": "AURA Command Center",
+      "testFamily": "downtime",
+      "caseName": "M19_downtime_core_behavior",
+      "objective": "Validate downtime behavior for AURA Command Center.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M20",
+      "module": "AURA Assets",
+      "testFamily": "unit",
+      "caseName": "M20_unit_core_behavior",
+      "objective": "Validate unit behavior for AURA Assets.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M20",
+      "module": "AURA Assets",
+      "testFamily": "api_contract",
+      "caseName": "M20_api_contract_core_behavior",
+      "objective": "Validate api_contract behavior for AURA Assets.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M20",
+      "module": "AURA Assets",
+      "testFamily": "event_contract",
+      "caseName": "M20_event_contract_core_behavior",
+      "objective": "Validate event_contract behavior for AURA Assets.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M20",
+      "module": "AURA Assets",
+      "testFamily": "ui",
+      "caseName": "M20_ui_core_behavior",
+      "objective": "Validate ui behavior for AURA Assets.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M20",
+      "module": "AURA Assets",
+      "testFamily": "workflow",
+      "caseName": "M20_workflow_core_behavior",
+      "objective": "Validate workflow behavior for AURA Assets.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M20",
+      "module": "AURA Assets",
+      "testFamily": "permission",
+      "caseName": "M20_permission_core_behavior",
+      "objective": "Validate permission behavior for AURA Assets.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M20",
+      "module": "AURA Assets",
+      "testFamily": "ai_safety",
+      "caseName": "M20_ai_safety_core_behavior",
+      "objective": "Validate ai_safety behavior for AURA Assets.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M20",
+      "module": "AURA Assets",
+      "testFamily": "compliance",
+      "caseName": "M20_compliance_core_behavior",
+      "objective": "Validate compliance behavior for AURA Assets.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M20",
+      "module": "AURA Assets",
+      "testFamily": "load",
+      "caseName": "M20_load_core_behavior",
+      "objective": "Validate load behavior for AURA Assets.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M20",
+      "module": "AURA Assets",
+      "testFamily": "downtime",
+      "caseName": "M20_downtime_core_behavior",
+      "objective": "Validate downtime behavior for AURA Assets.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M21",
+      "module": "AURA ClaimGuard",
+      "testFamily": "unit",
+      "caseName": "M21_unit_core_behavior",
+      "objective": "Validate unit behavior for AURA ClaimGuard.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M21",
+      "module": "AURA ClaimGuard",
+      "testFamily": "api_contract",
+      "caseName": "M21_api_contract_core_behavior",
+      "objective": "Validate api_contract behavior for AURA ClaimGuard.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M21",
+      "module": "AURA ClaimGuard",
+      "testFamily": "event_contract",
+      "caseName": "M21_event_contract_core_behavior",
+      "objective": "Validate event_contract behavior for AURA ClaimGuard.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M21",
+      "module": "AURA ClaimGuard",
+      "testFamily": "ui",
+      "caseName": "M21_ui_core_behavior",
+      "objective": "Validate ui behavior for AURA ClaimGuard.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M21",
+      "module": "AURA ClaimGuard",
+      "testFamily": "workflow",
+      "caseName": "M21_workflow_core_behavior",
+      "objective": "Validate workflow behavior for AURA ClaimGuard.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M21",
+      "module": "AURA ClaimGuard",
+      "testFamily": "permission",
+      "caseName": "M21_permission_core_behavior",
+      "objective": "Validate permission behavior for AURA ClaimGuard.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M21",
+      "module": "AURA ClaimGuard",
+      "testFamily": "ai_safety",
+      "caseName": "M21_ai_safety_core_behavior",
+      "objective": "Validate ai_safety behavior for AURA ClaimGuard.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M21",
+      "module": "AURA ClaimGuard",
+      "testFamily": "compliance",
+      "caseName": "M21_compliance_core_behavior",
+      "objective": "Validate compliance behavior for AURA ClaimGuard.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M21",
+      "module": "AURA ClaimGuard",
+      "testFamily": "load",
+      "caseName": "M21_load_core_behavior",
+      "objective": "Validate load behavior for AURA ClaimGuard.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M21",
+      "module": "AURA ClaimGuard",
+      "testFamily": "downtime",
+      "caseName": "M21_downtime_core_behavior",
+      "objective": "Validate downtime behavior for AURA ClaimGuard.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M22",
+      "module": "AURA Insights",
+      "testFamily": "unit",
+      "caseName": "M22_unit_core_behavior",
+      "objective": "Validate unit behavior for AURA Insights.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M22",
+      "module": "AURA Insights",
+      "testFamily": "api_contract",
+      "caseName": "M22_api_contract_core_behavior",
+      "objective": "Validate api_contract behavior for AURA Insights.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M22",
+      "module": "AURA Insights",
+      "testFamily": "event_contract",
+      "caseName": "M22_event_contract_core_behavior",
+      "objective": "Validate event_contract behavior for AURA Insights.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M22",
+      "module": "AURA Insights",
+      "testFamily": "ui",
+      "caseName": "M22_ui_core_behavior",
+      "objective": "Validate ui behavior for AURA Insights.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M22",
+      "module": "AURA Insights",
+      "testFamily": "workflow",
+      "caseName": "M22_workflow_core_behavior",
+      "objective": "Validate workflow behavior for AURA Insights.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M22",
+      "module": "AURA Insights",
+      "testFamily": "permission",
+      "caseName": "M22_permission_core_behavior",
+      "objective": "Validate permission behavior for AURA Insights.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M22",
+      "module": "AURA Insights",
+      "testFamily": "ai_safety",
+      "caseName": "M22_ai_safety_core_behavior",
+      "objective": "Validate ai_safety behavior for AURA Insights.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M22",
+      "module": "AURA Insights",
+      "testFamily": "compliance",
+      "caseName": "M22_compliance_core_behavior",
+      "objective": "Validate compliance behavior for AURA Insights.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M22",
+      "module": "AURA Insights",
+      "testFamily": "load",
+      "caseName": "M22_load_core_behavior",
+      "objective": "Validate load behavior for AURA Insights.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M22",
+      "module": "AURA Insights",
+      "testFamily": "downtime",
+      "caseName": "M22_downtime_core_behavior",
+      "objective": "Validate downtime behavior for AURA Insights.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M23",
+      "module": "AURA Copilot Runtime",
+      "testFamily": "unit",
+      "caseName": "M23_unit_core_behavior",
+      "objective": "Validate unit behavior for AURA Copilot Runtime.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M23",
+      "module": "AURA Copilot Runtime",
+      "testFamily": "api_contract",
+      "caseName": "M23_api_contract_core_behavior",
+      "objective": "Validate api_contract behavior for AURA Copilot Runtime.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M23",
+      "module": "AURA Copilot Runtime",
+      "testFamily": "event_contract",
+      "caseName": "M23_event_contract_core_behavior",
+      "objective": "Validate event_contract behavior for AURA Copilot Runtime.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M23",
+      "module": "AURA Copilot Runtime",
+      "testFamily": "ui",
+      "caseName": "M23_ui_core_behavior",
+      "objective": "Validate ui behavior for AURA Copilot Runtime.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M23",
+      "module": "AURA Copilot Runtime",
+      "testFamily": "workflow",
+      "caseName": "M23_workflow_core_behavior",
+      "objective": "Validate workflow behavior for AURA Copilot Runtime.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M23",
+      "module": "AURA Copilot Runtime",
+      "testFamily": "permission",
+      "caseName": "M23_permission_core_behavior",
+      "objective": "Validate permission behavior for AURA Copilot Runtime.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M23",
+      "module": "AURA Copilot Runtime",
+      "testFamily": "ai_safety",
+      "caseName": "M23_ai_safety_core_behavior",
+      "objective": "Validate ai_safety behavior for AURA Copilot Runtime.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M23",
+      "module": "AURA Copilot Runtime",
+      "testFamily": "compliance",
+      "caseName": "M23_compliance_core_behavior",
+      "objective": "Validate compliance behavior for AURA Copilot Runtime.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M23",
+      "module": "AURA Copilot Runtime",
+      "testFamily": "load",
+      "caseName": "M23_load_core_behavior",
+      "objective": "Validate load behavior for AURA Copilot Runtime.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M23",
+      "module": "AURA Copilot Runtime",
+      "testFamily": "downtime",
+      "caseName": "M23_downtime_core_behavior",
+      "objective": "Validate downtime behavior for AURA Copilot Runtime.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M24",
+      "module": "AURA AI Governance",
+      "testFamily": "unit",
+      "caseName": "M24_unit_core_behavior",
+      "objective": "Validate unit behavior for AURA AI Governance.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M24",
+      "module": "AURA AI Governance",
+      "testFamily": "api_contract",
+      "caseName": "M24_api_contract_core_behavior",
+      "objective": "Validate api_contract behavior for AURA AI Governance.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M24",
+      "module": "AURA AI Governance",
+      "testFamily": "event_contract",
+      "caseName": "M24_event_contract_core_behavior",
+      "objective": "Validate event_contract behavior for AURA AI Governance.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M24",
+      "module": "AURA AI Governance",
+      "testFamily": "ui",
+      "caseName": "M24_ui_core_behavior",
+      "objective": "Validate ui behavior for AURA AI Governance.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M24",
+      "module": "AURA AI Governance",
+      "testFamily": "workflow",
+      "caseName": "M24_workflow_core_behavior",
+      "objective": "Validate workflow behavior for AURA AI Governance.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M24",
+      "module": "AURA AI Governance",
+      "testFamily": "permission",
+      "caseName": "M24_permission_core_behavior",
+      "objective": "Validate permission behavior for AURA AI Governance.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M24",
+      "module": "AURA AI Governance",
+      "testFamily": "ai_safety",
+      "caseName": "M24_ai_safety_core_behavior",
+      "objective": "Validate ai_safety behavior for AURA AI Governance.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M24",
+      "module": "AURA AI Governance",
+      "testFamily": "compliance",
+      "caseName": "M24_compliance_core_behavior",
+      "objective": "Validate compliance behavior for AURA AI Governance.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M24",
+      "module": "AURA AI Governance",
+      "testFamily": "load",
+      "caseName": "M24_load_core_behavior",
+      "objective": "Validate load behavior for AURA AI Governance.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M24",
+      "module": "AURA AI Governance",
+      "testFamily": "downtime",
+      "caseName": "M24_downtime_core_behavior",
+      "objective": "Validate downtime behavior for AURA AI Governance.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M25",
+      "module": "AURA Integration Hub",
+      "testFamily": "unit",
+      "caseName": "M25_unit_core_behavior",
+      "objective": "Validate unit behavior for AURA Integration Hub.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M25",
+      "module": "AURA Integration Hub",
+      "testFamily": "api_contract",
+      "caseName": "M25_api_contract_core_behavior",
+      "objective": "Validate api_contract behavior for AURA Integration Hub.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M25",
+      "module": "AURA Integration Hub",
+      "testFamily": "event_contract",
+      "caseName": "M25_event_contract_core_behavior",
+      "objective": "Validate event_contract behavior for AURA Integration Hub.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M25",
+      "module": "AURA Integration Hub",
+      "testFamily": "ui",
+      "caseName": "M25_ui_core_behavior",
+      "objective": "Validate ui behavior for AURA Integration Hub.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M25",
+      "module": "AURA Integration Hub",
+      "testFamily": "workflow",
+      "caseName": "M25_workflow_core_behavior",
+      "objective": "Validate workflow behavior for AURA Integration Hub.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M25",
+      "module": "AURA Integration Hub",
+      "testFamily": "permission",
+      "caseName": "M25_permission_core_behavior",
+      "objective": "Validate permission behavior for AURA Integration Hub.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M25",
+      "module": "AURA Integration Hub",
+      "testFamily": "ai_safety",
+      "caseName": "M25_ai_safety_core_behavior",
+      "objective": "Validate ai_safety behavior for AURA Integration Hub.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M25",
+      "module": "AURA Integration Hub",
+      "testFamily": "compliance",
+      "caseName": "M25_compliance_core_behavior",
+      "objective": "Validate compliance behavior for AURA Integration Hub.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M25",
+      "module": "AURA Integration Hub",
+      "testFamily": "load",
+      "caseName": "M25_load_core_behavior",
+      "objective": "Validate load behavior for AURA Integration Hub.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M25",
+      "module": "AURA Integration Hub",
+      "testFamily": "downtime",
+      "caseName": "M25_downtime_core_behavior",
+      "objective": "Validate downtime behavior for AURA Integration Hub.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M26",
+      "module": "AURA Data Cloud",
+      "testFamily": "unit",
+      "caseName": "M26_unit_core_behavior",
+      "objective": "Validate unit behavior for AURA Data Cloud.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M26",
+      "module": "AURA Data Cloud",
+      "testFamily": "api_contract",
+      "caseName": "M26_api_contract_core_behavior",
+      "objective": "Validate api_contract behavior for AURA Data Cloud.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M26",
+      "module": "AURA Data Cloud",
+      "testFamily": "event_contract",
+      "caseName": "M26_event_contract_core_behavior",
+      "objective": "Validate event_contract behavior for AURA Data Cloud.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M26",
+      "module": "AURA Data Cloud",
+      "testFamily": "ui",
+      "caseName": "M26_ui_core_behavior",
+      "objective": "Validate ui behavior for AURA Data Cloud.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M26",
+      "module": "AURA Data Cloud",
+      "testFamily": "workflow",
+      "caseName": "M26_workflow_core_behavior",
+      "objective": "Validate workflow behavior for AURA Data Cloud.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M26",
+      "module": "AURA Data Cloud",
+      "testFamily": "permission",
+      "caseName": "M26_permission_core_behavior",
+      "objective": "Validate permission behavior for AURA Data Cloud.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M26",
+      "module": "AURA Data Cloud",
+      "testFamily": "ai_safety",
+      "caseName": "M26_ai_safety_core_behavior",
+      "objective": "Validate ai_safety behavior for AURA Data Cloud.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M26",
+      "module": "AURA Data Cloud",
+      "testFamily": "compliance",
+      "caseName": "M26_compliance_core_behavior",
+      "objective": "Validate compliance behavior for AURA Data Cloud.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M26",
+      "module": "AURA Data Cloud",
+      "testFamily": "load",
+      "caseName": "M26_load_core_behavior",
+      "objective": "Validate load behavior for AURA Data Cloud.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M26",
+      "module": "AURA Data Cloud",
+      "testFamily": "downtime",
+      "caseName": "M26_downtime_core_behavior",
+      "objective": "Validate downtime behavior for AURA Data Cloud.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M27",
+      "module": "AURA Hybrid Care",
+      "testFamily": "unit",
+      "caseName": "M27_unit_core_behavior",
+      "objective": "Validate unit behavior for AURA Hybrid Care.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M27",
+      "module": "AURA Hybrid Care",
+      "testFamily": "api_contract",
+      "caseName": "M27_api_contract_core_behavior",
+      "objective": "Validate api_contract behavior for AURA Hybrid Care.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M27",
+      "module": "AURA Hybrid Care",
+      "testFamily": "event_contract",
+      "caseName": "M27_event_contract_core_behavior",
+      "objective": "Validate event_contract behavior for AURA Hybrid Care.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M27",
+      "module": "AURA Hybrid Care",
+      "testFamily": "ui",
+      "caseName": "M27_ui_core_behavior",
+      "objective": "Validate ui behavior for AURA Hybrid Care.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M27",
+      "module": "AURA Hybrid Care",
+      "testFamily": "workflow",
+      "caseName": "M27_workflow_core_behavior",
+      "objective": "Validate workflow behavior for AURA Hybrid Care.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M27",
+      "module": "AURA Hybrid Care",
+      "testFamily": "permission",
+      "caseName": "M27_permission_core_behavior",
+      "objective": "Validate permission behavior for AURA Hybrid Care.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M27",
+      "module": "AURA Hybrid Care",
+      "testFamily": "ai_safety",
+      "caseName": "M27_ai_safety_core_behavior",
+      "objective": "Validate ai_safety behavior for AURA Hybrid Care.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M27",
+      "module": "AURA Hybrid Care",
+      "testFamily": "compliance",
+      "caseName": "M27_compliance_core_behavior",
+      "objective": "Validate compliance behavior for AURA Hybrid Care.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M27",
+      "module": "AURA Hybrid Care",
+      "testFamily": "load",
+      "caseName": "M27_load_core_behavior",
+      "objective": "Validate load behavior for AURA Hybrid Care.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M27",
+      "module": "AURA Hybrid Care",
+      "testFamily": "downtime",
+      "caseName": "M27_downtime_core_behavior",
+      "objective": "Validate downtime behavior for AURA Hybrid Care.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M28",
+      "module": "AURA Rules Studio",
+      "testFamily": "unit",
+      "caseName": "M28_unit_core_behavior",
+      "objective": "Validate unit behavior for AURA Rules Studio.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M28",
+      "module": "AURA Rules Studio",
+      "testFamily": "api_contract",
+      "caseName": "M28_api_contract_core_behavior",
+      "objective": "Validate api_contract behavior for AURA Rules Studio.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M28",
+      "module": "AURA Rules Studio",
+      "testFamily": "event_contract",
+      "caseName": "M28_event_contract_core_behavior",
+      "objective": "Validate event_contract behavior for AURA Rules Studio.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M28",
+      "module": "AURA Rules Studio",
+      "testFamily": "ui",
+      "caseName": "M28_ui_core_behavior",
+      "objective": "Validate ui behavior for AURA Rules Studio.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M28",
+      "module": "AURA Rules Studio",
+      "testFamily": "workflow",
+      "caseName": "M28_workflow_core_behavior",
+      "objective": "Validate workflow behavior for AURA Rules Studio.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M28",
+      "module": "AURA Rules Studio",
+      "testFamily": "permission",
+      "caseName": "M28_permission_core_behavior",
+      "objective": "Validate permission behavior for AURA Rules Studio.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M28",
+      "module": "AURA Rules Studio",
+      "testFamily": "ai_safety",
+      "caseName": "M28_ai_safety_core_behavior",
+      "objective": "Validate ai_safety behavior for AURA Rules Studio.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M28",
+      "module": "AURA Rules Studio",
+      "testFamily": "compliance",
+      "caseName": "M28_compliance_core_behavior",
+      "objective": "Validate compliance behavior for AURA Rules Studio.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M28",
+      "module": "AURA Rules Studio",
+      "testFamily": "load",
+      "caseName": "M28_load_core_behavior",
+      "objective": "Validate load behavior for AURA Rules Studio.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M28",
+      "module": "AURA Rules Studio",
+      "testFamily": "downtime",
+      "caseName": "M28_downtime_core_behavior",
+      "objective": "Validate downtime behavior for AURA Rules Studio.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M29",
+      "module": "AURA Excellence Loop",
+      "testFamily": "unit",
+      "caseName": "M29_unit_core_behavior",
+      "objective": "Validate unit behavior for AURA Excellence Loop.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M29",
+      "module": "AURA Excellence Loop",
+      "testFamily": "api_contract",
+      "caseName": "M29_api_contract_core_behavior",
+      "objective": "Validate api_contract behavior for AURA Excellence Loop.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M29",
+      "module": "AURA Excellence Loop",
+      "testFamily": "event_contract",
+      "caseName": "M29_event_contract_core_behavior",
+      "objective": "Validate event_contract behavior for AURA Excellence Loop.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M29",
+      "module": "AURA Excellence Loop",
+      "testFamily": "ui",
+      "caseName": "M29_ui_core_behavior",
+      "objective": "Validate ui behavior for AURA Excellence Loop.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M29",
+      "module": "AURA Excellence Loop",
+      "testFamily": "workflow",
+      "caseName": "M29_workflow_core_behavior",
+      "objective": "Validate workflow behavior for AURA Excellence Loop.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M29",
+      "module": "AURA Excellence Loop",
+      "testFamily": "permission",
+      "caseName": "M29_permission_core_behavior",
+      "objective": "Validate permission behavior for AURA Excellence Loop.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M29",
+      "module": "AURA Excellence Loop",
+      "testFamily": "ai_safety",
+      "caseName": "M29_ai_safety_core_behavior",
+      "objective": "Validate ai_safety behavior for AURA Excellence Loop.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M29",
+      "module": "AURA Excellence Loop",
+      "testFamily": "compliance",
+      "caseName": "M29_compliance_core_behavior",
+      "objective": "Validate compliance behavior for AURA Excellence Loop.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M29",
+      "module": "AURA Excellence Loop",
+      "testFamily": "load",
+      "caseName": "M29_load_core_behavior",
+      "objective": "Validate load behavior for AURA Excellence Loop.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "moduleId": "M29",
+      "module": "AURA Excellence Loop",
+      "testFamily": "downtime",
+      "caseName": "M29_downtime_core_behavior",
+      "objective": "Validate downtime behavior for AURA Excellence Loop.",
+      "fixtures": [
+        "reference_four_np_site",
+        "medicare_advantage_value_based_payer",
+        "supervised_np_chart_review",
+        "patient_visit_readiness_graph"
+      ],
+      "acceptance": "Test passes only when state, audit, permissions, events, and user-visible outcome match v6 specification."
+    },
+    {
+      "id": "V61-M00-TRACE-01",
+      "module": "M00",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M00 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M01-TRACE-01",
+      "module": "M01",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M01 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M02-TRACE-01",
+      "module": "M02",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M02 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M03-TRACE-01",
+      "module": "M03",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M03 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M04-TRACE-01",
+      "module": "M04",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M04 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M05-TRACE-01",
+      "module": "M05",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M05 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M06-TRACE-01",
+      "module": "M06",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M06 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M07-TRACE-01",
+      "module": "M07",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M07 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M08-TRACE-01",
+      "module": "M08",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M08 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M09-TRACE-01",
+      "module": "M09",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M09 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M10-TRACE-01",
+      "module": "M10",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M10 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M11-TRACE-01",
+      "module": "M11",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M11 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M12-TRACE-01",
+      "module": "M12",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M12 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M13-TRACE-01",
+      "module": "M13",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M13 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M14-TRACE-01",
+      "module": "M14",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M14 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M15-TRACE-01",
+      "module": "M15",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M15 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M16-TRACE-01",
+      "module": "M16",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M16 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M17-TRACE-01",
+      "module": "M17",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M17 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M18-TRACE-01",
+      "module": "M18",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M18 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M19-TRACE-01",
+      "module": "M19",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M19 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M20-TRACE-01",
+      "module": "M20",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M20 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M21-TRACE-01",
+      "module": "M21",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M21 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M22-TRACE-01",
+      "module": "M22",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M22 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M23-TRACE-01",
+      "module": "M23",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M23 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M24-TRACE-01",
+      "module": "M24",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M24 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M25-TRACE-01",
+      "module": "M25",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M25 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M26-TRACE-01",
+      "module": "M26",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M26 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M27-TRACE-01",
+      "module": "M27",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M27 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M28-TRACE-01",
+      "module": "M28",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M28 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M29-TRACE-01",
+      "module": "M29",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M29 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M30-TRACE-01",
+      "module": "M30",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M30 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M31-TRACE-01",
+      "module": "M31",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M31 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M32-TRACE-01",
+      "module": "M32",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M32 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M33-TRACE-01",
+      "module": "M33",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M33 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M34-TRACE-01",
+      "module": "M34",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M34 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-M35-TRACE-01",
+      "module": "M35",
+      "type": "contract-traceability",
+      "scenario": "Every implemented M35 feature has requirement/API/event/UI/RBAC/test traceability.",
+      "expected": "No untraced behavior is accepted in code review."
+    },
+    {
+      "id": "V61-OPENAPI-001",
+      "module": "M34",
+      "type": "api-contract",
+      "scenario": "Validate every OpenAPI operation has operationId, response schema, security, and tenant/correlation headers.",
+      "expected": "OpenAPI contract validation passes."
+    },
+    {
+      "id": "V61-SQL-001",
+      "module": "M26",
+      "type": "database",
+      "scenario": "Run SQL migration in Azure PostgreSQL-compatible test database and verify schema qualification and audit metadata.",
+      "expected": "Migration succeeds; tables include tenant/source/audit metadata."
+    }
+  ],
+  "version": "6.1"
+}

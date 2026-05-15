@@ -1,0 +1,1061 @@
+[
+  {
+    "module_code": "M00",
+    "module": "AURA Admin Studio: Platform Shell, Tenant Administration, and Configuration Studio",
+    "canonical_entities": [
+      "Tenant",
+      "Site",
+      "ServiceLine",
+      "CarePod",
+      "FeatureFlag",
+      "ConfigurationProfile",
+      "PolicyVersion",
+      "RoleBundle"
+    ],
+    "fhir_resources": [
+      "Patient",
+      "Appointment",
+      "Encounter",
+      "Task",
+      "Observation",
+      "DocumentReference"
+    ],
+    "hl7_v2": [],
+    "x12": [],
+    "version": "6.1",
+    "production_baseline": "FHIR R4 + US Core + SMART App Launch; use Da Vinci/payer IGs where supported. Do not target build.fhir.org CI artifacts for production.",
+    "stable_reference_examples": {
+      "SMART App Launch": "https://hl7.org/fhir/smart-app-launch/",
+      "FHIR R4 Appointment": "https://hl7.org/fhir/R4/appointment.html",
+      "FHIR R4 Encounter": "https://hl7.org/fhir/R4/encounter.html",
+      "FHIR R4 Task": "https://hl7.org/fhir/R4/task.html",
+      "FHIR R4 CoverageEligibilityRequest": "https://hl7.org/fhir/R4/coverageeligibilityrequest.html"
+    },
+    "writeback_boundary": "Write back tasks, statuses, structured intake, forms, handoff summaries, patient messages, and staff-verified pre-visit data only; suggestions require approval."
+  },
+  {
+    "module_code": "M01",
+    "module": "AURA Trust: Identity, Access, RBAC/ABAC, Consent, and Privacy Enforcement",
+    "canonical_entities": [
+      "User",
+      "Role",
+      "Permission",
+      "AttributePolicy",
+      "ConsentArtifact",
+      "CaregiverAccess",
+      "BreakGlassEvent",
+      "AuditLog"
+    ],
+    "fhir_resources": [
+      "Patient",
+      "Appointment",
+      "Encounter",
+      "Task",
+      "Observation",
+      "DocumentReference"
+    ],
+    "hl7_v2": [],
+    "x12": [],
+    "version": "6.1",
+    "production_baseline": "FHIR R4 + US Core + SMART App Launch; use Da Vinci/payer IGs where supported. Do not target build.fhir.org CI artifacts for production.",
+    "stable_reference_examples": {
+      "SMART App Launch": "https://hl7.org/fhir/smart-app-launch/",
+      "FHIR R4 Appointment": "https://hl7.org/fhir/R4/appointment.html",
+      "FHIR R4 Encounter": "https://hl7.org/fhir/R4/encounter.html",
+      "FHIR R4 Task": "https://hl7.org/fhir/R4/task.html",
+      "FHIR R4 CoverageEligibilityRequest": "https://hl7.org/fhir/R4/coverageeligibilityrequest.html"
+    },
+    "writeback_boundary": "Write back tasks, statuses, structured intake, forms, handoff summaries, patient messages, and staff-verified pre-visit data only; suggestions require approval."
+  },
+  {
+    "module_code": "M02",
+    "module": "AURA Flow RTLS: Clinic Digital Twin and RTLS Fusion Engine",
+    "canonical_entities": [
+      "RtlsTag",
+      "RtlsAnchor",
+      "LocationPing",
+      "SemanticLocation",
+      "RoomState",
+      "AssetState",
+      "DwellInterval",
+      "FlowSignal"
+    ],
+    "fhir_resources": [
+      "Patient",
+      "Appointment",
+      "Encounter",
+      "Task",
+      "Observation",
+      "DocumentReference"
+    ],
+    "hl7_v2": [
+      "ADT",
+      "SIU",
+      "ORU"
+    ],
+    "x12": [],
+    "version": "6.1",
+    "production_baseline": "FHIR R4 + US Core + SMART App Launch; use Da Vinci/payer IGs where supported. Do not target build.fhir.org CI artifacts for production.",
+    "stable_reference_examples": {
+      "SMART App Launch": "https://hl7.org/fhir/smart-app-launch/",
+      "FHIR R4 Appointment": "https://hl7.org/fhir/R4/appointment.html",
+      "FHIR R4 Encounter": "https://hl7.org/fhir/R4/encounter.html",
+      "FHIR R4 Task": "https://hl7.org/fhir/R4/task.html",
+      "FHIR R4 CoverageEligibilityRequest": "https://hl7.org/fhir/R4/coverageeligibilityrequest.html"
+    },
+    "writeback_boundary": "Write back tasks, statuses, structured intake, forms, handoff summaries, patient messages, and staff-verified pre-visit data only; suggestions require approval."
+  },
+  {
+    "module_code": "M03",
+    "module": "AURA Readiness Graph: Visit Readiness Graph and Shared Encounter State",
+    "canonical_entities": [
+      "VisitGraph",
+      "ReadinessScore",
+      "ReadinessDomain",
+      "BlockingIssue",
+      "SourceLink",
+      "ConfidenceScore",
+      "DecisionNeeded"
+    ],
+    "fhir_resources": [
+      "Patient",
+      "Appointment",
+      "Encounter",
+      "Task",
+      "Observation",
+      "DocumentReference",
+      "CommunicationRequest",
+      "Condition",
+      "MedicationRequest",
+      "MedicationStatement",
+      "CarePlan",
+      "Goal",
+      "Consent",
+      "Location",
+      "Coverage",
+      "CoverageEligibilityRequest"
+    ],
+    "hl7_v2": [],
+    "x12": [],
+    "version": "6.1",
+    "production_baseline": "FHIR R4 + US Core + SMART App Launch; use Da Vinci/payer IGs where supported. Do not target build.fhir.org CI artifacts for production.",
+    "stable_reference_examples": {
+      "SMART App Launch": "https://hl7.org/fhir/smart-app-launch/",
+      "FHIR R4 Appointment": "https://hl7.org/fhir/R4/appointment.html",
+      "FHIR R4 Encounter": "https://hl7.org/fhir/R4/encounter.html",
+      "FHIR R4 Task": "https://hl7.org/fhir/R4/task.html",
+      "FHIR R4 CoverageEligibilityRequest": "https://hl7.org/fhir/R4/coverageeligibilityrequest.html"
+    },
+    "writeback_boundary": "Write back tasks, statuses, structured intake, forms, handoff summaries, patient messages, and staff-verified pre-visit data only; suggestions require approval."
+  },
+  {
+    "module_code": "M04",
+    "module": "AURA Work: Event Fabric, Workflow Engine, Task Orchestration, and Work Queues",
+    "canonical_entities": [
+      "WorkflowDefinition",
+      "WorkflowRun",
+      "Task",
+      "Queue",
+      "SlaPolicy",
+      "EscalationRule",
+      "TaskAssignment",
+      "TaskOutcome"
+    ],
+    "fhir_resources": [
+      "Patient",
+      "Appointment",
+      "Encounter",
+      "Task",
+      "Observation",
+      "DocumentReference"
+    ],
+    "hl7_v2": [],
+    "x12": [],
+    "version": "6.1",
+    "production_baseline": "FHIR R4 + US Core + SMART App Launch; use Da Vinci/payer IGs where supported. Do not target build.fhir.org CI artifacts for production.",
+    "stable_reference_examples": {
+      "SMART App Launch": "https://hl7.org/fhir/smart-app-launch/",
+      "FHIR R4 Appointment": "https://hl7.org/fhir/R4/appointment.html",
+      "FHIR R4 Encounter": "https://hl7.org/fhir/R4/encounter.html",
+      "FHIR R4 Task": "https://hl7.org/fhir/R4/task.html",
+      "FHIR R4 CoverageEligibilityRequest": "https://hl7.org/fhir/R4/coverageeligibilityrequest.html"
+    },
+    "writeback_boundary": "Write back tasks, statuses, structured intake, forms, handoff summaries, patient messages, and staff-verified pre-visit data only; suggestions require approval."
+  },
+  {
+    "module_code": "M05",
+    "module": "AURA Panel: Panel Intelligence and Proactive Outreach Engine",
+    "canonical_entities": [
+      "PanelPatient",
+      "RiskTier",
+      "OutreachCampaign",
+      "OutreachAttempt",
+      "RecallReason",
+      "Barrier",
+      "CampaignOutcome"
+    ],
+    "fhir_resources": [
+      "Patient",
+      "Appointment",
+      "Encounter",
+      "Task",
+      "Observation",
+      "DocumentReference"
+    ],
+    "hl7_v2": [],
+    "x12": [],
+    "version": "6.1",
+    "production_baseline": "FHIR R4 + US Core + SMART App Launch; use Da Vinci/payer IGs where supported. Do not target build.fhir.org CI artifacts for production.",
+    "stable_reference_examples": {
+      "SMART App Launch": "https://hl7.org/fhir/smart-app-launch/",
+      "FHIR R4 Appointment": "https://hl7.org/fhir/R4/appointment.html",
+      "FHIR R4 Encounter": "https://hl7.org/fhir/R4/encounter.html",
+      "FHIR R4 Task": "https://hl7.org/fhir/R4/task.html",
+      "FHIR R4 CoverageEligibilityRequest": "https://hl7.org/fhir/R4/coverageeligibilityrequest.html"
+    },
+    "writeback_boundary": "Write back tasks, statuses, structured intake, forms, handoff summaries, patient messages, and staff-verified pre-visit data only; suggestions require approval."
+  },
+  {
+    "module_code": "M06",
+    "module": "AURA Access: Scheduling, Access, Visit-Type Optimization, and Capacity Design",
+    "canonical_entities": [
+      "ScheduleTemplate",
+      "AppointmentRequest",
+      "VisitTypeDecision",
+      "Slot",
+      "CapacityBlock",
+      "ContinuityRule",
+      "ScheduleRisk"
+    ],
+    "fhir_resources": [
+      "Patient",
+      "Appointment",
+      "Encounter",
+      "Task",
+      "Observation",
+      "DocumentReference"
+    ],
+    "hl7_v2": [],
+    "x12": [],
+    "version": "6.1",
+    "production_baseline": "FHIR R4 + US Core + SMART App Launch; use Da Vinci/payer IGs where supported. Do not target build.fhir.org CI artifacts for production.",
+    "stable_reference_examples": {
+      "SMART App Launch": "https://hl7.org/fhir/smart-app-launch/",
+      "FHIR R4 Appointment": "https://hl7.org/fhir/R4/appointment.html",
+      "FHIR R4 Encounter": "https://hl7.org/fhir/R4/encounter.html",
+      "FHIR R4 Task": "https://hl7.org/fhir/R4/task.html",
+      "FHIR R4 CoverageEligibilityRequest": "https://hl7.org/fhir/R4/coverageeligibilityrequest.html"
+    },
+    "writeback_boundary": "Write back tasks, statuses, structured intake, forms, handoff summaries, patient messages, and staff-verified pre-visit data only; suggestions require approval."
+  },
+  {
+    "module_code": "M07",
+    "module": "AURA PreVisit: Pre-Visit OS, Chart Scrub, Readiness Lock, and Huddle Engine",
+    "canonical_entities": [
+      "PreVisitPlan",
+      "ChartScrub",
+      "HuddleItem",
+      "ReadinessLock",
+      "HandoffPacket",
+      "VisitPrepTask",
+      "PreVisitDefect"
+    ],
+    "fhir_resources": [
+      "Patient",
+      "Appointment",
+      "Encounter",
+      "Task",
+      "Observation",
+      "DocumentReference",
+      "CommunicationRequest",
+      "Condition",
+      "MedicationRequest",
+      "MedicationStatement",
+      "CarePlan",
+      "Goal",
+      "Consent",
+      "Location",
+      "Coverage",
+      "CoverageEligibilityRequest"
+    ],
+    "hl7_v2": [],
+    "x12": [],
+    "version": "6.1",
+    "production_baseline": "FHIR R4 + US Core + SMART App Launch; use Da Vinci/payer IGs where supported. Do not target build.fhir.org CI artifacts for production.",
+    "stable_reference_examples": {
+      "SMART App Launch": "https://hl7.org/fhir/smart-app-launch/",
+      "FHIR R4 Appointment": "https://hl7.org/fhir/R4/appointment.html",
+      "FHIR R4 Encounter": "https://hl7.org/fhir/R4/encounter.html",
+      "FHIR R4 Task": "https://hl7.org/fhir/R4/task.html",
+      "FHIR R4 CoverageEligibilityRequest": "https://hl7.org/fhir/R4/coverageeligibilityrequest.html"
+    },
+    "writeback_boundary": "Write back tasks, statuses, structured intake, forms, handoff summaries, patient messages, and staff-verified pre-visit data only; suggestions require approval."
+  },
+  {
+    "module_code": "M08",
+    "module": "AURA FrontDesk: Registration, Patient Identity, Consent, and Front Desk Readiness",
+    "canonical_entities": [
+      "RegistrationPacket",
+      "IdentityVerification",
+      "DemographicUpdate",
+      "ConsentStatus",
+      "CheckInEvent",
+      "FrontDeskException"
+    ],
+    "fhir_resources": [
+      "Patient",
+      "Appointment",
+      "Encounter",
+      "Task",
+      "Observation",
+      "DocumentReference"
+    ],
+    "hl7_v2": [],
+    "x12": [],
+    "version": "6.1",
+    "production_baseline": "FHIR R4 + US Core + SMART App Launch; use Da Vinci/payer IGs where supported. Do not target build.fhir.org CI artifacts for production.",
+    "stable_reference_examples": {
+      "SMART App Launch": "https://hl7.org/fhir/smart-app-launch/",
+      "FHIR R4 Appointment": "https://hl7.org/fhir/R4/appointment.html",
+      "FHIR R4 Encounter": "https://hl7.org/fhir/R4/encounter.html",
+      "FHIR R4 Task": "https://hl7.org/fhir/R4/task.html",
+      "FHIR R4 CoverageEligibilityRequest": "https://hl7.org/fhir/R4/coverageeligibilityrequest.html"
+    },
+    "writeback_boundary": "Write back tasks, statuses, structured intake, forms, handoff summaries, patient messages, and staff-verified pre-visit data only; suggestions require approval."
+  },
+  {
+    "module_code": "M09",
+    "module": "AURA Records: Records, HIE, ADT, Diagnostics, and External Data Retrieval",
+    "canonical_entities": [
+      "ExternalRecordRequest",
+      "DocumentReferenceIndex",
+      "AdtEvent",
+      "DiagnosticResult",
+      "MissingRecordTask",
+      "SourceSummary"
+    ],
+    "fhir_resources": [
+      "Patient",
+      "Appointment",
+      "Encounter",
+      "Task",
+      "Observation",
+      "DocumentReference"
+    ],
+    "hl7_v2": [
+      "ADT",
+      "SIU",
+      "ORU"
+    ],
+    "x12": [],
+    "version": "6.1",
+    "production_baseline": "FHIR R4 + US Core + SMART App Launch; use Da Vinci/payer IGs where supported. Do not target build.fhir.org CI artifacts for production.",
+    "stable_reference_examples": {
+      "SMART App Launch": "https://hl7.org/fhir/smart-app-launch/",
+      "FHIR R4 Appointment": "https://hl7.org/fhir/R4/appointment.html",
+      "FHIR R4 Encounter": "https://hl7.org/fhir/R4/encounter.html",
+      "FHIR R4 Task": "https://hl7.org/fhir/R4/task.html",
+      "FHIR R4 CoverageEligibilityRequest": "https://hl7.org/fhir/R4/coverageeligibilityrequest.html"
+    },
+    "writeback_boundary": "Write back tasks, statuses, structured intake, forms, handoff summaries, patient messages, and staff-verified pre-visit data only; suggestions require approval."
+  },
+  {
+    "module_code": "M10",
+    "module": "AURA Medication Sentinel: Medication and Pharmacy Intelligence",
+    "canonical_entities": [
+      "MedicationProfile",
+      "MedicationSource",
+      "MedDiscrepancy",
+      "FillHistory",
+      "AdherenceSignal",
+      "FormularyCheck",
+      "PharmacyTask"
+    ],
+    "fhir_resources": [
+      "Patient",
+      "Appointment",
+      "Encounter",
+      "Task",
+      "Observation",
+      "DocumentReference"
+    ],
+    "hl7_v2": [],
+    "x12": [],
+    "version": "6.1",
+    "production_baseline": "FHIR R4 + US Core + SMART App Launch; use Da Vinci/payer IGs where supported. Do not target build.fhir.org CI artifacts for production.",
+    "stable_reference_examples": {
+      "SMART App Launch": "https://hl7.org/fhir/smart-app-launch/",
+      "FHIR R4 Appointment": "https://hl7.org/fhir/R4/appointment.html",
+      "FHIR R4 Encounter": "https://hl7.org/fhir/R4/encounter.html",
+      "FHIR R4 Task": "https://hl7.org/fhir/R4/task.html",
+      "FHIR R4 CoverageEligibilityRequest": "https://hl7.org/fhir/R4/coverageeligibilityrequest.html"
+    },
+    "writeback_boundary": "Write back tasks, statuses, structured intake, forms, handoff summaries, patient messages, and staff-verified pre-visit data only; suggestions require approval."
+  },
+  {
+    "module_code": "M11",
+    "module": "AURA RevCycle: Eligibility, Estimates, Payments, Notices, and Financial Experience",
+    "canonical_entities": [
+      "EligibilityCheck",
+      "BenefitSnapshot",
+      "Estimate",
+      "GoodFaithEstimate",
+      "PaymentIntent",
+      "FinancialAssistanceScreen",
+      "RcmException"
+    ],
+    "fhir_resources": [
+      "Patient",
+      "Appointment",
+      "Encounter",
+      "Task",
+      "Observation",
+      "DocumentReference"
+    ],
+    "hl7_v2": [],
+    "x12": [
+      "270/271",
+      "278"
+    ],
+    "version": "6.1",
+    "production_baseline": "FHIR R4 + US Core + SMART App Launch; use Da Vinci/payer IGs where supported. Do not target build.fhir.org CI artifacts for production.",
+    "stable_reference_examples": {
+      "SMART App Launch": "https://hl7.org/fhir/smart-app-launch/",
+      "FHIR R4 Appointment": "https://hl7.org/fhir/R4/appointment.html",
+      "FHIR R4 Encounter": "https://hl7.org/fhir/R4/encounter.html",
+      "FHIR R4 Task": "https://hl7.org/fhir/R4/task.html",
+      "FHIR R4 CoverageEligibilityRequest": "https://hl7.org/fhir/R4/coverageeligibilityrequest.html"
+    },
+    "writeback_boundary": "Write back tasks, statuses, structured intake, forms, handoff summaries, patient messages, and staff-verified pre-visit data only; suggestions require approval."
+  },
+  {
+    "module_code": "M12",
+    "module": "AURA Auth: Payer Rules, Referrals, Prior Authorization, Medical Necessity, and Denial Prevention",
+    "canonical_entities": [
+      "PayerRule",
+      "AuthorizationRequest",
+      "ReferralRequest",
+      "MedicalNecessityCheck",
+      "PayerDecision",
+      "Appeal",
+      "DenialRootCause"
+    ],
+    "fhir_resources": [
+      "Patient",
+      "Appointment",
+      "Encounter",
+      "Task",
+      "Observation",
+      "DocumentReference"
+    ],
+    "hl7_v2": [],
+    "x12": [
+      "270/271",
+      "278"
+    ],
+    "version": "6.1",
+    "production_baseline": "FHIR R4 + US Core + SMART App Launch; use Da Vinci/payer IGs where supported. Do not target build.fhir.org CI artifacts for production.",
+    "stable_reference_examples": {
+      "SMART App Launch": "https://hl7.org/fhir/smart-app-launch/",
+      "FHIR R4 Appointment": "https://hl7.org/fhir/R4/appointment.html",
+      "FHIR R4 Encounter": "https://hl7.org/fhir/R4/encounter.html",
+      "FHIR R4 Task": "https://hl7.org/fhir/R4/task.html",
+      "FHIR R4 CoverageEligibilityRequest": "https://hl7.org/fhir/R4/coverageeligibilityrequest.html"
+    },
+    "writeback_boundary": "Write back tasks, statuses, structured intake, forms, handoff summaries, patient messages, and staff-verified pre-visit data only; suggestions require approval."
+  },
+  {
+    "module_code": "M13",
+    "module": "AURA QualityGuard: Measure Logic, Care Gaps, Outcomes, and Structured Reporting",
+    "canonical_entities": [
+      "Measure",
+      "MeasureVersion",
+      "CareGap",
+      "GapClassification",
+      "QualityAction",
+      "ExclusionEvidence",
+      "OutcomeMetric"
+    ],
+    "fhir_resources": [
+      "Patient",
+      "Appointment",
+      "Encounter",
+      "Task",
+      "Observation",
+      "DocumentReference"
+    ],
+    "hl7_v2": [],
+    "x12": [],
+    "version": "6.1",
+    "production_baseline": "FHIR R4 + US Core + SMART App Launch; use Da Vinci/payer IGs where supported. Do not target build.fhir.org CI artifacts for production.",
+    "stable_reference_examples": {
+      "SMART App Launch": "https://hl7.org/fhir/smart-app-launch/",
+      "FHIR R4 Appointment": "https://hl7.org/fhir/R4/appointment.html",
+      "FHIR R4 Encounter": "https://hl7.org/fhir/R4/encounter.html",
+      "FHIR R4 Task": "https://hl7.org/fhir/R4/task.html",
+      "FHIR R4 CoverageEligibilityRequest": "https://hl7.org/fhir/R4/coverageeligibilityrequest.html"
+    },
+    "writeback_boundary": "Write back tasks, statuses, structured intake, forms, handoff summaries, patient messages, and staff-verified pre-visit data only; suggestions require approval."
+  },
+  {
+    "module_code": "M14",
+    "module": "AURA InfectionShield: Outpatient Infection Control, Room Safety, PPE, Cleaning, and Exposure Tools",
+    "canonical_entities": [
+      "InfectionScreen",
+      "PrecautionLevel",
+      "RoomCleanState",
+      "CleaningTask",
+      "PpeRequirement",
+      "EquipmentCleanState",
+      "ExposureWindow"
+    ],
+    "fhir_resources": [
+      "Patient",
+      "Appointment",
+      "Encounter",
+      "Task",
+      "Observation",
+      "DocumentReference"
+    ],
+    "hl7_v2": [],
+    "x12": [],
+    "version": "6.1",
+    "production_baseline": "FHIR R4 + US Core + SMART App Launch; use Da Vinci/payer IGs where supported. Do not target build.fhir.org CI artifacts for production.",
+    "stable_reference_examples": {
+      "SMART App Launch": "https://hl7.org/fhir/smart-app-launch/",
+      "FHIR R4 Appointment": "https://hl7.org/fhir/R4/appointment.html",
+      "FHIR R4 Encounter": "https://hl7.org/fhir/R4/encounter.html",
+      "FHIR R4 Task": "https://hl7.org/fhir/R4/task.html",
+      "FHIR R4 CoverageEligibilityRequest": "https://hl7.org/fhir/R4/coverageeligibilityrequest.html"
+    },
+    "writeback_boundary": "Write back tasks, statuses, structured intake, forms, handoff summaries, patient messages, and staff-verified pre-visit data only; suggestions require approval."
+  },
+  {
+    "module_code": "M15",
+    "module": "AURA CareOps: Care Management Opportunity Engine for TCM, CCM, APCM, PCM, RPM/RTM, BHI/CoCM, CHI/PIN",
+    "canonical_entities": [
+      "CareProgramCandidate",
+      "CareProgramEnrollment",
+      "ConsentRecord",
+      "CarePlan",
+      "CareManagementActivity",
+      "MonthlyServicePeriod",
+      "DuplicateBillingRisk"
+    ],
+    "fhir_resources": [
+      "Patient",
+      "Appointment",
+      "Encounter",
+      "Task",
+      "Observation",
+      "DocumentReference"
+    ],
+    "hl7_v2": [],
+    "x12": [],
+    "version": "6.1",
+    "production_baseline": "FHIR R4 + US Core + SMART App Launch; use Da Vinci/payer IGs where supported. Do not target build.fhir.org CI artifacts for production.",
+    "stable_reference_examples": {
+      "SMART App Launch": "https://hl7.org/fhir/smart-app-launch/",
+      "FHIR R4 Appointment": "https://hl7.org/fhir/R4/appointment.html",
+      "FHIR R4 Encounter": "https://hl7.org/fhir/R4/encounter.html",
+      "FHIR R4 Task": "https://hl7.org/fhir/R4/task.html",
+      "FHIR R4 CoverageEligibilityRequest": "https://hl7.org/fhir/R4/coverageeligibilityrequest.html"
+    },
+    "writeback_boundary": "Write back tasks, statuses, structured intake, forms, handoff summaries, patient messages, and staff-verified pre-visit data only; suggestions require approval."
+  },
+  {
+    "module_code": "M16",
+    "module": "AURA Rooming: Rooming, Advanced Intake, Telehealth Pre-Rooming, and Final NP Handoff",
+    "canonical_entities": [
+      "RoomingSession",
+      "VitalSet",
+      "ScreeningResult",
+      "StandingOrderAction",
+      "TelehealthPreRooming",
+      "NpHandoff"
+    ],
+    "fhir_resources": [
+      "Patient",
+      "Appointment",
+      "Encounter",
+      "Task",
+      "Observation",
+      "DocumentReference",
+      "CommunicationRequest",
+      "Condition",
+      "MedicationRequest",
+      "MedicationStatement",
+      "CarePlan",
+      "Goal",
+      "Consent",
+      "Location",
+      "Coverage",
+      "CoverageEligibilityRequest"
+    ],
+    "hl7_v2": [],
+    "x12": [],
+    "version": "6.1",
+    "production_baseline": "FHIR R4 + US Core + SMART App Launch; use Da Vinci/payer IGs where supported. Do not target build.fhir.org CI artifacts for production.",
+    "stable_reference_examples": {
+      "SMART App Launch": "https://hl7.org/fhir/smart-app-launch/",
+      "FHIR R4 Appointment": "https://hl7.org/fhir/R4/appointment.html",
+      "FHIR R4 Encounter": "https://hl7.org/fhir/R4/encounter.html",
+      "FHIR R4 Task": "https://hl7.org/fhir/R4/task.html",
+      "FHIR R4 CoverageEligibilityRequest": "https://hl7.org/fhir/R4/coverageeligibilityrequest.html"
+    },
+    "writeback_boundary": "Write back tasks, statuses, structured intake, forms, handoff summaries, patient messages, and staff-verified pre-visit data only; suggestions require approval."
+  },
+  {
+    "module_code": "M17",
+    "module": "AURA NP Cockpit: NP Decision Cockpit and Encounter Support",
+    "canonical_entities": [
+      "NpDecisionView",
+      "EncounterSupportPrompt",
+      "SupervisionPolicy",
+      "ChartReviewCase",
+      "MedicalDirectorReview",
+      "DecisionTrace"
+    ],
+    "fhir_resources": [
+      "Patient",
+      "Appointment",
+      "Encounter",
+      "Task",
+      "Observation",
+      "DocumentReference",
+      "CommunicationRequest",
+      "Condition",
+      "MedicationRequest",
+      "MedicationStatement",
+      "CarePlan",
+      "Goal",
+      "Consent",
+      "Location",
+      "Coverage",
+      "CoverageEligibilityRequest"
+    ],
+    "hl7_v2": [],
+    "x12": [],
+    "version": "6.1",
+    "production_baseline": "FHIR R4 + US Core + SMART App Launch; use Da Vinci/payer IGs where supported. Do not target build.fhir.org CI artifacts for production.",
+    "stable_reference_examples": {
+      "SMART App Launch": "https://hl7.org/fhir/smart-app-launch/",
+      "FHIR R4 Appointment": "https://hl7.org/fhir/R4/appointment.html",
+      "FHIR R4 Encounter": "https://hl7.org/fhir/R4/encounter.html",
+      "FHIR R4 Task": "https://hl7.org/fhir/R4/task.html",
+      "FHIR R4 CoverageEligibilityRequest": "https://hl7.org/fhir/R4/coverageeligibilityrequest.html"
+    },
+    "writeback_boundary": "Write back tasks, statuses, structured intake, forms, handoff summaries, patient messages, and staff-verified pre-visit data only; suggestions require approval."
+  },
+  {
+    "module_code": "M18",
+    "module": "AURA Patient Concierge: Patient Engagement Platform",
+    "canonical_entities": [
+      "EngagementPreference",
+      "MessageThread",
+      "FormSession",
+      "PatientInstruction",
+      "WaitUpdate",
+      "DigitalAccessBarrier"
+    ],
+    "fhir_resources": [
+      "Patient",
+      "Appointment",
+      "Encounter",
+      "Task",
+      "Observation",
+      "DocumentReference"
+    ],
+    "hl7_v2": [],
+    "x12": [],
+    "version": "6.1",
+    "production_baseline": "FHIR R4 + US Core + SMART App Launch; use Da Vinci/payer IGs where supported. Do not target build.fhir.org CI artifacts for production.",
+    "stable_reference_examples": {
+      "SMART App Launch": "https://hl7.org/fhir/smart-app-launch/",
+      "FHIR R4 Appointment": "https://hl7.org/fhir/R4/appointment.html",
+      "FHIR R4 Encounter": "https://hl7.org/fhir/R4/encounter.html",
+      "FHIR R4 Task": "https://hl7.org/fhir/R4/task.html",
+      "FHIR R4 CoverageEligibilityRequest": "https://hl7.org/fhir/R4/coverageeligibilityrequest.html"
+    },
+    "writeback_boundary": "Write back tasks, statuses, structured intake, forms, handoff summaries, patient messages, and staff-verified pre-visit data only; suggestions require approval."
+  },
+  {
+    "module_code": "M19",
+    "module": "AURA Command Center: Flow Command Center, Dynamic Rooming, Staffing, and Capacity Optimizer",
+    "canonical_entities": [
+      "FlowSnapshot",
+      "DelayPrediction",
+      "OptimizationRecommendation",
+      "Intervention",
+      "StaffLoad",
+      "CapacitySimulation"
+    ],
+    "fhir_resources": [
+      "Patient",
+      "Appointment",
+      "Encounter",
+      "Task",
+      "Observation",
+      "DocumentReference"
+    ],
+    "hl7_v2": [],
+    "x12": [],
+    "version": "6.1",
+    "production_baseline": "FHIR R4 + US Core + SMART App Launch; use Da Vinci/payer IGs where supported. Do not target build.fhir.org CI artifacts for production.",
+    "stable_reference_examples": {
+      "SMART App Launch": "https://hl7.org/fhir/smart-app-launch/",
+      "FHIR R4 Appointment": "https://hl7.org/fhir/R4/appointment.html",
+      "FHIR R4 Encounter": "https://hl7.org/fhir/R4/encounter.html",
+      "FHIR R4 Task": "https://hl7.org/fhir/R4/task.html",
+      "FHIR R4 CoverageEligibilityRequest": "https://hl7.org/fhir/R4/coverageeligibilityrequest.html"
+    },
+    "writeback_boundary": "Write back tasks, statuses, structured intake, forms, handoff summaries, patient messages, and staff-verified pre-visit data only; suggestions require approval."
+  },
+  {
+    "module_code": "M20",
+    "module": "AURA AssetOps: Rooms, Environmental Services, Equipment, Supplies, and Asset Command",
+    "canonical_entities": [
+      "Room",
+      "RoomCapability",
+      "Asset",
+      "AssetAssignment",
+      "SupplyItem",
+      "InventoryLevel",
+      "MaintenanceTask",
+      "EquipmentUseEvent"
+    ],
+    "fhir_resources": [
+      "Patient",
+      "Appointment",
+      "Encounter",
+      "Task",
+      "Observation",
+      "DocumentReference"
+    ],
+    "hl7_v2": [],
+    "x12": [],
+    "version": "6.1",
+    "production_baseline": "FHIR R4 + US Core + SMART App Launch; use Da Vinci/payer IGs where supported. Do not target build.fhir.org CI artifacts for production.",
+    "stable_reference_examples": {
+      "SMART App Launch": "https://hl7.org/fhir/smart-app-launch/",
+      "FHIR R4 Appointment": "https://hl7.org/fhir/R4/appointment.html",
+      "FHIR R4 Encounter": "https://hl7.org/fhir/R4/encounter.html",
+      "FHIR R4 Task": "https://hl7.org/fhir/R4/task.html",
+      "FHIR R4 CoverageEligibilityRequest": "https://hl7.org/fhir/R4/coverageeligibilityrequest.html"
+    },
+    "writeback_boundary": "Write back tasks, statuses, structured intake, forms, handoff summaries, patient messages, and staff-verified pre-visit data only; suggestions require approval."
+  },
+  {
+    "module_code": "M21",
+    "module": "AURA Charge Integrity: Claim Readiness, Coding Support, Charge Capture, and Denial Learning",
+    "canonical_entities": [
+      "ChargeCandidate",
+      "ClaimReadinessScore",
+      "DocumentationHold",
+      "ModifierPrompt",
+      "CodingReview",
+      "DenialCase",
+      "DenialFix"
+    ],
+    "fhir_resources": [
+      "Patient",
+      "Appointment",
+      "Encounter",
+      "Task",
+      "Observation",
+      "DocumentReference"
+    ],
+    "hl7_v2": [],
+    "x12": [],
+    "version": "6.1",
+    "production_baseline": "FHIR R4 + US Core + SMART App Launch; use Da Vinci/payer IGs where supported. Do not target build.fhir.org CI artifacts for production.",
+    "stable_reference_examples": {
+      "SMART App Launch": "https://hl7.org/fhir/smart-app-launch/",
+      "FHIR R4 Appointment": "https://hl7.org/fhir/R4/appointment.html",
+      "FHIR R4 Encounter": "https://hl7.org/fhir/R4/encounter.html",
+      "FHIR R4 Task": "https://hl7.org/fhir/R4/task.html",
+      "FHIR R4 CoverageEligibilityRequest": "https://hl7.org/fhir/R4/coverageeligibilityrequest.html"
+    },
+    "writeback_boundary": "Write back tasks, statuses, structured intake, forms, handoff summaries, patient messages, and staff-verified pre-visit data only; suggestions require approval."
+  },
+  {
+    "module_code": "M22",
+    "module": "AURA Intelligence: Analytics, Outcomes, Revenue, Quality, Equity, and Executive Intelligence",
+    "canonical_entities": [
+      "MetricDefinition",
+      "MetricValue",
+      "Dashboard",
+      "Cohort",
+      "Benchmark",
+      "EquityStratifier",
+      "Insight"
+    ],
+    "fhir_resources": [
+      "Patient",
+      "Appointment",
+      "Encounter",
+      "Task",
+      "Observation",
+      "DocumentReference"
+    ],
+    "hl7_v2": [],
+    "x12": [],
+    "version": "6.1",
+    "production_baseline": "FHIR R4 + US Core + SMART App Launch; use Da Vinci/payer IGs where supported. Do not target build.fhir.org CI artifacts for production.",
+    "stable_reference_examples": {
+      "SMART App Launch": "https://hl7.org/fhir/smart-app-launch/",
+      "FHIR R4 Appointment": "https://hl7.org/fhir/R4/appointment.html",
+      "FHIR R4 Encounter": "https://hl7.org/fhir/R4/encounter.html",
+      "FHIR R4 Task": "https://hl7.org/fhir/R4/task.html",
+      "FHIR R4 CoverageEligibilityRequest": "https://hl7.org/fhir/R4/coverageeligibilityrequest.html"
+    },
+    "writeback_boundary": "Write back tasks, statuses, structured intake, forms, handoff summaries, patient messages, and staff-verified pre-visit data only; suggestions require approval."
+  },
+  {
+    "module_code": "M23",
+    "module": "AURA Copilot: AI Agent Runtime, Copilots, RAG, Prompt Registry, and Human-in-the-Loop Automation",
+    "canonical_entities": [
+      "AiAgent",
+      "PromptTemplate",
+      "RagCorpus",
+      "ToolCall",
+      "AiOutput",
+      "HumanReview",
+      "ModelEvaluation",
+      "AiAuditLog"
+    ],
+    "fhir_resources": [
+      "Patient",
+      "Appointment",
+      "Encounter",
+      "Task",
+      "Observation",
+      "DocumentReference"
+    ],
+    "hl7_v2": [],
+    "x12": [],
+    "version": "6.1",
+    "production_baseline": "FHIR R4 + US Core + SMART App Launch; use Da Vinci/payer IGs where supported. Do not target build.fhir.org CI artifacts for production.",
+    "stable_reference_examples": {
+      "SMART App Launch": "https://hl7.org/fhir/smart-app-launch/",
+      "FHIR R4 Appointment": "https://hl7.org/fhir/R4/appointment.html",
+      "FHIR R4 Encounter": "https://hl7.org/fhir/R4/encounter.html",
+      "FHIR R4 Task": "https://hl7.org/fhir/R4/task.html",
+      "FHIR R4 CoverageEligibilityRequest": "https://hl7.org/fhir/R4/coverageeligibilityrequest.html"
+    },
+    "writeback_boundary": "Write back tasks, statuses, structured intake, forms, handoff summaries, patient messages, and staff-verified pre-visit data only; suggestions require approval."
+  },
+  {
+    "module_code": "M24",
+    "module": "AURA Govern: AI Safety, Model Governance, Regulatory Boundary, and Compliance Evidence",
+    "canonical_entities": [
+      "ModelCard",
+      "AiRiskAssessment",
+      "GovernanceReview",
+      "ComplianceEvidencePack",
+      "RegulatoryBoundary",
+      "SafetyIncident"
+    ],
+    "fhir_resources": [
+      "Patient",
+      "Appointment",
+      "Encounter",
+      "Task",
+      "Observation",
+      "DocumentReference"
+    ],
+    "hl7_v2": [],
+    "x12": [],
+    "version": "6.1",
+    "production_baseline": "FHIR R4 + US Core + SMART App Launch; use Da Vinci/payer IGs where supported. Do not target build.fhir.org CI artifacts for production.",
+    "stable_reference_examples": {
+      "SMART App Launch": "https://hl7.org/fhir/smart-app-launch/",
+      "FHIR R4 Appointment": "https://hl7.org/fhir/R4/appointment.html",
+      "FHIR R4 Encounter": "https://hl7.org/fhir/R4/encounter.html",
+      "FHIR R4 Task": "https://hl7.org/fhir/R4/task.html",
+      "FHIR R4 CoverageEligibilityRequest": "https://hl7.org/fhir/R4/coverageeligibilityrequest.html"
+    },
+    "writeback_boundary": "Write back tasks, statuses, structured intake, forms, handoff summaries, patient messages, and staff-verified pre-visit data only; suggestions require approval."
+  },
+  {
+    "module_code": "M25",
+    "module": "AURA Integrate: FHIR/SMART, HL7 v2, X12, Payer APIs, RTLS, Messaging, Devices, and Registries",
+    "canonical_entities": [
+      "IntegrationConnection",
+      "Adapter",
+      "MappingProfile",
+      "SyncJob",
+      "WebhookSubscription",
+      "DeadLetterEvent",
+      "IntegrationError"
+    ],
+    "fhir_resources": [
+      "Patient",
+      "Appointment",
+      "Encounter",
+      "Task",
+      "Observation",
+      "DocumentReference",
+      "CommunicationRequest",
+      "Condition",
+      "MedicationRequest",
+      "MedicationStatement",
+      "CarePlan",
+      "Goal",
+      "Consent",
+      "Location",
+      "Coverage",
+      "CoverageEligibilityRequest"
+    ],
+    "hl7_v2": [
+      "ADT",
+      "SIU",
+      "ORU"
+    ],
+    "x12": [
+      "270/271",
+      "278"
+    ],
+    "version": "6.1",
+    "production_baseline": "FHIR R4 + US Core + SMART App Launch; use Da Vinci/payer IGs where supported. Do not target build.fhir.org CI artifacts for production.",
+    "stable_reference_examples": {
+      "SMART App Launch": "https://hl7.org/fhir/smart-app-launch/",
+      "FHIR R4 Appointment": "https://hl7.org/fhir/R4/appointment.html",
+      "FHIR R4 Encounter": "https://hl7.org/fhir/R4/encounter.html",
+      "FHIR R4 Task": "https://hl7.org/fhir/R4/task.html",
+      "FHIR R4 CoverageEligibilityRequest": "https://hl7.org/fhir/R4/coverageeligibilityrequest.html"
+    },
+    "writeback_boundary": "Write back tasks, statuses, structured intake, forms, handoff summaries, patient messages, and staff-verified pre-visit data only; suggestions require approval."
+  },
+  {
+    "module_code": "M26",
+    "module": "AURA Data: Data Platform, Knowledge Graph, Warehouse, Search, and Retention",
+    "canonical_entities": [
+      "CanonicalEntity",
+      "GraphNode",
+      "GraphEdge",
+      "EventEnvelope",
+      "DataLineageRecord",
+      "RetentionPolicy",
+      "SearchIndexRecord"
+    ],
+    "fhir_resources": [
+      "Patient",
+      "Appointment",
+      "Encounter",
+      "Task",
+      "Observation",
+      "DocumentReference"
+    ],
+    "hl7_v2": [],
+    "x12": [],
+    "version": "6.1",
+    "production_baseline": "FHIR R4 + US Core + SMART App Launch; use Da Vinci/payer IGs where supported. Do not target build.fhir.org CI artifacts for production.",
+    "stable_reference_examples": {
+      "SMART App Launch": "https://hl7.org/fhir/smart-app-launch/",
+      "FHIR R4 Appointment": "https://hl7.org/fhir/R4/appointment.html",
+      "FHIR R4 Encounter": "https://hl7.org/fhir/R4/encounter.html",
+      "FHIR R4 Task": "https://hl7.org/fhir/R4/task.html",
+      "FHIR R4 CoverageEligibilityRequest": "https://hl7.org/fhir/R4/coverageeligibilityrequest.html"
+    },
+    "writeback_boundary": "Write back tasks, statuses, structured intake, forms, handoff summaries, patient messages, and staff-verified pre-visit data only; suggestions require approval."
+  },
+  {
+    "module_code": "M27",
+    "module": "AURA VirtualCare: Telehealth, Virtual Rooming, Remote Monitoring, and Hybrid Care Interface",
+    "canonical_entities": [
+      "TelehealthSession",
+      "VirtualRoomingChecklist",
+      "RemoteDevice",
+      "DeviceReading",
+      "RemoteAlert",
+      "HybridVisitConversion"
+    ],
+    "fhir_resources": [
+      "Patient",
+      "Appointment",
+      "Encounter",
+      "Task",
+      "Observation",
+      "DocumentReference"
+    ],
+    "hl7_v2": [],
+    "x12": [],
+    "version": "6.1",
+    "production_baseline": "FHIR R4 + US Core + SMART App Launch; use Da Vinci/payer IGs where supported. Do not target build.fhir.org CI artifacts for production.",
+    "stable_reference_examples": {
+      "SMART App Launch": "https://hl7.org/fhir/smart-app-launch/",
+      "FHIR R4 Appointment": "https://hl7.org/fhir/R4/appointment.html",
+      "FHIR R4 Encounter": "https://hl7.org/fhir/R4/encounter.html",
+      "FHIR R4 Task": "https://hl7.org/fhir/R4/task.html",
+      "FHIR R4 CoverageEligibilityRequest": "https://hl7.org/fhir/R4/coverageeligibilityrequest.html"
+    },
+    "writeback_boundary": "Write back tasks, statuses, structured intake, forms, handoff summaries, patient messages, and staff-verified pre-visit data only; suggestions require approval."
+  },
+  {
+    "module_code": "M28",
+    "module": "AURA Rules Studio: Payer, Quality, Standing Orders, Infection, Workflow, SLAs, and UI Configuration",
+    "canonical_entities": [
+      "RuleSet",
+      "Rule",
+      "RuleCondition",
+      "RuleAction",
+      "RuleSimulation",
+      "RuleDecisionTrace",
+      "ApprovalRecord"
+    ],
+    "fhir_resources": [
+      "Patient",
+      "Appointment",
+      "Encounter",
+      "Task",
+      "Observation",
+      "DocumentReference"
+    ],
+    "hl7_v2": [],
+    "x12": [],
+    "version": "6.1",
+    "production_baseline": "FHIR R4 + US Core + SMART App Launch; use Da Vinci/payer IGs where supported. Do not target build.fhir.org CI artifacts for production.",
+    "stable_reference_examples": {
+      "SMART App Launch": "https://hl7.org/fhir/smart-app-launch/",
+      "FHIR R4 Appointment": "https://hl7.org/fhir/R4/appointment.html",
+      "FHIR R4 Encounter": "https://hl7.org/fhir/R4/encounter.html",
+      "FHIR R4 Task": "https://hl7.org/fhir/R4/task.html",
+      "FHIR R4 CoverageEligibilityRequest": "https://hl7.org/fhir/R4/coverageeligibilityrequest.html"
+    },
+    "writeback_boundary": "Write back tasks, statuses, structured intake, forms, handoff summaries, patient messages, and staff-verified pre-visit data only; suggestions require approval."
+  },
+  {
+    "module_code": "M29",
+    "module": "AURA Excellence: Continuous Improvement, Defect Learning, Training, and Institutional Excellence Loop",
+    "canonical_entities": [
+      "Defect",
+      "RootCause",
+      "ImprovementAction",
+      "TrainingModule",
+      "Playbook",
+      "ReliabilityMetric",
+      "ReviewMeeting"
+    ],
+    "fhir_resources": [
+      "Patient",
+      "Appointment",
+      "Encounter",
+      "Task",
+      "Observation",
+      "DocumentReference"
+    ],
+    "hl7_v2": [],
+    "x12": [],
+    "version": "6.1",
+    "production_baseline": "FHIR R4 + US Core + SMART App Launch; use Da Vinci/payer IGs where supported. Do not target build.fhir.org CI artifacts for production.",
+    "stable_reference_examples": {
+      "SMART App Launch": "https://hl7.org/fhir/smart-app-launch/",
+      "FHIR R4 Appointment": "https://hl7.org/fhir/R4/appointment.html",
+      "FHIR R4 Encounter": "https://hl7.org/fhir/R4/encounter.html",
+      "FHIR R4 Task": "https://hl7.org/fhir/R4/task.html",
+      "FHIR R4 CoverageEligibilityRequest": "https://hl7.org/fhir/R4/coverageeligibilityrequest.html"
+    },
+    "writeback_boundary": "Write back tasks, statuses, structured intake, forms, handoff summaries, patient messages, and staff-verified pre-visit data only; suggestions require approval."
+  }
+]

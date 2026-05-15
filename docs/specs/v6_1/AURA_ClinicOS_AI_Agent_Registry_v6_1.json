@@ -1,0 +1,5402 @@
+[
+  {
+    "module_id": "M00",
+    "module_name": "AURA Admin Studio",
+    "agent_or_model": "configuration copilot",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M00",
+    "module_name": "AURA Admin Studio",
+    "agent_or_model": "implementation gap detector",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M00",
+    "module_name": "AURA Admin Studio",
+    "agent_or_model": "module dependency explainer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M00",
+    "module_name": "AURA Admin Studio",
+    "agent_or_model": "release impact summarizer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M01",
+    "module_name": "AURA Trust",
+    "agent_or_model": "access anomaly detector",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M01",
+    "module_name": "AURA Trust",
+    "agent_or_model": "privacy minimum-necessary explainer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M01",
+    "module_name": "AURA Trust",
+    "agent_or_model": "role recommendation assistant",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M01",
+    "module_name": "AURA Trust",
+    "agent_or_model": "supervision queue prioritizer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M02",
+    "module_name": "AURA Flow RTLS",
+    "agent_or_model": "location fusion model",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M02",
+    "module_name": "AURA Flow RTLS",
+    "agent_or_model": "dwell-state classifier",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M02",
+    "module_name": "AURA Flow RTLS",
+    "agent_or_model": "bottleneck detector",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M02",
+    "module_name": "AURA Flow RTLS",
+    "agent_or_model": "trajectory anomaly detector",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M02",
+    "module_name": "AURA Flow RTLS",
+    "agent_or_model": "equipment-search optimizer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M03",
+    "module_name": "AURA Visit Graph",
+    "agent_or_model": "graph reasoning assistant",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M03",
+    "module_name": "AURA Visit Graph",
+    "agent_or_model": "readiness score explainer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M03",
+    "module_name": "AURA Visit Graph",
+    "agent_or_model": "missing dependency predictor",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M03",
+    "module_name": "AURA Visit Graph",
+    "agent_or_model": "conflict resolver assistant",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M04",
+    "module_name": "AURA WorkOS",
+    "agent_or_model": "task priority model",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M04",
+    "module_name": "AURA WorkOS",
+    "agent_or_model": "queue load balancer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M04",
+    "module_name": "AURA WorkOS",
+    "agent_or_model": "escalation recommendation agent",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M04",
+    "module_name": "AURA WorkOS",
+    "agent_or_model": "workflow defect summarizer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M05",
+    "module_name": "AURA Panel Pathfinder",
+    "agent_or_model": "risk stratification model",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M05",
+    "module_name": "AURA Panel Pathfinder",
+    "agent_or_model": "outreach channel optimizer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M05",
+    "module_name": "AURA Panel Pathfinder",
+    "agent_or_model": "no-show risk model",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M05",
+    "module_name": "AURA Panel Pathfinder",
+    "agent_or_model": "campaign prioritization agent",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M05",
+    "module_name": "AURA Panel Pathfinder",
+    "agent_or_model": "barrier prediction model",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M06",
+    "module_name": "AURA Access",
+    "agent_or_model": "visit-type classifier",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M06",
+    "module_name": "AURA Access",
+    "agent_or_model": "duration predictor",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M06",
+    "module_name": "AURA Access",
+    "agent_or_model": "no-show/late-arrival predictor",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M06",
+    "module_name": "AURA Access",
+    "agent_or_model": "capacity optimizer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M06",
+    "module_name": "AURA Access",
+    "agent_or_model": "continuity recommendation model",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M07",
+    "module_name": "AURA PreVisit",
+    "agent_or_model": "chart scrub assistant",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M07",
+    "module_name": "AURA PreVisit",
+    "agent_or_model": "huddle copilot",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M07",
+    "module_name": "AURA PreVisit",
+    "agent_or_model": "handoff composer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M07",
+    "module_name": "AURA PreVisit",
+    "agent_or_model": "missing-record detector",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M07",
+    "module_name": "AURA PreVisit",
+    "agent_or_model": "pre-visit defect classifier",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M07",
+    "module_name": "AURA PreVisit",
+    "agent_or_model": "readiness score explainer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M08",
+    "module_name": "AURA FrontDesk",
+    "agent_or_model": "duplicate-chart risk model",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M08",
+    "module_name": "AURA FrontDesk",
+    "agent_or_model": "front-desk script assistant",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M08",
+    "module_name": "AURA FrontDesk",
+    "agent_or_model": "forms completion assistant",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M08",
+    "module_name": "AURA FrontDesk",
+    "agent_or_model": "demographic inconsistency detector",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M09",
+    "module_name": "AURA Records",
+    "agent_or_model": "document summarizer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M09",
+    "module_name": "AURA Records",
+    "agent_or_model": "missing record detector",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M09",
+    "module_name": "AURA Records",
+    "agent_or_model": "data conflict classifier",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M09",
+    "module_name": "AURA Records",
+    "agent_or_model": "pending result predictor",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M09",
+    "module_name": "AURA Records",
+    "agent_or_model": "source reliability scorer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M10",
+    "module_name": "AURA Medication Sentinel",
+    "agent_or_model": "medication discrepancy classifier",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M10",
+    "module_name": "AURA Medication Sentinel",
+    "agent_or_model": "adherence risk model",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M10",
+    "module_name": "AURA Medication Sentinel",
+    "agent_or_model": "cost barrier predictor",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M10",
+    "module_name": "AURA Medication Sentinel",
+    "agent_or_model": "renal dose flagger",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M10",
+    "module_name": "AURA Medication Sentinel",
+    "agent_or_model": "patient-friendly med explanation drafter",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M11",
+    "module_name": "AURA RevCycle",
+    "agent_or_model": "benefit summary explainer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M11",
+    "module_name": "AURA RevCycle",
+    "agent_or_model": "estimate variance predictor",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M11",
+    "module_name": "AURA RevCycle",
+    "agent_or_model": "noncoercive script assistant",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M11",
+    "module_name": "AURA RevCycle",
+    "agent_or_model": "financial assistance eligibility flagger",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M11",
+    "module_name": "AURA RevCycle",
+    "agent_or_model": "coverage ambiguity classifier",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M12",
+    "module_name": "AURA PayerOps",
+    "agent_or_model": "payer-policy RAG assistant",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M12",
+    "module_name": "AURA PayerOps",
+    "agent_or_model": "auth packet drafter",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M12",
+    "module_name": "AURA PayerOps",
+    "agent_or_model": "denial risk predictor",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M12",
+    "module_name": "AURA PayerOps",
+    "agent_or_model": "missing documentation detector",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M12",
+    "module_name": "AURA PayerOps",
+    "agent_or_model": "appeal summary drafter",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M13",
+    "module_name": "AURA QualityGuard",
+    "agent_or_model": "gap validation assistant",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M13",
+    "module_name": "AURA QualityGuard",
+    "agent_or_model": "measure evidence finder",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M13",
+    "module_name": "AURA QualityGuard",
+    "agent_or_model": "quality opportunity prioritizer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M13",
+    "module_name": "AURA QualityGuard",
+    "agent_or_model": "patient-friendly preventive explanation drafter",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M14",
+    "module_name": "AURA InfectionShield",
+    "agent_or_model": "infection routing assistant",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M14",
+    "module_name": "AURA InfectionShield",
+    "agent_or_model": "cleaning backlog predictor",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M14",
+    "module_name": "AURA InfectionShield",
+    "agent_or_model": "exposure window reconstructor",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M14",
+    "module_name": "AURA InfectionShield",
+    "agent_or_model": "PPE demand predictor",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M15",
+    "module_name": "AURA CareOps",
+    "agent_or_model": "care-program eligibility detector",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M15",
+    "module_name": "AURA CareOps",
+    "agent_or_model": "care-plan skeleton drafter",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M15",
+    "module_name": "AURA CareOps",
+    "agent_or_model": "monthly service risk monitor",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M15",
+    "module_name": "AURA CareOps",
+    "agent_or_model": "readmission risk model",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M15",
+    "module_name": "AURA CareOps",
+    "agent_or_model": "care goal summarizer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M16",
+    "module_name": "AURA Rooming",
+    "agent_or_model": "handoff composer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M16",
+    "module_name": "AURA Rooming",
+    "agent_or_model": "abnormal finding escalation assistant",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M16",
+    "module_name": "AURA Rooming",
+    "agent_or_model": "rooming completeness checker",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M16",
+    "module_name": "AURA Rooming",
+    "agent_or_model": "patient agenda summarizer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M17",
+    "module_name": "AURA NP Cockpit",
+    "agent_or_model": "encounter summarizer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M17",
+    "module_name": "AURA NP Cockpit",
+    "agent_or_model": "differential support limited to reviewable draft",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M17",
+    "module_name": "AURA NP Cockpit",
+    "agent_or_model": "documentation completeness assistant",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M17",
+    "module_name": "AURA NP Cockpit",
+    "agent_or_model": "supervision chart review summarizer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M18",
+    "module_name": "AURA Concierge",
+    "agent_or_model": "message drafting assistant",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M18",
+    "module_name": "AURA Concierge",
+    "agent_or_model": "literacy-level adapter",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M18",
+    "module_name": "AURA Concierge",
+    "agent_or_model": "language-aware prep assistant",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M18",
+    "module_name": "AURA Concierge",
+    "agent_or_model": "no-show mitigation assistant",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M18",
+    "module_name": "AURA Concierge",
+    "agent_or_model": "form completion helper",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M19",
+    "module_name": "AURA Command Center",
+    "agent_or_model": "bottleneck root-cause model",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M19",
+    "module_name": "AURA Command Center",
+    "agent_or_model": "schedule simulation engine",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M19",
+    "module_name": "AURA Command Center",
+    "agent_or_model": "staffing optimizer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M19",
+    "module_name": "AURA Command Center",
+    "agent_or_model": "wait-time predictor",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M19",
+    "module_name": "AURA Command Center",
+    "agent_or_model": "intervention recommender",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M20",
+    "module_name": "AURA Assets",
+    "agent_or_model": "equipment demand predictor",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M20",
+    "module_name": "AURA Assets",
+    "agent_or_model": "supply stockout predictor",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M20",
+    "module_name": "AURA Assets",
+    "agent_or_model": "room readiness optimizer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M20",
+    "module_name": "AURA Assets",
+    "agent_or_model": "maintenance anomaly detector",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M21",
+    "module_name": "AURA ClaimGuard",
+    "agent_or_model": "charge candidate generator",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M21",
+    "module_name": "AURA ClaimGuard",
+    "agent_or_model": "documentation sufficiency checker",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M21",
+    "module_name": "AURA ClaimGuard",
+    "agent_or_model": "denial risk model",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M21",
+    "module_name": "AURA ClaimGuard",
+    "agent_or_model": "risk evidence summarizer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M21",
+    "module_name": "AURA ClaimGuard",
+    "agent_or_model": "audit sample prioritizer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M22",
+    "module_name": "AURA Insights",
+    "agent_or_model": "insight narrator",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M22",
+    "module_name": "AURA Insights",
+    "agent_or_model": "causal hypothesis assistant",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M22",
+    "module_name": "AURA Insights",
+    "agent_or_model": "benchmark anomaly detector",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M22",
+    "module_name": "AURA Insights",
+    "agent_or_model": "equity signal detector",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M22",
+    "module_name": "AURA Insights",
+    "agent_or_model": "financial opportunity model",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M23",
+    "module_name": "AURA Copilot Runtime",
+    "agent_or_model": "all module-specific agents",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M23",
+    "module_name": "AURA Copilot Runtime",
+    "agent_or_model": "RAG orchestration",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M23",
+    "module_name": "AURA Copilot Runtime",
+    "agent_or_model": "tool-call planner",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M23",
+    "module_name": "AURA Copilot Runtime",
+    "agent_or_model": "drafting engine",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M23",
+    "module_name": "AURA Copilot Runtime",
+    "agent_or_model": "confidence/scoring layer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M24",
+    "module_name": "AURA AI Governance",
+    "agent_or_model": "governance report summarizer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M24",
+    "module_name": "AURA AI Governance",
+    "agent_or_model": "model drift analyzer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M24",
+    "module_name": "AURA AI Governance",
+    "agent_or_model": "bias signal detector",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M24",
+    "module_name": "AURA AI Governance",
+    "agent_or_model": "risk-control gap assistant",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M25",
+    "module_name": "AURA Integration Hub",
+    "agent_or_model": "interface error summarizer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M25",
+    "module_name": "AURA Integration Hub",
+    "agent_or_model": "mapping suggestion assistant",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M25",
+    "module_name": "AURA Integration Hub",
+    "agent_or_model": "data quality anomaly detector",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M25",
+    "module_name": "AURA Integration Hub",
+    "agent_or_model": "integration readiness checker",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M26",
+    "module_name": "AURA Data Cloud",
+    "agent_or_model": "data quality assistant",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M26",
+    "module_name": "AURA Data Cloud",
+    "agent_or_model": "semantic search/RAG pipeline",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M26",
+    "module_name": "AURA Data Cloud",
+    "agent_or_model": "lineage explainer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M26",
+    "module_name": "AURA Data Cloud",
+    "agent_or_model": "retention impact analyzer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M27",
+    "module_name": "AURA Hybrid Care",
+    "agent_or_model": "remote alert triage assistant",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M27",
+    "module_name": "AURA Hybrid Care",
+    "agent_or_model": "device adherence predictor",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M27",
+    "module_name": "AURA Hybrid Care",
+    "agent_or_model": "telehealth readiness assistant",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M27",
+    "module_name": "AURA Hybrid Care",
+    "agent_or_model": "home reading summarizer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M28",
+    "module_name": "AURA Rules Studio",
+    "agent_or_model": "rule authoring assistant",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M28",
+    "module_name": "AURA Rules Studio",
+    "agent_or_model": "policy-to-rule summarizer",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M28",
+    "module_name": "AURA Rules Studio",
+    "agent_or_model": "rule conflict detector",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M28",
+    "module_name": "AURA Rules Studio",
+    "agent_or_model": "test case generator",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M29",
+    "module_name": "AURA Excellence Loop",
+    "agent_or_model": "defect classifier",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M29",
+    "module_name": "AURA Excellence Loop",
+    "agent_or_model": "root-cause assistant",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M29",
+    "module_name": "AURA Excellence Loop",
+    "agent_or_model": "training recommendation engine",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  },
+  {
+    "module_id": "M29",
+    "module_name": "AURA Excellence Loop",
+    "agent_or_model": "improvement narrative generator",
+    "allowed_outputs": [
+      "draft summary",
+      "draft recommendation",
+      "risk ranking",
+      "task suggestion",
+      "explanation"
+    ],
+    "disallowed_outputs": [
+      "autonomous diagnosis",
+      "autonomous code finalization",
+      "autonomous charge finalization",
+      "autonomous medical necessity decision",
+      "care denial"
+    ],
+    "review_required": true,
+    "source_links_required": true,
+    "version": "6.1",
+    "risk_controls": [
+      "source-linked outputs",
+      "confidence score",
+      "human review for medium/high risk",
+      "no autonomous diagnosis/coding/billing/orders/medical-necessity",
+      "audit log",
+      "prompt/tool/model versioning"
+    ],
+    "tool_access_policy": "Least-privilege tool access by module, tenant, patient relationship, consent, and purpose of use.",
+    "evaluation_requirements": [
+      "source attribution accuracy",
+      "hallucination check",
+      "bias/equity check where relevant",
+      "prompt-injection resistance",
+      "low-confidence routing",
+      "human review outcome tracking"
+    ],
+    "writeback_policy": "Draft-only unless explicitly approved by an authorized human workflow."
+  }
+]

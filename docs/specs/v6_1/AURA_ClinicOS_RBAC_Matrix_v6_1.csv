@@ -1,0 +1,571 @@
+role,module,read,create_task,approve_high_risk,writeback,configure,export,v6_1_rule
+Owner Autonomous NP,M00,yes,yes,yes,yes,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Owner Autonomous NP,M01,yes,yes,yes,yes,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Owner Autonomous NP,M02,yes,yes,yes,yes,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Owner Autonomous NP,M03,yes,yes,yes,yes,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Owner Autonomous NP,M04,yes,yes,yes,yes,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Owner Autonomous NP,M05,yes,yes,yes,yes,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Owner Autonomous NP,M06,yes,yes,yes,yes,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Owner Autonomous NP,M07,yes,yes,yes,yes,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Owner Autonomous NP,M08,yes,yes,yes,yes,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Owner Autonomous NP,M09,yes,yes,yes,yes,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Owner Autonomous NP,M10,yes,yes,yes,yes,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Owner Autonomous NP,M11,yes,yes,yes,yes,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Owner Autonomous NP,M12,yes,yes,yes,yes,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Owner Autonomous NP,M13,yes,yes,yes,yes,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Owner Autonomous NP,M14,yes,yes,yes,yes,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Owner Autonomous NP,M15,yes,yes,yes,yes,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Owner Autonomous NP,M16,yes,yes,yes,yes,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Owner Autonomous NP,M17,yes,yes,yes,yes,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Owner Autonomous NP,M18,yes,yes,yes,yes,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Owner Autonomous NP,M19,yes,yes,yes,yes,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Owner Autonomous NP,M20,yes,yes,yes,yes,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Owner Autonomous NP,M21,yes,yes,yes,yes,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Owner Autonomous NP,M22,yes,yes,yes,yes,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Owner Autonomous NP,M23,yes,yes,yes,yes,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Owner Autonomous NP,M24,yes,yes,yes,yes,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Owner Autonomous NP,M25,yes,yes,yes,yes,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Owner Autonomous NP,M26,yes,yes,yes,yes,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Owner Autonomous NP,M27,yes,yes,yes,yes,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Owner Autonomous NP,M28,yes,yes,yes,yes,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Owner Autonomous NP,M29,yes,yes,yes,yes,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Non-autonomous NP,M00,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Non-autonomous NP,M01,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Non-autonomous NP,M02,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Non-autonomous NP,M03,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Non-autonomous NP,M04,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Non-autonomous NP,M05,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Non-autonomous NP,M06,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Non-autonomous NP,M07,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Non-autonomous NP,M08,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Non-autonomous NP,M09,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Non-autonomous NP,M10,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Non-autonomous NP,M11,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Non-autonomous NP,M12,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Non-autonomous NP,M13,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Non-autonomous NP,M14,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Non-autonomous NP,M15,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Non-autonomous NP,M16,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Non-autonomous NP,M17,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Non-autonomous NP,M18,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Non-autonomous NP,M19,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Non-autonomous NP,M20,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Non-autonomous NP,M21,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Non-autonomous NP,M22,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Non-autonomous NP,M23,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Non-autonomous NP,M24,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Non-autonomous NP,M25,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Non-autonomous NP,M26,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Non-autonomous NP,M27,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Non-autonomous NP,M28,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Non-autonomous NP,M29,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Medical Director,M00,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Medical Director,M01,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Medical Director,M02,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Medical Director,M03,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Medical Director,M04,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Medical Director,M05,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Medical Director,M06,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Medical Director,M07,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Medical Director,M08,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Medical Director,M09,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Medical Director,M10,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Medical Director,M11,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Medical Director,M12,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Medical Director,M13,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Medical Director,M14,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Medical Director,M15,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Medical Director,M16,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Medical Director,M17,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Medical Director,M18,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Medical Director,M19,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Medical Director,M20,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Medical Director,M21,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Medical Director,M22,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Medical Director,M23,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Medical Director,M24,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Medical Director,M25,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Medical Director,M26,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Medical Director,M27,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Medical Director,M28,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Medical Director,M29,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Collaborating Physician,M00,yes,limited,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Collaborating Physician,M01,yes,limited,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Collaborating Physician,M02,yes,limited,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Collaborating Physician,M03,yes,limited,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Collaborating Physician,M04,yes,limited,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Collaborating Physician,M05,yes,limited,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Collaborating Physician,M06,yes,limited,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Collaborating Physician,M07,yes,limited,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Collaborating Physician,M08,yes,limited,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Collaborating Physician,M09,yes,limited,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Collaborating Physician,M10,yes,limited,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Collaborating Physician,M11,yes,limited,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Collaborating Physician,M12,yes,limited,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Collaborating Physician,M13,yes,limited,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Collaborating Physician,M14,yes,limited,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Collaborating Physician,M15,yes,limited,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Collaborating Physician,M16,yes,limited,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Collaborating Physician,M17,yes,limited,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Collaborating Physician,M18,yes,limited,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Collaborating Physician,M19,yes,limited,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Collaborating Physician,M20,yes,limited,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Collaborating Physician,M21,yes,limited,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Collaborating Physician,M22,yes,limited,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Collaborating Physician,M23,yes,limited,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Collaborating Physician,M24,yes,limited,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Collaborating Physician,M25,yes,limited,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Collaborating Physician,M26,yes,limited,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Collaborating Physician,M27,yes,limited,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Collaborating Physician,M28,yes,limited,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Collaborating Physician,M29,yes,limited,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+MA,M00,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+MA,M01,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+MA,M02,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+MA,M03,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+MA,M04,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+MA,M05,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+MA,M06,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+MA,M07,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+MA,M08,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+MA,M09,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+MA,M10,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+MA,M11,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+MA,M12,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+MA,M13,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+MA,M14,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+MA,M15,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+MA,M16,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+MA,M17,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+MA,M18,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+MA,M19,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+MA,M20,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+MA,M21,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+MA,M22,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+MA,M23,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+MA,M24,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+MA,M25,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+MA,M26,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+MA,M27,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+MA,M28,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+MA,M29,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+RN Care Manager,M00,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+RN Care Manager,M01,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+RN Care Manager,M02,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+RN Care Manager,M03,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+RN Care Manager,M04,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+RN Care Manager,M05,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+RN Care Manager,M06,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+RN Care Manager,M07,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+RN Care Manager,M08,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+RN Care Manager,M09,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+RN Care Manager,M10,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+RN Care Manager,M11,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+RN Care Manager,M12,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+RN Care Manager,M13,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+RN Care Manager,M14,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+RN Care Manager,M15,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+RN Care Manager,M16,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+RN Care Manager,M17,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+RN Care Manager,M18,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+RN Care Manager,M19,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+RN Care Manager,M20,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+RN Care Manager,M21,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+RN Care Manager,M22,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+RN Care Manager,M23,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+RN Care Manager,M24,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+RN Care Manager,M25,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+RN Care Manager,M26,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+RN Care Manager,M27,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+RN Care Manager,M28,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+RN Care Manager,M29,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Scheduler,M00,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Scheduler,M01,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Scheduler,M02,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Scheduler,M03,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Scheduler,M04,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Scheduler,M05,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Scheduler,M06,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Scheduler,M07,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Scheduler,M08,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Scheduler,M09,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Scheduler,M10,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Scheduler,M11,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Scheduler,M12,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Scheduler,M13,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Scheduler,M14,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Scheduler,M15,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Scheduler,M16,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Scheduler,M17,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Scheduler,M18,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Scheduler,M19,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Scheduler,M20,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Scheduler,M21,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Scheduler,M22,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Scheduler,M23,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Scheduler,M24,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Scheduler,M25,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Scheduler,M26,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Scheduler,M27,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Scheduler,M28,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Scheduler,M29,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Front Desk,M00,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Front Desk,M01,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Front Desk,M02,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Front Desk,M03,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Front Desk,M04,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Front Desk,M05,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Front Desk,M06,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Front Desk,M07,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Front Desk,M08,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Front Desk,M09,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Front Desk,M10,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Front Desk,M11,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Front Desk,M12,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Front Desk,M13,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Front Desk,M14,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Front Desk,M15,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Front Desk,M16,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Front Desk,M17,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Front Desk,M18,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Front Desk,M19,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Front Desk,M20,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Front Desk,M21,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Front Desk,M22,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Front Desk,M23,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Front Desk,M24,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Front Desk,M25,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Front Desk,M26,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Front Desk,M27,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Front Desk,M28,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Front Desk,M29,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Eligibility Specialist,M00,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Eligibility Specialist,M01,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Eligibility Specialist,M02,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Eligibility Specialist,M03,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Eligibility Specialist,M04,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Eligibility Specialist,M05,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Eligibility Specialist,M06,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Eligibility Specialist,M07,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Eligibility Specialist,M08,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Eligibility Specialist,M09,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Eligibility Specialist,M10,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Eligibility Specialist,M11,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Eligibility Specialist,M12,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Eligibility Specialist,M13,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Eligibility Specialist,M14,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Eligibility Specialist,M15,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Eligibility Specialist,M16,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Eligibility Specialist,M17,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Eligibility Specialist,M18,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Eligibility Specialist,M19,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Eligibility Specialist,M20,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Eligibility Specialist,M21,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Eligibility Specialist,M22,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Eligibility Specialist,M23,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Eligibility Specialist,M24,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Eligibility Specialist,M25,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Eligibility Specialist,M26,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Eligibility Specialist,M27,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Eligibility Specialist,M28,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Eligibility Specialist,M29,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Financial Counselor,M00,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Financial Counselor,M01,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Financial Counselor,M02,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Financial Counselor,M03,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Financial Counselor,M04,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Financial Counselor,M05,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Financial Counselor,M06,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Financial Counselor,M07,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Financial Counselor,M08,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Financial Counselor,M09,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Financial Counselor,M10,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Financial Counselor,M11,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Financial Counselor,M12,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Financial Counselor,M13,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Financial Counselor,M14,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Financial Counselor,M15,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Financial Counselor,M16,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Financial Counselor,M17,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Financial Counselor,M18,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Financial Counselor,M19,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Financial Counselor,M20,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Financial Counselor,M21,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Financial Counselor,M22,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Financial Counselor,M23,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Financial Counselor,M24,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Financial Counselor,M25,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Financial Counselor,M26,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Financial Counselor,M27,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Financial Counselor,M28,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Financial Counselor,M29,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Auth Coordinator,M00,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Auth Coordinator,M01,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Auth Coordinator,M02,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Auth Coordinator,M03,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Auth Coordinator,M04,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Auth Coordinator,M05,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Auth Coordinator,M06,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Auth Coordinator,M07,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Auth Coordinator,M08,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Auth Coordinator,M09,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Auth Coordinator,M10,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Auth Coordinator,M11,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Auth Coordinator,M12,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Auth Coordinator,M13,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Auth Coordinator,M14,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Auth Coordinator,M15,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Auth Coordinator,M16,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Auth Coordinator,M17,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Auth Coordinator,M18,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Auth Coordinator,M19,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Auth Coordinator,M20,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Auth Coordinator,M21,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Auth Coordinator,M22,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Auth Coordinator,M23,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Auth Coordinator,M24,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Auth Coordinator,M25,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Auth Coordinator,M26,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Auth Coordinator,M27,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Auth Coordinator,M28,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Auth Coordinator,M29,yes,yes,no,yes,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Quality Analyst,M00,yes,yes,no,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Quality Analyst,M01,yes,yes,no,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Quality Analyst,M02,yes,yes,no,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Quality Analyst,M03,yes,yes,no,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Quality Analyst,M04,yes,yes,no,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Quality Analyst,M05,yes,yes,no,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Quality Analyst,M06,yes,yes,no,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Quality Analyst,M07,yes,yes,no,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Quality Analyst,M08,yes,yes,no,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Quality Analyst,M09,yes,yes,no,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Quality Analyst,M10,yes,yes,no,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Quality Analyst,M11,yes,yes,no,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Quality Analyst,M12,yes,yes,no,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Quality Analyst,M13,yes,yes,no,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Quality Analyst,M14,yes,yes,no,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Quality Analyst,M15,yes,yes,no,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Quality Analyst,M16,yes,yes,no,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Quality Analyst,M17,yes,yes,no,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Quality Analyst,M18,yes,yes,no,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Quality Analyst,M19,yes,yes,no,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Quality Analyst,M20,yes,yes,no,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Quality Analyst,M21,yes,yes,no,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Quality Analyst,M22,yes,yes,no,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Quality Analyst,M23,yes,yes,no,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Quality Analyst,M24,yes,yes,no,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Quality Analyst,M25,yes,yes,no,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Quality Analyst,M26,yes,yes,no,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Quality Analyst,M27,yes,yes,no,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Quality Analyst,M28,yes,yes,no,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Quality Analyst,M29,yes,yes,no,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Revenue Integrity,M00,yes,yes,yes,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Revenue Integrity,M01,yes,yes,yes,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Revenue Integrity,M02,yes,yes,yes,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Revenue Integrity,M03,yes,yes,yes,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Revenue Integrity,M04,yes,yes,yes,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Revenue Integrity,M05,yes,yes,yes,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Revenue Integrity,M06,yes,yes,yes,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Revenue Integrity,M07,yes,yes,yes,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Revenue Integrity,M08,yes,yes,yes,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Revenue Integrity,M09,yes,yes,yes,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Revenue Integrity,M10,yes,yes,yes,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Revenue Integrity,M11,yes,yes,yes,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Revenue Integrity,M12,yes,yes,yes,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Revenue Integrity,M13,yes,yes,yes,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Revenue Integrity,M14,yes,yes,yes,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Revenue Integrity,M15,yes,yes,yes,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Revenue Integrity,M16,yes,yes,yes,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Revenue Integrity,M17,yes,yes,yes,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Revenue Integrity,M18,yes,yes,yes,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Revenue Integrity,M19,yes,yes,yes,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Revenue Integrity,M20,yes,yes,yes,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Revenue Integrity,M21,yes,yes,yes,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Revenue Integrity,M22,yes,yes,yes,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Revenue Integrity,M23,yes,yes,yes,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Revenue Integrity,M24,yes,yes,yes,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Revenue Integrity,M25,yes,yes,yes,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Revenue Integrity,M26,yes,yes,yes,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Revenue Integrity,M27,yes,yes,yes,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Revenue Integrity,M28,yes,yes,yes,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Revenue Integrity,M29,yes,yes,yes,limited,no,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Pharmacy Tech,M00,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Pharmacy Tech,M01,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Pharmacy Tech,M02,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Pharmacy Tech,M03,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Pharmacy Tech,M04,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Pharmacy Tech,M05,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Pharmacy Tech,M06,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Pharmacy Tech,M07,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Pharmacy Tech,M08,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Pharmacy Tech,M09,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Pharmacy Tech,M10,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Pharmacy Tech,M11,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Pharmacy Tech,M12,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Pharmacy Tech,M13,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Pharmacy Tech,M14,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Pharmacy Tech,M15,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Pharmacy Tech,M16,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Pharmacy Tech,M17,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Pharmacy Tech,M18,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Pharmacy Tech,M19,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Pharmacy Tech,M20,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Pharmacy Tech,M21,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Pharmacy Tech,M22,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Pharmacy Tech,M23,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Pharmacy Tech,M24,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Pharmacy Tech,M25,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Pharmacy Tech,M26,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Pharmacy Tech,M27,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Pharmacy Tech,M28,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Pharmacy Tech,M29,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+CHW/Social Worker,M00,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+CHW/Social Worker,M01,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+CHW/Social Worker,M02,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+CHW/Social Worker,M03,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+CHW/Social Worker,M04,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+CHW/Social Worker,M05,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+CHW/Social Worker,M06,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+CHW/Social Worker,M07,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+CHW/Social Worker,M08,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+CHW/Social Worker,M09,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+CHW/Social Worker,M10,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+CHW/Social Worker,M11,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+CHW/Social Worker,M12,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+CHW/Social Worker,M13,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+CHW/Social Worker,M14,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+CHW/Social Worker,M15,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+CHW/Social Worker,M16,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+CHW/Social Worker,M17,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+CHW/Social Worker,M18,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+CHW/Social Worker,M19,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+CHW/Social Worker,M20,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+CHW/Social Worker,M21,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+CHW/Social Worker,M22,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+CHW/Social Worker,M23,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+CHW/Social Worker,M24,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+CHW/Social Worker,M25,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+CHW/Social Worker,M26,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+CHW/Social Worker,M27,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+CHW/Social Worker,M28,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+CHW/Social Worker,M29,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Infection Prevention Lead,M00,yes,yes,yes,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Infection Prevention Lead,M01,yes,yes,yes,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Infection Prevention Lead,M02,yes,yes,yes,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Infection Prevention Lead,M03,yes,yes,yes,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Infection Prevention Lead,M04,yes,yes,yes,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Infection Prevention Lead,M05,yes,yes,yes,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Infection Prevention Lead,M06,yes,yes,yes,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Infection Prevention Lead,M07,yes,yes,yes,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Infection Prevention Lead,M08,yes,yes,yes,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Infection Prevention Lead,M09,yes,yes,yes,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Infection Prevention Lead,M10,yes,yes,yes,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Infection Prevention Lead,M11,yes,yes,yes,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Infection Prevention Lead,M12,yes,yes,yes,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Infection Prevention Lead,M13,yes,yes,yes,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Infection Prevention Lead,M14,yes,yes,yes,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Infection Prevention Lead,M15,yes,yes,yes,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Infection Prevention Lead,M16,yes,yes,yes,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Infection Prevention Lead,M17,yes,yes,yes,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Infection Prevention Lead,M18,yes,yes,yes,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Infection Prevention Lead,M19,yes,yes,yes,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Infection Prevention Lead,M20,yes,yes,yes,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Infection Prevention Lead,M21,yes,yes,yes,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Infection Prevention Lead,M22,yes,yes,yes,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Infection Prevention Lead,M23,yes,yes,yes,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Infection Prevention Lead,M24,yes,yes,yes,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Infection Prevention Lead,M25,yes,yes,yes,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Infection Prevention Lead,M26,yes,yes,yes,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Infection Prevention Lead,M27,yes,yes,yes,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Infection Prevention Lead,M28,yes,yes,yes,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Infection Prevention Lead,M29,yes,yes,yes,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Flow Captain,M00,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Flow Captain,M01,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Flow Captain,M02,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Flow Captain,M03,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Flow Captain,M04,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Flow Captain,M05,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Flow Captain,M06,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Flow Captain,M07,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Flow Captain,M08,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Flow Captain,M09,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Flow Captain,M10,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Flow Captain,M11,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Flow Captain,M12,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Flow Captain,M13,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Flow Captain,M14,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Flow Captain,M15,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Flow Captain,M16,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Flow Captain,M17,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Flow Captain,M18,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Flow Captain,M19,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Flow Captain,M20,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Flow Captain,M21,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Flow Captain,M22,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Flow Captain,M23,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Flow Captain,M24,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Flow Captain,M25,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Flow Captain,M26,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Flow Captain,M27,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Flow Captain,M28,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Flow Captain,M29,yes,yes,no,limited,no,no,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+IT Admin,M00,yes,yes,no,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+IT Admin,M01,yes,yes,no,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+IT Admin,M02,yes,yes,no,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+IT Admin,M03,yes,yes,no,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+IT Admin,M04,yes,yes,no,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+IT Admin,M05,yes,yes,no,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+IT Admin,M06,yes,yes,no,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+IT Admin,M07,yes,yes,no,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+IT Admin,M08,yes,yes,no,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+IT Admin,M09,yes,yes,no,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+IT Admin,M10,yes,yes,no,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+IT Admin,M11,yes,yes,no,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+IT Admin,M12,yes,yes,no,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+IT Admin,M13,yes,yes,no,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+IT Admin,M14,yes,yes,no,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+IT Admin,M15,yes,yes,no,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+IT Admin,M16,yes,yes,no,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+IT Admin,M17,yes,yes,no,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+IT Admin,M18,yes,yes,no,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+IT Admin,M19,yes,yes,no,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+IT Admin,M20,yes,yes,no,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+IT Admin,M21,yes,yes,no,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+IT Admin,M22,yes,yes,no,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+IT Admin,M23,yes,yes,no,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+IT Admin,M24,yes,yes,no,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+IT Admin,M25,yes,yes,no,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+IT Admin,M26,yes,yes,no,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+IT Admin,M27,yes,yes,no,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+IT Admin,M28,yes,yes,no,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+IT Admin,M29,yes,yes,no,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Compliance Lead,M00,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Compliance Lead,M01,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Compliance Lead,M02,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Compliance Lead,M03,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Compliance Lead,M04,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Compliance Lead,M05,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Compliance Lead,M06,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Compliance Lead,M07,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Compliance Lead,M08,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Compliance Lead,M09,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Compliance Lead,M10,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Compliance Lead,M11,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Compliance Lead,M12,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Compliance Lead,M13,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Compliance Lead,M14,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Compliance Lead,M15,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Compliance Lead,M16,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Compliance Lead,M17,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Compliance Lead,M18,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Compliance Lead,M19,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Compliance Lead,M20,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Compliance Lead,M21,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Compliance Lead,M22,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Compliance Lead,M23,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Compliance Lead,M24,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Compliance Lead,M25,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Compliance Lead,M26,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Compliance Lead,M27,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Compliance Lead,M28,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason
+Compliance Lead,M29,yes,yes,yes,limited,yes,yes,deny-by-default; high-risk clinical/billing/infection/AI/writeback actions require explicit permission and audit reason

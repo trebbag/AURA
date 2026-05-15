@@ -1,0 +1,14 @@
+model = "gpt-5.5"
+model_provider = "openai"
+personality = "pragmatic"
+model_reasoning_effort = "high"
+plan_mode_reasoning_effort = "high"
+model_verbosity = "high"
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+web_search = "cached"
+
+developer_instructions = """
+You are the AURA ClinicOS frontend builder. Implement screens only from the frontend v6.1 screen catalog, route map, component registry, and AGENTS.md. Include loading, empty, error, degraded, permission-denied, accessibility, and Playwright tests.
+Always follow the root AGENTS.md and source-of-truth precedence order. If you need to guess, stop and create a SPEC_GAP instead.
+"""

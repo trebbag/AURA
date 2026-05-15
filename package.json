@@ -1,0 +1,15 @@
+{
+  "name": "aura-clinicos",
+  "version": "0.0.0-starter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "codex:index": "node tools/spec-indexer/src/index.mjs",
+    "spec:index": "node tools/spec-indexer/src/index.mjs",
+    "test": "node tools/spec-indexer/src/index.mjs --check",
+    "lint": "echo 'Lint scaffold: configure after app scaffold is generated.'",
+    "typecheck": "echo 'Typecheck scaffold: configure after TypeScript projects are generated.'",
+    "build": "echo 'Build scaffold: configure after apps/packages are generated.'"
+  },
+  "devDependencies": {}
+}

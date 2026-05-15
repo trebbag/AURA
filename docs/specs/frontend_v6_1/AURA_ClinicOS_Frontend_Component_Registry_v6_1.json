@@ -1,0 +1,254 @@
+{
+  "document": "AURA ClinicOS v6.1 Front-End Component Registry",
+  "generatedAt": "2026-05-14T21:02:36.938251+00:00",
+  "components": [
+    {
+      "name": "AppShell",
+      "purpose": "Provides global navigation, tenant/site context, role-aware menus, search, alerts, help, and session status.",
+      "props": [
+        "tenantId",
+        "siteId",
+        "activeModule",
+        "activeRoute",
+        "userRoleSet",
+        "featureFlags",
+        "integrationHealth",
+        "onNavigate",
+        "onCommandPaletteOpen"
+      ],
+      "frontend_rules": [
+        "Never render PHI in global chrome unless patient context is explicitly selected.",
+        "Display degraded-mode banners when EHR, payer, RTLS, messaging, or identity integrations are stale.",
+        "Expose module navigation only when the current user has at least one permission within that module."
+      ]
+    },
+    {
+      "name": "ContextHeader",
+      "purpose": "Shows selected site, date, service line, patient or visit context, readiness color, and high-risk blockers.",
+      "props": [
+        "site",
+        "dateRange",
+        "serviceLine",
+        "patientSummary",
+        "visitSummary",
+        "readinessScore",
+        "blockers",
+        "lastRefreshAt"
+      ],
+      "frontend_rules": [
+        "Always show data freshness.",
+        "Use compact patient context for worklists and full patient banner for patient-specific screens.",
+        "Never silently switch patient context."
+      ]
+    },
+    {
+      "name": "CommandPalette",
+      "purpose": "Allows keyboard-first search and navigation across patients, visits, tasks, queues, rules, screens, and help content.",
+      "props": [
+        "query",
+        "searchScopes",
+        "recentItems",
+        "allowedActions",
+        "onSelectResult"
+      ],
+      "frontend_rules": [
+        "Respect RBAC/ABAC filtering before showing results.",
+        "Mark actions that require human approval.",
+        "Support keyboard navigation and screen-reader announcements."
+      ]
+    },
+    {
+      "name": "ReadinessScoreBadge",
+      "purpose": "Displays green/yellow/red/black readiness state with dissectible domain score contributions.",
+      "props": [
+        "score",
+        "state",
+        "domainScores",
+        "stopReasons",
+        "warningReasons",
+        "lastComputedAt",
+        "onOpenDissection"
+      ],
+      "frontend_rules": [
+        "Every score must be clickable into evidence; no score may be a black box.",
+        "Black-stop status must remain visible in sticky header until resolved or approved exception exists."
+      ]
+    },
+    {
+      "name": "WorkQueueBoard",
+      "purpose": "Displays tasks by status, owner, SLA, role, patient, visit, priority, and escalation state.",
+      "props": [
+        "queueId",
+        "columns",
+        "tasks",
+        "filters",
+        "sort",
+        "bulkActions",
+        "selectedTaskIds",
+        "onAssign",
+        "onEscalate",
+        "onComplete"
+      ],
+      "frontend_rules": [
+        "Task cards must show owner, due time, source, patient impact, and reason for urgency.",
+        "Bulk actions must require confirmation and audit reason when PHI, finance, infection, quality, or clinical workflow is affected."
+      ]
+    },
+    {
+      "name": "DetailDrawer",
+      "purpose": "Provides contextual drill-down without losing the user\u2019s place in a board or dashboard.",
+      "props": [
+        "entityType",
+        "entityId",
+        "tabs",
+        "auditTrail",
+        "sourceLinks",
+        "actions",
+        "onClose"
+      ],
+      "frontend_rules": [
+        "Use side drawer for review and triage, full-page transition for complex authoring.",
+        "Source links must open in safe context and retain provenance."
+      ]
+    },
+    {
+      "name": "ApprovalPanel",
+      "purpose": "Captures human-in-the-loop decisions, approvals, rejections, override reasons, and evidence links.",
+      "props": [
+        "actionId",
+        "riskLevel",
+        "summary",
+        "requiredEvidence",
+        "approvers",
+        "decision",
+        "reason",
+        "onApprove",
+        "onReject"
+      ],
+      "frontend_rules": [
+        "No high-risk action may show a one-click approve button.",
+        "Approval panels must show consequences, target system, writeback policy, and rollback/follow-up behavior."
+      ]
+    },
+    {
+      "name": "CopilotSidecar",
+      "purpose": "Offers AI-drafted summaries, suggested next actions, message drafts, payer-policy summaries, and explanation of screen state.",
+      "props": [
+        "context",
+        "allowedTools",
+        "draftOutputs",
+        "citations",
+        "confidence",
+        "requiresReview",
+        "onInsert",
+        "onDiscard"
+      ],
+      "frontend_rules": [
+        "AI output is draft support only unless explicitly marked low-risk and configured for automation.",
+        "Every clinical, billing, payer, or safety statement must be source-linked.",
+        "Copilot cannot hide original evidence or replace human review."
+      ]
+    },
+    {
+      "name": "SourceProvenanceChip",
+      "purpose": "Shows origin, timestamp, reliability, document link, and recency of data used in a field or recommendation.",
+      "props": [
+        "sourceSystem",
+        "sourceType",
+        "sourceId",
+        "retrievedAt",
+        "effectiveDate",
+        "confidence",
+        "onOpenSource"
+      ],
+      "frontend_rules": [
+        "Conflicting sources must render as conflict chips, not overwritten values.",
+        "Outdated source warnings must be visible before writeback."
+      ]
+    },
+    {
+      "name": "StopLogicBanner",
+      "purpose": "Displays hard stops, warnings, exceptions, and configurable stop logic outcomes.",
+      "props": [
+        "stopLevel",
+        "stopReasons",
+        "configurationBasis",
+        "exceptionRequired",
+        "owner",
+        "onRequestException"
+      ],
+      "frontend_rules": [
+        "Hard stops must block unsafe/prohibited progression in the UI.",
+        "Exceptions require role permission, reason, source evidence, and audit trail."
+      ]
+    },
+    {
+      "name": "PatientMessageComposer",
+      "purpose": "Composes SMS/web/portal-friendly messages for reminders, forms, estimates, wayfinding, wait updates, and financial navigation.",
+      "props": [
+        "patientId",
+        "channel",
+        "template",
+        "draftText",
+        "language",
+        "readingLevel",
+        "reviewRequired",
+        "onSend"
+      ],
+      "frontend_rules": [
+        "Messages with financial, clinical, or sensitive content require approved templates or human review.",
+        "Respect patient communication preferences and opt-out status."
+      ]
+    },
+    {
+      "name": "Timeline",
+      "purpose": "Shows longitudinal event history for patient, visit, task, authorization, medication, room, device, or workflow state.",
+      "props": [
+        "events",
+        "filters",
+        "highlightedEventId",
+        "groupBy",
+        "onOpenEvent"
+      ],
+      "frontend_rules": [
+        "Timeline entries must include timestamp, actor, source, status change, and data freshness.",
+        "Critical safety events must be pinned when clinically relevant."
+      ]
+    },
+    {
+      "name": "SpatialMap",
+      "purpose": "Renders RTLS-enabled rooms, patients, staff roles, equipment, cleaning states, and flow bottlenecks.",
+      "props": [
+        "mapLayout",
+        "entities",
+        "confidence",
+        "overlays",
+        "selectedEntity",
+        "onSelectEntity"
+      ],
+      "frontend_rules": [
+        "Show location confidence and stale-location warnings.",
+        "Staff location must follow privacy policy and role restrictions.",
+        "Never show patient identity on public/shared displays unless configured for private operational views."
+      ]
+    },
+    {
+      "name": "MetricTile",
+      "purpose": "Displays executive and operational metrics with thresholds, trend, owner, and drilldown.",
+      "props": [
+        "metricId",
+        "label",
+        "value",
+        "target",
+        "trend",
+        "thresholdState",
+        "owner",
+        "onDrilldown"
+      ],
+      "frontend_rules": [
+        "Every metric must define numerator, denominator, time window, and data source.",
+        "Metric colors may not be the only way to convey status."
+      ]
+    }
+  ]
+}

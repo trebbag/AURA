@@ -1,0 +1,27 @@
+# AURA ClinicOS project-local Codex safety rules
+# These are intentionally conservative. They are loaded only after the project .codex layer is trusted.
+
+# Prompt before destructive filesystem operations.
+rm\s+-rf.*: prompt
+find\s+.*\s+-delete: prompt
+ git\s+clean\s+-fdx: prompt
+ git\s+reset\s+--hard: prompt
+ git\s+push\s+--force.*: prompt
+
+# Prompt before package or dependency installation that requires network.
+npm\s+install.*: prompt
+pnpm\s+install.*: prompt
+yarn\s+install.*: prompt
+pip\s+install.*: prompt
+poetry\s+add.*: prompt
+
+# Prompt before cloud and production-affecting commands.
+az\s+.*: prompt
+terraform\s+apply.*: prompt
+terraform\s+destroy.*: prompt
+kubectl\s+.*: prompt
+
+# Never allow obvious secret exfiltration patterns.
+cat\s+.*\.env.*: prompt
+printenv: prompt
+env\s*$: prompt
