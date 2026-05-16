@@ -13,7 +13,11 @@
     "./generated/spec-contracts.json": "./src/generated/spec-contracts.json"
   },
   "scripts": {
-    "generate": "node ../../tools/contract-generator/src/index.mjs",
-    "check": "node ../../tools/contract-generator/src/index.mjs --check"
+    "generate": "cd ../.. && node tools/contract-generator/src/index.mjs",
+    "check": "cd ../.. && node tools/contract-generator/src/index.mjs --check",
+    "lint": "node --check src/index.mjs && node --check src/generated/spec-contracts.mjs",
+    "typecheck": "node --check src/index.mjs && node --check src/generated/spec-contracts.mjs",
+    "test": "cd ../.. && node tools/contract-generator/src/contracts-smoke.mjs",
+    "build": "cd ../.. && node tools/contract-generator/src/index.mjs --check"
   }
 }

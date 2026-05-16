@@ -1,15 +1,52 @@
 export type {
   AuraSpecContracts,
+  BacklogId,
+  ContractMaps,
   DatabaseContract,
+  DatabaseObjectsContract,
   DatabaseTableContract,
+  DatabaseTableName,
   EventContract,
+  EventName,
   ModuleContract,
+  ModuleId,
   OpenApiOperationContract,
+  OperationId,
   RbacPermissionContract,
+  RbacPermissionName,
   RouteContract,
+  RoutePath,
   ScreenContract,
+  ScreenId,
   SourceArtifactContract
 } from './generated/spec-contracts.mjs';
 
-export { contracts } from './generated/spec-contracts.mjs';
+export {
+  backlogItems,
+  contractMaps,
+  contracts,
+  databaseObjects,
+  databaseTablesByName,
+  events,
+  eventsByName,
+  getEvent,
+  getModule,
+  getOperation,
+  getRbacGrantsForModule,
+  getRoute,
+  getScreen,
+  getTestsForModule,
+  modules,
+  modulesById,
+  operations,
+  operationsById,
+  rbacGrants,
+  rbacGrantsByModule,
+  routes,
+  routesByPath,
+  screens,
+  screensById,
+  testReferences,
+  testsByModule
+} from './generated/spec-contracts.mjs';
 export { default } from './generated/spec-contracts.mjs';

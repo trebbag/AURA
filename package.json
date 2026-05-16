@@ -9,10 +9,15 @@
     "spec:index": "node tools/spec-indexer/src/index.mjs",
     "contracts:generate": "node tools/contract-generator/src/index.mjs",
     "contracts:check": "node tools/contract-generator/src/index.mjs --check",
-    "test": "node tools/spec-indexer/src/index.mjs --check && node tools/contract-generator/src/index.mjs --check",
-    "lint": "node --check tools/spec-indexer/src/index.mjs && node --check tools/contract-generator/src/index.mjs",
-    "typecheck": "node --check tools/spec-indexer/src/index.mjs && node --check tools/contract-generator/src/index.mjs",
-    "build": "node tools/spec-indexer/src/index.mjs --check && node tools/contract-generator/src/index.mjs --check"
+    "preflight": "pnpm spec:index && pnpm contracts:check",
+    "workspace:lint": "pnpm --filter './apps/*' --filter './tools/*' --filter './packages/*' -r --if-present lint",
+    "workspace:typecheck": "pnpm --filter './apps/*' --filter './tools/*' --filter './packages/*' -r --if-present typecheck",
+    "workspace:test": "pnpm --filter './apps/*' --filter './tools/*' --filter './packages/*' -r --if-present test",
+    "workspace:build": "pnpm --filter './apps/*' --filter './tools/*' --filter './packages/*' -r --if-present build",
+    "test": "pnpm preflight && pnpm workspace:test",
+    "lint": "pnpm preflight && pnpm workspace:lint",
+    "typecheck": "pnpm preflight && pnpm workspace:typecheck",
+    "build": "pnpm preflight && pnpm workspace:build"
   },
   "devDependencies": {}
 }

@@ -1,0 +1,23 @@
+{
+  "name": "@aura/test-fixtures",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.mjs"
+    }
+  },
+  "scripts": {
+    "lint": "node --check src/index.mjs && node --check src/fixtures-smoke.mjs",
+    "typecheck": "node --check src/index.mjs && node --check src/fixtures-smoke.mjs",
+    "test": "node src/fixtures-smoke.mjs",
+    "build": "node src/fixtures-smoke.mjs"
+  },
+  "dependencies": {
+    "@aura/contracts": "workspace:*"
+  }
+}

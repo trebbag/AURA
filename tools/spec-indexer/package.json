@@ -4,7 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "generate": "node src/index.mjs",
-    "check": "node src/index.mjs --check"
+    "generate": "cd ../.. && node tools/spec-indexer/src/index.mjs",
+    "check": "cd ../.. && node tools/spec-indexer/src/index.mjs --check",
+    "lint": "node --check src/index.mjs",
+    "typecheck": "node --check src/index.mjs",
+    "test": "cd ../.. && node tools/spec-indexer/src/index.mjs --check",
+    "build": "cd ../.. && node tools/spec-indexer/src/index.mjs --check"
   }
 }

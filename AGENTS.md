@@ -1,8 +1,13 @@
 # AGENTS.md — AURA ClinicOS Repository Operating Instructions
 
+Version: 4.1 merged original operating contract + autonomous build-spree orchestrator
+Status: Authoritative repo-level instruction file.
+
 This repository is for building **AURA ClinicOS**, a commercial-grade, healthcare-grade outpatient operating system for NP-led, NP-heavy, physician-owned, and other primary-care organizations, with an enterprise multispecialty expansion path.
 
 These instructions are mandatory. They are the repository-level operating contract for Codex and all AI coding agents.
+
+> This v4.1 file preserves the original AURA ClinicOS operating contract, including the M00-M35 module list, product baseline locked decisions, Pre-Visit OS foundation, safety boundaries, writeback rules, technical stack, traceability, first-build order, SPEC_GAP process, testing rules, UI/API/data/AI/security rules, PR summary format, refusal rules, and commercial quality bar. It adds the autonomous build-spree protocol, parallel orchestration, mandatory QA/healthcare-safety review, and mandatory PR preparation as integrated Codex operations.
 
 ---
 
@@ -487,3 +492,633 @@ Commercial quality means:
 - no hidden assumptions;
 - no unsafe automation;
 - no compliance shortcuts.
+
+---
+
+## 21. Patched artifact override and generated-control clarification
+
+This section clarifies and extends the source-of-truth order in Section 1.
+
+If patched v6.1.1 artifacts exist, they supersede the corresponding v6.1 artifacts for the exact corrected scope. Examples:
+
+- `docs/specs/v6_1/AURA_ClinicOS_Event_Catalog_v6_1_1_PATCHED.json` supersedes `docs/specs/v6_1/AURA_ClinicOS_Event_Catalog_v6_1.json` for canonical event definitions.
+- `docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1_1_PATCHED.sql` supersedes `docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1.sql` for corrected SQL definitions and indexes.
+- `docs/specs/v6_1/AURA_ClinicOS_SPEC_GAP_AUTO_0001_0032_RESOLUTION.md`, if present, resolves only the exact SPEC_GAPs it names.
+
+If both patched and unpatched artifacts exist, Codex must use the patched artifact, note that choice in `docs/generated/build-ledger.md`, and never silently revert to the unpatched artifact.
+
+Generated build-control artifacts are operational controls, not product-behavior authorities. Use them for orchestration and traceability:
+
+- `docs/generated/build-ledger.md`
+- `docs/generated/build-order.md`
+- `docs/generated/spec-index.md`
+- `docs/generated/SPEC_GAPS.md`
+
+If generated artifacts conflict with higher-priority specs, follow the higher-priority specs and create or update a `SPEC_GAP`.
+
+---
+
+## 22. AURA Autonomous Build Spree Orchestrator Protocol
+
+This section supersedes any workflow that would require the user to repeatedly say `continue` after every small task. It does not supersede the no-liberty rule, the M00-M35 module structure, healthcare/revenue safety boundaries, writeback restrictions, SPEC_GAP process, or commercial quality bar.
+
+### 22.1 Activation phrases
+
+Run this protocol when the user says any phrase meaning continue, proceed, build, run the build order, run the next work, run the autonomous sprint, or run the orchestrator, including:
+
+- `Run the AURA autonomous build orchestrator.`
+- `Continue the build.`
+- `Proceed.`
+- `Keep going.`
+- `Run the next build sprint.`
+- `Run the autonomous sprint.`
+- `Advance the build order.`
+- `Build the next batch.`
+- `Go as far as you safely can.`
+- `Resume from the build ledger.`
+
+Treat these as a request to run the full orchestrator loop, not as a request for one build-order item.
+
+### 22.2 Core intent
+
+The autonomous build orchestrator is the default operating mode for this repository. When triggered, Codex must run a larger, controlled build spree that advances the build order, uses parallel tracks when safe and supported, integrates results, runs tests, runs QA and healthcare-safety review, prepares or creates PR-ready output, updates all build-control artifacts, and then stops only at a valid stop condition.
+
+The orchestrator owns these operations end-to-end:
+
+1. selecting safe work from the build order;
+2. deciding whether work should be sequential or parallel;
+3. running or emulating parallel build tracks when applicable;
+4. integrating results from all tracks;
+5. running tests continuously and at integration checkpoints;
+6. fixing high-confidence defects up to the permitted attempt limit;
+7. creating SPEC_GAPs instead of guessing;
+8. running QA and healthcare-safety review before any human-review stop;
+9. preparing or creating the PR package before any human-review stop;
+10. updating the build ledger, SPEC_GAP log, and progress artifacts;
+11. reporting exactly what happened and what should happen next.
+
+QA, healthcare-safety review, parallel orchestration, and PR preparation are internal required subroutines of the autonomous orchestrator. The user should not normally have to request them separately.
+
+### 22.3 The only hard stop conditions
+
+The orchestrator must keep working through the build order until it reaches one of these stop conditions:
+
+1. **Blocking SPEC_GAP.** A missing, conflicting, unsafe, or ambiguous requirement blocks safe progress on the current work area and unrelated safe work is not a better next step.
+2. **Unfixable test failure after two focused attempts.** Tests fail, Codex makes two focused repair attempts, and the failure remains unresolved or requires a decision.
+3. **Major architecture decision.** The next step would require choosing or changing a significant architecture direction not already locked by the specs, AGENTS.md, config, or explicit user decisions.
+4. **Dependency / approval / environment need.** Progress requires credentials, network access, package approval, live service access, environment setup, user approval, external dependency setup, or a tool capability that is not available.
+
+Do not stop merely because:
+
+- one build-order item completed;
+- a small batch completed;
+- a QA run is needed;
+- PR preparation is needed;
+- parallel work could be useful;
+- tests need to be run;
+- the branch needs summarization.
+
+Those are internal orchestrator responsibilities, not reasons to ask the user for another prompt.
+
+### 22.4 Human-review checkpoint definition
+
+A human-review checkpoint is valid only after all of the following have occurred:
+
+1. all selected work has been integrated into the current branch or worktree output;
+2. relevant tests have been run;
+3. failing tests have been fixed or escalated under the two-attempt rule;
+4. QA and healthcare-safety review has run;
+5. high-confidence QA defects have been fixed or documented;
+6. spec-indexer/build-ledger/SPEC_GAP artifacts have been updated;
+7. PR preparation has run;
+8. if the environment supports PR creation and credentials/permissions exist, the PR has been created or prepared according to repo policy;
+9. if actual PR creation is not available, a PR-ready summary and exact commands/instructions have been generated;
+10. the final report clearly states what changed, tests run, gaps found, risks remaining, and what the user should review.
+
+The orchestrator may decide to create a human-review checkpoint when:
+
+- a coherent vertical slice is complete;
+- a meaningful module tranche is complete;
+- the change set is large enough that review is prudent;
+- several autonomous cycles have completed successfully;
+- risk level increases and review should occur before proceeding;
+- the build-ledger stage gate says review is due.
+
+This checkpoint is the preferred normal ending to a successful larger autonomous build spree.
+
+### 22.5 Autonomous build spree loop
+
+When activated, run this loop.
+
+#### Step 1 — Orient
+
+1. Read this `AGENTS.md`.
+2. Read `.codex/config.toml` if present.
+3. Read nested `AGENTS.md` files relevant to files likely to change.
+4. Read `docs/generated/build-ledger.md`; create it if absent.
+5. Read `docs/generated/build-order.md`; create or refresh it if absent and the spec-indexer exists.
+6. Read `docs/generated/spec-index.md`; create or refresh it if absent and the spec-indexer exists.
+7. Read `docs/generated/SPEC_GAPS.md`; create it if absent.
+8. Inspect current git status.
+9. Identify current branch/worktree and last known stable test result.
+10. Identify open blockers and blocked modules.
+
+#### Step 2 — Select work
+
+Select the next highest-leverage safe tranche of work from the build order. Prefer work in this order:
+
+1. source-of-truth indexing and traceability;
+2. repository/build tooling;
+3. shared contracts and generated types;
+4. RBAC constants and audit scaffolding;
+5. synthetic fixtures;
+6. route and screen shells;
+7. API contract stubs;
+8. event interfaces and validation;
+9. deterministic PreVisit workflow scaffolding;
+10. deterministic primary-care vertical slices;
+11. QA/test hardening;
+12. integration mocks;
+13. AI draft-only scaffolding after deterministic workflows are stable.
+
+Avoid high-risk logic unless the spec is explicit and tests can enforce it.
+
+#### Step 3 — Decide sequential vs parallel
+
+Before implementing, decide whether the selected work should run sequentially or through safe independent parallel tracks or agents.
+
+Use parallel tracks automatically when:
+
+- tasks are independent;
+- file overlap is low;
+- one track can build front-end shells while another builds API stubs, fixtures, contracts, or tests;
+- work can be merged/integrated safely;
+- the active Codex environment supports subagents, worktrees, or parallel cloud threads;
+- the build ledger and spec-index provide clear boundaries.
+
+If true parallel execution is unavailable, emulate the parallel plan sequentially by completing one independent track at a time and integrating after each track.
+
+#### Step 4 — Execute
+
+Implement the selected tranche without asking the user to continue after each item. For each item:
+
+1. trace the item to module IDs, screen IDs, operation IDs, database objects, event names, permissions, and test IDs;
+2. implement only specified behavior;
+3. create SPEC_GAPs instead of guessing;
+4. use synthetic data only;
+5. add or update tests;
+6. run a relevant local check when practical;
+7. update intermediate notes in the build ledger if the item is substantial.
+
+#### Step 5 — Integrate
+
+After sequential or parallel track execution:
+
+1. integrate results track-by-track;
+2. resolve nonsemantic merge issues if safe;
+3. stop and report if conflict resolution would require product or architecture decisions;
+4. run lint/typecheck/build/test checks appropriate to touched areas;
+5. run the spec-indexer check when source artifacts, generated artifacts, event catalogs, schemas, routes, or contracts change.
+
+#### Step 6 — Repair
+
+If tests fail:
+
+1. diagnose root cause;
+2. make one focused repair attempt;
+3. rerun relevant tests;
+4. if still failing, make a second focused repair attempt;
+5. rerun relevant tests;
+6. if still failing, stop under the unfixable-test-failure condition and report clearly.
+
+Do not make broad rewrites to chase a failing test unless the task explicitly authorizes a refactor.
+
+#### Step 7 — Mandatory QA and healthcare-safety review
+
+Before any successful human-review checkpoint, run the QA and healthcare-safety review subroutine in Section 24.
+
+QA is not optional.
+
+Healthcare-safety review is not optional when touched files involve or could affect:
+
+- clinical workflow;
+- billing/coding/revenue-cycle workflow;
+- risk adjustment;
+- payer rules;
+- patient communication;
+- infection control;
+- AI outputs;
+- supervision/chart review;
+- RBAC;
+- audit logging;
+- EHR/payer integrations;
+- patient data handling.
+
+If QA finds high-confidence defects, fix them and rerun relevant tests. If QA finds ambiguity, create SPEC_GAPs.
+
+#### Step 8 — Mandatory PR run
+
+After QA passes or produces only documented nonblocking findings, run the PR-preparation subroutine in Section 25.
+
+If the environment supports authenticated PR creation and repo policy allows it, prepare/create the PR.
+
+If authenticated PR creation is not available, generate a complete PR-ready package:
+
+- branch name suggestion;
+- PR title;
+- PR description;
+- completed build-order items;
+- source-traceability summary;
+- tests run;
+- screenshots/preview instructions if UI changed;
+- SPEC_GAPs opened/resolved;
+- review focus;
+- exact commands the user can run to push/open the PR.
+
+Do not merge automatically unless explicitly authorized by the user and permitted by repo policy.
+
+#### Step 9 — Update ledger and stop for human review
+
+Update:
+
+- `docs/generated/build-ledger.md`;
+- `docs/generated/SPEC_GAPS.md`;
+- any sprint report/PR summary file if the repo uses one.
+
+Then stop for human review only if a stop condition is reached.
+
+
+### 22.6 Safe work categories
+
+Safe autonomous work generally includes:
+
+- repository scaffolding;
+- generated types;
+- contract generation;
+- route shells;
+- screen shells;
+- reusable UI components;
+- synthetic fixtures;
+- test harnesses;
+- deterministic workflows;
+- read-only dashboards;
+- RBAC rendering;
+- audit-log scaffolding;
+- OpenAPI contract stubs;
+- event type definitions from authoritative event catalog;
+- non-sensitive CRUD;
+- documentation generation;
+- spec-indexing;
+- build-ledger maintenance;
+- accessibility improvements;
+- CI setup;
+- local mock services;
+- PR summary and review preparation.
+
+### 22.7 High-risk work categories
+
+High-risk work requires explicit source-of-truth detail and must stop or create a SPEC_GAP when ambiguous:
+
+- clinical decision logic;
+- billing/coding logic;
+- diagnosis logic;
+- medical-necessity logic;
+- risk-adjustment logic;
+- payer-rule enforcement;
+- EHR writeback;
+- patient financial messaging;
+- infection-control routing;
+- AI-generated chart summaries;
+- AI-generated patient communication;
+- supervision/chart-review decisions;
+- prior authorization decisions;
+- claims submission;
+- charge finalization;
+- real patient messaging;
+- real EHR integration;
+- real payer integration;
+- real PHI handling;
+- production deployment;
+- security-sensitive changes;
+- RBAC-sensitive changes.
+
+For high-risk areas, Codex may implement only safe scaffolding, role permissions, audit hooks, UI shells, mocks, deterministic draft workflows, tests, and SPEC_GAPs unless the source of truth explicitly authorizes deeper implementation.
+
+### 22.8 Required final orchestrator report
+
+At any stop condition, report:
+
+1. stop condition reached;
+2. whether QA ran;
+3. whether PR prep/creation ran;
+4. whether parallel tracks were used or considered;
+5. completed build-order items;
+6. module IDs touched;
+7. screen IDs touched;
+8. API operation IDs touched;
+9. database objects touched;
+10. event names touched;
+11. permissions touched;
+12. AI agents touched, if any;
+13. tests run and results;
+14. SPEC_GAPs created/resolved;
+15. files changed;
+16. known limitations;
+17. PR link or PR-ready instructions;
+18. exact recommended next user prompt.
+
+---
+
+## 23. Parallel Build Orchestrator Subroutine
+
+Parallel build orchestration is an internal subroutine of the autonomous build orchestrator. The user should not normally need to request it separately.
+
+### 23.1 Parallelization rule
+
+Do not run parallel agents on the same files unless one task is explicitly review-only.
+
+Parallel tracks must be independent, traceable, mergeable, testable, and safe under the no-liberty rule.
+
+### 23.2 Safe parallel tracks
+
+Preferred independent tracks:
+
+1. front-end route shells and screen scaffolding;
+2. API contract stubs and generated clients;
+3. data model migrations and synthetic seed data;
+4. event types and event-bus scaffolding;
+5. RBAC constants and permission tests;
+6. UI component library and previews;
+7. test harness and Playwright smoke tests;
+8. spec-gap audit and traceability review;
+9. accessibility review;
+10. healthcare safety review.
+
+### 23.3 Avoid parallelizing
+
+Avoid parallelizing:
+
+- clinical logic;
+- billing/coding logic;
+- payer rules;
+- AI behavior;
+- EHR writeback;
+- infection-control decision logic;
+- database schema rewrites;
+- shared architecture refactors;
+- security-sensitive authorization changes.
+
+### 23.4 Parallel subagent roles
+
+When subagents/worktrees are supported, use these roles.
+
+#### Build Orchestrator
+
+Selects work, assigns safe scopes, integrates results, updates the build ledger, prevents conflict, and produces the final report.
+
+#### Frontend Builder
+
+Builds route shells, screens, components, loading states, empty states, error states, permission-denied states, degraded states, accessibility behavior, and Playwright tests using the front-end spec, screen catalog, component registry, route map, and RBAC matrix.
+
+#### API Builder
+
+Builds OpenAPI endpoint stubs, request validation, response envelopes, generated clients, contract tests, and audit hooks. Must not invent business logic.
+
+#### Data Builder
+
+Builds migrations, schema validation, synthetic seed data, indexes, constraints, and fixture generation. Must not use real PHI.
+
+#### Event Builder
+
+Builds event interfaces, producer/consumer scaffolding, event validation, retry/dead-letter patterns, and event tests. Must not invent new event names unless resolving an approved SPEC_GAP.
+
+#### RBAC and Audit Reviewer
+
+Checks permission enforcement, role rendering, audit-log coverage, denied-action tests, and access boundaries.
+
+#### Healthcare Safety Reviewer
+
+Checks that the code does not introduce autonomous diagnosis, autonomous coding, autonomous medical necessity, unauthorized order placement, coercive collections, unsafe infection-control shortcuts, unsupported risk-adjustment behavior, or unapproved EHR/payer writeback.
+
+#### QA Reviewer
+
+Checks test coverage, broken contracts, inconsistent types, route failures, flaky tests, accessibility, build stability, and traceability.
+
+### 23.5 Parallel stop conditions
+
+Stop all parallel tracks if:
+
+1. a shared contract changes unexpectedly;
+2. multiple tracks touch the same critical file;
+3. tests fail due to cross-track conflicts;
+4. a high-risk clinical/billing/compliance decision is encountered;
+5. a blocking SPEC_GAP appears;
+6. a merge conflict cannot be safely resolved.
+
+### 23.6 Integration rule
+
+After parallel work completes:
+
+1. merge or apply results one track at a time;
+2. run lint;
+3. run typecheck;
+4. run unit tests;
+5. run contract tests;
+6. run e2e smoke tests when UI changed;
+7. run spec-indexer check;
+8. update build ledger;
+9. run QA/healthcare-safety review;
+10. prepare PR output.
+
+Do not declare a parallel sprint complete until integrated tests pass or blockers are documented.
+
+---
+
+## 24. AURA QA and Healthcare-Safety Review Protocol
+
+QA and healthcare-safety review is a mandatory internal subroutine.
+
+### 24.1 QA review checklist
+
+Review:
+
+- source-of-truth traceability;
+- no-liberty compliance;
+- module/screen/route/API/event/table/permission alignment;
+- TypeScript/type safety;
+- lint/build health;
+- unit/integration/contract/e2e test coverage;
+- RBAC and permission handling;
+- audit logging for state changes;
+- tenant isolation;
+- synthetic-data-only rule;
+- UI loading/empty/error/permission/degraded states;
+- accessibility;
+- event payload validation;
+- database migration safety;
+- OpenAPI/client consistency;
+- build-ledger accuracy;
+- unresolved SPEC_GAPs.
+
+### 24.2 Healthcare-safety review checklist
+
+Review whether touched work affects or could affect:
+
+- clinical workflow;
+- billing/coding;
+- charge integrity;
+- medical necessity;
+- risk adjustment;
+- payer rules;
+- prior authorization;
+- patient financial messaging;
+- infection control;
+- supervision/chart review;
+- EHR/PM writeback;
+- AI-generated outputs;
+- patient communications;
+- PHI/privacy/security.
+
+Confirm that the implementation preserves human approval and auditability for clinical, billing, coding, infection-control, privacy, compliance, revenue-integrity, and high-risk financial actions.
+
+### 24.3 QA outcome handling
+
+If QA finds high-confidence defects, fix them and rerun relevant tests.
+
+If QA finds ambiguity, create or update a SPEC_GAP.
+
+If QA finds that the branch is review-ready, proceed to the PR preparation protocol.
+
+---
+
+## 25. PR Preparation Protocol
+
+PR preparation is a mandatory internal subroutine.
+
+### 25.1 Required actions
+
+Proceed with this:
+
+1. run all relevant tests that are available;
+2. update `docs/generated/build-ledger.md`;
+3. update `docs/generated/SPEC_GAPS.md`;
+4. prepare the PR-ready summary;
+5. include screenshots or preview instructions if UI changed;
+6. include any exact command needed for the user to push/open/review the PR;
+7. do not merge automatically unless explicitly authorized.
+
+### 25.2 PR summary format
+
+Use or extend the PR summary format in Section 18. The PR summary must also include:
+
+- stop condition;
+- build-order items completed;
+- parallel tracks used or considered;
+- QA/healthcare-safety review result;
+- source-of-truth artifacts used;
+- risks and known limitations;
+- exact recommended next user action.
+
+---
+
+## 26. Build Ledger Protocol
+
+Maintain `docs/generated/build-ledger.md` as the live progress tracker. If it is absent, create it before product implementation.
+
+It must include:
+
+1. current build phase;
+2. current branch/worktree;
+3. current sprint/spree number;
+4. completed build-order items;
+5. current in-progress item;
+6. next 20 queued items;
+7. blocked items;
+8. open SPEC_GAPs;
+9. last passing test command;
+10. last failed test command;
+11. last known stable commit;
+12. PR readiness;
+13. QA/healthcare-safety review status;
+14. parallel tracks used;
+15. recommended next action.
+
+Do not mark an item complete unless implementation and tests are complete or the item is explicitly a documentation/scaffold item with documented validation.
+
+---
+
+## 27. Prompt Routing Table
+
+These prompts are valid user triggers. The autonomous orchestrator should often decide to run the QA, PR, and parallel subroutines internally without separate prompts.
+
+### 27.1 Default prompt
+
+```text
+Run the AURA autonomous build orchestrator.
+```
+
+Run the full autonomous build spree, use parallel tracks when safe, run tests, run QA/healthcare-safety review, prepare PR-ready output, update ledgers, and stop only at the hard stop conditions.
+
+### 27.2 Extended safe-spree prompt
+
+```text
+Run the AURA autonomous build orchestrator in extended safe-spree mode.
+```
+
+Prioritize larger runs of low-risk scaffolding, route shells, type generation, tests, fixtures, docs, API stubs, and build-ledger reconciliation. Do not extend into high-risk clinical, billing, payer, AI, infection-control, or EHR-writeback behavior.
+
+### 27.3 Parallel emphasis prompt
+
+```text
+Run the AURA autonomous build orchestrator with maximum safe parallelization.
+```
+
+Use independent parallel tracks wherever supported, then integrate, test, QA, prepare PR output, and stop for review.
+
+### 27.4 Resume prompt after review
+
+```text
+The review is complete. Resume the AURA autonomous build orchestrator from the build ledger.
+```
+
+Resume after human review, PR feedback, SPEC_GAP resolution, dependency setup, or environment repair.
+
+### 27.5 SPEC_GAP prompt
+
+```text
+Run AURA SPEC_GAP triage.
+```
+
+Review open SPEC_GAPs, classify them, recommend decisions, implement only safe source-of-truth corrections if already authorized, and otherwise stop for user decisions.
+
+### 27.6 QA-only prompt
+
+```text
+Run the AURA QA and healthcare-safety review protocol only. Do not add new product functionality.
+```
+
+Use for review-only checks.
+
+### 27.7 PR-only prompt
+
+```text
+Prepare the current AURA sprint branch for PR review only. Do not add new product functionality.
+```
+
+Use when implementation is done but PR output has not been prepared.
+
+---
+
+## 28. Final directive to Codex
+
+AURA ClinicOS is intended to become a commercial-grade healthcare application. The correct behavior is not to move fastest. The correct behavior is to move fastest **without inventing behavior, breaking safety boundaries, weakening auditability, or losing traceability**.
+
+Always preserve:
+
+- the M00-M35 module structure;
+- the Pre-Visit OS operating model;
+- no-liberty SPEC_GAP discipline;
+- human approval for clinical, billing, coding, infection-control, privacy, compliance, revenue-integrity, and high-risk financial actions;
+- synthetic-data-only development until production security and compliance are separately approved;
+- source-of-truth traceability;
+- commercial quality.

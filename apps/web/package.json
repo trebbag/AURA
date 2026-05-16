@@ -1,0 +1,28 @@
+{
+  "name": "@aura/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.mjs"
+    }
+  },
+  "scripts": {
+    "dev": "next dev",
+    "lint": "node --check src/index.mjs && node --check src/previsit-shells.mjs && node --check src/previsit-shells-smoke.mjs && node --check src/previsit-runtime-smoke.mjs && node --check app/layout.js && node --check app/page.js && node --check app/m07-shell-view.js && node --check app/app/m07/[screenSlug]/page.js && node --check app/not-found.js",
+    "typecheck": "node --check src/index.mjs && node --check src/previsit-shells.mjs && node --check src/previsit-shells-smoke.mjs && node --check src/previsit-runtime-smoke.mjs && node --check app/layout.js && node --check app/page.js && node --check app/m07-shell-view.js && node --check app/app/m07/[screenSlug]/page.js && node --check app/not-found.js",
+    "test": "node src/previsit-shells-smoke.mjs && node src/previsit-runtime-smoke.mjs",
+    "build": "node src/previsit-shells-smoke.mjs && node src/previsit-runtime-smoke.mjs && next build"
+  },
+  "dependencies": {
+    "@aura/contracts": "workspace:*",
+    "@aura/test-fixtures": "workspace:*",
+    "next": "^16.2.6",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6"
+  }
+}
