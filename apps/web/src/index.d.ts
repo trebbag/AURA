@@ -1,2 +1,10 @@
 export * from './previsit-shells.mjs';
+export * from './frontdesk-shells.mjs';
+export * from './qualityguard-shells.mjs';
+export * from './infectionshield-shells.mjs';
+export * from './careops-shells.mjs';
+export * from './flow-rtls-shells.mjs';
+export * from './copilot-shells.mjs';
+export * from './revcycle-shells.mjs';
+export * from './rooming-shells.mjs';
 export { default } from './previsit-shells.mjs';

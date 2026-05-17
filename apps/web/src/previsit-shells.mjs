@@ -148,6 +148,250 @@ export const preVisitScreenDetailBlueprintsById = Object.freeze({
       'Render permission-denied state and verify it contains no PHI.',
       'Simulate stale integration state as static shell metadata and verify high-risk actions remain disabled.'
     ])
+  }),
+  'M07-S02': Object.freeze({
+    sourceStatus: 'source-specified-static-detail',
+    productBehaviorImplemented: false,
+    sourceArtifacts: Object.freeze([
+      'docs/specs/frontend_v6_1/AURA_ClinicOS_Front_End_Elements_Extreme_Detail_Specification_v6_1.md#M07-S02',
+      'docs/specs/v6_1/AURA_ClinicOS_v6_1_QA_Controlled_Full_Functional_Technical_Codex_Specification.md#4.17-Day-before-chart-scrub'
+    ]),
+    requiredLayoutZones: Object.freeze([
+      'Filter bar with role, owner, status, priority, service line, visit type, payer, site, date, and readiness state.',
+      'Queue board or data grid with saved views and SLA heat indicators.',
+      'Task/detail drawer with evidence, source links, comments, attachments, and action history.',
+      'Bulk action toolbar that appears only when selected items share the same permitted action.',
+      'Escalation and handoff panel for assigning named owners and due times.'
+    ]),
+    viewModelFields: Object.freeze([
+      'screenContext',
+      'filters',
+      'summaryMetrics',
+      'items',
+      'selectedItem',
+      'approvalContext',
+      'copilotContext'
+    ]),
+    dataRequirements: Object.freeze([
+      'Screen-specific rows, cards, or canvas nodes must be derived from PreVisitPlan, ChartScrub, HuddleItem, ReadinessLock, HandoffPacket, VisitPrepTask, and PreVisitDefect.',
+      'Selected item detail must include source links, audit history, comments, permitted actions, and validation results.',
+      'Day-before chart scrub output must preserve green, yellow, red, or black readiness labels as source-specified future metadata only until behavior is implemented.'
+    ]),
+    stateBehavior: Object.freeze({
+      loading: 'Render skeletons for header, filters, primary content, and detail drawer; do not show stale PHI without a stale-data banner.',
+      empty: 'Explain why no items exist and offer the safest next action, such as clear filters, create draft, or open configuration.',
+      ready: 'Show all permitted primary actions, filters, source links, and audit history with current data freshness.',
+      'needs-review': 'Display review banner, required reviewer role, reason, due time, and blocked actions until review completes.',
+      'human-review-required': 'Show the draft action, evidence, impact, writeback target, and approval panel; disable finalization until approval.',
+      'integration-stale': 'Keep locally known state visible with a clear stale timestamp and prevent high-risk writeback until refreshed or exception-approved.',
+      'offline-degraded': 'Allow read-only cached views and queue low-risk user notes locally if configured; block irreversible actions.',
+      'permission-denied': 'Show a non-PHI denial message, missing permission category, and route to access request when policy allows.',
+      error: 'Show recoverable error details, retry, contact support, and preserve unsaved user input where safe.'
+    }),
+    guardrails: Object.freeze([
+      'Do not allow mutation when required permission or ABAC context is missing.',
+      'Require reason code for future save/send/approve actions affecting clinical, billing, infection-control, privacy, patient communication, or writeback.',
+      'Show freshness, source system, and stale/conflict indicators for future integration data.',
+      'Keep critical actions disabled until evidence, owner, due time, and review state are complete.',
+      'Do not render NP-ready complete while unresolved black-stop criteria, safety flags, infection-control blocks, payer notice blocks, or missing source links remain.'
+    ]),
+    primaryActions: Object.freeze([
+      'claim task',
+      'assign task',
+      'change priority',
+      'add note',
+      'request evidence',
+      'complete task',
+      'escalate overdue item'
+    ]),
+    uiTestCases: Object.freeze([
+      'Render authorized static shell and verify filter, queue, detail drawer, bulk action, and escalation zones appear.',
+      'Render permission-denied state and verify it contains no PHI.',
+      'Simulate stale integration state as static shell metadata and verify high-risk actions remain disabled.'
+    ])
+  }),
+  'M07-S03': Object.freeze({
+    sourceStatus: 'source-specified-static-detail',
+    productBehaviorImplemented: false,
+    sourceArtifacts: Object.freeze([
+      'docs/specs/frontend_v6_1/AURA_ClinicOS_Front_End_Elements_Extreme_Detail_Specification_v6_1.md#M07-S03',
+      'docs/specs/v6_1/AURA_ClinicOS_v6_1_QA_Controlled_Full_Functional_Technical_Codex_Specification.md#4.18-Morning-huddle-and-flow-design'
+    ]),
+    requiredLayoutZones: Object.freeze([
+      'Filter bar with role, owner, status, priority, service line, visit type, payer, site, date, and readiness state.',
+      'Queue board or data grid with saved views and SLA heat indicators.',
+      'Task/detail drawer with evidence, source links, comments, attachments, and action history.',
+      'Bulk action toolbar that appears only when selected items share the same permitted action.',
+      'Escalation and handoff panel for assigning named owners and due times.'
+    ]),
+    viewModelFields: Object.freeze([
+      'screenContext',
+      'filters',
+      'summaryMetrics',
+      'items',
+      'selectedItem',
+      'approvalContext',
+      'copilotContext'
+    ]),
+    dataRequirements: Object.freeze([
+      'Huddle board rows must be screen-specific rows, cards, or canvas nodes derived from PreVisitPlan, ChartScrub, HuddleItem, ReadinessLock, HandoffPacket, VisitPrepTask, and PreVisitDefect.',
+      'Morning huddle output must group exceptions by patient impact, time sensitivity, owner, and clinic-flow risk as source-specified future metadata only until behavior is implemented.',
+      'Routine green visits must be summarized without wasting huddle time; this scaffold records that rule only and does not classify visits.'
+    ]),
+    stateBehavior: Object.freeze({
+      loading: 'Render skeletons for header, filters, primary content, and detail drawer; do not show stale PHI without a stale-data banner.',
+      empty: 'Explain why no items exist and offer the safest next action, such as clear filters, create draft, or open configuration.',
+      ready: 'Show all permitted primary actions, filters, source links, and audit history with current data freshness.',
+      'needs-review': 'Display review banner, required reviewer role, reason, due time, and blocked actions until review completes.',
+      'human-review-required': 'Show the draft action, evidence, impact, writeback target, and approval panel; disable finalization until approval.',
+      'integration-stale': 'Keep locally known state visible with a clear stale timestamp and prevent high-risk writeback until refreshed or exception-approved.',
+      'offline-degraded': 'Allow read-only cached views and queue low-risk user notes locally if configured; block irreversible actions.',
+      'permission-denied': 'Show a non-PHI denial message, missing permission category, and route to access request when policy allows.',
+      error: 'Show recoverable error details, retry, contact support, and preserve unsaved user input where safe.'
+    }),
+    guardrails: Object.freeze([
+      'Do not allow mutation when required permission or ABAC context is missing.',
+      'Require reason code for future save/send/approve actions affecting clinical, billing, infection-control, privacy, patient communication, or writeback.',
+      'Show freshness, source system, and stale/conflict indicators for future integration data.',
+      'Keep critical actions disabled until evidence, owner, due time, and review state are complete.',
+      'Do not render NP-ready complete while unresolved black-stop criteria, safety flags, infection-control blocks, payer notice blocks, or missing source links remain.'
+    ]),
+    primaryActions: Object.freeze([
+      'claim task',
+      'assign task',
+      'change priority',
+      'add note',
+      'request evidence',
+      'complete task',
+      'escalate overdue item'
+    ]),
+    uiTestCases: Object.freeze([
+      'Render authorized static shell and verify filter, queue, detail drawer, bulk action, and escalation zones appear.',
+      'Render permission-denied state and verify it contains no PHI.',
+      'Simulate stale integration state as static shell metadata and verify high-risk actions remain disabled.'
+    ])
+  }),
+  'M07-S04': Object.freeze({
+    sourceStatus: 'source-specified-static-detail',
+    productBehaviorImplemented: false,
+    sourceArtifacts: Object.freeze([
+      'docs/specs/frontend_v6_1/AURA_ClinicOS_Front_End_Elements_Extreme_Detail_Specification_v6_1.md#M07-S04',
+      'docs/specs/v6_1/AURA_ClinicOS_v6_1_QA_Controlled_Full_Functional_Technical_Codex_Specification.md#AURA-PreVisit-primary-workflows'
+    ]),
+    requiredLayoutZones: Object.freeze([
+      'Sticky context header with tenant, site, date/session, role, data freshness, and global critical alerts.',
+      'Metric tile row summarizing volume, risk, SLA breach, unresolved blockers, and integration health.',
+      'Main operational board with prioritized rows/cards and drill-down drawers.',
+      'Right-side CopilotSidecar for explanation, draft huddle notes, or recommended next actions.',
+      'Bottom audit/event stream showing last high-impact changes.'
+    ]),
+    viewModelFields: Object.freeze([
+      'screenContext',
+      'filters',
+      'summaryMetrics',
+      'items',
+      'selectedItem',
+      'approvalContext',
+      'copilotContext'
+    ]),
+    dataRequirements: Object.freeze([
+      'Readiness lock console rows must preserve current state, owner, next action, blockers, source evidence, audit trail, and available commands as future source-specified metadata.',
+      'Day-before readiness lock classifies visits as green, yellow, red, or black and routes unresolved issues to named owners before the morning huddle; this scaffold records that rule only and does not classify or route visits.',
+      'Readiness lock snapshots are source-specified for 24 hours before, huddle, check-in, rooming, NP entry, checkout, and claim readiness; this scaffold does not persist snapshots.'
+    ]),
+    stateBehavior: Object.freeze({
+      loading: 'Render skeletons for header, filters, primary content, and detail drawer; do not show stale PHI without a stale-data banner.',
+      empty: 'Explain why no items exist and offer the safest next action, such as clear filters, create draft, or open configuration.',
+      ready: 'Show all permitted primary actions, filters, source links, and audit history with current data freshness.',
+      'needs-review': 'Display review banner, required reviewer role, reason, due time, and blocked actions until review completes.',
+      'human-review-required': 'Show the draft action, evidence, impact, writeback target, and approval panel; disable finalization until approval.',
+      'integration-stale': 'Keep locally known state visible with a clear stale timestamp and prevent high-risk writeback until refreshed or exception-approved.',
+      'offline-degraded': 'Allow read-only cached views and queue low-risk user notes locally if configured; block irreversible actions.',
+      'permission-denied': 'Show a non-PHI denial message, missing permission category, and route to access request when policy allows.',
+      error: 'Show recoverable error details, retry, contact support, and preserve unsaved user input where safe.'
+    }),
+    guardrails: Object.freeze([
+      'Do not allow mutation when required permission or ABAC context is missing.',
+      'Require reason code for future save/send/approve actions affecting clinical, billing, infection-control, privacy, patient communication, or writeback.',
+      'Show freshness, source system, and stale/conflict indicators for future integration data.',
+      'Keep critical actions disabled until evidence, owner, due time, and review state are complete.',
+      'Do not render NP-ready complete while unresolved black-stop criteria, safety flags, infection-control blocks, payer notice blocks, or missing source links remain.'
+    ]),
+    primaryActions: Object.freeze([
+      'open priority item',
+      'acknowledge alert',
+      'drill into metric',
+      'assign owner',
+      'create huddle item',
+      'export permitted summary'
+    ]),
+    uiTestCases: Object.freeze([
+      'Render authorized static shell and verify required layout zones and components appear.',
+      'Render permission-denied state and verify it contains no PHI.',
+      'Simulate stale integration state as static shell metadata and verify high-risk actions remain disabled.'
+    ])
+  }),
+  'M07-S05': Object.freeze({
+    sourceStatus: 'source-specified-static-detail',
+    productBehaviorImplemented: false,
+    sourceArtifacts: Object.freeze([
+      'docs/specs/frontend_v6_1/AURA_ClinicOS_Front_End_Elements_Extreme_Detail_Specification_v6_1.md#M07-S05',
+      'docs/specs/v6_1/AURA_ClinicOS_v6_1_QA_Controlled_Full_Functional_Technical_Codex_Specification.md#NP-Handoff-Composer'
+    ]),
+    requiredLayoutZones: Object.freeze([
+      'Left stepper or section rail listing configuration sections, validation state, draft/published status, and dependencies.',
+      'Central authoring canvas with form controls, rule blocks, field mappings, templates, or content fragments.',
+      'Right validation panel with errors, warnings, simulation results, and impact preview.',
+      'Version history and diff viewer available before publish.',
+      'Publish/submit action panel with approval requirements and rollback notes.'
+    ]),
+    viewModelFields: Object.freeze([
+      'screenContext',
+      'filters',
+      'summaryMetrics',
+      'items',
+      'selectedItem',
+      'approvalContext',
+      'copilotContext'
+    ]),
+    dataRequirements: Object.freeze([
+      'NP handoff builder must preserve a concise, source-linked, staff-verified briefing with patient agenda, safety flags, RCM caveats, clinical data, quality gaps, care-management opportunities, infection status, completed tasks, and NP decisions needed as future source-specified metadata only.',
+      'The handoff must distinguish staff-completed preparation from NP-required clinical decisions and attestations; this scaffold records that rule only and does not produce clinical handoff content.',
+      'handoff.ready must remain blocked in future behavior when critical source links, owner resolution, infection-control block, payer notice, or safety escalation remains unresolved without approved exception; this scaffold does not emit events.'
+    ]),
+    stateBehavior: Object.freeze({
+      loading: 'Render skeletons for header, filters, primary content, and detail drawer; do not show stale PHI without a stale-data banner.',
+      empty: 'Explain why no items exist and offer the safest next action, such as clear filters, create draft, or open configuration.',
+      ready: 'Show all permitted primary actions, filters, source links, and audit history with current data freshness.',
+      'needs-review': 'Display review banner, required reviewer role, reason, due time, and blocked actions until review completes.',
+      'human-review-required': 'Show the draft action, evidence, impact, writeback target, and approval panel; disable finalization until approval.',
+      'integration-stale': 'Keep locally known state visible with a clear stale timestamp and prevent high-risk writeback until refreshed or exception-approved.',
+      'offline-degraded': 'Allow read-only cached views and queue low-risk user notes locally if configured; block irreversible actions.',
+      'permission-denied': 'Show a non-PHI denial message, missing permission category, and route to access request when policy allows.',
+      error: 'Show recoverable error details, retry, contact support, and preserve unsaved user input where safe.'
+    }),
+    guardrails: Object.freeze([
+      'Do not allow mutation when required permission or ABAC context is missing.',
+      'Require reason code for future save/send/approve actions affecting clinical, billing, infection-control, privacy, patient communication, or writeback.',
+      'Show freshness, source system, and stale/conflict indicators for future integration data.',
+      'Keep critical actions disabled until evidence, owner, due time, and review state are complete.',
+      'Do not render NP-ready complete or publish handoff.ready while unresolved black-stop criteria, safety flags, infection-control blocks, payer notice blocks, missing source links, owner resolution gaps, or safety escalations remain without approved exception.',
+      'AI handoff content must remain draft support with source links, confidence, and staff verification before any future handoff insertion or writeback.'
+    ]),
+    primaryActions: Object.freeze([
+      'create draft',
+      'save draft',
+      'validate configuration',
+      'simulate impact',
+      'request approval',
+      'publish approved version',
+      'view diff'
+    ]),
+    uiTestCases: Object.freeze([
+      'Render authorized static shell and verify stepper, authoring canvas, validation panel, diff viewer, and publish approval zones appear.',
+      'Render permission-denied state and verify it contains no PHI.',
+      'Simulate stale integration state as static shell metadata and verify high-risk publish actions remain disabled.'
+    ])
   })
 });
 

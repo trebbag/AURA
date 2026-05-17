@@ -1,6 +1,6 @@
 # Recommended Build Order
 
-Generated: 2026-05-16T02:10:04.517Z
+Generated: 2026-05-16T17:29:27.359Z
 
 This order is derived from `AGENTS.md` first-build rules plus current source-of-truth artifact traceability. It is not a feature implementation plan.
 
@@ -28,7 +28,7 @@ This order is derived from `AGENTS.md` first-build rules plus current source-of-
 | 3 | M01 | Shared identity/RBAC/ABAC contracts before protected workflows. | 5 screens, 33 operations, 5 events, 10 tests |
 | 4 | M03 | Readiness Graph contracts and shared encounter state. | 5 screens, 39 operations, 5 events, 10 tests |
 | 5 | M04 | Work queue/event fabric contracts and deterministic task routing. | 5 screens, 39 operations, 6 events, 10 tests |
-| 6 | M07 | AURA PreVisit vertical slice: Schedule Readiness Board, Visit Readiness Detail, Role-Based Work Queue, Morning Huddle Board, NP Handoff Viewer, Audit Log. | 5 screens, 39 operations, 6 events, 10 tests |
+| 6 | M07 | AURA PreVisit vertical slice using source-cataloged routes: M07-S01 Pre-Visit Command Center, M07-S02 Day-before scrub board, M07-S03 Huddle board, M07-S04 Readiness lock console, M07-S05 NP handoff builder, and Audit Log. | 5 screens, 39 operations, 6 events, 10 tests |
 | 7 | M08 | FrontDesk shell after PreVisit readiness inputs are traceable. | 5 screens, 36 operations, 5 events, 10 tests |
 | 8 | M16 | Rooming shell and final NP handoff support. | 5 screens, 36 operations, 5 events, 10 tests |
 | 9 | M11 | RevCycle shell with human-reviewed, compliant revenue readiness only. | 5 screens, 39 operations, 5 events, 10 tests |

@@ -97,6 +97,53 @@ assert(commandCenterShell.detailBlueprint.guardrails.some((guardrail) => guardra
 assert(commandCenterShell.detailBlueprint.primaryActions.includes('create huddle item'));
 assert(commandCenterShell.detailBlueprint.stateBehavior['permission-denied'].includes('non-PHI'));
 
+const dayBeforeScrubShell = getPreVisitScreenShell('M07-S02');
+assert(dayBeforeScrubShell?.detailBlueprint, 'M07-S02 should expose source-specified static detail blueprint');
+assert.equal(dayBeforeScrubShell.detailBlueprint.productBehaviorImplemented, false);
+assert(dayBeforeScrubShell.detailBlueprint.requiredLayoutZones.some((zone) => zone.includes('Filter bar with role')));
+assert(dayBeforeScrubShell.detailBlueprint.requiredLayoutZones.some((zone) => zone.includes('Queue board or data grid')));
+assert(dayBeforeScrubShell.detailBlueprint.viewModelFields.includes('selectedItem'));
+assert(dayBeforeScrubShell.detailBlueprint.dataRequirements.some((requirement) => requirement.includes('green, yellow, red, or black')));
+assert(dayBeforeScrubShell.detailBlueprint.guardrails.some((guardrail) => guardrail.includes('ABAC context')));
+assert(dayBeforeScrubShell.detailBlueprint.primaryActions.includes('claim task'));
+assert(dayBeforeScrubShell.detailBlueprint.primaryActions.includes('escalate overdue item'));
+assert(dayBeforeScrubShell.detailBlueprint.stateBehavior['offline-degraded'].includes('block irreversible actions'));
+
+const huddleBoardShell = getPreVisitScreenShell('M07-S03');
+assert(huddleBoardShell?.detailBlueprint, 'M07-S03 should expose source-specified static detail blueprint');
+assert.equal(huddleBoardShell.detailBlueprint.productBehaviorImplemented, false);
+assert(huddleBoardShell.detailBlueprint.requiredLayoutZones.some((zone) => zone.includes('Escalation and handoff panel')));
+assert(huddleBoardShell.detailBlueprint.viewModelFields.includes('approvalContext'));
+assert(huddleBoardShell.detailBlueprint.dataRequirements.some((requirement) => requirement.includes('patient impact')));
+assert(huddleBoardShell.detailBlueprint.dataRequirements.some((requirement) => requirement.includes('does not classify visits')));
+assert(huddleBoardShell.detailBlueprint.guardrails.some((guardrail) => guardrail.includes('critical actions disabled')));
+assert(huddleBoardShell.detailBlueprint.primaryActions.includes('assign task'));
+assert(huddleBoardShell.detailBlueprint.stateBehavior['permission-denied'].includes('non-PHI'));
+
+const readinessLockShell = getPreVisitScreenShell('M07-S04');
+assert(readinessLockShell?.detailBlueprint, 'M07-S04 should expose source-specified static detail blueprint');
+assert.equal(readinessLockShell.detailBlueprint.productBehaviorImplemented, false);
+assert(readinessLockShell.detailBlueprint.requiredLayoutZones.some((zone) => zone.includes('Metric tile row')));
+assert(readinessLockShell.detailBlueprint.requiredLayoutZones.some((zone) => zone.includes('Bottom audit/event stream')));
+assert(readinessLockShell.detailBlueprint.viewModelFields.includes('summaryMetrics'));
+assert(readinessLockShell.detailBlueprint.dataRequirements.some((requirement) => requirement.includes('does not classify or route visits')));
+assert(readinessLockShell.detailBlueprint.dataRequirements.some((requirement) => requirement.includes('does not persist snapshots')));
+assert(readinessLockShell.detailBlueprint.guardrails.some((guardrail) => guardrail.includes('NP-ready')));
+assert(readinessLockShell.detailBlueprint.primaryActions.includes('acknowledge alert'));
+assert(readinessLockShell.detailBlueprint.stateBehavior['needs-review'].includes('blocked actions'));
+
+const npHandoffShell = getPreVisitScreenShell('M07-S05');
+assert(npHandoffShell?.detailBlueprint, 'M07-S05 should expose source-specified static detail blueprint');
+assert.equal(npHandoffShell.detailBlueprint.productBehaviorImplemented, false);
+assert(npHandoffShell.detailBlueprint.requiredLayoutZones.some((zone) => zone.includes('Left stepper or section rail')));
+assert(npHandoffShell.detailBlueprint.requiredLayoutZones.some((zone) => zone.includes('Publish/submit action panel')));
+assert(npHandoffShell.detailBlueprint.viewModelFields.includes('copilotContext'));
+assert(npHandoffShell.detailBlueprint.dataRequirements.some((requirement) => requirement.includes('source-linked, staff-verified briefing')));
+assert(npHandoffShell.detailBlueprint.dataRequirements.some((requirement) => requirement.includes('does not produce clinical handoff content')));
+assert(npHandoffShell.detailBlueprint.guardrails.some((guardrail) => guardrail.includes('draft support')));
+assert(npHandoffShell.detailBlueprint.primaryActions.includes('publish approved version'));
+assert(npHandoffShell.detailBlueprint.stateBehavior['human-review-required'].includes('disable finalization'));
+
 assert.equal(getPreVisitScreenShell('M07-S01')?.route, '/app/m07/pre-visit-command-center');
 assert.equal(getPreVisitRouteShell('/app/m07/huddle-board')?.screenId, 'M07-S03');
 assert.equal(getPreVisitRouteShellBySlug('huddle-board')?.screenId, 'M07-S03');

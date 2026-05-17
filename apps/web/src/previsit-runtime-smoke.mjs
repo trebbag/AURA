@@ -47,6 +47,41 @@ for (const runtimeRoute of preVisitRuntimeRoutes) {
     assert(markup.includes('State Behavior Source Map'));
     assert(markup.includes('permission-denied: Show a non-PHI denial message'));
   }
+  if (shell.screenId === 'M07-S02') {
+    assert(markup.includes('Required Layout Zones'));
+    assert(markup.includes('Filter bar with role'));
+    assert(markup.includes('Queue board or data grid'));
+    assert(markup.includes('View Model Fields'));
+    assert(markup.includes('selectedItem'));
+    assert(markup.includes('State Behavior Source Map'));
+    assert(markup.includes('offline-degraded: Allow read-only cached views'));
+  }
+  if (shell.screenId === 'M07-S03') {
+    assert(markup.includes('Required Layout Zones'));
+    assert(markup.includes('Escalation and handoff panel'));
+    assert(markup.includes('View Model Fields'));
+    assert(markup.includes('approvalContext'));
+    assert(markup.includes('State Behavior Source Map'));
+    assert(markup.includes('ready: Show all permitted primary actions'));
+  }
+  if (shell.screenId === 'M07-S04') {
+    assert(markup.includes('Required Layout Zones'));
+    assert(markup.includes('Metric tile row'));
+    assert(markup.includes('Bottom audit/event stream'));
+    assert(markup.includes('View Model Fields'));
+    assert(markup.includes('summaryMetrics'));
+    assert(markup.includes('State Behavior Source Map'));
+    assert(markup.includes('needs-review: Display review banner'));
+  }
+  if (shell.screenId === 'M07-S05') {
+    assert(markup.includes('Required Layout Zones'));
+    assert(markup.includes('Left stepper or section rail'));
+    assert(markup.includes('Publish/submit action panel'));
+    assert(markup.includes('View Model Fields'));
+    assert(markup.includes('copilotContext'));
+    assert(markup.includes('State Behavior Source Map'));
+    assert(markup.includes('human-review-required: Show the draft action'));
+  }
 }
 
 assert.equal(getPreVisitRouteShellBySlug('unknown'), undefined);

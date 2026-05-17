@@ -275,11 +275,11 @@ The first implementation sequence should be:
 3. Shared contracts from OpenAPI, event catalog, RBAC, route map, and screen catalog.
 4. Synthetic fixture model for the reference clinic: 4 NPs, 1 MA per NP, 30-minute visits, supervising physician chart-review queue.
 5. AURA PreVisit vertical slice:
-   - Schedule Readiness Board;
-   - Visit Readiness Detail;
-   - Role-Based Work Queue;
-   - Morning Huddle Board;
-   - NP Handoff Viewer;
+   - `M07-S01` Pre-Visit Command Center at `/app/m07/pre-visit-command-center`;
+   - `M07-S02` Day-before scrub board at `/app/m07/day-before-scrub-board`;
+   - `M07-S03` Huddle board at `/app/m07/huddle-board`;
+   - `M07-S04` Readiness lock console at `/app/m07/readiness-lock-console`;
+   - `M07-S05` NP handoff builder at `/app/m07/np-handoff-builder`;
    - Audit log.
 6. AURA FrontDesk and Rooming shell.
 7. AURA RevCycle shell.

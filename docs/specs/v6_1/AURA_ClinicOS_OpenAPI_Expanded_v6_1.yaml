@@ -89045,36 +89045,87 @@ components:
     SuccessEnvelope:
       type: object
       required:
+      - requestId
+      - tenantId
       - data
-      - audit
+      - warnings
+      - errors
+      - auditRef
+      - permissions
       properties:
-        data: {}
-        audit:
-          $ref: '#/components/schemas/AuditContext'
-        validation:
-          $ref: '#/components/schemas/ValidationResult'
+        requestId:
+          type: string
+          format: uuid
+        tenantId:
+          type: string
+          format: uuid
+        data:
+          type:
+          - object
+          - array
+          - 'null'
+        warnings:
+          type: array
+          items:
+            type: string
+        errors:
+          type: array
+          items: {}
+        auditRef:
+          type: string
+          format: uuid
+        permissions:
+          type: object
+          required:
+          - canEdit
+          - canApprove
+          properties:
+            canEdit:
+              type: boolean
+            canApprove:
+              type: boolean
     ErrorEnvelope:
       type: object
       required:
-      - error
-      - audit
+      - requestId
+      - tenantId
+      - data
+      - warnings
+      - errors
+      - auditRef
+      - permissions
       properties:
-        error:
+        requestId:
+          type: string
+          format: uuid
+        tenantId:
+          type: string
+          format: uuid
+        data:
+          type:
+          - object
+          - array
+          - 'null'
+        warnings:
+          type: array
+          items:
+            type: string
+        errors:
+          type: array
+          items: {}
+        auditRef:
+          type: string
+          format: uuid
+        permissions:
           type: object
           required:
-          - code
-          - message
+          - canEdit
+          - canApprove
           properties:
-            code:
-              type: string
-            message:
-              type: string
-            details:
-              type: array
-              items:
-                type: string
-        audit:
-          $ref: '#/components/schemas/AuditContext'
+            canEdit:
+              type: boolean
+            canApprove:
+              type: boolean
     PolicyVersion:
       type: object
       properties:

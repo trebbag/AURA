@@ -1,7 +1,7 @@
 # SPEC_GAP-0033 — PreVisit build-order screen names do not map cleanly to frontend route catalog
 
 ## Status
-Open
+Resolved
 
 ## Area / module
 M07 — AURA PreVisit
@@ -46,4 +46,12 @@ Use the frontend screen catalog and route map as the executable runtime route so
 Option 3. Keep the executable build order aligned to the existing frontend catalog and route map, then add aliases only if product/design review explicitly requires them.
 
 ## Resolution
-Pending user decision.
+Option 3 accepted by user. The executable build order now uses the source-cataloged M07 frontend screen IDs and routes:
+
+- `M07-S01` — Pre-Visit Command Center — `/app/m07/pre-visit-command-center`
+- `M07-S02` — Day-before scrub board — `/app/m07/day-before-scrub-board`
+- `M07-S03` — Huddle board — `/app/m07/huddle-board`
+- `M07-S04` — Readiness lock console — `/app/m07/readiness-lock-console`
+- `M07-S05` — NP handoff builder — `/app/m07/np-handoff-builder`
+
+The older build-order labels remain historical/product-intent language only unless a future source-of-truth update adds explicit aliases, screen IDs, routes, RBAC rows, tests, and acceptance criteria.

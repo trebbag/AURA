@@ -1,7 +1,7 @@
 {
   "contractName": "AURA ClinicOS shared source-of-truth contracts",
   "contractVersion": "0.1.0",
-  "generatedAt": "2026-05-16T01:57:28.000Z",
+  "generatedAt": "2026-05-16T04:12:33.768Z",
   "safety": {
     "syntheticDataOnly": true,
     "productBehaviorImplemented": false,
@@ -16,8 +16,8 @@
     {
       "key": "agents",
       "path": "AGENTS.md",
-      "bytes": 43443,
-      "sha256": "74b68269d10155420e1172137c0422907e1a40fc2f3edf8eba33909db2864753"
+      "bytes": 43660,
+      "sha256": "ecc5ed17ae3aac363560638d7188b7e763e80ba7c60c9c7d51cc88e36c6c434f"
     },
     {
       "key": "manifest",
@@ -46,8 +46,8 @@
     {
       "key": "openapi",
       "path": "docs/specs/v6_1/AURA_ClinicOS_OpenAPI_Expanded_v6_1.yaml",
-      "bytes": 2721753,
-      "sha256": "6ab293e2939e9337a1b81f1793b6a50222c0468bb317e356ab464c60a09a6c77"
+      "bytes": 2722696,
+      "sha256": "80044de7afca848b7564fcd18df697891efc9dcea0bcb6e3f5fa58766d9b9d2e"
     },
     {
       "key": "sql",

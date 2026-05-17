@@ -1,0 +1,20 @@
+{
+  "name": "@aura/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.mjs"
+    }
+  },
+  "scripts": {
+    "lint": "node --check src/index.mjs && node --check src/api-stubs-smoke.mjs",
+    "typecheck": "node --check src/index.mjs && node --check src/api-stubs-smoke.mjs",
+    "test": "node src/api-stubs-smoke.mjs",
+    "build": "node src/api-stubs-smoke.mjs"
+  }
+}

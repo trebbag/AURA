@@ -1,0 +1,199 @@
+import type { ModuleId, OpenApiOperationContract, OperationId } from '../../../packages/contracts/src/index.d.ts';
+
+export interface ApiOperationStub extends OpenApiOperationContract {
+  implementationStatus: 'contract_stub_only';
+  responseEnvelopeFields: readonly string[];
+  productBehaviorImplemented: false;
+  runtimeHandlerImplemented: false;
+  requestValidationImplemented: false;
+  responseSerializationImplemented: false;
+  generatedClientImplemented: false;
+  authorizationEnforcementImplemented: false;
+  rbacEnforcementImplemented: false;
+  auditPersistenceImplemented: false;
+  databaseAccessImplemented: false;
+  eventEmissionImplemented: false;
+  workflowRoutingImplemented: false;
+  externalCallsImplemented: false;
+  writebackImplemented: false;
+}
+
+export interface ApiDisabledRuntimeModuleSlice {
+  moduleId: ModuleId;
+  moduleName: string;
+  operationCount: number;
+  moduleClassName: string;
+  controllerClassName: string;
+  providerClassName: string;
+  runtimeHandlersImplemented: false;
+  productBehaviorImplemented: false;
+}
+
+export interface ApiDisabledRuntimeShell {
+  sourceGapId: 'SPEC_GAP-0039';
+  sourceGapStatus: 'resolved';
+  selectedOption: 'option-1';
+  shellName: 'AURA API disabled runtime shell';
+  rootModule: 'AuraApiRuntimeModule';
+  modulePattern: string;
+  runtimeServerPackage: '@nestjs/core';
+  validationLibrary: readonly ['class-validator', 'class-transformer'];
+  responseEnvelopeFields: readonly ['requestId', 'tenantId', 'data', 'warnings', 'errors', 'auditRef', 'permissions'];
+  deniedAuthorizationEventName: 'access.denied';
+  auditStorageObject: 'aura.audit_log';
+  idempotencyHeaderName: 'Idempotency-Key';
+  moduleCount: number;
+  operationCount: number;
+  moduleSlices: readonly ApiDisabledRuntimeModuleSlice[];
+  startsServer: false;
+  listensOnPort: false;
+  registersRuntimeHandlers: false;
+  validatesRequests: false;
+  serializesRuntimeResponses: false;
+  generatesApiClients: false;
+  enforcesAuthorization: false;
+  enforcesRbac: false;
+  persistsAuditLog: false;
+  performsDatabaseAccess: false;
+  emitsEvents: false;
+  performsWorkflowRouting: false;
+  callsExternalSystems: false;
+  performsWriteback: false;
+  productBehaviorImplemented: false;
+}
+
+export interface ApiStubRegistryReport {
+  sourceHealth: {
+    generatedSpecGaps: number;
+    productBehaviorImplemented: boolean;
+  };
+  operationCount: number;
+  moduleCount: number;
+  modules: readonly ModuleId[];
+  operationsMissingOperationId: readonly string[];
+  operationsMissingPath: readonly OperationId[];
+  operationsMissingModuleId: readonly OperationId[];
+  operationsMissingAuthorizedRoles: readonly OperationId[];
+  operationsMissingAuthorizedRoleCount: number;
+  operationsWithRuntimeBehavior: readonly OperationId[];
+  responseEnvelope: typeof apiResponseEnvelopeContract;
+  runtimeBoundary: typeof apiRuntimeBoundaryContract;
+  runtimeBlocker: typeof apiRuntimeReadinessBlocker;
+  disabledRuntimeShell: ApiDisabledRuntimeShell;
+  safety: typeof apiStubSafety;
+}
+
+export declare const apiStubSafety: Readonly<Record<string, boolean>>;
+export declare const apiResponseEnvelopeContract: Readonly<{
+  sourceGapId: 'SPEC_GAP-0038';
+  sourceGapStatus: 'resolved';
+  canonicalSource: string;
+  openApiSource: string;
+  fields: readonly ['requestId', 'tenantId', 'data', 'warnings', 'errors', 'auditRef', 'permissions'];
+  productBehaviorImplemented: false;
+}>;
+export declare const apiRuntimeReadinessBlocker: Readonly<{
+  specGapId: 'SPEC_GAP-0039';
+  status: 'resolved';
+  reason: string;
+  safeFallback: string;
+}>;
+export declare const apiRuntimeBoundaryContract: Readonly<{
+  sourceGapId: 'SPEC_GAP-0039';
+  sourceGapStatus: 'resolved';
+  selectedOption: 'option-1';
+  resolutionDate: '2026-05-16';
+  sourceBackedDecisions: Readonly<{
+    backendLanguage: 'TypeScript';
+    apiStyle: 'OpenAPI-first';
+    serviceBoundary: 'modular-api-service';
+    preferredRuntimeModularity: 'NestJS-style';
+    responseEnvelope: readonly ['requestId', 'tenantId', 'data', 'warnings', 'errors', 'auditRef', 'permissions'];
+  }>;
+  runtimeServerPackage: Readonly<{
+    primaryPackage: '@nestjs/core';
+    companionPackages: readonly ['@nestjs/common', '@nestjs/platform-express', 'reflect-metadata', 'rxjs'];
+    installStatus: 'not_installed_in_disabled_shell';
+    bootstrapShape: string;
+  }>;
+  validationLibrary: Readonly<{
+    packages: readonly ['class-validator', 'class-transformer'];
+    integrationPoint: 'future NestJS ValidationPipe';
+    validationErrorEnvelopeMapping: string;
+  }>;
+  responseSerialization: Readonly<{
+    helperName: 'future serializeAuraApiEnvelope';
+    successShape: string;
+    errorShape: string;
+  }>;
+  deniedAuthorization: Readonly<{
+    httpStatus: 403;
+    errorCode: 'AURA_PERMISSION_DENIED';
+    auditEventName: 'access.denied';
+    responsePermissionMetadata: string;
+    implementationStatus: 'not_implemented';
+  }>;
+  generatedClient: Readonly<{
+    toolchain: 'openapi-typescript';
+    source: string;
+    output: 'packages/api-client/src/generated/aura-openapi.d.ts';
+    implementationStatus: 'not_implemented';
+  }>;
+  auditPersistence: Readonly<{
+    storageObject: 'aura.audit_log';
+    failureMode: string;
+    implementationStatus: 'not_implemented';
+  }>;
+  idempotencyPolicy: Readonly<{
+    headerName: 'Idempotency-Key';
+    appliesTo: string;
+    storageConstraint: string;
+    implementationStatus: 'not_implemented';
+  }>;
+  disabledRuntimeShellApproved: true;
+  runtimeServerFrameworkSelected: true;
+  runtimeServerImplemented: false;
+  executableHandlersBlocked: true;
+  productRuntimeBehaviorImplemented: false;
+  productBehaviorImplemented: false;
+}>;
+export declare const apiDisabledRuntimeShell: Readonly<ApiDisabledRuntimeShell>;
+export declare const apiOperationStubs: readonly ApiOperationStub[];
+export declare const apiOperationStubsById: Partial<Record<OperationId, ApiOperationStub>>;
+export declare const apiOperationStubsByModule: Partial<Record<ModuleId, readonly ApiOperationStub[]>>;
+export declare function getApiOperationStub(operationId: OperationId | string): ApiOperationStub | undefined;
+export declare function getApiOperationStubsForModule(moduleId: ModuleId | string): readonly ApiOperationStub[];
+export declare function buildApiStubRegistryReport(): ApiStubRegistryReport;
+export declare function validateApiStubRegistry(): Readonly<{
+  ok: boolean;
+  generatedSpecGaps: number;
+  operationCount: number;
+  moduleCount: number;
+  operationsMissingOperationId: readonly string[];
+  operationsMissingPath: readonly OperationId[];
+  operationsMissingModuleId: readonly OperationId[];
+  operationsMissingAuthorizedRoleCount: number;
+  operationsWithRuntimeBehavior: readonly OperationId[];
+  sourceGapStatus: 'resolved';
+  runtimeBoundaryStatus: 'resolved';
+  disabledRuntimeShellApproved: true;
+  runtimeServerImplemented: false;
+  executableHandlersBlocked: true;
+  disabledRuntimeShellStartsServer: false;
+  runtimeSpecGapId: 'SPEC_GAP-0039';
+}>;
+declare const defaultExport: Readonly<{
+  apiOperationStubs: typeof apiOperationStubs;
+  apiOperationStubsById: typeof apiOperationStubsById;
+  apiOperationStubsByModule: typeof apiOperationStubsByModule;
+  apiDisabledRuntimeShell: typeof apiDisabledRuntimeShell;
+  apiResponseEnvelopeContract: typeof apiResponseEnvelopeContract;
+  apiRuntimeBoundaryContract: typeof apiRuntimeBoundaryContract;
+  apiRuntimeReadinessBlocker: typeof apiRuntimeReadinessBlocker;
+  apiStubSafety: typeof apiStubSafety;
+  buildApiStubRegistryReport: typeof buildApiStubRegistryReport;
+  getApiOperationStub: typeof getApiOperationStub;
+  getApiOperationStubsForModule: typeof getApiOperationStubsForModule;
+  validateApiStubRegistry: typeof validateApiStubRegistry;
+}>;
+export default defaultExport;

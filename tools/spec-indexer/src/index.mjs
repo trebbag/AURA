@@ -861,7 +861,7 @@ function buildOrder(index) {
     ['M01', 'Shared identity/RBAC/ABAC contracts before protected workflows.'],
     ['M03', 'Readiness Graph contracts and shared encounter state.'],
     ['M04', 'Work queue/event fabric contracts and deterministic task routing.'],
-    ['M07', 'AURA PreVisit vertical slice: Schedule Readiness Board, Visit Readiness Detail, Role-Based Work Queue, Morning Huddle Board, NP Handoff Viewer, Audit Log.'],
+    ['M07', 'AURA PreVisit vertical slice using source-cataloged routes: M07-S01 Pre-Visit Command Center, M07-S02 Day-before scrub board, M07-S03 Huddle board, M07-S04 Readiness lock console, M07-S05 NP handoff builder, and Audit Log.'],
     ['M08', 'FrontDesk shell after PreVisit readiness inputs are traceable.'],
     ['M16', 'Rooming shell and final NP handoff support.'],
     ['M11', 'RevCycle shell with human-reviewed, compliant revenue readiness only.'],
