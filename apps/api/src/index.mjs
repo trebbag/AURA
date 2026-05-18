@@ -103,6 +103,28 @@ export const apiRuntimeBoundaryContract = Object.freeze({
   productBehaviorImplemented: false
 });
 
+export const apiRuntimeDependencyDecision = Object.freeze({
+  specGapId: 'SPEC_GAP-0055',
+  status: 'resolved',
+  selectedOption: 'option-1',
+  implementation: 'metadata_only_dependency_policy',
+  sourceArtifacts: Object.freeze([
+    'AGENTS.md',
+    'docs/generated/build-ledger.md',
+    'docs/spec-gaps/SPEC_GAP-0039-api-runtime-behavior-boundary.md',
+    'docs/spec-gaps/SPEC_GAP-0054-api-runtime-dependency-request-boundary-policy.md',
+    'docs/spec-gaps/SPEC_GAP-0055-api-runtime-shell-dependency-policy.md'
+  ]),
+  selectedRuntimeBoundary: 'disabled TypeScript/NestJS-style API shell metadata',
+  runtimeDependenciesInstalled: false,
+  startsServer: false,
+  registersEndpointHandlers: false,
+  performsRequestProcessing: false,
+  performsDatabaseAccess: false,
+  emitsEvents: false,
+  productBehaviorImplemented: false
+});
+
 function freezeOperationStub(operation) {
   return Object.freeze({
     operationId: operation.operationId,
@@ -163,10 +185,12 @@ const disabledRuntimeModuleSlices = Object.freeze(
 );
 
 export const apiDisabledRuntimeShell = Object.freeze({
-  sourceGapId: apiRuntimeBoundaryContract.sourceGapId,
+  sourceGapId: 'SPEC_GAP-0056',
   sourceGapStatus: apiRuntimeBoundaryContract.sourceGapStatus,
   selectedOption: apiRuntimeBoundaryContract.selectedOption,
   shellName: 'AURA API disabled runtime shell',
+  bootstrapStatus: 'importable_disabled_shell_only',
+  dependencyPolicySpecGapId: apiRuntimeDependencyDecision.specGapId,
   rootModule: 'AuraApiRuntimeModule',
   modulePattern: 'NestJS-style module/controller/provider boundaries',
   runtimeServerPackage: apiRuntimeBoundaryContract.runtimeServerPackage.primaryPackage,
@@ -195,6 +219,55 @@ export const apiDisabledRuntimeShell = Object.freeze({
   productBehaviorImplemented: false
 });
 
+export function createDisabledApiRuntimeShell() {
+  return Object.freeze({
+    specGapId: 'SPEC_GAP-0056',
+    shell: apiDisabledRuntimeShell,
+    safeToImportInTests: true,
+    startsServer: false,
+    listensOnPort: false,
+    registersRuntimeHandlers: false,
+    performsRequestProcessing: false,
+    productBehaviorImplemented: false
+  });
+}
+
+function freezeRouteDescriptor(stub) {
+  return Object.freeze({
+    specGapId: 'SPEC_GAP-0057',
+    operationId: stub.operationId,
+    method: stub.method,
+    path: stub.path,
+    moduleId: stub.moduleId,
+    screenIds: Object.freeze([]),
+    handlerStatus: 'disabled_handler_descriptor_only',
+    sourceArtifact: 'docs/specs/v6_1/AURA_ClinicOS_OpenAPI_Expanded_v6_1.yaml',
+    registersRuntimeHandler: false,
+    validatesLiveRequests: false,
+    serializesRuntimeResponses: false,
+    performsDatabaseAccess: false,
+    productBehaviorImplemented: false
+  });
+}
+
+export const apiRouteDescriptors = Object.freeze(apiOperationStubs.map(freezeRouteDescriptor));
+
+export const apiRouteDescriptorsByOperationId = Object.freeze(
+  Object.fromEntries(apiRouteDescriptors.map((descriptor) => [descriptor.operationId, descriptor]))
+);
+
+export const apiRouteDescriptorsByPath = Object.freeze(
+  apiRouteDescriptors.reduce((accumulator, descriptor) => {
+    accumulator[descriptor.path] ??= [];
+    accumulator[descriptor.path].push(descriptor);
+    return accumulator;
+  }, {})
+);
+
+for (const path of Object.keys(apiRouteDescriptorsByPath)) {
+  Object.freeze(apiRouteDescriptorsByPath[path]);
+}
+
 export function getApiOperationStub(operationId) {
   return apiOperationStubsById[operationId];
 }
@@ -202,6 +275,150 @@ export function getApiOperationStub(operationId) {
 export function getApiOperationStubsForModule(moduleId) {
   return apiOperationStubsByModule[moduleId] ?? [];
 }
+
+export function getApiRouteDescriptor(operationId) {
+  return apiRouteDescriptorsByOperationId[operationId];
+}
+
+export function getApiRouteDescriptorsForPath(routePath) {
+  return Object.freeze([...(apiRouteDescriptorsByPath[routePath] ?? [])]);
+}
+
+function safeKnownOperation(operationId) {
+  return typeof operationId === 'string' && apiOperationStubsById[operationId]
+    ? apiOperationStubsById[operationId]
+    : undefined;
+}
+
+function safeKnownMethod(method) {
+  if (typeof method !== 'string') return 'missing_method';
+  const upperMethod = method.toUpperCase();
+  return ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'].includes(upperMethod) ? upperMethod : 'unknown_method';
+}
+
+export function previewApiRequestValidation(input = {}) {
+  const operation = safeKnownOperation(input.operationId);
+  const method = safeKnownMethod(input.method);
+  const suppliedPath = typeof input.path === 'string' ? input.path : undefined;
+  const errors = [];
+
+  if (!operation) {
+    errors.push(Object.freeze({ code: 'UNKNOWN_OPERATION_ID', fieldPath: '$.operationId' }));
+  }
+
+  if (method === 'missing_method') {
+    errors.push(Object.freeze({ code: 'METHOD_MISSING', fieldPath: '$.method' }));
+  } else if (operation && method !== operation.method) {
+    errors.push(Object.freeze({ code: 'METHOD_UNSUPPORTED_FOR_OPERATION', fieldPath: '$.method', expected: operation.method, receivedType: 'string' }));
+  }
+
+  if (!suppliedPath) {
+    errors.push(Object.freeze({ code: 'PATH_MISSING', fieldPath: '$.path' }));
+  } else if (operation && suppliedPath !== operation.path) {
+    errors.push(Object.freeze({ code: 'PATH_UNSUPPORTED_FOR_OPERATION', fieldPath: '$.path', expected: operation.path, receivedType: 'string' }));
+  }
+
+  return Object.freeze({
+    specGapId: 'SPEC_GAP-0058',
+    helperName: 'previewApiRequestValidation',
+    ok: errors.length === 0,
+    sideEffectFree: true,
+    metadataOnlyOutput: true,
+    phiSafe: true,
+    operationId: operation?.operationId ?? (typeof input.operationId === 'string' ? 'unknown_operation' : 'missing_operation_id'),
+    method,
+    path: operation?.path ?? (suppliedPath ? 'unknown_path' : 'missing_path'),
+    moduleId: operation?.moduleId ?? 'unknown_module',
+    errors: Object.freeze(errors),
+    rejectedInputValuePolicy: 'raw request values are never echoed',
+    validatesLiveRequests: false,
+    callsEndpointHandlers: false,
+    performsDatabaseAccess: false,
+    productBehaviorImplemented: false
+  });
+}
+
+export function buildApiResponseEnvelopePreview(input = {}) {
+  const operation = safeKnownOperation(input.operationId);
+  const outcome = input.outcome === 'error' ? 'error' : input.outcome === 'success' ? 'success' : 'unknown_outcome';
+  const missingFieldLabels = apiResponseEnvelopeContract.fields.filter((field) => {
+    if (field === 'data' || field === 'errors' || field === 'warnings' || field === 'auditRef' || field === 'permissions') return false;
+    return typeof input[field] !== 'string';
+  });
+
+  return Object.freeze({
+    specGapId: 'SPEC_GAP-0059',
+    helperName: 'buildApiResponseEnvelopePreview',
+    sideEffectFree: true,
+    metadataOnlyOutput: true,
+    phiSafe: true,
+    operationId: operation?.operationId ?? (typeof input.operationId === 'string' ? 'unknown_operation' : 'missing_operation_id'),
+    outcome,
+    envelopeFields: apiResponseEnvelopeContract.fields,
+    missingFieldLabels: Object.freeze(missingFieldLabels),
+    dataPolicy: 'data payloads are not generated or echoed in this preview',
+    errorPolicy: 'error details are field-path and code labels only',
+    serializesRuntimeResponses: false,
+    sendsHttpResponses: false,
+    productBehaviorImplemented: false
+  });
+}
+
+export function previewApiGovernanceForOperation(input = {}) {
+  const requestValidation = previewApiRequestValidation(input);
+
+  return Object.freeze({
+    specGapId: 'SPEC_GAP-0060',
+    helperName: 'previewApiGovernanceForOperation',
+    sideEffectFree: true,
+    nonAuthoritative: true,
+    metadataOnlyOutput: true,
+    operationId: requestValidation.operationId,
+    moduleId: requestValidation.moduleId,
+    governancePreviews: Object.freeze({
+      requestValidation: requestValidation.ok ? 'preview_passed' : 'preview_failed',
+      authorization: 'not_enforced_preview_only',
+      auditEnvelope: 'not_persisted_preview_only',
+      idempotency: 'not_deduplicated_preview_only'
+    }),
+    sourceArtifacts: Object.freeze([
+      'docs/spec-gaps/SPEC_GAP-0058-api-request-validation-preview-contract.md',
+      'docs/spec-gaps/SPEC_GAP-0059-api-response-envelope-preview-contract.md',
+      'docs/spec-gaps/SPEC_GAP-0060-api-auth-audit-idempotency-preview-integration.md'
+    ]),
+    enforcesAuthorization: false,
+    createsAuditRecords: false,
+    performsIdempotencyDeduplication: false,
+    routesRequests: false,
+    performsDatabaseAccess: false,
+    productBehaviorImplemented: false
+  });
+}
+
+export const apiRuntimeDisabledShellSmokeGate = Object.freeze({
+  specGapId: 'SPEC_GAP-0061',
+  status: 'resolved',
+  selectedOption: 'option-1',
+  implementation: 'deterministic_disabled_shell_smoke_gate',
+  sourceArtifacts: Object.freeze([
+    'AGENTS.md',
+    'docs/generated/build-ledger.md',
+    'docs/spec-gaps/SPEC_GAP-0055-api-runtime-shell-dependency-policy.md',
+    'docs/spec-gaps/SPEC_GAP-0056-api-runtime-disabled-server-shell.md',
+    'docs/spec-gaps/SPEC_GAP-0061-api-runtime-disabled-shell-smoke-gate.md'
+  ]),
+  provesNoActiveRoutes: true,
+  provesNoListeners: true,
+  provesNoDatabaseCalls: true,
+  provesNoAuditPersistence: true,
+  provesNoEventEmission: true,
+  provesNoWorkflowRouting: true,
+  provesNoProductBehavior: true,
+  startsServer: false,
+  registersEndpointHandlers: false,
+  activeRouteCount: 0,
+  productBehaviorImplemented: false
+});
 
 export function buildApiStubRegistryReport() {
   const modules = [...new Set(apiOperationStubs.map((stub) => stub.moduleId))].sort();
@@ -244,9 +461,12 @@ export function buildApiStubRegistryReport() {
     operationsMissingAuthorizedRoleCount: operationsMissingAuthorizedRoles.length,
     operationsWithRuntimeBehavior: Object.freeze(operationsWithRuntimeBehavior),
     responseEnvelope: apiResponseEnvelopeContract,
+    runtimeDependencyDecision: apiRuntimeDependencyDecision,
     runtimeBoundary: apiRuntimeBoundaryContract,
     runtimeBlocker: apiRuntimeReadinessBlocker,
     disabledRuntimeShell: apiDisabledRuntimeShell,
+    routeDescriptorCount: apiRouteDescriptors.length,
+    runtimeDisabledShellSmokeGate: apiRuntimeDisabledShellSmokeGate,
     safety: apiStubSafety
   });
 }
@@ -280,6 +500,10 @@ export function validateApiStubRegistry() {
       report.disabledRuntimeShell.startsServer === false &&
       report.disabledRuntimeShell.registersRuntimeHandlers === false &&
       report.disabledRuntimeShell.productBehaviorImplemented === false &&
+      report.runtimeDependencyDecision.runtimeDependenciesInstalled === false &&
+      report.routeDescriptorCount === 1278 &&
+      report.runtimeDisabledShellSmokeGate.activeRouteCount === 0 &&
+      report.runtimeDisabledShellSmokeGate.productBehaviorImplemented === false &&
       apiStubSafety.productBehaviorImplemented === false &&
       apiStubSafety.implementsRuntimeEndpointHandlers === false,
     generatedSpecGaps: report.sourceHealth.generatedSpecGaps,
@@ -296,7 +520,9 @@ export function validateApiStubRegistry() {
     runtimeServerImplemented: report.runtimeBoundary.runtimeServerImplemented,
     executableHandlersBlocked: report.runtimeBoundary.executableHandlersBlocked,
     disabledRuntimeShellStartsServer: report.disabledRuntimeShell.startsServer,
-    runtimeSpecGapId: report.runtimeBlocker.specGapId
+    runtimeSpecGapId: report.runtimeBlocker.specGapId,
+    routeDescriptorCount: report.routeDescriptorCount,
+    activeRouteCount: report.runtimeDisabledShellSmokeGate.activeRouteCount
   });
 }
 
@@ -304,13 +530,24 @@ export default Object.freeze({
   apiOperationStubs,
   apiOperationStubsById,
   apiOperationStubsByModule,
+  apiRouteDescriptors,
+  apiRouteDescriptorsByOperationId,
+  apiRouteDescriptorsByPath,
   apiDisabledRuntimeShell,
+  apiRuntimeDependencyDecision,
+  apiRuntimeDisabledShellSmokeGate,
   apiResponseEnvelopeContract,
   apiRuntimeBoundaryContract,
   apiRuntimeReadinessBlocker,
   apiStubSafety,
+  buildApiResponseEnvelopePreview,
   buildApiStubRegistryReport,
+  createDisabledApiRuntimeShell,
   getApiOperationStub,
   getApiOperationStubsForModule,
+  getApiRouteDescriptor,
+  getApiRouteDescriptorsForPath,
+  previewApiGovernanceForOperation,
+  previewApiRequestValidation,
   validateApiStubRegistry
 });

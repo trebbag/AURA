@@ -36,11 +36,15 @@ importers:
 
   packages/contracts: {}
 
+  packages/events: {}
+
   packages/previsit-scaffold:
     dependencies:
       '@aura/contracts':
         specifier: workspace:*
         version: link:../contracts
+
+  packages/runtime-governance: {}
 
   packages/test-fixtures:
     dependencies:

@@ -1,0 +1,20 @@
+{
+  "name": "@aura/runtime-governance",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.mjs"
+    }
+  },
+  "scripts": {
+    "lint": "node --check src/index.mjs && node --check src/runtime-governance-smoke.mjs",
+    "typecheck": "node --check src/index.mjs && node --check src/runtime-governance-smoke.mjs",
+    "test": "node src/runtime-governance-smoke.mjs",
+    "build": "node src/runtime-governance-smoke.mjs"
+  }
+}

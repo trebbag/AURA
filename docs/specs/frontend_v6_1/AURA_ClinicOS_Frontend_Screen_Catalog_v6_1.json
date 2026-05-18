@@ -934,9 +934,13 @@
       ],
       "eventSubscriptionsOrEmissions": [
         "rtls.ping.received",
+        "rtls.signal.stale",
+        "rtls.signal.restored",
         "location.semantic.updated",
+        "staff.zone.changed",
         "room.state.changed",
         "asset.located",
+        "asset.state.changed",
         "dwell.threshold.exceeded"
       ],
       "validationRules": [
@@ -1025,9 +1029,13 @@
       ],
       "eventSubscriptionsOrEmissions": [
         "rtls.ping.received",
+        "rtls.signal.stale",
+        "rtls.signal.restored",
         "location.semantic.updated",
+        "staff.zone.changed",
         "room.state.changed",
         "asset.located",
+        "asset.state.changed",
         "dwell.threshold.exceeded"
       ],
       "validationRules": [
@@ -1116,9 +1124,13 @@
       ],
       "eventSubscriptionsOrEmissions": [
         "rtls.ping.received",
+        "rtls.signal.stale",
+        "rtls.signal.restored",
         "location.semantic.updated",
+        "staff.zone.changed",
         "room.state.changed",
         "asset.located",
+        "asset.state.changed",
         "dwell.threshold.exceeded"
       ],
       "validationRules": [
@@ -1206,9 +1218,13 @@
       ],
       "eventSubscriptionsOrEmissions": [
         "rtls.ping.received",
+        "rtls.signal.stale",
+        "rtls.signal.restored",
         "location.semantic.updated",
+        "staff.zone.changed",
         "room.state.changed",
         "asset.located",
+        "asset.state.changed",
         "dwell.threshold.exceeded"
       ],
       "validationRules": [
@@ -1296,9 +1312,13 @@
       ],
       "eventSubscriptionsOrEmissions": [
         "rtls.ping.received",
+        "rtls.signal.stale",
+        "rtls.signal.restored",
         "location.semantic.updated",
+        "staff.zone.changed",
         "room.state.changed",
         "asset.located",
+        "asset.state.changed",
         "dwell.threshold.exceeded"
       ],
       "validationRules": [
@@ -6298,8 +6318,12 @@
         "infection.screen.completed",
         "direct.rooming.required",
         "cleaning.task.created",
+        "cleaning.task.completed",
+        "cleaning.contact_time.completed",
         "room.clean.verified",
-        "exposure.window.created"
+        "ppe.stock.low",
+        "exposure.window.created",
+        "exposure.investigation.started"
       ],
       "validationRules": [
         "The screen must not allow mutation when the user lacks the required permission or ABAC context.",
@@ -6391,8 +6415,12 @@
         "infection.screen.completed",
         "direct.rooming.required",
         "cleaning.task.created",
+        "cleaning.task.completed",
+        "cleaning.contact_time.completed",
         "room.clean.verified",
-        "exposure.window.created"
+        "ppe.stock.low",
+        "exposure.window.created",
+        "exposure.investigation.started"
       ],
       "validationRules": [
         "The screen must not allow mutation when the user lacks the required permission or ABAC context.",
@@ -6483,8 +6511,12 @@
         "infection.screen.completed",
         "direct.rooming.required",
         "cleaning.task.created",
+        "cleaning.task.completed",
+        "cleaning.contact_time.completed",
         "room.clean.verified",
-        "exposure.window.created"
+        "ppe.stock.low",
+        "exposure.window.created",
+        "exposure.investigation.started"
       ],
       "validationRules": [
         "The screen must not allow mutation when the user lacks the required permission or ABAC context.",
@@ -6575,8 +6607,12 @@
         "infection.screen.completed",
         "direct.rooming.required",
         "cleaning.task.created",
+        "cleaning.task.completed",
+        "cleaning.contact_time.completed",
         "room.clean.verified",
-        "exposure.window.created"
+        "ppe.stock.low",
+        "exposure.window.created",
+        "exposure.investigation.started"
       ],
       "validationRules": [
         "The screen must not allow mutation when the user lacks the required permission or ABAC context.",
@@ -6667,8 +6703,12 @@
         "infection.screen.completed",
         "direct.rooming.required",
         "cleaning.task.created",
+        "cleaning.task.completed",
+        "cleaning.contact_time.completed",
         "room.clean.verified",
-        "exposure.window.created"
+        "ppe.stock.low",
+        "exposure.window.created",
+        "exposure.investigation.started"
       ],
       "validationRules": [
         "The screen must not allow mutation when the user lacks the required permission or ABAC context.",
@@ -6761,10 +6801,21 @@
       ],
       "eventSubscriptionsOrEmissions": [
         "careprogram.candidate.created",
+        "careprogram.consent.required",
         "careprogram.consent.obtained",
+        "careprogram.enrollment.completed",
         "careplan.approved",
         "monthly.period.opened",
-        "careprogram.billing.ready"
+        "careactivity.logged",
+        "monthly.period.threshold.met",
+        "careprogram.billing.ready",
+        "tcm.discharge.detected",
+        "tcm.contact.attempted",
+        "tcm.contact.completed",
+        "careprogram.duplicatebilling.review.required",
+        "careprogram.state.changed",
+        "careprogram.exception.detected",
+        "careprogram.approval.required"
       ],
       "validationRules": [
         "The screen must not allow mutation when the user lacks the required permission or ABAC context.",
@@ -6855,10 +6906,21 @@
       ],
       "eventSubscriptionsOrEmissions": [
         "careprogram.candidate.created",
+        "careprogram.consent.required",
         "careprogram.consent.obtained",
+        "careprogram.enrollment.completed",
         "careplan.approved",
         "monthly.period.opened",
-        "careprogram.billing.ready"
+        "careactivity.logged",
+        "monthly.period.threshold.met",
+        "careprogram.billing.ready",
+        "tcm.discharge.detected",
+        "tcm.contact.attempted",
+        "tcm.contact.completed",
+        "careprogram.duplicatebilling.review.required",
+        "careprogram.state.changed",
+        "careprogram.exception.detected",
+        "careprogram.approval.required"
       ],
       "validationRules": [
         "The screen must not allow mutation when the user lacks the required permission or ABAC context.",
@@ -6948,10 +7010,21 @@
       ],
       "eventSubscriptionsOrEmissions": [
         "careprogram.candidate.created",
+        "careprogram.consent.required",
         "careprogram.consent.obtained",
+        "careprogram.enrollment.completed",
         "careplan.approved",
         "monthly.period.opened",
-        "careprogram.billing.ready"
+        "careactivity.logged",
+        "monthly.period.threshold.met",
+        "careprogram.billing.ready",
+        "tcm.discharge.detected",
+        "tcm.contact.attempted",
+        "tcm.contact.completed",
+        "careprogram.duplicatebilling.review.required",
+        "careprogram.state.changed",
+        "careprogram.exception.detected",
+        "careprogram.approval.required"
       ],
       "validationRules": [
         "The screen must not allow mutation when the user lacks the required permission or ABAC context.",
@@ -7041,10 +7114,21 @@
       ],
       "eventSubscriptionsOrEmissions": [
         "careprogram.candidate.created",
+        "careprogram.consent.required",
         "careprogram.consent.obtained",
+        "careprogram.enrollment.completed",
         "careplan.approved",
         "monthly.period.opened",
-        "careprogram.billing.ready"
+        "careactivity.logged",
+        "monthly.period.threshold.met",
+        "careprogram.billing.ready",
+        "tcm.discharge.detected",
+        "tcm.contact.attempted",
+        "tcm.contact.completed",
+        "careprogram.duplicatebilling.review.required",
+        "careprogram.state.changed",
+        "careprogram.exception.detected",
+        "careprogram.approval.required"
       ],
       "validationRules": [
         "The screen must not allow mutation when the user lacks the required permission or ABAC context.",
@@ -7135,10 +7219,21 @@
       ],
       "eventSubscriptionsOrEmissions": [
         "careprogram.candidate.created",
+        "careprogram.consent.required",
         "careprogram.consent.obtained",
+        "careprogram.enrollment.completed",
         "careplan.approved",
         "monthly.period.opened",
-        "careprogram.billing.ready"
+        "careactivity.logged",
+        "monthly.period.threshold.met",
+        "careprogram.billing.ready",
+        "tcm.discharge.detected",
+        "tcm.contact.attempted",
+        "tcm.contact.completed",
+        "careprogram.duplicatebilling.review.required",
+        "careprogram.state.changed",
+        "careprogram.exception.detected",
+        "careprogram.approval.required"
       ],
       "validationRules": [
         "The screen must not allow mutation when the user lacks the required permission or ABAC context.",
@@ -10327,10 +10422,20 @@
       ],
       "eventSubscriptionsOrEmissions": [
         "ai.task.requested",
+        "ai.invocation.started",
+        "ai.context.built",
         "ai.output.generated",
         "ai.review.required",
         "ai.output.approved",
-        "model.evaluation.failed"
+        "ai.output.rejected",
+        "ai.action.approval.required",
+        "ai.tool.call.requested",
+        "ai.tool.call.completed",
+        "prompt.version.changed",
+        "model.drift.detected",
+        "model.evaluation.failed",
+        "ai.safety.blocked",
+        "ai.state.changed"
       ],
       "validationRules": [
         "The screen must not allow mutation when the user lacks the required permission or ABAC context.",
@@ -10416,10 +10521,20 @@
       ],
       "eventSubscriptionsOrEmissions": [
         "ai.task.requested",
+        "ai.invocation.started",
+        "ai.context.built",
         "ai.output.generated",
         "ai.review.required",
         "ai.output.approved",
-        "model.evaluation.failed"
+        "ai.output.rejected",
+        "ai.action.approval.required",
+        "ai.tool.call.requested",
+        "ai.tool.call.completed",
+        "prompt.version.changed",
+        "model.drift.detected",
+        "model.evaluation.failed",
+        "ai.safety.blocked",
+        "ai.state.changed"
       ],
       "validationRules": [
         "The screen must not allow mutation when the user lacks the required permission or ABAC context.",
@@ -10506,10 +10621,20 @@
       ],
       "eventSubscriptionsOrEmissions": [
         "ai.task.requested",
+        "ai.invocation.started",
+        "ai.context.built",
         "ai.output.generated",
         "ai.review.required",
         "ai.output.approved",
-        "model.evaluation.failed"
+        "ai.output.rejected",
+        "ai.action.approval.required",
+        "ai.tool.call.requested",
+        "ai.tool.call.completed",
+        "prompt.version.changed",
+        "model.drift.detected",
+        "model.evaluation.failed",
+        "ai.safety.blocked",
+        "ai.state.changed"
       ],
       "validationRules": [
         "The screen must not allow mutation when the user lacks the required permission or ABAC context.",
@@ -10597,10 +10722,20 @@
       ],
       "eventSubscriptionsOrEmissions": [
         "ai.task.requested",
+        "ai.invocation.started",
+        "ai.context.built",
         "ai.output.generated",
         "ai.review.required",
         "ai.output.approved",
-        "model.evaluation.failed"
+        "ai.output.rejected",
+        "ai.action.approval.required",
+        "ai.tool.call.requested",
+        "ai.tool.call.completed",
+        "prompt.version.changed",
+        "model.drift.detected",
+        "model.evaluation.failed",
+        "ai.safety.blocked",
+        "ai.state.changed"
       ],
       "validationRules": [
         "The screen must not allow mutation when the user lacks the required permission or ABAC context.",
@@ -10687,10 +10822,20 @@
       ],
       "eventSubscriptionsOrEmissions": [
         "ai.task.requested",
+        "ai.invocation.started",
+        "ai.context.built",
         "ai.output.generated",
         "ai.review.required",
         "ai.output.approved",
-        "model.evaluation.failed"
+        "ai.output.rejected",
+        "ai.action.approval.required",
+        "ai.tool.call.requested",
+        "ai.tool.call.completed",
+        "prompt.version.changed",
+        "model.drift.detected",
+        "model.evaluation.failed",
+        "ai.safety.blocked",
+        "ai.state.changed"
       ],
       "validationRules": [
         "The screen must not allow mutation when the user lacks the required permission or ABAC context.",

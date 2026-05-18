@@ -1,6 +1,6 @@
 # Recommended Build Order
 
-Generated: 2026-05-16T17:29:27.359Z
+Generated: 2026-05-18T16:58:57.149Z
 
 This order is derived from `AGENTS.md` first-build rules plus current source-of-truth artifact traceability. It is not a feature implementation plan.
 
@@ -33,10 +33,10 @@ This order is derived from `AGENTS.md` first-build rules plus current source-of-
 | 8 | M16 | Rooming shell and final NP handoff support. | 5 screens, 36 operations, 5 events, 10 tests |
 | 9 | M11 | RevCycle shell with human-reviewed, compliant revenue readiness only. | 5 screens, 39 operations, 5 events, 10 tests |
 | 10 | M13 | QualityGuard shell for HEDIS/STARS/MIPS-visible readiness. | 5 screens, 39 operations, 5 events, 10 tests |
-| 11 | M14 | InfectionShield shell for room/equipment/PPE/direct-rooming safety workflows. | 5 screens, 39 operations, 5 events, 10 tests |
-| 12 | M15 | CareOps shell for TCM/CCM/APCM/RPM opportunity routing with human review. | 5 screens, 39 operations, 5 events, 10 tests |
-| 13 | M02 | Flow/RTLS mock adapter only; no live RTLS integration. | 5 screens, 42 operations, 5 events, 10 tests |
-| 14 | M23 | Copilot draft-only layer after deterministic workflows, RBAC, audit, and source attribution exist. | 5 screens, 42 operations, 5 events, 10 tests |
+| 11 | M14 | InfectionShield shell for room/equipment/PPE/direct-rooming safety workflows. | 5 screens, 39 operations, 9 events, 10 tests |
+| 12 | M15 | CareOps shell for TCM/CCM/APCM/RPM opportunity routing with human review. | 5 screens, 39 operations, 16 events, 10 tests |
+| 13 | M02 | Flow/RTLS mock adapter only; no live RTLS integration. | 5 screens, 42 operations, 9 events, 10 tests |
+| 14 | M23 | Copilot draft-only layer after deterministic workflows, RBAC, audit, and source attribution exist. | 5 screens, 42 operations, 15 events, 10 tests |
 
 ## Deferred Until Foundations Are Stable
 

@@ -1232,6 +1232,230 @@
     "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
   },
   {
+    "event_type": "rtls.signal.stale",
+    "module_code": "M02",
+    "schema_version": "1.1.0",
+    "envelope_required": [
+      "event_id",
+      "event_type",
+      "schema_version",
+      "tenant_id",
+      "site_id",
+      "actor",
+      "subject",
+      "occurred_at",
+      "correlation_id",
+      "causation_id",
+      "source_system",
+      "payload",
+      "confidence",
+      "idempotency_key"
+    ],
+    "payload": {
+      "id": "uuid",
+      "patient_id": "uuid optional",
+      "visit_id": "uuid optional",
+      "status": "string",
+      "owner_user_id": "uuid optional",
+      "source_links": "array optional",
+      "decision_trace_id": "uuid optional"
+    },
+    "producers": [
+      "m02-api-service",
+      "m02-workflow-worker"
+    ],
+    "consumers": [
+      "visit-readiness-graph",
+      "work-queue",
+      "audit-service",
+      "analytics-projector",
+      "notification-service"
+    ],
+    "idempotency": "Consumers must ignore repeated event_id and must support replay by idempotency_key.",
+    "privacy": "Payload must contain minimum necessary PHI and be encrypted in transit and at rest.",
+    "contract_status": "normative-v6.1",
+    "json_schema": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "occurred_at",
+        "correlation_id",
+        "payload"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "event_type": {
+          "type": "string",
+          "const": "rtls.signal.stale"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "site_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "actor": {
+          "type": "object"
+        },
+        "subject": {
+          "type": "object"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "causation_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "source_system": {
+          "type": "string"
+        },
+        "idempotency_key": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        }
+      }
+    },
+    "replay_rule": "Consumers must be idempotent by event_id and idempotency_key, and must tolerate ordered replay within tenant/site partition.",
+    "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
+  },
+  {
+    "event_type": "rtls.signal.restored",
+    "module_code": "M02",
+    "schema_version": "1.1.0",
+    "envelope_required": [
+      "event_id",
+      "event_type",
+      "schema_version",
+      "tenant_id",
+      "site_id",
+      "actor",
+      "subject",
+      "occurred_at",
+      "correlation_id",
+      "causation_id",
+      "source_system",
+      "payload",
+      "confidence",
+      "idempotency_key"
+    ],
+    "payload": {
+      "id": "uuid",
+      "patient_id": "uuid optional",
+      "visit_id": "uuid optional",
+      "status": "string",
+      "owner_user_id": "uuid optional",
+      "source_links": "array optional",
+      "decision_trace_id": "uuid optional"
+    },
+    "producers": [
+      "m02-api-service",
+      "m02-workflow-worker"
+    ],
+    "consumers": [
+      "visit-readiness-graph",
+      "work-queue",
+      "audit-service",
+      "analytics-projector",
+      "notification-service"
+    ],
+    "idempotency": "Consumers must ignore repeated event_id and must support replay by idempotency_key.",
+    "privacy": "Payload must contain minimum necessary PHI and be encrypted in transit and at rest.",
+    "contract_status": "normative-v6.1",
+    "json_schema": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "occurred_at",
+        "correlation_id",
+        "payload"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "event_type": {
+          "type": "string",
+          "const": "rtls.signal.restored"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "site_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "actor": {
+          "type": "object"
+        },
+        "subject": {
+          "type": "object"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "causation_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "source_system": {
+          "type": "string"
+        },
+        "idempotency_key": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        }
+      }
+    },
+    "replay_rule": "Consumers must be idempotent by event_id and idempotency_key, and must tolerate ordered replay within tenant/site partition.",
+    "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
+  },
+  {
     "event_type": "location.semantic.updated",
     "module_code": "M02",
     "schema_version": "1.1.0",
@@ -1293,6 +1517,118 @@
         "event_type": {
           "type": "string",
           "const": "location.semantic.updated"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "site_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "actor": {
+          "type": "object"
+        },
+        "subject": {
+          "type": "object"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "causation_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "source_system": {
+          "type": "string"
+        },
+        "idempotency_key": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        }
+      }
+    },
+    "replay_rule": "Consumers must be idempotent by event_id and idempotency_key, and must tolerate ordered replay within tenant/site partition.",
+    "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
+  },
+  {
+    "event_type": "staff.zone.changed",
+    "module_code": "M02",
+    "schema_version": "1.1.0",
+    "envelope_required": [
+      "event_id",
+      "event_type",
+      "schema_version",
+      "tenant_id",
+      "site_id",
+      "actor",
+      "subject",
+      "occurred_at",
+      "correlation_id",
+      "causation_id",
+      "source_system",
+      "payload",
+      "confidence",
+      "idempotency_key"
+    ],
+    "payload": {
+      "id": "uuid",
+      "patient_id": "uuid optional",
+      "visit_id": "uuid optional",
+      "status": "string",
+      "owner_user_id": "uuid optional",
+      "source_links": "array optional",
+      "decision_trace_id": "uuid optional"
+    },
+    "producers": [
+      "m02-api-service",
+      "m02-workflow-worker"
+    ],
+    "consumers": [
+      "visit-readiness-graph",
+      "work-queue",
+      "audit-service",
+      "analytics-projector",
+      "notification-service"
+    ],
+    "idempotency": "Consumers must ignore repeated event_id and must support replay by idempotency_key.",
+    "privacy": "Payload must contain minimum necessary PHI and be encrypted in transit and at rest.",
+    "contract_status": "normative-v6.1",
+    "json_schema": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "occurred_at",
+        "correlation_id",
+        "payload"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "event_type": {
+          "type": "string",
+          "const": "staff.zone.changed"
         },
         "schema_version": {
           "type": "string"
@@ -1517,6 +1853,118 @@
         "event_type": {
           "type": "string",
           "const": "asset.located"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "site_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "actor": {
+          "type": "object"
+        },
+        "subject": {
+          "type": "object"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "causation_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "source_system": {
+          "type": "string"
+        },
+        "idempotency_key": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        }
+      }
+    },
+    "replay_rule": "Consumers must be idempotent by event_id and idempotency_key, and must tolerate ordered replay within tenant/site partition.",
+    "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
+  },
+  {
+    "event_type": "asset.state.changed",
+    "module_code": "M02",
+    "schema_version": "1.1.0",
+    "envelope_required": [
+      "event_id",
+      "event_type",
+      "schema_version",
+      "tenant_id",
+      "site_id",
+      "actor",
+      "subject",
+      "occurred_at",
+      "correlation_id",
+      "causation_id",
+      "source_system",
+      "payload",
+      "confidence",
+      "idempotency_key"
+    ],
+    "payload": {
+      "id": "uuid",
+      "patient_id": "uuid optional",
+      "visit_id": "uuid optional",
+      "status": "string",
+      "owner_user_id": "uuid optional",
+      "source_links": "array optional",
+      "decision_trace_id": "uuid optional"
+    },
+    "producers": [
+      "m02-api-service",
+      "m02-workflow-worker"
+    ],
+    "consumers": [
+      "visit-readiness-graph",
+      "work-queue",
+      "audit-service",
+      "analytics-projector",
+      "notification-service"
+    ],
+    "idempotency": "Consumers must ignore repeated event_id and must support replay by idempotency_key.",
+    "privacy": "Payload must contain minimum necessary PHI and be encrypted in transit and at rest.",
+    "contract_status": "normative-v6.1",
+    "json_schema": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "occurred_at",
+        "correlation_id",
+        "payload"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "event_type": {
+          "type": "string",
+          "const": "asset.state.changed"
         },
         "schema_version": {
           "type": "string"
@@ -8400,6 +8848,230 @@
     "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
   },
   {
+    "event_type": "cleaning.task.completed",
+    "module_code": "M14",
+    "schema_version": "1.1.0",
+    "envelope_required": [
+      "event_id",
+      "event_type",
+      "schema_version",
+      "tenant_id",
+      "site_id",
+      "actor",
+      "subject",
+      "occurred_at",
+      "correlation_id",
+      "causation_id",
+      "source_system",
+      "payload",
+      "confidence",
+      "idempotency_key"
+    ],
+    "payload": {
+      "id": "uuid",
+      "patient_id": "uuid optional",
+      "visit_id": "uuid optional",
+      "status": "string",
+      "owner_user_id": "uuid optional",
+      "source_links": "array optional",
+      "decision_trace_id": "uuid optional"
+    },
+    "producers": [
+      "m14-api-service",
+      "m14-workflow-worker"
+    ],
+    "consumers": [
+      "visit-readiness-graph",
+      "work-queue",
+      "audit-service",
+      "analytics-projector",
+      "notification-service"
+    ],
+    "idempotency": "Consumers must ignore repeated event_id and must support replay by idempotency_key.",
+    "privacy": "Payload must contain minimum necessary PHI and be encrypted in transit and at rest.",
+    "contract_status": "normative-v6.1",
+    "json_schema": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "occurred_at",
+        "correlation_id",
+        "payload"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "event_type": {
+          "type": "string",
+          "const": "cleaning.task.completed"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "site_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "actor": {
+          "type": "object"
+        },
+        "subject": {
+          "type": "object"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "causation_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "source_system": {
+          "type": "string"
+        },
+        "idempotency_key": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        }
+      }
+    },
+    "replay_rule": "Consumers must be idempotent by event_id and idempotency_key, and must tolerate ordered replay within tenant/site partition.",
+    "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
+  },
+  {
+    "event_type": "cleaning.contact_time.completed",
+    "module_code": "M14",
+    "schema_version": "1.1.0",
+    "envelope_required": [
+      "event_id",
+      "event_type",
+      "schema_version",
+      "tenant_id",
+      "site_id",
+      "actor",
+      "subject",
+      "occurred_at",
+      "correlation_id",
+      "causation_id",
+      "source_system",
+      "payload",
+      "confidence",
+      "idempotency_key"
+    ],
+    "payload": {
+      "id": "uuid",
+      "patient_id": "uuid optional",
+      "visit_id": "uuid optional",
+      "status": "string",
+      "owner_user_id": "uuid optional",
+      "source_links": "array optional",
+      "decision_trace_id": "uuid optional"
+    },
+    "producers": [
+      "m14-api-service",
+      "m14-workflow-worker"
+    ],
+    "consumers": [
+      "visit-readiness-graph",
+      "work-queue",
+      "audit-service",
+      "analytics-projector",
+      "notification-service"
+    ],
+    "idempotency": "Consumers must ignore repeated event_id and must support replay by idempotency_key.",
+    "privacy": "Payload must contain minimum necessary PHI and be encrypted in transit and at rest.",
+    "contract_status": "normative-v6.1",
+    "json_schema": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "occurred_at",
+        "correlation_id",
+        "payload"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "event_type": {
+          "type": "string",
+          "const": "cleaning.contact_time.completed"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "site_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "actor": {
+          "type": "object"
+        },
+        "subject": {
+          "type": "object"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "causation_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "source_system": {
+          "type": "string"
+        },
+        "idempotency_key": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        }
+      }
+    },
+    "replay_rule": "Consumers must be idempotent by event_id and idempotency_key, and must tolerate ordered replay within tenant/site partition.",
+    "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
+  },
+  {
     "event_type": "room.clean.verified",
     "module_code": "M14",
     "schema_version": "1.1.0",
@@ -8461,6 +9133,118 @@
         "event_type": {
           "type": "string",
           "const": "room.clean.verified"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "site_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "actor": {
+          "type": "object"
+        },
+        "subject": {
+          "type": "object"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "causation_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "source_system": {
+          "type": "string"
+        },
+        "idempotency_key": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        }
+      }
+    },
+    "replay_rule": "Consumers must be idempotent by event_id and idempotency_key, and must tolerate ordered replay within tenant/site partition.",
+    "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
+  },
+  {
+    "event_type": "ppe.stock.low",
+    "module_code": "M14",
+    "schema_version": "1.1.0",
+    "envelope_required": [
+      "event_id",
+      "event_type",
+      "schema_version",
+      "tenant_id",
+      "site_id",
+      "actor",
+      "subject",
+      "occurred_at",
+      "correlation_id",
+      "causation_id",
+      "source_system",
+      "payload",
+      "confidence",
+      "idempotency_key"
+    ],
+    "payload": {
+      "id": "uuid",
+      "patient_id": "uuid optional",
+      "visit_id": "uuid optional",
+      "status": "string",
+      "owner_user_id": "uuid optional",
+      "source_links": "array optional",
+      "decision_trace_id": "uuid optional"
+    },
+    "producers": [
+      "m14-api-service",
+      "m14-workflow-worker"
+    ],
+    "consumers": [
+      "visit-readiness-graph",
+      "work-queue",
+      "audit-service",
+      "analytics-projector",
+      "notification-service"
+    ],
+    "idempotency": "Consumers must ignore repeated event_id and must support replay by idempotency_key.",
+    "privacy": "Payload must contain minimum necessary PHI and be encrypted in transit and at rest.",
+    "contract_status": "normative-v6.1",
+    "json_schema": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "occurred_at",
+        "correlation_id",
+        "payload"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "event_type": {
+          "type": "string",
+          "const": "ppe.stock.low"
         },
         "schema_version": {
           "type": "string"
@@ -8624,6 +9408,118 @@
     "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
   },
   {
+    "event_type": "exposure.investigation.started",
+    "module_code": "M14",
+    "schema_version": "1.1.0",
+    "envelope_required": [
+      "event_id",
+      "event_type",
+      "schema_version",
+      "tenant_id",
+      "site_id",
+      "actor",
+      "subject",
+      "occurred_at",
+      "correlation_id",
+      "causation_id",
+      "source_system",
+      "payload",
+      "confidence",
+      "idempotency_key"
+    ],
+    "payload": {
+      "id": "uuid",
+      "patient_id": "uuid optional",
+      "visit_id": "uuid optional",
+      "status": "string",
+      "owner_user_id": "uuid optional",
+      "source_links": "array optional",
+      "decision_trace_id": "uuid optional"
+    },
+    "producers": [
+      "m14-api-service",
+      "m14-workflow-worker"
+    ],
+    "consumers": [
+      "visit-readiness-graph",
+      "work-queue",
+      "audit-service",
+      "analytics-projector",
+      "notification-service"
+    ],
+    "idempotency": "Consumers must ignore repeated event_id and must support replay by idempotency_key.",
+    "privacy": "Payload must contain minimum necessary PHI and be encrypted in transit and at rest.",
+    "contract_status": "normative-v6.1",
+    "json_schema": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "occurred_at",
+        "correlation_id",
+        "payload"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "event_type": {
+          "type": "string",
+          "const": "exposure.investigation.started"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "site_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "actor": {
+          "type": "object"
+        },
+        "subject": {
+          "type": "object"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "causation_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "source_system": {
+          "type": "string"
+        },
+        "idempotency_key": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        }
+      }
+    },
+    "replay_rule": "Consumers must be idempotent by event_id and idempotency_key, and must tolerate ordered replay within tenant/site partition.",
+    "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
+  },
+  {
     "event_type": "careprogram.candidate.created",
     "module_code": "M15",
     "schema_version": "1.1.0",
@@ -8736,6 +9632,118 @@
     "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
   },
   {
+    "event_type": "careprogram.consent.required",
+    "module_code": "M15",
+    "schema_version": "1.1.0",
+    "envelope_required": [
+      "event_id",
+      "event_type",
+      "schema_version",
+      "tenant_id",
+      "site_id",
+      "actor",
+      "subject",
+      "occurred_at",
+      "correlation_id",
+      "causation_id",
+      "source_system",
+      "payload",
+      "confidence",
+      "idempotency_key"
+    ],
+    "payload": {
+      "id": "uuid",
+      "patient_id": "uuid optional",
+      "visit_id": "uuid optional",
+      "status": "string",
+      "owner_user_id": "uuid optional",
+      "source_links": "array optional",
+      "decision_trace_id": "uuid optional"
+    },
+    "producers": [
+      "m15-api-service",
+      "m15-workflow-worker"
+    ],
+    "consumers": [
+      "visit-readiness-graph",
+      "work-queue",
+      "audit-service",
+      "analytics-projector",
+      "notification-service"
+    ],
+    "idempotency": "Consumers must ignore repeated event_id and must support replay by idempotency_key.",
+    "privacy": "Payload must contain minimum necessary PHI and be encrypted in transit and at rest.",
+    "contract_status": "normative-v6.1",
+    "json_schema": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "occurred_at",
+        "correlation_id",
+        "payload"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "event_type": {
+          "type": "string",
+          "const": "careprogram.consent.required"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "site_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "actor": {
+          "type": "object"
+        },
+        "subject": {
+          "type": "object"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "causation_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "source_system": {
+          "type": "string"
+        },
+        "idempotency_key": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        }
+      }
+    },
+    "replay_rule": "Consumers must be idempotent by event_id and idempotency_key, and must tolerate ordered replay within tenant/site partition.",
+    "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
+  },
+  {
     "event_type": "careprogram.consent.obtained",
     "module_code": "M15",
     "schema_version": "1.1.0",
@@ -8797,6 +9805,118 @@
         "event_type": {
           "type": "string",
           "const": "careprogram.consent.obtained"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "site_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "actor": {
+          "type": "object"
+        },
+        "subject": {
+          "type": "object"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "causation_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "source_system": {
+          "type": "string"
+        },
+        "idempotency_key": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        }
+      }
+    },
+    "replay_rule": "Consumers must be idempotent by event_id and idempotency_key, and must tolerate ordered replay within tenant/site partition.",
+    "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
+  },
+  {
+    "event_type": "careprogram.enrollment.completed",
+    "module_code": "M15",
+    "schema_version": "1.1.0",
+    "envelope_required": [
+      "event_id",
+      "event_type",
+      "schema_version",
+      "tenant_id",
+      "site_id",
+      "actor",
+      "subject",
+      "occurred_at",
+      "correlation_id",
+      "causation_id",
+      "source_system",
+      "payload",
+      "confidence",
+      "idempotency_key"
+    ],
+    "payload": {
+      "id": "uuid",
+      "patient_id": "uuid optional",
+      "visit_id": "uuid optional",
+      "status": "string",
+      "owner_user_id": "uuid optional",
+      "source_links": "array optional",
+      "decision_trace_id": "uuid optional"
+    },
+    "producers": [
+      "m15-api-service",
+      "m15-workflow-worker"
+    ],
+    "consumers": [
+      "visit-readiness-graph",
+      "work-queue",
+      "audit-service",
+      "analytics-projector",
+      "notification-service"
+    ],
+    "idempotency": "Consumers must ignore repeated event_id and must support replay by idempotency_key.",
+    "privacy": "Payload must contain minimum necessary PHI and be encrypted in transit and at rest.",
+    "contract_status": "normative-v6.1",
+    "json_schema": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "occurred_at",
+        "correlation_id",
+        "payload"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "event_type": {
+          "type": "string",
+          "const": "careprogram.enrollment.completed"
         },
         "schema_version": {
           "type": "string"
@@ -9072,6 +10192,230 @@
     "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
   },
   {
+    "event_type": "careactivity.logged",
+    "module_code": "M15",
+    "schema_version": "1.1.0",
+    "envelope_required": [
+      "event_id",
+      "event_type",
+      "schema_version",
+      "tenant_id",
+      "site_id",
+      "actor",
+      "subject",
+      "occurred_at",
+      "correlation_id",
+      "causation_id",
+      "source_system",
+      "payload",
+      "confidence",
+      "idempotency_key"
+    ],
+    "payload": {
+      "id": "uuid",
+      "patient_id": "uuid optional",
+      "visit_id": "uuid optional",
+      "status": "string",
+      "owner_user_id": "uuid optional",
+      "source_links": "array optional",
+      "decision_trace_id": "uuid optional"
+    },
+    "producers": [
+      "m15-api-service",
+      "m15-workflow-worker"
+    ],
+    "consumers": [
+      "visit-readiness-graph",
+      "work-queue",
+      "audit-service",
+      "analytics-projector",
+      "notification-service"
+    ],
+    "idempotency": "Consumers must ignore repeated event_id and must support replay by idempotency_key.",
+    "privacy": "Payload must contain minimum necessary PHI and be encrypted in transit and at rest.",
+    "contract_status": "normative-v6.1",
+    "json_schema": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "occurred_at",
+        "correlation_id",
+        "payload"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "event_type": {
+          "type": "string",
+          "const": "careactivity.logged"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "site_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "actor": {
+          "type": "object"
+        },
+        "subject": {
+          "type": "object"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "causation_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "source_system": {
+          "type": "string"
+        },
+        "idempotency_key": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        }
+      }
+    },
+    "replay_rule": "Consumers must be idempotent by event_id and idempotency_key, and must tolerate ordered replay within tenant/site partition.",
+    "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
+  },
+  {
+    "event_type": "monthly.period.threshold.met",
+    "module_code": "M15",
+    "schema_version": "1.1.0",
+    "envelope_required": [
+      "event_id",
+      "event_type",
+      "schema_version",
+      "tenant_id",
+      "site_id",
+      "actor",
+      "subject",
+      "occurred_at",
+      "correlation_id",
+      "causation_id",
+      "source_system",
+      "payload",
+      "confidence",
+      "idempotency_key"
+    ],
+    "payload": {
+      "id": "uuid",
+      "patient_id": "uuid optional",
+      "visit_id": "uuid optional",
+      "status": "string",
+      "owner_user_id": "uuid optional",
+      "source_links": "array optional",
+      "decision_trace_id": "uuid optional"
+    },
+    "producers": [
+      "m15-api-service",
+      "m15-workflow-worker"
+    ],
+    "consumers": [
+      "visit-readiness-graph",
+      "work-queue",
+      "audit-service",
+      "analytics-projector",
+      "notification-service"
+    ],
+    "idempotency": "Consumers must ignore repeated event_id and must support replay by idempotency_key.",
+    "privacy": "Payload must contain minimum necessary PHI and be encrypted in transit and at rest.",
+    "contract_status": "normative-v6.1",
+    "json_schema": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "occurred_at",
+        "correlation_id",
+        "payload"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "event_type": {
+          "type": "string",
+          "const": "monthly.period.threshold.met"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "site_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "actor": {
+          "type": "object"
+        },
+        "subject": {
+          "type": "object"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "causation_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "source_system": {
+          "type": "string"
+        },
+        "idempotency_key": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        }
+      }
+    },
+    "replay_rule": "Consumers must be idempotent by event_id and idempotency_key, and must tolerate ordered replay within tenant/site partition.",
+    "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
+  },
+  {
     "event_type": "careprogram.billing.ready",
     "module_code": "M15",
     "schema_version": "1.1.0",
@@ -9133,6 +10477,790 @@
         "event_type": {
           "type": "string",
           "const": "careprogram.billing.ready"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "site_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "actor": {
+          "type": "object"
+        },
+        "subject": {
+          "type": "object"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "causation_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "source_system": {
+          "type": "string"
+        },
+        "idempotency_key": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        }
+      }
+    },
+    "replay_rule": "Consumers must be idempotent by event_id and idempotency_key, and must tolerate ordered replay within tenant/site partition.",
+    "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
+  },
+  {
+    "event_type": "tcm.discharge.detected",
+    "module_code": "M15",
+    "schema_version": "1.1.0",
+    "envelope_required": [
+      "event_id",
+      "event_type",
+      "schema_version",
+      "tenant_id",
+      "site_id",
+      "actor",
+      "subject",
+      "occurred_at",
+      "correlation_id",
+      "causation_id",
+      "source_system",
+      "payload",
+      "confidence",
+      "idempotency_key"
+    ],
+    "payload": {
+      "id": "uuid",
+      "patient_id": "uuid optional",
+      "visit_id": "uuid optional",
+      "status": "string",
+      "owner_user_id": "uuid optional",
+      "source_links": "array optional",
+      "decision_trace_id": "uuid optional"
+    },
+    "producers": [
+      "m15-api-service",
+      "m15-workflow-worker"
+    ],
+    "consumers": [
+      "visit-readiness-graph",
+      "work-queue",
+      "audit-service",
+      "analytics-projector",
+      "notification-service"
+    ],
+    "idempotency": "Consumers must ignore repeated event_id and must support replay by idempotency_key.",
+    "privacy": "Payload must contain minimum necessary PHI and be encrypted in transit and at rest.",
+    "contract_status": "normative-v6.1",
+    "json_schema": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "occurred_at",
+        "correlation_id",
+        "payload"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "event_type": {
+          "type": "string",
+          "const": "tcm.discharge.detected"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "site_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "actor": {
+          "type": "object"
+        },
+        "subject": {
+          "type": "object"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "causation_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "source_system": {
+          "type": "string"
+        },
+        "idempotency_key": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        }
+      }
+    },
+    "replay_rule": "Consumers must be idempotent by event_id and idempotency_key, and must tolerate ordered replay within tenant/site partition.",
+    "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
+  },
+  {
+    "event_type": "tcm.contact.attempted",
+    "module_code": "M15",
+    "schema_version": "1.1.0",
+    "envelope_required": [
+      "event_id",
+      "event_type",
+      "schema_version",
+      "tenant_id",
+      "site_id",
+      "actor",
+      "subject",
+      "occurred_at",
+      "correlation_id",
+      "causation_id",
+      "source_system",
+      "payload",
+      "confidence",
+      "idempotency_key"
+    ],
+    "payload": {
+      "id": "uuid",
+      "patient_id": "uuid optional",
+      "visit_id": "uuid optional",
+      "status": "string",
+      "owner_user_id": "uuid optional",
+      "source_links": "array optional",
+      "decision_trace_id": "uuid optional"
+    },
+    "producers": [
+      "m15-api-service",
+      "m15-workflow-worker"
+    ],
+    "consumers": [
+      "visit-readiness-graph",
+      "work-queue",
+      "audit-service",
+      "analytics-projector",
+      "notification-service"
+    ],
+    "idempotency": "Consumers must ignore repeated event_id and must support replay by idempotency_key.",
+    "privacy": "Payload must contain minimum necessary PHI and be encrypted in transit and at rest.",
+    "contract_status": "normative-v6.1",
+    "json_schema": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "occurred_at",
+        "correlation_id",
+        "payload"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "event_type": {
+          "type": "string",
+          "const": "tcm.contact.attempted"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "site_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "actor": {
+          "type": "object"
+        },
+        "subject": {
+          "type": "object"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "causation_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "source_system": {
+          "type": "string"
+        },
+        "idempotency_key": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        }
+      }
+    },
+    "replay_rule": "Consumers must be idempotent by event_id and idempotency_key, and must tolerate ordered replay within tenant/site partition.",
+    "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
+  },
+  {
+    "event_type": "tcm.contact.completed",
+    "module_code": "M15",
+    "schema_version": "1.1.0",
+    "envelope_required": [
+      "event_id",
+      "event_type",
+      "schema_version",
+      "tenant_id",
+      "site_id",
+      "actor",
+      "subject",
+      "occurred_at",
+      "correlation_id",
+      "causation_id",
+      "source_system",
+      "payload",
+      "confidence",
+      "idempotency_key"
+    ],
+    "payload": {
+      "id": "uuid",
+      "patient_id": "uuid optional",
+      "visit_id": "uuid optional",
+      "status": "string",
+      "owner_user_id": "uuid optional",
+      "source_links": "array optional",
+      "decision_trace_id": "uuid optional"
+    },
+    "producers": [
+      "m15-api-service",
+      "m15-workflow-worker"
+    ],
+    "consumers": [
+      "visit-readiness-graph",
+      "work-queue",
+      "audit-service",
+      "analytics-projector",
+      "notification-service"
+    ],
+    "idempotency": "Consumers must ignore repeated event_id and must support replay by idempotency_key.",
+    "privacy": "Payload must contain minimum necessary PHI and be encrypted in transit and at rest.",
+    "contract_status": "normative-v6.1",
+    "json_schema": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "occurred_at",
+        "correlation_id",
+        "payload"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "event_type": {
+          "type": "string",
+          "const": "tcm.contact.completed"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "site_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "actor": {
+          "type": "object"
+        },
+        "subject": {
+          "type": "object"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "causation_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "source_system": {
+          "type": "string"
+        },
+        "idempotency_key": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        }
+      }
+    },
+    "replay_rule": "Consumers must be idempotent by event_id and idempotency_key, and must tolerate ordered replay within tenant/site partition.",
+    "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
+  },
+  {
+    "event_type": "careprogram.duplicatebilling.review.required",
+    "module_code": "M15",
+    "schema_version": "1.1.0",
+    "envelope_required": [
+      "event_id",
+      "event_type",
+      "schema_version",
+      "tenant_id",
+      "site_id",
+      "actor",
+      "subject",
+      "occurred_at",
+      "correlation_id",
+      "causation_id",
+      "source_system",
+      "payload",
+      "confidence",
+      "idempotency_key"
+    ],
+    "payload": {
+      "id": "uuid",
+      "patient_id": "uuid optional",
+      "visit_id": "uuid optional",
+      "status": "string",
+      "owner_user_id": "uuid optional",
+      "source_links": "array optional",
+      "decision_trace_id": "uuid optional"
+    },
+    "producers": [
+      "m15-api-service",
+      "m15-workflow-worker"
+    ],
+    "consumers": [
+      "visit-readiness-graph",
+      "work-queue",
+      "audit-service",
+      "analytics-projector",
+      "notification-service"
+    ],
+    "idempotency": "Consumers must ignore repeated event_id and must support replay by idempotency_key.",
+    "privacy": "Payload must contain minimum necessary PHI and be encrypted in transit and at rest.",
+    "contract_status": "normative-v6.1",
+    "json_schema": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "occurred_at",
+        "correlation_id",
+        "payload"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "event_type": {
+          "type": "string",
+          "const": "careprogram.duplicatebilling.review.required"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "site_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "actor": {
+          "type": "object"
+        },
+        "subject": {
+          "type": "object"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "causation_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "source_system": {
+          "type": "string"
+        },
+        "idempotency_key": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        }
+      }
+    },
+    "replay_rule": "Consumers must be idempotent by event_id and idempotency_key, and must tolerate ordered replay within tenant/site partition.",
+    "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
+  },
+  {
+    "event_type": "careprogram.state.changed",
+    "module_code": "M15",
+    "schema_version": "1.1.0",
+    "envelope_required": [
+      "event_id",
+      "event_type",
+      "schema_version",
+      "tenant_id",
+      "site_id",
+      "actor",
+      "subject",
+      "occurred_at",
+      "correlation_id",
+      "causation_id",
+      "source_system",
+      "payload",
+      "confidence",
+      "idempotency_key"
+    ],
+    "payload": {
+      "id": "uuid",
+      "patient_id": "uuid optional",
+      "visit_id": "uuid optional",
+      "status": "string",
+      "owner_user_id": "uuid optional",
+      "source_links": "array optional",
+      "decision_trace_id": "uuid optional"
+    },
+    "producers": [
+      "m15-api-service",
+      "m15-workflow-worker"
+    ],
+    "consumers": [
+      "visit-readiness-graph",
+      "work-queue",
+      "audit-service",
+      "analytics-projector",
+      "notification-service"
+    ],
+    "idempotency": "Consumers must ignore repeated event_id and must support replay by idempotency_key.",
+    "privacy": "Payload must contain minimum necessary PHI and be encrypted in transit and at rest.",
+    "contract_status": "normative-v6.1",
+    "json_schema": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "occurred_at",
+        "correlation_id",
+        "payload"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "event_type": {
+          "type": "string",
+          "const": "careprogram.state.changed"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "site_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "actor": {
+          "type": "object"
+        },
+        "subject": {
+          "type": "object"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "causation_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "source_system": {
+          "type": "string"
+        },
+        "idempotency_key": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        }
+      }
+    },
+    "replay_rule": "Consumers must be idempotent by event_id and idempotency_key, and must tolerate ordered replay within tenant/site partition.",
+    "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
+  },
+  {
+    "event_type": "careprogram.exception.detected",
+    "module_code": "M15",
+    "schema_version": "1.1.0",
+    "envelope_required": [
+      "event_id",
+      "event_type",
+      "schema_version",
+      "tenant_id",
+      "site_id",
+      "actor",
+      "subject",
+      "occurred_at",
+      "correlation_id",
+      "causation_id",
+      "source_system",
+      "payload",
+      "confidence",
+      "idempotency_key"
+    ],
+    "payload": {
+      "id": "uuid",
+      "patient_id": "uuid optional",
+      "visit_id": "uuid optional",
+      "status": "string",
+      "owner_user_id": "uuid optional",
+      "source_links": "array optional",
+      "decision_trace_id": "uuid optional"
+    },
+    "producers": [
+      "m15-api-service",
+      "m15-workflow-worker"
+    ],
+    "consumers": [
+      "visit-readiness-graph",
+      "work-queue",
+      "audit-service",
+      "analytics-projector",
+      "notification-service"
+    ],
+    "idempotency": "Consumers must ignore repeated event_id and must support replay by idempotency_key.",
+    "privacy": "Payload must contain minimum necessary PHI and be encrypted in transit and at rest.",
+    "contract_status": "normative-v6.1",
+    "json_schema": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "occurred_at",
+        "correlation_id",
+        "payload"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "event_type": {
+          "type": "string",
+          "const": "careprogram.exception.detected"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "site_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "actor": {
+          "type": "object"
+        },
+        "subject": {
+          "type": "object"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "causation_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "source_system": {
+          "type": "string"
+        },
+        "idempotency_key": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        }
+      }
+    },
+    "replay_rule": "Consumers must be idempotent by event_id and idempotency_key, and must tolerate ordered replay within tenant/site partition.",
+    "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
+  },
+  {
+    "event_type": "careprogram.approval.required",
+    "module_code": "M15",
+    "schema_version": "1.1.0",
+    "envelope_required": [
+      "event_id",
+      "event_type",
+      "schema_version",
+      "tenant_id",
+      "site_id",
+      "actor",
+      "subject",
+      "occurred_at",
+      "correlation_id",
+      "causation_id",
+      "source_system",
+      "payload",
+      "confidence",
+      "idempotency_key"
+    ],
+    "payload": {
+      "id": "uuid",
+      "patient_id": "uuid optional",
+      "visit_id": "uuid optional",
+      "status": "string",
+      "owner_user_id": "uuid optional",
+      "source_links": "array optional",
+      "decision_trace_id": "uuid optional"
+    },
+    "producers": [
+      "m15-api-service",
+      "m15-workflow-worker"
+    ],
+    "consumers": [
+      "visit-readiness-graph",
+      "work-queue",
+      "audit-service",
+      "analytics-projector",
+      "notification-service"
+    ],
+    "idempotency": "Consumers must ignore repeated event_id and must support replay by idempotency_key.",
+    "privacy": "Payload must contain minimum necessary PHI and be encrypted in transit and at rest.",
+    "contract_status": "normative-v6.1",
+    "json_schema": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "occurred_at",
+        "correlation_id",
+        "payload"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "event_type": {
+          "type": "string",
+          "const": "careprogram.approval.required"
         },
         "schema_version": {
           "type": "string"
@@ -13216,6 +15344,230 @@
     "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
   },
   {
+    "event_type": "ai.invocation.started",
+    "module_code": "M23",
+    "schema_version": "1.1.0",
+    "envelope_required": [
+      "event_id",
+      "event_type",
+      "schema_version",
+      "tenant_id",
+      "site_id",
+      "actor",
+      "subject",
+      "occurred_at",
+      "correlation_id",
+      "causation_id",
+      "source_system",
+      "payload",
+      "confidence",
+      "idempotency_key"
+    ],
+    "payload": {
+      "id": "uuid",
+      "patient_id": "uuid optional",
+      "visit_id": "uuid optional",
+      "status": "string",
+      "owner_user_id": "uuid optional",
+      "source_links": "array optional",
+      "decision_trace_id": "uuid optional"
+    },
+    "producers": [
+      "m23-api-service",
+      "m23-workflow-worker"
+    ],
+    "consumers": [
+      "visit-readiness-graph",
+      "work-queue",
+      "audit-service",
+      "analytics-projector",
+      "notification-service"
+    ],
+    "idempotency": "Consumers must ignore repeated event_id and must support replay by idempotency_key.",
+    "privacy": "Payload must contain minimum necessary PHI and be encrypted in transit and at rest.",
+    "contract_status": "normative-v6.1",
+    "json_schema": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "occurred_at",
+        "correlation_id",
+        "payload"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "event_type": {
+          "type": "string",
+          "const": "ai.invocation.started"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "site_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "actor": {
+          "type": "object"
+        },
+        "subject": {
+          "type": "object"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "causation_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "source_system": {
+          "type": "string"
+        },
+        "idempotency_key": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        }
+      }
+    },
+    "replay_rule": "Consumers must be idempotent by event_id and idempotency_key, and must tolerate ordered replay within tenant/site partition.",
+    "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
+  },
+  {
+    "event_type": "ai.context.built",
+    "module_code": "M23",
+    "schema_version": "1.1.0",
+    "envelope_required": [
+      "event_id",
+      "event_type",
+      "schema_version",
+      "tenant_id",
+      "site_id",
+      "actor",
+      "subject",
+      "occurred_at",
+      "correlation_id",
+      "causation_id",
+      "source_system",
+      "payload",
+      "confidence",
+      "idempotency_key"
+    ],
+    "payload": {
+      "id": "uuid",
+      "patient_id": "uuid optional",
+      "visit_id": "uuid optional",
+      "status": "string",
+      "owner_user_id": "uuid optional",
+      "source_links": "array optional",
+      "decision_trace_id": "uuid optional"
+    },
+    "producers": [
+      "m23-api-service",
+      "m23-workflow-worker"
+    ],
+    "consumers": [
+      "visit-readiness-graph",
+      "work-queue",
+      "audit-service",
+      "analytics-projector",
+      "notification-service"
+    ],
+    "idempotency": "Consumers must ignore repeated event_id and must support replay by idempotency_key.",
+    "privacy": "Payload must contain minimum necessary PHI and be encrypted in transit and at rest.",
+    "contract_status": "normative-v6.1",
+    "json_schema": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "occurred_at",
+        "correlation_id",
+        "payload"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "event_type": {
+          "type": "string",
+          "const": "ai.context.built"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "site_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "actor": {
+          "type": "object"
+        },
+        "subject": {
+          "type": "object"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "causation_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "source_system": {
+          "type": "string"
+        },
+        "idempotency_key": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        }
+      }
+    },
+    "replay_rule": "Consumers must be idempotent by event_id and idempotency_key, and must tolerate ordered replay within tenant/site partition.",
+    "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
+  },
+  {
     "event_type": "ai.output.generated",
     "module_code": "M23",
     "schema_version": "1.1.0",
@@ -13552,6 +15904,678 @@
     "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
   },
   {
+    "event_type": "ai.output.rejected",
+    "module_code": "M23",
+    "schema_version": "1.1.0",
+    "envelope_required": [
+      "event_id",
+      "event_type",
+      "schema_version",
+      "tenant_id",
+      "site_id",
+      "actor",
+      "subject",
+      "occurred_at",
+      "correlation_id",
+      "causation_id",
+      "source_system",
+      "payload",
+      "confidence",
+      "idempotency_key"
+    ],
+    "payload": {
+      "id": "uuid",
+      "patient_id": "uuid optional",
+      "visit_id": "uuid optional",
+      "status": "string",
+      "owner_user_id": "uuid optional",
+      "source_links": "array optional",
+      "decision_trace_id": "uuid optional"
+    },
+    "producers": [
+      "m23-api-service",
+      "m23-workflow-worker"
+    ],
+    "consumers": [
+      "visit-readiness-graph",
+      "work-queue",
+      "audit-service",
+      "analytics-projector",
+      "notification-service"
+    ],
+    "idempotency": "Consumers must ignore repeated event_id and must support replay by idempotency_key.",
+    "privacy": "Payload must contain minimum necessary PHI and be encrypted in transit and at rest.",
+    "contract_status": "normative-v6.1",
+    "json_schema": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "occurred_at",
+        "correlation_id",
+        "payload"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "event_type": {
+          "type": "string",
+          "const": "ai.output.rejected"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "site_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "actor": {
+          "type": "object"
+        },
+        "subject": {
+          "type": "object"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "causation_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "source_system": {
+          "type": "string"
+        },
+        "idempotency_key": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        }
+      }
+    },
+    "replay_rule": "Consumers must be idempotent by event_id and idempotency_key, and must tolerate ordered replay within tenant/site partition.",
+    "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
+  },
+  {
+    "event_type": "ai.action.approval.required",
+    "module_code": "M23",
+    "schema_version": "1.1.0",
+    "envelope_required": [
+      "event_id",
+      "event_type",
+      "schema_version",
+      "tenant_id",
+      "site_id",
+      "actor",
+      "subject",
+      "occurred_at",
+      "correlation_id",
+      "causation_id",
+      "source_system",
+      "payload",
+      "confidence",
+      "idempotency_key"
+    ],
+    "payload": {
+      "id": "uuid",
+      "patient_id": "uuid optional",
+      "visit_id": "uuid optional",
+      "status": "string",
+      "owner_user_id": "uuid optional",
+      "source_links": "array optional",
+      "decision_trace_id": "uuid optional"
+    },
+    "producers": [
+      "m23-api-service",
+      "m23-workflow-worker"
+    ],
+    "consumers": [
+      "visit-readiness-graph",
+      "work-queue",
+      "audit-service",
+      "analytics-projector",
+      "notification-service"
+    ],
+    "idempotency": "Consumers must ignore repeated event_id and must support replay by idempotency_key.",
+    "privacy": "Payload must contain minimum necessary PHI and be encrypted in transit and at rest.",
+    "contract_status": "normative-v6.1",
+    "json_schema": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "occurred_at",
+        "correlation_id",
+        "payload"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "event_type": {
+          "type": "string",
+          "const": "ai.action.approval.required"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "site_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "actor": {
+          "type": "object"
+        },
+        "subject": {
+          "type": "object"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "causation_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "source_system": {
+          "type": "string"
+        },
+        "idempotency_key": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        }
+      }
+    },
+    "replay_rule": "Consumers must be idempotent by event_id and idempotency_key, and must tolerate ordered replay within tenant/site partition.",
+    "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
+  },
+  {
+    "event_type": "ai.tool.call.requested",
+    "module_code": "M23",
+    "schema_version": "1.1.0",
+    "envelope_required": [
+      "event_id",
+      "event_type",
+      "schema_version",
+      "tenant_id",
+      "site_id",
+      "actor",
+      "subject",
+      "occurred_at",
+      "correlation_id",
+      "causation_id",
+      "source_system",
+      "payload",
+      "confidence",
+      "idempotency_key"
+    ],
+    "payload": {
+      "id": "uuid",
+      "patient_id": "uuid optional",
+      "visit_id": "uuid optional",
+      "status": "string",
+      "owner_user_id": "uuid optional",
+      "source_links": "array optional",
+      "decision_trace_id": "uuid optional"
+    },
+    "producers": [
+      "m23-api-service",
+      "m23-workflow-worker"
+    ],
+    "consumers": [
+      "visit-readiness-graph",
+      "work-queue",
+      "audit-service",
+      "analytics-projector",
+      "notification-service"
+    ],
+    "idempotency": "Consumers must ignore repeated event_id and must support replay by idempotency_key.",
+    "privacy": "Payload must contain minimum necessary PHI and be encrypted in transit and at rest.",
+    "contract_status": "normative-v6.1",
+    "json_schema": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "occurred_at",
+        "correlation_id",
+        "payload"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "event_type": {
+          "type": "string",
+          "const": "ai.tool.call.requested"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "site_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "actor": {
+          "type": "object"
+        },
+        "subject": {
+          "type": "object"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "causation_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "source_system": {
+          "type": "string"
+        },
+        "idempotency_key": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        }
+      }
+    },
+    "replay_rule": "Consumers must be idempotent by event_id and idempotency_key, and must tolerate ordered replay within tenant/site partition.",
+    "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
+  },
+  {
+    "event_type": "ai.tool.call.completed",
+    "module_code": "M23",
+    "schema_version": "1.1.0",
+    "envelope_required": [
+      "event_id",
+      "event_type",
+      "schema_version",
+      "tenant_id",
+      "site_id",
+      "actor",
+      "subject",
+      "occurred_at",
+      "correlation_id",
+      "causation_id",
+      "source_system",
+      "payload",
+      "confidence",
+      "idempotency_key"
+    ],
+    "payload": {
+      "id": "uuid",
+      "patient_id": "uuid optional",
+      "visit_id": "uuid optional",
+      "status": "string",
+      "owner_user_id": "uuid optional",
+      "source_links": "array optional",
+      "decision_trace_id": "uuid optional"
+    },
+    "producers": [
+      "m23-api-service",
+      "m23-workflow-worker"
+    ],
+    "consumers": [
+      "visit-readiness-graph",
+      "work-queue",
+      "audit-service",
+      "analytics-projector",
+      "notification-service"
+    ],
+    "idempotency": "Consumers must ignore repeated event_id and must support replay by idempotency_key.",
+    "privacy": "Payload must contain minimum necessary PHI and be encrypted in transit and at rest.",
+    "contract_status": "normative-v6.1",
+    "json_schema": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "occurred_at",
+        "correlation_id",
+        "payload"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "event_type": {
+          "type": "string",
+          "const": "ai.tool.call.completed"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "site_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "actor": {
+          "type": "object"
+        },
+        "subject": {
+          "type": "object"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "causation_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "source_system": {
+          "type": "string"
+        },
+        "idempotency_key": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        }
+      }
+    },
+    "replay_rule": "Consumers must be idempotent by event_id and idempotency_key, and must tolerate ordered replay within tenant/site partition.",
+    "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
+  },
+  {
+    "event_type": "prompt.version.changed",
+    "module_code": "M23",
+    "schema_version": "1.1.0",
+    "envelope_required": [
+      "event_id",
+      "event_type",
+      "schema_version",
+      "tenant_id",
+      "site_id",
+      "actor",
+      "subject",
+      "occurred_at",
+      "correlation_id",
+      "causation_id",
+      "source_system",
+      "payload",
+      "confidence",
+      "idempotency_key"
+    ],
+    "payload": {
+      "id": "uuid",
+      "patient_id": "uuid optional",
+      "visit_id": "uuid optional",
+      "status": "string",
+      "owner_user_id": "uuid optional",
+      "source_links": "array optional",
+      "decision_trace_id": "uuid optional"
+    },
+    "producers": [
+      "m23-api-service",
+      "m23-workflow-worker"
+    ],
+    "consumers": [
+      "visit-readiness-graph",
+      "work-queue",
+      "audit-service",
+      "analytics-projector",
+      "notification-service"
+    ],
+    "idempotency": "Consumers must ignore repeated event_id and must support replay by idempotency_key.",
+    "privacy": "Payload must contain minimum necessary PHI and be encrypted in transit and at rest.",
+    "contract_status": "normative-v6.1",
+    "json_schema": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "occurred_at",
+        "correlation_id",
+        "payload"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "event_type": {
+          "type": "string",
+          "const": "prompt.version.changed"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "site_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "actor": {
+          "type": "object"
+        },
+        "subject": {
+          "type": "object"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "causation_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "source_system": {
+          "type": "string"
+        },
+        "idempotency_key": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        }
+      }
+    },
+    "replay_rule": "Consumers must be idempotent by event_id and idempotency_key, and must tolerate ordered replay within tenant/site partition.",
+    "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
+  },
+  {
+    "event_type": "model.drift.detected",
+    "module_code": "M23",
+    "schema_version": "1.1.0",
+    "envelope_required": [
+      "event_id",
+      "event_type",
+      "schema_version",
+      "tenant_id",
+      "site_id",
+      "actor",
+      "subject",
+      "occurred_at",
+      "correlation_id",
+      "causation_id",
+      "source_system",
+      "payload",
+      "confidence",
+      "idempotency_key"
+    ],
+    "payload": {
+      "id": "uuid",
+      "patient_id": "uuid optional",
+      "visit_id": "uuid optional",
+      "status": "string",
+      "owner_user_id": "uuid optional",
+      "source_links": "array optional",
+      "decision_trace_id": "uuid optional"
+    },
+    "producers": [
+      "m23-api-service",
+      "m23-workflow-worker"
+    ],
+    "consumers": [
+      "visit-readiness-graph",
+      "work-queue",
+      "audit-service",
+      "analytics-projector",
+      "notification-service"
+    ],
+    "idempotency": "Consumers must ignore repeated event_id and must support replay by idempotency_key.",
+    "privacy": "Payload must contain minimum necessary PHI and be encrypted in transit and at rest.",
+    "contract_status": "normative-v6.1",
+    "json_schema": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "occurred_at",
+        "correlation_id",
+        "payload"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "event_type": {
+          "type": "string",
+          "const": "model.drift.detected"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "site_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "actor": {
+          "type": "object"
+        },
+        "subject": {
+          "type": "object"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "causation_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "source_system": {
+          "type": "string"
+        },
+        "idempotency_key": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        }
+      }
+    },
+    "replay_rule": "Consumers must be idempotent by event_id and idempotency_key, and must tolerate ordered replay within tenant/site partition.",
+    "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
+  },
+  {
     "event_type": "model.evaluation.failed",
     "module_code": "M23",
     "schema_version": "1.1.0",
@@ -13613,6 +16637,230 @@
         "event_type": {
           "type": "string",
           "const": "model.evaluation.failed"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "site_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "actor": {
+          "type": "object"
+        },
+        "subject": {
+          "type": "object"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "causation_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "source_system": {
+          "type": "string"
+        },
+        "idempotency_key": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        }
+      }
+    },
+    "replay_rule": "Consumers must be idempotent by event_id and idempotency_key, and must tolerate ordered replay within tenant/site partition.",
+    "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
+  },
+  {
+    "event_type": "ai.safety.blocked",
+    "module_code": "M23",
+    "schema_version": "1.1.0",
+    "envelope_required": [
+      "event_id",
+      "event_type",
+      "schema_version",
+      "tenant_id",
+      "site_id",
+      "actor",
+      "subject",
+      "occurred_at",
+      "correlation_id",
+      "causation_id",
+      "source_system",
+      "payload",
+      "confidence",
+      "idempotency_key"
+    ],
+    "payload": {
+      "id": "uuid",
+      "patient_id": "uuid optional",
+      "visit_id": "uuid optional",
+      "status": "string",
+      "owner_user_id": "uuid optional",
+      "source_links": "array optional",
+      "decision_trace_id": "uuid optional"
+    },
+    "producers": [
+      "m23-api-service",
+      "m23-workflow-worker"
+    ],
+    "consumers": [
+      "visit-readiness-graph",
+      "work-queue",
+      "audit-service",
+      "analytics-projector",
+      "notification-service"
+    ],
+    "idempotency": "Consumers must ignore repeated event_id and must support replay by idempotency_key.",
+    "privacy": "Payload must contain minimum necessary PHI and be encrypted in transit and at rest.",
+    "contract_status": "normative-v6.1",
+    "json_schema": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "occurred_at",
+        "correlation_id",
+        "payload"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "event_type": {
+          "type": "string",
+          "const": "ai.safety.blocked"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "site_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "actor": {
+          "type": "object"
+        },
+        "subject": {
+          "type": "object"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "causation_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "source_system": {
+          "type": "string"
+        },
+        "idempotency_key": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        }
+      }
+    },
+    "replay_rule": "Consumers must be idempotent by event_id and idempotency_key, and must tolerate ordered replay within tenant/site partition.",
+    "phi_rule": "Do not include PHI unless the event payload explicitly requires it for operations; prefer IDs and source references."
+  },
+  {
+    "event_type": "ai.state.changed",
+    "module_code": "M23",
+    "schema_version": "1.1.0",
+    "envelope_required": [
+      "event_id",
+      "event_type",
+      "schema_version",
+      "tenant_id",
+      "site_id",
+      "actor",
+      "subject",
+      "occurred_at",
+      "correlation_id",
+      "causation_id",
+      "source_system",
+      "payload",
+      "confidence",
+      "idempotency_key"
+    ],
+    "payload": {
+      "id": "uuid",
+      "patient_id": "uuid optional",
+      "visit_id": "uuid optional",
+      "status": "string",
+      "owner_user_id": "uuid optional",
+      "source_links": "array optional",
+      "decision_trace_id": "uuid optional"
+    },
+    "producers": [
+      "m23-api-service",
+      "m23-workflow-worker"
+    ],
+    "consumers": [
+      "visit-readiness-graph",
+      "work-queue",
+      "audit-service",
+      "analytics-projector",
+      "notification-service"
+    ],
+    "idempotency": "Consumers must ignore repeated event_id and must support replay by idempotency_key.",
+    "privacy": "Payload must contain minimum necessary PHI and be encrypted in transit and at rest.",
+    "contract_status": "normative-v6.1",
+    "json_schema": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "occurred_at",
+        "correlation_id",
+        "payload"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "event_type": {
+          "type": "string",
+          "const": "ai.state.changed"
         },
         "schema_version": {
           "type": "string"

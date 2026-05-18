@@ -1,7 +1,7 @@
 # SPEC_GAP-0036 - M02 Flow RTLS event-name divergence
 
 ## Status
-Open
+Resolved
 
 ## Area / module
 M02 - AURA Flow RTLS: Clinic Digital Twin and RTLS Fusion Engine
@@ -39,4 +39,4 @@ Proceed only with static, disabled M02 runtime shell metadata and a disabled moc
 Option 1. Keep the event catalog/generated contract names canonical because they are already indexed and exported as shared metadata, then update `FR-M02-07` wording before implementing any M02 event behavior.
 
 ## Resolution
-Pending user decision.
+Resolved by user decision on 2026-05-17. Option 1 is adopted with additive semantic preservation: generated event catalog and generated contract names are canonical, earlier QA/frontend names are deprecated legacy aliases, and new runtime code must emit and consume canonical events only. Canonical events for this module are `rtls.ping.received`, `rtls.signal.stale`, `rtls.signal.restored`, `location.semantic.updated`, `staff.zone.changed`, `room.state.changed`, `asset.located`, `asset.state.changed`, and `dwell.threshold.exceeded`. Legacy aliases may appear only in alias tables, migration documentation, or static-test fixtures. Dual emission is not allowed. Event-driven behavior remains disabled until frontend specification, QA specification, event catalog, generated contracts, module registry, OpenAPI references, tests, and build ledger all use the canonical list.

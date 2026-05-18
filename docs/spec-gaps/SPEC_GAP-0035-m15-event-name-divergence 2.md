@@ -1,7 +1,7 @@
 # SPEC_GAP-0035 - M15 CareOps event-name divergence
 
 ## Status
-Open
+Resolved
 
 ## Area / module
 M15 - AURA CareOps: Care Management Opportunity Engine for TCM, CCM, APCM, PCM, RPM/RTM, BHI/CoCM, CHI/PIN
@@ -39,4 +39,4 @@ Proceed only with static, disabled M15 runtime shell metadata. Do not emit M15 e
 Option 1. Keep the event catalog/generated contract names canonical because they are already indexed and exported as shared metadata, then update the QA specification wording before implementing any M15 event behavior.
 
 ## Resolution
-Pending user decision.
+Resolved by user decision on 2026-05-17. Option 1 is adopted with additive semantic preservation: generated event catalog and generated contract names are canonical, earlier QA/frontend names are deprecated legacy aliases, and new runtime code must emit and consume canonical events only. Canonical events for this module are `careprogram.candidate.created`, `careprogram.consent.required`, `careprogram.consent.obtained`, `careprogram.enrollment.completed`, `careplan.approved`, `monthly.period.opened`, `careactivity.logged`, `monthly.period.threshold.met`, `careprogram.billing.ready`, `tcm.discharge.detected`, `tcm.contact.attempted`, `tcm.contact.completed`, `careprogram.duplicatebilling.review.required`, `careprogram.state.changed`, `careprogram.exception.detected`, and `careprogram.approval.required`. Legacy aliases may appear only in alias tables, migration documentation, or static-test fixtures. Dual emission is not allowed. Event-driven behavior remains disabled until frontend specification, QA specification, event catalog, generated contracts, module registry, OpenAPI references, tests, and build ledger all use the canonical list.

@@ -1,0 +1,20 @@
+{
+  "name": "@aura/events",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.mjs"
+    }
+  },
+  "scripts": {
+    "lint": "node --check src/index.mjs && node --check src/event-contracts-smoke.mjs",
+    "typecheck": "node --check src/index.mjs && node --check src/event-contracts-smoke.mjs",
+    "test": "node src/event-contracts-smoke.mjs",
+    "build": "node src/event-contracts-smoke.mjs"
+  }
+}

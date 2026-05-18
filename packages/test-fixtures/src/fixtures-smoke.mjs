@@ -7,8 +7,12 @@ import {
   getScenariosForModule,
   getSyntheticScenario,
   referenceClinic,
+  referenceClinicFixtureFieldAllowlist,
+  referenceClinicScenarioCatalog,
   syntheticFixtureSafety,
+  syntheticFixturePrivacyHygieneGate,
   syntheticScenarios,
+  validateSyntheticFixturePrivacyHygiene,
   validateFixtureSourceTrace
 } from './index.mjs';
 
@@ -56,6 +60,15 @@ assert.equal(syntheticFixtureSafety.performsWorkflowRouting, false);
 assert.equal(syntheticFixtureSafety.performsWriteback, false);
 assert.equal(syntheticFixtureSafety.emitsEvents, false);
 
+assert.equal(referenceClinicFixtureFieldAllowlist.specGapId, 'SPEC_GAP-0069');
+assert.equal(referenceClinicFixtureFieldAllowlist.status, 'resolved');
+assert.equal(referenceClinicFixtureFieldAllowlist.createsPatientFixtures, false);
+assert.equal(referenceClinicFixtureFieldAllowlist.seedsDatabases, false);
+assert.equal(referenceClinicFixtureFieldAllowlist.productBehaviorImplemented, false);
+assert(referenceClinicFixtureFieldAllowlist.allowedReferenceClinicFields.includes('defaultSlotMinutes'));
+assert(referenceClinicFixtureFieldAllowlist.forbiddenFields.includes('mrn'));
+assert(referenceClinicFixtureFieldAllowlist.forbiddenFields.includes('patientName'));
+
 assert.equal(getReferenceClinic(), referenceClinic);
 assert.equal(referenceClinic.defaultSlotMinutes, 30);
 assert.equal(referenceClinic.personnel.nursePractitioners.length, 4);
@@ -83,6 +96,27 @@ assert.deepEqual(getScenariosForModule('UNKNOWN'), []);
 assert(getScenariosForModule('M34').length >= requiredScenarioIds.length);
 assert(getScenariosForModule('M03').some((scenario) => scenario.scenarioId === 'awv-ippe-readiness'));
 
+assert.equal(referenceClinicScenarioCatalog.specGapId, 'SPEC_GAP-0070');
+assert.equal(referenceClinicScenarioCatalog.status, 'resolved');
+assert.equal(referenceClinicScenarioCatalog.referenceModel.nursePractitionerCount, 4);
+assert.equal(referenceClinicScenarioCatalog.referenceModel.medicalAssistantCount, 4);
+assert.equal(referenceClinicScenarioCatalog.referenceModel.defaultSlotMinutes, 30);
+assert.equal(referenceClinicScenarioCatalog.referenceModel.supervisedNpChartReviewQueue, true);
+assert.equal(referenceClinicScenarioCatalog.scenarioCount, requiredScenarioIds.length);
+assert(referenceClinicScenarioCatalog.scenarios.every((scenario) => scenario.fixtureSubjectLabel === 'synthetic_subject_label_only'));
+assert(referenceClinicScenarioCatalog.scenarios.every((scenario) => scenario.createsPatientRecord === false));
+assert.equal(referenceClinicScenarioCatalog.createsPatientFixtures, false);
+assert.equal(referenceClinicScenarioCatalog.persistsFixtures, false);
+assert.equal(referenceClinicScenarioCatalog.productBehaviorImplemented, false);
+
+assert.equal(syntheticFixturePrivacyHygieneGate.specGapId, 'SPEC_GAP-0071');
+assert.equal(syntheticFixturePrivacyHygieneGate.status, 'resolved');
+assert(syntheticFixturePrivacyHygieneGate.forbiddenValueCategories.includes('PHI-like values'));
+assert(syntheticFixturePrivacyHygieneGate.forbiddenValueCategories.includes('clinical free text'));
+assert(syntheticFixturePrivacyHygieneGate.forbiddenValueCategories.includes('billing free text'));
+assert.equal(syntheticFixturePrivacyHygieneGate.createsPatientFixtures, false);
+assert.equal(syntheticFixturePrivacyHygieneGate.persistsFixtures, false);
+
 const sourceTrace = validateFixtureSourceTrace();
 assert.equal(sourceTrace.ok, true);
 assert.deepEqual(sourceTrace.missingModules, []);
@@ -100,5 +134,14 @@ assert.deepEqual(getFixtureTestReferences('M34'), []);
 
 assertNoForbiddenKeys(referenceClinic);
 assertNoForbiddenKeys(syntheticScenarios);
+assertNoForbiddenKeys(referenceClinicScenarioCatalog);
+
+const privacyHygiene = validateSyntheticFixturePrivacyHygiene();
+assert.equal(privacyHygiene.ok, true);
+assert.equal(privacyHygiene.specGapId, 'SPEC_GAP-0071');
+assert.equal(privacyHygiene.generatedSpecGaps, 0);
+assert.deepEqual(privacyHygiene.forbiddenKeyViolations, []);
+assert.equal(privacyHygiene.createsPatientFixtures, false);
+assert.equal(privacyHygiene.productBehaviorImplemented, false);
 
 console.log('AURA synthetic fixture smoke checks passed');

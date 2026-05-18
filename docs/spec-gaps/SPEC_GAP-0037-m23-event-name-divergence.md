@@ -1,6 +1,6 @@
 # SPEC_GAP-0037: M23 Copilot Event Name Divergence
 
-Status: open
+Status: resolved
 
 Area/module: M23 - AURA Copilot: AI Agent Runtime, Copilots, RAG, Prompt Registry, and Human-in-the-Loop Automation
 
@@ -36,3 +36,6 @@ Recommended decision options:
 Recommended option:
 
 Option 1 for the next controlled build step, because the generated event catalog is the current contract source used by the indexer, contracts package, and runtime shell metadata.
+
+## Resolution
+Resolved by user decision on 2026-05-17. Option 1 is adopted with additive semantic preservation: generated event catalog and generated contract names are canonical, earlier QA/frontend names are deprecated legacy aliases, and new runtime code must emit and consume canonical events only. Canonical events for this module are `ai.task.requested`, `ai.invocation.started`, `ai.context.built`, `ai.output.generated`, `ai.review.required`, `ai.output.approved`, `ai.output.rejected`, `ai.action.approval.required`, `ai.tool.call.requested`, `ai.tool.call.completed`, `prompt.version.changed`, `model.drift.detected`, `model.evaluation.failed`, `ai.safety.blocked`, and `ai.state.changed`. Legacy aliases may appear only in alias tables, migration documentation, or static-test fixtures. Dual emission is not allowed. Event-driven behavior remains disabled until frontend specification, QA specification, event catalog, generated contracts, module registry, OpenAPI references, tests, and build ledger all use the canonical list.

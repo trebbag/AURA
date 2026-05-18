@@ -3,6 +3,8 @@ export interface ShellHarnessModule {
   readonly label: string;
   readonly expectedScreenCount: number;
   readonly expectedRouteCount: number;
+  readonly expectedRbacGrantCount: number;
+  readonly expectedTestCount: number;
   readonly disabledBoundaryFlags: readonly string[];
 }
 
@@ -17,7 +19,9 @@ export interface ShellHarnessModuleReport {
   readonly eventCount: number;
   readonly databaseObjectCount: number;
   readonly rbacGrantCount: number;
+  readonly expectedRbacGrantCount: number;
   readonly testCount: number;
+  readonly expectedTestCount: number;
   readonly routes: readonly string[];
   readonly routeContractMismatches: readonly string[];
   readonly screenContractMismatches: readonly string[];

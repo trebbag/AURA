@@ -2163,7 +2163,7 @@ The Trust module appears in the role-aware navigation only for users with permis
 
 **Data dependencies exposed to the front end:** Vendor-neutral RTLS adapter, Azure IoT Hub, edge gateway, FHIR Location, HL7 ADT, EVS/cleaning system.
 
-**Module event signals visible to the UI:** rtls.ping.received, location.semantic.updated, room.state.changed, asset.located, dwell.threshold.exceeded.
+**Module event signals visible to the UI:** rtls.ping.received, rtls.signal.stale, rtls.signal.restored, location.semantic.updated, staff.zone.changed, room.state.changed, asset.located, asset.state.changed, dwell.threshold.exceeded.
 
 **Automation posture:** Level 3/4 human-in-loop; low-risk automation only. Future Level 5 behavior must remain governed, approval-bound, auditable, and clearly separated from v1 UI controls.
 
@@ -2194,7 +2194,7 @@ The Flow RTLS module appears in the role-aware navigation only for users with pe
 
 - **FR-M02-06**: Protect staff privacy by supporting aggregate-only analytics, restricted individual lookup, purpose-of-use logging, and configurable staff-location retention windows.
 
-- **FR-M02-07**: Publish location.updated, room.occupied, room.vacated, equipment.available, equipment.missing, staff.zone.changed, and rtls.signal.stale events.
+- **FR-M02-07**: Publish rtls.ping.received, rtls.signal.stale, rtls.signal.restored, location.semantic.updated, staff.zone.changed, room.state.changed, asset.located, asset.state.changed, and dwell.threshold.exceeded events. RTLS events do not declare rooms clean, infection-control ready, clinically complete, or billable.
 
 - **FR-M02-08**: Feed Flow Command Center, InfectionShield, AssetOps, Charge Integrity, and Visit Readiness Graph without using RTLS alone to bill, discipline staff, or make clinical decisions.
 
@@ -11997,7 +11997,7 @@ The QualityGuard module appears in the role-aware navigation only for users with
 
 **Data dependencies exposed to the front end:** RTLS, EVS/cleaning platform, inventory/PPE system, patient forms, FHIR Observation/Condition/Task, edge sensors.
 
-**Module event signals visible to the UI:** infection.screen.completed, direct.rooming.required, cleaning.task.created, room.clean.verified, exposure.window.created.
+**Module event signals visible to the UI:** infection.screen.completed, direct.rooming.required, cleaning.task.created, cleaning.task.completed, cleaning.contact_time.completed, room.clean.verified, ppe.stock.low, exposure.window.created, exposure.investigation.started.
 
 **Automation posture:** Level 3/4 human-in-loop; low-risk automation only. Future Level 5 behavior must remain governed, approval-bound, auditable, and clearly separated from v1 UI controls.
 
@@ -12026,7 +12026,7 @@ The InfectionShield module appears in the role-aware navigation only for users w
 
 - **FR-M14-04**: Track room and equipment dirty/clean/isolation/terminal-clean states, cleaning owners, disinfectant contact time, completion validation, and release-to-flow status.
 
-- **FR-M14-05**: Publish infection.screen.positive, direct.rooming.required, room.cleaning.started, room.cleaning.completed, equipment.cleaning.required, ppe.low, and exposure.investigation.opened events.
+- **FR-M14-05**: Publish infection.screen.completed, direct.rooming.required, cleaning.task.created, cleaning.task.completed, cleaning.contact_time.completed, room.clean.verified, ppe.stock.low, exposure.window.created, and exposure.investigation.started events. room.clean.verified is required for infection-control room release.
 
 - **FR-M14-06**: Integrate RTLS room/equipment state, Rooming, Flow Command Center, AssetOps, patient engagement, staff tasks, and environmental services workflows.
 
@@ -12830,7 +12830,7 @@ The InfectionShield module appears in the role-aware navigation only for users w
 
 **Data dependencies exposed to the front end:** FHIR CarePlan/Goal/Task/CommunicationRequest, EHR notes, patient engagement, RPM platform, billing/PM system.
 
-**Module event signals visible to the UI:** careprogram.candidate.created, careprogram.consent.obtained, careplan.approved, monthly.period.opened, careprogram.billing.ready.
+**Module event signals visible to the UI:** careprogram.candidate.created, careprogram.consent.required, careprogram.consent.obtained, careprogram.enrollment.completed, careplan.approved, monthly.period.opened, careactivity.logged, monthly.period.threshold.met, careprogram.billing.ready, tcm.discharge.detected, tcm.contact.attempted, tcm.contact.completed, careprogram.duplicatebilling.review.required, careprogram.state.changed, careprogram.exception.detected, careprogram.approval.required.
 
 **Automation posture:** Level 3/4 human-in-loop; low-risk automation only. Future Level 5 behavior must remain governed, approval-bound, auditable, and clearly separated from v1 UI controls.
 
@@ -12857,7 +12857,7 @@ The CareOps module appears in the role-aware navigation only for users with perm
 
 - **FR-M15-04**: Prepare care-plan skeletons, patient goals, barriers, consent language, staff assignments, device readiness, and monthly activity expectations for NP approval.
 
-- **FR-M15-05**: Publish caremgmt.opportunity.detected, caremgmt.consent.requested, caremgmt.enrolled, careplan.created, rpm.device.assigned, tcm.workflow.started, and caremgmt.duplicate.risk events.
+- **FR-M15-05**: Publish careprogram.candidate.created, careprogram.consent.required, careprogram.consent.obtained, careprogram.enrollment.completed, careplan.approved, monthly.period.opened, careactivity.logged, monthly.period.threshold.met, careprogram.billing.ready, tcm.discharge.detected, tcm.contact.attempted, tcm.contact.completed, careprogram.duplicatebilling.review.required, careprogram.state.changed, careprogram.exception.detected, and careprogram.approval.required events. monthly.period.threshold.met is not billing readiness, and careprogram.billing.ready is not final billing or claim submission.
 
 - **FR-M15-06**: Integrate with Panel, Access, PreVisit, Records, Medication Sentinel, RevCycle, QualityGuard, Patient Concierge, VirtualCare, and Charge Integrity.
 
@@ -19390,7 +19390,7 @@ The Intelligence module appears in the role-aware navigation only for users with
 
 **Data dependencies exposed to the front end:** Azure OpenAI or vendor-neutral model gateway, vector store/pgvector, FHIR/EHR data, rules engine, audit logs.
 
-**Module event signals visible to the UI:** ai.task.requested, ai.output.generated, ai.review.required, ai.output.approved, model.evaluation.failed.
+**Module event signals visible to the UI:** ai.task.requested, ai.invocation.started, ai.context.built, ai.output.generated, ai.review.required, ai.output.approved, ai.output.rejected, ai.action.approval.required, ai.tool.call.requested, ai.tool.call.completed, prompt.version.changed, model.drift.detected, model.evaluation.failed, ai.safety.blocked, ai.state.changed.
 
 **Automation posture:** Level 3/4 human-in-loop; low-risk automation only. Future Level 5 behavior must remain governed, approval-bound, auditable, and clearly separated from v1 UI controls.
 
@@ -19422,7 +19422,7 @@ The Copilot module appears in the role-aware navigation only for users with perm
 
 - **FR-M23-06**: Require source links, confidence, model/prompt/tool version, evidence window, uncertainty label, and reviewer action for clinical, financial, infection-control, quality, or patient-facing outputs.
 
-- **FR-M23-07**: Publish ai.invocation.started, ai.output.generated, ai.review.required, ai.output.approved, ai.output.rejected, prompt.version.changed, and model.drift.detected events.
+- **FR-M23-07**: Publish ai.task.requested, ai.invocation.started, ai.context.built, ai.output.generated, ai.review.required, ai.output.approved, ai.output.rejected, ai.action.approval.required, ai.tool.call.requested, ai.tool.call.completed, prompt.version.changed, model.drift.detected, model.evaluation.failed, ai.safety.blocked, and ai.state.changed events. ai.output.generated is draft support only, and AI cannot approve itself, execute governed tools, write back, send patient-facing messages, or finalize clinical/billing/infection-control actions without configured human review.
 
 - **FR-M23-08**: Integrate with Azure OpenAI or model-agnostic gateway, vector/search service, knowledge graph, Rules Studio, Govern, audit, and module copilots.
 

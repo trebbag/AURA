@@ -30,10 +30,12 @@ export interface ApiDisabledRuntimeModuleSlice {
 }
 
 export interface ApiDisabledRuntimeShell {
-  sourceGapId: 'SPEC_GAP-0039';
+  sourceGapId: 'SPEC_GAP-0056';
   sourceGapStatus: 'resolved';
   selectedOption: 'option-1';
   shellName: 'AURA API disabled runtime shell';
+  bootstrapStatus: 'importable_disabled_shell_only';
+  dependencyPolicySpecGapId: 'SPEC_GAP-0055';
   rootModule: 'AuraApiRuntimeModule';
   modulePattern: string;
   runtimeServerPackage: '@nestjs/core';
@@ -62,6 +64,22 @@ export interface ApiDisabledRuntimeShell {
   productBehaviorImplemented: false;
 }
 
+export interface ApiRouteDescriptor {
+  specGapId: 'SPEC_GAP-0057';
+  operationId: OperationId;
+  method: string;
+  path: string;
+  moduleId: ModuleId;
+  screenIds: readonly string[];
+  handlerStatus: 'disabled_handler_descriptor_only';
+  sourceArtifact: string;
+  registersRuntimeHandler: false;
+  validatesLiveRequests: false;
+  serializesRuntimeResponses: false;
+  performsDatabaseAccess: false;
+  productBehaviorImplemented: false;
+}
+
 export interface ApiStubRegistryReport {
   sourceHealth: {
     generatedSpecGaps: number;
@@ -77,9 +95,12 @@ export interface ApiStubRegistryReport {
   operationsMissingAuthorizedRoleCount: number;
   operationsWithRuntimeBehavior: readonly OperationId[];
   responseEnvelope: typeof apiResponseEnvelopeContract;
+  runtimeDependencyDecision: typeof apiRuntimeDependencyDecision;
   runtimeBoundary: typeof apiRuntimeBoundaryContract;
   runtimeBlocker: typeof apiRuntimeReadinessBlocker;
   disabledRuntimeShell: ApiDisabledRuntimeShell;
+  routeDescriptorCount: number;
+  runtimeDisabledShellSmokeGate: typeof apiRuntimeDisabledShellSmokeGate;
   safety: typeof apiStubSafety;
 }
 
@@ -98,6 +119,7 @@ export declare const apiRuntimeReadinessBlocker: Readonly<{
   reason: string;
   safeFallback: string;
 }>;
+export declare const apiRuntimeDependencyDecision: Readonly<Record<string, unknown>>;
 export declare const apiRuntimeBoundaryContract: Readonly<{
   sourceGapId: 'SPEC_GAP-0039';
   sourceGapStatus: 'resolved';
@@ -158,11 +180,21 @@ export declare const apiRuntimeBoundaryContract: Readonly<{
   productBehaviorImplemented: false;
 }>;
 export declare const apiDisabledRuntimeShell: Readonly<ApiDisabledRuntimeShell>;
+export declare const apiRuntimeDisabledShellSmokeGate: Readonly<Record<string, unknown>>;
 export declare const apiOperationStubs: readonly ApiOperationStub[];
 export declare const apiOperationStubsById: Partial<Record<OperationId, ApiOperationStub>>;
 export declare const apiOperationStubsByModule: Partial<Record<ModuleId, readonly ApiOperationStub[]>>;
+export declare const apiRouteDescriptors: readonly ApiRouteDescriptor[];
+export declare const apiRouteDescriptorsByOperationId: Partial<Record<OperationId, ApiRouteDescriptor>>;
+export declare const apiRouteDescriptorsByPath: Partial<Record<string, readonly ApiRouteDescriptor[]>>;
 export declare function getApiOperationStub(operationId: OperationId | string): ApiOperationStub | undefined;
 export declare function getApiOperationStubsForModule(moduleId: ModuleId | string): readonly ApiOperationStub[];
+export declare function getApiRouteDescriptor(operationId: OperationId | string): ApiRouteDescriptor | undefined;
+export declare function getApiRouteDescriptorsForPath(routePath: string): readonly ApiRouteDescriptor[];
+export declare function createDisabledApiRuntimeShell(): Readonly<Record<string, unknown>>;
+export declare function previewApiRequestValidation(input?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
+export declare function buildApiResponseEnvelopePreview(input?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
+export declare function previewApiGovernanceForOperation(input?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
 export declare function buildApiStubRegistryReport(): ApiStubRegistryReport;
 export declare function validateApiStubRegistry(): Readonly<{
   ok: boolean;
@@ -181,19 +213,32 @@ export declare function validateApiStubRegistry(): Readonly<{
   executableHandlersBlocked: true;
   disabledRuntimeShellStartsServer: false;
   runtimeSpecGapId: 'SPEC_GAP-0039';
+  routeDescriptorCount: number;
+  activeRouteCount: number;
 }>;
 declare const defaultExport: Readonly<{
   apiOperationStubs: typeof apiOperationStubs;
   apiOperationStubsById: typeof apiOperationStubsById;
   apiOperationStubsByModule: typeof apiOperationStubsByModule;
+  apiRouteDescriptors: typeof apiRouteDescriptors;
+  apiRouteDescriptorsByOperationId: typeof apiRouteDescriptorsByOperationId;
+  apiRouteDescriptorsByPath: typeof apiRouteDescriptorsByPath;
   apiDisabledRuntimeShell: typeof apiDisabledRuntimeShell;
+  apiRuntimeDependencyDecision: typeof apiRuntimeDependencyDecision;
+  apiRuntimeDisabledShellSmokeGate: typeof apiRuntimeDisabledShellSmokeGate;
   apiResponseEnvelopeContract: typeof apiResponseEnvelopeContract;
   apiRuntimeBoundaryContract: typeof apiRuntimeBoundaryContract;
   apiRuntimeReadinessBlocker: typeof apiRuntimeReadinessBlocker;
   apiStubSafety: typeof apiStubSafety;
+  buildApiResponseEnvelopePreview: typeof buildApiResponseEnvelopePreview;
   buildApiStubRegistryReport: typeof buildApiStubRegistryReport;
+  createDisabledApiRuntimeShell: typeof createDisabledApiRuntimeShell;
   getApiOperationStub: typeof getApiOperationStub;
   getApiOperationStubsForModule: typeof getApiOperationStubsForModule;
+  getApiRouteDescriptor: typeof getApiRouteDescriptor;
+  getApiRouteDescriptorsForPath: typeof getApiRouteDescriptorsForPath;
+  previewApiGovernanceForOperation: typeof previewApiGovernanceForOperation;
+  previewApiRequestValidation: typeof previewApiRequestValidation;
   validateApiStubRegistry: typeof validateApiStubRegistry;
 }>;
 export default defaultExport;

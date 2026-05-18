@@ -1,7 +1,7 @@
 # SPEC_GAP-0034 - M14 InfectionShield event-name divergence
 
 ## Status
-Open
+Resolved
 
 ## Area / module
 M14 - AURA InfectionShield: Outpatient Infection Control, Room Safety, PPE, Cleaning, and Exposure Tools
@@ -39,4 +39,4 @@ Proceed only with static, disabled M14 runtime shell metadata. Do not emit M14 e
 Option 1. Keep the event catalog/generated contract names canonical because they are already indexed and exported as shared metadata, then update the QA specification wording before implementing any M14 event behavior.
 
 ## Resolution
-Pending user decision.
+Resolved by user decision on 2026-05-17. Option 1 is adopted with additive semantic preservation: generated event catalog and generated contract names are canonical, earlier QA/frontend names are deprecated legacy aliases, and new runtime code must emit and consume canonical events only. Canonical events for this module are `infection.screen.completed`, `direct.rooming.required`, `cleaning.task.created`, `cleaning.task.completed`, `cleaning.contact_time.completed`, `room.clean.verified`, `ppe.stock.low`, `exposure.window.created`, and `exposure.investigation.started`. Legacy aliases may appear only in alias tables, migration documentation, or static-test fixtures. Dual emission is not allowed. Event-driven behavior remains disabled until frontend specification, QA specification, event catalog, generated contracts, module registry, OpenAPI references, tests, and build ledger all use the canonical list.

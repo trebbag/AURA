@@ -1,0 +1,527 @@
+import assert from 'node:assert/strict';
+
+import * as eventExports from './index.mjs';
+import {
+  buildEventContractReadinessReport,
+  buildEventEnvelopePreview,
+  canonicalEventNameResolutions,
+  eventConsumerRegistry,
+  eventContractSafety,
+  eventPayloadReadinessContract,
+  eventPayloadValidationBoundary,
+  eventProducerRegistry,
+  eventProducerConsumerDescriptorHardening,
+  eventRuntimeActivationPrerequisitePolicy,
+  eventRuntimeCurrentPhase,
+  eventRuntimeOwnership,
+  eventRuntimePhases,
+  eventRuntimePlanningContract,
+  eventSideEffectClasses,
+  eventValidationContract,
+  getEventSchema,
+  getEventSchemasForModule,
+  legacyEventAliasPolicy,
+  planEventDeadLetterReplayPreview,
+  validateEventEnvelope,
+  validateEventContractReadiness
+} from './index.mjs';
+
+assert.equal(eventContractSafety.syntheticDataOnly, true);
+assert.equal(eventContractSafety.productBehaviorImplemented, false);
+assert.equal(eventContractSafety.containsPhi, false);
+assert.equal(eventContractSafety.containsSecrets, false);
+assert.equal(eventContractSafety.validatesPayloads, true);
+assert.equal(eventContractSafety.validationSideEffectFree, true);
+assert.equal(eventContractSafety.validationThrowsByDefault, false);
+assert.equal(eventContractSafety.hasStaticRuntimePlanningMetadata, true);
+assert.equal(eventContractSafety.hasStaticProducerMetadata, true);
+assert.equal(eventContractSafety.hasStaticConsumerMetadata, true);
+assert.equal(eventContractSafety.currentRuntimePhaseMetadataOnly, true);
+assert.equal(eventContractSafety.allowsMetadataOnlySideEffects, true);
+assert.equal(eventContractSafety.allowsValidationOnlySideEffects, true);
+assert.equal(eventContractSafety.emitsEvents, false);
+assert.equal(eventContractSafety.publishesEvents, false);
+assert.equal(eventContractSafety.consumesEvents, false);
+assert.equal(eventContractSafety.subscribesToEvents, false);
+assert.equal(eventContractSafety.routesEvents, false);
+assert.equal(eventContractSafety.dispatchesEvents, false);
+assert.equal(eventContractSafety.registersProducers, false);
+assert.equal(eventContractSafety.registersConsumers, false);
+assert.equal(eventContractSafety.persistsEvents, false);
+assert.equal(eventContractSafety.createsDeadLetters, false);
+assert.equal(eventContractSafety.persistsAuditLog, false);
+assert.equal(eventContractSafety.createsAuditProjection, false);
+assert.equal(eventContractSafety.replaysEvents, false);
+assert.equal(eventContractSafety.buildsEnvelopePreviews, true);
+assert.equal(eventContractSafety.plansDeadLetterReplayOnly, true);
+assert.equal(eventContractSafety.performsDatabaseAccess, false);
+assert.equal(eventContractSafety.performsWorkflowRouting, false);
+assert.equal(eventContractSafety.callsExternalSystems, false);
+assert.equal(eventContractSafety.performsWriteback, false);
+assert.equal(eventContractSafety.performsClinicalDecisioning, false);
+assert.equal(eventContractSafety.performsBillingCodingOrClaimActions, false);
+assert.equal(eventContractSafety.performsInfectionControlDecisioning, false);
+assert.equal(eventContractSafety.performsAiBehavior, false);
+
+assert.equal(eventPayloadReadinessContract.generatedContractEventCount, 211);
+assert.equal(eventPayloadReadinessContract.eventCatalogEventCount, 211);
+assert.equal(eventPayloadReadinessContract.moduleCount, 36);
+assert.deepEqual(eventPayloadReadinessContract.eventsMissingJsonSchema, []);
+assert.deepEqual(eventPayloadReadinessContract.eventsMissingPayloadShape, []);
+assert.deepEqual(eventPayloadReadinessContract.eventsMissingEnvelope, []);
+assert.deepEqual(eventPayloadReadinessContract.eventsMissingEventTypeConst, []);
+assert.deepEqual(eventPayloadReadinessContract.eventsWithMismatchedEventTypeConst, []);
+assert.deepEqual(eventPayloadReadinessContract.openEventNameDivergenceGaps, []);
+assert.deepEqual(eventPayloadReadinessContract.resolvedEventNameDivergenceGaps, [
+  'SPEC_GAP-0034',
+  'SPEC_GAP-0035',
+  'SPEC_GAP-0036',
+  'SPEC_GAP-0037'
+]);
+assert.equal(eventPayloadReadinessContract.payloadSchemasPresent, true);
+assert.equal(eventPayloadReadinessContract.eventNameDivergencesResolved, true);
+assert.equal(eventPayloadReadinessContract.canonicalEventAliasesDocumentationOnly, true);
+assert.equal(eventPayloadReadinessContract.payloadValidationImplemented, true);
+assert.equal(eventPayloadReadinessContract.payloadValidationSideEffectFree, true);
+assert.equal(eventPayloadReadinessContract.validationErrorOutputPhiSafe, true);
+assert.equal(eventPayloadReadinessContract.eventBehaviorImplemented, false);
+assert.equal(eventPayloadReadinessContract.productBehaviorImplemented, false);
+
+assert.equal(eventPayloadValidationBoundary.status, 'side_effect_free_runtime_validator_only');
+assert.deepEqual(eventPayloadValidationBoundary.openSpecGaps, eventPayloadReadinessContract.openEventNameDivergenceGaps);
+assert.deepEqual(eventPayloadValidationBoundary.resolvedSpecGaps, [
+  ...eventPayloadReadinessContract.resolvedEventNameDivergenceGaps,
+  'SPEC_GAP-0040'
+]);
+assert.equal(eventPayloadValidationBoundary.payloadValidationImplemented, true);
+assert.equal(eventPayloadValidationBoundary.payloadValidationSideEffectFree, true);
+assert.equal(eventPayloadValidationBoundary.validationErrorOutputPhiSafe, true);
+assert.equal(eventPayloadValidationBoundary.throwsByDefault, false);
+assert.equal(eventPayloadValidationBoundary.productBehaviorImplemented, false);
+
+assert.equal(eventValidationContract.specGapId, 'SPEC_GAP-0040');
+assert.equal(eventValidationContract.status, 'resolved');
+assert.equal(eventValidationContract.helperName, 'validateEventEnvelope');
+assert(eventValidationContract.errorCodes.includes('UNKNOWN_EVENT_TYPE'));
+assert(eventValidationContract.errorCodes.includes('LEGACY_ALIAS_NOT_RUNTIME'));
+assert(eventValidationContract.errorCodes.includes('SCHEMA_VERSION_MISSING'));
+assert(eventValidationContract.errorCodes.includes('SCHEMA_VERSION_UNSUPPORTED'));
+assert.equal(eventValidationContract.outputPhiSafe, true);
+assert.equal(eventValidationContract.includesRawPayloadValues, false);
+assert.equal(eventValidationContract.throwsByDefault, false);
+assert.equal(eventValidationContract.createsAuditRecords, false);
+assert.equal(eventValidationContract.createsDeadLetterRecords, false);
+assert.equal(eventValidationContract.storesEventEnvelopes, false);
+assert.equal(eventValidationContract.createsWorkflowTasks, false);
+assert.equal(eventValidationContract.createsReplayFixtures, false);
+assert.equal(eventValidationContract.routesDownstream, false);
+assert.equal(eventValidationContract.migratesLegacyAliases, false);
+assert.equal(eventValidationContract.emitsEvents, false);
+assert.equal(eventValidationContract.consumesEvents, false);
+assert.equal(eventValidationContract.productBehaviorImplemented, false);
+
+assert.equal(eventRuntimeCurrentPhase, 'PHASE_1_METADATA_ONLY_RUNTIME_PLANNING');
+assert.equal(eventRuntimePlanningContract.specGapId, 'SPEC_GAP-0041');
+assert.equal(eventRuntimePlanningContract.status, 'resolved');
+assert.equal(eventRuntimePlanningContract.selectedOption, 'option-1');
+assert.equal(eventRuntimePlanningContract.currentPhase, 'PHASE_1_METADATA_ONLY_RUNTIME_PLANNING');
+assert.deepEqual(eventRuntimePlanningContract.allowedSideEffectClasses, ['S0_METADATA_ONLY', 'S1_VALIDATION_ONLY']);
+assert.equal(eventRuntimePlanningContract.validEventsProduceRuntimeSideEffects, false);
+assert.equal(eventRuntimePlanningContract.invalidEventsProduceRuntimeSideEffects, false);
+assert.equal(eventRuntimePlanningContract.invalidEventsGovernedBySpecGap, 'SPEC_GAP-0040');
+assert.equal(eventRuntimePlanningContract.legacyAliasesRejectedAtRuntime, true);
+assert.equal(eventRuntimePlanningContract.executableEventRuntimeRequiresFutureSpecGapDecision, true);
+assert(eventRuntimePlanningContract.futureDecisionMustCover.includes('storage rules'));
+assert(eventRuntimePlanningContract.futureDecisionMustCover.includes('audit rules'));
+assert(eventRuntimePlanningContract.futureDecisionMustCover.includes('dead-letter rules'));
+assert(eventRuntimePlanningContract.futureDecisionMustCover.includes('replay rules'));
+assert(eventRuntimePlanningContract.futureDecisionMustCover.includes('idempotency rules'));
+assert(eventRuntimePlanningContract.futureDecisionMustCover.includes('safety rules'));
+assert.equal(eventRuntimePlanningContract.staticMetadataOnly, true);
+assert.equal(eventRuntimePlanningContract.productBehaviorImplemented, false);
+assert.equal(eventRuntimePlanningContract.producerRegistryEventCount, 211);
+assert.equal(eventRuntimePlanningContract.consumerRegistryEventCount, 211);
+
+assert.equal(eventRuntimeActivationPrerequisitePolicy.specGapId, 'SPEC_GAP-0065');
+assert.equal(eventRuntimeActivationPrerequisitePolicy.status, 'resolved');
+assert.equal(eventRuntimeActivationPrerequisitePolicy.metadataOnly, true);
+assert.equal(eventRuntimeActivationPrerequisitePolicy.startsEventBus, false);
+assert.equal(eventRuntimeActivationPrerequisitePolicy.registersProducers, false);
+assert.equal(eventRuntimeActivationPrerequisitePolicy.registersConsumers, false);
+assert.equal(eventRuntimeActivationPrerequisitePolicy.persistsEventEnvelopes, false);
+assert.equal(eventRuntimeActivationPrerequisitePolicy.createsDeadLetters, false);
+assert.equal(eventRuntimeActivationPrerequisitePolicy.replaysEvents, false);
+assert.equal(eventRuntimeActivationPrerequisitePolicy.productBehaviorImplemented, false);
+
+const envelopePreview = buildEventEnvelopePreview({
+  eventName: 'rtls.ping.received',
+  event_id: 'synthetic-event-label',
+  event_type: 'rtls.ping.received',
+  schema_version: '1.0.0',
+  tenant_id: 'synthetic-tenant-label',
+  occurred_at: 'synthetic-time-label',
+  correlation_id: 'synthetic-correlation-label',
+  payload: {}
+});
+assert.equal(envelopePreview.specGapId, 'SPEC_GAP-0066');
+assert.equal(envelopePreview.eventName, 'rtls.ping.received');
+assert.equal(envelopePreview.moduleId, 'M02');
+assert.equal(envelopePreview.sideEffectFree, true);
+assert.equal(envelopePreview.emitsEvents, false);
+assert.equal(envelopePreview.persistsEventEnvelopes, false);
+assert.equal(envelopePreview.productBehaviorImplemented, false);
+
+const noisyEnvelopePreview = buildEventEnvelopePreview({
+  eventName: 'patient Jane Doe MRN 123',
+  schemaVersion: 'clinical note'
+});
+assert.equal(noisyEnvelopePreview.eventName, 'unknown_event');
+assert.equal(noisyEnvelopePreview.moduleId, 'unknown_module');
+assert(JSON.stringify(noisyEnvelopePreview).includes('Jane Doe') === false);
+assert(JSON.stringify(noisyEnvelopePreview).includes('MRN') === false);
+assert(JSON.stringify(noisyEnvelopePreview).includes('clinical note') === false);
+
+assert.equal(eventProducerConsumerDescriptorHardening.specGapId, 'SPEC_GAP-0067');
+assert.equal(eventProducerConsumerDescriptorHardening.status, 'resolved');
+assert.equal(eventProducerConsumerDescriptorHardening.producerDescriptorCount, 211);
+assert.equal(eventProducerConsumerDescriptorHardening.consumerDescriptorCount, 211);
+assert.equal(eventProducerConsumerDescriptorHardening.metadataOnly, true);
+assert.equal(eventProducerConsumerDescriptorHardening.publishesEvents, false);
+assert.equal(eventProducerConsumerDescriptorHardening.subscribesToEvents, false);
+assert.equal(eventProducerConsumerDescriptorHardening.handlesEvents, false);
+assert.equal(eventProducerConsumerDescriptorHardening.productBehaviorImplemented, false);
+
+const deadLetterReplayPreview = planEventDeadLetterReplayPreview({
+  eventName: 'rtls.ping.received',
+  replayIntentLabel: 'operator-review-only',
+  replaySourceLabel: 'synthetic-source-label',
+  deadLetterReasonLabel: 'validation-failure-label',
+  validationFailureCategory: 'schema-version'
+});
+assert.equal(deadLetterReplayPreview.specGapId, 'SPEC_GAP-0068');
+assert.equal(deadLetterReplayPreview.eventName, 'rtls.ping.received');
+assert.equal(deadLetterReplayPreview.moduleId, 'M02');
+assert.equal(deadLetterReplayPreview.operatorReviewRequired, true);
+assert.equal(deadLetterReplayPreview.createsDeadLetterRecords, false);
+assert.equal(deadLetterReplayPreview.createsReplayJobs, false);
+assert.equal(deadLetterReplayPreview.replaysEvents, false);
+assert.equal(deadLetterReplayPreview.productBehaviorImplemented, false);
+
+const forbiddenRuntimeExports = [
+  'emitEvent',
+  'publishEvent',
+  'subscribeToEvent',
+  'consumeEvent',
+  'routeEvent',
+  'dispatchEvent',
+  'persistEvent',
+  'createDeadLetter',
+  'createAuditProjection',
+  'replayEvent',
+  'advanceWorkflowFromEvent'
+];
+assert.deepEqual(eventRuntimePlanningContract.forbiddenRuntimeExports, forbiddenRuntimeExports);
+for (const exportName of forbiddenRuntimeExports) {
+  assert.equal(exportName in eventExports, false, `${exportName} must not be exported in phase 1`);
+}
+
+assert.equal(eventRuntimePhases.length, 4);
+assert.equal(eventRuntimePhases[0].phaseId, 'PHASE_1_METADATA_ONLY_RUNTIME_PLANNING');
+assert.equal(eventRuntimePhases[0].status, 'current');
+assert.deepEqual(eventRuntimePhases[0].allowedSideEffectClasses, ['S0_METADATA_ONLY', 'S1_VALIDATION_ONLY']);
+assert.equal(eventRuntimePhases[0].productBehaviorImplemented, false);
+assert.equal(eventRuntimePhases[0].executableRuntimeImplemented, false);
+assert(eventRuntimePhases.slice(1).every((phase) => phase.status === 'future_requires_spec_gap_decision'));
+assert(eventRuntimePhases.slice(1).every((phase) => phase.allowedSideEffectClasses.length === 0));
+
+assert.equal(eventSideEffectClasses.length, 6);
+assert.equal(eventSideEffectClasses.find((entry) => entry.classId === 'S0_METADATA_ONLY')?.allowedInCurrentPhase, true);
+assert.equal(eventSideEffectClasses.find((entry) => entry.classId === 'S1_VALIDATION_ONLY')?.allowedInCurrentPhase, true);
+assert.equal(eventSideEffectClasses.find((entry) => entry.classId === 'S2_EVENT_EMISSION_OR_PUBLICATION')?.allowedInCurrentPhase, false);
+assert.equal(eventSideEffectClasses.find((entry) => entry.classId === 'S3_EVENT_CONSUMPTION_OR_ROUTING')?.allowedInCurrentPhase, false);
+assert.equal(eventSideEffectClasses.find((entry) => entry.classId === 'S4_EVENT_STORAGE_AUDIT_OR_DEAD_LETTER')?.allowedInCurrentPhase, false);
+assert.equal(eventSideEffectClasses.find((entry) => entry.classId === 'S5_REPLAY_INTEGRATION_WORKFLOW_OR_WRITEBACK')?.allowedInCurrentPhase, false);
+assert.equal(eventSideEffectClasses.filter((entry) => entry.allowedInCurrentPhase).length, 2);
+
+assert.equal(eventRuntimeOwnership.length, 4);
+assert.equal(eventRuntimeOwnership.find((entry) => entry.moduleId === 'M04')?.futureResponsibility, 'Workflow routing in a future phase.');
+assert.equal(eventRuntimeOwnership.find((entry) => entry.moduleId === 'M25')?.futureResponsibility, 'Event-bus and integration middleware in a future phase.');
+assert.equal(eventRuntimeOwnership.find((entry) => entry.moduleId === 'M26')?.futureResponsibility, 'Event-envelope, dead-letter, and audit storage in a future phase.');
+assert.equal(eventRuntimeOwnership.find((entry) => entry.moduleId === 'M34')?.futureResponsibility, 'Replay and developer tooling in a future phase.');
+assert(eventRuntimeOwnership.every((entry) => entry.currentPhaseResponsibility === 'static ownership metadata only'));
+
+assert.equal(eventProducerRegistry.length, 211);
+assert.equal(eventConsumerRegistry.length, 211);
+const tenantCreatedProducer = eventProducerRegistry.find((entry) => entry.eventName === 'tenant.created');
+assert.equal(tenantCreatedProducer?.moduleId, 'M00');
+assert.equal(tenantCreatedProducer?.futureHandlingIntent, 'future_producer_metadata_only');
+assert.equal(tenantCreatedProducer?.currentRuntimePhase, eventRuntimeCurrentPhase);
+assert.equal(tenantCreatedProducer?.sideEffectClass, 'S0_METADATA_ONLY');
+assert.equal(tenantCreatedProducer?.staticMetadataOnly, true);
+assert.equal(tenantCreatedProducer?.publishesEvents, false);
+assert.equal(tenantCreatedProducer?.persistsEvents, false);
+assert.equal(tenantCreatedProducer?.routesEvents, false);
+assert.equal(tenantCreatedProducer?.replaysEvents, false);
+assert.equal(tenantCreatedProducer?.createsAuditProjection, false);
+assert.equal(tenantCreatedProducer?.callsExternalServices, false);
+assert.equal(tenantCreatedProducer?.productBehaviorImplemented, false);
+assert(tenantCreatedProducer?.activationPrerequisites.some((entry) => entry.includes('future SPEC_GAP decision')));
+assert(tenantCreatedProducer?.forbiddenUntilActivation.includes('emit events'));
+assert(tenantCreatedProducer?.forbiddenUntilActivation.includes('write back to EHR or PM systems'));
+
+const tenantCreatedConsumer = eventConsumerRegistry.find((entry) => entry.eventName === 'tenant.created');
+assert.equal(tenantCreatedConsumer?.moduleId, 'M00');
+assert.equal(tenantCreatedConsumer?.futureHandlingIntent, 'future_consumer_metadata_only');
+assert.equal(tenantCreatedConsumer?.currentRuntimePhase, eventRuntimeCurrentPhase);
+assert.equal(tenantCreatedConsumer?.sideEffectClass, 'S0_METADATA_ONLY');
+assert.equal(tenantCreatedConsumer?.subscribesToEvents, false);
+assert.equal(tenantCreatedConsumer?.handlesEvents, false);
+assert.equal(tenantCreatedConsumer?.persistsEvents, false);
+assert.equal(tenantCreatedConsumer?.routesEvents, false);
+assert.equal(tenantCreatedConsumer?.replaysEvents, false);
+assert.equal(tenantCreatedConsumer?.createsAuditProjection, false);
+assert.equal(tenantCreatedConsumer?.callsExternalServices, false);
+assert.equal(tenantCreatedConsumer?.productBehaviorImplemented, false);
+assert(tenantCreatedConsumer?.forbiddenUntilActivation.includes('consume events'));
+assert(tenantCreatedConsumer?.forbiddenUntilActivation.includes('advance workflows from events'));
+
+assert.equal(canonicalEventNameResolutions.length, 4);
+assert.deepEqual(
+  canonicalEventNameResolutions.map((gap) => gap.specGapId),
+  ['SPEC_GAP-0034', 'SPEC_GAP-0035', 'SPEC_GAP-0036', 'SPEC_GAP-0037']
+);
+assert.deepEqual(
+  canonicalEventNameResolutions.find((gap) => gap.moduleId === 'M02')?.canonicalEventNames,
+  [
+    'rtls.ping.received',
+    'rtls.signal.stale',
+    'rtls.signal.restored',
+    'location.semantic.updated',
+    'staff.zone.changed',
+    'room.state.changed',
+    'asset.located',
+    'asset.state.changed',
+    'dwell.threshold.exceeded'
+  ]
+);
+assert.deepEqual(
+  canonicalEventNameResolutions.find((gap) => gap.moduleId === 'M14')?.canonicalEventNames,
+  [
+    'infection.screen.completed',
+    'direct.rooming.required',
+    'cleaning.task.created',
+    'cleaning.task.completed',
+    'cleaning.contact_time.completed',
+    'room.clean.verified',
+    'ppe.stock.low',
+    'exposure.window.created',
+    'exposure.investigation.started'
+  ]
+);
+assert.deepEqual(
+  canonicalEventNameResolutions.find((gap) => gap.moduleId === 'M15')?.canonicalEventNames,
+  [
+    'careprogram.candidate.created',
+    'careprogram.consent.required',
+    'careprogram.consent.obtained',
+    'careprogram.enrollment.completed',
+    'careplan.approved',
+    'monthly.period.opened',
+    'careactivity.logged',
+    'monthly.period.threshold.met',
+    'careprogram.billing.ready',
+    'tcm.discharge.detected',
+    'tcm.contact.attempted',
+    'tcm.contact.completed',
+    'careprogram.duplicatebilling.review.required',
+    'careprogram.state.changed',
+    'careprogram.exception.detected',
+    'careprogram.approval.required'
+  ]
+);
+assert.deepEqual(
+  canonicalEventNameResolutions.find((gap) => gap.moduleId === 'M23')?.canonicalEventNames,
+  [
+    'ai.task.requested',
+    'ai.invocation.started',
+    'ai.context.built',
+    'ai.output.generated',
+    'ai.review.required',
+    'ai.output.approved',
+    'ai.output.rejected',
+    'ai.action.approval.required',
+    'ai.tool.call.requested',
+    'ai.tool.call.completed',
+    'prompt.version.changed',
+    'model.drift.detected',
+    'model.evaluation.failed',
+    'ai.safety.blocked',
+    'ai.state.changed'
+  ]
+);
+assert.equal(legacyEventAliasPolicy.legacyAliasesDocumentationOnly, true);
+assert.equal(legacyEventAliasPolicy.newRuntimeMayEmitLegacyAliases, false);
+assert.equal(legacyEventAliasPolicy.newRuntimeMayConsumeLegacyAliases, false);
+assert.equal(legacyEventAliasPolicy.dualEmissionAllowed, false);
+assert.equal(legacyEventAliasPolicy.eventBehaviorImplemented, false);
+assert(legacyEventAliasPolicy.legacyAliasesByModule.M14.includes('room.cleaning_required'));
+
+const tenantCreatedSchema = getEventSchema('tenant.created');
+assert.equal(tenantCreatedSchema?.eventName, 'tenant.created');
+assert.equal(tenantCreatedSchema?.moduleId, 'M00');
+assert.equal(tenantCreatedSchema?.jsonSchema.properties.event_type.const, 'tenant.created');
+assert.deepEqual(tenantCreatedSchema?.jsonSchema.required, [
+  'event_id',
+  'event_type',
+  'schema_version',
+  'tenant_id',
+  'occurred_at',
+  'correlation_id',
+  'payload'
+]);
+assert.equal(getEventSchema('unknown.event'), undefined);
+assert.equal(getEventSchemasForModule('M07').length, 6);
+assert.deepEqual(getEventSchemasForModule('UNKNOWN'), []);
+
+const report = buildEventContractReadinessReport();
+assert.equal(report.sourceHealth.generatedSpecGaps, 0);
+assert.equal(report.sourceHealth.productBehaviorImplemented, false);
+assert.equal(report.readiness.eventCatalogEventCount, 211);
+assert.equal(report.boundary.status, 'side_effect_free_runtime_validator_only');
+assert.equal(report.runtimePlanning.currentPhase, 'PHASE_1_METADATA_ONLY_RUNTIME_PLANNING');
+assert.equal(report.runtimePlanning.validEventsProduceRuntimeSideEffects, false);
+assert.equal(report.runtimePlanning.invalidEventsProduceRuntimeSideEffects, false);
+assert.equal(report.producerRegistry.length, 211);
+assert.equal(report.consumerRegistry.length, 211);
+assert.equal(report.runtimeOwnership.length, 4);
+assert.equal(report.safety.validatesPayloads, true);
+
+function validEnvelope(overrides = {}) {
+  return {
+    event_id: '00000000-0000-4000-8000-000000000001',
+    event_type: 'tenant.created',
+    schema_version: '1.1.0',
+    tenant_id: '00000000-0000-4000-8000-000000000002',
+    site_id: null,
+    actor: { type: 'system' },
+    subject: { type: 'tenant' },
+    occurred_at: '2026-05-17T00:00:00.000Z',
+    correlation_id: '00000000-0000-4000-8000-000000000003',
+    causation_id: null,
+    source_system: 'aura-contract-smoke',
+    confidence: 1,
+    idempotency_key: 'contract-smoke-idempotency-key',
+    payload: {
+      id: '00000000-0000-4000-8000-000000000004',
+      status: 'synthetic-ready'
+    },
+    ...overrides
+  };
+}
+
+function codes(result) {
+  return result.errors.map((error) => error.code);
+}
+
+const validResult = validateEventEnvelope(validEnvelope());
+assert.equal(validResult.ok, true);
+assert.equal(validResult.errorCount, 0);
+assert.equal(validResult.eventName, 'tenant.created');
+assert.equal(validResult.schemaVersion, '1.1.0');
+assert.equal(validResult.safety.phiSafe, true);
+assert.equal(validResult.safety.includesRawPayloadValues, false);
+assert.equal(validResult.safety.sideEffectFree, true);
+assert.equal(validResult.safety.createsAuditRecords, false);
+assert.equal(validResult.safety.createsDeadLetterRecords, false);
+assert.equal(validResult.safety.storesEventEnvelopes, false);
+assert.equal(validResult.safety.routesDownstream, false);
+assert.equal(validResult.safety.emitsEvents, false);
+assert.equal(validResult.safety.consumesEvents, false);
+
+const unknownResult = validateEventEnvelope(validEnvelope({ event_type: 'not.cataloged.event' }));
+assert.equal(unknownResult.ok, false);
+assert.deepEqual(codes(unknownResult), ['UNKNOWN_EVENT_TYPE']);
+assert.equal(JSON.stringify(unknownResult).includes('synthetic-ready'), false);
+
+const legacyAliasResult = validateEventEnvelope(validEnvelope({ event_type: 'room.occupied' }));
+assert.equal(legacyAliasResult.ok, false);
+assert.deepEqual(codes(legacyAliasResult), ['LEGACY_ALIAS_NOT_RUNTIME']);
+assert.equal(legacyAliasResult.errors[0].moduleId, 'M02');
+assert(legacyAliasResult.errors[0].canonicalEventNames.includes('room.state.changed'));
+assert.equal(JSON.stringify(legacyAliasResult).includes('synthetic-ready'), false);
+
+const missingVersion = validEnvelope();
+delete missingVersion.schema_version;
+const missingVersionResult = validateEventEnvelope(missingVersion);
+assert.equal(missingVersionResult.ok, false);
+assert(codes(missingVersionResult).includes('SCHEMA_VERSION_MISSING'));
+assert(missingVersionResult.errors.find((error) => error.code === 'SCHEMA_VERSION_MISSING')?.supportedSchemaVersions.includes('1.1.0'));
+
+const unsupportedVersionResult = validateEventEnvelope(validEnvelope({ schema_version: '9.9.9' }));
+assert.equal(unsupportedVersionResult.ok, false);
+assert(codes(unsupportedVersionResult).includes('SCHEMA_VERSION_UNSUPPORTED'));
+assert.equal(unsupportedVersionResult.errors.find((error) => error.code === 'SCHEMA_VERSION_UNSUPPORTED')?.expectedSchemaVersion, '1.1.0');
+
+const missingFieldsEnvelope = validEnvelope({ payload: { id: '00000000-0000-4000-8000-000000000004' } });
+delete missingFieldsEnvelope.tenant_id;
+const missingFieldsResult = validateEventEnvelope(missingFieldsEnvelope);
+assert.equal(missingFieldsResult.ok, false);
+assert(missingFieldsResult.errors.some((error) => error.code === 'REQUIRED_FIELD_MISSING' && error.fieldPath === '$.tenant_id'));
+assert(missingFieldsResult.errors.some((error) => error.code === 'REQUIRED_FIELD_MISSING' && error.fieldPath === '$.payload.status'));
+
+const typeMismatchResult = validateEventEnvelope(
+  validEnvelope({
+    tenant_id: 123,
+    payload: {
+      id: '00000000-0000-4000-8000-000000000004',
+      status: 123
+    }
+  })
+);
+assert.equal(typeMismatchResult.ok, false);
+assert(typeMismatchResult.errors.some((error) => error.code === 'FIELD_TYPE_MISMATCH' && error.fieldPath === '$.tenant_id'));
+assert(typeMismatchResult.errors.some((error) => error.code === 'FIELD_TYPE_MISMATCH' && error.fieldPath === '$.payload.status'));
+assert.equal(JSON.stringify(typeMismatchResult).includes('00000000-0000-4000-8000-000000000004'), false);
+
+const extraFieldResult = validateEventEnvelope(
+  validEnvelope({
+    unexpectedEnvelopeField: 'do-not-return-me',
+    payload: {
+      id: '00000000-0000-4000-8000-000000000004',
+      status: 'synthetic-ready',
+      unexpectedPayloadField: 'do-not-return-me'
+    }
+  })
+);
+assert.equal(extraFieldResult.ok, false);
+assert(extraFieldResult.errors.some((error) => error.code === 'EXTRA_FIELD_NOT_ALLOWED' && error.fieldPath === '$.unexpectedEnvelopeField'));
+assert(extraFieldResult.errors.some((error) => error.code === 'EXTRA_FIELD_NOT_ALLOWED' && error.fieldPath === '$.payload.unexpectedPayloadField'));
+assert.equal(JSON.stringify(extraFieldResult).includes('do-not-return-me'), false);
+
+const validation = validateEventContractReadiness();
+assert.equal(validation.ok, true);
+assert.equal(validation.generatedSpecGaps, 0);
+assert.equal(validation.eventCatalogEventCount, 211);
+assert.equal(validation.moduleCount, 36);
+assert.deepEqual(validation.openEventNameDivergenceGaps, []);
+assert.deepEqual(validation.resolvedEventNameDivergenceGaps, [
+  'SPEC_GAP-0034',
+  'SPEC_GAP-0035',
+  'SPEC_GAP-0036',
+  'SPEC_GAP-0037'
+]);
+assert.equal(validation.payloadSchemasPresent, true);
+assert.equal(validation.payloadValidationImplemented, true);
+assert.equal(validation.payloadValidationSideEffectFree, true);
+assert.equal(validation.validationErrorOutputPhiSafe, true);
+assert.equal(validation.currentRuntimePhase, 'PHASE_1_METADATA_ONLY_RUNTIME_PLANNING');
+assert.deepEqual(validation.allowedSideEffectClasses, ['S0_METADATA_ONLY', 'S1_VALIDATION_ONLY']);
+assert.equal(validation.validEventsProduceRuntimeSideEffects, false);
+assert.equal(validation.invalidEventsProduceRuntimeSideEffects, false);
+assert.equal(validation.executableEventRuntimeRequiresFutureSpecGapDecision, true);
+assert.equal(validation.activationPolicySpecGapId, 'SPEC_GAP-0065');
+assert.equal(validation.eventBehaviorImplemented, false);
+assert.equal(validation.productBehaviorImplemented, false);
+assert.equal(validation.boundaryStatus, 'side_effect_free_runtime_validator_only');
+
+console.log('AURA event contract readiness smoke checks passed');

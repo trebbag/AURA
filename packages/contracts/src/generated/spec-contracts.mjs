@@ -2,7 +2,7 @@
 export const contracts = {
   "contractName": "AURA ClinicOS shared source-of-truth contracts",
   "contractVersion": "0.1.0",
-  "generatedAt": "2026-05-16T04:12:33.768Z",
+  "generatedAt": "2026-05-17T19:07:33.176Z",
   "safety": {
     "syntheticDataOnly": true,
     "productBehaviorImplemented": false,
@@ -29,20 +29,20 @@ export const contracts = {
     {
       "key": "technicalSpec",
       "path": "docs/specs/v6_1/AURA_ClinicOS_v6_1_QA_Controlled_Full_Functional_Technical_Codex_Specification.md",
-      "bytes": 2861118,
-      "sha256": "f57d53bcc54c8d8a2f9f2da2591553bd0d4e07d9fa5d0dffa14d236b7691606e"
+      "bytes": 2863887,
+      "sha256": "869a0a2e3ff0da1c5e6dd7dcc5606fe3d70708fe6507f8443b67867d00cf13b0"
     },
     {
       "key": "frontendSpec",
       "path": "docs/specs/frontend_v6_1/AURA_ClinicOS_Front_End_Elements_Extreme_Detail_Specification_v6_1.md",
-      "bytes": 1795423,
-      "sha256": "42e25310462e9dfa2b2c6c463c9ae1d2a82947752a757820b8a01f124e346f33"
+      "bytes": 1797258,
+      "sha256": "a25d0d8f163e0c6d6da741d22dff3ee61d19a11acdf28b6e78f34f808f48ba04"
     },
     {
       "key": "modules",
       "path": "docs/specs/v6_1/AURA_ClinicOS_Module_Registry_v6_1.json",
-      "bytes": 237728,
-      "sha256": "4f26b36f306edb13a135d4265a9e8f27f11fae4bc05910ab85d4cc14bc4cc4ad"
+      "bytes": 239892,
+      "sha256": "1389532affeae1f6cc4f77c1f1263b77ef34c338e863d680ac24c2f0f331305f"
     },
     {
       "key": "openapi",
@@ -59,8 +59,8 @@ export const contracts = {
     {
       "key": "events",
       "path": "docs/specs/v6_1/AURA_ClinicOS_Event_Catalog_v6_1.json",
-      "bytes": 626052,
-      "sha256": "0a234e2d93e52338aef3c258c59d15f81fc9aab04ecb975f4a58d1a0991fcd8e"
+      "bytes": 708537,
+      "sha256": "2cb717b02c881f6b3ff9e26f99d99ade8f9798f743774d0a176217287990c21b"
     },
     {
       "key": "aiAgents",
@@ -71,8 +71,8 @@ export const contracts = {
     {
       "key": "backlog",
       "path": "docs/specs/v6_1/AURA_ClinicOS_Codex_Backlog_v6_1.json",
-      "bytes": 202009,
-      "sha256": "5bc78ca2935e01baee4b43fc624354644306e5182d61679bb5692735024b70d1"
+      "bytes": 203104,
+      "sha256": "8217a6bdd386f236869191f8dd20b4313d53388de5348e60d77e27d65a776b8c"
     },
     {
       "key": "rbac",
@@ -95,8 +95,8 @@ export const contracts = {
     {
       "key": "screens",
       "path": "docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Screen_Catalog_v6_1.json",
-      "bytes": 959527,
-      "sha256": "9251925c5035e827ee5e5efd601ce1be696c51813fd2850ca916dc02519e6e7d"
+      "bytes": 964623,
+      "sha256": "872ad18a75a159dc93ef9204cfa6e1acb2e2e1030480b949da885784e928a08b"
     },
     {
       "key": "components",
@@ -1830,9 +1830,13 @@ export const contracts = {
       "breakglass.opened",
       "audit.event.logged",
       "rtls.ping.received",
+      "rtls.signal.stale",
+      "rtls.signal.restored",
       "location.semantic.updated",
+      "staff.zone.changed",
       "room.state.changed",
       "asset.located",
+      "asset.state.changed",
       "dwell.threshold.exceeded",
       "visit.graph.created",
       "readiness.score.updated",
@@ -1894,13 +1898,28 @@ export const contracts = {
       "infection.screen.completed",
       "direct.rooming.required",
       "cleaning.task.created",
+      "cleaning.task.completed",
+      "cleaning.contact_time.completed",
       "room.clean.verified",
+      "ppe.stock.low",
       "exposure.window.created",
+      "exposure.investigation.started",
       "careprogram.candidate.created",
+      "careprogram.consent.required",
       "careprogram.consent.obtained",
+      "careprogram.enrollment.completed",
       "careplan.approved",
       "monthly.period.opened",
+      "careactivity.logged",
+      "monthly.period.threshold.met",
       "careprogram.billing.ready",
+      "tcm.discharge.detected",
+      "tcm.contact.attempted",
+      "tcm.contact.completed",
+      "careprogram.duplicatebilling.review.required",
+      "careprogram.state.changed",
+      "careprogram.exception.detected",
+      "careprogram.approval.required",
       "rooming.started",
       "vitals.recorded",
       "screening.positive",
@@ -1937,10 +1956,20 @@ export const contracts = {
       "control.limit.breached",
       "improvement.workflow.started",
       "ai.task.requested",
+      "ai.invocation.started",
+      "ai.context.built",
       "ai.output.generated",
       "ai.review.required",
       "ai.output.approved",
+      "ai.output.rejected",
+      "ai.action.approval.required",
+      "ai.tool.call.requested",
+      "ai.tool.call.completed",
+      "prompt.version.changed",
+      "model.drift.detected",
       "model.evaluation.failed",
+      "ai.safety.blocked",
+      "ai.state.changed",
       "model.registered",
       "ai.risk.assessed",
       "governance.review.completed",
@@ -2965,9 +2994,13 @@ export const contracts = {
       ],
       "eventNames": [
         "rtls.ping.received",
+        "rtls.signal.stale",
+        "rtls.signal.restored",
         "location.semantic.updated",
+        "staff.zone.changed",
         "room.state.changed",
         "asset.located",
+        "asset.state.changed",
         "dwell.threshold.exceeded"
       ],
       "requirementIds": [
@@ -3698,8 +3731,12 @@ export const contracts = {
         "infection.screen.completed",
         "direct.rooming.required",
         "cleaning.task.created",
+        "cleaning.task.completed",
+        "cleaning.contact_time.completed",
         "room.clean.verified",
-        "exposure.window.created"
+        "ppe.stock.low",
+        "exposure.window.created",
+        "exposure.investigation.started"
       ],
       "requirementIds": [
         "FR-M14-01",
@@ -3757,10 +3794,21 @@ export const contracts = {
       ],
       "eventNames": [
         "careprogram.candidate.created",
+        "careprogram.consent.required",
         "careprogram.consent.obtained",
+        "careprogram.enrollment.completed",
         "careplan.approved",
         "monthly.period.opened",
-        "careprogram.billing.ready"
+        "careactivity.logged",
+        "monthly.period.threshold.met",
+        "careprogram.billing.ready",
+        "tcm.discharge.detected",
+        "tcm.contact.attempted",
+        "tcm.contact.completed",
+        "careprogram.duplicatebilling.review.required",
+        "careprogram.state.changed",
+        "careprogram.exception.detected",
+        "careprogram.approval.required"
       ],
       "requirementIds": [
         "FR-M15-01",
@@ -4239,10 +4287,20 @@ export const contracts = {
       ],
       "eventNames": [
         "ai.task.requested",
+        "ai.invocation.started",
+        "ai.context.built",
         "ai.output.generated",
         "ai.review.required",
         "ai.output.approved",
-        "model.evaluation.failed"
+        "ai.output.rejected",
+        "ai.action.approval.required",
+        "ai.tool.call.requested",
+        "ai.tool.call.completed",
+        "prompt.version.changed",
+        "model.drift.detected",
+        "model.evaluation.failed",
+        "ai.safety.blocked",
+        "ai.state.changed"
       ],
       "requirementIds": [
         "FR-M23-01",
@@ -5352,9 +5410,13 @@ export const contracts = {
       ],
       "eventNames": [
         "rtls.ping.received",
+        "rtls.signal.stale",
+        "rtls.signal.restored",
         "location.semantic.updated",
+        "staff.zone.changed",
         "room.state.changed",
         "asset.located",
+        "asset.state.changed",
         "dwell.threshold.exceeded"
       ],
       "acceptanceCriteria": [
@@ -5386,9 +5448,13 @@ export const contracts = {
       ],
       "eventNames": [
         "rtls.ping.received",
+        "rtls.signal.stale",
+        "rtls.signal.restored",
         "location.semantic.updated",
+        "staff.zone.changed",
         "room.state.changed",
         "asset.located",
+        "asset.state.changed",
         "dwell.threshold.exceeded"
       ],
       "acceptanceCriteria": [
@@ -5421,9 +5487,13 @@ export const contracts = {
       ],
       "eventNames": [
         "rtls.ping.received",
+        "rtls.signal.stale",
+        "rtls.signal.restored",
         "location.semantic.updated",
+        "staff.zone.changed",
         "room.state.changed",
         "asset.located",
+        "asset.state.changed",
         "dwell.threshold.exceeded"
       ],
       "acceptanceCriteria": [
@@ -5455,9 +5525,13 @@ export const contracts = {
       ],
       "eventNames": [
         "rtls.ping.received",
+        "rtls.signal.stale",
+        "rtls.signal.restored",
         "location.semantic.updated",
+        "staff.zone.changed",
         "room.state.changed",
         "asset.located",
+        "asset.state.changed",
         "dwell.threshold.exceeded"
       ],
       "acceptanceCriteria": [
@@ -5489,9 +5563,13 @@ export const contracts = {
       ],
       "eventNames": [
         "rtls.ping.received",
+        "rtls.signal.stale",
+        "rtls.signal.restored",
         "location.semantic.updated",
+        "staff.zone.changed",
         "room.state.changed",
         "asset.located",
+        "asset.state.changed",
         "dwell.threshold.exceeded"
       ],
       "acceptanceCriteria": [
@@ -7417,8 +7495,12 @@ export const contracts = {
         "infection.screen.completed",
         "direct.rooming.required",
         "cleaning.task.created",
+        "cleaning.task.completed",
+        "cleaning.contact_time.completed",
         "room.clean.verified",
-        "exposure.window.created"
+        "ppe.stock.low",
+        "exposure.window.created",
+        "exposure.investigation.started"
       ],
       "acceptanceCriteria": [
         "InfectionShield room board renders the correct tenant, site, role, module, and data freshness context before displaying operational data.",
@@ -7452,8 +7534,12 @@ export const contracts = {
         "infection.screen.completed",
         "direct.rooming.required",
         "cleaning.task.created",
+        "cleaning.task.completed",
+        "cleaning.contact_time.completed",
         "room.clean.verified",
-        "exposure.window.created"
+        "ppe.stock.low",
+        "exposure.window.created",
+        "exposure.investigation.started"
       ],
       "acceptanceCriteria": [
         "PPE readiness panel renders the correct tenant, site, role, module, and data freshness context before displaying operational data.",
@@ -7486,8 +7572,12 @@ export const contracts = {
         "infection.screen.completed",
         "direct.rooming.required",
         "cleaning.task.created",
+        "cleaning.task.completed",
+        "cleaning.contact_time.completed",
         "room.clean.verified",
-        "exposure.window.created"
+        "ppe.stock.low",
+        "exposure.window.created",
+        "exposure.investigation.started"
       ],
       "acceptanceCriteria": [
         "Cleaning task board renders the correct tenant, site, role, module, and data freshness context before displaying operational data.",
@@ -7521,8 +7611,12 @@ export const contracts = {
         "infection.screen.completed",
         "direct.rooming.required",
         "cleaning.task.created",
+        "cleaning.task.completed",
+        "cleaning.contact_time.completed",
         "room.clean.verified",
-        "exposure.window.created"
+        "ppe.stock.low",
+        "exposure.window.created",
+        "exposure.investigation.started"
       ],
       "acceptanceCriteria": [
         "Exposure reconstruction graph renders the correct tenant, site, role, module, and data freshness context before displaying operational data.",
@@ -7555,8 +7649,12 @@ export const contracts = {
         "infection.screen.completed",
         "direct.rooming.required",
         "cleaning.task.created",
+        "cleaning.task.completed",
+        "cleaning.contact_time.completed",
         "room.clean.verified",
-        "exposure.window.created"
+        "ppe.stock.low",
+        "exposure.window.created",
+        "exposure.investigation.started"
       ],
       "acceptanceCriteria": [
         "Equipment contamination queue renders the correct tenant, site, role, module, and data freshness context before displaying operational data.",
@@ -7588,10 +7686,21 @@ export const contracts = {
       ],
       "eventNames": [
         "careprogram.candidate.created",
+        "careprogram.consent.required",
         "careprogram.consent.obtained",
+        "careprogram.enrollment.completed",
         "careplan.approved",
         "monthly.period.opened",
-        "careprogram.billing.ready"
+        "careactivity.logged",
+        "monthly.period.threshold.met",
+        "careprogram.billing.ready",
+        "tcm.discharge.detected",
+        "tcm.contact.attempted",
+        "tcm.contact.completed",
+        "careprogram.duplicatebilling.review.required",
+        "careprogram.state.changed",
+        "careprogram.exception.detected",
+        "careprogram.approval.required"
       ],
       "acceptanceCriteria": [
         "CareOps eligibility registry renders the correct tenant, site, role, module, and data freshness context before displaying operational data.",
@@ -7623,10 +7732,21 @@ export const contracts = {
       ],
       "eventNames": [
         "careprogram.candidate.created",
+        "careprogram.consent.required",
         "careprogram.consent.obtained",
+        "careprogram.enrollment.completed",
         "careplan.approved",
         "monthly.period.opened",
-        "careprogram.billing.ready"
+        "careactivity.logged",
+        "monthly.period.threshold.met",
+        "careprogram.billing.ready",
+        "tcm.discharge.detected",
+        "tcm.contact.attempted",
+        "tcm.contact.completed",
+        "careprogram.duplicatebilling.review.required",
+        "careprogram.state.changed",
+        "careprogram.exception.detected",
+        "careprogram.approval.required"
       ],
       "acceptanceCriteria": [
         "TCM command flow renders the correct tenant, site, role, module, and data freshness context before displaying operational data.",
@@ -7657,10 +7777,21 @@ export const contracts = {
       ],
       "eventNames": [
         "careprogram.candidate.created",
+        "careprogram.consent.required",
         "careprogram.consent.obtained",
+        "careprogram.enrollment.completed",
         "careplan.approved",
         "monthly.period.opened",
-        "careprogram.billing.ready"
+        "careactivity.logged",
+        "monthly.period.threshold.met",
+        "careprogram.billing.ready",
+        "tcm.discharge.detected",
+        "tcm.contact.attempted",
+        "tcm.contact.completed",
+        "careprogram.duplicatebilling.review.required",
+        "careprogram.state.changed",
+        "careprogram.exception.detected",
+        "careprogram.approval.required"
       ],
       "acceptanceCriteria": [
         "CCM/APCM enrollment panel renders the correct tenant, site, role, module, and data freshness context before displaying operational data.",
@@ -7691,10 +7822,21 @@ export const contracts = {
       ],
       "eventNames": [
         "careprogram.candidate.created",
+        "careprogram.consent.required",
         "careprogram.consent.obtained",
+        "careprogram.enrollment.completed",
         "careplan.approved",
         "monthly.period.opened",
-        "careprogram.billing.ready"
+        "careactivity.logged",
+        "monthly.period.threshold.met",
+        "careprogram.billing.ready",
+        "tcm.discharge.detected",
+        "tcm.contact.attempted",
+        "tcm.contact.completed",
+        "careprogram.duplicatebilling.review.required",
+        "careprogram.state.changed",
+        "careprogram.exception.detected",
+        "careprogram.approval.required"
       ],
       "acceptanceCriteria": [
         "RPM device board renders the correct tenant, site, role, module, and data freshness context before displaying operational data.",
@@ -7726,10 +7868,21 @@ export const contracts = {
       ],
       "eventNames": [
         "careprogram.candidate.created",
+        "careprogram.consent.required",
         "careprogram.consent.obtained",
+        "careprogram.enrollment.completed",
         "careplan.approved",
         "monthly.period.opened",
-        "careprogram.billing.ready"
+        "careactivity.logged",
+        "monthly.period.threshold.met",
+        "careprogram.billing.ready",
+        "tcm.discharge.detected",
+        "tcm.contact.attempted",
+        "tcm.contact.completed",
+        "careprogram.duplicatebilling.review.required",
+        "careprogram.state.changed",
+        "careprogram.exception.detected",
+        "careprogram.approval.required"
       ],
       "acceptanceCriteria": [
         "Care plan builder renders the correct tenant, site, role, module, and data freshness context before displaying operational data.",
@@ -8958,10 +9111,20 @@ export const contracts = {
       ],
       "eventNames": [
         "ai.task.requested",
+        "ai.invocation.started",
+        "ai.context.built",
         "ai.output.generated",
         "ai.review.required",
         "ai.output.approved",
-        "model.evaluation.failed"
+        "ai.output.rejected",
+        "ai.action.approval.required",
+        "ai.tool.call.requested",
+        "ai.tool.call.completed",
+        "prompt.version.changed",
+        "model.drift.detected",
+        "model.evaluation.failed",
+        "ai.safety.blocked",
+        "ai.state.changed"
       ],
       "acceptanceCriteria": [
         "Copilot panel renders the correct tenant, site, role, module, and data freshness context before displaying operational data.",
@@ -8991,10 +9154,20 @@ export const contracts = {
       ],
       "eventNames": [
         "ai.task.requested",
+        "ai.invocation.started",
+        "ai.context.built",
         "ai.output.generated",
         "ai.review.required",
         "ai.output.approved",
-        "model.evaluation.failed"
+        "ai.output.rejected",
+        "ai.action.approval.required",
+        "ai.tool.call.requested",
+        "ai.tool.call.completed",
+        "prompt.version.changed",
+        "model.drift.detected",
+        "model.evaluation.failed",
+        "ai.safety.blocked",
+        "ai.state.changed"
       ],
       "acceptanceCriteria": [
         "Agent run inspector renders the correct tenant, site, role, module, and data freshness context before displaying operational data.",
@@ -9024,10 +9197,20 @@ export const contracts = {
       ],
       "eventNames": [
         "ai.task.requested",
+        "ai.invocation.started",
+        "ai.context.built",
         "ai.output.generated",
         "ai.review.required",
         "ai.output.approved",
-        "model.evaluation.failed"
+        "ai.output.rejected",
+        "ai.action.approval.required",
+        "ai.tool.call.requested",
+        "ai.tool.call.completed",
+        "prompt.version.changed",
+        "model.drift.detected",
+        "model.evaluation.failed",
+        "ai.safety.blocked",
+        "ai.state.changed"
       ],
       "acceptanceCriteria": [
         "Prompt registry renders the correct tenant, site, role, module, and data freshness context before displaying operational data.",
@@ -9058,10 +9241,20 @@ export const contracts = {
       ],
       "eventNames": [
         "ai.task.requested",
+        "ai.invocation.started",
+        "ai.context.built",
         "ai.output.generated",
         "ai.review.required",
         "ai.output.approved",
-        "model.evaluation.failed"
+        "ai.output.rejected",
+        "ai.action.approval.required",
+        "ai.tool.call.requested",
+        "ai.tool.call.completed",
+        "prompt.version.changed",
+        "model.drift.detected",
+        "model.evaluation.failed",
+        "ai.safety.blocked",
+        "ai.state.changed"
       ],
       "acceptanceCriteria": [
         "Tool approval queue renders the correct tenant, site, role, module, and data freshness context before displaying operational data.",
@@ -9092,10 +9285,20 @@ export const contracts = {
       ],
       "eventNames": [
         "ai.task.requested",
+        "ai.invocation.started",
+        "ai.context.built",
         "ai.output.generated",
         "ai.review.required",
         "ai.output.approved",
-        "model.evaluation.failed"
+        "ai.output.rejected",
+        "ai.action.approval.required",
+        "ai.tool.call.requested",
+        "ai.tool.call.completed",
+        "prompt.version.changed",
+        "model.drift.detected",
+        "model.evaluation.failed",
+        "ai.safety.blocked",
+        "ai.state.changed"
       ],
       "acceptanceCriteria": [
         "RAG source viewer renders the correct tenant, site, role, module, and data freshness context before displaying operational data.",
@@ -54086,7 +54289,106 @@ export const contracts = {
       "contractStatus": "normative-v6.1"
     },
     {
+      "eventName": "rtls.signal.stale",
+      "moduleId": "M02",
+      "schemaVersion": "1.1.0",
+      "requiredEnvelopeFields": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "site_id",
+        "actor",
+        "subject",
+        "occurred_at",
+        "correlation_id",
+        "causation_id",
+        "source_system",
+        "payload",
+        "confidence",
+        "idempotency_key"
+      ],
+      "producers": [
+        "m02-api-service",
+        "m02-workflow-worker"
+      ],
+      "consumers": [
+        "visit-readiness-graph",
+        "work-queue",
+        "audit-service",
+        "analytics-projector",
+        "notification-service"
+      ],
+      "contractStatus": "normative-v6.1"
+    },
+    {
+      "eventName": "rtls.signal.restored",
+      "moduleId": "M02",
+      "schemaVersion": "1.1.0",
+      "requiredEnvelopeFields": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "site_id",
+        "actor",
+        "subject",
+        "occurred_at",
+        "correlation_id",
+        "causation_id",
+        "source_system",
+        "payload",
+        "confidence",
+        "idempotency_key"
+      ],
+      "producers": [
+        "m02-api-service",
+        "m02-workflow-worker"
+      ],
+      "consumers": [
+        "visit-readiness-graph",
+        "work-queue",
+        "audit-service",
+        "analytics-projector",
+        "notification-service"
+      ],
+      "contractStatus": "normative-v6.1"
+    },
+    {
       "eventName": "location.semantic.updated",
+      "moduleId": "M02",
+      "schemaVersion": "1.1.0",
+      "requiredEnvelopeFields": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "site_id",
+        "actor",
+        "subject",
+        "occurred_at",
+        "correlation_id",
+        "causation_id",
+        "source_system",
+        "payload",
+        "confidence",
+        "idempotency_key"
+      ],
+      "producers": [
+        "m02-api-service",
+        "m02-workflow-worker"
+      ],
+      "consumers": [
+        "visit-readiness-graph",
+        "work-queue",
+        "audit-service",
+        "analytics-projector",
+        "notification-service"
+      ],
+      "contractStatus": "normative-v6.1"
+    },
+    {
+      "eventName": "staff.zone.changed",
       "moduleId": "M02",
       "schemaVersion": "1.1.0",
       "requiredEnvelopeFields": [
@@ -54153,6 +54455,39 @@ export const contracts = {
     },
     {
       "eventName": "asset.located",
+      "moduleId": "M02",
+      "schemaVersion": "1.1.0",
+      "requiredEnvelopeFields": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "site_id",
+        "actor",
+        "subject",
+        "occurred_at",
+        "correlation_id",
+        "causation_id",
+        "source_system",
+        "payload",
+        "confidence",
+        "idempotency_key"
+      ],
+      "producers": [
+        "m02-api-service",
+        "m02-workflow-worker"
+      ],
+      "consumers": [
+        "visit-readiness-graph",
+        "work-queue",
+        "audit-service",
+        "analytics-projector",
+        "notification-service"
+      ],
+      "contractStatus": "normative-v6.1"
+    },
+    {
+      "eventName": "asset.state.changed",
       "moduleId": "M02",
       "schemaVersion": "1.1.0",
       "requiredEnvelopeFields": [
@@ -56198,7 +56533,106 @@ export const contracts = {
       "contractStatus": "normative-v6.1"
     },
     {
+      "eventName": "cleaning.task.completed",
+      "moduleId": "M14",
+      "schemaVersion": "1.1.0",
+      "requiredEnvelopeFields": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "site_id",
+        "actor",
+        "subject",
+        "occurred_at",
+        "correlation_id",
+        "causation_id",
+        "source_system",
+        "payload",
+        "confidence",
+        "idempotency_key"
+      ],
+      "producers": [
+        "m14-api-service",
+        "m14-workflow-worker"
+      ],
+      "consumers": [
+        "visit-readiness-graph",
+        "work-queue",
+        "audit-service",
+        "analytics-projector",
+        "notification-service"
+      ],
+      "contractStatus": "normative-v6.1"
+    },
+    {
+      "eventName": "cleaning.contact_time.completed",
+      "moduleId": "M14",
+      "schemaVersion": "1.1.0",
+      "requiredEnvelopeFields": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "site_id",
+        "actor",
+        "subject",
+        "occurred_at",
+        "correlation_id",
+        "causation_id",
+        "source_system",
+        "payload",
+        "confidence",
+        "idempotency_key"
+      ],
+      "producers": [
+        "m14-api-service",
+        "m14-workflow-worker"
+      ],
+      "consumers": [
+        "visit-readiness-graph",
+        "work-queue",
+        "audit-service",
+        "analytics-projector",
+        "notification-service"
+      ],
+      "contractStatus": "normative-v6.1"
+    },
+    {
       "eventName": "room.clean.verified",
+      "moduleId": "M14",
+      "schemaVersion": "1.1.0",
+      "requiredEnvelopeFields": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "site_id",
+        "actor",
+        "subject",
+        "occurred_at",
+        "correlation_id",
+        "causation_id",
+        "source_system",
+        "payload",
+        "confidence",
+        "idempotency_key"
+      ],
+      "producers": [
+        "m14-api-service",
+        "m14-workflow-worker"
+      ],
+      "consumers": [
+        "visit-readiness-graph",
+        "work-queue",
+        "audit-service",
+        "analytics-projector",
+        "notification-service"
+      ],
+      "contractStatus": "normative-v6.1"
+    },
+    {
+      "eventName": "ppe.stock.low",
       "moduleId": "M14",
       "schemaVersion": "1.1.0",
       "requiredEnvelopeFields": [
@@ -56264,6 +56698,39 @@ export const contracts = {
       "contractStatus": "normative-v6.1"
     },
     {
+      "eventName": "exposure.investigation.started",
+      "moduleId": "M14",
+      "schemaVersion": "1.1.0",
+      "requiredEnvelopeFields": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "site_id",
+        "actor",
+        "subject",
+        "occurred_at",
+        "correlation_id",
+        "causation_id",
+        "source_system",
+        "payload",
+        "confidence",
+        "idempotency_key"
+      ],
+      "producers": [
+        "m14-api-service",
+        "m14-workflow-worker"
+      ],
+      "consumers": [
+        "visit-readiness-graph",
+        "work-queue",
+        "audit-service",
+        "analytics-projector",
+        "notification-service"
+      ],
+      "contractStatus": "normative-v6.1"
+    },
+    {
       "eventName": "careprogram.candidate.created",
       "moduleId": "M15",
       "schemaVersion": "1.1.0",
@@ -56297,7 +56764,73 @@ export const contracts = {
       "contractStatus": "normative-v6.1"
     },
     {
+      "eventName": "careprogram.consent.required",
+      "moduleId": "M15",
+      "schemaVersion": "1.1.0",
+      "requiredEnvelopeFields": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "site_id",
+        "actor",
+        "subject",
+        "occurred_at",
+        "correlation_id",
+        "causation_id",
+        "source_system",
+        "payload",
+        "confidence",
+        "idempotency_key"
+      ],
+      "producers": [
+        "m15-api-service",
+        "m15-workflow-worker"
+      ],
+      "consumers": [
+        "visit-readiness-graph",
+        "work-queue",
+        "audit-service",
+        "analytics-projector",
+        "notification-service"
+      ],
+      "contractStatus": "normative-v6.1"
+    },
+    {
       "eventName": "careprogram.consent.obtained",
+      "moduleId": "M15",
+      "schemaVersion": "1.1.0",
+      "requiredEnvelopeFields": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "site_id",
+        "actor",
+        "subject",
+        "occurred_at",
+        "correlation_id",
+        "causation_id",
+        "source_system",
+        "payload",
+        "confidence",
+        "idempotency_key"
+      ],
+      "producers": [
+        "m15-api-service",
+        "m15-workflow-worker"
+      ],
+      "consumers": [
+        "visit-readiness-graph",
+        "work-queue",
+        "audit-service",
+        "analytics-projector",
+        "notification-service"
+      ],
+      "contractStatus": "normative-v6.1"
+    },
+    {
+      "eventName": "careprogram.enrollment.completed",
       "moduleId": "M15",
       "schemaVersion": "1.1.0",
       "requiredEnvelopeFields": [
@@ -56396,7 +56929,304 @@ export const contracts = {
       "contractStatus": "normative-v6.1"
     },
     {
+      "eventName": "careactivity.logged",
+      "moduleId": "M15",
+      "schemaVersion": "1.1.0",
+      "requiredEnvelopeFields": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "site_id",
+        "actor",
+        "subject",
+        "occurred_at",
+        "correlation_id",
+        "causation_id",
+        "source_system",
+        "payload",
+        "confidence",
+        "idempotency_key"
+      ],
+      "producers": [
+        "m15-api-service",
+        "m15-workflow-worker"
+      ],
+      "consumers": [
+        "visit-readiness-graph",
+        "work-queue",
+        "audit-service",
+        "analytics-projector",
+        "notification-service"
+      ],
+      "contractStatus": "normative-v6.1"
+    },
+    {
+      "eventName": "monthly.period.threshold.met",
+      "moduleId": "M15",
+      "schemaVersion": "1.1.0",
+      "requiredEnvelopeFields": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "site_id",
+        "actor",
+        "subject",
+        "occurred_at",
+        "correlation_id",
+        "causation_id",
+        "source_system",
+        "payload",
+        "confidence",
+        "idempotency_key"
+      ],
+      "producers": [
+        "m15-api-service",
+        "m15-workflow-worker"
+      ],
+      "consumers": [
+        "visit-readiness-graph",
+        "work-queue",
+        "audit-service",
+        "analytics-projector",
+        "notification-service"
+      ],
+      "contractStatus": "normative-v6.1"
+    },
+    {
       "eventName": "careprogram.billing.ready",
+      "moduleId": "M15",
+      "schemaVersion": "1.1.0",
+      "requiredEnvelopeFields": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "site_id",
+        "actor",
+        "subject",
+        "occurred_at",
+        "correlation_id",
+        "causation_id",
+        "source_system",
+        "payload",
+        "confidence",
+        "idempotency_key"
+      ],
+      "producers": [
+        "m15-api-service",
+        "m15-workflow-worker"
+      ],
+      "consumers": [
+        "visit-readiness-graph",
+        "work-queue",
+        "audit-service",
+        "analytics-projector",
+        "notification-service"
+      ],
+      "contractStatus": "normative-v6.1"
+    },
+    {
+      "eventName": "tcm.discharge.detected",
+      "moduleId": "M15",
+      "schemaVersion": "1.1.0",
+      "requiredEnvelopeFields": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "site_id",
+        "actor",
+        "subject",
+        "occurred_at",
+        "correlation_id",
+        "causation_id",
+        "source_system",
+        "payload",
+        "confidence",
+        "idempotency_key"
+      ],
+      "producers": [
+        "m15-api-service",
+        "m15-workflow-worker"
+      ],
+      "consumers": [
+        "visit-readiness-graph",
+        "work-queue",
+        "audit-service",
+        "analytics-projector",
+        "notification-service"
+      ],
+      "contractStatus": "normative-v6.1"
+    },
+    {
+      "eventName": "tcm.contact.attempted",
+      "moduleId": "M15",
+      "schemaVersion": "1.1.0",
+      "requiredEnvelopeFields": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "site_id",
+        "actor",
+        "subject",
+        "occurred_at",
+        "correlation_id",
+        "causation_id",
+        "source_system",
+        "payload",
+        "confidence",
+        "idempotency_key"
+      ],
+      "producers": [
+        "m15-api-service",
+        "m15-workflow-worker"
+      ],
+      "consumers": [
+        "visit-readiness-graph",
+        "work-queue",
+        "audit-service",
+        "analytics-projector",
+        "notification-service"
+      ],
+      "contractStatus": "normative-v6.1"
+    },
+    {
+      "eventName": "tcm.contact.completed",
+      "moduleId": "M15",
+      "schemaVersion": "1.1.0",
+      "requiredEnvelopeFields": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "site_id",
+        "actor",
+        "subject",
+        "occurred_at",
+        "correlation_id",
+        "causation_id",
+        "source_system",
+        "payload",
+        "confidence",
+        "idempotency_key"
+      ],
+      "producers": [
+        "m15-api-service",
+        "m15-workflow-worker"
+      ],
+      "consumers": [
+        "visit-readiness-graph",
+        "work-queue",
+        "audit-service",
+        "analytics-projector",
+        "notification-service"
+      ],
+      "contractStatus": "normative-v6.1"
+    },
+    {
+      "eventName": "careprogram.duplicatebilling.review.required",
+      "moduleId": "M15",
+      "schemaVersion": "1.1.0",
+      "requiredEnvelopeFields": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "site_id",
+        "actor",
+        "subject",
+        "occurred_at",
+        "correlation_id",
+        "causation_id",
+        "source_system",
+        "payload",
+        "confidence",
+        "idempotency_key"
+      ],
+      "producers": [
+        "m15-api-service",
+        "m15-workflow-worker"
+      ],
+      "consumers": [
+        "visit-readiness-graph",
+        "work-queue",
+        "audit-service",
+        "analytics-projector",
+        "notification-service"
+      ],
+      "contractStatus": "normative-v6.1"
+    },
+    {
+      "eventName": "careprogram.state.changed",
+      "moduleId": "M15",
+      "schemaVersion": "1.1.0",
+      "requiredEnvelopeFields": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "site_id",
+        "actor",
+        "subject",
+        "occurred_at",
+        "correlation_id",
+        "causation_id",
+        "source_system",
+        "payload",
+        "confidence",
+        "idempotency_key"
+      ],
+      "producers": [
+        "m15-api-service",
+        "m15-workflow-worker"
+      ],
+      "consumers": [
+        "visit-readiness-graph",
+        "work-queue",
+        "audit-service",
+        "analytics-projector",
+        "notification-service"
+      ],
+      "contractStatus": "normative-v6.1"
+    },
+    {
+      "eventName": "careprogram.exception.detected",
+      "moduleId": "M15",
+      "schemaVersion": "1.1.0",
+      "requiredEnvelopeFields": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "site_id",
+        "actor",
+        "subject",
+        "occurred_at",
+        "correlation_id",
+        "causation_id",
+        "source_system",
+        "payload",
+        "confidence",
+        "idempotency_key"
+      ],
+      "producers": [
+        "m15-api-service",
+        "m15-workflow-worker"
+      ],
+      "consumers": [
+        "visit-readiness-graph",
+        "work-queue",
+        "audit-service",
+        "analytics-projector",
+        "notification-service"
+      ],
+      "contractStatus": "normative-v6.1"
+    },
+    {
+      "eventName": "careprogram.approval.required",
       "moduleId": "M15",
       "schemaVersion": "1.1.0",
       "requiredEnvelopeFields": [
@@ -57617,6 +58447,72 @@ export const contracts = {
       "contractStatus": "normative-v6.1"
     },
     {
+      "eventName": "ai.invocation.started",
+      "moduleId": "M23",
+      "schemaVersion": "1.1.0",
+      "requiredEnvelopeFields": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "site_id",
+        "actor",
+        "subject",
+        "occurred_at",
+        "correlation_id",
+        "causation_id",
+        "source_system",
+        "payload",
+        "confidence",
+        "idempotency_key"
+      ],
+      "producers": [
+        "m23-api-service",
+        "m23-workflow-worker"
+      ],
+      "consumers": [
+        "visit-readiness-graph",
+        "work-queue",
+        "audit-service",
+        "analytics-projector",
+        "notification-service"
+      ],
+      "contractStatus": "normative-v6.1"
+    },
+    {
+      "eventName": "ai.context.built",
+      "moduleId": "M23",
+      "schemaVersion": "1.1.0",
+      "requiredEnvelopeFields": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "site_id",
+        "actor",
+        "subject",
+        "occurred_at",
+        "correlation_id",
+        "causation_id",
+        "source_system",
+        "payload",
+        "confidence",
+        "idempotency_key"
+      ],
+      "producers": [
+        "m23-api-service",
+        "m23-workflow-worker"
+      ],
+      "consumers": [
+        "visit-readiness-graph",
+        "work-queue",
+        "audit-service",
+        "analytics-projector",
+        "notification-service"
+      ],
+      "contractStatus": "normative-v6.1"
+    },
+    {
       "eventName": "ai.output.generated",
       "moduleId": "M23",
       "schemaVersion": "1.1.0",
@@ -57716,7 +58612,271 @@ export const contracts = {
       "contractStatus": "normative-v6.1"
     },
     {
+      "eventName": "ai.output.rejected",
+      "moduleId": "M23",
+      "schemaVersion": "1.1.0",
+      "requiredEnvelopeFields": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "site_id",
+        "actor",
+        "subject",
+        "occurred_at",
+        "correlation_id",
+        "causation_id",
+        "source_system",
+        "payload",
+        "confidence",
+        "idempotency_key"
+      ],
+      "producers": [
+        "m23-api-service",
+        "m23-workflow-worker"
+      ],
+      "consumers": [
+        "visit-readiness-graph",
+        "work-queue",
+        "audit-service",
+        "analytics-projector",
+        "notification-service"
+      ],
+      "contractStatus": "normative-v6.1"
+    },
+    {
+      "eventName": "ai.action.approval.required",
+      "moduleId": "M23",
+      "schemaVersion": "1.1.0",
+      "requiredEnvelopeFields": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "site_id",
+        "actor",
+        "subject",
+        "occurred_at",
+        "correlation_id",
+        "causation_id",
+        "source_system",
+        "payload",
+        "confidence",
+        "idempotency_key"
+      ],
+      "producers": [
+        "m23-api-service",
+        "m23-workflow-worker"
+      ],
+      "consumers": [
+        "visit-readiness-graph",
+        "work-queue",
+        "audit-service",
+        "analytics-projector",
+        "notification-service"
+      ],
+      "contractStatus": "normative-v6.1"
+    },
+    {
+      "eventName": "ai.tool.call.requested",
+      "moduleId": "M23",
+      "schemaVersion": "1.1.0",
+      "requiredEnvelopeFields": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "site_id",
+        "actor",
+        "subject",
+        "occurred_at",
+        "correlation_id",
+        "causation_id",
+        "source_system",
+        "payload",
+        "confidence",
+        "idempotency_key"
+      ],
+      "producers": [
+        "m23-api-service",
+        "m23-workflow-worker"
+      ],
+      "consumers": [
+        "visit-readiness-graph",
+        "work-queue",
+        "audit-service",
+        "analytics-projector",
+        "notification-service"
+      ],
+      "contractStatus": "normative-v6.1"
+    },
+    {
+      "eventName": "ai.tool.call.completed",
+      "moduleId": "M23",
+      "schemaVersion": "1.1.0",
+      "requiredEnvelopeFields": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "site_id",
+        "actor",
+        "subject",
+        "occurred_at",
+        "correlation_id",
+        "causation_id",
+        "source_system",
+        "payload",
+        "confidence",
+        "idempotency_key"
+      ],
+      "producers": [
+        "m23-api-service",
+        "m23-workflow-worker"
+      ],
+      "consumers": [
+        "visit-readiness-graph",
+        "work-queue",
+        "audit-service",
+        "analytics-projector",
+        "notification-service"
+      ],
+      "contractStatus": "normative-v6.1"
+    },
+    {
+      "eventName": "prompt.version.changed",
+      "moduleId": "M23",
+      "schemaVersion": "1.1.0",
+      "requiredEnvelopeFields": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "site_id",
+        "actor",
+        "subject",
+        "occurred_at",
+        "correlation_id",
+        "causation_id",
+        "source_system",
+        "payload",
+        "confidence",
+        "idempotency_key"
+      ],
+      "producers": [
+        "m23-api-service",
+        "m23-workflow-worker"
+      ],
+      "consumers": [
+        "visit-readiness-graph",
+        "work-queue",
+        "audit-service",
+        "analytics-projector",
+        "notification-service"
+      ],
+      "contractStatus": "normative-v6.1"
+    },
+    {
+      "eventName": "model.drift.detected",
+      "moduleId": "M23",
+      "schemaVersion": "1.1.0",
+      "requiredEnvelopeFields": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "site_id",
+        "actor",
+        "subject",
+        "occurred_at",
+        "correlation_id",
+        "causation_id",
+        "source_system",
+        "payload",
+        "confidence",
+        "idempotency_key"
+      ],
+      "producers": [
+        "m23-api-service",
+        "m23-workflow-worker"
+      ],
+      "consumers": [
+        "visit-readiness-graph",
+        "work-queue",
+        "audit-service",
+        "analytics-projector",
+        "notification-service"
+      ],
+      "contractStatus": "normative-v6.1"
+    },
+    {
       "eventName": "model.evaluation.failed",
+      "moduleId": "M23",
+      "schemaVersion": "1.1.0",
+      "requiredEnvelopeFields": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "site_id",
+        "actor",
+        "subject",
+        "occurred_at",
+        "correlation_id",
+        "causation_id",
+        "source_system",
+        "payload",
+        "confidence",
+        "idempotency_key"
+      ],
+      "producers": [
+        "m23-api-service",
+        "m23-workflow-worker"
+      ],
+      "consumers": [
+        "visit-readiness-graph",
+        "work-queue",
+        "audit-service",
+        "analytics-projector",
+        "notification-service"
+      ],
+      "contractStatus": "normative-v6.1"
+    },
+    {
+      "eventName": "ai.safety.blocked",
+      "moduleId": "M23",
+      "schemaVersion": "1.1.0",
+      "requiredEnvelopeFields": [
+        "event_id",
+        "event_type",
+        "schema_version",
+        "tenant_id",
+        "site_id",
+        "actor",
+        "subject",
+        "occurred_at",
+        "correlation_id",
+        "causation_id",
+        "source_system",
+        "payload",
+        "confidence",
+        "idempotency_key"
+      ],
+      "producers": [
+        "m23-api-service",
+        "m23-workflow-worker"
+      ],
+      "consumers": [
+        "visit-readiness-graph",
+        "work-queue",
+        "audit-service",
+        "analytics-projector",
+        "notification-service"
+      ],
+      "contractStatus": "normative-v6.1"
+    },
+    {
+      "eventName": "ai.state.changed",
       "moduleId": "M23",
       "schemaVersion": "1.1.0",
       "requiredEnvelopeFields": [
@@ -69787,7 +70947,7 @@ export const contracts = {
       "stories": [
         "M02-S05: Infer patient-flow milestones such as arrived, waiting, called, roomed, provider-in-room, procedure-in-progress, checkout, discharged, and room-vacated using RTLS plus EHR/PM/task signals.",
         "M02-S06: Protect staff privacy by supporting aggregate-only analytics, restricted individual lookup, purpose-of-use logging, and configurable staff-location retention windows.",
-        "M02-S07: Publish location.updated, room.occupied, room.vacated, equipment.available, equipment.missing, staff.zone.changed, and rtls.signal.stale events.",
+        "M02-S07: Publish rtls.ping.received, rtls.signal.stale, rtls.signal.restored, location.semantic.updated, staff.zone.changed, room.state.changed, asset.located, asset.state.changed, and dwell.threshold.exceeded events. RTLS events do not declare rooms clean, infection-control ready, clinically complete, or billable.",
         "M02-S08: Feed Flow Command Center, InfectionShield, AssetOps, Charge Integrity, and Visit Readiness Graph without using RTLS alone to bill, discipline staff, or make clinical decisions."
       ],
       "acceptance": [
@@ -70829,7 +71989,7 @@ export const contracts = {
       "moduleId": "M14",
       "title": "Implement InfectionShield: Infection Control, Room Safety, PPE, Cleaning, and Exposure Tools requirements 5-8",
       "stories": [
-        "M14-S05: Publish infection.screen.positive, direct.rooming.required, room.cleaning.started, room.cleaning.completed, equipment.cleaning.required, ppe.low, and exposure.investigation.opened events.",
+        "M14-S05: Publish infection.screen.completed, direct.rooming.required, cleaning.task.created, cleaning.task.completed, cleaning.contact_time.completed, room.clean.verified, ppe.stock.low, exposure.window.created, and exposure.investigation.started events. room.clean.verified is required for infection-control room release.",
         "M14-S06: Integrate RTLS room/equipment state, Rooming, Flow Command Center, AssetOps, patient engagement, staff tasks, and environmental services workflows.",
         "M14-S07: Expose InfectionShield dashboard with room board, cleaning backlog, direct-rooming candidates, PPE status, equipment status, and exposure reconstruction tools.",
         "M14-S08: Support five-level enterprise architecture while v1 implements room/equipment cleaning, respiratory screening, direct-rooming, PPE prompts, and infection-control-ready room status."
@@ -70916,7 +72076,7 @@ export const contracts = {
       "moduleId": "M15",
       "title": "Implement CareOps: TCM, CCM, APCM, PCM, RPM/RTM, BHI/CoCM, CHI/PIN requirements 5-8",
       "stories": [
-        "M15-S05: Publish caremgmt.opportunity.detected, caremgmt.consent.requested, caremgmt.enrolled, careplan.created, rpm.device.assigned, tcm.workflow.started, and caremgmt.duplicate.risk events.",
+        "M15-S05: Publish careprogram.candidate.created, careprogram.consent.required, careprogram.consent.obtained, careprogram.enrollment.completed, careplan.approved, monthly.period.opened, careactivity.logged, monthly.period.threshold.met, careprogram.billing.ready, tcm.discharge.detected, tcm.contact.attempted, tcm.contact.completed, careprogram.duplicatebilling.review.required, careprogram.state.changed, careprogram.exception.detected, and careprogram.approval.required events. monthly.period.threshold.met is not billing readiness, and careprogram.billing.ready is not final billing or claim submission.",
         "M15-S06: Integrate with Panel, Access, PreVisit, Records, Medication Sentinel, RevCycle, QualityGuard, Patient Concierge, VirtualCare, and Charge Integrity.",
         "M15-S07: Expose CareOps Workbench with opportunity list, eligibility evidence, consent status, care-plan readiness, duplicate risk, monthly status, and patient goals.",
         "M15-S08: Prevent enrollment or billing readiness without clinical appropriateness, patient consent where required, initiating visit where required, and authorized clinician approval."
@@ -71614,7 +72774,7 @@ export const contracts = {
       "stories": [
         "M23-S05: Never allow AI to independently diagnose, code, bill, determine medical necessity, deny care, place orders, override infection-control, or issue final financial/legal conclusions.",
         "M23-S06: Require source links, confidence, model/prompt/tool version, evidence window, uncertainty label, and reviewer action for clinical, financial, infection-control, quality, or patient-facing outputs.",
-        "M23-S07: Publish ai.invocation.started, ai.output.generated, ai.review.required, ai.output.approved, ai.output.rejected, prompt.version.changed, and model.drift.detected events.",
+        "M23-S07: Publish ai.task.requested, ai.invocation.started, ai.context.built, ai.output.generated, ai.review.required, ai.output.approved, ai.output.rejected, ai.action.approval.required, ai.tool.call.requested, ai.tool.call.completed, prompt.version.changed, model.drift.detected, model.evaluation.failed, ai.safety.blocked, and ai.state.changed events. ai.output.generated is draft support only, and AI cannot approve itself, execute governed tools, write back, send patient-facing messages, or finalize clinical/billing/infection-control actions without configured human review.",
         "M23-S08: Integrate with Azure OpenAI or model-agnostic gateway, vector/search service, knowledge graph, Rules Studio, Govern, audit, and module copilots."
       ],
       "acceptance": [

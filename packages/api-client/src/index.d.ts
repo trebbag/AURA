@@ -11,10 +11,12 @@ export interface ApiClientGenerationReport {
     productBehaviorImplemented: boolean;
   };
   generation: typeof apiClientGenerationContract;
+  transportPolicy: typeof apiClientTransportPolicy;
   safety: typeof apiClientSafety;
 }
 
 export declare const apiClientSafety: Readonly<Record<string, boolean>>;
+export declare const apiClientTransportPolicy: Readonly<Record<string, unknown>>;
 export declare const apiClientGenerationContract: Readonly<{
   sourceGapId: 'SPEC_GAP-0039';
   sourceGapStatus: 'resolved';
@@ -31,7 +33,9 @@ export declare const apiClientGenerationContract: Readonly<{
   runtimeSerializationImplemented: false;
   productBehaviorImplemented: false;
 }>;
+export declare function buildApiClientRequestDescriptor(input?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
 export declare function buildApiClientGenerationReport(): ApiClientGenerationReport;
+export declare function parseApiClientEnvelopePreview(envelope?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
 export declare function readGeneratedOpenApiDeclaration(): Promise<string>;
 export declare function validateApiClientGeneration(): Promise<
   Readonly<{
@@ -46,12 +50,16 @@ export declare function validateApiClientGeneration(): Promise<
     generatedTypeDeclarationsOnly: true;
     executableClientImplemented: false;
     performsHttpRequests: false;
+    transportPolicySpecGapId: unknown;
   }>
 >;
 declare const defaultExport: Readonly<{
   apiClientGenerationContract: typeof apiClientGenerationContract;
   apiClientSafety: typeof apiClientSafety;
+  apiClientTransportPolicy: typeof apiClientTransportPolicy;
+  buildApiClientRequestDescriptor: typeof buildApiClientRequestDescriptor;
   buildApiClientGenerationReport: typeof buildApiClientGenerationReport;
+  parseApiClientEnvelopePreview: typeof parseApiClientEnvelopePreview;
   readGeneratedOpenApiDeclaration: typeof readGeneratedOpenApiDeclaration;
   validateApiClientGeneration: typeof validateApiClientGeneration;
 }>;

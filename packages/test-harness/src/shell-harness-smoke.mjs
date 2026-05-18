@@ -8,7 +8,32 @@ import {
   validateShellHarnessCoverage
 } from './index.mjs';
 
-const expectedModuleIds = ['M02', 'M07', 'M08', 'M11', 'M13', 'M14', 'M15', 'M16', 'M23'];
+const expectedModuleIds = [
+  'M34',
+  'M00',
+  'M01',
+  'M03',
+  'M04',
+  'M05',
+  'M06',
+  'M07',
+  'M08',
+  'M09',
+  'M10',
+  'M16',
+  'M17',
+  'M18',
+  'M19',
+  'M20',
+  'M11',
+  'M12',
+  'M21',
+  'M13',
+  'M14',
+  'M15',
+  'M02',
+  'M23'
+];
 const forbiddenKeys = new Set([
   'address',
   'dateOfBirth',
@@ -48,6 +73,9 @@ assert.equal(shellHarnessSafety.implementsRuntimeBehavior, false);
 
 assert.deepEqual(shellHarnessModules.map((module) => module.moduleId), expectedModuleIds);
 assert.equal(getShellHarnessModule('M23')?.label, 'Copilot');
+assert.equal(getShellHarnessModule('M04')?.label, 'Work');
+assert.equal(getShellHarnessModule('M34')?.expectedRbacGrantCount, 0);
+assert.equal(getShellHarnessModule('M34')?.expectedTestCount, 0);
 assert.equal(getShellHarnessModule('UNKNOWN'), undefined);
 
 const report = buildShellHarnessReport();
@@ -67,8 +95,8 @@ for (const moduleReport of report.modules) {
   assert(moduleReport.operationCount > 0, `${moduleReport.moduleId} should retain operation traceability`);
   assert(moduleReport.eventCount > 0, `${moduleReport.moduleId} should retain event traceability`);
   assert(moduleReport.databaseObjectCount > 0, `${moduleReport.moduleId} should retain database-object traceability`);
-  assert(moduleReport.rbacGrantCount > 0, `${moduleReport.moduleId} should retain RBAC traceability`);
-  assert(moduleReport.testCount > 0, `${moduleReport.moduleId} should retain test traceability`);
+  assert.equal(moduleReport.rbacGrantCount, moduleReport.expectedRbacGrantCount, `${moduleReport.moduleId} should match source-backed RBAC traceability`);
+  assert.equal(moduleReport.testCount, moduleReport.expectedTestCount, `${moduleReport.moduleId} should match source-backed test traceability`);
   assert.equal(moduleReport.enabledActions.length, 0, `${moduleReport.moduleId} shell actions must stay disabled`);
   assert.equal(moduleReport.enabledRuntimeRoutes.length, 0, `${moduleReport.moduleId} runtime routes must stay disabled`);
   assert.equal(moduleReport.routeContractMismatches.length, 0, `${moduleReport.moduleId} routes must match contracts`);
@@ -82,6 +110,82 @@ const m23Report = report.modules.find((moduleReport) => moduleReport.moduleId ==
 assert(m23Report, 'M23 report should be present');
 assert(m23Report.routes.includes('/app/m23/copilot-panel'));
 assert(m23Report.routes.includes('/app/m23/rag-source-viewer'));
+
+const m34Report = report.modules.find((moduleReport) => moduleReport.moduleId === 'M34');
+assert(m34Report, 'M34 report should be present');
+assert.equal(m34Report.testCount, 0);
+assert(m34Report.routes.includes('/app/m34/developer-portal-home'));
+assert(m34Report.routes.includes('/app/m34/codex-build-harness-dashboard'));
+
+const m00Report = report.modules.find((moduleReport) => moduleReport.moduleId === 'M00');
+assert(m00Report, 'M00 report should be present');
+assert(m00Report.routes.includes('/app/m00/tenant-setup-wizard'));
+assert(m00Report.routes.includes('/app/m00/environment-readiness-board'));
+
+const m01Report = report.modules.find((moduleReport) => moduleReport.moduleId === 'M01');
+assert(m01Report, 'M01 report should be present');
+assert(m01Report.routes.includes('/app/m01/role-builder'));
+assert(m01Report.routes.includes('/app/m01/break-glass-console'));
+
+const m03Report = report.modules.find((moduleReport) => moduleReport.moduleId === 'M03');
+assert(m03Report, 'M03 report should be present');
+assert(m03Report.routes.includes('/app/m03/visit-readiness-graph-canvas'));
+assert(m03Report.routes.includes('/app/m03/cross-module-dependency-view'));
+
+const m04Report = report.modules.find((moduleReport) => moduleReport.moduleId === 'M04');
+assert(m04Report, 'M04 report should be present');
+assert(m04Report.routes.includes('/app/m04/work-queue-board'));
+assert(m04Report.routes.includes('/app/m04/temporal-execution-trace'));
+
+const m05Report = report.modules.find((moduleReport) => moduleReport.moduleId === 'M05');
+assert(m05Report, 'M05 report should be present');
+assert(m05Report.routes.includes('/app/m05/panel-risk-registry'));
+assert(m05Report.routes.includes('/app/m05/value-based-opportunity-explorer'));
+
+const m06Report = report.modules.find((moduleReport) => moduleReport.moduleId === 'M06');
+assert(m06Report, 'M06 report should be present');
+assert(m06Report.routes.includes('/app/m06/smart-schedule-board'));
+assert(m06Report.routes.includes('/app/m06/provider-ma-continuity-map'));
+
+const m09Report = report.modules.find((moduleReport) => moduleReport.moduleId === 'M09');
+assert(m09Report, 'M09 report should be present');
+assert(m09Report.routes.includes('/app/m09/records-retrieval-workbench'));
+assert(m09Report.routes.includes('/app/m09/source-provenance-viewer'));
+
+const m10Report = report.modules.find((moduleReport) => moduleReport.moduleId === 'M10');
+assert(m10Report, 'M10 report should be present');
+assert(m10Report.routes.includes('/app/m10/medication-review-workbench'));
+assert(m10Report.routes.includes('/app/m10/refill-synchronization-panel'));
+
+const m12Report = report.modules.find((moduleReport) => moduleReport.moduleId === 'M12');
+assert(m12Report, 'M12 report should be present');
+assert(m12Report.routes.includes('/app/m12/payer-rules-library'));
+assert(m12Report.routes.includes('/app/m12/denial-prevention-queue'));
+
+const m17Report = report.modules.find((moduleReport) => moduleReport.moduleId === 'M17');
+assert(m17Report, 'M17 report should be present');
+assert(m17Report.routes.includes('/app/m17/np-decision-cockpit'));
+assert(m17Report.routes.includes('/app/m17/supervision-review-queue'));
+
+const m18Report = report.modules.find((moduleReport) => moduleReport.moduleId === 'M18');
+assert(m18Report, 'M18 report should be present');
+assert(m18Report.routes.includes('/app/m18/patient-concierge-inbox'));
+assert(m18Report.routes.includes('/app/m18/patient-financial-message-console'));
+
+const m19Report = report.modules.find((moduleReport) => moduleReport.moduleId === 'M19');
+assert(m19Report, 'M19 report should be present');
+assert(m19Report.routes.includes('/app/m19/flow-command-center'));
+assert(m19Report.routes.includes('/app/m19/autopilot-recommendation-queue'));
+
+const m20Report = report.modules.find((moduleReport) => moduleReport.moduleId === 'M20');
+assert(m20Report, 'M20 report should be present');
+assert(m20Report.routes.includes('/app/m20/asset-command-board'));
+assert(m20Report.routes.includes('/app/m20/inventory-event-timeline'));
+
+const m21Report = report.modules.find((moduleReport) => moduleReport.moduleId === 'M21');
+assert(m21Report, 'M21 report should be present');
+assert(m21Report.routes.includes('/app/m21/claimguard-prebill-board'));
+assert(m21Report.routes.includes('/app/m21/denial-learning-console'));
 
 const m02Report = report.modules.find((moduleReport) => moduleReport.moduleId === 'M02');
 assert(m02Report, 'M02 report should be present');

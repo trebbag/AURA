@@ -614,7 +614,7 @@ Primary personas: NP, MA, front desk, flow captain, clinic manager, medical dire
 - FR-M02-04: Maintain a live clinic digital twin of rooms, waiting areas, clinical pods, procedure spaces, infusion/chair areas, lab areas, clean/dirty status, staff load, patient state, and equipment availability.
 - FR-M02-05: Infer patient-flow milestones such as arrived, waiting, called, roomed, provider-in-room, procedure-in-progress, checkout, discharged, and room-vacated using RTLS plus EHR/PM/task signals.
 - FR-M02-06: Protect staff privacy by supporting aggregate-only analytics, restricted individual lookup, purpose-of-use logging, and configurable staff-location retention windows.
-- FR-M02-07: Publish location.updated, room.occupied, room.vacated, equipment.available, equipment.missing, staff.zone.changed, and rtls.signal.stale events.
+- FR-M02-07: Publish rtls.ping.received, rtls.signal.stale, rtls.signal.restored, location.semantic.updated, staff.zone.changed, room.state.changed, asset.located, asset.state.changed, and dwell.threshold.exceeded events. RTLS events do not declare rooms clean, infection-control ready, clinically complete, or billable.
 - FR-M02-08: Feed Flow Command Center, InfectionShield, AssetOps, Charge Integrity, and Visit Readiness Graph without using RTLS alone to bill, discipline staff, or make clinical decisions.
 - FR-M02-09: Validate RTLS-derived state transitions against EHR/PM/task signals and route low-confidence or contradictory signals to exception queues.
 - FR-M02-10: Provide an RTLS simulation harness for Codex and QA to replay clinic days, late arrivals, respiratory-risk direct rooming, dirty-room block, and equipment search scenarios.
@@ -2667,7 +2667,7 @@ Primary personas: NP, MA, front desk, flow captain, clinic manager, medical dire
 - FR-M14-02: Screen patients pre-arrival and at check-in for respiratory/infectious risk and route direct-rooming, masking, telehealth conversion, or isolation workflows based on policy.
 - FR-M14-03: Prevent room assignment unless the room is vacant, operationally available, infection-control ready, appropriate precaution level, and required equipment/PPE are available.
 - FR-M14-04: Track room and equipment dirty/clean/isolation/terminal-clean states, cleaning owners, disinfectant contact time, completion validation, and release-to-flow status.
-- FR-M14-05: Publish infection.screen.positive, direct.rooming.required, room.cleaning.started, room.cleaning.completed, equipment.cleaning.required, ppe.low, and exposure.investigation.opened events.
+- FR-M14-05: Publish infection.screen.completed, direct.rooming.required, cleaning.task.created, cleaning.task.completed, cleaning.contact_time.completed, room.clean.verified, ppe.stock.low, exposure.window.created, and exposure.investigation.started events. room.clean.verified is required for infection-control room release.
 - FR-M14-06: Integrate RTLS room/equipment state, Rooming, Flow Command Center, AssetOps, patient engagement, staff tasks, and environmental services workflows.
 - FR-M14-07: Expose InfectionShield dashboard with room board, cleaning backlog, direct-rooming candidates, PPE status, equipment status, and exposure reconstruction tools.
 - FR-M14-08: Support five-level enterprise architecture while v1 implements room/equipment cleaning, respiratory screening, direct-rooming, PPE prompts, and infection-control-ready room status.
@@ -2839,7 +2839,7 @@ Primary personas: NP, MA, front desk, flow captain, clinic manager, medical dire
 - FR-M15-02: For each opportunity, determine patient need, payer coverage, initiating visit status, consent, care plan, time/activity tracking, supervision requirements, duplicate-billing restrictions, and staff capacity.
 - FR-M15-03: Generate care-management tasks for RN, MA, CHW, social worker, pharmacy, behavioral-health manager, NP, and billing review.
 - FR-M15-04: Prepare care-plan skeletons, patient goals, barriers, consent language, staff assignments, device readiness, and monthly activity expectations for NP approval.
-- FR-M15-05: Publish caremgmt.opportunity.detected, caremgmt.consent.requested, caremgmt.enrolled, careplan.created, rpm.device.assigned, tcm.workflow.started, and caremgmt.duplicate.risk events.
+- FR-M15-05: Publish careprogram.candidate.created, careprogram.consent.required, careprogram.consent.obtained, careprogram.enrollment.completed, careplan.approved, monthly.period.opened, careactivity.logged, monthly.period.threshold.met, careprogram.billing.ready, tcm.discharge.detected, tcm.contact.attempted, tcm.contact.completed, careprogram.duplicatebilling.review.required, careprogram.state.changed, careprogram.exception.detected, and careprogram.approval.required events. monthly.period.threshold.met is not billing readiness, and careprogram.billing.ready is not final billing or claim submission.
 - FR-M15-06: Integrate with Panel, Access, PreVisit, Records, Medication Sentinel, RevCycle, QualityGuard, Patient Concierge, VirtualCare, and Charge Integrity.
 - FR-M15-07: Expose CareOps Workbench with opportunity list, eligibility evidence, consent status, care-plan readiness, duplicate risk, monthly status, and patient goals.
 - FR-M15-08: Prevent enrollment or billing readiness without clinical appropriateness, patient consent where required, initiating visit where required, and authorized clinician approval.
@@ -4209,7 +4209,7 @@ Primary personas: NP, MA, front desk, flow captain, clinic manager, medical dire
 - FR-M23-04: Use rules engine, predictive ML, LLM/RAG, optimization models, knowledge graph, simulation, and human review as separate components with explicit boundaries.
 - FR-M23-05: Never allow AI to independently diagnose, code, bill, determine medical necessity, deny care, place orders, override infection-control, or issue final financial/legal conclusions.
 - FR-M23-06: Require source links, confidence, model/prompt/tool version, evidence window, uncertainty label, and reviewer action for clinical, financial, infection-control, quality, or patient-facing outputs.
-- FR-M23-07: Publish ai.invocation.started, ai.output.generated, ai.review.required, ai.output.approved, ai.output.rejected, prompt.version.changed, and model.drift.detected events.
+- FR-M23-07: Publish ai.task.requested, ai.invocation.started, ai.context.built, ai.output.generated, ai.review.required, ai.output.approved, ai.output.rejected, ai.action.approval.required, ai.tool.call.requested, ai.tool.call.completed, prompt.version.changed, model.drift.detected, model.evaluation.failed, ai.safety.blocked, and ai.state.changed events. ai.output.generated is draft support only, and AI cannot approve itself, execute governed tools, write back, send patient-facing messages, or finalize clinical/billing/infection-control actions without configured human review.
 - FR-M23-08: Integrate with Azure OpenAI or model-agnostic gateway, vector/search service, knowledge graph, Rules Studio, Govern, audit, and module copilots.
 - FR-M23-09: Expose Copilot sidecar, prompt registry, AI output review queue, tool registry, evaluation dashboard, and safety incident queue.
 - FR-M23-10: Provide retrieval guardrails that restrict sources by tenant, patient, role, purpose, consent, freshness, and approved knowledge library.
@@ -8984,7 +8984,7 @@ Mission: Maintain a live, privacy-preserving operational model of patients, staf
 | Category | Flow/RTLS |
 | Primary personas | Flow Captain, MA, RN, Provider, EVS, Operations Manager, Infection Preventionist |
 | Core objects | RtlsTag, LocationObservation, Zone, Room, Asset, StaffLocationState, PatientLocationState, LocationConfidence, GeofenceRule, DwellTimer |
-| Primary events | rtls.observation.received, patient.entered_zone, patient.exited_zone, room.occupied, asset.located, dwell.threshold_exceeded |
+| Primary events | rtls.ping.received, rtls.signal.stale, rtls.signal.restored, location.semantic.updated, staff.zone.changed, room.state.changed, asset.located, asset.state.changed, dwell.threshold.exceeded |
 
 ### Functional capabilities
 
@@ -9732,7 +9732,7 @@ Mission: Embed infection-prevention controls into pre-arrival screening, room as
 | Category | Infection Control |
 | Primary personas | MA, RN, EVS, Infection Preventionist, Flow Captain, Provider, Manager |
 | Core objects | InfectionScreen, PrecautionStatus, RoomCleaningTask, EquipmentCleaningStatus, PPERequirement, ExposureInvestigation, HandHygieneOpportunity, CleaningProtocol |
-| Primary events | infection_screen.positive, direct_rooming.required, room.cleaning_required, room.released, ppe.required, exposure.investigation_started |
+| Primary events | infection.screen.completed, direct.rooming.required, cleaning.task.created, cleaning.task.completed, cleaning.contact_time.completed, room.clean.verified, ppe.stock.low, exposure.window.created, exposure.investigation.started |
 
 ### Functional capabilities
 
@@ -9795,7 +9795,7 @@ Mission: Identify, prepare, consent, task, track, and govern longitudinal care-m
 | Category | Care Management/Revenue/Outcomes |
 | Primary personas | RN Care Manager, NP, CHW, Behavioral Health Manager, Pharmacist, Revenue Integrity, Patient |
 | Core objects | CareManagementEpisode, CarePlan, ConsentForService, CareManagementActivity, TimeLog, DeviceEnrollment, BehavioralHealthRegistryEntry, SocialNavigationPlan |
-| Primary events | tcm.candidate_detected, care_mgmt.eligible, care_mgmt.consent_needed, care_plan.created, rpm.device_assigned, monthly_service.threshold_met |
+| Primary events | careprogram.candidate.created, careprogram.consent.required, careprogram.consent.obtained, careprogram.enrollment.completed, careplan.approved, monthly.period.opened, careactivity.logged, monthly.period.threshold.met, careprogram.billing.ready, tcm.discharge.detected, tcm.contact.attempted, tcm.contact.completed, careprogram.duplicatebilling.review.required, careprogram.state.changed, careprogram.exception.detected, careprogram.approval.required |
 
 ### Functional capabilities
 
@@ -10121,7 +10121,7 @@ Mission: Ensure rooms, equipment, supplies, devices, and environmental services 
 | Category | Operations/Infection |
 | Primary personas | EVS, MA, Supply Tech, Flow Captain, Infection Preventionist, Manager |
 | Core objects | Room, RoomState, CleaningTask, Asset, AssetState, SupplyItem, InventoryCount, MaintenanceTicket, QuarantineEvent, SetupChecklist |
-| Primary events | room.vacated, cleaning.assigned, contact_time.started, room.clean_released, asset.quarantined, supply.low, maintenance.opened |
+| Primary events | room.state.changed, cleaning.assigned, contact_time.started, room.clean_released, asset.quarantined, supply.low, maintenance.opened |
 
 ### Functional capabilities
 
@@ -10879,8 +10879,8 @@ Codex should implement M02 as a cohesive domain module. The module must expose a
 | Controller/routes | ClinicDigitalTwinAndRTLSController with list, detail, create/update, workflow-action, audit, and dashboard endpoints. |
 | Service layer | ClinicDigitalTwinAndRTLSService enforcing business logic, state transitions, rules evaluation, and cross-module side effects. |
 | Repository/data access | ClinicDigitalTwinAndRTLSRepository with tenant-scoped queries, optimistic locking, history tables where needed, and projection updates. |
-| Event consumers | Consumers for module-relevant events: rtls.observation.received, patient.entered_zone, patient.exited_zone. |
-| Event producers | Emit schema-validated events when core objects change: room.occupied, asset.located, dwell.threshold_exceeded. |
+| Event consumers | Consumers for module-relevant events: rtls.ping.received, location.semantic.updated, location.semantic.updated. |
+| Event producers | Emit schema-ready canonical metadata when core objects change: rtls.ping.received, rtls.signal.stale, rtls.signal.restored, location.semantic.updated, staff.zone.changed, room.state.changed, asset.located, asset.state.changed, dwell.threshold.exceeded. Runtime producers remain unimplemented until a controlled build task. |
 | Rules hooks | Before-create, before-update, before-transition, after-event, SLA-timer, dashboard-projection, and AI-approval hooks. |
 | Audit hooks | Log every create/update/delete, workflow action, PHI view, AI output, integration write-back, and permission override. |
 
@@ -11647,8 +11647,8 @@ Codex should implement M14 as a cohesive domain module. The module must expose a
 | Controller/routes | InfectionShieldOutpatientInfectionControlRoomController with list, detail, create/update, workflow-action, audit, and dashboard endpoints. |
 | Service layer | InfectionShieldOutpatientInfectionControlRoomService enforcing business logic, state transitions, rules evaluation, and cross-module side effects. |
 | Repository/data access | InfectionShieldOutpatientInfectionControlRoomRepository with tenant-scoped queries, optimistic locking, history tables where needed, and projection updates. |
-| Event consumers | Consumers for module-relevant events: infection_screen.positive, direct_rooming.required, room.cleaning_required. |
-| Event producers | Emit schema-validated events when core objects change: room.released, ppe.required, exposure.investigation_started. |
+| Event consumers | Consumers for module-relevant events: infection.screen.completed, direct.rooming.required, cleaning.task.created, cleaning.task.completed, cleaning.contact_time.completed, room.clean.verified, ppe.stock.low, exposure.window.created, exposure.investigation.started. Runtime consumers remain unimplemented until a controlled build task. |
+| Event producers | Emit schema-validated events when core objects change: room.released, ppe.required, exposure.investigation.started. |
 | Rules hooks | Before-create, before-update, before-transition, after-event, SLA-timer, dashboard-projection, and AI-approval hooks. |
 | Audit hooks | Log every create/update/delete, workflow action, PHI view, AI output, integration write-back, and permission override. |
 
@@ -11711,8 +11711,8 @@ Codex should implement M15 as a cohesive domain module. The module must expose a
 | Controller/routes | CareManagementOpportunityEngineTCMController with list, detail, create/update, workflow-action, audit, and dashboard endpoints. |
 | Service layer | CareManagementOpportunityEngineTCMService enforcing business logic, state transitions, rules evaluation, and cross-module side effects. |
 | Repository/data access | CareManagementOpportunityEngineTCMRepository with tenant-scoped queries, optimistic locking, history tables where needed, and projection updates. |
-| Event consumers | Consumers for module-relevant events: tcm.candidate_detected, care_mgmt.eligible, care_mgmt.consent_needed. |
-| Event producers | Emit schema-validated events when core objects change: care_plan.created, rpm.device_assigned, monthly_service.threshold_met. |
+| Event consumers | Consumers for module-relevant events: careprogram.candidate.created, careprogram.consent.required, careprogram.consent.obtained, careprogram.enrollment.completed, careplan.approved, monthly.period.opened, careactivity.logged, monthly.period.threshold.met, careprogram.billing.ready, tcm.discharge.detected, tcm.contact.attempted, tcm.contact.completed, careprogram.duplicatebilling.review.required, careprogram.state.changed, careprogram.exception.detected, careprogram.approval.required. Runtime consumers remain unimplemented until a controlled build task. |
+| Event producers | Emit schema-validated events when core objects change: careplan.approved, careprogram.enrollment.completed, monthly.period.threshold.met. |
 | Rules hooks | Before-create, before-update, before-transition, after-event, SLA-timer, dashboard-projection, and AI-approval hooks. |
 | Audit hooks | Log every create/update/delete, workflow action, PHI view, AI output, integration write-back, and permission override. |
 
@@ -12031,7 +12031,7 @@ Codex should implement M20 as a cohesive domain module. The module must expose a
 | Controller/routes | RoomsEnvironmentalServicesEquipmentSuppliesController with list, detail, create/update, workflow-action, audit, and dashboard endpoints. |
 | Service layer | RoomsEnvironmentalServicesEquipmentSuppliesService enforcing business logic, state transitions, rules evaluation, and cross-module side effects. |
 | Repository/data access | RoomsEnvironmentalServicesEquipmentSuppliesRepository with tenant-scoped queries, optimistic locking, history tables where needed, and projection updates. |
-| Event consumers | Consumers for module-relevant events: room.vacated, cleaning.assigned, contact_time.started. |
+| Event consumers | Consumers for module-relevant events: room.state.changed, cleaning.assigned, contact_time.started. |
 | Event producers | Emit schema-validated events when core objects change: asset.quarantined, supply.low, maintenance.opened. |
 | Rules hooks | Before-create, before-update, before-transition, after-event, SLA-timer, dashboard-projection, and AI-approval hooks. |
 | Audit hooks | Log every create/update/delete, workflow action, PHI view, AI output, integration write-back, and permission override. |
@@ -13030,12 +13030,12 @@ interface AiRecommendation {
 | breakglass.closed | M01 | Emitted by module during state change or detected signal. |
 | consent.updated | M01 | Emitted by module during state change or detected signal. |
 | phi.viewed | M01 | Emitted by module during state change or detected signal. |
-| rtls.observation.received | M02 | Emitted by module during state change or detected signal. |
-| patient.entered_zone | M02 | Emitted by module during state change or detected signal. |
-| patient.exited_zone | M02 | Emitted by module during state change or detected signal. |
-| room.occupied | M02 | Emitted by module during state change or detected signal. |
+| rtls.ping.received | M02 | Emitted by module during state change or detected signal. |
+| location.semantic.updated | M02 | Emitted by module during state change or detected signal. |
+| location.semantic.updated | M02 | Emitted by module during state change or detected signal. |
+| room.state.changed | M02 | Emitted by module during state change or detected signal. |
 | asset.located | M02 | Emitted by module during state change or detected signal. |
-| dwell.threshold_exceeded | M02 | Emitted by module during state change or detected signal. |
+| dwell.threshold.exceeded | M02 | Emitted by module during state change or detected signal. |
 | visit.graph.updated | M03 | Emitted by module during state change or detected signal. |
 | readiness.recalculated | M03 | Emitted by module during state change or detected signal. |
 | source_fact.added | M03 | Emitted by module during state change or detected signal. |
@@ -13102,18 +13102,18 @@ interface AiRecommendation {
 | quality_action.completed | M13 | Emitted by module during state change or detected signal. |
 | measure_status.updated | M13 | Emitted by module during state change or detected signal. |
 | registry_export.generated | M13 | Emitted by module during state change or detected signal. |
-| infection_screen.positive | M14 | Emitted by module during state change or detected signal. |
-| direct_rooming.required | M14 | Emitted by module during state change or detected signal. |
-| room.cleaning_required | M14 | Emitted by module during state change or detected signal. |
+| infection.screen.completed | M14 | Emitted by module during state change or detected signal. |
+| direct.rooming.required | M14 | Emitted by module during state change or detected signal. |
+| cleaning.task.created | M14 | Emitted by module during state change or detected signal. |
 | room.released | M14 | Emitted by module during state change or detected signal. |
 | ppe.required | M14 | Emitted by module during state change or detected signal. |
-| exposure.investigation_started | M14 | Emitted by module during state change or detected signal. |
-| tcm.candidate_detected | M15 | Emitted by module during state change or detected signal. |
-| care_mgmt.eligible | M15 | Emitted by module during state change or detected signal. |
-| care_mgmt.consent_needed | M15 | Emitted by module during state change or detected signal. |
-| care_plan.created | M15 | Emitted by module during state change or detected signal. |
-| rpm.device_assigned | M15 | Emitted by module during state change or detected signal. |
-| monthly_service.threshold_met | M15 | Emitted by module during state change or detected signal. |
+| exposure.investigation.started | M14 | Emitted by module during state change or detected signal. |
+| tcm.discharge.detected | M15 | Emitted by module during state change or detected signal. |
+| careprogram.candidate.created | M15 | Emitted by module during state change or detected signal. |
+| careprogram.consent.required | M15 | Emitted by module during state change or detected signal. |
+| careplan.approved | M15 | Emitted by module during state change or detected signal. |
+| careprogram.enrollment.completed | M15 | Emitted by module during state change or detected signal. |
+| monthly.period.threshold.met | M15 | Emitted by module during state change or detected signal. |
 | rooming.started | M16 | Emitted by module during state change or detected signal. |
 | vitals.recorded | M16 | Emitted by module during state change or detected signal. |
 | red_flag.detected | M16 | Emitted by module during state change or detected signal. |
@@ -13137,7 +13137,7 @@ interface AiRecommendation {
 | recommendation.accepted | M19 | Emitted by module during state change or detected signal. |
 | room_assignment.changed | M19 | Emitted by module during state change or detected signal. |
 | staff_redeployed | M19 | Emitted by module during state change or detected signal. |
-| room.vacated | M20 | Emitted by module during state change or detected signal. |
+| room.state.changed | M20 | Emitted by module during state change or detected signal. |
 | cleaning.assigned | M20 | Emitted by module during state change or detected signal. |
 | contact_time.started | M20 | Emitted by module during state change or detected signal. |
 | room.clean_released | M20 | Emitted by module during state change or detected signal. |
@@ -14601,7 +14601,7 @@ Every permission must be evaluated with tenant, site, pod, care relationship, pu
 ### Events and event handlers
 
 
-### Event: `rtls.observation.received`
+### Event: `rtls.ping.received`
 
 - **Trigger:** emitted when the module reaches the corresponding lifecycle milestone or when an external integration normalizes that state.
 - **Payload minimum:** `tenant_id`, `site_id`, `patient_id` if applicable, `visit_id` if applicable, module object ID, previous status, new status, source refs, actor, occurred_at, and idempotency key.
@@ -14609,7 +14609,7 @@ Every permission must be evaluated with tenant, site, pod, care relationship, pu
 - **Idempotency:** event handler must ignore duplicate `event_id`/`idempotency_key` and avoid duplicate task or fact creation.
 
 
-### Event: `patient.entered_zone`
+### Event: `location.semantic.updated`
 
 - **Trigger:** emitted when the module reaches the corresponding lifecycle milestone or when an external integration normalizes that state.
 - **Payload minimum:** `tenant_id`, `site_id`, `patient_id` if applicable, `visit_id` if applicable, module object ID, previous status, new status, source refs, actor, occurred_at, and idempotency key.
@@ -14617,7 +14617,7 @@ Every permission must be evaluated with tenant, site, pod, care relationship, pu
 - **Idempotency:** event handler must ignore duplicate `event_id`/`idempotency_key` and avoid duplicate task or fact creation.
 
 
-### Event: `patient.exited_zone`
+### Event: `location.semantic.updated`
 
 - **Trigger:** emitted when the module reaches the corresponding lifecycle milestone or when an external integration normalizes that state.
 - **Payload minimum:** `tenant_id`, `site_id`, `patient_id` if applicable, `visit_id` if applicable, module object ID, previous status, new status, source refs, actor, occurred_at, and idempotency key.
@@ -14625,7 +14625,7 @@ Every permission must be evaluated with tenant, site, pod, care relationship, pu
 - **Idempotency:** event handler must ignore duplicate `event_id`/`idempotency_key` and avoid duplicate task or fact creation.
 
 
-### Event: `room.occupied`
+### Event: `room.state.changed`
 
 - **Trigger:** emitted when the module reaches the corresponding lifecycle milestone or when an external integration normalizes that state.
 - **Payload minimum:** `tenant_id`, `site_id`, `patient_id` if applicable, `visit_id` if applicable, module object ID, previous status, new status, source refs, actor, occurred_at, and idempotency key.
@@ -14641,7 +14641,7 @@ Every permission must be evaluated with tenant, site, pod, care relationship, pu
 - **Idempotency:** event handler must ignore duplicate `event_id`/`idempotency_key` and avoid duplicate task or fact creation.
 
 
-### Event: `dwell.threshold_exceeded`
+### Event: `dwell.threshold.exceeded`
 
 - **Trigger:** emitted when the module reaches the corresponding lifecycle milestone or when an external integration normalizes that state.
 - **Payload minimum:** `tenant_id`, `site_id`, `patient_id` if applicable, `visit_id` if applicable, module object ID, previous status, new status, source refs, actor, occurred_at, and idempotency key.
@@ -19616,7 +19616,7 @@ Every permission must be evaluated with tenant, site, pod, care relationship, pu
 ### Events and event handlers
 
 
-### Event: `infection_screen.positive`
+### Event: `infection.screen.completed`
 
 - **Trigger:** emitted when the module reaches the corresponding lifecycle milestone or when an external integration normalizes that state.
 - **Payload minimum:** `tenant_id`, `site_id`, `patient_id` if applicable, `visit_id` if applicable, module object ID, previous status, new status, source refs, actor, occurred_at, and idempotency key.
@@ -19624,7 +19624,7 @@ Every permission must be evaluated with tenant, site, pod, care relationship, pu
 - **Idempotency:** event handler must ignore duplicate `event_id`/`idempotency_key` and avoid duplicate task or fact creation.
 
 
-### Event: `direct_rooming.required`
+### Event: `direct.rooming.required`
 
 - **Trigger:** emitted when the module reaches the corresponding lifecycle milestone or when an external integration normalizes that state.
 - **Payload minimum:** `tenant_id`, `site_id`, `patient_id` if applicable, `visit_id` if applicable, module object ID, previous status, new status, source refs, actor, occurred_at, and idempotency key.
@@ -19632,7 +19632,7 @@ Every permission must be evaluated with tenant, site, pod, care relationship, pu
 - **Idempotency:** event handler must ignore duplicate `event_id`/`idempotency_key` and avoid duplicate task or fact creation.
 
 
-### Event: `room.cleaning_required`
+### Event: `cleaning.task.created`
 
 - **Trigger:** emitted when the module reaches the corresponding lifecycle milestone or when an external integration normalizes that state.
 - **Payload minimum:** `tenant_id`, `site_id`, `patient_id` if applicable, `visit_id` if applicable, module object ID, previous status, new status, source refs, actor, occurred_at, and idempotency key.
@@ -19656,7 +19656,7 @@ Every permission must be evaluated with tenant, site, pod, care relationship, pu
 - **Idempotency:** event handler must ignore duplicate `event_id`/`idempotency_key` and avoid duplicate task or fact creation.
 
 
-### Event: `exposure.investigation_started`
+### Event: `exposure.investigation.started`
 
 - **Trigger:** emitted when the module reaches the corresponding lifecycle milestone or when an external integration normalizes that state.
 - **Payload minimum:** `tenant_id`, `site_id`, `patient_id` if applicable, `visit_id` if applicable, module object ID, previous status, new status, source refs, actor, occurred_at, and idempotency key.
@@ -20036,7 +20036,7 @@ Every permission must be evaluated with tenant, site, pod, care relationship, pu
 ### Events and event handlers
 
 
-### Event: `tcm.candidate_detected`
+### Event: `tcm.discharge.detected`
 
 - **Trigger:** emitted when the module reaches the corresponding lifecycle milestone or when an external integration normalizes that state.
 - **Payload minimum:** `tenant_id`, `site_id`, `patient_id` if applicable, `visit_id` if applicable, module object ID, previous status, new status, source refs, actor, occurred_at, and idempotency key.
@@ -20044,7 +20044,7 @@ Every permission must be evaluated with tenant, site, pod, care relationship, pu
 - **Idempotency:** event handler must ignore duplicate `event_id`/`idempotency_key` and avoid duplicate task or fact creation.
 
 
-### Event: `care_mgmt.eligible`
+### Event: `careprogram.candidate.created`
 
 - **Trigger:** emitted when the module reaches the corresponding lifecycle milestone or when an external integration normalizes that state.
 - **Payload minimum:** `tenant_id`, `site_id`, `patient_id` if applicable, `visit_id` if applicable, module object ID, previous status, new status, source refs, actor, occurred_at, and idempotency key.
@@ -20052,7 +20052,7 @@ Every permission must be evaluated with tenant, site, pod, care relationship, pu
 - **Idempotency:** event handler must ignore duplicate `event_id`/`idempotency_key` and avoid duplicate task or fact creation.
 
 
-### Event: `care_mgmt.consent_needed`
+### Event: `careprogram.consent.required`
 
 - **Trigger:** emitted when the module reaches the corresponding lifecycle milestone or when an external integration normalizes that state.
 - **Payload minimum:** `tenant_id`, `site_id`, `patient_id` if applicable, `visit_id` if applicable, module object ID, previous status, new status, source refs, actor, occurred_at, and idempotency key.
@@ -20060,7 +20060,7 @@ Every permission must be evaluated with tenant, site, pod, care relationship, pu
 - **Idempotency:** event handler must ignore duplicate `event_id`/`idempotency_key` and avoid duplicate task or fact creation.
 
 
-### Event: `care_plan.created`
+### Event: `careplan.approved`
 
 - **Trigger:** emitted when the module reaches the corresponding lifecycle milestone or when an external integration normalizes that state.
 - **Payload minimum:** `tenant_id`, `site_id`, `patient_id` if applicable, `visit_id` if applicable, module object ID, previous status, new status, source refs, actor, occurred_at, and idempotency key.
@@ -20068,7 +20068,7 @@ Every permission must be evaluated with tenant, site, pod, care relationship, pu
 - **Idempotency:** event handler must ignore duplicate `event_id`/`idempotency_key` and avoid duplicate task or fact creation.
 
 
-### Event: `rpm.device_assigned`
+### Event: `careprogram.enrollment.completed`
 
 - **Trigger:** emitted when the module reaches the corresponding lifecycle milestone or when an external integration normalizes that state.
 - **Payload minimum:** `tenant_id`, `site_id`, `patient_id` if applicable, `visit_id` if applicable, module object ID, previous status, new status, source refs, actor, occurred_at, and idempotency key.
@@ -20076,7 +20076,7 @@ Every permission must be evaluated with tenant, site, pod, care relationship, pu
 - **Idempotency:** event handler must ignore duplicate `event_id`/`idempotency_key` and avoid duplicate task or fact creation.
 
 
-### Event: `monthly_service.threshold_met`
+### Event: `monthly.period.threshold.met`
 
 - **Trigger:** emitted when the module reaches the corresponding lifecycle milestone or when an external integration normalizes that state.
 - **Payload minimum:** `tenant_id`, `site_id`, `patient_id` if applicable, `visit_id` if applicable, module object ID, previous status, new status, source refs, actor, occurred_at, and idempotency key.
@@ -22234,7 +22234,7 @@ Every permission must be evaluated with tenant, site, pod, care relationship, pu
 ### Events and event handlers
 
 
-### Event: `room.vacated`
+### Event: `room.state.changed`
 
 - **Trigger:** emitted when the module reaches the corresponding lifecycle milestone or when an external integration normalizes that state.
 - **Payload minimum:** `tenant_id`, `site_id`, `patient_id` if applicable, `visit_id` if applicable, module object ID, previous status, new status, source refs, actor, occurred_at, and idempotency key.
@@ -26867,10 +26867,10 @@ Codex should create a service package under `apps/api/src/modules/clinic-digital
 - **rtls.ping_received:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
 - **entity.entered_zone:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
 - **entity.exited_zone:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
-- **room.occupied:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
-- **room.vacated:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
+- **room.state.changed:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
+- **room.state.changed:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
 - **room.ready_changed:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
-- **equipment.missing:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
+- **asset.state.changed:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
 - **tag.battery_low:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
 - **m02.state_changed:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
 - **m02.exception_detected:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
@@ -28757,13 +28757,13 @@ Codex should create a service package under `apps/api/src/modules/infectionshiel
 
 ### Events and event handlers
 
-- **infection.screen_positive:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
-- **direct_rooming.required:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
-- **room.cleaning_required:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
-- **room.cleaning_completed:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
-- **contact_time.completed:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
-- **ppe.low_stock:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
-- **exposure.investigation_started:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
+- **infection.screen.completed:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
+- **direct.rooming.required:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
+- **cleaning.task.created:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
+- **cleaning.task.completed:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
+- **cleaning.contact_time.completed:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
+- **ppe.stock.low:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
+- **exposure.investigation.started:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
 - **m14.state_changed:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
 - **m14.exception_detected:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
 - **m14.human_approval_required:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
@@ -28917,16 +28917,16 @@ Codex should create a service package under `apps/api/src/modules/care-managemen
 
 ### Events and event handlers
 
-- **cm.candidate_created:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
-- **cm.consent_needed:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
-- **cm.enrolled:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
-- **cm.activity_logged:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
-- **cm.monthly_threshold_met:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
-- **tcm.discharge_detected:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
-- **tcm.contact_completed:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
-- **m15.state_changed:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
-- **m15.exception_detected:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
-- **m15.human_approval_required:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
+- **careprogram.candidate.created:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
+- **careprogram.consent.required:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
+- **careprogram.enrollment.completed:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
+- **careactivity.logged:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
+- **monthly.period.threshold.met:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
+- **tcm.discharge.detected:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
+- **tcm.contact.completed:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
+- **careprogram.state.changed:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
+- **careprogram.exception.detected:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
+- **careprogram.approval.required:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
 
 ### AI, rules, and automation boundaries
 
@@ -30181,16 +30181,16 @@ Codex should create a service package under `apps/api/src/modules/ai-agent-runti
 
 ### Events and event handlers
 
-- **ai.requested:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
-- **ai.context_built:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
-- **ai.output_generated:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
-- **ai.review_required:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
-- **ai.output_approved:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
-- **ai.output_rejected:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
-- **ai.eval_failed:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
-- **m23.state_changed:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
+- **ai.task.requested:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
+- **ai.context.built:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
+- **ai.output.generated:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
+- **ai.review.required:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
+- **ai.output.approved:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
+- **ai.output.rejected:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
+- **model.evaluation.failed:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
+- **ai.state.changed:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
 - **m23.exception_detected:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
-- **m23.human_approval_required:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
+- **ai.action.approval.required:** canonical EventEnvelope with tenant_id, site_id, correlation_id, causation_id, actor, sensitivity, payload_version, payload, and audit reference.
 
 ### AI, rules, and automation boundaries
 
@@ -31352,7 +31352,7 @@ candidate_detected -> coverage_checked -> device_selected -> consent_pending -> 
 ### Events
 
 - rpm.candidate_detected
-- rpm.device_assigned
+- careprogram.enrollment.completed
 - rpm.data_received
 - rpm.alert_triggered
 - rpm.monthly_review_due
@@ -31784,10 +31784,10 @@ References are implementation anchors and should be verified during formal compl
 - rtls.ping_received
 - entity.entered_zone
 - entity.exited_zone
-- room.occupied
-- room.vacated
+- room.state.changed
+- room.state.changed
 - room.ready_changed
-- equipment.missing
+- asset.state.changed
 - tag.battery_low
 - m02.state_changed
 - m02.human_approval_required
@@ -31926,27 +31926,27 @@ References are implementation anchors and should be verified during formal compl
 
 ## M14 events
 
-- infection.screen_positive
-- direct_rooming.required
-- room.cleaning_required
-- room.cleaning_completed
-- contact_time.completed
-- ppe.low_stock
-- exposure.investigation_started
+- infection.screen.completed
+- direct.rooming.required
+- cleaning.task.created
+- cleaning.task.completed
+- cleaning.contact_time.completed
+- ppe.stock.low
+- exposure.investigation.started
 - m14.state_changed
 - m14.human_approval_required
 
 ## M15 events
 
-- cm.candidate_created
-- cm.consent_needed
-- cm.enrolled
-- cm.activity_logged
-- cm.monthly_threshold_met
-- tcm.discharge_detected
-- tcm.contact_completed
-- m15.state_changed
-- m15.human_approval_required
+- careprogram.candidate.created
+- careprogram.consent.required
+- careprogram.enrollment.completed
+- careactivity.logged
+- monthly.period.threshold.met
+- tcm.discharge.detected
+- tcm.contact.completed
+- careprogram.state.changed
+- careprogram.approval.required
 
 ## M16 events
 
@@ -32034,15 +32034,15 @@ References are implementation anchors and should be verified during formal compl
 
 ## M23 events
 
-- ai.requested
-- ai.context_built
-- ai.output_generated
-- ai.review_required
-- ai.output_approved
-- ai.output_rejected
-- ai.eval_failed
-- m23.state_changed
-- m23.human_approval_required
+- ai.task.requested
+- ai.context.built
+- ai.output.generated
+- ai.review.required
+- ai.output.approved
+- ai.output.rejected
+- model.evaluation.failed
+- ai.state.changed
+- ai.action.approval.required
 
 ## M24 events
 

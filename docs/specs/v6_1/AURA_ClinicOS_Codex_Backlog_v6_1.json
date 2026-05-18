@@ -210,7 +210,7 @@
     "stories": [
       "M02-S05: Infer patient-flow milestones such as arrived, waiting, called, roomed, provider-in-room, procedure-in-progress, checkout, discharged, and room-vacated using RTLS plus EHR/PM/task signals.",
       "M02-S06: Protect staff privacy by supporting aggregate-only analytics, restricted individual lookup, purpose-of-use logging, and configurable staff-location retention windows.",
-      "M02-S07: Publish location.updated, room.occupied, room.vacated, equipment.available, equipment.missing, staff.zone.changed, and rtls.signal.stale events.",
+      "M02-S07: Publish rtls.ping.received, rtls.signal.stale, rtls.signal.restored, location.semantic.updated, staff.zone.changed, room.state.changed, asset.located, asset.state.changed, and dwell.threshold.exceeded events. RTLS events do not declare rooms clean, infection-control ready, clinically complete, or billable.",
       "M02-S08: Feed Flow Command Center, InfectionShield, AssetOps, Charge Integrity, and Visit Readiness Graph without using RTLS alone to bill, discipline staff, or make clinical decisions."
     ],
     "acceptance": [
@@ -614,7 +614,7 @@
     "module_name": "Scheduling, Access, Visit-Type Optimization, and Capacity Design",
     "title": "Implement Scheduling, Access, Visit-Type Optimization, and Capacity Design requirements 13-16",
     "stories": [
-      "M06-S13: Provide appointment-level simulation for tomorrow\u2019s schedule and enterprise capacity planning across sites.",
+      "M06-S13: Provide appointment-level simulation for tomorrow’s schedule and enterprise capacity planning across sites.",
       "M06-S14: Support patient self-scheduling only within rules-controlled openings and route ambiguous requests to staff review.",
       "M06-S15: Provide APIs for visit-type classification, slot recommendation, schedule-risk scoring, appointment creation, reschedule, waitlist, and calendar sync.",
       "M06-S16: Test AWV, TCM, chronic, urgent, procedure, telehealth, interpreter, and non-autonomous NP scheduling scenarios with expected readiness outputs."
@@ -707,7 +707,7 @@
     "title": "Implement Pre-Visit OS, Chart Scrub, Readiness Lock, and Huddle Engine requirements 13-16",
     "stories": [
       "M07-S13: Preserve a defect-learning loop when the NP discovers preventable missing records, barriers, quality gaps, revenue risks, infection risks, or patient confusion.",
-      "M07-S14: Support small-clinic role bundling while keeping each workstream\u2019s owner, due date, status, and evidence auditable.",
+      "M07-S14: Support small-clinic role bundling while keeping each workstream’s owner, due date, status, and evidence auditable.",
       "M07-S15: Provide APIs for pre-visit plan creation, chart scrub, readiness lock, huddle generation, handoff draft, staff verification, and defect logging.",
       "M07-S16: Test the full patient journey in the uploaded Pre-Visit Operating System, including the example 72-year-old Medicare Advantage patient with diabetes, CKD, ED follow-up, overdue AWV, and transportation needs."
     ],
@@ -1312,7 +1312,7 @@
     "module_name": "InfectionShield: Infection Control, Room Safety, PPE, Cleaning, and Exposure Tools",
     "title": "Implement InfectionShield: Infection Control, Room Safety, PPE, Cleaning, and Exposure Tools requirements 5-8",
     "stories": [
-      "M14-S05: Publish infection.screen.positive, direct.rooming.required, room.cleaning.started, room.cleaning.completed, equipment.cleaning.required, ppe.low, and exposure.investigation.opened events.",
+      "M14-S05: Publish infection.screen.completed, direct.rooming.required, cleaning.task.created, cleaning.task.completed, cleaning.contact_time.completed, room.clean.verified, ppe.stock.low, exposure.window.created, and exposure.investigation.started events. room.clean.verified is required for infection-control room release.",
       "M14-S06: Integrate RTLS room/equipment state, Rooming, Flow Command Center, AssetOps, patient engagement, staff tasks, and environmental services workflows.",
       "M14-S07: Expose InfectionShield dashboard with room board, cleaning backlog, direct-rooming candidates, PPE status, equipment status, and exposure reconstruction tools.",
       "M14-S08: Support five-level enterprise architecture while v1 implements room/equipment cleaning, respiratory screening, direct-rooming, PPE prompts, and infection-control-ready room status."
@@ -1404,7 +1404,7 @@
     "module_name": "CareOps: TCM, CCM, APCM, PCM, RPM/RTM, BHI/CoCM, CHI/PIN",
     "title": "Implement CareOps: TCM, CCM, APCM, PCM, RPM/RTM, BHI/CoCM, CHI/PIN requirements 5-8",
     "stories": [
-      "M15-S05: Publish caremgmt.opportunity.detected, caremgmt.consent.requested, caremgmt.enrolled, careplan.created, rpm.device.assigned, tcm.workflow.started, and caremgmt.duplicate.risk events.",
+      "M15-S05: Publish careprogram.candidate.created, careprogram.consent.required, careprogram.consent.obtained, careprogram.enrollment.completed, careplan.approved, monthly.period.opened, careactivity.logged, monthly.period.threshold.met, careprogram.billing.ready, tcm.discharge.detected, tcm.contact.attempted, tcm.contact.completed, careprogram.duplicatebilling.review.required, careprogram.state.changed, careprogram.exception.detected, and careprogram.approval.required events. monthly.period.threshold.met is not billing readiness, and careprogram.billing.ready is not final billing or claim submission.",
       "M15-S06: Integrate with Panel, Access, PreVisit, Records, Medication Sentinel, RevCycle, QualityGuard, Patient Concierge, VirtualCare, and Charge Integrity.",
       "M15-S07: Expose CareOps Workbench with opportunity list, eligibility evidence, consent status, care-plan readiness, duplicate risk, monthly status, and patient goals.",
       "M15-S08: Prevent enrollment or billing readiness without clinical appropriateness, patient consent where required, initiating visit where required, and authorized clinician approval."
@@ -2142,7 +2142,7 @@
     "stories": [
       "M23-S05: Never allow AI to independently diagnose, code, bill, determine medical necessity, deny care, place orders, override infection-control, or issue final financial/legal conclusions.",
       "M23-S06: Require source links, confidence, model/prompt/tool version, evidence window, uncertainty label, and reviewer action for clinical, financial, infection-control, quality, or patient-facing outputs.",
-      "M23-S07: Publish ai.invocation.started, ai.output.generated, ai.review.required, ai.output.approved, ai.output.rejected, prompt.version.changed, and model.drift.detected events.",
+      "M23-S07: Publish ai.task.requested, ai.invocation.started, ai.context.built, ai.output.generated, ai.review.required, ai.output.approved, ai.output.rejected, ai.action.approval.required, ai.tool.call.requested, ai.tool.call.completed, prompt.version.changed, model.drift.detected, model.evaluation.failed, ai.safety.blocked, and ai.state.changed events. ai.output.generated is draft support only, and AI cannot approve itself, execute governed tools, write back, send patient-facing messages, or finalize clinical/billing/infection-control actions without configured human review.",
       "M23-S08: Integrate with Azure OpenAI or model-agnostic gateway, vector/search service, knowledge graph, Rules Studio, Govern, audit, and module copilots."
     ],
     "acceptance": [
@@ -2583,7 +2583,7 @@
     "stories": [
       "M28-S01: Provide no-code/low-code configuration for payer rules, quality measures, standing orders, infection policies, workflow SLAs, readiness scoring, stop logic, AI policies, notification templates, and UI behavior.",
       "M28-S02: Version every rule with owner, source, effective date, expiration/review date, test fixtures, approval status, rollback target, and impacted modules.",
-      "M28-S03: Support rule simulation against fixture patients and tomorrow\u2019s schedule before activation.",
+      "M28-S03: Support rule simulation against fixture patients and tomorrow’s schedule before activation.",
       "M28-S04: Require dual approval for high-risk rules affecting payer/billing, medical necessity, standing orders, infection-control room release, AI writeback, patient financial messaging, or clinical escalation."
     ],
     "acceptance": [
@@ -2694,7 +2694,7 @@
     "stories": [
       "M29-S05: Publish defect.logged, rootcause.assigned, improvement.action.created, training.assigned, fix.verified, and excellence.metric.updated events.",
       "M29-S06: Expose Excellence console with defect log, root-cause board, weekly improvement rhythm, training tracker, protocol changes, and outcome verification.",
-      "M29-S07: Integrate with every module\u2019s defect signals, analytics, Rules Studio, training system, audit, and leadership dashboards.",
+      "M29-S07: Integrate with every module’s defect signals, analytics, Rules Studio, training system, audit, and leadership dashboards.",
       "M29-S08: Use AI to cluster defects and draft improvement hypotheses, but require manager/compliance approval for protocol or policy changes."
     ],
     "acceptance": [

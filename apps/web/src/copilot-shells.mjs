@@ -225,7 +225,7 @@ const copilotGuardrails = Object.freeze([
   'Unsupported, stale, missing-source, prompt-injection, hallucinated-source, medication-conflict, or low-confidence conditions must fail safely to no recommendation or draft-only output.',
   'Do not send patient messages, insert text into the EHR/PM, create orders, create charge/coding artifacts, finalize claims, or trigger workflow actions from this shell.',
   'Do not treat generated or synthetic AI metadata as ground truth, clinical evidence, billing evidence, or an approved operational decision.',
-  'M23 event behavior remains disabled while `SPEC_GAP-0037` is open for event-name divergence.'
+  'M23 event behavior remains disabled after `SPEC_GAP-0037` resolution until a controlled build task implements canonical event behavior with explicit tests.'
 ]);
 
 const viewModelFields = Object.freeze([

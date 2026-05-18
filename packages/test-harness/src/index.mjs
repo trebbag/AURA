@@ -4,33 +4,78 @@ import {
   getScreen
 } from '../../contracts/src/index.mjs';
 import {
+  accessRuntimeRoutes,
+  accessShellCatalog,
+  adminStudioRuntimeRoutes,
+  adminStudioShellCatalog,
+  assetOpsRuntimeRoutes,
+  assetOpsShellCatalog,
+  authRuntimeRoutes,
+  authShellCatalog,
   careOpsRuntimeRoutes,
   careOpsShellCatalog,
+  chargeIntegrityRuntimeRoutes,
+  chargeIntegrityShellCatalog,
+  commandCenterRuntimeRoutes,
+  commandCenterShellCatalog,
   copilotRuntimeRoutes,
   copilotShellCatalog,
+  developerPlatformRuntimeRoutes,
+  developerPlatformShellCatalog,
   flowRtlsRuntimeRoutes,
   flowRtlsShellCatalog,
   frontDeskRuntimeRoutes,
   frontDeskShellCatalog,
   infectionShieldRuntimeRoutes,
   infectionShieldShellCatalog,
+  medicationSentinelRuntimeRoutes,
+  medicationSentinelShellCatalog,
+  npCockpitRuntimeRoutes,
+  npCockpitShellCatalog,
+  panelRuntimeRoutes,
+  panelShellCatalog,
+  patientConciergeRuntimeRoutes,
+  patientConciergeShellCatalog,
   preVisitRuntimeRoutes,
   preVisitShellCatalog,
   qualityGuardRuntimeRoutes,
   qualityGuardShellCatalog,
+  readinessGraphRuntimeRoutes,
+  readinessGraphShellCatalog,
+  recordsRuntimeRoutes,
+  recordsShellCatalog,
   revCycleRuntimeRoutes,
   revCycleShellCatalog,
   roomingRuntimeRoutes,
   roomingShellCatalog,
+  trustRuntimeRoutes,
+  trustShellCatalog,
+  validateAccessShellCatalog,
+  validateAdminStudioShellCatalog,
+  validateAssetOpsShellCatalog,
+  validateAuthShellCatalog,
   validateCareOpsShellCatalog,
+  validateChargeIntegrityShellCatalog,
+  validateCommandCenterShellCatalog,
   validateCopilotShellCatalog,
+  validateDeveloperPlatformShellCatalog,
   validateFlowRtlsShellCatalog,
   validateFrontDeskShellCatalog,
   validateInfectionShieldShellCatalog,
+  validateMedicationSentinelShellCatalog,
+  validateNpCockpitShellCatalog,
+  validatePanelShellCatalog,
+  validatePatientConciergeShellCatalog,
   validatePreVisitShellCatalog,
   validateQualityGuardShellCatalog,
+  validateReadinessGraphShellCatalog,
+  validateRecordsShellCatalog,
   validateRevCycleShellCatalog,
-  validateRoomingShellCatalog
+  validateRoomingShellCatalog,
+  validateTrustShellCatalog,
+  validateWorkShellCatalog,
+  workRuntimeRoutes,
+  workShellCatalog
 } from '../../../apps/web/src/index.mjs';
 
 export const shellHarnessSafety = Object.freeze({
@@ -55,11 +100,333 @@ export const shellHarnessSafety = Object.freeze({
 
 const moduleDefinitions = [
   {
+    moduleId: 'M34',
+    label: 'Developer Platform',
+    catalog: developerPlatformShellCatalog,
+    runtimeRoutes: developerPlatformRuntimeRoutes,
+    validate: validateDeveloperPlatformShellCatalog,
+    expectedRbacGrantCount: 0,
+    expectedTestCount: 0,
+    disabledBoundaryFlags: Object.freeze([
+      'createsApiKeys',
+      'storesSecrets',
+      'exposesSecrets',
+      'createsDeveloperSandboxes',
+      'generatesFixturePatients',
+      'replaysEvents',
+      'executesCodexTasks'
+    ])
+  },
+  {
+    moduleId: 'M00',
+    label: 'Admin Studio',
+    catalog: adminStudioShellCatalog,
+    runtimeRoutes: adminStudioRuntimeRoutes,
+    validate: validateAdminStudioShellCatalog,
+    expectedRbacGrantCount: 19,
+    expectedTestCount: 10,
+    disabledBoundaryFlags: Object.freeze([
+      'createsTenants',
+      'createsSites',
+      'createsCarePods',
+      'changesFeatureFlags',
+      'publishesConfigurationProfiles',
+      'approvesPolicyVersions'
+    ])
+  },
+  {
+    moduleId: 'M01',
+    label: 'Trust',
+    catalog: trustShellCatalog,
+    runtimeRoutes: trustRuntimeRoutes,
+    validate: validateTrustShellCatalog,
+    expectedRbacGrantCount: 19,
+    expectedTestCount: 10,
+    disabledBoundaryFlags: Object.freeze([
+      'performsAuthentication',
+      'performsAuthorization',
+      'enforcesRbac',
+      'enforcesAbac',
+      'evaluatesConsent',
+      'opensBreakGlass'
+    ])
+  },
+  {
+    moduleId: 'M03',
+    label: 'Readiness Graph',
+    catalog: readinessGraphShellCatalog,
+    runtimeRoutes: readinessGraphRuntimeRoutes,
+    validate: validateReadinessGraphShellCatalog,
+    expectedRbacGrantCount: 19,
+    expectedTestCount: 10,
+    disabledBoundaryFlags: Object.freeze([
+      'createsVisitGraphs',
+      'mutatesVisitGraphs',
+      'calculatesReadinessScores',
+      'createsBlockingIssues',
+      'addsSourceLinks',
+      'locksReadiness'
+    ])
+  },
+  {
+    moduleId: 'M04',
+    label: 'Work',
+    catalog: workShellCatalog,
+    runtimeRoutes: workRuntimeRoutes,
+    validate: validateWorkShellCatalog,
+    expectedRbacGrantCount: 19,
+    expectedTestCount: 10,
+    disabledBoundaryFlags: Object.freeze([
+      'createsTasks',
+      'assignsTasks',
+      'startsWorkflowRuns',
+      'advancesWorkflowRuns',
+      'emitsEvents',
+      'consumesEvents',
+      'replaysEvents',
+      'persistsAuditLog'
+    ])
+  },
+  {
+    moduleId: 'M05',
+    label: 'Panel',
+    catalog: panelShellCatalog,
+    runtimeRoutes: panelRuntimeRoutes,
+    validate: validatePanelShellCatalog,
+    expectedRbacGrantCount: 19,
+    expectedTestCount: 10,
+    disabledBoundaryFlags: Object.freeze([
+      'performsPanelRiskScoring',
+      'createsOutreachCandidates',
+      'launchesOutreachCampaigns',
+      'segmentsNoShowRisk',
+      'schedulesPatients'
+    ])
+  },
+  {
+    moduleId: 'M06',
+    label: 'Access',
+    catalog: accessShellCatalog,
+    runtimeRoutes: accessRuntimeRoutes,
+    validate: validateAccessShellCatalog,
+    expectedRbacGrantCount: 19,
+    expectedTestCount: 10,
+    disabledBoundaryFlags: Object.freeze([
+      'classifiesVisitTypes',
+      'runsCapacitySimulation',
+      'scoresScheduleRisk',
+      'reservesSlots',
+      'booksAppointments'
+    ])
+  },
+  {
+    moduleId: 'M07',
+    label: 'PreVisit',
+    catalog: preVisitShellCatalog,
+    runtimeRoutes: preVisitRuntimeRoutes,
+    validate: validatePreVisitShellCatalog,
+    expectedRbacGrantCount: 19,
+    expectedTestCount: 10,
+    disabledBoundaryFlags: Object.freeze(['performsWorkflowRouting', 'performsClinicalDecisioning', 'performsSupervisionDecisioning'])
+  },
+  {
+    moduleId: 'M08',
+    label: 'FrontDesk',
+    catalog: frontDeskShellCatalog,
+    runtimeRoutes: frontDeskRuntimeRoutes,
+    validate: validateFrontDeskShellCatalog,
+    expectedRbacGrantCount: 19,
+    expectedTestCount: 10,
+    disabledBoundaryFlags: Object.freeze(['performsIdentityVerification', 'performsEligibilityDecisioning', 'performsFinancialCounseling'])
+  },
+  {
+    moduleId: 'M09',
+    label: 'Records',
+    catalog: recordsShellCatalog,
+    runtimeRoutes: recordsRuntimeRoutes,
+    validate: validateRecordsShellCatalog,
+    expectedRbacGrantCount: 19,
+    expectedTestCount: 10,
+    disabledBoundaryFlags: Object.freeze([
+      'requestsExternalRecords',
+      'ingestsAdtEvents',
+      'summarizesOutsideDocuments',
+      'flagsUrgentResults',
+      'callsHieNetworks'
+    ])
+  },
+  {
+    moduleId: 'M10',
+    label: 'Medication Sentinel',
+    catalog: medicationSentinelShellCatalog,
+    runtimeRoutes: medicationSentinelRuntimeRoutes,
+    validate: validateMedicationSentinelShellCatalog,
+    expectedRbacGrantCount: 19,
+    expectedTestCount: 10,
+    disabledBoundaryFlags: Object.freeze([
+      'performsMedicationReconciliation',
+      'createsMedicationDiscrepancies',
+      'detectsAdherenceRisk',
+      'checksFormularyBarriers',
+      'callsPharmacies'
+    ])
+  },
+  {
+    moduleId: 'M16',
+    label: 'Rooming',
+    catalog: roomingShellCatalog,
+    runtimeRoutes: roomingRuntimeRoutes,
+    validate: validateRoomingShellCatalog,
+    expectedRbacGrantCount: 19,
+    expectedTestCount: 10,
+    disabledBoundaryFlags: Object.freeze(['recordsVitals', 'performsStandingOrders', 'finalizesHandoff'])
+  },
+  {
+    moduleId: 'M17',
+    label: 'NP Cockpit',
+    catalog: npCockpitShellCatalog,
+    runtimeRoutes: npCockpitRuntimeRoutes,
+    validate: validateNpCockpitShellCatalog,
+    expectedRbacGrantCount: 19,
+    expectedTestCount: 10,
+    disabledBoundaryFlags: Object.freeze([
+      'performsNpDecisionSupport',
+      'acknowledgesDecisionPrompts',
+      'completesEncounterSupport',
+      'routesSupervisionReviews',
+      'completesChartReviews'
+    ])
+  },
+  {
+    moduleId: 'M18',
+    label: 'Patient Concierge',
+    catalog: patientConciergeShellCatalog,
+    runtimeRoutes: patientConciergeRuntimeRoutes,
+    validate: validatePatientConciergeShellCatalog,
+    expectedRbacGrantCount: 19,
+    expectedTestCount: 10,
+    disabledBoundaryFlags: Object.freeze([
+      'sendsPatientMessages',
+      'processesPatientReplies',
+      'launchesSmsWebCampaigns',
+      'completesDigitalForms',
+      'sendsFinancialMessages'
+    ])
+  },
+  {
+    moduleId: 'M19',
+    label: 'Command Center',
+    catalog: commandCenterShellCatalog,
+    runtimeRoutes: commandCenterRuntimeRoutes,
+    validate: validateCommandCenterShellCatalog,
+    expectedRbacGrantCount: 19,
+    expectedTestCount: 10,
+    disabledBoundaryFlags: Object.freeze([
+      'predictsDelays',
+      'recommendsOptimization',
+      'approvesInterventions',
+      'changesFlowSequences',
+      'runsAutopilotRecommendations'
+    ])
+  },
+  {
+    moduleId: 'M20',
+    label: 'AssetOps',
+    catalog: assetOpsShellCatalog,
+    runtimeRoutes: assetOpsRuntimeRoutes,
+    validate: validateAssetOpsShellCatalog,
+    expectedRbacGrantCount: 19,
+    expectedTestCount: 10,
+    disabledBoundaryFlags: Object.freeze([
+      'assignsAssets',
+      'updatesParLevels',
+      'routesEvsTurnover',
+      'updatesCleaningStatus',
+      'updatesInventoryLevels'
+    ])
+  },
+  {
+    moduleId: 'M11',
+    label: 'RevCycle',
+    catalog: revCycleShellCatalog,
+    runtimeRoutes: revCycleRuntimeRoutes,
+    validate: validateRevCycleShellCatalog,
+    expectedRbacGrantCount: 19,
+    expectedTestCount: 10,
+    disabledBoundaryFlags: Object.freeze(['performsEligibilityChecks', 'generatesEstimates', 'collectsPayments', 'submitsClaims'])
+  },
+  {
+    moduleId: 'M12',
+    label: 'Auth',
+    catalog: authShellCatalog,
+    runtimeRoutes: authRuntimeRoutes,
+    validate: validateAuthShellCatalog,
+    expectedRbacGrantCount: 19,
+    expectedTestCount: 10,
+    disabledBoundaryFlags: Object.freeze([
+      'evaluatesPayerRules',
+      'submitsAuthorizations',
+      'ingestsPayerDecisions',
+      'routesReferrals',
+      'checksMedicalNecessity',
+      'callsPayerSystems'
+    ])
+  },
+  {
+    moduleId: 'M21',
+    label: 'Charge Integrity',
+    catalog: chargeIntegrityShellCatalog,
+    runtimeRoutes: chargeIntegrityRuntimeRoutes,
+    validate: validateChargeIntegrityShellCatalog,
+    expectedRbacGrantCount: 19,
+    expectedTestCount: 10,
+    disabledBoundaryFlags: Object.freeze([
+      'scoresClaimReadiness',
+      'createsChargeCandidates',
+      'createsDocumentationHolds',
+      'performsCodingReview',
+      'evaluatesRiskAdjustmentEvidence',
+      'submitsClaims'
+    ])
+  },
+  {
+    moduleId: 'M13',
+    label: 'QualityGuard',
+    catalog: qualityGuardShellCatalog,
+    runtimeRoutes: qualityGuardRuntimeRoutes,
+    validate: validateQualityGuardShellCatalog,
+    expectedRbacGrantCount: 19,
+    expectedTestCount: 10,
+    disabledBoundaryFlags: Object.freeze(['performsMeasureEvaluation', 'classifiesCareGaps', 'submitsQualityReports'])
+  },
+  {
+    moduleId: 'M14',
+    label: 'InfectionShield',
+    catalog: infectionShieldShellCatalog,
+    runtimeRoutes: infectionShieldRuntimeRoutes,
+    validate: validateInfectionShieldShellCatalog,
+    expectedRbacGrantCount: 19,
+    expectedTestCount: 10,
+    disabledBoundaryFlags: Object.freeze(['performsInfectionRiskScreening', 'performsDirectRoomingDecisioning', 'releasesRooms'])
+  },
+  {
+    moduleId: 'M15',
+    label: 'CareOps',
+    catalog: careOpsShellCatalog,
+    runtimeRoutes: careOpsRuntimeRoutes,
+    validate: validateCareOpsShellCatalog,
+    expectedRbacGrantCount: 19,
+    expectedTestCount: 10,
+    disabledBoundaryFlags: Object.freeze(['detectsCareManagementEligibility', 'activatesCarePrograms', 'calculatesBillingReadiness'])
+  },
+  {
     moduleId: 'M02',
     label: 'Flow RTLS',
     catalog: flowRtlsShellCatalog,
     runtimeRoutes: flowRtlsRuntimeRoutes,
     validate: validateFlowRtlsShellCatalog,
+    expectedRbacGrantCount: 19,
+    expectedTestCount: 10,
     disabledBoundaryFlags: Object.freeze([
       'performsRtlsIngestion',
       'callsVendorRtlsAdapter',
@@ -70,67 +437,13 @@ const moduleDefinitions = [
     ])
   },
   {
-    moduleId: 'M07',
-    label: 'PreVisit',
-    catalog: preVisitShellCatalog,
-    runtimeRoutes: preVisitRuntimeRoutes,
-    validate: validatePreVisitShellCatalog,
-    disabledBoundaryFlags: Object.freeze(['performsWorkflowRouting', 'performsClinicalDecisioning', 'performsSupervisionDecisioning'])
-  },
-  {
-    moduleId: 'M08',
-    label: 'FrontDesk',
-    catalog: frontDeskShellCatalog,
-    runtimeRoutes: frontDeskRuntimeRoutes,
-    validate: validateFrontDeskShellCatalog,
-    disabledBoundaryFlags: Object.freeze(['performsIdentityVerification', 'performsEligibilityDecisioning', 'performsFinancialCounseling'])
-  },
-  {
-    moduleId: 'M11',
-    label: 'RevCycle',
-    catalog: revCycleShellCatalog,
-    runtimeRoutes: revCycleRuntimeRoutes,
-    validate: validateRevCycleShellCatalog,
-    disabledBoundaryFlags: Object.freeze(['performsEligibilityChecks', 'generatesEstimates', 'collectsPayments', 'submitsClaims'])
-  },
-  {
-    moduleId: 'M13',
-    label: 'QualityGuard',
-    catalog: qualityGuardShellCatalog,
-    runtimeRoutes: qualityGuardRuntimeRoutes,
-    validate: validateQualityGuardShellCatalog,
-    disabledBoundaryFlags: Object.freeze(['performsMeasureEvaluation', 'classifiesCareGaps', 'submitsQualityReports'])
-  },
-  {
-    moduleId: 'M14',
-    label: 'InfectionShield',
-    catalog: infectionShieldShellCatalog,
-    runtimeRoutes: infectionShieldRuntimeRoutes,
-    validate: validateInfectionShieldShellCatalog,
-    disabledBoundaryFlags: Object.freeze(['performsInfectionRiskScreening', 'performsDirectRoomingDecisioning', 'releasesRooms'])
-  },
-  {
-    moduleId: 'M15',
-    label: 'CareOps',
-    catalog: careOpsShellCatalog,
-    runtimeRoutes: careOpsRuntimeRoutes,
-    validate: validateCareOpsShellCatalog,
-    disabledBoundaryFlags: Object.freeze(['detectsCareManagementEligibility', 'activatesCarePrograms', 'calculatesBillingReadiness'])
-  },
-  {
-    moduleId: 'M16',
-    label: 'Rooming',
-    catalog: roomingShellCatalog,
-    runtimeRoutes: roomingRuntimeRoutes,
-    validate: validateRoomingShellCatalog,
-    disabledBoundaryFlags: Object.freeze(['recordsVitals', 'performsStandingOrders', 'finalizesHandoff'])
-  },
-  {
     moduleId: 'M23',
     label: 'Copilot',
     catalog: copilotShellCatalog,
     runtimeRoutes: copilotRuntimeRoutes,
     validate: validateCopilotShellCatalog,
+    expectedRbacGrantCount: 19,
+    expectedTestCount: 10,
     disabledBoundaryFlags: Object.freeze([
       'callsModelGateway',
       'callsAzureOpenAi',
@@ -149,6 +462,8 @@ export const shellHarnessModules = Object.freeze(
       label: definition.label,
       expectedScreenCount: 5,
       expectedRouteCount: 5,
+      expectedRbacGrantCount: definition.expectedRbacGrantCount,
+      expectedTestCount: definition.expectedTestCount,
       disabledBoundaryFlags: definition.disabledBoundaryFlags
     })
   )
@@ -193,7 +508,9 @@ function toModuleReport(definition) {
     eventCount: definition.catalog.events?.length ?? 0,
     databaseObjectCount: definition.catalog.databaseObjects?.length ?? 0,
     rbacGrantCount: definition.catalog.rbacGrants?.length ?? 0,
+    expectedRbacGrantCount: definition.expectedRbacGrantCount,
     testCount: definition.catalog.tests?.length ?? 0,
+    expectedTestCount: definition.expectedTestCount,
     routes: Object.freeze(routes.map((runtimeRoute) => runtimeRoute.route)),
     routeContractMismatches: Object.freeze(routeContractMismatches),
     screenContractMismatches: Object.freeze(screenContractMismatches),

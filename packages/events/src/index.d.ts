@@ -1,0 +1,352 @@
+import type { EventName, ModuleId } from '../../contracts/src/index.d.ts';
+
+export interface EventSchemaSummary {
+  eventName: EventName;
+  moduleId: ModuleId;
+  schemaVersion: string;
+  requiredEnvelopeFields: readonly string[];
+  payloadFields: readonly string[];
+  jsonSchemaRequiredFields: readonly string[];
+  eventTypeConst: EventName;
+  contractStatus: string;
+  producers: readonly string[];
+  consumers: readonly string[];
+}
+
+export interface EventSchemaContract {
+  eventName: EventName;
+  moduleId: ModuleId;
+  schemaVersion: string;
+  jsonSchema: Readonly<Record<string, unknown>>;
+  payloadShape: Readonly<Record<string, unknown>>;
+}
+
+export interface CanonicalEventNameResolution {
+  specGapId: 'SPEC_GAP-0034' | 'SPEC_GAP-0035' | 'SPEC_GAP-0036' | 'SPEC_GAP-0037';
+  moduleId: 'M02' | 'M14' | 'M15' | 'M23';
+  status: 'resolved';
+  recommendedOption: 'option-1';
+  canonicalEventNames: readonly EventName[];
+}
+
+export interface LegacyEventAliasPolicy {
+  decision: 'docs/decisions/2026-05-17-event-name-canonicalization.md';
+  canonicalNamingSource: 'docs/specs/v6_1/AURA_ClinicOS_Event_Catalog_v6_1.json';
+  legacyAliasesDocumentationOnly: true;
+  newRuntimeMayEmitLegacyAliases: false;
+  newRuntimeMayConsumeLegacyAliases: false;
+  dualEmissionAllowed: false;
+  auditLegacyEventTypeMetadataOnly: true;
+  migrationAdapterImplemented: false;
+  eventBehaviorImplemented: false;
+  legacyAliasesByModule: Readonly<Record<'M02' | 'M14' | 'M15' | 'M23', readonly string[]>>;
+}
+
+export interface EventContractReadinessReport {
+  sourceHealth: {
+    generatedSpecGaps: number;
+    productBehaviorImplemented: boolean;
+  };
+  readiness: typeof eventPayloadReadinessContract;
+  boundary: typeof eventPayloadValidationBoundary;
+  canonicalEventNameResolutions: readonly CanonicalEventNameResolution[];
+  eventValidationContract: typeof eventValidationContract;
+  runtimePlanning: typeof eventRuntimePlanningContract;
+  activationPrerequisitePolicy: typeof eventRuntimeActivationPrerequisitePolicy;
+  envelopePreviewContract: Readonly<Record<string, unknown>>;
+  producerConsumerDescriptorHardening: typeof eventProducerConsumerDescriptorHardening;
+  deadLetterReplayPreviewPolicy: Readonly<Record<string, unknown>>;
+  runtimePhases: typeof eventRuntimePhases;
+  sideEffectClasses: typeof eventSideEffectClasses;
+  producerRegistry: typeof eventProducerRegistry;
+  consumerRegistry: typeof eventConsumerRegistry;
+  runtimeOwnership: typeof eventRuntimeOwnership;
+  legacyEventAliasPolicy: LegacyEventAliasPolicy;
+  safety: typeof eventContractSafety;
+}
+
+export type EventRuntimePhaseId =
+  | 'PHASE_1_METADATA_ONLY_RUNTIME_PLANNING'
+  | 'PHASE_2_STORAGE_AUDIT_DEAD_LETTER_POLICY'
+  | 'PHASE_3_EVENT_BUS_MIDDLEWARE_AND_IDEMPOTENCY'
+  | 'PHASE_4_WORKFLOW_ROUTING_AND_REPLAY';
+
+export type EventSideEffectClassId =
+  | 'S0_METADATA_ONLY'
+  | 'S1_VALIDATION_ONLY'
+  | 'S2_EVENT_EMISSION_OR_PUBLICATION'
+  | 'S3_EVENT_CONSUMPTION_OR_ROUTING'
+  | 'S4_EVENT_STORAGE_AUDIT_OR_DEAD_LETTER'
+  | 'S5_REPLAY_INTEGRATION_WORKFLOW_OR_WRITEBACK';
+
+export interface EventRuntimePhase {
+  phaseId: EventRuntimePhaseId;
+  status: 'current' | 'future_requires_spec_gap_decision';
+  allowedSideEffectClasses: readonly EventSideEffectClassId[];
+  productBehaviorImplemented: false;
+  executableRuntimeImplemented: false;
+}
+
+export interface EventSideEffectClass {
+  classId: EventSideEffectClassId;
+  status: 'allowed_current_phase' | 'forbidden_until_future_spec_gap_decision';
+  description: string;
+  allowedInCurrentPhase: boolean;
+  runtimeSideEffects: boolean;
+}
+
+export interface EventRuntimeOwnership {
+  moduleId: 'M04' | 'M25' | 'M26' | 'M34';
+  moduleName: string;
+  futureResponsibility: string;
+  currentPhaseResponsibility: 'static ownership metadata only';
+  forbiddenUntilActivation: readonly string[];
+}
+
+export interface EventProducerMetadata {
+  eventName: EventName;
+  moduleId: ModuleId;
+  schemaVersion: string;
+  futureEventTypes: readonly EventName[];
+  futureProducers: readonly string[];
+  futureHandlingIntent: 'future_producer_metadata_only';
+  activationPrerequisites: readonly string[];
+  forbiddenUntilActivation: readonly string[];
+  currentRuntimePhase: 'PHASE_1_METADATA_ONLY_RUNTIME_PLANNING';
+  sideEffectClass: 'S0_METADATA_ONLY';
+  staticMetadataOnly: true;
+  publishesEvents: false;
+  subscribesToEvents: false;
+  handlesEvents: false;
+  persistsEvents: false;
+  routesEvents: false;
+  replaysEvents: false;
+  createsAuditProjection: false;
+  callsExternalServices: false;
+  productBehaviorImplemented: false;
+}
+
+export interface EventConsumerMetadata {
+  eventName: EventName;
+  moduleId: ModuleId;
+  schemaVersion: string;
+  futureEventTypes: readonly EventName[];
+  futureConsumers: readonly string[];
+  futureHandlingIntent: 'future_consumer_metadata_only';
+  activationPrerequisites: readonly string[];
+  forbiddenUntilActivation: readonly string[];
+  currentRuntimePhase: 'PHASE_1_METADATA_ONLY_RUNTIME_PLANNING';
+  sideEffectClass: 'S0_METADATA_ONLY';
+  staticMetadataOnly: true;
+  publishesEvents: false;
+  subscribesToEvents: false;
+  handlesEvents: false;
+  persistsEvents: false;
+  routesEvents: false;
+  replaysEvents: false;
+  createsAuditProjection: false;
+  callsExternalServices: false;
+  productBehaviorImplemented: false;
+}
+
+export type EventValidationErrorCode =
+  | 'EVENT_ENVELOPE_NOT_OBJECT'
+  | 'UNKNOWN_EVENT_TYPE'
+  | 'LEGACY_ALIAS_NOT_RUNTIME'
+  | 'SCHEMA_VERSION_MISSING'
+  | 'SCHEMA_VERSION_UNSUPPORTED'
+  | 'REQUIRED_FIELD_MISSING'
+  | 'FIELD_TYPE_MISMATCH'
+  | 'EXTRA_FIELD_NOT_ALLOWED';
+
+export interface EventValidationError {
+  code: EventValidationErrorCode;
+  fieldPath: string;
+  expectedTypes?: readonly string[];
+  receivedType?: string;
+  supportedSchemaVersions?: readonly string[];
+  expectedSchemaVersion?: string;
+  moduleId?: ModuleId;
+  canonicalEventNames?: readonly EventName[];
+  guidance?: string;
+}
+
+export interface EventValidationResult {
+  ok: boolean;
+  eventName?: EventName;
+  schemaVersion?: string;
+  supportedSchemaVersions: readonly string[];
+  errorCount: number;
+  errors: readonly EventValidationError[];
+  safety: Readonly<{
+    phiSafe: true;
+    includesRawPayloadValues: false;
+    sideEffectFree: true;
+    throwsByDefault: false;
+    createsAuditRecords: false;
+    createsDeadLetterRecords: false;
+    storesEventEnvelopes: false;
+    createsWorkflowTasks: false;
+    createsReplayFixtures: false;
+    routesDownstream: false;
+    emitsEvents: false;
+    consumesEvents: false;
+    productBehaviorImplemented: false;
+  }>;
+}
+
+export declare const eventContractSafety: Readonly<Record<string, boolean>>;
+export declare const canonicalEventNameResolutions: readonly CanonicalEventNameResolution[];
+export declare const eventRuntimeCurrentPhase: 'PHASE_1_METADATA_ONLY_RUNTIME_PLANNING';
+export declare const eventRuntimeActivationPrerequisitePolicy: Readonly<Record<string, unknown>>;
+export declare const eventRuntimePhases: readonly EventRuntimePhase[];
+export declare const eventSideEffectClasses: readonly EventSideEffectClass[];
+export declare const eventRuntimeOwnership: readonly EventRuntimeOwnership[];
+export declare const eventProducerRegistry: readonly EventProducerMetadata[];
+export declare const eventConsumerRegistry: readonly EventConsumerMetadata[];
+export declare const eventProducerConsumerDescriptorHardening: Readonly<Record<string, unknown>>;
+export declare const eventRuntimePlanningContract: Readonly<{
+  specGapId: 'SPEC_GAP-0041';
+  status: 'resolved';
+  selectedOption: 'option-1';
+  currentPhase: 'PHASE_1_METADATA_ONLY_RUNTIME_PLANNING';
+  allowedSideEffectClasses: readonly ['S0_METADATA_ONLY', 'S1_VALIDATION_ONLY'];
+  validEventsProduceRuntimeSideEffects: false;
+  invalidEventsProduceRuntimeSideEffects: false;
+  invalidEventsGovernedBySpecGap: 'SPEC_GAP-0040';
+  legacyAliasesRejectedAtRuntime: true;
+  executableEventRuntimeRequiresFutureSpecGapDecision: true;
+  futureDecisionMustCover: readonly string[];
+  forbiddenRuntimeExports: readonly [
+    'emitEvent',
+    'publishEvent',
+    'subscribeToEvent',
+    'consumeEvent',
+    'routeEvent',
+    'dispatchEvent',
+    'persistEvent',
+    'createDeadLetter',
+    'createAuditProjection',
+    'replayEvent',
+    'advanceWorkflowFromEvent'
+  ];
+  forbiddenRuntimeBehaviors: readonly string[];
+  runtimePhases: readonly EventRuntimePhase[];
+  sideEffectClasses: readonly EventSideEffectClass[];
+  ownership: readonly EventRuntimeOwnership[];
+  producerRegistryEventCount: number;
+  consumerRegistryEventCount: number;
+  staticMetadataOnly: true;
+  productBehaviorImplemented: false;
+}>;
+export declare const eventValidationContract: Readonly<{
+  specGapId: 'SPEC_GAP-0040';
+  status: 'resolved';
+  implementation: 'side_effect_free_package_helper';
+  helperName: 'validateEventEnvelope';
+  supportedSchemaVersions: readonly string[];
+  errorCodes: readonly EventValidationErrorCode[];
+  outputPhiSafe: true;
+  includesRawPayloadValues: false;
+  throwsByDefault: false;
+  createsAuditRecords: false;
+  createsDeadLetterRecords: false;
+  storesEventEnvelopes: false;
+  createsWorkflowTasks: false;
+  createsReplayFixtures: false;
+  routesDownstream: false;
+  migratesLegacyAliases: false;
+  emitsEvents: false;
+  consumesEvents: false;
+  productBehaviorImplemented: false;
+}>;
+export declare const legacyEventAliasPolicy: LegacyEventAliasPolicy;
+export declare const eventSchemaSummaries: readonly EventSchemaSummary[];
+export declare const eventSchemasByName: Partial<Record<EventName, EventSchemaContract>>;
+export declare const eventPayloadReadinessContract: Readonly<{
+  source: 'docs/specs/v6_1/AURA_ClinicOS_Event_Catalog_v6_1.json';
+  generatedContractEventCount: number;
+  eventCatalogEventCount: number;
+  moduleCount: number;
+  eventsMissingJsonSchema: readonly EventName[];
+  eventsMissingPayloadShape: readonly EventName[];
+  eventsMissingEnvelope: readonly EventName[];
+  eventsMissingEventTypeConst: readonly EventName[];
+  eventsWithMismatchedEventTypeConst: readonly EventName[];
+  openEventNameDivergenceGaps: readonly [];
+  resolvedEventNameDivergenceGaps: readonly ['SPEC_GAP-0034', 'SPEC_GAP-0035', 'SPEC_GAP-0036', 'SPEC_GAP-0037'];
+  payloadSchemasPresent: true;
+  eventNameDivergencesResolved: true;
+  canonicalEventAliasesDocumentationOnly: true;
+  payloadValidationImplemented: true;
+  payloadValidationSideEffectFree: true;
+  validationErrorOutputPhiSafe: true;
+  eventBehaviorImplemented: false;
+  productBehaviorImplemented: false;
+}>;
+export declare const eventPayloadValidationBoundary: Readonly<{
+  status: 'side_effect_free_runtime_validator_only';
+  reason: string;
+  safeFallback: string;
+  openSpecGaps: readonly [];
+  resolvedSpecGaps: readonly ['SPEC_GAP-0034', 'SPEC_GAP-0035', 'SPEC_GAP-0036', 'SPEC_GAP-0037', 'SPEC_GAP-0040'];
+  payloadValidationImplemented: true;
+  payloadValidationSideEffectFree: true;
+  validationErrorOutputPhiSafe: true;
+  throwsByDefault: false;
+  productBehaviorImplemented: false;
+}>;
+export declare function getEventSchema(eventName: EventName | string): EventSchemaContract | undefined;
+export declare function getEventSchemasForModule(moduleId: ModuleId | string): readonly EventSchemaSummary[];
+export declare function buildEventEnvelopePreview(input?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
+export declare function planEventDeadLetterReplayPreview(input?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
+export declare function validateEventEnvelope(envelope: unknown): EventValidationResult;
+export declare function buildEventContractReadinessReport(): EventContractReadinessReport;
+export declare function validateEventContractReadiness(): Readonly<{
+  ok: boolean;
+  generatedSpecGaps: number;
+  eventCatalogEventCount: number;
+  moduleCount: number;
+  openEventNameDivergenceGaps: readonly [];
+  resolvedEventNameDivergenceGaps: readonly ['SPEC_GAP-0034', 'SPEC_GAP-0035', 'SPEC_GAP-0036', 'SPEC_GAP-0037'];
+  payloadSchemasPresent: true;
+  payloadValidationImplemented: true;
+  payloadValidationSideEffectFree: true;
+  validationErrorOutputPhiSafe: true;
+  currentRuntimePhase: 'PHASE_1_METADATA_ONLY_RUNTIME_PLANNING';
+  allowedSideEffectClasses: readonly ['S0_METADATA_ONLY', 'S1_VALIDATION_ONLY'];
+  validEventsProduceRuntimeSideEffects: false;
+  invalidEventsProduceRuntimeSideEffects: false;
+  executableEventRuntimeRequiresFutureSpecGapDecision: true;
+  activationPolicySpecGapId: unknown;
+  eventBehaviorImplemented: false;
+  productBehaviorImplemented: false;
+  boundaryStatus: 'side_effect_free_runtime_validator_only';
+}>;
+declare const defaultExport: Readonly<{
+  buildEventContractReadinessReport: typeof buildEventContractReadinessReport;
+  canonicalEventNameResolutions: typeof canonicalEventNameResolutions;
+  eventContractSafety: typeof eventContractSafety;
+  eventPayloadReadinessContract: typeof eventPayloadReadinessContract;
+  eventPayloadValidationBoundary: typeof eventPayloadValidationBoundary;
+  eventProducerRegistry: typeof eventProducerRegistry;
+  eventProducerConsumerDescriptorHardening: typeof eventProducerConsumerDescriptorHardening;
+  eventRuntimeActivationPrerequisitePolicy: typeof eventRuntimeActivationPrerequisitePolicy;
+  eventRuntimeCurrentPhase: typeof eventRuntimeCurrentPhase;
+  eventRuntimeOwnership: typeof eventRuntimeOwnership;
+  eventRuntimePhases: typeof eventRuntimePhases;
+  eventRuntimePlanningContract: typeof eventRuntimePlanningContract;
+  eventSchemaSummaries: typeof eventSchemaSummaries;
+  eventSchemasByName: typeof eventSchemasByName;
+  eventSideEffectClasses: typeof eventSideEffectClasses;
+  eventConsumerRegistry: typeof eventConsumerRegistry;
+  eventValidationContract: typeof eventValidationContract;
+  getEventSchema: typeof getEventSchema;
+  getEventSchemasForModule: typeof getEventSchemasForModule;
+  buildEventEnvelopePreview: typeof buildEventEnvelopePreview;
+  legacyEventAliasPolicy: typeof legacyEventAliasPolicy;
+  planEventDeadLetterReplayPreview: typeof planEventDeadLetterReplayPreview;
+  validateEventEnvelope: typeof validateEventEnvelope;
+  validateEventContractReadiness: typeof validateEventContractReadiness;
+}>;
+export default defaultExport;

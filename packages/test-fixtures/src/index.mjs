@@ -23,6 +23,50 @@ const fixtureSafety = Object.freeze({
   sendsPatientCommunications: false
 });
 
+export const referenceClinicFixtureFieldAllowlist = Object.freeze({
+  specGapId: 'SPEC_GAP-0069',
+  status: 'resolved',
+  selectedOption: 'option-1',
+  implementation: 'metadata_only_field_allowlist',
+  sourceArtifacts: Object.freeze([
+    'AGENTS.md',
+    'docs/generated/build-ledger.md',
+    'docs/spec-gaps/SPEC_GAP-0069-reference-clinic-fixture-field-allowlist.md'
+  ]),
+  allowedReferenceClinicFields: Object.freeze([
+    'fixtureKey',
+    'label',
+    'moduleIds',
+    'defaultSlotMinutes',
+    'careModel',
+    'personnel role labels',
+    'autonomyStatus',
+    'chartReviewRequired',
+    'sourceTrace',
+    'safety'
+  ]),
+  forbiddenFields: Object.freeze([
+    'address',
+    'dateOfBirth',
+    'dob',
+    'email',
+    'firstName',
+    'lastName',
+    'mrn',
+    'patientName',
+    'phone',
+    'ssn',
+    'externalId',
+    'authorizationNumber',
+    'clinicalText',
+    'billingText'
+  ]),
+  createsPatientFixtures: false,
+  seedsDatabases: false,
+  persistsFixtures: false,
+  productBehaviorImplemented: false
+});
+
 const sourceRefs = Object.freeze({
   governingArtifacts: Object.freeze([
     'AGENTS.md',
@@ -254,12 +298,80 @@ export const syntheticScenarios = Object.freeze(
   )
 );
 
+export const referenceClinicScenarioCatalog = Object.freeze({
+  specGapId: 'SPEC_GAP-0070',
+  status: 'resolved',
+  selectedOption: 'option-1',
+  implementation: 'static_synthetic_scenario_metadata_catalog',
+  sourceArtifacts: Object.freeze([
+    'AGENTS.md',
+    'docs/generated/build-ledger.md',
+    'docs/spec-gaps/SPEC_GAP-0070-reference-clinic-scenario-catalog.md'
+  ]),
+  referenceModel: Object.freeze({
+    nursePractitionerCount: referenceClinic.personnel.nursePractitioners.length,
+    medicalAssistantCount: referenceClinic.personnel.medicalAssistants.length,
+    defaultSlotMinutes: referenceClinic.defaultSlotMinutes,
+    supervisedNpChartReviewQueue: true
+  }),
+  scenarioCount: syntheticScenarios.length,
+  scenarios: Object.freeze(
+    syntheticScenarios.map((scenario) =>
+      Object.freeze({
+        scenarioId: scenario.scenarioId,
+        visitFamily: scenario.visitFamily,
+        owningModuleIds: scenario.owningModuleIds,
+        expectedMetadataAssertions: scenario.expectedMetadataAssertions,
+        fixtureSubjectLabel: 'synthetic_subject_label_only',
+        createsPatientRecord: false,
+        persistsFixture: false,
+        productBehaviorImplemented: false
+      })
+    )
+  ),
+  createsPatientFixtures: false,
+  seedsDatabases: false,
+  persistsFixtures: false,
+  productBehaviorImplemented: false
+});
+
+export const syntheticFixturePrivacyHygieneGate = Object.freeze({
+  specGapId: 'SPEC_GAP-0071',
+  status: 'resolved',
+  selectedOption: 'option-1',
+  implementation: 'deterministic_privacy_hygiene_gate',
+  sourceArtifacts: Object.freeze([
+    'AGENTS.md',
+    'docs/generated/build-ledger.md',
+    'docs/spec-gaps/SPEC_GAP-0071-synthetic-fixture-privacy-hygiene-gate.md'
+  ]),
+  forbiddenFields: referenceClinicFixtureFieldAllowlist.forbiddenFields,
+  forbiddenValueCategories: Object.freeze([
+    'real names',
+    'real identifiers',
+    'PHI-like values',
+    'clinical free text',
+    'billing free text',
+    'secrets',
+    'tokens',
+    'external IDs'
+  ]),
+  generatedSpecGapsRequired: 0,
+  createsPatientFixtures: false,
+  seedsDatabases: false,
+  persistsFixtures: false,
+  productBehaviorImplemented: false
+});
+
 export const syntheticFixtureCatalog = Object.freeze({
   sourceRefs,
   safety: fixtureSafety,
   referenceClinic,
   payerFixtures: syntheticPayerFixtures,
-  scenarios: syntheticScenarios
+  scenarios: syntheticScenarios,
+  fieldAllowlist: referenceClinicFixtureFieldAllowlist,
+  scenarioCatalog: referenceClinicScenarioCatalog,
+  privacyHygieneGate: syntheticFixturePrivacyHygieneGate
 });
 
 export const scenarioById = Object.freeze(
@@ -305,6 +417,35 @@ export function getFixtureSourceHealth() {
     referencedTestCount: testReferences.filter((testRef) =>
       (testRef.fixtures ?? []).some((fixtureKey) => sourceRefs.fixtureKeys.includes(fixtureKey))
     ).length
+  });
+}
+
+export function validateSyntheticFixturePrivacyHygiene() {
+  const forbiddenKeys = new Set(referenceClinicFixtureFieldAllowlist.forbiddenFields);
+  const violations = [];
+
+  function visit(value, path = '$') {
+    if (!value || typeof value !== 'object') return;
+    for (const [key, nestedValue] of Object.entries(value)) {
+      if (forbiddenKeys.has(key)) {
+        violations.push(path === '$' ? key : `${path}.${key}`);
+      }
+      visit(nestedValue, path === '$' ? key : `${path}.${key}`);
+    }
+  }
+
+  visit(referenceClinic);
+  visit(syntheticScenarios);
+  visit(referenceClinicScenarioCatalog);
+
+  return Object.freeze({
+    ok: violations.length === 0 && contracts.sourceHealth.generatedSpecGaps === 0,
+    specGapId: syntheticFixturePrivacyHygieneGate.specGapId,
+    generatedSpecGaps: contracts.sourceHealth.generatedSpecGaps,
+    forbiddenKeyViolations: Object.freeze(violations),
+    createsPatientFixtures: false,
+    persistsFixtures: false,
+    productBehaviorImplemented: false
   });
 }
 

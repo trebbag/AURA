@@ -1,0 +1,973 @@
+import { readFileSync } from 'node:fs';
+
+import { contracts, events as generatedEvents } from '../../contracts/src/index.mjs';
+
+const eventCatalogPath = 'docs/specs/v6_1/AURA_ClinicOS_Event_Catalog_v6_1.json';
+const eventCatalog = JSON.parse(readFileSync(new URL('../../../docs/specs/v6_1/AURA_ClinicOS_Event_Catalog_v6_1.json', import.meta.url), 'utf8'));
+const supportedSchemaVersions = Object.freeze([...new Set(eventCatalog.map((event) => event.schema_version).filter(Boolean))].sort());
+
+function deepFreeze(value) {
+  if (!value || typeof value !== 'object' || Object.isFrozen(value)) {
+    return value;
+  }
+
+  Object.freeze(value);
+
+  for (const child of Object.values(value)) {
+    deepFreeze(child);
+  }
+
+  return value;
+}
+
+function summarizeEvent(event) {
+  return Object.freeze({
+    eventName: event.event_type,
+    moduleId: event.module_code,
+    schemaVersion: event.schema_version,
+    requiredEnvelopeFields: Object.freeze([...(event.envelope_required ?? [])]),
+    payloadFields: Object.freeze(Object.keys(event.payload ?? {}).sort()),
+    jsonSchemaRequiredFields: Object.freeze([...(event.json_schema?.required ?? [])]),
+    eventTypeConst: event.json_schema?.properties?.event_type?.const,
+    contractStatus: event.contract_status,
+    producers: Object.freeze([...(event.producers ?? [])]),
+    consumers: Object.freeze([...(event.consumers ?? [])])
+  });
+}
+
+export const eventContractSafety = Object.freeze({
+  syntheticDataOnly: true,
+  productBehaviorImplemented: false,
+  containsPhi: false,
+  containsSecrets: false,
+  validatesPayloads: true,
+  validationSideEffectFree: true,
+  validationThrowsByDefault: false,
+  hasStaticRuntimePlanningMetadata: true,
+  hasStaticProducerMetadata: true,
+  hasStaticConsumerMetadata: true,
+  currentRuntimePhaseMetadataOnly: true,
+  allowsMetadataOnlySideEffects: true,
+  allowsValidationOnlySideEffects: true,
+  emitsEvents: false,
+  publishesEvents: false,
+  consumesEvents: false,
+  subscribesToEvents: false,
+  routesEvents: false,
+  dispatchesEvents: false,
+  registersProducers: false,
+  registersConsumers: false,
+  persistsEvents: false,
+  createsDeadLetters: false,
+  persistsAuditLog: false,
+  createsAuditProjection: false,
+  replaysEvents: false,
+  buildsEnvelopePreviews: true,
+  plansDeadLetterReplayOnly: true,
+  performsDatabaseAccess: false,
+  performsWorkflowRouting: false,
+  callsExternalSystems: false,
+  performsWriteback: false,
+  performsClinicalDecisioning: false,
+  performsBillingCodingOrClaimActions: false,
+  performsInfectionControlDecisioning: false,
+  performsAiBehavior: false
+});
+
+export const canonicalEventNameResolutions = Object.freeze([
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0034',
+    moduleId: 'M14',
+    status: 'resolved',
+    recommendedOption: 'option-1',
+    canonicalEventNames: Object.freeze(eventCatalog.filter((event) => event.module_code === 'M14').map((event) => event.event_type))
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0035',
+    moduleId: 'M15',
+    status: 'resolved',
+    recommendedOption: 'option-1',
+    canonicalEventNames: Object.freeze(eventCatalog.filter((event) => event.module_code === 'M15').map((event) => event.event_type))
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0036',
+    moduleId: 'M02',
+    status: 'resolved',
+    recommendedOption: 'option-1',
+    canonicalEventNames: Object.freeze(eventCatalog.filter((event) => event.module_code === 'M02').map((event) => event.event_type))
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0037',
+    moduleId: 'M23',
+    status: 'resolved',
+    recommendedOption: 'option-1',
+    canonicalEventNames: Object.freeze(eventCatalog.filter((event) => event.module_code === 'M23').map((event) => event.event_type))
+  })
+]);
+
+export const legacyEventAliasPolicy = Object.freeze({
+  decision: 'docs/decisions/2026-05-17-event-name-canonicalization.md',
+  canonicalNamingSource: eventCatalogPath,
+  legacyAliasesDocumentationOnly: true,
+  newRuntimeMayEmitLegacyAliases: false,
+  newRuntimeMayConsumeLegacyAliases: false,
+  dualEmissionAllowed: false,
+  auditLegacyEventTypeMetadataOnly: true,
+  migrationAdapterImplemented: false,
+  eventBehaviorImplemented: false,
+  legacyAliasesByModule: deepFreeze({
+    M02: [
+      'location.updated',
+      'room.occupied',
+      'room.vacated',
+      'equipment.available',
+      'equipment.missing',
+      'rtls.observation.received',
+      'patient.entered_zone',
+      'patient.exited_zone',
+      'dwell.threshold_exceeded'
+    ],
+    M14: [
+      'infection.screen_positive',
+      'infection_screen.positive',
+      'infection.screen.positive',
+      'direct_rooming.required',
+      'room.cleaning_required',
+      'room.cleaning.started',
+      'room.cleaning.completed',
+      'room.cleaning_completed',
+      'contact_time.completed',
+      'ppe.low_stock',
+      'ppe.low',
+      'exposure.investigation_started',
+      'exposure.investigation.opened'
+    ],
+    M15: [
+      'caremgmt.opportunity.detected',
+      'caremgmt.consent.requested',
+      'caremgmt.enrolled',
+      'careplan.created',
+      'rpm.device.assigned',
+      'rpm.device_assigned',
+      'tcm.workflow.started',
+      'caremgmt.duplicate.risk',
+      'cm.candidate_created',
+      'cm.consent_needed',
+      'cm.enrolled',
+      'cm.activity_logged',
+      'cm.monthly_threshold_met',
+      'tcm.discharge_detected',
+      'tcm.contact_completed',
+      'm15.state_changed',
+      'm15.exception_detected',
+      'm15.human_approval_required'
+    ],
+    M23: [
+      'ai.requested',
+      'ai.context_built',
+      'ai.output_generated',
+      'ai.review_required',
+      'ai.output_approved',
+      'ai.output_rejected',
+      'ai.eval_failed',
+      'm23.state_changed',
+      'm23.human_approval_required'
+    ]
+  })
+});
+
+export const eventSchemaSummaries = Object.freeze(eventCatalog.map(summarizeEvent));
+
+export const eventSchemasByName = Object.freeze(
+  Object.fromEntries(
+    eventCatalog.map((event) => [
+      event.event_type,
+      deepFreeze({
+        eventName: event.event_type,
+        moduleId: event.module_code,
+        schemaVersion: event.schema_version,
+        jsonSchema: structuredClone(event.json_schema),
+        payloadShape: structuredClone(event.payload)
+      })
+    ])
+  )
+);
+
+export const eventPayloadReadinessContract = Object.freeze({
+  source: eventCatalogPath,
+  generatedContractEventCount: generatedEvents.length,
+  eventCatalogEventCount: eventCatalog.length,
+  moduleCount: new Set(eventCatalog.map((event) => event.module_code)).size,
+  eventsMissingJsonSchema: Object.freeze(eventCatalog.filter((event) => !event.json_schema).map((event) => event.event_type)),
+  eventsMissingPayloadShape: Object.freeze(eventCatalog.filter((event) => !event.payload).map((event) => event.event_type)),
+  eventsMissingEnvelope: Object.freeze(eventCatalog.filter((event) => !Array.isArray(event.envelope_required)).map((event) => event.event_type)),
+  eventsMissingEventTypeConst: Object.freeze(
+    eventCatalog.filter((event) => !event.json_schema?.properties?.event_type?.const).map((event) => event.event_type)
+  ),
+  eventsWithMismatchedEventTypeConst: Object.freeze(
+    eventCatalog
+      .filter((event) => event.json_schema?.properties?.event_type?.const !== event.event_type)
+      .map((event) => event.event_type)
+  ),
+  openEventNameDivergenceGaps: Object.freeze([]),
+  resolvedEventNameDivergenceGaps: Object.freeze(canonicalEventNameResolutions.map((gap) => gap.specGapId)),
+  payloadSchemasPresent: true,
+  eventNameDivergencesResolved: true,
+  canonicalEventAliasesDocumentationOnly: true,
+  payloadValidationImplemented: true,
+  payloadValidationSideEffectFree: true,
+  validationErrorOutputPhiSafe: true,
+  eventBehaviorImplemented: false,
+  productBehaviorImplemented: false
+});
+
+export const eventPayloadValidationBoundary = Object.freeze({
+  status: 'side_effect_free_runtime_validator_only',
+  reason:
+    'A side-effect-free runtime event validator is implemented for structural event-envelope and payload-shape checks. It returns PHI-safe validation metadata only and does not throw by default, emit events, consume events, persist audit records, create dead-letter records, store event envelopes, route workflows, replay events, call external systems, or implement product behavior.',
+  safeFallback:
+    'Use validation results only in tests and future design scaffolding; do not connect validation results to producers, consumers, middleware, audit projection, dead-letter routing, replay tooling, workflow routing, external integrations, or product actions.',
+  openSpecGaps: eventPayloadReadinessContract.openEventNameDivergenceGaps,
+  resolvedSpecGaps: Object.freeze([...eventPayloadReadinessContract.resolvedEventNameDivergenceGaps, 'SPEC_GAP-0040']),
+  payloadValidationImplemented: true,
+  payloadValidationSideEffectFree: true,
+  validationErrorOutputPhiSafe: true,
+  throwsByDefault: false,
+  productBehaviorImplemented: false
+});
+
+export const eventValidationContract = Object.freeze({
+  specGapId: 'SPEC_GAP-0040',
+  status: 'resolved',
+  implementation: 'side_effect_free_package_helper',
+  helperName: 'validateEventEnvelope',
+  supportedSchemaVersions,
+  errorCodes: Object.freeze([
+    'EVENT_ENVELOPE_NOT_OBJECT',
+    'UNKNOWN_EVENT_TYPE',
+    'LEGACY_ALIAS_NOT_RUNTIME',
+    'SCHEMA_VERSION_MISSING',
+    'SCHEMA_VERSION_UNSUPPORTED',
+    'REQUIRED_FIELD_MISSING',
+    'FIELD_TYPE_MISMATCH',
+    'EXTRA_FIELD_NOT_ALLOWED'
+  ]),
+  outputPhiSafe: true,
+  includesRawPayloadValues: false,
+  throwsByDefault: false,
+  createsAuditRecords: false,
+  createsDeadLetterRecords: false,
+  storesEventEnvelopes: false,
+  createsWorkflowTasks: false,
+  createsReplayFixtures: false,
+  routesDownstream: false,
+  migratesLegacyAliases: false,
+  emitsEvents: false,
+  consumesEvents: false,
+  productBehaviorImplemented: false
+});
+
+export const eventRuntimeCurrentPhase = 'PHASE_1_METADATA_ONLY_RUNTIME_PLANNING';
+
+export const eventRuntimePhases = deepFreeze([
+  {
+    phaseId: 'PHASE_1_METADATA_ONLY_RUNTIME_PLANNING',
+    status: 'current',
+    allowedSideEffectClasses: ['S0_METADATA_ONLY', 'S1_VALIDATION_ONLY'],
+    productBehaviorImplemented: false,
+    executableRuntimeImplemented: false
+  },
+  {
+    phaseId: 'PHASE_2_STORAGE_AUDIT_DEAD_LETTER_POLICY',
+    status: 'future_requires_spec_gap_decision',
+    allowedSideEffectClasses: [],
+    productBehaviorImplemented: false,
+    executableRuntimeImplemented: false
+  },
+  {
+    phaseId: 'PHASE_3_EVENT_BUS_MIDDLEWARE_AND_IDEMPOTENCY',
+    status: 'future_requires_spec_gap_decision',
+    allowedSideEffectClasses: [],
+    productBehaviorImplemented: false,
+    executableRuntimeImplemented: false
+  },
+  {
+    phaseId: 'PHASE_4_WORKFLOW_ROUTING_AND_REPLAY',
+    status: 'future_requires_spec_gap_decision',
+    allowedSideEffectClasses: [],
+    productBehaviorImplemented: false,
+    executableRuntimeImplemented: false
+  }
+]);
+
+export const eventSideEffectClasses = deepFreeze([
+  {
+    classId: 'S0_METADATA_ONLY',
+    status: 'allowed_current_phase',
+    description: 'Read or expose static source-trace metadata only.',
+    allowedInCurrentPhase: true,
+    runtimeSideEffects: false
+  },
+  {
+    classId: 'S1_VALIDATION_ONLY',
+    status: 'allowed_current_phase',
+    description: 'Return PHI-safe validation metadata only through side-effect-free helpers.',
+    allowedInCurrentPhase: true,
+    runtimeSideEffects: false
+  },
+  {
+    classId: 'S2_EVENT_EMISSION_OR_PUBLICATION',
+    status: 'forbidden_until_future_spec_gap_decision',
+    description: 'Emit, publish, dispatch, or send events.',
+    allowedInCurrentPhase: false,
+    runtimeSideEffects: true
+  },
+  {
+    classId: 'S3_EVENT_CONSUMPTION_OR_ROUTING',
+    status: 'forbidden_until_future_spec_gap_decision',
+    description: 'Subscribe to, consume, route, dispatch, or advance work from events.',
+    allowedInCurrentPhase: false,
+    runtimeSideEffects: true
+  },
+  {
+    classId: 'S4_EVENT_STORAGE_AUDIT_OR_DEAD_LETTER',
+    status: 'forbidden_until_future_spec_gap_decision',
+    description: 'Persist envelopes, create dead-letter records, or create audit projections.',
+    allowedInCurrentPhase: false,
+    runtimeSideEffects: true
+  },
+  {
+    classId: 'S5_REPLAY_INTEGRATION_WORKFLOW_OR_WRITEBACK',
+    status: 'forbidden_until_future_spec_gap_decision',
+    description: 'Replay events, call integrations, advance workflows, send communications, or write back.',
+    allowedInCurrentPhase: false,
+    runtimeSideEffects: true
+  }
+]);
+
+const forbiddenRuntimeExportNames = Object.freeze([
+  'emitEvent',
+  'publishEvent',
+  'subscribeToEvent',
+  'consumeEvent',
+  'routeEvent',
+  'dispatchEvent',
+  'persistEvent',
+  'createDeadLetter',
+  'createAuditProjection',
+  'replayEvent',
+  'advanceWorkflowFromEvent'
+]);
+
+const forbiddenUntilActivationBehaviors = Object.freeze([
+  'emit events',
+  'publish events',
+  'subscribe to events',
+  'consume events',
+  'route events',
+  'dispatch events',
+  'persist event envelopes',
+  'create dead-letter records',
+  'create audit projections',
+  'replay events',
+  'advance workflows from events',
+  'send patient communications',
+  'write back to EHR or PM systems',
+  'update RTLS state',
+  'perform infection-control actions',
+  'perform care-management actions',
+  'calculate billing readiness',
+  'execute AI tools',
+  'call external services'
+]);
+
+const activationPrerequisites = Object.freeze([
+  'future SPEC_GAP decision after storage rules are approved',
+  'future SPEC_GAP decision after audit rules are approved',
+  'future SPEC_GAP decision after dead-letter rules are approved',
+  'future SPEC_GAP decision after replay rules are approved',
+  'future SPEC_GAP decision after idempotency rules are approved',
+  'future SPEC_GAP decision after healthcare safety tests are approved'
+]);
+
+export const eventRuntimeOwnership = deepFreeze([
+  {
+    moduleId: 'M04',
+    moduleName: 'AURA Work: Event Fabric, Workflow Engine, Task Orchestration, and Work Queues',
+    futureResponsibility: 'Workflow routing in a future phase.',
+    currentPhaseResponsibility: 'static ownership metadata only',
+    forbiddenUntilActivation: ['workflow routing', 'task creation', 'queue routing', 'event-driven state transitions']
+  },
+  {
+    moduleId: 'M25',
+    moduleName: 'AURA Integrate: FHIR/SMART, HL7 v2, X12, Payer APIs, RTLS, Messaging, Devices, and Registries',
+    futureResponsibility: 'Event-bus and integration middleware in a future phase.',
+    currentPhaseResponsibility: 'static ownership metadata only',
+    forbiddenUntilActivation: ['event-bus middleware', 'integration calls', 'external transport', 'producer or consumer wiring']
+  },
+  {
+    moduleId: 'M26',
+    moduleName: 'AURA Data: Data Platform, Knowledge Graph, Warehouse, Search, and Retention',
+    futureResponsibility: 'Event-envelope, dead-letter, and audit storage in a future phase.',
+    currentPhaseResponsibility: 'static ownership metadata only',
+    forbiddenUntilActivation: ['event-envelope storage', 'dead-letter persistence', 'audit projection persistence', 'database writes']
+  },
+  {
+    moduleId: 'M34',
+    moduleName: 'AURA Developer Platform, SDK, Internal Tools, and Codex Build Harness',
+    futureResponsibility: 'Replay and developer tooling in a future phase.',
+    currentPhaseResponsibility: 'static ownership metadata only',
+    forbiddenUntilActivation: ['replay execution', 'developer replay tooling', 'fixture generation from events', 'event migration tooling']
+  }
+]);
+
+function runtimeMetadataForEvent(event) {
+  return Object.freeze({
+    eventName: event.event_type,
+    moduleId: event.module_code,
+    schemaVersion: event.schema_version,
+    futureEventTypes: Object.freeze([event.event_type]),
+    activationPrerequisites,
+    forbiddenUntilActivation: forbiddenUntilActivationBehaviors,
+    currentRuntimePhase: eventRuntimeCurrentPhase,
+    sideEffectClass: 'S0_METADATA_ONLY',
+    staticMetadataOnly: true,
+    publishesEvents: false,
+    subscribesToEvents: false,
+    handlesEvents: false,
+    persistsEvents: false,
+    routesEvents: false,
+    replaysEvents: false,
+    createsAuditProjection: false,
+    callsExternalServices: false,
+    productBehaviorImplemented: false
+  });
+}
+
+export const eventProducerRegistry = Object.freeze(
+  eventCatalog.map((event) =>
+    Object.freeze({
+      ...runtimeMetadataForEvent(event),
+      futureProducers: Object.freeze([...(event.producers ?? [])]),
+      futureHandlingIntent: 'future_producer_metadata_only'
+    })
+  )
+);
+
+export const eventConsumerRegistry = Object.freeze(
+  eventCatalog.map((event) =>
+    Object.freeze({
+      ...runtimeMetadataForEvent(event),
+      futureConsumers: Object.freeze([...(event.consumers ?? [])]),
+      futureHandlingIntent: 'future_consumer_metadata_only'
+    })
+  )
+);
+
+export const eventRuntimePlanningContract = deepFreeze({
+  specGapId: 'SPEC_GAP-0041',
+  status: 'resolved',
+  selectedOption: 'option-1',
+  currentPhase: eventRuntimeCurrentPhase,
+  allowedSideEffectClasses: ['S0_METADATA_ONLY', 'S1_VALIDATION_ONLY'],
+  validEventsProduceRuntimeSideEffects: false,
+  invalidEventsProduceRuntimeSideEffects: false,
+  invalidEventsGovernedBySpecGap: 'SPEC_GAP-0040',
+  legacyAliasesRejectedAtRuntime: true,
+  executableEventRuntimeRequiresFutureSpecGapDecision: true,
+  futureDecisionMustCover: [
+    'storage rules',
+    'audit rules',
+    'dead-letter rules',
+    'replay rules',
+    'idempotency rules',
+    'safety rules'
+  ],
+  forbiddenRuntimeExports: forbiddenRuntimeExportNames,
+  forbiddenRuntimeBehaviors: forbiddenUntilActivationBehaviors,
+  runtimePhases: eventRuntimePhases,
+  sideEffectClasses: eventSideEffectClasses,
+  ownership: eventRuntimeOwnership,
+  producerRegistryEventCount: eventCatalog.length,
+  consumerRegistryEventCount: eventCatalog.length,
+  staticMetadataOnly: true,
+  productBehaviorImplemented: false
+});
+
+export const eventRuntimeActivationPrerequisitePolicy = deepFreeze({
+  specGapId: 'SPEC_GAP-0065',
+  status: 'resolved',
+  selectedOption: 'option-1',
+  implementation: 'metadata_only_activation_prerequisite_policy',
+  sourceArtifacts: [
+    'AGENTS.md',
+    'docs/generated/build-ledger.md',
+    'docs/spec-gaps/SPEC_GAP-0041-event-runtime-side-effect-policy.md',
+    'docs/spec-gaps/SPEC_GAP-0065-event-runtime-activation-prerequisite-policy.md'
+  ],
+  governingModules: ['M04', 'M25', 'M26', 'M34'],
+  requiredBeforeExecutableRuntime: [
+    'event envelope storage decision',
+    'audit persistence decision',
+    'dead-letter storage decision',
+    'replay safety decision',
+    'idempotency decision',
+    'healthcare safety test decision',
+    'human review checkpoint'
+  ],
+  metadataOnly: true,
+  startsEventBus: false,
+  registersProducers: false,
+  registersConsumers: false,
+  persistsEventEnvelopes: false,
+  createsDeadLetters: false,
+  replaysEvents: false,
+  productBehaviorImplemented: false
+});
+
+export function buildEventEnvelopePreview(input = {}) {
+  const eventName = typeof input.eventName === 'string' ? input.eventName : undefined;
+  const schema = eventName ? eventSchemasByName[eventName] : undefined;
+  const schemaVersion = schema ? schema.schemaVersion : typeof input.schemaVersion === 'string' ? 'unknown_schema_version' : 'missing_schema_version';
+  const requiredEnvelopeFields = schema?.jsonSchema?.required ?? schema?.jsonSchema?.properties ? Object.keys(schema.jsonSchema.properties ?? {}) : [];
+  const missingFieldLabels = schema
+    ? [...(schema.jsonSchema?.required ?? [])].filter((field) => !(field in input))
+    : ['event_type', 'schema_version'];
+
+  return deepFreeze({
+    specGapId: 'SPEC_GAP-0066',
+    helperName: 'buildEventEnvelopePreview',
+    ok: Boolean(schema) && missingFieldLabels.length === 0,
+    sideEffectFree: true,
+    metadataOnlyOutput: true,
+    phiSafe: true,
+    eventName: schema?.eventName ?? (eventName ? 'unknown_event' : 'missing_event_name'),
+    moduleId: schema?.moduleId ?? 'unknown_module',
+    schemaVersion,
+    requiredEnvelopeFields,
+    missingFieldLabels,
+    payloadPolicy: 'payload values are not generated, persisted, emitted, routed, or echoed',
+    emitsEvents: false,
+    persistsEventEnvelopes: false,
+    createsDeadLetters: false,
+    routesEvents: false,
+    productBehaviorImplemented: false
+  });
+}
+
+export const eventProducerConsumerDescriptorHardening = deepFreeze({
+  specGapId: 'SPEC_GAP-0067',
+  status: 'resolved',
+  selectedOption: 'option-1',
+  implementation: 'static_descriptor_registry_hardening',
+  sourceArtifacts: [
+    'docs/specs/v6_1/AURA_ClinicOS_Event_Catalog_v6_1.json',
+    'docs/spec-gaps/SPEC_GAP-0067-event-producer-consumer-descriptor-hardening.md'
+  ],
+  producerDescriptorCount: eventProducerRegistry.length,
+  consumerDescriptorCount: eventConsumerRegistry.length,
+  requiredDescriptorFlags: [
+    'activationPrerequisites',
+    'forbiddenUntilActivation',
+    'staticMetadataOnly',
+    'publishesEvents:false',
+    'subscribesToEvents:false',
+    'handlesEvents:false'
+  ],
+  metadataOnly: true,
+  publishesEvents: false,
+  subscribesToEvents: false,
+  handlesEvents: false,
+  productBehaviorImplemented: false
+});
+
+export function planEventDeadLetterReplayPreview(input = {}) {
+  const eventName = typeof input.eventName === 'string' ? input.eventName : undefined;
+  const schema = eventName ? eventSchemasByName[eventName] : undefined;
+  const validationFailureCategory =
+    typeof input.validationFailureCategory === 'string' ? 'validation_failure_category_present' : 'missing_validation_failure_category';
+
+  return deepFreeze({
+    specGapId: 'SPEC_GAP-0068',
+    helperName: 'planEventDeadLetterReplayPreview',
+    sideEffectFree: true,
+    metadataOnlyOutput: true,
+    phiSafe: true,
+    eventName: schema?.eventName ?? (eventName ? 'unknown_event' : 'missing_event_name'),
+    moduleId: schema?.moduleId ?? 'unknown_module',
+    replayIntentLabel: typeof input.replayIntentLabel === 'string' ? 'replay_intent_label_present' : 'missing_replay_intent_label',
+    replaySourceLabel: typeof input.replaySourceLabel === 'string' ? 'replay_source_label_present' : 'missing_replay_source_label',
+    deadLetterReasonLabel:
+      typeof input.deadLetterReasonLabel === 'string' ? 'dead_letter_reason_label_present' : 'missing_dead_letter_reason_label',
+    validationFailureCategory,
+    operatorReviewRequired: true,
+    createsDeadLetterRecords: false,
+    createsReplayJobs: false,
+    replaysEvents: false,
+    storesEventEnvelopes: false,
+    productBehaviorImplemented: false
+  });
+}
+
+const legacyAliasIndex = new Map(
+  Object.entries(legacyEventAliasPolicy.legacyAliasesByModule).flatMap(([moduleId, aliases]) =>
+    aliases.map((eventName) => [eventName, moduleId])
+  )
+);
+
+function jsonType(value) {
+  if (value === null) return 'null';
+  if (Array.isArray(value)) return 'array';
+  return typeof value;
+}
+
+function schemaExpectedTypes(schema) {
+  const type = schema?.type;
+  if (Array.isArray(type)) return type.map(String);
+  if (typeof type === 'string') return [type];
+  return [];
+}
+
+function payloadDescriptorExpectedTypes(descriptor) {
+  const text = String(descriptor ?? '').toLowerCase();
+  if (text.includes('array')) return ['array'];
+  if (text.includes('object')) return ['object'];
+  if (text.includes('boolean')) return ['boolean'];
+  if (text.includes('number') || text.includes('integer')) return ['number'];
+  if (text.includes('uuid') || text.includes('string')) return ['string'];
+  return [];
+}
+
+function isPayloadFieldOptional(descriptor) {
+  return String(descriptor ?? '').toLowerCase().includes('optional');
+}
+
+function allowsExtraEnvelopeFields(event) {
+  return event.json_schema?.additionalProperties === true;
+}
+
+function allowsExtraPayloadFields(event) {
+  return event.json_schema?.properties?.payload?.additionalProperties === true;
+}
+
+function makeValidationError(code, fieldPath, details = {}) {
+  return Object.freeze({
+    code,
+    fieldPath,
+    ...details
+  });
+}
+
+function validationResult({ eventName, schemaVersion, errors }) {
+  return deepFreeze({
+    ok: errors.length === 0,
+    eventName,
+    schemaVersion,
+    supportedSchemaVersions,
+    errorCount: errors.length,
+    errors,
+    safety: {
+      phiSafe: true,
+      includesRawPayloadValues: false,
+      sideEffectFree: true,
+      throwsByDefault: false,
+      createsAuditRecords: false,
+      createsDeadLetterRecords: false,
+      storesEventEnvelopes: false,
+      createsWorkflowTasks: false,
+      createsReplayFixtures: false,
+      routesDownstream: false,
+      emitsEvents: false,
+      consumesEvents: false,
+      productBehaviorImplemented: false
+    }
+  });
+}
+
+function validateType(errors, fieldPath, value, expectedTypes) {
+  if (!expectedTypes.length) return;
+  const receivedType = jsonType(value);
+  if (!expectedTypes.includes(receivedType)) {
+    errors.push(
+      makeValidationError('FIELD_TYPE_MISMATCH', fieldPath, {
+        expectedTypes: Object.freeze([...expectedTypes]),
+        receivedType
+      })
+    );
+  }
+}
+
+export function validateEventEnvelope(envelope) {
+  const errors = [];
+
+  if (!envelope || typeof envelope !== 'object' || Array.isArray(envelope)) {
+    return validationResult({
+      eventName: undefined,
+      schemaVersion: undefined,
+      errors: [
+        makeValidationError('EVENT_ENVELOPE_NOT_OBJECT', '$', {
+          expectedTypes: Object.freeze(['object']),
+          receivedType: jsonType(envelope)
+        })
+      ]
+    });
+  }
+
+  const eventName = envelope.event_type;
+  const schemaVersion = envelope.schema_version;
+  const legacyModuleId = legacyAliasIndex.get(eventName);
+  const event = eventSchemasByName[eventName];
+
+  if (legacyModuleId) {
+    return validationResult({
+      eventName: undefined,
+      schemaVersion,
+      errors: [
+        makeValidationError('LEGACY_ALIAS_NOT_RUNTIME', '$.event_type', {
+          moduleId: legacyModuleId,
+          canonicalEventNames: Object.freeze([...(legacyEventAliasPolicy.legacyAliasesByModule[legacyModuleId] ? canonicalEventNameResolutions.find((gap) => gap.moduleId === legacyModuleId)?.canonicalEventNames ?? [] : [])]),
+          guidance: 'Use a canonical event name from the generated event catalog. Legacy aliases are documentation-only until a future migration adapter is explicitly specified.'
+        })
+      ]
+    });
+  }
+
+  if (!event) {
+    return validationResult({
+      eventName: undefined,
+      schemaVersion,
+      errors: [
+        makeValidationError('UNKNOWN_EVENT_TYPE', '$.event_type', {
+          guidance: 'Use a canonical event name from the generated event catalog.'
+        })
+      ]
+    });
+  }
+
+  if (schemaVersion === undefined) {
+    errors.push(
+      makeValidationError('SCHEMA_VERSION_MISSING', '$.schema_version', {
+        supportedSchemaVersions
+      })
+    );
+  } else if (schemaVersion !== event.schemaVersion) {
+    errors.push(
+      makeValidationError('SCHEMA_VERSION_UNSUPPORTED', '$.schema_version', {
+        supportedSchemaVersions,
+        expectedSchemaVersion: event.schemaVersion,
+        receivedType: jsonType(schemaVersion)
+      })
+    );
+  }
+
+  const catalogEvent = eventCatalog.find((row) => row.event_type === eventName);
+  const schemaProperties = catalogEvent?.json_schema?.properties ?? {};
+  const allowedEnvelopeFields = new Set([...Object.keys(schemaProperties), ...(catalogEvent?.envelope_required ?? [])]);
+
+  for (const fieldName of catalogEvent?.envelope_required ?? []) {
+    if (!(fieldName in envelope)) {
+      errors.push(makeValidationError('REQUIRED_FIELD_MISSING', `$.${fieldName}`));
+    }
+  }
+
+  for (const [fieldName, fieldValue] of Object.entries(envelope)) {
+    if (!allowedEnvelopeFields.has(fieldName) && !allowsExtraEnvelopeFields(catalogEvent)) {
+      errors.push(makeValidationError('EXTRA_FIELD_NOT_ALLOWED', `$.${fieldName}`));
+      continue;
+    }
+
+    validateType(errors, `$.${fieldName}`, fieldValue, schemaExpectedTypes(schemaProperties[fieldName]));
+  }
+
+  if (envelope.event_type !== eventName) {
+    errors.push(
+      makeValidationError('FIELD_TYPE_MISMATCH', '$.event_type', {
+        expectedTypes: Object.freeze(['string']),
+        receivedType: jsonType(envelope.event_type)
+      })
+    );
+  }
+
+  const payload = envelope.payload;
+  if (payload && typeof payload === 'object' && !Array.isArray(payload)) {
+    const payloadShape = catalogEvent?.payload ?? {};
+
+    for (const [fieldName, descriptor] of Object.entries(payloadShape)) {
+      if (!isPayloadFieldOptional(descriptor) && !(fieldName in payload)) {
+        errors.push(makeValidationError('REQUIRED_FIELD_MISSING', `$.payload.${fieldName}`));
+      }
+    }
+
+    for (const [fieldName, fieldValue] of Object.entries(payload)) {
+      const descriptor = payloadShape[fieldName];
+      if (descriptor === undefined && !allowsExtraPayloadFields(catalogEvent)) {
+        errors.push(makeValidationError('EXTRA_FIELD_NOT_ALLOWED', `$.payload.${fieldName}`));
+        continue;
+      }
+
+      validateType(errors, `$.payload.${fieldName}`, fieldValue, payloadDescriptorExpectedTypes(descriptor));
+    }
+  }
+
+  return validationResult({
+    eventName,
+    schemaVersion,
+    errors
+  });
+}
+
+export function getEventSchema(eventName) {
+  return eventSchemasByName[eventName];
+}
+
+export function getEventSchemasForModule(moduleId) {
+  return Object.freeze(eventSchemaSummaries.filter((event) => event.moduleId === moduleId));
+}
+
+export function buildEventContractReadinessReport() {
+  return Object.freeze({
+    sourceHealth: Object.freeze({
+      generatedSpecGaps: contracts.sourceHealth.generatedSpecGaps,
+      productBehaviorImplemented: contracts.safety.productBehaviorImplemented
+    }),
+    readiness: eventPayloadReadinessContract,
+    boundary: eventPayloadValidationBoundary,
+    canonicalEventNameResolutions,
+    eventValidationContract,
+    runtimePlanning: eventRuntimePlanningContract,
+    activationPrerequisitePolicy: eventRuntimeActivationPrerequisitePolicy,
+    envelopePreviewContract: Object.freeze({
+      specGapId: 'SPEC_GAP-0066',
+      helperName: 'buildEventEnvelopePreview',
+      sideEffectFree: true,
+      productBehaviorImplemented: false
+    }),
+    producerConsumerDescriptorHardening: eventProducerConsumerDescriptorHardening,
+    deadLetterReplayPreviewPolicy: Object.freeze({
+      specGapId: 'SPEC_GAP-0068',
+      helperName: 'planEventDeadLetterReplayPreview',
+      sideEffectFree: true,
+      productBehaviorImplemented: false
+    }),
+    runtimePhases: eventRuntimePhases,
+    sideEffectClasses: eventSideEffectClasses,
+    producerRegistry: eventProducerRegistry,
+    consumerRegistry: eventConsumerRegistry,
+    runtimeOwnership: eventRuntimeOwnership,
+    legacyEventAliasPolicy,
+    safety: eventContractSafety
+  });
+}
+
+export function validateEventContractReadiness() {
+  const report = buildEventContractReadinessReport();
+
+  return Object.freeze({
+    ok:
+      report.sourceHealth.generatedSpecGaps === 0 &&
+      report.sourceHealth.productBehaviorImplemented === false &&
+      report.readiness.generatedContractEventCount === 211 &&
+      report.readiness.eventCatalogEventCount === 211 &&
+      report.readiness.moduleCount === 36 &&
+      report.readiness.eventsMissingJsonSchema.length === 0 &&
+      report.readiness.eventsMissingPayloadShape.length === 0 &&
+      report.readiness.eventsMissingEnvelope.length === 0 &&
+      report.readiness.eventsMissingEventTypeConst.length === 0 &&
+      report.readiness.eventsWithMismatchedEventTypeConst.length === 0 &&
+      report.readiness.openEventNameDivergenceGaps.length === 0 &&
+      report.readiness.resolvedEventNameDivergenceGaps.length === 4 &&
+      report.readiness.payloadSchemasPresent === true &&
+      report.readiness.eventNameDivergencesResolved === true &&
+      report.readiness.canonicalEventAliasesDocumentationOnly === true &&
+      report.readiness.payloadValidationImplemented === true &&
+      report.readiness.payloadValidationSideEffectFree === true &&
+      report.readiness.validationErrorOutputPhiSafe === true &&
+      report.boundary.status === 'side_effect_free_runtime_validator_only' &&
+      report.boundary.payloadValidationImplemented === true &&
+      report.boundary.payloadValidationSideEffectFree === true &&
+      report.boundary.validationErrorOutputPhiSafe === true &&
+      report.boundary.productBehaviorImplemented === false &&
+      report.eventValidationContract.status === 'resolved' &&
+      report.eventValidationContract.outputPhiSafe === true &&
+      report.eventValidationContract.throwsByDefault === false &&
+      report.eventValidationContract.createsAuditRecords === false &&
+      report.eventValidationContract.createsDeadLetterRecords === false &&
+      report.eventValidationContract.storesEventEnvelopes === false &&
+      report.eventValidationContract.routesDownstream === false &&
+      report.runtimePlanning.status === 'resolved' &&
+      report.runtimePlanning.currentPhase === eventRuntimeCurrentPhase &&
+      report.runtimePlanning.allowedSideEffectClasses.length === 2 &&
+      report.runtimePlanning.allowedSideEffectClasses.includes('S0_METADATA_ONLY') &&
+      report.runtimePlanning.allowedSideEffectClasses.includes('S1_VALIDATION_ONLY') &&
+      report.runtimePlanning.validEventsProduceRuntimeSideEffects === false &&
+      report.runtimePlanning.invalidEventsProduceRuntimeSideEffects === false &&
+      report.runtimePlanning.executableEventRuntimeRequiresFutureSpecGapDecision === true &&
+      report.runtimePlanning.staticMetadataOnly === true &&
+      report.runtimePlanning.productBehaviorImplemented === false &&
+      report.activationPrerequisitePolicy.status === 'resolved' &&
+      report.activationPrerequisitePolicy.startsEventBus === false &&
+      report.activationPrerequisitePolicy.productBehaviorImplemented === false &&
+      report.envelopePreviewContract.sideEffectFree === true &&
+      report.producerConsumerDescriptorHardening.metadataOnly === true &&
+      report.producerConsumerDescriptorHardening.publishesEvents === false &&
+      report.deadLetterReplayPreviewPolicy.sideEffectFree === true &&
+      report.producerRegistry.length === 211 &&
+      report.consumerRegistry.length === 211 &&
+      report.runtimeOwnership.length === 4 &&
+      report.legacyEventAliasPolicy.newRuntimeMayEmitLegacyAliases === false &&
+      report.legacyEventAliasPolicy.newRuntimeMayConsumeLegacyAliases === false &&
+      report.legacyEventAliasPolicy.dualEmissionAllowed === false &&
+      report.legacyEventAliasPolicy.eventBehaviorImplemented === false &&
+      report.safety.productBehaviorImplemented === false &&
+      report.safety.validatesPayloads === true &&
+      report.safety.validationSideEffectFree === true &&
+      report.safety.validationThrowsByDefault === false &&
+      report.safety.emitsEvents === false &&
+      report.safety.consumesEvents === false,
+    generatedSpecGaps: report.sourceHealth.generatedSpecGaps,
+    eventCatalogEventCount: report.readiness.eventCatalogEventCount,
+    moduleCount: report.readiness.moduleCount,
+    openEventNameDivergenceGaps: report.readiness.openEventNameDivergenceGaps,
+    resolvedEventNameDivergenceGaps: report.readiness.resolvedEventNameDivergenceGaps,
+    payloadSchemasPresent: report.readiness.payloadSchemasPresent,
+    payloadValidationImplemented: report.readiness.payloadValidationImplemented,
+    payloadValidationSideEffectFree: report.readiness.payloadValidationSideEffectFree,
+    validationErrorOutputPhiSafe: report.readiness.validationErrorOutputPhiSafe,
+    currentRuntimePhase: report.runtimePlanning.currentPhase,
+    allowedSideEffectClasses: report.runtimePlanning.allowedSideEffectClasses,
+    validEventsProduceRuntimeSideEffects: report.runtimePlanning.validEventsProduceRuntimeSideEffects,
+    invalidEventsProduceRuntimeSideEffects: report.runtimePlanning.invalidEventsProduceRuntimeSideEffects,
+    executableEventRuntimeRequiresFutureSpecGapDecision: report.runtimePlanning.executableEventRuntimeRequiresFutureSpecGapDecision,
+    activationPolicySpecGapId: report.activationPrerequisitePolicy.specGapId,
+    eventBehaviorImplemented: report.readiness.eventBehaviorImplemented,
+    productBehaviorImplemented: report.readiness.productBehaviorImplemented,
+    boundaryStatus: report.boundary.status
+  });
+}
+
+export default Object.freeze({
+  buildEventContractReadinessReport,
+  canonicalEventNameResolutions,
+  eventContractSafety,
+  eventPayloadReadinessContract,
+  eventPayloadValidationBoundary,
+  eventProducerRegistry,
+  eventProducerConsumerDescriptorHardening,
+  eventRuntimeActivationPrerequisitePolicy,
+  eventRuntimeCurrentPhase,
+  eventRuntimeOwnership,
+  eventRuntimePhases,
+  eventRuntimePlanningContract,
+  eventSchemaSummaries,
+  eventSchemasByName,
+  eventSideEffectClasses,
+  eventConsumerRegistry,
+  eventValidationContract,
+  getEventSchema,
+  getEventSchemasForModule,
+  buildEventEnvelopePreview,
+  legacyEventAliasPolicy,
+  planEventDeadLetterReplayPreview,
+  validateEventEnvelope,
+  validateEventContractReadiness
+});

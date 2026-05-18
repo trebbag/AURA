@@ -108,12 +108,18 @@ export interface SyntheticFixtureCatalog {
   readonly referenceClinic: ReferenceClinicFixture;
   readonly payerFixtures: readonly SyntheticPayerFixture[];
   readonly scenarios: readonly SyntheticScenario[];
+  readonly fieldAllowlist: typeof referenceClinicFixtureFieldAllowlist;
+  readonly scenarioCatalog: typeof referenceClinicScenarioCatalog;
+  readonly privacyHygieneGate: typeof syntheticFixturePrivacyHygieneGate;
 }
 
 export const syntheticFixtureSafety: SyntheticFixtureSafety;
+export const referenceClinicFixtureFieldAllowlist: Readonly<Record<string, unknown>>;
 export const referenceClinic: ReferenceClinicFixture;
 export const syntheticPayerFixtures: readonly SyntheticPayerFixture[];
 export const syntheticScenarios: readonly SyntheticScenario[];
+export const referenceClinicScenarioCatalog: Readonly<Record<string, unknown>>;
+export const syntheticFixturePrivacyHygieneGate: Readonly<Record<string, unknown>>;
 export const syntheticFixtureCatalog: SyntheticFixtureCatalog;
 export const scenarioById: Readonly<Record<SyntheticScenarioId, SyntheticScenario>>;
 export const scenariosByModule: Readonly<Record<string, readonly SyntheticScenario[]>>;
@@ -133,6 +139,15 @@ export function validateFixtureSourceTrace(): {
   readonly ok: boolean;
   readonly missingModules: readonly string[];
   readonly missingBacklog: readonly string[];
+};
+export function validateSyntheticFixturePrivacyHygiene(): {
+  readonly ok: boolean;
+  readonly specGapId: 'SPEC_GAP-0071';
+  readonly generatedSpecGaps: number;
+  readonly forbiddenKeyViolations: readonly string[];
+  readonly createsPatientFixtures: false;
+  readonly persistsFixtures: false;
+  readonly productBehaviorImplemented: false;
 };
 
 export default syntheticFixtureCatalog;
