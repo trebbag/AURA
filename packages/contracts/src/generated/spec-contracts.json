@@ -1,7 +1,7 @@
 {
   "contractName": "AURA ClinicOS shared source-of-truth contracts",
   "contractVersion": "0.1.0",
-  "generatedAt": "2026-05-17T19:07:33.176Z",
+  "generatedAt": "source-content-sha256:dded6f5f7ac1dda16bd810c4f646f8b788b5b9951fad3b5b8f1446ed1d35447f",
   "safety": {
     "syntheticDataOnly": true,
     "productBehaviorImplemented": false,
@@ -76,8 +76,8 @@
     {
       "key": "rbac",
       "path": "docs/specs/v6_1/AURA_ClinicOS_RBAC_Matrix_v6_1.csv",
-      "bytes": 94315,
-      "sha256": "499537225c85f0293400ebc6c9f339baf300a09bb15b7dde14e7c8ff3eab22ee"
+      "bytes": 93744,
+      "sha256": "1d0054d8836a414cae122a32f8843fac33e1b863452780bea7206ed334aeddb6"
     },
     {
       "key": "tests",
