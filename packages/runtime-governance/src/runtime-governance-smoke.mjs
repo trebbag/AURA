@@ -18,6 +18,7 @@ import {
   auditEvidenceLabelCoverageMatrix,
   breakGlassAuditPolicy,
   breakGlassDeniedActionReviewConsistency,
+  buildCrossRuntimeDecisionDossierReport,
   buildReviewReadinessReport,
   buildRuntimeActivationPrerequisiteReport,
   buildAuditEnvelopePreview,
@@ -34,6 +35,10 @@ import {
   consentDecisionPolicy,
   consentDeniedActionTraceConsistency,
   contractProvenanceManifest,
+  crossRuntimeActivationDecisionDossier,
+  crossRuntimeDecisionDossierPolicies,
+  crossRuntimeDecisionDossierPoliciesByCategory,
+  crossRuntimeDecisionDossierPoliciesBySpecGapId,
   crossRuntimeForbiddenExportScan,
   databaseObjectCoverageMatrix,
   deniedActionAuditPolicy,
@@ -62,6 +67,7 @@ import {
   postSpree277ReadinessPolicies,
   postSpree277ReadinessPoliciesByCategory,
   postSpree277ReadinessPoliciesBySpecGapId,
+  recommendedFirstExecutableLane,
   previewDeniedActionAuditComposition,
   previewDeniedActionTraceConsistency,
   previewRbacAuditDenialGovernanceCoverage,
@@ -86,6 +92,9 @@ import {
   rbacContractCoverageMatrix,
   rbacTestReferenceDeniedActionCrosslinks,
   runtimeActivationDecisionPacketIndex,
+  runtimeActivationAreaReadinessMatrix,
+  runtimeActivationBlockerRegister,
+  runtimeActivationDependencyGraph,
   runtimeActivationPrerequisitePolicies,
   runtimeActivationPrerequisitePoliciesByCategory,
   runtimeActivationPrerequisitePoliciesBySpecGapId,
@@ -109,6 +118,7 @@ import {
   syntheticFixturePrivacyHygieneGate,
   testReferenceCoverageMatrix,
   validateAuditEvidencePreview,
+  validateCrossRuntimeDecisionDossier,
   validatePostSpree277Readiness,
   validatePostSpree327ReviewPackaging,
   validateReviewReadinessPolicies,
@@ -938,7 +948,47 @@ assert.equal(postSpree327Report.harnessEvidence.staticShellReviewPack.moduleCoun
 assert.equal(postSpree327Report.harnessEvidence.staticShellReviewPack.routeCount, 180);
 assert.equal(postSpree327Report.priorCheckpoint.runtimeActivationBlocked, true);
 
-assert.equal(runtimeGovernanceReadinessGates.length, 254);
+assert.equal(crossRuntimeDecisionDossierPolicies.length, 50);
+assert.equal(crossRuntimeDecisionDossierPoliciesByCategory.cross_runtime_inventory.length, 8);
+assert.equal(crossRuntimeDecisionDossierPoliciesByCategory.rbac_enforcement_decision_depth.length, 8);
+assert.equal(crossRuntimeDecisionDossierPoliciesByCategory.audit_persistence_decision_depth.length, 8);
+assert.equal(crossRuntimeDecisionDossierPoliciesByCategory.api_client_activation_decision_depth.length, 7);
+assert.equal(crossRuntimeDecisionDossierPoliciesByCategory.event_workflow_activation_decision_depth.length, 7);
+assert.equal(crossRuntimeDecisionDossierPoliciesByCategory.azure_fixture_activation_decision_depth.length, 5);
+assert.equal(crossRuntimeDecisionDossierPoliciesByCategory.sequencing_recommendation_checkpoint.length, 7);
+assert.equal(crossRuntimeDecisionDossierPoliciesBySpecGapId['SPEC_GAP-0366'].status, 'resolved');
+assert.equal(crossRuntimeDecisionDossierPoliciesBySpecGapId['SPEC_GAP-0415'].selectedOption, 'option-1');
+assert.equal(crossRuntimeActivationDecisionDossier.policyCount, 50);
+assert.equal(crossRuntimeActivationDecisionDossier.noRuntimeActivation, true);
+assert.equal(runtimeActivationAreaReadinessMatrix.areas.length, 8);
+assert.equal(runtimeActivationAreaReadinessMatrix.sourceCounts.modules, 36);
+assert.equal(runtimeActivationAreaReadinessMatrix.sourceCounts.routes, 180);
+assert.equal(runtimeActivationAreaReadinessMatrix.sourceCounts.openapiOperations, 1278);
+assert.equal(runtimeActivationAreaReadinessMatrix.areas.filter((area) => area.recommendedFirstLaneCandidate).length, 1);
+assert(runtimeActivationAreaReadinessMatrix.areas.every((area) => area.readyForExecutableRuntime === false));
+assert.equal(runtimeActivationDependencyGraph.executableGraphRuntimeImplemented, false);
+assert.equal(runtimeActivationBlockerRegister.blockers.length > 30, true);
+assert.equal(recommendedFirstExecutableLane.laneId, 'API_DISABLED_RUNTIME_VALIDATION_SHELL');
+assert.equal(recommendedFirstExecutableLane.nonExecutableRecommendationOnly, true);
+assert.equal(recommendedFirstExecutableLane.executableRuntimeActivated, false);
+assert.equal(recommendedFirstExecutableLane.startsApiServers, false);
+assert.equal(recommendedFirstExecutableLane.registersEndpointHandlers, false);
+assert.equal(recommendedFirstExecutableLane.performsHttpRequests, false);
+const crossRuntimeValidation = validateCrossRuntimeDecisionDossier();
+assert.equal(crossRuntimeValidation.ok, true);
+assert.deepEqual(crossRuntimeValidation.errors, []);
+const unknownCrossRuntimeValidation = validateCrossRuntimeDecisionDossier({ areaId: 'UNSOURCED_RUNTIME_AREA' });
+assert.equal(unknownCrossRuntimeValidation.requestedAreaStatus.status, 'unknown_runtime_area');
+assert.equal(unknownCrossRuntimeValidation.requestedAreaStatus.rawInputEchoed, false);
+const crossRuntimeReport = buildCrossRuntimeDecisionDossierReport();
+assert.equal(crossRuntimeReport.policyCount, 50);
+assert.equal(crossRuntimeReport.sourceHealth.generatedSpecGaps, 0);
+assert.equal(crossRuntimeReport.sourceHealth.productBehaviorImplemented, false);
+assert.equal(crossRuntimeReport.recommendedFirstExecutableLane.laneId, 'API_DISABLED_RUNTIME_VALIDATION_SHELL');
+assert.equal(crossRuntimeReport.recommendedFirstExecutableLane.executableRuntimeActivated, false);
+assert.equal(crossRuntimeReport.forbiddenExportScan.forbiddenExportsDetected.length, 0);
+
+assert.equal(runtimeGovernanceReadinessGates.length, 304);
 assert.equal(runtimeGovernanceReadinessGates.find((gate) => gate.gateId === 'SOURCE_INDEX_ZERO_GAPS')?.status, 'passing_current_metadata');
 assert.equal(runtimeGovernanceReadinessGates.find((gate) => gate.gateId === 'CONTRACTS_PRODUCT_BEHAVIOR_DISABLED')?.status, 'passing_current_metadata');
 assert.equal(runtimeGovernanceReadinessGates.find((gate) => gate.gateId === 'EVENT_RUNTIME_METADATA_ONLY')?.status, 'passing_current_metadata');
@@ -989,6 +1039,8 @@ assert.equal(runtimeGovernanceReadinessGates.find((gate) => gate.gateId === 'SPE
 assert.equal(runtimeGovernanceReadinessGates.find((gate) => gate.gateId === 'SPEC_GAP-0335')?.status, 'passing_current_metadata');
 assert.equal(runtimeGovernanceReadinessGates.find((gate) => gate.gateId === 'SPEC_GAP-0336')?.status, 'passing_current_metadata');
 assert.equal(runtimeGovernanceReadinessGates.find((gate) => gate.gateId === 'SPEC_GAP-0365')?.status, 'passing_current_metadata');
+assert.equal(runtimeGovernanceReadinessGates.find((gate) => gate.gateId === 'SPEC_GAP-0366')?.status, 'passing_current_metadata');
+assert.equal(runtimeGovernanceReadinessGates.find((gate) => gate.gateId === 'SPEC_GAP-0415')?.status, 'passing_current_metadata');
 
 assert.equal(runtimeGovernanceContract.specGapId, 'SPEC_GAP-0042');
 assert.equal(runtimeGovernanceContract.staticMetadataOnly, true);
@@ -999,8 +1051,9 @@ assert.equal(runtimeGovernanceContract.reviewReadinessPolicyCount, 30);
 assert.equal(runtimeGovernanceContract.staticQaReleaseReadinessPolicyCount, 50);
 assert.equal(runtimeGovernanceContract.postSpree277ReadinessPolicyCount, 50);
 assert.equal(runtimeGovernanceContract.postSpree327ReviewPackagingPolicyCount, 30);
-assert.equal(runtimeGovernanceContract.readinessGateCount, 254);
-assert.equal(runtimeGovernanceContract.passingMetadataGateCount, 216);
+assert.equal(runtimeGovernanceContract.crossRuntimeDecisionDossierPolicyCount, 50);
+assert.equal(runtimeGovernanceContract.readinessGateCount, 304);
+assert.equal(runtimeGovernanceContract.passingMetadataGateCount, 266);
 assert.equal(runtimeGovernanceContract.passingSideEffectFreeContractGateCount, 38);
 assert.equal(runtimeGovernanceContract.futureDecisionGateCount, 0);
 assert.equal(runtimeGovernanceContract.eventRuntimeCurrentPhase, 'PHASE_1_METADATA_ONLY_RUNTIME_PLANNING');
@@ -1033,6 +1086,9 @@ assert.equal(runtimeGovernanceContract.postSpree277Readiness.policyCount, 50);
 assert.equal(runtimeGovernanceContract.postSpree327ReviewPackaging.policyCount, 30);
 assert.equal(runtimeGovernanceContract.postSpree327ReviewPackaging.reviewPackagingGuardrails.noStagingNoPr, true);
 assert.equal(runtimeGovernanceContract.postSpree327ReviewPackaging.reviewPackagingGuardrails.noRuntimeActivation, true);
+assert.equal(runtimeGovernanceContract.crossRuntimeDecisionDossier.policyCount, 50);
+assert.equal(runtimeGovernanceContract.crossRuntimeDecisionDossier.recommendedFirstExecutableLane.laneId, 'API_DISABLED_RUNTIME_VALIDATION_SHELL');
+assert.equal(runtimeGovernanceContract.crossRuntimeDecisionDossier.recommendedFirstExecutableLane.executableRuntimeActivated, false);
 
 for (const exportName of runtimeGovernanceForbiddenExports) {
   assert.equal(exportName in runtimeGovernanceExports, false, `${exportName} must not be exported by @aura/runtime-governance`);
@@ -1108,6 +1164,13 @@ assert.equal(report.postSpree327ReviewPackaging.reviewPackagingEvidencePacks.gen
 assert.equal(report.postSpree327ReviewPackaging.reviewPackagingGuardrails.noStagingNoPr, true);
 assert.equal(report.postSpree327ReviewPackaging.reviewPackagingGuardrails.noRuntimeActivation, true);
 assert.equal(report.postSpree327ReviewPackaging.reviewPackagingHumanHandoff.humanReviewRequiredBeforeRuntimeDecision, true);
+assert.equal(report.crossRuntimeDecisionDossier.policyCount, 50);
+assert.equal(report.crossRuntimeDecisionDossier.readinessMatrix.areas.length, 8);
+assert.equal(report.crossRuntimeDecisionDossier.readinessMatrix.areas.every((area) => area.executableRuntimeActivated === false), true);
+assert.equal(report.crossRuntimeDecisionDossier.recommendedFirstExecutableLane.laneId, 'API_DISABLED_RUNTIME_VALIDATION_SHELL');
+assert.equal(report.crossRuntimeDecisionDossier.recommendedFirstExecutableLane.nonExecutableRecommendationOnly, true);
+assert.equal(report.crossRuntimeDecisionDossier.recommendedFirstExecutableLane.executableRuntimeActivated, false);
+assert.equal(report.crossRuntimeDecisionDossier.dossier.humanReviewRequiredBeforeImplementingRecommendation, true);
 assert.equal(report.staticQaReleaseReadiness.staticShellQaEvidence.validation.ok, true);
 assert.equal(report.staticQaReleaseReadiness.runtimeDecisionInputChecklistIndex.executableRuntimeActivated, false);
 assert.equal(report.staticQaReleaseReadiness.commercialStaticReadinessEvidencePack.humanReviewRequired, true);
