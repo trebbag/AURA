@@ -14,6 +14,7 @@
     "workspace:typecheck": "pnpm --filter './apps/*' --filter './tools/*' --filter './packages/*' -r --if-present typecheck",
     "workspace:test": "pnpm --filter './apps/*' --filter './tools/*' --filter './packages/*' -r --if-present test",
     "workspace:build": "pnpm --filter './apps/*' --filter './tools/*' --filter './packages/*' -r --if-present build",
+    "ci:security": "node tools/ci/check-sensitive-artifacts.mjs && pnpm audit --audit-level high --prod",
     "test": "pnpm preflight && pnpm workspace:test",
     "lint": "pnpm preflight && pnpm workspace:lint",
     "typecheck": "pnpm preflight && pnpm workspace:typecheck",

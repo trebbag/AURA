@@ -73,6 +73,42 @@ import {
   validateRevCycleShellCatalog,
   validateRoomingShellCatalog,
   validateTrustShellCatalog,
+  intelligenceRuntimeRoutes,
+  intelligenceShellCatalog,
+  validateIntelligenceShellCatalog,
+  governRuntimeRoutes,
+  governShellCatalog,
+  validateGovernShellCatalog,
+  integrateRuntimeRoutes,
+  integrateShellCatalog,
+  validateIntegrateShellCatalog,
+  dataRuntimeRoutes,
+  dataShellCatalog,
+  validateDataShellCatalog,
+  virtualCareRuntimeRoutes,
+  virtualCareShellCatalog,
+  validateVirtualCareShellCatalog,
+  rulesStudioRuntimeRoutes,
+  rulesStudioShellCatalog,
+  validateRulesStudioShellCatalog,
+  excellenceRuntimeRoutes,
+  excellenceShellCatalog,
+  validateExcellenceShellCatalog,
+  playbookRuntimeRoutes,
+  playbookShellCatalog,
+  validatePlaybookShellCatalog,
+  specialtyPackRuntimeRoutes,
+  specialtyPackShellCatalog,
+  validateSpecialtyPackShellCatalog,
+  supervisionRuntimeRoutes,
+  supervisionShellCatalog,
+  validateSupervisionShellCatalog,
+  valueBasedRuntimeRoutes,
+  valueBasedShellCatalog,
+  validateValueBasedShellCatalog,
+  securityOpsRuntimeRoutes,
+  securityOpsShellCatalog,
+  validateSecurityOpsShellCatalog,
   validateWorkShellCatalog,
   workRuntimeRoutes,
   workShellCatalog
@@ -452,6 +488,126 @@ const moduleDefinitions = [
       'executesTools',
       'generatesAiOutput'
     ])
+  },
+  {
+    moduleId: 'M22',
+    label: 'Intelligence',
+    catalog: intelligenceShellCatalog,
+    runtimeRoutes: intelligenceRuntimeRoutes,
+    validate: validateIntelligenceShellCatalog,
+    expectedRbacGrantCount: 19,
+    expectedTestCount: 10,
+    disabledBoundaryFlags: Object.freeze(["computesAnalytics","refreshesMetrics","generatesInsights","runsForecasting","exportsDashboards","startsImprovementWorkflows"])
+  },
+  {
+    moduleId: 'M24',
+    label: 'Govern',
+    catalog: governShellCatalog,
+    runtimeRoutes: governRuntimeRoutes,
+    validate: validateGovernShellCatalog,
+    expectedRbacGrantCount: 19,
+    expectedTestCount: 10,
+    disabledBoundaryFlags: Object.freeze(["executesModelGovernance","mutatesModelRegistry","evaluatesBiasDrift","generatesEvidencePacks","makesRegulatoryConclusions","logsAiIncidents"])
+  },
+  {
+    moduleId: 'M25',
+    label: 'Integrate',
+    catalog: integrateShellCatalog,
+    runtimeRoutes: integrateRuntimeRoutes,
+    validate: validateIntegrateShellCatalog,
+    expectedRbacGrantCount: 19,
+    expectedTestCount: 10,
+    disabledBoundaryFlags: Object.freeze(["callsFhirApis","processesHl7Messages","processesX12Transactions","callsRtlsAdapters","replaysDeadLetters","performsEhrWriteback","usesCredentials"])
+  },
+  {
+    moduleId: 'M26',
+    label: 'Data',
+    catalog: dataShellCatalog,
+    runtimeRoutes: dataRuntimeRoutes,
+    validate: validateDataShellCatalog,
+    expectedRbacGrantCount: 19,
+    expectedTestCount: 10,
+    disabledBoundaryFlags: Object.freeze(["accessesDatabases","runsDataQualityJobs","mutatesKnowledgeGraph","updatesSearchIndexes","executesRetentionPolicies","loadsWarehouses"])
+  },
+  {
+    moduleId: 'M27',
+    label: 'VirtualCare',
+    catalog: virtualCareShellCatalog,
+    runtimeRoutes: virtualCareRuntimeRoutes,
+    validate: validateVirtualCareShellCatalog,
+    expectedRbacGrantCount: 19,
+    expectedTestCount: 10,
+    disabledBoundaryFlags: Object.freeze(["launchesTelehealth","completesVirtualRooming","ingestsRemoteReadings","assignsRemoteDevices","sendsPatientMessages","routesRemoteEscalations"])
+  },
+  {
+    moduleId: 'M28',
+    label: 'Rules Studio',
+    catalog: rulesStudioShellCatalog,
+    runtimeRoutes: rulesStudioRuntimeRoutes,
+    validate: validateRulesStudioShellCatalog,
+    expectedRbacGrantCount: 19,
+    expectedTestCount: 10,
+    disabledBoundaryFlags: Object.freeze(["executesRuleAuthoring","runsRuleSimulation","approvesRules","activatesRules","rollsBackRules","enforcesPolicies"])
+  },
+  {
+    moduleId: 'M29',
+    label: 'Excellence',
+    catalog: excellenceShellCatalog,
+    runtimeRoutes: excellenceRuntimeRoutes,
+    validate: validateExcellenceShellCatalog,
+    expectedRbacGrantCount: 19,
+    expectedTestCount: 10,
+    disabledBoundaryFlags: Object.freeze(["createsDefects","assignsRootCause","createsImprovementActions","assignsTraining","publishesPlaybooks","routesExcellenceWorkflows"])
+  },
+  {
+    moduleId: 'M30',
+    label: 'Primary Care Service Playbook',
+    catalog: playbookShellCatalog,
+    runtimeRoutes: playbookRuntimeRoutes,
+    validate: validatePlaybookShellCatalog,
+    expectedRbacGrantCount: 0,
+    expectedTestCount: 0,
+    disabledBoundaryFlags: Object.freeze(["executesPlaybooks","marksServiceReady","advancesServiceState","completesChecklists","calculatesBillingReadiness","createsServiceOpportunities"])
+  },
+  {
+    moduleId: 'M31',
+    label: 'Specialty Pack',
+    catalog: specialtyPackShellCatalog,
+    runtimeRoutes: specialtyPackRuntimeRoutes,
+    validate: validateSpecialtyPackShellCatalog,
+    expectedRbacGrantCount: 0,
+    expectedTestCount: 0,
+    disabledBoundaryFlags: Object.freeze(["installsSpecialtyPacks","enablesSpecialtyPacks","createsSpecialtyWorkflows","executesSpecialtyFixtures","activatesRuleBundles","deploysSpecialtyPacks"])
+  },
+  {
+    moduleId: 'M32',
+    label: 'Supervision',
+    catalog: supervisionShellCatalog,
+    runtimeRoutes: supervisionRuntimeRoutes,
+    validate: validateSupervisionShellCatalog,
+    expectedRbacGrantCount: 0,
+    expectedTestCount: 0,
+    disabledBoundaryFlags: Object.freeze(["makesSupervisionDecisions","routesChartReview","updatesCredentialing","updatesPayerEnrollment","enforcesScopePolicy","makesLegalConclusions"])
+  },
+  {
+    moduleId: 'M33',
+    label: 'Value-Based Contract',
+    catalog: valueBasedShellCatalog,
+    runtimeRoutes: valueBasedRuntimeRoutes,
+    validate: validateValueBasedShellCatalog,
+    expectedRbacGrantCount: 0,
+    expectedTestCount: 0,
+    disabledBoundaryFlags: Object.freeze(["importsContracts","updatesAttribution","performsRiskAdjustmentActions","closesQualityGaps","exportsPayerFiles","modelsIncentives"])
+  },
+  {
+    moduleId: 'M35',
+    label: 'Security Operations',
+    catalog: securityOpsShellCatalog,
+    runtimeRoutes: securityOpsRuntimeRoutes,
+    validate: validateSecurityOpsShellCatalog,
+    expectedRbacGrantCount: 0,
+    expectedTestCount: 0,
+    disabledBoundaryFlags: Object.freeze(["createsIncidents","activatesDowntime","runsBackups","runsRestores","routesVulnerabilities","rotatesSecrets","callsSiem"])
   }
 ];
 
@@ -576,6 +732,386 @@ export function validateShellHarnessCoverage() {
     modulesWithContractMismatches: Object.freeze(modulesWithContractMismatches),
     modulesWithMissingDisabledBoundaryFlags: Object.freeze(modulesWithMissingDisabledBoundaryFlags),
     modulesWithProductBehavior: Object.freeze(modulesWithProductBehavior)
+  });
+}
+
+export function buildStaticShellQaEvidenceReport() {
+  const report = buildShellHarnessReport();
+  const validation = validateShellHarnessCoverage();
+  const routeCount = report.modules.reduce((count, moduleReport) => count + moduleReport.routeCount, 0);
+  const screenCount = report.modules.reduce((count, moduleReport) => count + moduleReport.screenCount, 0);
+  const operationReferenceCount = report.modules.reduce((count, moduleReport) => count + moduleReport.operationCount, 0);
+  const eventReferenceCount = report.modules.reduce((count, moduleReport) => count + moduleReport.eventCount, 0);
+  const databaseObjectReferenceCount = report.modules.reduce((count, moduleReport) => count + moduleReport.databaseObjectCount, 0);
+  const rbacReferenceCount = report.modules.reduce((count, moduleReport) => count + moduleReport.rbacGrantCount, 0);
+  const testReferenceCount = report.modules.reduce((count, moduleReport) => count + moduleReport.testCount, 0);
+
+  return Object.freeze({
+    sourceHealth: report.sourceHealth,
+    specGapRange: Object.freeze(['SPEC_GAP-0241', 'SPEC_GAP-0250']),
+    status: 'resolved',
+    selectedOption: 'option-1',
+    implementation: 'static_shell_qa_evidence_only',
+    moduleCount: report.modules.length,
+    screenCount,
+    routeCount,
+    routeReachabilityMatrix: Object.freeze({
+      routeCount,
+      expectedRouteCount: report.expectedRouteCount,
+      routeContractMismatchCount: validation.modulesWithContractMismatches.length,
+      unknownRouteInferenceEnabled: false,
+      routeHandlersImplemented: false
+    }),
+    sourceIdCoverageMatrix: Object.freeze({
+      modulesWithWrongScreenCount: validation.modulesWithWrongScreenCount,
+      modulesWithWrongRouteCount: validation.modulesWithWrongRouteCount,
+      allModulesExposeSourceIds: validation.modulesWithWrongScreenCount.length === 0 && validation.modulesWithWrongRouteCount.length === 0
+    }),
+    disabledControlCoverage: Object.freeze({
+      modulesWithEnabledActions: validation.modulesWithEnabledActions,
+      modulesWithEnabledRuntimeRoutes: validation.modulesWithEnabledRuntimeRoutes,
+      disabledControlsNonExecutable: validation.modulesWithEnabledActions.length === 0 && validation.modulesWithEnabledRuntimeRoutes.length === 0
+    }),
+    crosslinkCountReconciliation: Object.freeze({
+      operationReferenceCount,
+      eventReferenceCount,
+      databaseObjectReferenceCount,
+      rbacReferenceCount,
+      testReferenceCount,
+      backlogReferencesAreSourceMetadataOnly: true,
+      fhirAndAiAgentReferencesAreSourceOptional: true
+    }),
+    accessibilityLabelMatrix: Object.freeze({
+      deterministicSourceIdLabels: true,
+      headingsAndLabelsEvidenceOnly: true,
+      playwrightAccessibilityRuntimeImplemented: false
+    }),
+    keyboardNavigationPolicy: Object.freeze({
+      keyboardReachabilityPolicyDefined: true,
+      executesInteractiveWorkflow: false
+    }),
+    responsiveLayoutEvidence: Object.freeze({
+      representativeViewportPolicyDefined: true,
+      viewportRuntimeTelemetryImplemented: false
+    }),
+    unknownRouteSafety: Object.freeze({
+      infersUnknownScreens: false,
+      implementsUnknownRouteProductBehavior: false
+    }),
+    productBehaviorImplemented: false,
+    safety: shellHarnessSafety
+  });
+}
+
+export function validateStaticShellQaEvidence() {
+  const report = buildStaticShellQaEvidenceReport();
+  const errors = [];
+
+  if (report.sourceHealth.generatedSpecGaps !== 0) errors.push('generated spec gaps must remain zero');
+  if (report.sourceHealth.productBehaviorImplemented !== false) errors.push('product behavior must remain disabled');
+  if (report.moduleCount !== 36) errors.push('static QA module count must remain 36');
+  if (report.screenCount !== 180) errors.push('static QA screen count must remain 180');
+  if (report.routeCount !== 180) errors.push('static QA route count must remain 180');
+  if (report.routeReachabilityMatrix.routeContractMismatchCount !== 0) errors.push('static routes must match generated route contracts');
+  if (report.routeReachabilityMatrix.routeHandlersImplemented !== false) errors.push('static QA must not implement route handlers');
+  if (report.sourceIdCoverageMatrix.allModulesExposeSourceIds !== true) errors.push('all static shell modules must expose source IDs');
+  if (report.disabledControlCoverage.disabledControlsNonExecutable !== true) errors.push('static shell controls must remain non-executable');
+  if (report.unknownRouteSafety.infersUnknownScreens !== false) errors.push('unknown routes must not infer screens');
+  if (report.productBehaviorImplemented !== false) errors.push('static shell QA evidence must not implement product behavior');
+
+  return Object.freeze({
+    ok: errors.length === 0,
+    errors: Object.freeze(errors),
+    report
+  });
+}
+
+export function buildPostSpree277StaticShellQaReport() {
+  const report = buildShellHarnessReport();
+  const validation = validateShellHarnessCoverage();
+  const staticQaEvidence = buildStaticShellQaEvidenceReport();
+  const routeInventory = report.modules.flatMap((moduleReport) =>
+    moduleReport.routes.map((routePath) =>
+      Object.freeze({
+        moduleId: moduleReport.moduleId,
+        routePath,
+        ownerLabel: moduleReport.label,
+        staticShellOnly: true,
+        routeHandlerImplemented: false,
+        productBehaviorImplemented: false
+      })
+    )
+  );
+  const disabledActionTaxonomy = Object.freeze(
+    Object.fromEntries(
+      report.modules.map((moduleReport) => [
+        moduleReport.moduleId,
+        Object.freeze({
+          disabledBoundaryFlagCount: moduleReport.missingDisabledBoundaryFlags.length === 0 ? getShellHarnessModule(moduleReport.moduleId)?.disabledBoundaryFlags.length ?? 0 : 0,
+          enabledActions: moduleReport.enabledActions,
+          enabledRuntimeRoutes: moduleReport.enabledRuntimeRoutes,
+          nonExecutable: moduleReport.enabledActions.length === 0 && moduleReport.enabledRuntimeRoutes.length === 0
+        })
+      ])
+    )
+  );
+
+  return Object.freeze({
+    sourceHealth: report.sourceHealth,
+    specGapRange: Object.freeze(['SPEC_GAP-0294', 'SPEC_GAP-0303']),
+    status: 'resolved',
+    selectedOption: 'option-1',
+    implementation: 'post_spree_277_static_shell_qa_depth_evidence',
+    routeUrlInventory: Object.freeze({
+      routeCount: routeInventory.length,
+      expectedRouteCount: report.expectedRouteCount,
+      routes: Object.freeze(routeInventory)
+    }),
+    routeParamPolicy: Object.freeze({
+      dynamicSegment: '[screenSlug]',
+      knownSlugSource: 'generated route map and shell catalogs',
+      infersUnknownScreens: false,
+      routeHandlersImplemented: false
+    }),
+    notFoundEvidence: Object.freeze({
+      unknownRouteProductBehaviorImplemented: false,
+      unknownRouteInferenceEnabled: false,
+      safeDegradedModeOnly: true
+    }),
+    sourceReferenceRenderPolicy: Object.freeze({
+      exposesModuleIds: true,
+      exposesScreenIds: true,
+      exposesRoutePaths: true,
+      exposesSourceReferencesOnly: true,
+      exposesPhiOrProductData: false
+    }),
+    disabledActionTaxonomy,
+    disabledActionTestMatrix: Object.freeze({
+      modulesWithEnabledActions: validation.modulesWithEnabledActions,
+      modulesWithEnabledRuntimeRoutes: validation.modulesWithEnabledRuntimeRoutes,
+      allDisabledActionsNonExecutable: validation.modulesWithEnabledActions.length === 0 && validation.modulesWithEnabledRuntimeRoutes.length === 0
+    }),
+    crosslinkRenderContract: Object.freeze({
+      operationReferenceCount: staticQaEvidence.crosslinkCountReconciliation.operationReferenceCount,
+      eventReferenceCount: staticQaEvidence.crosslinkCountReconciliation.eventReferenceCount,
+      databaseObjectReferenceCount: staticQaEvidence.crosslinkCountReconciliation.databaseObjectReferenceCount,
+      rbacReferenceCount: staticQaEvidence.crosslinkCountReconciliation.rbacReferenceCount,
+      testReferenceCount: staticQaEvidence.crosslinkCountReconciliation.testReferenceCount,
+      rendersReferencesOnly: true,
+      callsHandlers: false
+    }),
+    accessibilityRegressionPack: Object.freeze({
+      headingsAndLabelsEvidenceOnly: true,
+      deterministicSourceIdLabels: true,
+      modulesWithWrongScreenCount: validation.modulesWithWrongScreenCount,
+      modulesWithWrongRouteCount: validation.modulesWithWrongRouteCount
+    }),
+    visualRegressionReadinessPolicy: Object.freeze({
+      policyDefined: true,
+      screenshotBaselinesGenerated: false,
+      visualDiffRuntimeImplemented: false
+    }),
+    staticQaCheckpoint: Object.freeze({
+      moduleCount: report.modules.length,
+      screenCount: report.modules.reduce((count, moduleReport) => count + moduleReport.screenCount, 0),
+      routeCount: routeInventory.length,
+      validationOk: validation.ok
+    }),
+    productBehaviorImplemented: false,
+    safety: shellHarnessSafety
+  });
+}
+
+export function validatePostSpree277StaticShellQa() {
+  const report = buildPostSpree277StaticShellQaReport();
+  const errors = [];
+
+  if (report.sourceHealth.generatedSpecGaps !== 0) errors.push('generated spec gaps must remain zero');
+  if (report.sourceHealth.productBehaviorImplemented !== false) errors.push('product behavior must remain disabled');
+  if (report.routeUrlInventory.routeCount !== 180) errors.push('route URL inventory must remain 180');
+  if (report.routeParamPolicy.infersUnknownScreens !== false) errors.push('route params must not infer unknown screens');
+  if (report.notFoundEvidence.unknownRouteInferenceEnabled !== false) errors.push('unknown route inference must remain disabled');
+  if (report.sourceReferenceRenderPolicy.exposesPhiOrProductData !== false) errors.push('source references must not expose PHI or product data');
+  if (report.disabledActionTestMatrix.allDisabledActionsNonExecutable !== true) errors.push('disabled actions must remain non-executable');
+  if (report.crosslinkRenderContract.rendersReferencesOnly !== true) errors.push('crosslinks must render references only');
+  if (report.visualRegressionReadinessPolicy.screenshotBaselinesGenerated !== false) errors.push('visual baselines must not be generated in this tranche');
+  if (report.staticQaCheckpoint.validationOk !== true) errors.push('static QA checkpoint validation must pass');
+  if (report.productBehaviorImplemented !== false) errors.push('post-Spree 277 static shell QA must not implement product behavior');
+
+  return Object.freeze({
+    ok: errors.length === 0,
+    errors: Object.freeze(errors),
+    report
+  });
+}
+
+const reviewPackagingBatchManifest = Object.freeze([
+  Object.freeze({
+    batchId: 'generated-controls',
+    label: 'Generated control artifacts',
+    reviewRisk: 'medium',
+    reviewFocus: 'Confirm generated docs remain operational controls, not product authority.',
+    mayBeStagedLater: true,
+    stagedNow: false
+  }),
+  Object.freeze({
+    batchId: 'spec-gaps',
+    label: 'Resolved SPEC_GAP documents',
+    reviewRisk: 'medium',
+    reviewFocus: 'Confirm Option 1 boundaries and no runtime activation language drift.',
+    mayBeStagedLater: true,
+    stagedNow: false
+  }),
+  Object.freeze({
+    batchId: 'runtime-governance',
+    label: 'Runtime-governance metadata',
+    reviewRisk: 'high',
+    reviewFocus: 'Confirm preview and readiness exports remain non-authoritative and side-effect-free.',
+    mayBeStagedLater: true,
+    stagedNow: false
+  }),
+  Object.freeze({
+    batchId: 'test-harness',
+    label: 'Test-harness review evidence',
+    reviewRisk: 'medium',
+    reviewFocus: 'Confirm harness evidence proves disabled static shells and generated-control consistency only.',
+    mayBeStagedLater: true,
+    stagedNow: false
+  }),
+  Object.freeze({
+    batchId: 'static-shells',
+    label: 'Static shell coverage',
+    reviewRisk: 'high',
+    reviewFocus: 'Confirm all shell routes remain static, source-detail-only, and disabled.',
+    mayBeStagedLater: true,
+    stagedNow: false
+  }),
+  Object.freeze({
+    batchId: 'ci-security',
+    label: 'CI and security scaffolding',
+    reviewRisk: 'medium',
+    reviewFocus: 'Confirm workflows and security checks do not mutate GitHub settings or dependencies.',
+    mayBeStagedLater: true,
+    stagedNow: false
+  }),
+  Object.freeze({
+    batchId: 'review-packaging',
+    label: 'Review packaging metadata',
+    reviewRisk: 'low',
+    reviewFocus: 'Confirm review handoff material does not stage, commit, push, or open PRs.',
+    mayBeStagedLater: true,
+    stagedNow: false
+  })
+]);
+
+const reviewPackagingCommands = Object.freeze([
+  'pnpm spec:index --check',
+  'pnpm contracts:check',
+  'pnpm --filter @aura/runtime-governance lint',
+  'pnpm --filter @aura/runtime-governance typecheck',
+  'pnpm --filter @aura/runtime-governance test',
+  'pnpm --filter @aura/runtime-governance build',
+  'pnpm --filter @aura/test-harness lint',
+  'pnpm --filter @aura/test-harness typecheck',
+  'pnpm --filter @aura/test-harness test',
+  'pnpm --filter @aura/test-harness build',
+  'pnpm lint',
+  'pnpm typecheck',
+  'pnpm test',
+  'pnpm ci:security',
+  'NEXT_TELEMETRY_DISABLED=1 pnpm build',
+  'git diff --check'
+]);
+
+export function buildPostSpree327ReviewPackagingHarnessReport() {
+  const postSpree277QaReport = buildPostSpree277StaticShellQaReport();
+
+  return Object.freeze({
+    sourceHealth: Object.freeze({
+      generatedSpecGaps: contracts.sourceHealth.generatedSpecGaps,
+      productBehaviorImplemented: contracts.safety.productBehaviorImplemented
+    }),
+    specGapRange: Object.freeze(['SPEC_GAP-0336', 'SPEC_GAP-0365']),
+    status: 'resolved',
+    selectedOption: 'option-1',
+    implementation: 'metadata_only_review_packaging_harness_evidence',
+    dirtyWorktreeSnapshot: Object.freeze({
+      observedShortStatusEntriesAtPlanning: 302,
+      sourceCommand: 'git status --short | wc -l',
+      sourceDate: '2026-05-19',
+      acceptedReviewMaterial: true,
+      destructiveCleanupPerformed: false,
+      trackedSourceReverted: false,
+      acceptedArtifactsDeleted: false
+    }),
+    reviewBatchManifest: reviewPackagingBatchManifest,
+    acceptedUntrackedStagingMap: Object.freeze({
+      mapsAcceptedUntrackedFilesForLaterStaging: true,
+      stagesFilesNow: false,
+      commitsFilesNow: false,
+      pushesFilesNow: false,
+      opensPullRequestsNow: false
+    }),
+    commandPack: reviewPackagingCommands,
+    staticShellReviewPack: Object.freeze({
+      moduleCount: postSpree277QaReport.staticQaCheckpoint.moduleCount,
+      screenCount: postSpree277QaReport.staticQaCheckpoint.screenCount,
+      routeCount: postSpree277QaReport.staticQaCheckpoint.routeCount,
+      sourceDetailOnly: true,
+      disabledStaticShellsOnly: true,
+      productBehaviorImplemented: false
+    }),
+    generatedControlFreshness: Object.freeze({
+      specIndexCheckRequired: true,
+      contractsCheckRequired: true,
+      generatedDocsAreProductAuthority: false,
+      productBehaviorImplemented: false
+    }),
+    cachePolicy: Object.freeze({
+      ignoredBuildCacheQuarantineAllowed: true,
+      trackedCleanupAllowed: false,
+      acceptedArtifactDeletionAllowed: false,
+      destructiveResetAllowed: false
+    }),
+    guardrails: Object.freeze({
+      stagesCommitsOrPushes: false,
+      opensPullRequests: false,
+      mutatesGitHubSettings: false,
+      upgradesDependencies: false,
+      splitsBranches: false,
+      destructiveResetUsed: false,
+      activatesRuntimeBehavior: false,
+      productBehaviorImplemented: false
+    }),
+    productBehaviorImplemented: false,
+    safety: shellHarnessSafety
+  });
+}
+
+export function validatePostSpree327ReviewPackagingHarness() {
+  const report = buildPostSpree327ReviewPackagingHarnessReport();
+  const errors = [];
+
+  if (report.sourceHealth.generatedSpecGaps !== 0) errors.push('generated spec gaps must remain zero');
+  if (report.sourceHealth.productBehaviorImplemented !== false) errors.push('product behavior must remain disabled');
+  if (report.reviewBatchManifest.length !== 7) errors.push('review packaging must expose seven review batches');
+  if (report.acceptedUntrackedStagingMap.stagesFilesNow !== false) errors.push('review packaging must not stage files');
+  if (report.acceptedUntrackedStagingMap.opensPullRequestsNow !== false) errors.push('review packaging must not open PRs');
+  if (report.staticShellReviewPack.moduleCount !== 36) errors.push('static shell module count must remain 36');
+  if (report.staticShellReviewPack.screenCount !== 180) errors.push('static shell screen count must remain 180');
+  if (report.staticShellReviewPack.routeCount !== 180) errors.push('static shell route count must remain 180');
+  if (report.generatedControlFreshness.generatedDocsAreProductAuthority !== false) {
+    errors.push('generated docs must remain operational controls, not product authority');
+  }
+  if (report.cachePolicy.trackedCleanupAllowed !== false) errors.push('tracked cleanup must remain out of scope');
+  if (report.guardrails.stagesCommitsOrPushes !== false) errors.push('staging, commit, and push must remain out of scope');
+  if (report.guardrails.activatesRuntimeBehavior !== false) errors.push('runtime behavior must remain disabled');
+  if (report.productBehaviorImplemented !== false) errors.push('review packaging harness must not implement product behavior');
+
+  return Object.freeze({
+    ok: errors.length === 0,
+    errors: Object.freeze(errors),
+    report
   });
 }
 
@@ -720,10 +1256,16 @@ export default Object.freeze({
   apiContractReadinessSafety,
   apiEnvelopeAuthorities,
   buildApiContractReadinessReport,
+  buildPostSpree277StaticShellQaReport,
+  buildPostSpree327ReviewPackagingHarnessReport,
   buildShellHarnessReport,
+  buildStaticShellQaEvidenceReport,
   getShellHarnessModule,
   shellHarnessModules,
   shellHarnessSafety,
   validateApiContractReadiness,
-  validateShellHarnessCoverage
+  validatePostSpree277StaticShellQa,
+  validatePostSpree327ReviewPackagingHarness,
+  validateShellHarnessCoverage,
+  validateStaticShellQaEvidence
 });

@@ -1,6 +1,6 @@
 # Recommended Build Order
 
-Generated: 2026-05-18T16:58:57.149Z
+Generated: 2026-05-19T16:32:07.917Z
 
 This order is derived from `AGENTS.md` first-build rules plus current source-of-truth artifact traceability. It is not a feature implementation plan.
 

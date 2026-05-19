@@ -17,10 +17,30 @@ pnpm contracts:check
 pnpm lint
 pnpm typecheck
 pnpm test
+pnpm ci:security
 pnpm build
 ```
 
 The root `lint`, `typecheck`, `test`, and `build` scripts run a source-of-truth preflight first, then execute package-level scripts across existing tool/package workspaces. README-only app and service directories are intentionally not treated as runtime packages yet.
+
+## GitHub Actions CI
+
+GitHub Actions runs the same deterministic source-of-truth and workspace gates used locally:
+
+- `pnpm install --frozen-lockfile`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- generated artifact freshness checks for `docs/generated` and generated contract output
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+The `ci:security` gate is non-product-functional. It scans committed and pending source files for common secret patterns, then runs `pnpm audit --audit-level high --prod`. It does not inspect live systems, credentials, PHI, runtime data, or external healthcare integrations.
+
+Pull requests also run GitHub's dependency review action with a high-severity failure threshold. Dependabot is configured for weekly GitHub Actions and npm ecosystem updates so build tooling and package dependencies do not silently drift.
 
 ## Shared contracts
 
