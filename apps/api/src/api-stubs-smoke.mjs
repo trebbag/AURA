@@ -10,6 +10,11 @@ import {
   apiRuntimeBoundaryContract,
   apiRuntimeReadinessBlocker,
   apiStubSafety,
+  apiDisabledValidationShellErrorCatalog,
+  apiDisabledValidationShellPolicy,
+  apiDisabledValidationShellReadinessMatrix,
+  apiDisabledValidationShellSafety,
+  buildApiDisabledValidationShellReport,
   buildApiResponseEnvelopePreview,
   buildApiStubRegistryReport,
   createDisabledApiRuntimeShell,
@@ -18,7 +23,9 @@ import {
   getApiRouteDescriptor,
   getApiRouteDescriptorsForPath,
   previewApiGovernanceForOperation,
+  previewApiDisabledValidationShell,
   previewApiRequestValidation,
+  validateApiDisabledValidationShell,
   validateApiStubRegistry
 } from './index.mjs';
 
@@ -197,6 +204,73 @@ assert.equal(apiRuntimeDisabledShellSmokeGate.startsServer, false);
 assert.equal(apiRuntimeDisabledShellSmokeGate.activeRouteCount, 0);
 assert.equal(apiRuntimeDisabledShellSmokeGate.productBehaviorImplemented, false);
 
+assert.equal(apiDisabledValidationShellPolicy.status, 'resolved');
+assert.deepEqual(apiDisabledValidationShellPolicy.specGapRange, ['SPEC_GAP-0416', 'SPEC_GAP-0435']);
+assert.equal(apiDisabledValidationShellPolicy.recommendedLaneSource, 'API_DISABLED_RUNTIME_VALIDATION_SHELL');
+assert.equal(apiDisabledValidationShellPolicy.operationDescriptorCount, 1278);
+assert.equal(apiDisabledValidationShellPolicy.startsServer, false);
+assert.equal(apiDisabledValidationShellPolicy.registersEndpointHandlers, false);
+assert.equal(apiDisabledValidationShellPolicy.validatesLiveRequests, false);
+assert.equal(apiDisabledValidationShellPolicy.productBehaviorImplemented, false);
+assert.equal(apiDisabledValidationShellErrorCatalog.length, 9);
+assert(apiDisabledValidationShellErrorCatalog.some((error) => error.code === 'BODY_PAYLOAD_NOT_ACCEPTED_IN_DISABLED_VALIDATION_SHELL'));
+assert.equal(apiDisabledValidationShellReadinessMatrix.status, 'passing_side_effect_free_contract');
+assert.equal(apiDisabledValidationShellReadinessMatrix.counts.operations, 1278);
+assert.equal(apiDisabledValidationShellReadinessMatrix.counts.activeRuntimeHandlers, 0);
+assert.equal(apiDisabledValidationShellReadinessMatrix.counts.activeListeners, 0);
+assert.equal(apiDisabledValidationShellReadinessMatrix.startsServer, false);
+assert.equal(apiDisabledValidationShellReadinessMatrix.performsDatabaseAccess, false);
+assert.equal(apiDisabledValidationShellSafety.syntheticDataOnly, true);
+for (const [key, value] of Object.entries(apiDisabledValidationShellSafety)) {
+  if (key === 'syntheticDataOnly') continue;
+  assert.equal(value, false, `${key} must remain false`);
+}
+
+const disabledValidationPreview = previewApiDisabledValidationShell({
+  operationId: 'getApiV61M07Health',
+  method: 'GET',
+  path: '/api/v6.1/m07/health'
+});
+assert.equal(disabledValidationPreview.ok, true);
+assert.equal(disabledValidationPreview.sideEffectFree, true);
+assert.equal(disabledValidationPreview.nonAuthoritative, true);
+assert.equal(disabledValidationPreview.descriptorStatus, 'known_descriptor');
+assert.equal(disabledValidationPreview.startsServer, false);
+assert.equal(disabledValidationPreview.registersEndpointHandlers, false);
+assert.equal(disabledValidationPreview.validatesLiveRequests, false);
+assert.equal(disabledValidationPreview.productBehaviorImplemented, false);
+
+const noisyDisabledValidationPreview = previewApiDisabledValidationShell({
+  operationId: 'patient Jane Doe MRN 123',
+  method: 'diagnosis text',
+  path: '/secret/token/path',
+  headers: { authorization: 'secret token' },
+  query: { patient: 'Jane Doe' },
+  body: { clinicalText: 'raw clinical text' }
+});
+const noisyDisabledValidationJson = JSON.stringify(noisyDisabledValidationPreview);
+assert.equal(noisyDisabledValidationPreview.ok, false);
+assert.equal(noisyDisabledValidationPreview.operationId, 'unknown_operation');
+assert.equal(noisyDisabledValidationPreview.suppliedMetadataCounts.headerLabelCount, 1);
+assert.equal(noisyDisabledValidationPreview.suppliedMetadataCounts.queryLabelCount, 1);
+assert.equal(noisyDisabledValidationPreview.suppliedMetadataCounts.bodyFieldCount, 1);
+assert.equal(noisyDisabledValidationJson.includes('Jane Doe'), false);
+assert.equal(noisyDisabledValidationJson.includes('MRN'), false);
+assert.equal(noisyDisabledValidationJson.includes('secret token'), false);
+assert.equal(noisyDisabledValidationJson.includes('raw clinical text'), false);
+
+const disabledValidationReport = buildApiDisabledValidationShellReport();
+assert.equal(disabledValidationReport.sourceHealth.generatedSpecGaps, 0);
+assert.equal(disabledValidationReport.sourceHealth.productBehaviorImplemented, false);
+assert.equal(disabledValidationReport.policy.futureActivationRequiresSpecGap, true);
+assert.equal(disabledValidationReport.validPreview.ok, true);
+assert.equal(disabledValidationReport.unknownPreview.ok, false);
+assert.equal(disabledValidationReport.safety.startsServer, false);
+
+const disabledValidation = validateApiDisabledValidationShell();
+assert.equal(disabledValidation.ok, true);
+assert.deepEqual(disabledValidation.errors, []);
+
 const report = buildApiStubRegistryReport();
 assert.equal(report.sourceHealth.generatedSpecGaps, 0);
 assert.equal(report.sourceHealth.productBehaviorImplemented, false);
@@ -215,6 +289,9 @@ assert.equal(report.disabledRuntimeShell.startsServer, false);
 assert.equal(report.runtimeDependencyDecision.specGapId, 'SPEC_GAP-0055');
 assert.equal(report.routeDescriptorCount, 1278);
 assert.equal(report.runtimeDisabledShellSmokeGate.activeRouteCount, 0);
+assert.equal(report.disabledValidationShell.policy.status, 'resolved');
+assert.equal(report.disabledValidationShell.validPreview.ok, true);
+assert.equal(report.disabledValidationShell.unknownPreview.ok, false);
 
 const healthStub = getApiOperationStub('getApiV61M07Health');
 assert.equal(healthStub?.operationId, 'getApiV61M07Health');

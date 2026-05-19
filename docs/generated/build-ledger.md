@@ -1295,3 +1295,66 @@ Completed locally on 2026-05-19 as a stacked branch from `codex/aura-spree-357-r
 ## Next Stop Condition
 
 Stop for human review at Spree 407. A future explicit SPEC_GAP is required before implementing the recommended `API_DISABLED_RUNTIME_VALIDATION_SHELL` lane or any other executable runtime behavior.
+
+---
+
+# Spree 408-427: API Disabled Runtime Validation Shell Hardening
+
+## Status
+
+Completed locally on 2026-05-19 as a stacked branch from `codex/aura-runtime-decision-dossier-spree-407`. Human review is required before any live API runtime activation. This tranche hardens only the side-effect-free disabled API validation shell and does not start servers, listen on ports, register endpoint handlers, call handlers, validate live requests, parse runtime payloads, serialize live HTTP responses, perform HTTP requests, enforce authorization or RBAC, create audit records, persist audit records, deduplicate idempotency keys, access databases, emit events, consume events, route workflows, call external systems, perform writeback, send patient communications, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control decisioning, perform AI behavior, or implement product behavior.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0416-api-disabled-validation-shell-lane-authorization.md`
+- `SPEC_GAP-0417-api-validation-shell-source-artifact-lock.md`
+- `SPEC_GAP-0418-api-validation-shell-operation-descriptor-contract.md`
+- `SPEC_GAP-0419-api-validation-shell-method-path-contract.md`
+- `SPEC_GAP-0420-api-validation-shell-unknown-operation-policy.md`
+- `SPEC_GAP-0421-api-validation-shell-missing-metadata-policy.md`
+- `SPEC_GAP-0422-api-validation-shell-payload-boundary-policy.md`
+- `SPEC_GAP-0423-api-validation-shell-error-catalog.md`
+- `SPEC_GAP-0424-api-validation-shell-redaction-proof.md`
+- `SPEC_GAP-0425-api-validation-shell-disabled-handler-proof.md`
+- `SPEC_GAP-0426-api-validation-shell-no-listener-proof.md`
+- `SPEC_GAP-0427-api-validation-shell-no-auth-enforcement-proof.md`
+- `SPEC_GAP-0428-api-validation-shell-no-audit-persistence-proof.md`
+- `SPEC_GAP-0429-api-validation-shell-no-db-event-workflow-proof.md`
+- `SPEC_GAP-0430-api-validation-shell-report-contract.md`
+- `SPEC_GAP-0431-api-validation-shell-runtime-governance-crosslink.md`
+- `SPEC_GAP-0432-api-validation-shell-smoke-gate.md`
+- `SPEC_GAP-0433-api-validation-shell-generated-control-refresh.md`
+- `SPEC_GAP-0434-api-validation-shell-pr-evidence-pack.md`
+- `SPEC_GAP-0435-api-validation-shell-human-review-checkpoint.md`
+
+## Implementation Summary
+
+- Extended `@aura/api` with `apiDisabledValidationShellPolicy`, `apiDisabledValidationShellErrorCatalog`, `apiDisabledValidationShellReadinessMatrix`, `apiDisabledValidationShellSafety`, `previewApiDisabledValidationShell()`, `buildApiDisabledValidationShellReport()`, and `validateApiDisabledValidationShell()`.
+- The disabled validation shell evaluates OpenAPI operation ID, HTTP method, and path labels only. It rejects body/header/query payload values as forbidden in this phase and returns field-path/code/type labels without echoing raw values.
+- Smoke coverage proves a known descriptor passes, unknown or noisy metadata fails safely, patient-like/secret/clinical strings are not echoed, active handler/listener counts remain zero, and all runtime side-effect flags remain false.
+- Added 20 resolved SPEC_GAP documents and refreshed generated source-control artifacts with `pnpm spec:index`; `generatedSpecGaps` remained `0`.
+
+## Tests Run
+
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## QA / Healthcare-Safety Review
+
+- The new API exports are static metadata, deterministic side-effect-free previews, and validation-shell evidence only. They do not enforce RBAC/ABAC, authorize actions, deny real actions, create denied-action audit records, create audit records, persist audit records, write audit storage, access databases, call identity systems, call APIs, route workflows, emit events, consume events, replay events, create dead letters, write back, send patient communications, provision Azure resources, create synthetic patient records, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control decisioning, perform AI behavior, or implement product behavior.
+- PHI-safe output is limited to operation IDs, module IDs, route paths, HTTP method labels, field paths, error codes, expected labels, received JSON type labels, source artifact references, SPEC_GAP IDs, counts, and disabled behavior flags.
+
+## Next Stop Condition
+
+Stop for human review at Spree 427. A future explicit SPEC_GAP is required before implementing endpoint handlers, server listeners, live request validation, live payload parsing, authorization enforcement, audit persistence, idempotency deduplication, database access, network transport, or product behavior.

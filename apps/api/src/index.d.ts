@@ -101,6 +101,7 @@ export interface ApiStubRegistryReport {
   disabledRuntimeShell: ApiDisabledRuntimeShell;
   routeDescriptorCount: number;
   runtimeDisabledShellSmokeGate: typeof apiRuntimeDisabledShellSmokeGate;
+  disabledValidationShell: Readonly<Record<string, unknown>>;
   safety: typeof apiStubSafety;
 }
 
@@ -181,6 +182,10 @@ export declare const apiRuntimeBoundaryContract: Readonly<{
 }>;
 export declare const apiDisabledRuntimeShell: Readonly<ApiDisabledRuntimeShell>;
 export declare const apiRuntimeDisabledShellSmokeGate: Readonly<Record<string, unknown>>;
+export declare const apiDisabledValidationShellSafety: Readonly<Record<string, boolean>>;
+export declare const apiDisabledValidationShellPolicy: Readonly<Record<string, unknown>>;
+export declare const apiDisabledValidationShellErrorCatalog: readonly Readonly<Record<string, unknown>>[];
+export declare const apiDisabledValidationShellReadinessMatrix: Readonly<Record<string, unknown>>;
 export declare const apiOperationStubs: readonly ApiOperationStub[];
 export declare const apiOperationStubsById: Partial<Record<OperationId, ApiOperationStub>>;
 export declare const apiOperationStubsByModule: Partial<Record<ModuleId, readonly ApiOperationStub[]>>;
@@ -195,6 +200,9 @@ export declare function createDisabledApiRuntimeShell(): Readonly<Record<string,
 export declare function previewApiRequestValidation(input?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
 export declare function buildApiResponseEnvelopePreview(input?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
 export declare function previewApiGovernanceForOperation(input?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
+export declare function previewApiDisabledValidationShell(input?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
+export declare function buildApiDisabledValidationShellReport(): Readonly<Record<string, unknown>>;
+export declare function validateApiDisabledValidationShell(input?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
 export declare function buildApiStubRegistryReport(): ApiStubRegistryReport;
 export declare function validateApiStubRegistry(): Readonly<{
   ok: boolean;
@@ -230,7 +238,12 @@ declare const defaultExport: Readonly<{
   apiRuntimeBoundaryContract: typeof apiRuntimeBoundaryContract;
   apiRuntimeReadinessBlocker: typeof apiRuntimeReadinessBlocker;
   apiStubSafety: typeof apiStubSafety;
+  apiDisabledValidationShellErrorCatalog: typeof apiDisabledValidationShellErrorCatalog;
+  apiDisabledValidationShellPolicy: typeof apiDisabledValidationShellPolicy;
+  apiDisabledValidationShellReadinessMatrix: typeof apiDisabledValidationShellReadinessMatrix;
+  apiDisabledValidationShellSafety: typeof apiDisabledValidationShellSafety;
   buildApiResponseEnvelopePreview: typeof buildApiResponseEnvelopePreview;
+  buildApiDisabledValidationShellReport: typeof buildApiDisabledValidationShellReport;
   buildApiStubRegistryReport: typeof buildApiStubRegistryReport;
   createDisabledApiRuntimeShell: typeof createDisabledApiRuntimeShell;
   getApiOperationStub: typeof getApiOperationStub;
@@ -238,7 +251,9 @@ declare const defaultExport: Readonly<{
   getApiRouteDescriptor: typeof getApiRouteDescriptor;
   getApiRouteDescriptorsForPath: typeof getApiRouteDescriptorsForPath;
   previewApiGovernanceForOperation: typeof previewApiGovernanceForOperation;
+  previewApiDisabledValidationShell: typeof previewApiDisabledValidationShell;
   previewApiRequestValidation: typeof previewApiRequestValidation;
+  validateApiDisabledValidationShell: typeof validateApiDisabledValidationShell;
   validateApiStubRegistry: typeof validateApiStubRegistry;
 }>;
 export default defaultExport;
