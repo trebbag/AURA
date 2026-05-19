@@ -95,6 +95,18 @@ import {
   subsystemReviewPackPolicies,
   validatePostSpree327ReviewPackaging
 } from './post-spree327-review-packaging.mjs';
+import {
+  buildCrossRuntimeDecisionDossierReport,
+  crossRuntimeActivationDecisionDossier,
+  crossRuntimeDecisionDossierPolicies,
+  crossRuntimeDecisionDossierPoliciesByCategory,
+  crossRuntimeDecisionDossierPoliciesBySpecGapId,
+  recommendedFirstExecutableLane,
+  runtimeActivationAreaReadinessMatrix,
+  runtimeActivationBlockerRegister,
+  runtimeActivationDependencyGraph,
+  validateCrossRuntimeDecisionDossier
+} from './cross-runtime-decision-dossier.mjs';
 
 function deepFreeze(value) {
   if (!value || typeof value !== 'object' || Object.isFrozen(value)) {
@@ -2113,6 +2125,13 @@ export const runtimeGovernanceReadinessGates = deepFreeze([
     evidence: policy.sourceArtifacts.at(-1),
     currentValue: policy.implementation,
     requiredValue: 'option-1 metadata-only post-Spree 327 review packaging, guardrail, evidence pack, or human handoff policy'
+  })),
+  ...crossRuntimeDecisionDossierPolicies.map((policy) => ({
+    gateId: policy.specGapId,
+    status: 'passing_current_metadata',
+    evidence: policy.sourceArtifacts.at(-1),
+    currentValue: policy.implementation,
+    requiredValue: 'option-1 metadata-only cross-runtime activation decision dossier policy'
   }))
 ]);
 
@@ -2175,6 +2194,7 @@ export const runtimeGovernanceContract = deepFreeze({
   staticQaReleaseReadinessPolicyCount: staticQaReleaseReadinessPolicies.length,
   postSpree277ReadinessPolicyCount: postSpree277ReadinessPolicies.length,
   postSpree327ReviewPackagingPolicyCount: postSpree327ReviewPackagingPolicies.length,
+  crossRuntimeDecisionDossierPolicyCount: crossRuntimeDecisionDossierPolicies.length,
   readinessGateCount: runtimeGovernanceReadinessGates.length,
   passingMetadataGateCount: runtimeGovernanceReadinessGates.filter((gate) => gate.status === 'passing_current_metadata').length,
   passingSideEffectFreeContractGateCount: runtimeGovernanceReadinessGates.filter((gate) => gate.status === 'passing_side_effect_free_contract').length,
@@ -2205,6 +2225,7 @@ export const runtimeGovernanceContract = deepFreeze({
   staticQaReleaseReadiness: buildStaticQaReleaseReadinessReport(),
   postSpree277Readiness: buildPostSpree277ReadinessReport(),
   postSpree327ReviewPackaging: buildPostSpree327ReviewPackagingReport(),
+  crossRuntimeDecisionDossier: buildCrossRuntimeDecisionDossierReport(),
   eventRuntimeCurrentPhase,
   staticMetadataOnly: true,
   productBehaviorImplemented: false,
@@ -2243,6 +2264,7 @@ export function buildRuntimeGovernanceReport() {
     staticQaReleaseReadiness: buildStaticQaReleaseReadinessReport(),
     postSpree277Readiness: buildPostSpree277ReadinessReport(),
     postSpree327ReviewPackaging: buildPostSpree327ReviewPackagingReport(),
+    crossRuntimeDecisionDossier: buildCrossRuntimeDecisionDossierReport(),
     contract: runtimeGovernanceContract,
     candidateTranches: runtimeGovernanceCandidateTranches,
     readinessGates: runtimeGovernanceReadinessGates,
@@ -2273,6 +2295,7 @@ export function validateRuntimeGovernanceReadiness() {
   const staticQaReleaseValidation = validateStaticQaReleaseReadiness();
   const postSpree277Validation = validatePostSpree277Readiness();
   const postSpree327Validation = validatePostSpree327ReviewPackaging();
+  const crossRuntimeDecisionDossierValidation = validateCrossRuntimeDecisionDossier();
 
   if (!runtimeActivationValidation.ok) {
     errors.push(...runtimeActivationValidation.errors);
@@ -2288,6 +2311,10 @@ export function validateRuntimeGovernanceReadiness() {
 
   if (!postSpree327Validation.ok) {
     errors.push(...postSpree327Validation.errors);
+  }
+
+  if (!crossRuntimeDecisionDossierValidation.ok) {
+    errors.push(...crossRuntimeDecisionDossierValidation.errors);
   }
 
   if (report.decision.specGapId !== 'SPEC_GAP-0042' || report.decision.status !== 'resolved') {
@@ -2591,6 +2618,16 @@ export function validateRuntimeGovernanceReadiness() {
     errors.push('post-Spree 327 review packaging must remain metadata-only, source-backed, unstaged, and runtime-activation blocked');
   }
 
+  if (
+    report.crossRuntimeDecisionDossier.policyCount !== 50 ||
+    report.crossRuntimeDecisionDossier.recommendedFirstExecutableLane.laneId !== 'API_DISABLED_RUNTIME_VALIDATION_SHELL' ||
+    report.crossRuntimeDecisionDossier.recommendedFirstExecutableLane.executableRuntimeActivated !== false ||
+    report.crossRuntimeDecisionDossier.readinessMatrix.areas.some((area) => area.readyForExecutableRuntime !== false) ||
+    report.crossRuntimeDecisionDossier.forbiddenExportScan.forbiddenExportsDetected.length !== 0
+  ) {
+    errors.push('cross-runtime decision dossier must recommend only the API disabled validation shell while keeping every runtime area blocked');
+  }
+
   if (report.eventRuntimePlanning.currentPhase !== 'PHASE_1_METADATA_ONLY_RUNTIME_PLANNING') {
     errors.push('event runtime must remain in metadata-only planning phase');
   }
@@ -2621,6 +2658,7 @@ export {
   azureDeploymentIdentityBoundaryPolicy,
   azureScaffoldSkeletonValidation,
   backlogTraceabilityCoverageMatrix,
+  buildCrossRuntimeDecisionDossierReport,
   buildPostSpree277ReadinessReport,
   buildPostSpree327ReviewPackagingReport,
   buildReviewReadinessReport,
@@ -2633,6 +2671,10 @@ export {
   commercialStaticReadinessEvidencePack,
   commercialReviewCheckpointPackage,
   contractProvenanceManifest,
+  crossRuntimeActivationDecisionDossier,
+  crossRuntimeDecisionDossierPolicies,
+  crossRuntimeDecisionDossierPoliciesByCategory,
+  crossRuntimeDecisionDossierPoliciesBySpecGapId,
   crossRuntimeForbiddenExportScan,
   databaseObjectCoverageMatrix,
   deniedActionAuditPreviewCompositionContract,
@@ -2648,6 +2690,7 @@ export {
   humanReviewHandoffPolicies,
   openApiOperationCoverageMatrix,
   permissionRiskTierMatrix,
+  recommendedFirstExecutableLane,
   postSpree327ReviewPackagingPolicies,
   postSpree327ReviewPackagingPoliciesByCategory,
   postSpree327ReviewPackagingPoliciesBySpecGapId,
@@ -2669,6 +2712,9 @@ export {
   reviewBatchFileManifest,
   rbacContractCoverageMatrix,
   runtimeActivationDecisionPacketIndex,
+  runtimeActivationAreaReadinessMatrix,
+  runtimeActivationBlockerRegister,
+  runtimeActivationDependencyGraph,
   runtimeActivationPrerequisitePolicies,
   runtimeActivationPrerequisitePoliciesByCategory,
   runtimeActivationPrerequisitePoliciesBySpecGapId,
@@ -2686,6 +2732,7 @@ export {
   syntheticFixturePrivacyHygieneGate,
   testReferenceCoverageMatrix,
   validateAuditEvidencePreview,
+  validateCrossRuntimeDecisionDossier,
   validateReviewReadinessPolicies,
   validateRuntimeActivationPrerequisites,
   validatePostSpree277Readiness,
@@ -2708,6 +2755,7 @@ export default Object.freeze({
   backlogTraceabilityCoverageMatrix,
   breakGlassAuditPolicy,
   buildAuditEnvelopePreview,
+  buildCrossRuntimeDecisionDossierReport,
   buildPostSpree277ReadinessReport,
   buildPostSpree327ReviewPackagingReport,
   buildReviewReadinessReport,
@@ -2723,6 +2771,10 @@ export default Object.freeze({
   contractProvenanceManifest,
   consentDecisionPolicy,
   crossRuntimeForbiddenExportScan,
+  crossRuntimeActivationDecisionDossier,
+  crossRuntimeDecisionDossierPolicies,
+  crossRuntimeDecisionDossierPoliciesByCategory,
+  crossRuntimeDecisionDossierPoliciesBySpecGapId,
   databaseObjectCoverageMatrix,
   deniedActionAuditPolicy,
   deniedActionAuditPreviewCompositionContract,
@@ -2746,6 +2798,7 @@ export default Object.freeze({
   humanReviewHandoffPolicies,
   openApiOperationCoverageMatrix,
   permissionRiskTierMatrix,
+  recommendedFirstExecutableLane,
   postSpree327ReviewPackagingPolicies,
   postSpree327ReviewPackagingPoliciesByCategory,
   postSpree327ReviewPackagingPoliciesBySpecGapId,
@@ -2776,6 +2829,9 @@ export default Object.freeze({
   rbacContractCoverageMatrix,
   rbacTestReferenceDeniedActionCrosslinks,
   runtimeActivationDecisionPacketIndex,
+  runtimeActivationAreaReadinessMatrix,
+  runtimeActivationBlockerRegister,
+  runtimeActivationDependencyGraph,
   runtimeActivationPrerequisitePolicies,
   runtimeActivationPrerequisitePoliciesByCategory,
   runtimeActivationPrerequisitePoliciesBySpecGapId,
@@ -2799,6 +2855,7 @@ export default Object.freeze({
   syntheticFixturePrivacyHygieneGate,
   testReferenceCoverageMatrix,
   validateAuditEvidencePreview,
+  validateCrossRuntimeDecisionDossier,
   validateReviewReadinessPolicies,
   validateRuntimeActivationPrerequisites,
   validatePostSpree277Readiness,

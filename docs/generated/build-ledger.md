@@ -1196,3 +1196,102 @@ Completed locally on 2026-05-19. Human review checkpoint required before staging
 ## Next Stop Condition
 
 Stop for human review at Spree 357. Focused and full gates passed. The next controlled step must be an explicit request for staging/PR packaging, additional static review evidence, or a new explicit runtime-activation SPEC_GAP decision before any runtime behavior or product behavior.
+
+---
+
+# Spree 358-407: Cross-Runtime Activation Decision Dossier
+
+## Status
+
+Completed locally on 2026-05-19 as a stacked branch from `codex/aura-spree-357-review-packaging`. Human review is required before implementing the recommended future runtime lane. This tranche does not activate executable RBAC/ABAC enforcement, denied-action behavior, audit persistence, API endpoint runtime, API client transport, event middleware, replay/dead-letter execution, workflow routing, patient messaging, writeback, Azure provisioning, generated patient-like records, clinical behavior, billing behavior, infection-control action, AI execution, or product behavior.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0366-cross-runtime-readiness-inventory.md`
+- `SPEC_GAP-0367-source-artifact-lock-for-runtime-decision.md`
+- `SPEC_GAP-0368-runtime-area-readiness-matrix.md`
+- `SPEC_GAP-0369-runtime-activation-dependency-graph.md`
+- `SPEC_GAP-0370-runtime-blocker-register.md`
+- `SPEC_GAP-0371-runtime-risk-tier-model.md`
+- `SPEC_GAP-0372-runtime-decision-evidence-label-policy.md`
+- `SPEC_GAP-0373-cross-runtime-inventory-checkpoint.md`
+- `SPEC_GAP-0374-rbac-enforcement-readiness-depth.md`
+- `SPEC_GAP-0375-rbac-denied-action-boundary-depth.md`
+- `SPEC_GAP-0376-rbac-break-glass-dependency-depth.md`
+- `SPEC_GAP-0377-rbac-consent-dependency-depth.md`
+- `SPEC_GAP-0378-rbac-healthcare-safety-test-depth.md`
+- `SPEC_GAP-0379-rbac-static-preview-to-runtime-blocker.md`
+- `SPEC_GAP-0380-rbac-audit-coupling-sequencing.md`
+- `SPEC_GAP-0381-rbac-enforcement-decision-checkpoint.md`
+- `SPEC_GAP-0382-audit-persistence-readiness-depth.md`
+- `SPEC_GAP-0383-audit-storage-envelope-depth.md`
+- `SPEC_GAP-0384-audit-retention-redaction-depth.md`
+- `SPEC_GAP-0385-audit-tenant-idempotency-depth.md`
+- `SPEC_GAP-0386-audit-evidence-validation-depth.md`
+- `SPEC_GAP-0387-audit-dead-letter-replay-coupling.md`
+- `SPEC_GAP-0388-audit-healthcare-safety-test-depth.md`
+- `SPEC_GAP-0389-audit-persistence-decision-checkpoint.md`
+- `SPEC_GAP-0390-api-runtime-readiness-depth.md`
+- `SPEC_GAP-0391-api-disabled-handler-boundary-depth.md`
+- `SPEC_GAP-0392-api-request-validation-preview-depth.md`
+- `SPEC_GAP-0393-api-response-envelope-preview-depth.md`
+- `SPEC_GAP-0394-api-auth-audit-idempotency-coupling.md`
+- `SPEC_GAP-0395-api-client-transport-readiness-depth.md`
+- `SPEC_GAP-0396-api-client-runtime-decision-checkpoint.md`
+- `SPEC_GAP-0397-event-runtime-readiness-depth.md`
+- `SPEC_GAP-0398-event-envelope-storage-depth.md`
+- `SPEC_GAP-0399-event-dead-letter-depth.md`
+- `SPEC_GAP-0400-event-replay-depth.md`
+- `SPEC_GAP-0401-event-idempotency-depth.md`
+- `SPEC_GAP-0402-workflow-routing-runtime-depth.md`
+- `SPEC_GAP-0403-event-workflow-decision-checkpoint.md`
+- `SPEC_GAP-0404-azure-provisioning-readiness-depth.md`
+- `SPEC_GAP-0405-azure-identity-secret-boundary-depth.md`
+- `SPEC_GAP-0406-synthetic-fixture-generation-readiness-depth.md`
+- `SPEC_GAP-0407-synthetic-fixture-privacy-depth.md`
+- `SPEC_GAP-0408-azure-fixture-decision-checkpoint.md`
+- `SPEC_GAP-0409-cross-runtime-sequencing-recommendation.md`
+- `SPEC_GAP-0410-first-executable-lane-selection.md`
+- `SPEC_GAP-0411-api-disabled-validation-shell-future-spec.md`
+- `SPEC_GAP-0412-cross-runtime-healthcare-safety-review.md`
+- `SPEC_GAP-0413-cross-runtime-pr-evidence-pack.md`
+- `SPEC_GAP-0414-cross-runtime-ci-checkpoint.md`
+- `SPEC_GAP-0415-cross-runtime-human-review-checkpoint.md`
+
+## Implementation Summary
+
+- Added `packages/runtime-governance/src/cross-runtime-decision-dossier.mjs` with 50 resolved option-1 policies grouped as cross-runtime inventory, RBAC/enforcement decision depth, audit persistence decision depth, API/client decision depth, event/workflow decision depth, Azure/fixture decision depth, and sequencing checkpoint evidence.
+- Added read-only runtime-governance exports for `crossRuntimeActivationDecisionDossier`, `runtimeActivationAreaReadinessMatrix`, `runtimeActivationDependencyGraph`, `recommendedFirstExecutableLane`, `runtimeActivationBlockerRegister`, `buildCrossRuntimeDecisionDossierReport()`, and `validateCrossRuntimeDecisionDossier()`.
+- Recommended exactly one future lane: `API_DISABLED_RUNTIME_VALIDATION_SHELL`. The recommendation is metadata only and requires a later explicit SPEC_GAP before implementation.
+- Extended `@aura/runtime-governance` exports, declarations, report output, readiness gates, and smoke tests. Current runtime-governance gate count is 304: 266 passing metadata gates, 38 passing side-effect-free contract gates, and 0 future-decision gates inside the current metadata contract.
+- Added 50 resolved SPEC_GAP documents and refreshed generated source-control artifacts with `pnpm spec:index`; `generatedSpecGaps` remained `0`.
+
+## Tests Run
+
+- `pnpm --filter @aura/runtime-governance lint`
+- `pnpm --filter @aura/runtime-governance typecheck`
+- `pnpm --filter @aura/runtime-governance test`
+- `pnpm --filter @aura/runtime-governance build`
+- `pnpm --filter @aura/test-harness lint`
+- `pnpm --filter @aura/test-harness typecheck`
+- `pnpm --filter @aura/test-harness test`
+- `pnpm --filter @aura/test-harness build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## QA / Healthcare-Safety Review
+
+- The new exports are static metadata, deterministic decision evidence, or side-effect-free validation/report controls only. They do not enforce RBAC/ABAC, authorize actions, deny real actions, create denied-action audit records, create audit records, persist audit records, write audit storage, access databases, call identity systems, call APIs, route workflows, emit events, consume events, replay events, create dead letters, write back, send patient communications, provision Azure resources, create synthetic patient records, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control decisioning, perform AI behavior, or implement product behavior.
+- PHI-safe output is limited to SPEC_GAP IDs, source references, package/module/screen/route/operation/event/database/RBAC/test/backlog identifiers, counts, readiness labels, dependency labels, blocker labels, risk labels, command labels, human-review labels, and disabled behavior flags.
+- The recommended first future lane is `API_DISABLED_RUNTIME_VALIDATION_SHELL` because it can stay request-metadata-only and disabled, and it does not require audit storage, RBAC enforcement, event runtime, workflow routing, Azure provisioning, or generated patient-like records.
+
+## Next Stop Condition
+
+Stop for human review at Spree 407. A future explicit SPEC_GAP is required before implementing the recommended `API_DISABLED_RUNTIME_VALIDATION_SHELL` lane or any other executable runtime behavior.

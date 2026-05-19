@@ -691,6 +691,7 @@ export interface RuntimeGovernanceContract {
   staticQaReleaseReadinessPolicyCount: number;
   postSpree277ReadinessPolicyCount: number;
   postSpree327ReviewPackagingPolicyCount: number;
+  crossRuntimeDecisionDossierPolicyCount: number;
   readinessGateCount: number;
   passingMetadataGateCount: number;
   passingSideEffectFreeContractGateCount: number;
@@ -724,6 +725,7 @@ export interface RuntimeGovernanceContract {
   staticQaReleaseReadiness: StaticQaReleaseReadinessReport;
   postSpree277Readiness: PostSpree277ReadinessReport;
   postSpree327ReviewPackaging: PostSpree327ReviewPackagingReport;
+  crossRuntimeDecisionDossier: CrossRuntimeDecisionDossierReport;
   safety: RuntimeGovernanceSafety;
 }
 
@@ -758,6 +760,7 @@ export interface RuntimeGovernanceReport {
   staticQaReleaseReadiness: StaticQaReleaseReadinessReport;
   postSpree277Readiness: PostSpree277ReadinessReport;
   postSpree327ReviewPackaging: PostSpree327ReviewPackagingReport;
+  crossRuntimeDecisionDossier: CrossRuntimeDecisionDossierReport;
   contract: RuntimeGovernanceContract;
   candidateTranches: readonly RuntimeGovernanceCandidateTranche[];
   readinessGates: readonly RuntimeGovernanceReadinessGate[];
@@ -781,6 +784,7 @@ export type ReviewReadinessPolicy = Readonly<Record<string, unknown>>;
 export type StaticQaReleaseReadinessPolicy = Readonly<Record<string, unknown>>;
 export type PostSpree277ReadinessPolicy = Readonly<Record<string, unknown>>;
 export type PostSpree327ReviewPackagingPolicy = Readonly<Record<string, unknown>>;
+export type CrossRuntimeDecisionDossierPolicy = Readonly<Record<string, unknown>>;
 
 export interface RuntimeActivationPrerequisiteReport {
   sourceHealth: {
@@ -906,6 +910,32 @@ export interface PostSpree327ReviewPackagingValidationResult {
   report: PostSpree327ReviewPackagingReport;
 }
 
+export interface CrossRuntimeDecisionDossierReport {
+  sourceHealth: {
+    generatedSpecGaps: number;
+    productBehaviorImplemented: boolean;
+  };
+  policyCount: number;
+  categoryCounts: Readonly<Record<string, number>>;
+  policies: readonly CrossRuntimeDecisionDossierPolicy[];
+  dossier: Readonly<Record<string, unknown>>;
+  readinessMatrix: Readonly<Record<string, unknown>>;
+  dependencyGraph: Readonly<Record<string, unknown>>;
+  blockerRegister: Readonly<Record<string, unknown>>;
+  recommendedFirstExecutableLane: Readonly<Record<string, unknown>>;
+  priorDecisionPackets: readonly Readonly<Record<string, unknown>>[];
+  forbiddenExportScan: Readonly<Record<string, unknown>>;
+  previousCheckpoint: Readonly<Record<string, unknown>>;
+  safety: Readonly<Record<string, boolean>>;
+}
+
+export interface CrossRuntimeDecisionDossierValidationResult {
+  ok: boolean;
+  errors: readonly string[];
+  requestedAreaStatus: Readonly<Record<string, unknown>>;
+  report: CrossRuntimeDecisionDossierReport;
+}
+
 export declare const runtimeGovernanceSafety: RuntimeGovernanceSafety;
 export declare const runtimeGovernanceDecision: RuntimeGovernanceDecision;
 export declare const deniedActionAuditPolicy: DeniedActionAuditPolicy;
@@ -953,6 +983,9 @@ export declare const postSpree277ReadinessPoliciesByCategory: Readonly<Record<st
 export declare const postSpree327ReviewPackagingPolicies: readonly PostSpree327ReviewPackagingPolicy[];
 export declare const postSpree327ReviewPackagingPoliciesBySpecGapId: Readonly<Record<string, PostSpree327ReviewPackagingPolicy>>;
 export declare const postSpree327ReviewPackagingPoliciesByCategory: Readonly<Record<string, readonly PostSpree327ReviewPackagingPolicy[]>>;
+export declare const crossRuntimeDecisionDossierPolicies: readonly CrossRuntimeDecisionDossierPolicy[];
+export declare const crossRuntimeDecisionDossierPoliciesBySpecGapId: Readonly<Record<string, CrossRuntimeDecisionDossierPolicy>>;
+export declare const crossRuntimeDecisionDossierPoliciesByCategory: Readonly<Record<string, readonly CrossRuntimeDecisionDossierPolicy[]>>;
 export declare const reviewStabilizationPolicies: readonly PostSpree277ReadinessPolicy[];
 export declare const staticShellQaDepthPolicies: readonly PostSpree277ReadinessPolicy[];
 export declare const generatedControlIntegrityPolicies: readonly PostSpree277ReadinessPolicy[];
@@ -984,6 +1017,11 @@ export declare const runtimeActivationPrerequisiteScorecard: Readonly<Record<str
 export declare const reviewPackagingEvidencePacks: Readonly<Record<string, unknown>>;
 export declare const reviewPackagingGuardrails: Readonly<Record<string, unknown>>;
 export declare const reviewPackagingHumanHandoff: Readonly<Record<string, unknown>>;
+export declare const crossRuntimeActivationDecisionDossier: Readonly<Record<string, unknown>>;
+export declare const runtimeActivationAreaReadinessMatrix: Readonly<Record<string, unknown>>;
+export declare const runtimeActivationDependencyGraph: Readonly<Record<string, unknown>>;
+export declare const recommendedFirstExecutableLane: Readonly<Record<string, unknown>>;
+export declare const runtimeActivationBlockerRegister: Readonly<Record<string, unknown>>;
 export declare const contractProvenanceManifest: Readonly<Record<string, unknown>>;
 export declare const openApiOperationCoverageMatrix: Readonly<Record<string, unknown>>;
 export declare const databaseObjectCoverageMatrix: Readonly<Record<string, unknown>>;
@@ -1022,6 +1060,8 @@ export declare function buildPostSpree277ReadinessReport(): PostSpree277Readines
 export declare function validatePostSpree277Readiness(): PostSpree277ReadinessValidationResult;
 export declare function buildPostSpree327ReviewPackagingReport(): PostSpree327ReviewPackagingReport;
 export declare function validatePostSpree327ReviewPackaging(): PostSpree327ReviewPackagingValidationResult;
+export declare function buildCrossRuntimeDecisionDossierReport(): CrossRuntimeDecisionDossierReport;
+export declare function validateCrossRuntimeDecisionDossier(input?: { areaId?: string }): CrossRuntimeDecisionDossierValidationResult;
 export declare function validateAuditEvidencePreview(input?: { label?: string }): Readonly<Record<string, unknown>>;
 export declare function previewDeniedActionAuditComposition(input?: {
   evidenceLabel?: string;
@@ -1044,6 +1084,7 @@ declare const defaultExport: Readonly<{
   backlogTraceabilityCoverageMatrix: typeof backlogTraceabilityCoverageMatrix;
   breakGlassAuditPolicy: typeof breakGlassAuditPolicy;
   buildAuditEnvelopePreview: typeof buildAuditEnvelopePreview;
+  buildCrossRuntimeDecisionDossierReport: typeof buildCrossRuntimeDecisionDossierReport;
   buildPostSpree277ReadinessReport: typeof buildPostSpree277ReadinessReport;
   buildPostSpree327ReviewPackagingReport: typeof buildPostSpree327ReviewPackagingReport;
   buildReviewReadinessReport: typeof buildReviewReadinessReport;
@@ -1058,6 +1099,10 @@ declare const defaultExport: Readonly<{
   commercialStaticReadinessEvidencePack: typeof commercialStaticReadinessEvidencePack;
   consentDecisionPolicy: typeof consentDecisionPolicy;
   contractProvenanceManifest: typeof contractProvenanceManifest;
+  crossRuntimeActivationDecisionDossier: typeof crossRuntimeActivationDecisionDossier;
+  crossRuntimeDecisionDossierPolicies: typeof crossRuntimeDecisionDossierPolicies;
+  crossRuntimeDecisionDossierPoliciesByCategory: typeof crossRuntimeDecisionDossierPoliciesByCategory;
+  crossRuntimeDecisionDossierPoliciesBySpecGapId: typeof crossRuntimeDecisionDossierPoliciesBySpecGapId;
   crossRuntimeForbiddenExportScan: typeof crossRuntimeForbiddenExportScan;
   databaseObjectCoverageMatrix: typeof databaseObjectCoverageMatrix;
   deniedActionAuditPolicy: typeof deniedActionAuditPolicy;
@@ -1083,6 +1128,7 @@ declare const defaultExport: Readonly<{
   nextStaticShellExpansionReadiness: typeof nextStaticShellExpansionReadiness;
   openApiOperationCoverageMatrix: typeof openApiOperationCoverageMatrix;
   permissionRiskTierMatrix: typeof permissionRiskTierMatrix;
+  recommendedFirstExecutableLane: typeof recommendedFirstExecutableLane;
   postSpree327ReviewPackagingPolicies: typeof postSpree327ReviewPackagingPolicies;
   postSpree327ReviewPackagingPoliciesByCategory: typeof postSpree327ReviewPackagingPoliciesByCategory;
   postSpree327ReviewPackagingPoliciesBySpecGapId: typeof postSpree327ReviewPackagingPoliciesBySpecGapId;
@@ -1113,6 +1159,9 @@ declare const defaultExport: Readonly<{
   rbacContractCoverageMatrix: typeof rbacContractCoverageMatrix;
   rbacTestReferenceDeniedActionCrosslinks: typeof rbacTestReferenceDeniedActionCrosslinks;
   runtimeActivationDecisionPacketIndex: typeof runtimeActivationDecisionPacketIndex;
+  runtimeActivationAreaReadinessMatrix: typeof runtimeActivationAreaReadinessMatrix;
+  runtimeActivationBlockerRegister: typeof runtimeActivationBlockerRegister;
+  runtimeActivationDependencyGraph: typeof runtimeActivationDependencyGraph;
   runtimeActivationPrerequisitePolicies: typeof runtimeActivationPrerequisitePolicies;
   runtimeActivationPrerequisitePoliciesByCategory: typeof runtimeActivationPrerequisitePoliciesByCategory;
   runtimeActivationPrerequisitePoliciesBySpecGapId: typeof runtimeActivationPrerequisitePoliciesBySpecGapId;
@@ -1136,6 +1185,7 @@ declare const defaultExport: Readonly<{
   syntheticFixturePrivacyHygieneGate: typeof syntheticFixturePrivacyHygieneGate;
   testReferenceCoverageMatrix: typeof testReferenceCoverageMatrix;
   validateAuditEvidencePreview: typeof validateAuditEvidencePreview;
+  validateCrossRuntimeDecisionDossier: typeof validateCrossRuntimeDecisionDossier;
   validateReviewReadinessPolicies: typeof validateReviewReadinessPolicies;
   validateRuntimeActivationPrerequisites: typeof validateRuntimeActivationPrerequisites;
   validatePostSpree277Readiness: typeof validatePostSpree277Readiness;
