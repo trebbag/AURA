@@ -420,6 +420,332 @@ export const apiRuntimeDisabledShellSmokeGate = Object.freeze({
   productBehaviorImplemented: false
 });
 
+const apiDisabledValidationShellSourceArtifacts = Object.freeze([
+  'AGENTS.md',
+  'docs/generated/build-ledger.md',
+  'docs/generated/spec-index.md',
+  'docs/generated/SPEC_GAPS.md',
+  'docs/spec-gaps/SPEC_GAP-0410-first-executable-lane-selection.md',
+  'docs/spec-gaps/SPEC_GAP-0411-api-disabled-validation-shell-future-spec.md',
+  'packages/runtime-governance/src/cross-runtime-decision-dossier.mjs',
+  'apps/api/src/index.mjs'
+]);
+
+const apiDisabledValidationShellForbiddenValues = Object.freeze([
+  'raw PHI',
+  'raw patient identifiers',
+  'clinical text',
+  'billing text',
+  'financial text',
+  'AI output',
+  'RTLS coordinates',
+  'authorization numbers',
+  'external IDs',
+  'secrets',
+  'tokens',
+  'payload snippets',
+  'request body values',
+  'patient-like records',
+  'live integration data'
+]);
+
+export const apiDisabledValidationShellSafety = Object.freeze({
+  syntheticDataOnly: true,
+  productBehaviorImplemented: false,
+  startsServer: false,
+  listensOnPort: false,
+  registersEndpointHandlers: false,
+  callsEndpointHandlers: false,
+  validatesLiveRequests: false,
+  parsesRuntimePayloads: false,
+  serializesRuntimeResponses: false,
+  performsHttpRequests: false,
+  enforcesAuthorization: false,
+  enforcesRbac: false,
+  createsAuditRecords: false,
+  persistsAuditRecords: false,
+  performsIdempotencyDeduplication: false,
+  performsDatabaseAccess: false,
+  emitsEvents: false,
+  consumesEvents: false,
+  performsWorkflowRouting: false,
+  callsExternalSystems: false,
+  performsWriteback: false,
+  sendsPatientCommunications: false,
+  performsClinicalDecisioning: false,
+  performsBillingCodingOrClaimActions: false,
+  performsInfectionControlDecisioning: false,
+  performsAiBehavior: false
+});
+
+export const apiDisabledValidationShellPolicy = Object.freeze({
+  specGapRange: Object.freeze(['SPEC_GAP-0416', 'SPEC_GAP-0435']),
+  status: 'resolved',
+  selectedOption: 'option-1',
+  implementation: 'side_effect_free_disabled_api_validation_shell_contract',
+  recommendedLaneSource: 'API_DISABLED_RUNTIME_VALIDATION_SHELL',
+  sourceArtifacts: apiDisabledValidationShellSourceArtifacts,
+  operationDescriptorCount: apiRouteDescriptors.length,
+  openApiOperationCount: apiOperationStubs.length,
+  activationBoundary:
+    'request metadata validation preview only; no endpoint handlers, listeners, live request parsing, authorization enforcement, audit writes, database access, or product behavior',
+  allowedPhiSafeEvidenceLabels: Object.freeze([
+    'operation ID',
+    'module ID',
+    'route path',
+    'HTTP method label',
+    'field path',
+    'error code',
+    'expected label',
+    'received JSON type label',
+    'source artifact reference',
+    'SPEC_GAP ID',
+    'count',
+    'disabled behavior flag'
+  ]),
+  forbiddenSensitiveValues: apiDisabledValidationShellForbiddenValues,
+  futureActivationRequiresSpecGap: true,
+  ...apiDisabledValidationShellSafety
+});
+
+export const apiDisabledValidationShellErrorCatalog = Object.freeze([
+  Object.freeze({
+    code: 'OPERATION_ID_MISSING',
+    fieldPath: '$.operationId',
+    category: 'request_metadata',
+    phiSafe: true
+  }),
+  Object.freeze({
+    code: 'UNKNOWN_OPERATION_ID',
+    fieldPath: '$.operationId',
+    category: 'request_metadata',
+    phiSafe: true
+  }),
+  Object.freeze({
+    code: 'METHOD_MISSING',
+    fieldPath: '$.method',
+    category: 'request_metadata',
+    phiSafe: true
+  }),
+  Object.freeze({
+    code: 'METHOD_UNSUPPORTED_FOR_OPERATION',
+    fieldPath: '$.method',
+    category: 'request_metadata',
+    phiSafe: true
+  }),
+  Object.freeze({
+    code: 'PATH_MISSING',
+    fieldPath: '$.path',
+    category: 'request_metadata',
+    phiSafe: true
+  }),
+  Object.freeze({
+    code: 'PATH_UNSUPPORTED_FOR_OPERATION',
+    fieldPath: '$.path',
+    category: 'request_metadata',
+    phiSafe: true
+  }),
+  Object.freeze({
+    code: 'BODY_PAYLOAD_NOT_ACCEPTED_IN_DISABLED_VALIDATION_SHELL',
+    fieldPath: '$.body',
+    category: 'payload_boundary',
+    phiSafe: true
+  }),
+  Object.freeze({
+    code: 'HEADER_VALUES_NOT_ACCEPTED_IN_DISABLED_VALIDATION_SHELL',
+    fieldPath: '$.headers',
+    category: 'payload_boundary',
+    phiSafe: true
+  }),
+  Object.freeze({
+    code: 'QUERY_VALUES_NOT_ACCEPTED_IN_DISABLED_VALIDATION_SHELL',
+    fieldPath: '$.query',
+    category: 'payload_boundary',
+    phiSafe: true
+  })
+]);
+
+export const apiDisabledValidationShellReadinessMatrix = Object.freeze({
+  specGapRange: apiDisabledValidationShellPolicy.specGapRange,
+  status: 'passing_side_effect_free_contract',
+  sourceHealth: Object.freeze({
+    generatedSpecGaps: contracts.sourceHealth.generatedSpecGaps,
+    productBehaviorImplemented: contracts.safety.productBehaviorImplemented
+  }),
+  counts: Object.freeze({
+    operations: apiOperationStubs.length,
+    descriptors: apiRouteDescriptors.length,
+    modules: contractModules.length,
+    activeRuntimeHandlers: 0,
+    activeListeners: 0,
+    errorCodes: apiDisabledValidationShellErrorCatalog.length
+  }),
+  readinessLabels: Object.freeze([
+    'openapi_descriptor_backed',
+    'disabled_handler_boundary_confirmed',
+    'request_metadata_preview_only',
+    'phi_safe_error_output',
+    'future_spec_gap_required_before_execution'
+  ]),
+  blockedRuntimeLabels: Object.freeze([
+    'server_listener',
+    'endpoint_handler_registration',
+    'live_request_validation',
+    'runtime_payload_parsing',
+    'authorization_enforcement',
+    'audit_persistence',
+    'database_access',
+    'event_emission',
+    'workflow_routing',
+    'writeback',
+    'product_behavior'
+  ]),
+  ...apiDisabledValidationShellSafety
+});
+
+function jsonTypeLabel(value) {
+  if (value === null) return 'null';
+  if (Array.isArray(value)) return 'array';
+  return typeof value;
+}
+
+function requestBoundaryError(code, fieldPath, expected, receivedValue) {
+  return Object.freeze({
+    code,
+    fieldPath,
+    expected,
+    receivedJsonType: jsonTypeLabel(receivedValue)
+  });
+}
+
+function countObjectKeys(value) {
+  return value && typeof value === 'object' && !Array.isArray(value) ? Object.keys(value).length : 0;
+}
+
+export function previewApiDisabledValidationShell(input = {}) {
+  const requestPreview = previewApiRequestValidation(input);
+  const errors = [...requestPreview.errors];
+
+  if (typeof input.operationId !== 'string') {
+    errors.push(requestBoundaryError('OPERATION_ID_MISSING', '$.operationId', 'OpenAPI operation ID label', input.operationId));
+  }
+
+  if ('body' in input) {
+    errors.push(
+      requestBoundaryError('BODY_PAYLOAD_NOT_ACCEPTED_IN_DISABLED_VALIDATION_SHELL', '$.body', 'omit runtime payload values', input.body)
+    );
+  }
+
+  if ('headers' in input) {
+    errors.push(
+      requestBoundaryError(
+        'HEADER_VALUES_NOT_ACCEPTED_IN_DISABLED_VALIDATION_SHELL',
+        '$.headers',
+        'omit raw header values; use metadata labels only',
+        input.headers
+      )
+    );
+  }
+
+  if ('query' in input) {
+    errors.push(
+      requestBoundaryError(
+        'QUERY_VALUES_NOT_ACCEPTED_IN_DISABLED_VALIDATION_SHELL',
+        '$.query',
+        'omit raw query values; use metadata labels only',
+        input.query
+      )
+    );
+  }
+
+  return Object.freeze({
+    specGapRange: apiDisabledValidationShellPolicy.specGapRange,
+    helperName: 'previewApiDisabledValidationShell',
+    ok: errors.length === 0,
+    sideEffectFree: true,
+    nonAuthoritative: true,
+    metadataOnlyOutput: true,
+    phiSafe: true,
+    operationId: requestPreview.operationId,
+    moduleId: requestPreview.moduleId,
+    method: requestPreview.method,
+    path: requestPreview.path,
+    descriptorStatus: requestPreview.ok ? 'known_descriptor' : 'unknown_or_incomplete_descriptor',
+    suppliedMetadataCounts: Object.freeze({
+      bodyFieldCount: countObjectKeys(input.body),
+      headerLabelCount: countObjectKeys(input.headers),
+      queryLabelCount: countObjectKeys(input.query)
+    }),
+    errors: Object.freeze(errors),
+    rejectedInputValuePolicy: 'raw request, header, query, and body values are never echoed',
+    ...apiDisabledValidationShellSafety
+  });
+}
+
+export function buildApiDisabledValidationShellReport() {
+  const validPreview = previewApiDisabledValidationShell({
+    operationId: 'getApiV61M07Health',
+    method: 'GET',
+    path: '/api/v6.1/m07/health'
+  });
+  const unknownPreview = previewApiDisabledValidationShell({
+    operationId: 'unknown sensitive value',
+    method: 'unsafe method text',
+    path: '/raw/patient/value',
+    headers: { authorization: 'secret token' },
+    query: { patient: 'Jane Doe' },
+    body: { clinicalText: 'raw clinical text' }
+  });
+
+  return Object.freeze({
+    sourceHealth: Object.freeze({
+      generatedSpecGaps: contracts.sourceHealth.generatedSpecGaps,
+      productBehaviorImplemented: contracts.safety.productBehaviorImplemented
+    }),
+    policy: apiDisabledValidationShellPolicy,
+    readinessMatrix: apiDisabledValidationShellReadinessMatrix,
+    errorCatalog: apiDisabledValidationShellErrorCatalog,
+    validPreview,
+    unknownPreview,
+    runtimeDisabledShellSmokeGate: apiRuntimeDisabledShellSmokeGate,
+    routeDescriptorCount: apiRouteDescriptors.length,
+    operationStubCount: apiOperationStubs.length,
+    safety: apiDisabledValidationShellSafety
+  });
+}
+
+export function validateApiDisabledValidationShell(input = {}) {
+  const report = buildApiDisabledValidationShellReport();
+  const preview = previewApiDisabledValidationShell(input);
+  const errors = [];
+
+  if (report.sourceHealth.generatedSpecGaps !== 0) errors.push('generated spec gaps must remain zero');
+  if (report.sourceHealth.productBehaviorImplemented !== false) errors.push('product behavior must remain disabled');
+  if (report.routeDescriptorCount !== 1278) errors.push('disabled validation shell must cover 1278 OpenAPI descriptors');
+  if (report.readinessMatrix.counts.activeRuntimeHandlers !== 0) errors.push('active runtime handler count must remain zero');
+  if (report.readinessMatrix.counts.activeListeners !== 0) errors.push('active listener count must remain zero');
+  if (report.validPreview.ok !== true) errors.push('known descriptor preview must pass metadata validation');
+  if (report.unknownPreview.ok !== false) errors.push('unknown descriptor preview must fail safely');
+  if (JSON.stringify(report.unknownPreview).includes('Jane Doe')) errors.push('unknown preview must not echo patient-like values');
+  if (JSON.stringify(report.unknownPreview).includes('secret token')) errors.push('unknown preview must not echo secret-like values');
+  if (JSON.stringify(report.unknownPreview).includes('raw clinical text')) errors.push('unknown preview must not echo clinical text');
+
+  for (const [key, value] of Object.entries(apiDisabledValidationShellSafety)) {
+    if (key === 'syntheticDataOnly') {
+      if (value !== true) errors.push('syntheticDataOnly must remain true');
+    } else if (value !== false) {
+      errors.push(`${key} must remain false`);
+    }
+  }
+
+  return Object.freeze({
+    ok: errors.length === 0,
+    errors: Object.freeze(errors),
+    preview,
+    report
+  });
+}
+
 export function buildApiStubRegistryReport() {
   const modules = [...new Set(apiOperationStubs.map((stub) => stub.moduleId))].sort();
   const missingOperationIds = apiOperationStubs.filter((stub) => !stub.operationId).map((stub) => stub.path);
@@ -467,6 +793,7 @@ export function buildApiStubRegistryReport() {
     disabledRuntimeShell: apiDisabledRuntimeShell,
     routeDescriptorCount: apiRouteDescriptors.length,
     runtimeDisabledShellSmokeGate: apiRuntimeDisabledShellSmokeGate,
+    disabledValidationShell: buildApiDisabledValidationShellReport(),
     safety: apiStubSafety
   });
 }
@@ -504,6 +831,10 @@ export function validateApiStubRegistry() {
       report.routeDescriptorCount === 1278 &&
       report.runtimeDisabledShellSmokeGate.activeRouteCount === 0 &&
       report.runtimeDisabledShellSmokeGate.productBehaviorImplemented === false &&
+      report.disabledValidationShell.policy.status === 'resolved' &&
+      report.disabledValidationShell.policy.productBehaviorImplemented === false &&
+      report.disabledValidationShell.validPreview.ok === true &&
+      report.disabledValidationShell.unknownPreview.ok === false &&
       apiStubSafety.productBehaviorImplemented === false &&
       apiStubSafety.implementsRuntimeEndpointHandlers === false,
     generatedSpecGaps: report.sourceHealth.generatedSpecGaps,
@@ -540,7 +871,12 @@ export default Object.freeze({
   apiRuntimeBoundaryContract,
   apiRuntimeReadinessBlocker,
   apiStubSafety,
+  apiDisabledValidationShellErrorCatalog,
+  apiDisabledValidationShellPolicy,
+  apiDisabledValidationShellReadinessMatrix,
+  apiDisabledValidationShellSafety,
   buildApiResponseEnvelopePreview,
+  buildApiDisabledValidationShellReport,
   buildApiStubRegistryReport,
   createDisabledApiRuntimeShell,
   getApiOperationStub,
@@ -548,6 +884,8 @@ export default Object.freeze({
   getApiRouteDescriptor,
   getApiRouteDescriptorsForPath,
   previewApiGovernanceForOperation,
+  previewApiDisabledValidationShell,
   previewApiRequestValidation,
+  validateApiDisabledValidationShell,
   validateApiStubRegistry
 });
