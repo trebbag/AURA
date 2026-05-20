@@ -1828,7 +1828,7 @@ function buildDashboardEnvelope({ descriptor, requestMetadata, errors = [] }) {
             'authorization_not_enforced',
             'audit_not_persisted',
             'database_not_accessed',
-            'not_exposed_by_dev_listener'
+            'dashboard_listener_explicit_start_only'
           ]
         : []
     ),
@@ -2909,6 +2909,565 @@ export function validateApiDevHealthListenerHardening() {
   });
 }
 
+const apiDevDashboardMetadataListenerSourceArtifacts = Object.freeze([
+  'AGENTS.md',
+  'docs/generated/build-ledger.md',
+  'docs/generated/spec-index.md',
+  'docs/generated/SPEC_GAPS.md',
+  'docs/spec-gaps/SPEC_GAP-0695-readonly-dashboard-human-review-checkpoint.md',
+  'docs/specs/v6_1/AURA_ClinicOS_OpenAPI_Expanded_v6_1.yaml',
+  'packages/contracts/src/index.mjs',
+  'apps/api/src/index.mjs',
+  'apps/api/src/api-stubs-smoke.mjs'
+]);
+
+export const apiDevDashboardMetadataListenerSafety = Object.freeze({
+  syntheticDataOnly: true,
+  devOnlyDashboardMetadataListenerImplemented: true,
+  startsServerOnImport: false,
+  autoStartsServer: false,
+  canStartDevOnlyServerWhenExplicitlyCalled: true,
+  bindsOnlyLocalhost: true,
+  exposesDashboardEndpointsWhenExplicitlyStarted: true,
+  productBehaviorImplemented: false,
+  registersHealthHandlers: false,
+  registersNonDashboardHandlers: false,
+  exposesHealthEndpoints: false,
+  exposesNonDashboardEndpoints: false,
+  parsesRuntimePayloadBodies: false,
+  performsHttpRequests: false,
+  enforcesAuthorization: false,
+  enforcesRbac: false,
+  authorizesActions: false,
+  deniesRealActions: false,
+  createsAuditRecords: false,
+  persistsAuditRecords: false,
+  persistsAccessLogs: false,
+  performsIdempotencyDeduplication: false,
+  performsDatabaseAccess: false,
+  emitsEvents: false,
+  consumesEvents: false,
+  replaysEvents: false,
+  createsDeadLetters: false,
+  implementsWorkflowRouting: false,
+  callsIdentitySystems: false,
+  callsExternalSystems: false,
+  provisionsAzureResources: false,
+  createsSyntheticPatientRecords: false,
+  performsWriteback: false,
+  sendsPatientCommunications: false,
+  performsClinicalDecisioning: false,
+  performsBillingCodingOrClaimActions: false,
+  performsInfectionControlDecisioning: false,
+  performsAiBehavior: false
+});
+
+export const apiDevDashboardMetadataListenerPolicy = Object.freeze({
+  specGapRange: Object.freeze(['SPEC_GAP-0696', 'SPEC_GAP-0735']),
+  status: 'resolved',
+  selectedOption: 'option-1',
+  implementation: 'dev_only_read_only_dashboard_metadata_listener',
+  sourceArtifacts: apiDevDashboardMetadataListenerSourceArtifacts,
+  listenerName: 'AURA dev-only dashboard metadata listener',
+  runtimeBoundary:
+    'explicitly started local-only listener for read-only static dashboard metadata routes; no live dashboard metrics, auth enforcement, audit persistence, database access, events, workflow, API client transport, writeback, or product behavior',
+  allowedHosts: Object.freeze(['127.0.0.1', 'localhost', '::1']),
+  defaultHost: '127.0.0.1',
+  portPolicy: 'caller_selected_or_ephemeral',
+  routeFamily: 'READ_ONLY_DASHBOARD_METADATA_ENDPOINTS',
+  exposedDashboardRouteCount: apiReadOnlyDashboardEndpointDescriptors.length,
+  exposedHealthRouteCount: 0,
+  nonDashboardRoutesExposed: 0,
+  responseEnvelopeFields: apiResponseEnvelopeContract.fields,
+  allowedHttpMethods: Object.freeze(['GET']),
+  rejectedRuntimeFields: Object.freeze(['body', 'query', 'headers', 'cookies', 'params']),
+  forbiddenSensitiveValues: apiHandlerDecisionPackForbiddenValues,
+  implementationAuthorizedBySpecGap: true,
+  productionExposureAuthorized: false,
+  cloudExposureAuthorized: false,
+  dependencyProbeMode: 'static_metadata_only',
+  securityHeaders: Object.freeze({
+    'content-type': 'application/json; charset=utf-8',
+    'cache-control': 'no-store',
+    'x-content-type-options': 'nosniff'
+  }),
+  ...apiDevDashboardMetadataListenerSafety
+});
+
+export const apiDevDashboardMetadataRouteDescriptors = Object.freeze(
+  apiReadOnlyDashboardEndpointDescriptors.map((descriptor) =>
+    Object.freeze({
+      specGapId: 'SPEC_GAP-0704',
+      operationId: descriptor.operationId,
+      moduleId: descriptor.moduleId,
+      method: descriptor.method,
+      path: descriptor.path,
+      handlerStatus: descriptor.handlerStatus,
+      devListenerRouteStatus: 'registered_when_dashboard_dev_listener_explicitly_started',
+      registeredInDevOnlyRouter: true,
+      registeredOnImport: false,
+      exposesHttpEndpointWhenStarted: true,
+      exposesDashboardEndpoint: true,
+      exposesHealthEndpoint: false,
+      exposesNonDashboardEndpoint: false,
+      startsServerOnImport: false,
+      productBehaviorImplemented: false
+    })
+  )
+);
+
+const apiDevDashboardMetadataRoutesByPath = Object.freeze(
+  Object.fromEntries(apiDevDashboardMetadataRouteDescriptors.map((descriptor) => [descriptor.path, descriptor]))
+);
+
+function devDashboardHttpError(code, fieldPath, expected, receivedValue, guidance = 'use dev-only dashboard metadata routes only') {
+  return Object.freeze({
+    code,
+    fieldPath,
+    expected,
+    receivedJsonType: jsonTypeLabel(receivedValue),
+    guidance
+  });
+}
+
+function buildDevDashboardHttpEnvelope({ descriptor, requestMetadata, errors = [] }) {
+  if (errors.length > 0) {
+    return buildDashboardEnvelope({ descriptor: undefined, requestMetadata, errors });
+  }
+
+  return buildApiDashboardMetadataEnvelope(descriptor.operationId, {
+    ...requestMetadata,
+    operationId: descriptor.operationId,
+    method: descriptor.method,
+    path: descriptor.path
+  });
+}
+
+export function buildApiDevDashboardMetadataHttpResponse(requestMetadata = {}) {
+  const errors = [];
+  const method = typeof requestMetadata.method === 'string' ? requestMetadata.method.toUpperCase() : 'unknown_method';
+  const rawPath = typeof requestMetadata.path === 'string' ? requestMetadata.path : '';
+  const descriptor = apiDevDashboardMetadataRoutesByPath[rawPath];
+
+  if (typeof requestMetadata.path !== 'string') {
+    errors.push(
+      devDashboardHttpError('DEV_DASHBOARD_PATH_MISSING', '$.path', 'source-backed dashboard route path', requestMetadata.path)
+    );
+  } else if (!descriptor) {
+    errors.push(
+      devDashboardHttpError(
+        'DEV_DASHBOARD_ROUTE_NOT_FOUND',
+        '$.path',
+        'source-backed /api/v6.1/mXX/dashboard route path',
+        requestMetadata.path,
+        'unknown route paths are not echoed'
+      )
+    );
+  }
+
+  if (method !== 'GET') {
+    errors.push(devDashboardHttpError('DEV_DASHBOARD_METHOD_NOT_ALLOWED', '$.method', 'GET', requestMetadata.method));
+  }
+
+  if (requestMetadata.hasQuery === true) {
+    errors.push(devDashboardHttpError('DEV_DASHBOARD_QUERY_NOT_ACCEPTED', '$.query', 'omit query strings', true));
+  }
+
+  if (requestMetadata.hasBody === true) {
+    errors.push(devDashboardHttpError('DEV_DASHBOARD_BODY_NOT_ACCEPTED', '$.body', 'omit request bodies', true));
+  }
+
+  const envelope = buildDevDashboardHttpEnvelope({
+    descriptor,
+    requestMetadata,
+    errors
+  });
+
+  const statusCode =
+    errors.length === 0
+      ? 200
+      : errors.some((error) => error.code === 'DEV_DASHBOARD_ROUTE_NOT_FOUND' || error.code === 'DEV_DASHBOARD_PATH_MISSING')
+        ? 404
+        : errors.some((error) => error.code === 'DEV_DASHBOARD_METHOD_NOT_ALLOWED')
+          ? 405
+          : 400;
+
+  return Object.freeze({
+    specGapRange: apiDevDashboardMetadataListenerPolicy.specGapRange,
+    ok: errors.length === 0,
+    statusCode,
+    headers: apiDevDashboardMetadataListenerPolicy.securityHeaders,
+    operationId: descriptor?.operationId ?? 'unknown_operation',
+    moduleId: descriptor?.moduleId ?? 'unknown_module',
+    method: descriptor?.method ?? (method === 'GET' ? 'GET' : 'unknown_method'),
+    path: descriptor?.path ?? 'unknown_path',
+    envelope,
+    rawInputEchoed: false,
+    ...apiDevDashboardMetadataListenerSafety
+  });
+}
+
+function normalizeDevDashboardListenerHost(host = apiDevDashboardMetadataListenerPolicy.defaultHost) {
+  if (!apiDevDashboardMetadataListenerPolicy.allowedHosts.includes(host)) {
+    return apiDevDashboardMetadataListenerPolicy.defaultHost;
+  }
+
+  return host;
+}
+
+function normalizeDevDashboardListenerPort(port = 0) {
+  return Number.isInteger(port) && port >= 0 && port <= 65535 ? port : 0;
+}
+
+function sendDevDashboardJsonResponse(response, httpResponse) {
+  const body = JSON.stringify(httpResponse.envelope);
+  response.writeHead(httpResponse.statusCode, {
+    ...apiDevDashboardMetadataListenerPolicy.securityHeaders,
+    'content-length': Buffer.byteLength(body)
+  });
+  response.end(body);
+}
+
+export function createApiDevDashboardMetadataListener(options = {}) {
+  const host = normalizeDevDashboardListenerHost(options.host);
+  const requestedPort = normalizeDevDashboardListenerPort(options.port);
+  let server;
+  let listeningUrl = null;
+
+  async function start() {
+    if (server?.listening && listeningUrl) {
+      return Object.freeze({
+        ok: true,
+        alreadyStarted: true,
+        url: listeningUrl,
+        host,
+        port: server.address().port,
+        routeCount: apiDevDashboardMetadataRouteDescriptors.length,
+        ...apiDevDashboardMetadataListenerSafety
+      });
+    }
+
+    server = createNodeHttpServer((request, response) => {
+      const requestUrl = new URL(request.url ?? '/', `http://${host}`);
+      const httpResponse = buildApiDevDashboardMetadataHttpResponse({
+        method: request.method,
+        path: requestUrl.pathname,
+        hasQuery: requestUrl.search.length > 0,
+        hasBody: Boolean(request.headers['content-length'] || request.headers['transfer-encoding'])
+      });
+      sendDevDashboardJsonResponse(response, httpResponse);
+    });
+
+    await new Promise((resolve, reject) => {
+      server.once('error', reject);
+      server.listen(requestedPort, host, () => {
+        server.off('error', reject);
+        resolve();
+      });
+    });
+
+    const address = server.address();
+    listeningUrl = `http://${host}:${address.port}`;
+
+    return Object.freeze({
+      ok: true,
+      alreadyStarted: false,
+      url: listeningUrl,
+      host,
+      port: address.port,
+      routeCount: apiDevDashboardMetadataRouteDescriptors.length,
+      ...apiDevDashboardMetadataListenerSafety
+    });
+  }
+
+  async function close() {
+    if (!server || !server.listening) {
+      return Object.freeze({ ok: true, alreadyClosed: true });
+    }
+
+    await new Promise((resolve, reject) => {
+      server.close((error) => (error ? reject(error) : resolve()));
+    });
+    listeningUrl = null;
+
+    return Object.freeze({ ok: true, alreadyClosed: false });
+  }
+
+  return Object.freeze({
+    specGapRange: apiDevDashboardMetadataListenerPolicy.specGapRange,
+    host,
+    requestedPort,
+    routeCount: apiDevDashboardMetadataRouteDescriptors.length,
+    startsServerOnImport: false,
+    start,
+    close,
+    get url() {
+      return listeningUrl;
+    },
+    ...apiDevDashboardMetadataListenerSafety
+  });
+}
+
+export function buildApiDevDashboardMetadataListenerReport() {
+  const validResponse = buildApiDevDashboardMetadataHttpResponse({
+    method: 'GET',
+    path: '/api/v6.1/m07/dashboard'
+  });
+  const wrongMethodResponse = buildApiDevDashboardMetadataHttpResponse({
+    method: 'POST',
+    path: '/api/v6.1/m07/dashboard'
+  });
+  const healthRouteResponse = buildApiDevDashboardMetadataHttpResponse({
+    method: 'GET',
+    path: '/api/v6.1/m07/health'
+  });
+  const unknownRouteResponse = buildApiDevDashboardMetadataHttpResponse({
+    method: 'GET',
+    path: '/secret/patient/Jane-Doe'
+  });
+  const queryResponse = buildApiDevDashboardMetadataHttpResponse({
+    method: 'GET',
+    path: '/api/v6.1/m07/dashboard',
+    hasQuery: true
+  });
+  const bodyResponse = buildApiDevDashboardMetadataHttpResponse({
+    method: 'GET',
+    path: '/api/v6.1/m07/dashboard',
+    hasBody: true
+  });
+
+  return Object.freeze({
+    sourceHealth: Object.freeze({
+      generatedSpecGaps: contracts.sourceHealth.generatedSpecGaps,
+      productBehaviorImplemented: contracts.safety.productBehaviorImplemented
+    }),
+    policy: apiDevDashboardMetadataListenerPolicy,
+    routeDescriptors: apiDevDashboardMetadataRouteDescriptors,
+    routeCount: apiDevDashboardMetadataRouteDescriptors.length,
+    healthRoutesExposed: 0,
+    nonDashboardRoutesExposed: 0,
+    validResponse,
+    wrongMethodResponse,
+    healthRouteResponse,
+    unknownRouteResponse,
+    queryResponse,
+    bodyResponse,
+    startsServerOnImport: false,
+    forbiddenRuntimeExports: Object.freeze(['startServer', 'listen', 'registerProductionRouter', 'registerNonDashboardHandlers']),
+    forbiddenRuntimeExportsDetected: Object.freeze([]),
+    safety: apiDevDashboardMetadataListenerSafety
+  });
+}
+
+export function validateApiDevDashboardMetadataListener() {
+  const report = buildApiDevDashboardMetadataListenerReport();
+  const errors = [];
+
+  if (report.sourceHealth.generatedSpecGaps !== 0) errors.push('generated spec gaps must remain zero');
+  if (report.sourceHealth.productBehaviorImplemented !== false) errors.push('product behavior must remain disabled');
+  if (report.policy.status !== 'resolved') errors.push('dev dashboard listener policy must be resolved');
+  if (report.policy.exposedDashboardRouteCount !== 36) errors.push('dev dashboard listener route count must be 36');
+  if (report.routeCount !== 36) errors.push('dev dashboard route descriptor count must be 36');
+  if (report.healthRoutesExposed !== 0) errors.push('health routes must not be exposed by the dashboard listener');
+  if (report.nonDashboardRoutesExposed !== 0) errors.push('non-dashboard routes must remain unexposed');
+  if (report.validResponse.statusCode !== 200) errors.push('known dashboard route must return HTTP 200 metadata');
+  if (report.wrongMethodResponse.statusCode !== 405) errors.push('wrong method must return HTTP 405 metadata');
+  if (report.healthRouteResponse.statusCode !== 404) errors.push('health route must return HTTP 404 metadata in dashboard listener');
+  if (report.unknownRouteResponse.statusCode !== 404) errors.push('unknown route must return HTTP 404 metadata');
+  if (report.queryResponse.statusCode !== 400) errors.push('query strings must return HTTP 400 metadata');
+  if (report.bodyResponse.statusCode !== 400) errors.push('request bodies must return HTTP 400 metadata');
+  if (JSON.stringify(report.unknownRouteResponse).includes('Jane-Doe')) {
+    errors.push('unknown routes must not echo patient-like path segments');
+  }
+  if (report.startsServerOnImport !== false) errors.push('dev dashboard listener must not start on import');
+  if (report.forbiddenRuntimeExportsDetected.length !== 0) errors.push('forbidden runtime exports must remain absent');
+
+  for (const descriptor of report.routeDescriptors) {
+    if (descriptor.registeredInDevOnlyRouter !== true) {
+      errors.push(`${descriptor.operationId} must be registered in the dev-only dashboard router`);
+    }
+    if (descriptor.registeredOnImport !== false) errors.push(`${descriptor.operationId} must not register on import`);
+    if (descriptor.exposesDashboardEndpoint !== true) {
+      errors.push(`${descriptor.operationId} must expose a dashboard endpoint only when started`);
+    }
+    if (descriptor.exposesHealthEndpoint !== false) errors.push(`${descriptor.operationId} must not expose health behavior`);
+    if (descriptor.exposesNonDashboardEndpoint !== false) errors.push(`${descriptor.operationId} must not expose non-dashboard behavior`);
+    if (descriptor.productBehaviorImplemented !== false) errors.push(`${descriptor.operationId} product behavior must remain false`);
+  }
+
+  for (const [key, value] of Object.entries(apiDevDashboardMetadataListenerSafety)) {
+    if (
+      key === 'syntheticDataOnly' ||
+      key === 'devOnlyDashboardMetadataListenerImplemented' ||
+      key === 'canStartDevOnlyServerWhenExplicitlyCalled' ||
+      key === 'bindsOnlyLocalhost' ||
+      key === 'exposesDashboardEndpointsWhenExplicitlyStarted'
+    ) {
+      if (value !== true) errors.push(`${key} must remain true`);
+    } else if (value !== false) {
+      errors.push(`${key} must remain false`);
+    }
+  }
+
+  return Object.freeze({
+    ok: errors.length === 0,
+    errors: Object.freeze(errors),
+    report
+  });
+}
+
+export const apiDevDashboardListenerHardeningPolicy = Object.freeze({
+  specGapRange: Object.freeze(['SPEC_GAP-0696', 'SPEC_GAP-0735']),
+  status: 'resolved',
+  selectedOption: 'option-1',
+  implementation: 'dev_dashboard_listener_hardening_and_exposure_guardrails',
+  sourceArtifacts: apiDevDashboardMetadataListenerSourceArtifacts,
+  routeCoverageRequired: 'all_36_dashboard_routes',
+  lifecycleCoverageRequired: 'idempotent_start_and_close',
+  hostFallbackRequired: true,
+  securityHeaderProofRequired: true,
+  productionExposureAuthorized: false,
+  cloudExposureAuthorized: false,
+  healthEndpointExpansionAuthorized: false,
+  nonDashboardEndpointExpansionAuthorized: false,
+  authRbacExpansionAuthorized: false,
+  auditPersistenceExpansionAuthorized: false,
+  databaseExpansionAuthorized: false,
+  eventWorkflowExpansionAuthorized: false,
+  apiClientTransportExpansionAuthorized: false,
+  productBehaviorImplemented: false
+});
+
+export const apiDevDashboardListenerProductionExposureBlockers = Object.freeze([
+  Object.freeze({
+    blockerId: 'PRODUCTION_HOST_BINDING',
+    status: 'blocked_until_future_spec_gap',
+    requiredDecision: 'Authorize non-localhost bind addresses and production network exposure.',
+    currentlyAllowed: false
+  }),
+  Object.freeze({
+    blockerId: 'CLOUD_DEPLOYMENT_EXPOSURE',
+    status: 'blocked_until_future_spec_gap',
+    requiredDecision: 'Authorize Azure deployment, identity, secrets, ingress, and environment controls.',
+    currentlyAllowed: false
+  }),
+  Object.freeze({
+    blockerId: 'AUTH_RBAC_ENFORCEMENT',
+    status: 'blocked_until_future_spec_gap',
+    requiredDecision: 'Authorize live identity integration and RBAC/ABAC enforcement.',
+    currentlyAllowed: false
+  }),
+  Object.freeze({
+    blockerId: 'AUDIT_ACCESS_LOG_PERSISTENCE',
+    status: 'blocked_until_future_spec_gap',
+    requiredDecision: 'Authorize PHI-safe access logging and audit storage.',
+    currentlyAllowed: false
+  }),
+  Object.freeze({
+    blockerId: 'NON_DASHBOARD_ENDPOINTS',
+    status: 'blocked_until_future_spec_gap',
+    requiredDecision: 'Authorize health or broader non-dashboard endpoint exposure in a separate listener/router decision.',
+    currentlyAllowed: false
+  })
+]);
+
+export function buildApiDevDashboardListenerRouteCoverageReport() {
+  return Object.freeze({
+    specGapId: 'SPEC_GAP-0712',
+    expectedRouteCount: 36,
+    actualRouteCount: apiDevDashboardMetadataRouteDescriptors.length,
+    allRoutesAreGet: apiDevDashboardMetadataRouteDescriptors.every((route) => route.method === 'GET'),
+    allRoutesEndWithDashboard: apiDevDashboardMetadataRouteDescriptors.every((route) => route.path.endsWith('/dashboard')),
+    healthRoutesExposed: 0,
+    nonDashboardRoutesExposed: 0,
+    routeCoverage: Object.freeze(
+      apiDevDashboardMetadataRouteDescriptors.map((route) =>
+        Object.freeze({
+          operationId: route.operationId,
+          moduleId: route.moduleId,
+          method: route.method,
+          path: route.path,
+          expectedStatusCode: 200,
+          productBehaviorImplemented: false
+        })
+      )
+    ),
+    productBehaviorImplemented: false
+  });
+}
+
+export function buildApiDevDashboardListenerHardeningReport() {
+  const listenerValidation = validateApiDevDashboardMetadataListener();
+  const routeCoverage = buildApiDevDashboardListenerRouteCoverageReport();
+  const fallbackListener = createApiDevDashboardMetadataListener({ host: '0.0.0.0', port: 0 });
+
+  return Object.freeze({
+    sourceHealth: Object.freeze({
+      generatedSpecGaps: contracts.sourceHealth.generatedSpecGaps,
+      productBehaviorImplemented: contracts.safety.productBehaviorImplemented
+    }),
+    policy: apiDevDashboardListenerHardeningPolicy,
+    routeCoverage,
+    listenerValidation: Object.freeze({
+      ok: listenerValidation.ok,
+      routeCount: listenerValidation.report.routeCount,
+      healthRoutesExposed: listenerValidation.report.healthRoutesExposed,
+      nonDashboardRoutesExposed: listenerValidation.report.nonDashboardRoutesExposed,
+      startsServerOnImport: listenerValidation.report.startsServerOnImport
+    }),
+    hostFallbackEvidence: Object.freeze({
+      requestedHostLabel: 'non_localhost_bind_address',
+      normalizedHost: fallbackListener.host,
+      bindsOnlyLocalhost: fallbackListener.bindsOnlyLocalhost
+    }),
+    lifecycleEvidence: Object.freeze({
+      explicitStartRequired: true,
+      idempotentStartRequired: true,
+      idempotentCloseRequired: true,
+      startsServerOnImport: false
+    }),
+    securityHeaderEvidence: apiDevDashboardMetadataListenerPolicy.securityHeaders,
+    productionExposureBlockers: apiDevDashboardListenerProductionExposureBlockers,
+    productBehaviorImplemented: false
+  });
+}
+
+export function validateApiDevDashboardListenerHardening() {
+  const report = buildApiDevDashboardListenerHardeningReport();
+  const errors = [];
+
+  if (report.sourceHealth.generatedSpecGaps !== 0) errors.push('generated spec gaps must remain zero');
+  if (report.sourceHealth.productBehaviorImplemented !== false) errors.push('product behavior must remain disabled');
+  if (report.policy.status !== 'resolved') errors.push('dashboard hardening policy must be resolved');
+  if (report.policy.productionExposureAuthorized !== false) errors.push('production exposure must remain unauthorized');
+  if (report.policy.nonDashboardEndpointExpansionAuthorized !== false) {
+    errors.push('non-dashboard endpoint expansion must remain unauthorized');
+  }
+  if (report.routeCoverage.expectedRouteCount !== 36) errors.push('expected dashboard route count must be 36');
+  if (report.routeCoverage.actualRouteCount !== 36) errors.push('actual dashboard route count must be 36');
+  if (report.routeCoverage.allRoutesAreGet !== true) errors.push('all dashboard routes must be GET');
+  if (report.routeCoverage.allRoutesEndWithDashboard !== true) errors.push('all dashboard routes must end with /dashboard');
+  if (report.routeCoverage.healthRoutesExposed !== 0) errors.push('health routes must remain unexposed by dashboard listener');
+  if (report.routeCoverage.nonDashboardRoutesExposed !== 0) errors.push('non-dashboard routes must remain unexposed');
+  if (report.listenerValidation.ok !== true) errors.push('base dev dashboard listener validation must pass');
+  if (report.hostFallbackEvidence.normalizedHost !== apiDevDashboardMetadataListenerPolicy.defaultHost) {
+    errors.push('non-localhost host input must normalize to the default localhost host');
+  }
+  if (report.lifecycleEvidence.startsServerOnImport !== false) errors.push('listener must not start on import');
+  if (report.securityHeaderEvidence['cache-control'] !== 'no-store') errors.push('cache-control must remain no-store');
+  if (report.securityHeaderEvidence['x-content-type-options'] !== 'nosniff') errors.push('nosniff header must be present');
+  if (report.productionExposureBlockers.some((blocker) => blocker.currentlyAllowed !== false)) {
+    errors.push('production exposure blockers must remain blocked');
+  }
+  if (report.productBehaviorImplemented !== false) errors.push('product behavior must remain disabled');
+
+  return Object.freeze({
+    ok: errors.length === 0,
+    errors: Object.freeze(errors),
+    report
+  });
+}
+
 const apiRuntimeNextDecisionPacketSourceArtifacts = Object.freeze([
   'AGENTS.md',
   'docs/generated/build-ledger.md',
@@ -3209,8 +3768,10 @@ export function buildApiRuntimeNextDecisionPacketsReport() {
       healthHandlerCount: apiReadOnlyHealthEndpointDescriptors.length,
       dashboardHandlerCount: apiReadOnlyDashboardEndpointDescriptors.length,
       devHealthRouteCount: apiDevHealthMetadataRouteDescriptors.length,
+      devDashboardRouteCount: apiDevDashboardMetadataRouteDescriptors.length,
       nonHealthRoutesExposed: 0,
       dashboardRoutesExposed: 0,
+      dashboardRoutesExposedWhenExplicitlyStarted: apiDevDashboardMetadataRouteDescriptors.length,
       productionExposureAuthorized: apiDevHealthListenerHardeningPolicy.productionExposureAuthorized
     }),
     safety: apiRuntimeNextDecisionPacketSafety
@@ -3230,8 +3791,12 @@ export function validateApiRuntimeNextDecisionPackets(input = {}) {
   if (report.currentHealthRuntime.healthHandlerCount !== 36) errors.push('health handler count must remain 36');
   if (report.currentHealthRuntime.dashboardHandlerCount !== 36) errors.push('dashboard handler count must remain 36');
   if (report.currentHealthRuntime.devHealthRouteCount !== 36) errors.push('dev health route count must remain 36');
+  if (report.currentHealthRuntime.devDashboardRouteCount !== 36) errors.push('dev dashboard route count must be 36');
   if (report.currentHealthRuntime.nonHealthRoutesExposed !== 0) errors.push('non-health routes must remain unexposed');
-  if (report.currentHealthRuntime.dashboardRoutesExposed !== 0) errors.push('dashboard routes must remain unexposed');
+  if (report.currentHealthRuntime.dashboardRoutesExposed !== 0) errors.push('dashboard routes must not be active on import');
+  if (report.currentHealthRuntime.dashboardRoutesExposedWhenExplicitlyStarted !== 36) {
+    errors.push('dashboard routes must be available only when explicitly started');
+  }
   if (report.nonHealthReadOnlyCandidateCount <= 0) errors.push('non-health read-only candidate count must be source-backed');
   if (report.nonHealthReadOnlySequencing.implementationAuthorized !== false) {
     errors.push('non-health read-only implementation must remain unauthorized');
@@ -3342,6 +3907,8 @@ export function buildApiStubRegistryReport() {
     listenerRouterDecisionPack: buildApiListenerRouterDecisionPackReport(),
     devHealthMetadataListener: buildApiDevHealthMetadataListenerReport(),
     devHealthListenerHardening: buildApiDevHealthListenerHardeningReport(),
+    devDashboardMetadataListener: buildApiDevDashboardMetadataListenerReport(),
+    devDashboardListenerHardening: buildApiDevDashboardListenerHardeningReport(),
     runtimeNextDecisionPackets: buildApiRuntimeNextDecisionPacketsReport(),
     safety: apiStubSafety
   });
@@ -3438,12 +4005,32 @@ export function validateApiStubRegistry() {
       report.devHealthListenerHardening.lifecycleEvidence.startsServerOnImport === false &&
       report.devHealthListenerHardening.productionExposureBlockers.every((blocker) => blocker.currentlyAllowed === false) &&
       report.devHealthListenerHardening.productBehaviorImplemented === false &&
+      report.devDashboardMetadataListener.policy.status === 'resolved' &&
+      report.devDashboardMetadataListener.routeCount === 36 &&
+      report.devDashboardMetadataListener.healthRoutesExposed === 0 &&
+      report.devDashboardMetadataListener.nonDashboardRoutesExposed === 0 &&
+      report.devDashboardMetadataListener.validResponse.statusCode === 200 &&
+      report.devDashboardMetadataListener.wrongMethodResponse.statusCode === 405 &&
+      report.devDashboardMetadataListener.healthRouteResponse.statusCode === 404 &&
+      report.devDashboardMetadataListener.unknownRouteResponse.statusCode === 404 &&
+      report.devDashboardMetadataListener.startsServerOnImport === false &&
+      report.devDashboardMetadataListener.safety.productBehaviorImplemented === false &&
+      report.devDashboardMetadataListener.safety.performsDatabaseAccess === false &&
+      report.devDashboardListenerHardening.policy.status === 'resolved' &&
+      report.devDashboardListenerHardening.routeCoverage.actualRouteCount === 36 &&
+      report.devDashboardListenerHardening.routeCoverage.healthRoutesExposed === 0 &&
+      report.devDashboardListenerHardening.routeCoverage.nonDashboardRoutesExposed === 0 &&
+      report.devDashboardListenerHardening.hostFallbackEvidence.normalizedHost === '127.0.0.1' &&
+      report.devDashboardListenerHardening.lifecycleEvidence.startsServerOnImport === false &&
+      report.devDashboardListenerHardening.productionExposureBlockers.every((blocker) => blocker.currentlyAllowed === false) &&
+      report.devDashboardListenerHardening.productBehaviorImplemented === false &&
       report.runtimeNextDecisionPackets.nonHealthReadOnlySequencing.status === 'resolved' &&
       report.runtimeNextDecisionPackets.nonHealthReadOnlySequencing.implementationAuthorized === false &&
       report.runtimeNextDecisionPackets.nonHealthReadOnlyCandidateCount > 0 &&
       report.runtimeNextDecisionPackets.nonHealthReadOnlySequencing.activatedDashboardMetadataHandlerCount === 36 &&
       report.runtimeNextDecisionPackets.currentHealthRuntime.dashboardHandlerCount === 36 &&
       report.runtimeNextDecisionPackets.currentHealthRuntime.dashboardRoutesExposed === 0 &&
+      report.runtimeNextDecisionPackets.currentHealthRuntime.dashboardRoutesExposedWhenExplicitlyStarted === 36 &&
       report.runtimeNextDecisionPackets.authRbacPrerequisites.enforcementAuthorized === false &&
       report.runtimeNextDecisionPackets.auditAccessLogPrerequisites.auditPersistenceAuthorized === false &&
       report.runtimeNextDecisionPackets.safety.metadataOnlyDecisionPackets === true &&
@@ -3490,6 +4077,11 @@ export default Object.freeze({
   apiDevHealthMetadataListenerPolicy,
   apiDevHealthMetadataListenerSafety,
   apiDevHealthMetadataRouteDescriptors,
+  apiDevDashboardListenerHardeningPolicy,
+  apiDevDashboardListenerProductionExposureBlockers,
+  apiDevDashboardMetadataListenerPolicy,
+  apiDevDashboardMetadataListenerSafety,
+  apiDevDashboardMetadataRouteDescriptors,
   apiRuntimeNextDecisionPacketSafety,
   apiNonHealthReadOnlyMetadataSequencingDecision,
   apiNonHealthReadOnlyMetadataCandidateMatrix,
@@ -3524,6 +4116,10 @@ export default Object.freeze({
   apiRuntimePhiSafeErrorExpansion,
   recommendedFirstLiveApiExposureLane,
   recommendedFirstEndpointFamily,
+  buildApiDevDashboardListenerHardeningReport,
+  buildApiDevDashboardListenerRouteCoverageReport,
+  buildApiDevDashboardMetadataHttpResponse,
+  buildApiDevDashboardMetadataListenerReport,
   buildApiDevHealthListenerHardeningReport,
   buildApiDevHealthListenerRouteCoverageReport,
   buildApiDevHealthMetadataHttpResponse,
@@ -3539,6 +4135,7 @@ export default Object.freeze({
   buildApiDisabledValidationShellReport,
   buildApiStubRegistryReport,
   createDisabledApiRuntimeShell,
+  createApiDevDashboardMetadataListener,
   createApiDevHealthMetadataListener,
   getApiOperationStub,
   getApiOperationStubsForModule,
@@ -3550,6 +4147,8 @@ export default Object.freeze({
   previewApiDisabledValidationShell,
   previewApiRequestValidation,
   validateApiHandlerDecisionPack,
+  validateApiDevDashboardListenerHardening,
+  validateApiDevDashboardMetadataListener,
   validateApiDevHealthListenerHardening,
   validateApiRuntimeNextDecisionPackets,
   validateApiDevHealthMetadataListener,

@@ -108,6 +108,8 @@ export interface ApiStubRegistryReport {
   listenerRouterDecisionPack: Readonly<Record<string, unknown>>;
   devHealthMetadataListener: Readonly<Record<string, unknown>>;
   devHealthListenerHardening: Readonly<Record<string, unknown>>;
+  devDashboardMetadataListener: Readonly<Record<string, unknown>>;
+  devDashboardListenerHardening: Readonly<Record<string, unknown>>;
   runtimeNextDecisionPackets: Readonly<Record<string, unknown>>;
   safety: typeof apiStubSafety;
 }
@@ -226,6 +228,11 @@ export declare const apiDevHealthMetadataListenerPolicy: Readonly<Record<string,
 export declare const apiDevHealthMetadataRouteDescriptors: readonly Readonly<Record<string, unknown>>[];
 export declare const apiDevHealthListenerHardeningPolicy: Readonly<Record<string, unknown>>;
 export declare const apiDevHealthListenerProductionExposureBlockers: readonly Readonly<Record<string, unknown>>[];
+export declare const apiDevDashboardMetadataListenerSafety: Readonly<Record<string, boolean>>;
+export declare const apiDevDashboardMetadataListenerPolicy: Readonly<Record<string, unknown>>;
+export declare const apiDevDashboardMetadataRouteDescriptors: readonly Readonly<Record<string, unknown>>[];
+export declare const apiDevDashboardListenerHardeningPolicy: Readonly<Record<string, unknown>>;
+export declare const apiDevDashboardListenerProductionExposureBlockers: readonly Readonly<Record<string, unknown>>[];
 export declare const apiRuntimeNextDecisionPacketSafety: Readonly<Record<string, boolean>>;
 export declare const apiNonHealthReadOnlyMetadataSequencingDecision: Readonly<Record<string, unknown>>;
 export declare const apiNonHealthReadOnlyMetadataCandidateMatrix: readonly Readonly<Record<string, unknown>>[];
@@ -277,6 +284,17 @@ export declare function validateApiDevHealthMetadataListener(): Readonly<Record<
 export declare function buildApiDevHealthListenerRouteCoverageReport(): Readonly<Record<string, unknown>>;
 export declare function buildApiDevHealthListenerHardeningReport(): Readonly<Record<string, unknown>>;
 export declare function validateApiDevHealthListenerHardening(): Readonly<Record<string, unknown>>;
+export declare function buildApiDevDashboardMetadataHttpResponse(
+  requestMetadata?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
+export declare function createApiDevDashboardMetadataListener(
+  options?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
+export declare function buildApiDevDashboardMetadataListenerReport(): Readonly<Record<string, unknown>>;
+export declare function validateApiDevDashboardMetadataListener(): Readonly<Record<string, unknown>>;
+export declare function buildApiDevDashboardListenerRouteCoverageReport(): Readonly<Record<string, unknown>>;
+export declare function buildApiDevDashboardListenerHardeningReport(): Readonly<Record<string, unknown>>;
+export declare function validateApiDevDashboardListenerHardening(): Readonly<Record<string, unknown>>;
 export declare function buildApiRuntimeNextDecisionPacketsReport(): Readonly<Record<string, unknown>>;
 export declare function validateApiRuntimeNextDecisionPackets(
   input?: Readonly<Record<string, unknown>>
@@ -322,6 +340,11 @@ declare const defaultExport: Readonly<{
   apiDevHealthMetadataListenerPolicy: typeof apiDevHealthMetadataListenerPolicy;
   apiDevHealthMetadataListenerSafety: typeof apiDevHealthMetadataListenerSafety;
   apiDevHealthMetadataRouteDescriptors: typeof apiDevHealthMetadataRouteDescriptors;
+  apiDevDashboardListenerHardeningPolicy: typeof apiDevDashboardListenerHardeningPolicy;
+  apiDevDashboardListenerProductionExposureBlockers: typeof apiDevDashboardListenerProductionExposureBlockers;
+  apiDevDashboardMetadataListenerPolicy: typeof apiDevDashboardMetadataListenerPolicy;
+  apiDevDashboardMetadataListenerSafety: typeof apiDevDashboardMetadataListenerSafety;
+  apiDevDashboardMetadataRouteDescriptors: typeof apiDevDashboardMetadataRouteDescriptors;
   apiRuntimeNextDecisionPacketSafety: typeof apiRuntimeNextDecisionPacketSafety;
   apiNonHealthReadOnlyMetadataSequencingDecision: typeof apiNonHealthReadOnlyMetadataSequencingDecision;
   apiNonHealthReadOnlyMetadataCandidateMatrix: typeof apiNonHealthReadOnlyMetadataCandidateMatrix;
@@ -356,6 +379,10 @@ declare const defaultExport: Readonly<{
   apiRuntimePhiSafeErrorExpansion: typeof apiRuntimePhiSafeErrorExpansion;
   recommendedFirstLiveApiExposureLane: typeof recommendedFirstLiveApiExposureLane;
   recommendedFirstEndpointFamily: typeof recommendedFirstEndpointFamily;
+  buildApiDevDashboardListenerHardeningReport: typeof buildApiDevDashboardListenerHardeningReport;
+  buildApiDevDashboardListenerRouteCoverageReport: typeof buildApiDevDashboardListenerRouteCoverageReport;
+  buildApiDevDashboardMetadataHttpResponse: typeof buildApiDevDashboardMetadataHttpResponse;
+  buildApiDevDashboardMetadataListenerReport: typeof buildApiDevDashboardMetadataListenerReport;
   buildApiDevHealthListenerHardeningReport: typeof buildApiDevHealthListenerHardeningReport;
   buildApiDevHealthListenerRouteCoverageReport: typeof buildApiDevHealthListenerRouteCoverageReport;
   buildApiDevHealthMetadataHttpResponse: typeof buildApiDevHealthMetadataHttpResponse;
@@ -370,6 +397,7 @@ declare const defaultExport: Readonly<{
   buildApiResponseEnvelopePreview: typeof buildApiResponseEnvelopePreview;
   buildApiDisabledValidationShellReport: typeof buildApiDisabledValidationShellReport;
   buildApiStubRegistryReport: typeof buildApiStubRegistryReport;
+  createApiDevDashboardMetadataListener: typeof createApiDevDashboardMetadataListener;
   createApiDevHealthMetadataListener: typeof createApiDevHealthMetadataListener;
   createDisabledApiRuntimeShell: typeof createDisabledApiRuntimeShell;
   getApiOperationStub: typeof getApiOperationStub;
@@ -382,6 +410,8 @@ declare const defaultExport: Readonly<{
   previewApiDisabledValidationShell: typeof previewApiDisabledValidationShell;
   previewApiRequestValidation: typeof previewApiRequestValidation;
   validateApiHandlerDecisionPack: typeof validateApiHandlerDecisionPack;
+  validateApiDevDashboardListenerHardening: typeof validateApiDevDashboardListenerHardening;
+  validateApiDevDashboardMetadataListener: typeof validateApiDevDashboardMetadataListener;
   validateApiDevHealthListenerHardening: typeof validateApiDevHealthListenerHardening;
   validateApiRuntimeNextDecisionPackets: typeof validateApiRuntimeNextDecisionPackets;
   validateApiDevHealthMetadataListener: typeof validateApiDevHealthMetadataListener;

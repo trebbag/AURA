@@ -7,6 +7,11 @@ import {
   apiDevHealthMetadataListenerPolicy,
   apiDevHealthMetadataListenerSafety,
   apiDevHealthMetadataRouteDescriptors,
+  apiDevDashboardListenerHardeningPolicy,
+  apiDevDashboardListenerProductionExposureBlockers,
+  apiDevDashboardMetadataListenerPolicy,
+  apiDevDashboardMetadataListenerSafety,
+  apiDevDashboardMetadataRouteDescriptors,
   apiAuditAccessLogPrerequisiteDecisionPack,
   apiAuditAccessLogPrerequisiteMatrix,
   apiAuthRbacRuntimePrerequisiteDecisionPack,
@@ -50,6 +55,10 @@ import {
   apiRuntimePhiSafeErrorExpansion,
   recommendedFirstLiveApiExposureLane,
   recommendedFirstEndpointFamily,
+  buildApiDevDashboardListenerHardeningReport,
+  buildApiDevDashboardListenerRouteCoverageReport,
+  buildApiDevDashboardMetadataHttpResponse,
+  buildApiDevDashboardMetadataListenerReport,
   buildApiDevHealthListenerHardeningReport,
   buildApiDevHealthListenerRouteCoverageReport,
   buildApiRuntimeNextDecisionPacketsReport,
@@ -65,6 +74,7 @@ import {
   buildApiResponseEnvelopePreview,
   buildApiStubRegistryReport,
   createApiDevHealthMetadataListener,
+  createApiDevDashboardMetadataListener,
   createDisabledApiRuntimeShell,
   getApiOperationStub,
   getApiOperationStubsForModule,
@@ -76,6 +86,8 @@ import {
   previewApiDisabledValidationShell,
   previewApiRequestValidation,
   validateApiHandlerDecisionPack,
+  validateApiDevDashboardListenerHardening,
+  validateApiDevDashboardMetadataListener,
   validateApiDevHealthListenerHardening,
   validateApiRuntimeNextDecisionPackets,
   validateApiDevHealthMetadataListener,
@@ -1021,6 +1033,168 @@ const hardeningValidation = validateApiDevHealthListenerHardening();
 assert.equal(hardeningValidation.ok, true);
 assert.deepEqual(hardeningValidation.errors, []);
 
+assert.deepEqual(apiDevDashboardMetadataListenerPolicy.specGapRange, ['SPEC_GAP-0696', 'SPEC_GAP-0735']);
+assert.equal(apiDevDashboardMetadataListenerPolicy.status, 'resolved');
+assert.equal(apiDevDashboardMetadataListenerPolicy.selectedOption, 'option-1');
+assert.equal(apiDevDashboardMetadataListenerPolicy.implementation, 'dev_only_read_only_dashboard_metadata_listener');
+assert.equal(apiDevDashboardMetadataListenerPolicy.implementationAuthorizedBySpecGap, true);
+assert.equal(apiDevDashboardMetadataListenerPolicy.productionExposureAuthorized, false);
+assert.equal(apiDevDashboardMetadataListenerPolicy.cloudExposureAuthorized, false);
+assert.equal(apiDevDashboardMetadataListenerPolicy.exposedDashboardRouteCount, 36);
+assert.equal(apiDevDashboardMetadataListenerPolicy.exposedHealthRouteCount, 0);
+assert.equal(apiDevDashboardMetadataListenerPolicy.nonDashboardRoutesExposed, 0);
+assert.equal(apiDevDashboardMetadataListenerPolicy.startsServerOnImport, false);
+assert.equal(apiDevDashboardMetadataListenerPolicy.autoStartsServer, false);
+assert.equal(apiDevDashboardMetadataListenerPolicy.canStartDevOnlyServerWhenExplicitlyCalled, true);
+assert.equal(apiDevDashboardMetadataListenerPolicy.bindsOnlyLocalhost, true);
+assert.equal(apiDevDashboardMetadataListenerPolicy.productBehaviorImplemented, false);
+
+assert.equal(apiDevDashboardMetadataRouteDescriptors.length, 36);
+const devDashboardRoute = apiDevDashboardMetadataRouteDescriptors.find((route) => route.operationId === 'getApiV61M07Dashboard');
+assert.equal(devDashboardRoute?.moduleId, 'M07');
+assert.equal(devDashboardRoute?.path, '/api/v6.1/m07/dashboard');
+assert.equal(devDashboardRoute?.registeredInDevOnlyRouter, true);
+assert.equal(devDashboardRoute?.registeredOnImport, false);
+assert.equal(devDashboardRoute?.exposesHttpEndpointWhenStarted, true);
+assert.equal(devDashboardRoute?.exposesDashboardEndpoint, true);
+assert.equal(devDashboardRoute?.exposesHealthEndpoint, false);
+assert.equal(devDashboardRoute?.exposesNonDashboardEndpoint, false);
+assert.equal(devDashboardRoute?.startsServerOnImport, false);
+assert.equal(devDashboardRoute?.productBehaviorImplemented, false);
+
+const devDashboardHttpResponse = buildApiDevDashboardMetadataHttpResponse({
+  method: 'GET',
+  path: '/api/v6.1/m07/dashboard'
+});
+assert.equal(devDashboardHttpResponse.ok, true);
+assert.equal(devDashboardHttpResponse.statusCode, 200);
+assert.equal(devDashboardHttpResponse.operationId, 'getApiV61M07Dashboard');
+assert.equal(devDashboardHttpResponse.envelope.data.operationId, 'getApiV61M07Dashboard');
+assert.equal(devDashboardHttpResponse.envelope.auditRef, 'not_persisted');
+assert.equal(devDashboardHttpResponse.enforcesAuthorization, false);
+assert.equal(devDashboardHttpResponse.performsDatabaseAccess, false);
+assert.equal(devDashboardHttpResponse.productBehaviorImplemented, false);
+
+const devDashboardWrongMethodResponse = buildApiDevDashboardMetadataHttpResponse({
+  method: 'POST',
+  path: '/api/v6.1/m07/dashboard'
+});
+assert.equal(devDashboardWrongMethodResponse.ok, false);
+assert.equal(devDashboardWrongMethodResponse.statusCode, 405);
+assert(
+  devDashboardWrongMethodResponse.envelope.errors.some((error) => error.code === 'DEV_DASHBOARD_METHOD_NOT_ALLOWED')
+);
+
+const devDashboardHealthRouteResponse = buildApiDevDashboardMetadataHttpResponse({
+  method: 'GET',
+  path: '/api/v6.1/m07/health'
+});
+assert.equal(devDashboardHealthRouteResponse.ok, false);
+assert.equal(devDashboardHealthRouteResponse.statusCode, 404);
+assert.equal(devDashboardHealthRouteResponse.operationId, 'unknown_operation');
+
+const devDashboardUnknownRouteResponse = buildApiDevDashboardMetadataHttpResponse({
+  method: 'GET',
+  path: '/secret/patient/Jane-Doe'
+});
+const devDashboardUnknownRouteJson = JSON.stringify(devDashboardUnknownRouteResponse);
+assert.equal(devDashboardUnknownRouteResponse.ok, false);
+assert.equal(devDashboardUnknownRouteResponse.statusCode, 404);
+assert.equal(devDashboardUnknownRouteResponse.path, 'unknown_path');
+assert.equal(devDashboardUnknownRouteJson.includes('Jane-Doe'), false);
+assert.equal(devDashboardUnknownRouteJson.includes('/secret/patient'), false);
+
+const devDashboardQueryResponse = buildApiDevDashboardMetadataHttpResponse({
+  method: 'GET',
+  path: '/api/v6.1/m07/dashboard',
+  hasQuery: true
+});
+assert.equal(devDashboardQueryResponse.ok, false);
+assert.equal(devDashboardQueryResponse.statusCode, 400);
+assert(devDashboardQueryResponse.envelope.errors.some((error) => error.code === 'DEV_DASHBOARD_QUERY_NOT_ACCEPTED'));
+
+const devDashboardBodyResponse = buildApiDevDashboardMetadataHttpResponse({
+  method: 'GET',
+  path: '/api/v6.1/m07/dashboard',
+  hasBody: true
+});
+assert.equal(devDashboardBodyResponse.ok, false);
+assert.equal(devDashboardBodyResponse.statusCode, 400);
+assert(devDashboardBodyResponse.envelope.errors.some((error) => error.code === 'DEV_DASHBOARD_BODY_NOT_ACCEPTED'));
+
+for (const [key, value] of Object.entries(apiDevDashboardMetadataListenerSafety)) {
+  if (
+    key === 'syntheticDataOnly' ||
+    key === 'devOnlyDashboardMetadataListenerImplemented' ||
+    key === 'canStartDevOnlyServerWhenExplicitlyCalled' ||
+    key === 'bindsOnlyLocalhost' ||
+    key === 'exposesDashboardEndpointsWhenExplicitlyStarted'
+  ) {
+    assert.equal(value, true);
+  } else {
+    assert.equal(value, false, `${key} must remain false`);
+  }
+}
+
+const devDashboardListenerReport = buildApiDevDashboardMetadataListenerReport();
+assert.equal(devDashboardListenerReport.sourceHealth.generatedSpecGaps, 0);
+assert.equal(devDashboardListenerReport.sourceHealth.productBehaviorImplemented, false);
+assert.equal(devDashboardListenerReport.routeCount, 36);
+assert.equal(devDashboardListenerReport.healthRoutesExposed, 0);
+assert.equal(devDashboardListenerReport.nonDashboardRoutesExposed, 0);
+assert.equal(devDashboardListenerReport.validResponse.statusCode, 200);
+assert.equal(devDashboardListenerReport.wrongMethodResponse.statusCode, 405);
+assert.equal(devDashboardListenerReport.healthRouteResponse.statusCode, 404);
+assert.equal(devDashboardListenerReport.unknownRouteResponse.statusCode, 404);
+assert.equal(devDashboardListenerReport.queryResponse.statusCode, 400);
+assert.equal(devDashboardListenerReport.bodyResponse.statusCode, 400);
+assert.equal(devDashboardListenerReport.startsServerOnImport, false);
+assert.deepEqual(devDashboardListenerReport.forbiddenRuntimeExportsDetected, []);
+assert.equal(devDashboardListenerReport.safety.productBehaviorImplemented, false);
+
+const devDashboardListenerValidation = validateApiDevDashboardMetadataListener();
+assert.equal(devDashboardListenerValidation.ok, true);
+assert.deepEqual(devDashboardListenerValidation.errors, []);
+
+assert.deepEqual(apiDevDashboardListenerHardeningPolicy.specGapRange, ['SPEC_GAP-0696', 'SPEC_GAP-0735']);
+assert.equal(apiDevDashboardListenerHardeningPolicy.status, 'resolved');
+assert.equal(apiDevDashboardListenerHardeningPolicy.selectedOption, 'option-1');
+assert.equal(apiDevDashboardListenerHardeningPolicy.routeCoverageRequired, 'all_36_dashboard_routes');
+assert.equal(apiDevDashboardListenerHardeningPolicy.lifecycleCoverageRequired, 'idempotent_start_and_close');
+assert.equal(apiDevDashboardListenerHardeningPolicy.productionExposureAuthorized, false);
+assert.equal(apiDevDashboardListenerHardeningPolicy.nonDashboardEndpointExpansionAuthorized, false);
+assert.equal(apiDevDashboardListenerHardeningPolicy.productBehaviorImplemented, false);
+assert.equal(apiDevDashboardListenerProductionExposureBlockers.length, 5);
+assert(apiDevDashboardListenerProductionExposureBlockers.some((blocker) => blocker.blockerId === 'PRODUCTION_HOST_BINDING'));
+assert(apiDevDashboardListenerProductionExposureBlockers.every((blocker) => blocker.currentlyAllowed === false));
+
+const dashboardRouteCoverageReport = buildApiDevDashboardListenerRouteCoverageReport();
+assert.equal(dashboardRouteCoverageReport.expectedRouteCount, 36);
+assert.equal(dashboardRouteCoverageReport.actualRouteCount, 36);
+assert.equal(dashboardRouteCoverageReport.allRoutesAreGet, true);
+assert.equal(dashboardRouteCoverageReport.allRoutesEndWithDashboard, true);
+assert.equal(dashboardRouteCoverageReport.healthRoutesExposed, 0);
+assert.equal(dashboardRouteCoverageReport.nonDashboardRoutesExposed, 0);
+assert.equal(dashboardRouteCoverageReport.routeCoverage.length, 36);
+assert(dashboardRouteCoverageReport.routeCoverage.some((route) => route.operationId === 'getApiV61M07Dashboard'));
+
+const dashboardHardeningReport = buildApiDevDashboardListenerHardeningReport();
+assert.equal(dashboardHardeningReport.sourceHealth.generatedSpecGaps, 0);
+assert.equal(dashboardHardeningReport.sourceHealth.productBehaviorImplemented, false);
+assert.equal(dashboardHardeningReport.routeCoverage.actualRouteCount, 36);
+assert.equal(dashboardHardeningReport.listenerValidation.ok, true);
+assert.equal(dashboardHardeningReport.hostFallbackEvidence.normalizedHost, '127.0.0.1');
+assert.equal(dashboardHardeningReport.hostFallbackEvidence.bindsOnlyLocalhost, true);
+assert.equal(dashboardHardeningReport.lifecycleEvidence.startsServerOnImport, false);
+assert.equal(dashboardHardeningReport.securityHeaderEvidence['cache-control'], 'no-store');
+assert.equal(dashboardHardeningReport.securityHeaderEvidence['x-content-type-options'], 'nosniff');
+assert(dashboardHardeningReport.productionExposureBlockers.every((blocker) => blocker.currentlyAllowed === false));
+assert.equal(dashboardHardeningReport.productBehaviorImplemented, false);
+
+const dashboardHardeningValidation = validateApiDevDashboardListenerHardening();
+assert.equal(dashboardHardeningValidation.ok, true);
+assert.deepEqual(dashboardHardeningValidation.errors, []);
+
 assert.deepEqual(apiNonHealthReadOnlyMetadataSequencingDecision.specGapRange, ['SPEC_GAP-0616', 'SPEC_GAP-0625']);
 assert.equal(apiNonHealthReadOnlyMetadataSequencingDecision.status, 'resolved');
 assert.equal(apiNonHealthReadOnlyMetadataSequencingDecision.selectedOption, 'option-1');
@@ -1110,8 +1284,10 @@ assert.equal(runtimeNextDecisionPacketsReport.auditAccessLogPrerequisites.auditP
 assert.equal(runtimeNextDecisionPacketsReport.currentHealthRuntime.healthHandlerCount, 36);
 assert.equal(runtimeNextDecisionPacketsReport.currentHealthRuntime.dashboardHandlerCount, 36);
 assert.equal(runtimeNextDecisionPacketsReport.currentHealthRuntime.devHealthRouteCount, 36);
+assert.equal(runtimeNextDecisionPacketsReport.currentHealthRuntime.devDashboardRouteCount, 36);
 assert.equal(runtimeNextDecisionPacketsReport.currentHealthRuntime.nonHealthRoutesExposed, 0);
 assert.equal(runtimeNextDecisionPacketsReport.currentHealthRuntime.dashboardRoutesExposed, 0);
+assert.equal(runtimeNextDecisionPacketsReport.currentHealthRuntime.dashboardRoutesExposedWhenExplicitlyStarted, 36);
 assert.equal(runtimeNextDecisionPacketsReport.safety.metadataOnlyDecisionPackets, true);
 assert.equal(runtimeNextDecisionPacketsReport.safety.productBehaviorImplemented, false);
 
@@ -1202,6 +1378,75 @@ try {
   assert.equal(closeAgainResult.alreadyClosed, true);
 }
 
+const fallbackDashboardListener = createApiDevDashboardMetadataListener({ port: 0, host: '0.0.0.0' });
+assert.equal(fallbackDashboardListener.host, '127.0.0.1');
+assert.equal(fallbackDashboardListener.bindsOnlyLocalhost, true);
+assert.equal(fallbackDashboardListener.url, null);
+
+const devDashboardListener = createApiDevDashboardMetadataListener({ port: 0, host: '127.0.0.1' });
+assert.equal(devDashboardListener.startsServerOnImport, false);
+assert.equal(devDashboardListener.url, null);
+const startedDevDashboardListener = await devDashboardListener.start();
+assert.equal(startedDevDashboardListener.ok, true);
+assert.equal(startedDevDashboardListener.host, '127.0.0.1');
+assert.equal(startedDevDashboardListener.routeCount, 36);
+assert.equal(startedDevDashboardListener.productBehaviorImplemented, false);
+const startedDevDashboardListenerAgain = await devDashboardListener.start();
+assert.equal(startedDevDashboardListenerAgain.ok, true);
+assert.equal(startedDevDashboardListenerAgain.alreadyStarted, true);
+assert.equal(startedDevDashboardListenerAgain.url, startedDevDashboardListener.url);
+
+try {
+  const liveDashboardResponse = await fetch(`${startedDevDashboardListener.url}/api/v6.1/m07/dashboard`);
+  const liveDashboardEnvelope = await liveDashboardResponse.json();
+  assert.equal(liveDashboardResponse.status, 200);
+  assert.equal(liveDashboardResponse.headers.get('cache-control'), 'no-store');
+  assert.equal(liveDashboardResponse.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(liveDashboardEnvelope.data.operationId, 'getApiV61M07Dashboard');
+  assert.equal(liveDashboardEnvelope.auditRef, 'not_persisted');
+  assert.equal(liveDashboardEnvelope.permissions.authorizedRolesEnforced, false);
+
+  for (const route of apiDevDashboardMetadataRouteDescriptors) {
+    const routeResponse = await fetch(`${startedDevDashboardListener.url}${route.path}`);
+    const routeEnvelope = await routeResponse.json();
+    assert.equal(routeResponse.status, 200, `${route.operationId} should return 200`);
+    assert.equal(routeEnvelope.data.operationId, route.operationId);
+    assert.equal(routeEnvelope.data.routePath, route.path);
+    assert.equal(routeEnvelope.auditRef, 'not_persisted');
+  }
+
+  const liveDashboardHealthResponse = await fetch(`${startedDevDashboardListener.url}/api/v6.1/m07/health`);
+  const liveDashboardHealthEnvelope = await liveDashboardHealthResponse.json();
+  assert.equal(liveDashboardHealthResponse.status, 404);
+  assert(liveDashboardHealthEnvelope.errors.some((error) => error.code === 'DEV_DASHBOARD_ROUTE_NOT_FOUND'));
+
+  const liveDashboardWrongMethodResponse = await fetch(`${startedDevDashboardListener.url}/api/v6.1/m07/dashboard`, {
+    method: 'POST'
+  });
+  const liveDashboardWrongMethodEnvelope = await liveDashboardWrongMethodResponse.json();
+  assert.equal(liveDashboardWrongMethodResponse.status, 405);
+  assert(liveDashboardWrongMethodEnvelope.errors.some((error) => error.code === 'DEV_DASHBOARD_METHOD_NOT_ALLOWED'));
+
+  const liveDashboardUnknownRouteResponse = await fetch(`${startedDevDashboardListener.url}/api/v6.1/m07/patient/Jane-Doe`);
+  const liveDashboardUnknownRouteEnvelope = await liveDashboardUnknownRouteResponse.json();
+  const liveDashboardUnknownRouteJson = JSON.stringify(liveDashboardUnknownRouteEnvelope);
+  assert.equal(liveDashboardUnknownRouteResponse.status, 404);
+  assert.equal(liveDashboardUnknownRouteJson.includes('Jane-Doe'), false);
+
+  const liveDashboardQueryResponse = await fetch(`${startedDevDashboardListener.url}/api/v6.1/m07/dashboard?patient=Jane-Doe`);
+  const liveDashboardQueryEnvelope = await liveDashboardQueryResponse.json();
+  const liveDashboardQueryJson = JSON.stringify(liveDashboardQueryEnvelope);
+  assert.equal(liveDashboardQueryResponse.status, 400);
+  assert(liveDashboardQueryEnvelope.errors.some((error) => error.code === 'DEV_DASHBOARD_QUERY_NOT_ACCEPTED'));
+  assert.equal(liveDashboardQueryJson.includes('Jane-Doe'), false);
+} finally {
+  const closeResult = await devDashboardListener.close();
+  assert.equal(closeResult.ok, true);
+  const closeAgainResult = await devDashboardListener.close();
+  assert.equal(closeAgainResult.ok, true);
+  assert.equal(closeAgainResult.alreadyClosed, true);
+}
+
 const report = buildApiStubRegistryReport();
 assert.equal(report.sourceHealth.generatedSpecGaps, 0);
 assert.equal(report.sourceHealth.productBehaviorImplemented, false);
@@ -1274,6 +1519,24 @@ assert.equal(report.devHealthListenerHardening.hostFallbackEvidence.normalizedHo
 assert.equal(report.devHealthListenerHardening.lifecycleEvidence.startsServerOnImport, false);
 assert(report.devHealthListenerHardening.productionExposureBlockers.every((blocker) => blocker.currentlyAllowed === false));
 assert.equal(report.devHealthListenerHardening.productBehaviorImplemented, false);
+assert.equal(report.devDashboardMetadataListener.policy.status, 'resolved');
+assert.equal(report.devDashboardMetadataListener.routeCount, 36);
+assert.equal(report.devDashboardMetadataListener.healthRoutesExposed, 0);
+assert.equal(report.devDashboardMetadataListener.nonDashboardRoutesExposed, 0);
+assert.equal(report.devDashboardMetadataListener.validResponse.statusCode, 200);
+assert.equal(report.devDashboardMetadataListener.wrongMethodResponse.statusCode, 405);
+assert.equal(report.devDashboardMetadataListener.healthRouteResponse.statusCode, 404);
+assert.equal(report.devDashboardMetadataListener.unknownRouteResponse.statusCode, 404);
+assert.equal(report.devDashboardMetadataListener.startsServerOnImport, false);
+assert.equal(report.devDashboardMetadataListener.safety.productBehaviorImplemented, false);
+assert.equal(report.devDashboardListenerHardening.policy.status, 'resolved');
+assert.equal(report.devDashboardListenerHardening.routeCoverage.actualRouteCount, 36);
+assert.equal(report.devDashboardListenerHardening.routeCoverage.healthRoutesExposed, 0);
+assert.equal(report.devDashboardListenerHardening.routeCoverage.nonDashboardRoutesExposed, 0);
+assert.equal(report.devDashboardListenerHardening.hostFallbackEvidence.normalizedHost, '127.0.0.1');
+assert.equal(report.devDashboardListenerHardening.lifecycleEvidence.startsServerOnImport, false);
+assert(report.devDashboardListenerHardening.productionExposureBlockers.every((blocker) => blocker.currentlyAllowed === false));
+assert.equal(report.devDashboardListenerHardening.productBehaviorImplemented, false);
 assert.equal(report.runtimeNextDecisionPackets.nonHealthReadOnlySequencing.status, 'resolved');
 assert.equal(report.runtimeNextDecisionPackets.nonHealthReadOnlySequencing.implementationAuthorized, false);
 assert.equal(report.runtimeNextDecisionPackets.nonHealthReadOnlyCandidateCount, apiNonHealthReadOnlyMetadataCandidateMatrix.length);
@@ -1283,6 +1546,7 @@ assert.equal(report.runtimeNextDecisionPackets.auditAccessLogPrerequisites.audit
 assert.equal(report.runtimeNextDecisionPackets.currentHealthRuntime.dashboardHandlerCount, 36);
 assert.equal(report.runtimeNextDecisionPackets.currentHealthRuntime.nonHealthRoutesExposed, 0);
 assert.equal(report.runtimeNextDecisionPackets.currentHealthRuntime.dashboardRoutesExposed, 0);
+assert.equal(report.runtimeNextDecisionPackets.currentHealthRuntime.dashboardRoutesExposedWhenExplicitlyStarted, 36);
 assert.equal(report.runtimeNextDecisionPackets.safety.metadataOnlyDecisionPackets, true);
 assert.equal(report.runtimeNextDecisionPackets.safety.productBehaviorImplemented, false);
 

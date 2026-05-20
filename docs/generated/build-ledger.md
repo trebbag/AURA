@@ -1970,3 +1970,93 @@ Completed locally on 2026-05-20 as a stacked branch from `codex/aura-api-next-de
 ## Next Stop Condition
 
 Stop for human review at Spree 687. A later explicit SPEC_GAP is required before exposing dashboard routes through any listener, adding auth/RBAC enforcement, audit/access-log persistence, database access, API client transport, event/workflow behavior, Azure exposure, writeback, or product behavior.
+
+---
+
+# Spree 688-727: Dev-Only Read-Only Dashboard Metadata Listener
+
+## Status
+
+Completed locally on 2026-05-20 as a stacked branch from `codex/aura-readonly-dashboard-metadata-api-spree-687`. Human review is required before production/cloud exposure, auth/RBAC enforcement, audit/access-log persistence, database access, API client transport, event/workflow behavior, Azure exposure, writeback, broader non-dashboard endpoints, or product behavior. This tranche exposes only the 36 source-backed dashboard metadata handlers through a separately named explicit-start localhost dev listener.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0696-dev-dashboard-listener-activation-authorization.md`
+- `SPEC_GAP-0697-dev-dashboard-listener-source-artifact-lock.md`
+- `SPEC_GAP-0698-dev-dashboard-listener-route-inventory.md`
+- `SPEC_GAP-0699-dev-dashboard-listener-localhost-boundary.md`
+- `SPEC_GAP-0700-dev-dashboard-listener-explicit-start-lifecycle.md`
+- `SPEC_GAP-0701-dev-dashboard-listener-no-import-autostart.md`
+- `SPEC_GAP-0702-dev-dashboard-listener-envelope-binding.md`
+- `SPEC_GAP-0703-dev-dashboard-listener-phi-safe-error-catalog.md`
+- `SPEC_GAP-0704-dev-dashboard-listener-route-descriptor-registration.md`
+- `SPEC_GAP-0705-dev-dashboard-listener-unknown-health-route-exclusion.md`
+- `SPEC_GAP-0706-dev-dashboard-listener-forbidden-payload-fields.md`
+- `SPEC_GAP-0707-dev-dashboard-listener-security-headers-policy.md`
+- `SPEC_GAP-0708-dev-dashboard-listener-host-normalization-policy.md`
+- `SPEC_GAP-0709-dev-dashboard-listener-no-production-cloud-exposure.md`
+- `SPEC_GAP-0710-dev-dashboard-listener-no-auth-rbac-enforcement.md`
+- `SPEC_GAP-0711-dev-dashboard-listener-no-audit-access-log-persistence.md`
+- `SPEC_GAP-0712-dev-dashboard-listener-all-route-coverage-test-pack.md`
+- `SPEC_GAP-0713-dev-dashboard-listener-negative-path-test-pack.md`
+- `SPEC_GAP-0714-dev-dashboard-listener-live-smoke-test-pack.md`
+- `SPEC_GAP-0715-dev-dashboard-listener-lifecycle-idempotence.md`
+- `SPEC_GAP-0716-dev-dashboard-listener-no-database-proof.md`
+- `SPEC_GAP-0717-dev-dashboard-listener-no-event-workflow-proof.md`
+- `SPEC_GAP-0718-dev-dashboard-listener-no-api-client-transport-proof.md`
+- `SPEC_GAP-0719-dev-dashboard-listener-no-writeback-patient-communication.md`
+- `SPEC_GAP-0720-dev-dashboard-listener-no-product-behavior.md`
+- `SPEC_GAP-0721-dev-dashboard-listener-static-dashboard-data-policy.md`
+- `SPEC_GAP-0722-dev-dashboard-listener-health-listener-non-regression.md`
+- `SPEC_GAP-0723-dev-dashboard-listener-import-runtime-compatibility.md`
+- `SPEC_GAP-0724-dev-dashboard-listener-registry-report-update.md`
+- `SPEC_GAP-0725-dev-dashboard-listener-forbidden-export-scan.md`
+- `SPEC_GAP-0726-dev-dashboard-listener-generated-freshness-policy.md`
+- `SPEC_GAP-0727-dev-dashboard-listener-ci-local-gate-integration.md`
+- `SPEC_GAP-0728-dev-dashboard-listener-healthcare-safety-review.md`
+- `SPEC_GAP-0729-dev-dashboard-listener-security-review.md`
+- `SPEC_GAP-0730-dev-dashboard-listener-release-boundary.md`
+- `SPEC_GAP-0731-dev-dashboard-listener-known-advisory-note.md`
+- `SPEC_GAP-0732-dev-dashboard-listener-pr-evidence-pack.md`
+- `SPEC_GAP-0733-dev-dashboard-listener-next-blocker-index.md`
+- `SPEC_GAP-0734-dev-dashboard-listener-stack-pr-packaging.md`
+- `SPEC_GAP-0735-dev-dashboard-listener-human-review-checkpoint.md`
+
+## Implementation Summary
+
+- Extended `@aura/api` with `apiDevDashboardMetadataListenerPolicy`, `apiDevDashboardMetadataRouteDescriptors`, `buildApiDevDashboardMetadataHttpResponse()`, `createApiDevDashboardMetadataListener()`, `buildApiDevDashboardMetadataListenerReport()`, `validateApiDevDashboardMetadataListener()`, `apiDevDashboardListenerHardeningPolicy`, `buildApiDevDashboardListenerRouteCoverageReport()`, `buildApiDevDashboardListenerHardeningReport()`, and `validateApiDevDashboardListenerHardening()`.
+- Added exactly 36 dev-only dashboard route descriptors, one per source-backed `GET /api/v6.1/mXX/dashboard` operation from M00 through M35.
+- The dashboard listener is explicit-start only, binds only to localhost, uses caller-selected or ephemeral ports, and does not start on import.
+- Dashboard listener responses use canonical envelopes and static service metadata only. They do not include dashboard metrics, analytics, counts, clinical state, billing state, quality state, patient state, operational state, or live dependency state.
+- The existing health listener remains unchanged and still exposes exactly the 36 health routes through `createApiDevHealthMetadataListener()`.
+
+## Tests Run
+
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## QA / Healthcare-Safety Review
+
+- This tranche exposes only dev-only read-only static dashboard metadata routes through an explicit-start localhost listener. It does not expose production or cloud endpoints, auto-start on import, bind to non-localhost addresses, enforce auth/RBAC, authorize actions, deny real actions, create audit records, persist audit/access logs, access databases, perform API client HTTP transport, emit events, consume events, route workflows, call identity systems, call external systems, provision Azure resources, create synthetic patient records, perform writeback, send patient communications, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control decisioning, perform AI behavior, or implement product behavior.
+- PHI-safe outputs are limited to source-backed operation IDs, route paths, module IDs, HTTP method labels, handler status labels, dashboard metadata policy labels, source artifact labels, response envelope field names, error codes, field paths, expected labels, received JSON type labels, source artifact paths, SPEC_GAP IDs, counts, security header labels, and disabled behavior flags.
+- This is not a deployable API service and does not prove MVP, pilot, production, compliance, or commercial readiness.
+
+## Build Hygiene Notes
+
+- `generatedSpecGaps` remained `0`.
+- `pnpm ci:security` passed under the repo's high/critical gate policy. It continued to report the known single moderate advisory; this tranche records it as follow-up-only and performs no dependency upgrade.
+
+## Next Stop Condition
+
+Stop for human review at Spree 727. A later explicit SPEC_GAP is required before production/cloud listener exposure, auth/RBAC enforcement, audit/access-log persistence, database access, API client transport, event/workflow behavior, Azure exposure, writeback, broader endpoint exposure, or product behavior.
