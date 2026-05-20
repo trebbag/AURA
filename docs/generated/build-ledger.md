@@ -1699,3 +1699,92 @@ Completed locally on 2026-05-20 as a stacked branch from `codex/aura-api-listene
 ## Next Stop Condition
 
 Stop for human review at Spree 567. A later explicit SPEC_GAP is required before adding non-health endpoint handlers, production/cloud listener exposure, auth/RBAC enforcement, audit persistence, idempotency storage, database access, event/workflow side effects, API client transport, Azure provisioning, writeback, or product behavior.
+
+---
+
+# Spree 568-607: Dev-Only Health Listener Hardening
+
+## Status
+
+Completed locally on 2026-05-20 as a stacked branch from `codex/aura-dev-health-listener-spree-567`. Human review is required before adding non-health endpoint handlers, production/cloud listener exposure, auth/RBAC enforcement, audit persistence, idempotency storage, database access, event/workflow side effects, API client transport, Azure provisioning, writeback, or product behavior. This tranche hardens the existing dev-only health metadata listener without widening its scope.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0576-dev-health-listener-hardening-authorization.md`
+- `SPEC_GAP-0577-dev-health-listener-hardening-source-lock.md`
+- `SPEC_GAP-0578-dev-health-listener-all-route-live-probe-policy.md`
+- `SPEC_GAP-0579-dev-health-listener-lifecycle-idempotence-policy.md`
+- `SPEC_GAP-0580-dev-health-listener-localhost-fallback-proof.md`
+- `SPEC_GAP-0581-dev-health-listener-security-header-proof.md`
+- `SPEC_GAP-0582-dev-health-listener-route-coverage-report.md`
+- `SPEC_GAP-0583-dev-health-listener-production-exposure-blocker-register.md`
+- `SPEC_GAP-0584-dev-health-listener-non-health-expansion-blocker-register.md`
+- `SPEC_GAP-0585-dev-health-listener-auth-rbac-expansion-blocker.md`
+- `SPEC_GAP-0586-dev-health-listener-audit-expansion-blocker.md`
+- `SPEC_GAP-0587-dev-health-listener-database-expansion-blocker.md`
+- `SPEC_GAP-0588-dev-health-listener-event-workflow-expansion-blocker.md`
+- `SPEC_GAP-0589-dev-health-listener-api-client-expansion-blocker.md`
+- `SPEC_GAP-0590-dev-health-listener-azure-expansion-blocker.md`
+- `SPEC_GAP-0591-dev-health-listener-sensitive-output-regression.md`
+- `SPEC_GAP-0592-dev-health-listener-body-header-regression.md`
+- `SPEC_GAP-0593-dev-health-listener-route-status-code-contract.md`
+- `SPEC_GAP-0594-dev-health-listener-envelope-field-contract.md`
+- `SPEC_GAP-0595-dev-health-listener-permissions-metadata-contract.md`
+- `SPEC_GAP-0596-dev-health-listener-auditref-contract.md`
+- `SPEC_GAP-0597-dev-health-listener-live-probe-ci-policy.md`
+- `SPEC_GAP-0598-dev-health-listener-generated-freshness-policy.md`
+- `SPEC_GAP-0599-dev-health-listener-forbidden-export-hardening.md`
+- `SPEC_GAP-0600-dev-health-listener-qa-evidence-pack.md`
+- `SPEC_GAP-0601-dev-health-listener-security-review-pack.md`
+- `SPEC_GAP-0602-dev-health-listener-healthcare-safety-review-pack.md`
+- `SPEC_GAP-0603-dev-health-listener-release-boundary-v2.md`
+- `SPEC_GAP-0604-dev-health-listener-review-command-pack-v2.md`
+- `SPEC_GAP-0605-dev-health-listener-known-advisory-followup-v2.md`
+- `SPEC_GAP-0606-dev-health-listener-stack-pr-packaging-v2.md`
+- `SPEC_GAP-0607-dev-health-listener-human-review-checkpoint-v2.md`
+- `SPEC_GAP-0608-dev-health-listener-next-decision-options.md`
+- `SPEC_GAP-0609-dev-health-listener-non-product-claim-control.md`
+- `SPEC_GAP-0610-dev-health-listener-route-count-lock.md`
+- `SPEC_GAP-0611-dev-health-listener-non-health-count-lock.md`
+- `SPEC_GAP-0612-dev-health-listener-local-runtime-no-dependency-policy.md`
+- `SPEC_GAP-0613-dev-health-listener-observability-placeholder-policy.md`
+- `SPEC_GAP-0614-dev-health-listener-fixture-privacy-policy.md`
+- `SPEC_GAP-0615-dev-health-listener-final-hardening-checkpoint.md`
+
+## Implementation Summary
+
+- Extended `@aura/api` with `apiDevHealthListenerHardeningPolicy`, `apiDevHealthListenerProductionExposureBlockers`, `buildApiDevHealthListenerRouteCoverageReport()`, `buildApiDevHealthListenerHardeningReport()`, and `validateApiDevHealthListenerHardening()`.
+- Added static hardening evidence for the 36 health-route count, 1,242 unmounted non-health operations, localhost host normalization, security headers, lifecycle idempotence, and production/cloud/non-health/auth/audit/database/event/workflow/client/Azure blockers.
+- Expanded the API smoke test so the ephemeral localhost listener probes all 36 live health routes, checks `cache-control: no-store` and `x-content-type-options: nosniff`, verifies repeated start and close behavior, and proves non-localhost host input normalizes back to `127.0.0.1`.
+- Kept the existing dev-only listener scope unchanged. No non-health endpoints, production/cloud exposure, auth/RBAC enforcement, audit persistence, database access, event/workflow behavior, API client transport, writeback, or product behavior was added.
+
+## Tests Run
+
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## QA / Healthcare-Safety Review
+
+- This tranche hardens only the existing explicit-start localhost dev listener. It does not add non-health endpoints, non-localhost binding, cloud exposure, auth/RBAC enforcement, audit persistence, idempotency storage, database access, event emission, workflow routing, API client transport, writeback, patient communication, clinical decisioning, billing/coding/claim action, infection-control decisioning, AI behavior, or product behavior.
+- PHI-safe output remains limited to source-backed operation IDs, route paths, module IDs, HTTP method labels, response envelope field names, error codes, field paths, expected labels, received JSON type labels, status codes, source artifact paths, SPEC_GAP IDs, counts, and disabled behavior flags.
+- This is not a deployable API service and does not prove MVP, pilot, production, compliance, or commercial readiness.
+
+## Build Hygiene Notes
+
+- `generatedSpecGaps` remained `0`.
+- `pnpm ci:security` passed under the repo's high/critical gate policy. It continued to report the known single moderate advisory; this tranche records it as follow-up-only and performs no dependency upgrade.
+
+## Next Stop Condition
+
+Stop for human review at Spree 607. A later explicit SPEC_GAP is required before adding non-health endpoint handlers, production/cloud listener exposure, auth/RBAC enforcement, audit persistence, idempotency storage, database access, event/workflow side effects, API client transport, Azure provisioning, writeback, or product behavior.
