@@ -12,6 +12,11 @@ import {
   apiDevDashboardMetadataListenerPolicy,
   apiDevDashboardMetadataListenerSafety,
   apiDevDashboardMetadataRouteDescriptors,
+  apiDevCombinedListenerHardeningPolicy,
+  apiDevCombinedListenerProductionExposureBlockers,
+  apiDevCombinedMetadataListenerPolicy,
+  apiDevCombinedMetadataListenerSafety,
+  apiDevCombinedMetadataRouteDescriptors,
   apiAuditAccessLogPrerequisiteDecisionPack,
   apiAuditAccessLogPrerequisiteMatrix,
   apiAuthRbacRuntimePrerequisiteDecisionPack,
@@ -59,6 +64,10 @@ import {
   buildApiDevDashboardListenerRouteCoverageReport,
   buildApiDevDashboardMetadataHttpResponse,
   buildApiDevDashboardMetadataListenerReport,
+  buildApiDevCombinedListenerHardeningReport,
+  buildApiDevCombinedListenerRouteCoverageReport,
+  buildApiDevCombinedMetadataHttpResponse,
+  buildApiDevCombinedMetadataListenerReport,
   buildApiDevHealthListenerHardeningReport,
   buildApiDevHealthListenerRouteCoverageReport,
   buildApiRuntimeNextDecisionPacketsReport,
@@ -75,6 +84,7 @@ import {
   buildApiStubRegistryReport,
   createApiDevHealthMetadataListener,
   createApiDevDashboardMetadataListener,
+  createApiDevCombinedMetadataListener,
   createDisabledApiRuntimeShell,
   getApiOperationStub,
   getApiOperationStubsForModule,
@@ -88,6 +98,8 @@ import {
   validateApiHandlerDecisionPack,
   validateApiDevDashboardListenerHardening,
   validateApiDevDashboardMetadataListener,
+  validateApiDevCombinedListenerHardening,
+  validateApiDevCombinedMetadataListener,
   validateApiDevHealthListenerHardening,
   validateApiRuntimeNextDecisionPackets,
   validateApiDevHealthMetadataListener,
@@ -1195,6 +1207,190 @@ const dashboardHardeningValidation = validateApiDevDashboardListenerHardening();
 assert.equal(dashboardHardeningValidation.ok, true);
 assert.deepEqual(dashboardHardeningValidation.errors, []);
 
+assert.deepEqual(apiDevCombinedMetadataListenerPolicy.specGapRange, ['SPEC_GAP-0736', 'SPEC_GAP-0775']);
+assert.equal(apiDevCombinedMetadataListenerPolicy.status, 'resolved');
+assert.equal(apiDevCombinedMetadataListenerPolicy.selectedOption, 'option-1');
+assert.equal(apiDevCombinedMetadataListenerPolicy.implementation, 'dev_only_combined_health_dashboard_metadata_listener');
+assert.equal(apiDevCombinedMetadataListenerPolicy.implementationAuthorizedBySpecGap, true);
+assert.equal(apiDevCombinedMetadataListenerPolicy.productionExposureAuthorized, false);
+assert.equal(apiDevCombinedMetadataListenerPolicy.cloudExposureAuthorized, false);
+assert.equal(apiDevCombinedMetadataListenerPolicy.exposedHealthRouteCount, 36);
+assert.equal(apiDevCombinedMetadataListenerPolicy.exposedDashboardRouteCount, 36);
+assert.equal(apiDevCombinedMetadataListenerPolicy.combinedRouteCount, 72);
+assert.equal(apiDevCombinedMetadataListenerPolicy.nonMetadataRoutesExposed, 0);
+assert.equal(apiDevCombinedMetadataListenerPolicy.startsServerOnImport, false);
+assert.equal(apiDevCombinedMetadataListenerPolicy.autoStartsServer, false);
+assert.equal(apiDevCombinedMetadataListenerPolicy.canStartDevOnlyServerWhenExplicitlyCalled, true);
+assert.equal(apiDevCombinedMetadataListenerPolicy.bindsOnlyLocalhost, true);
+assert.equal(apiDevCombinedMetadataListenerPolicy.productBehaviorImplemented, false);
+
+assert.equal(apiDevCombinedMetadataRouteDescriptors.length, 72);
+assert.equal(apiDevCombinedMetadataRouteDescriptors.filter((route) => route.metadataFamily === 'health_metadata').length, 36);
+assert.equal(apiDevCombinedMetadataRouteDescriptors.filter((route) => route.metadataFamily === 'dashboard_metadata').length, 36);
+const combinedHealthRoute = apiDevCombinedMetadataRouteDescriptors.find((route) => route.operationId === 'getApiV61M07Health');
+const combinedDashboardRoute = apiDevCombinedMetadataRouteDescriptors.find((route) => route.operationId === 'getApiV61M07Dashboard');
+assert.equal(combinedHealthRoute?.metadataFamily, 'health_metadata');
+assert.equal(combinedHealthRoute?.path, '/api/v6.1/m07/health');
+assert.equal(combinedHealthRoute?.exposesHealthEndpoint, true);
+assert.equal(combinedHealthRoute?.exposesDashboardEndpoint, false);
+assert.equal(combinedDashboardRoute?.metadataFamily, 'dashboard_metadata');
+assert.equal(combinedDashboardRoute?.path, '/api/v6.1/m07/dashboard');
+assert.equal(combinedDashboardRoute?.exposesHealthEndpoint, false);
+assert.equal(combinedDashboardRoute?.exposesDashboardEndpoint, true);
+
+const devCombinedHealthResponse = buildApiDevCombinedMetadataHttpResponse({
+  method: 'GET',
+  path: '/api/v6.1/m07/health'
+});
+assert.equal(devCombinedHealthResponse.ok, true);
+assert.equal(devCombinedHealthResponse.statusCode, 200);
+assert.equal(devCombinedHealthResponse.metadataFamily, 'health_metadata');
+assert.equal(devCombinedHealthResponse.envelope.data.operationId, 'getApiV61M07Health');
+
+const devCombinedDashboardResponse = buildApiDevCombinedMetadataHttpResponse({
+  method: 'GET',
+  path: '/api/v6.1/m07/dashboard'
+});
+assert.equal(devCombinedDashboardResponse.ok, true);
+assert.equal(devCombinedDashboardResponse.statusCode, 200);
+assert.equal(devCombinedDashboardResponse.metadataFamily, 'dashboard_metadata');
+assert.equal(devCombinedDashboardResponse.envelope.data.operationId, 'getApiV61M07Dashboard');
+assert.equal(devCombinedDashboardResponse.envelope.auditRef, 'not_persisted');
+assert.equal(devCombinedDashboardResponse.enforcesAuthorization, false);
+assert.equal(devCombinedDashboardResponse.performsDatabaseAccess, false);
+assert.equal(devCombinedDashboardResponse.productBehaviorImplemented, false);
+
+const devCombinedWrongMethodResponse = buildApiDevCombinedMetadataHttpResponse({
+  method: 'POST',
+  path: '/api/v6.1/m07/dashboard'
+});
+assert.equal(devCombinedWrongMethodResponse.ok, false);
+assert.equal(devCombinedWrongMethodResponse.statusCode, 405);
+assert(devCombinedWrongMethodResponse.envelope.errors.some((error) => error.code === 'DEV_METADATA_METHOD_NOT_ALLOWED'));
+
+const devCombinedAuditRouteResponse = buildApiDevCombinedMetadataHttpResponse({
+  method: 'GET',
+  path: '/api/v6.1/m07/audit'
+});
+assert.equal(devCombinedAuditRouteResponse.ok, false);
+assert.equal(devCombinedAuditRouteResponse.statusCode, 404);
+
+const devCombinedDetailRouteResponse = buildApiDevCombinedMetadataHttpResponse({
+  method: 'GET',
+  path: '/api/v6.1/m07/chartscrub/{id}'
+});
+assert.equal(devCombinedDetailRouteResponse.ok, false);
+assert.equal(devCombinedDetailRouteResponse.statusCode, 404);
+
+const devCombinedUnknownRouteResponse = buildApiDevCombinedMetadataHttpResponse({
+  method: 'GET',
+  path: '/secret/patient/Jane-Doe'
+});
+const devCombinedUnknownRouteJson = JSON.stringify(devCombinedUnknownRouteResponse);
+assert.equal(devCombinedUnknownRouteResponse.ok, false);
+assert.equal(devCombinedUnknownRouteResponse.statusCode, 404);
+assert.equal(devCombinedUnknownRouteResponse.path, 'unknown_path');
+assert.equal(devCombinedUnknownRouteJson.includes('Jane-Doe'), false);
+assert.equal(devCombinedUnknownRouteJson.includes('/secret/patient'), false);
+
+const devCombinedQueryResponse = buildApiDevCombinedMetadataHttpResponse({
+  method: 'GET',
+  path: '/api/v6.1/m07/dashboard',
+  hasQuery: true
+});
+assert.equal(devCombinedQueryResponse.ok, false);
+assert.equal(devCombinedQueryResponse.statusCode, 400);
+assert(devCombinedQueryResponse.envelope.errors.some((error) => error.code === 'DEV_METADATA_QUERY_NOT_ACCEPTED'));
+
+const devCombinedBodyResponse = buildApiDevCombinedMetadataHttpResponse({
+  method: 'GET',
+  path: '/api/v6.1/m07/dashboard',
+  hasBody: true
+});
+assert.equal(devCombinedBodyResponse.ok, false);
+assert.equal(devCombinedBodyResponse.statusCode, 400);
+assert(devCombinedBodyResponse.envelope.errors.some((error) => error.code === 'DEV_METADATA_BODY_NOT_ACCEPTED'));
+
+for (const [key, value] of Object.entries(apiDevCombinedMetadataListenerSafety)) {
+  if (
+    key === 'syntheticDataOnly' ||
+    key === 'devOnlyCombinedMetadataListenerImplemented' ||
+    key === 'canStartDevOnlyServerWhenExplicitlyCalled' ||
+    key === 'bindsOnlyLocalhost' ||
+    key === 'exposesHealthEndpointsWhenExplicitlyStarted' ||
+    key === 'exposesDashboardEndpointsWhenExplicitlyStarted'
+  ) {
+    assert.equal(value, true);
+  } else {
+    assert.equal(value, false, `${key} must remain false`);
+  }
+}
+
+const devCombinedListenerReport = buildApiDevCombinedMetadataListenerReport();
+assert.equal(devCombinedListenerReport.sourceHealth.generatedSpecGaps, 0);
+assert.equal(devCombinedListenerReport.sourceHealth.productBehaviorImplemented, false);
+assert.equal(devCombinedListenerReport.routeCount, 72);
+assert.equal(devCombinedListenerReport.healthRouteCount, 36);
+assert.equal(devCombinedListenerReport.dashboardRouteCount, 36);
+assert.equal(devCombinedListenerReport.nonMetadataRoutesExposed, 0);
+assert.equal(devCombinedListenerReport.healthResponse.statusCode, 200);
+assert.equal(devCombinedListenerReport.dashboardResponse.statusCode, 200);
+assert.equal(devCombinedListenerReport.wrongMethodResponse.statusCode, 405);
+assert.equal(devCombinedListenerReport.auditRouteResponse.statusCode, 404);
+assert.equal(devCombinedListenerReport.detailRouteResponse.statusCode, 404);
+assert.equal(devCombinedListenerReport.unknownRouteResponse.statusCode, 404);
+assert.equal(devCombinedListenerReport.queryResponse.statusCode, 400);
+assert.equal(devCombinedListenerReport.bodyResponse.statusCode, 400);
+assert.equal(devCombinedListenerReport.startsServerOnImport, false);
+assert.deepEqual(devCombinedListenerReport.forbiddenRuntimeExportsDetected, []);
+assert.equal(devCombinedListenerReport.safety.productBehaviorImplemented, false);
+
+const devCombinedListenerValidation = validateApiDevCombinedMetadataListener();
+assert.equal(devCombinedListenerValidation.ok, true);
+assert.deepEqual(devCombinedListenerValidation.errors, []);
+
+assert.deepEqual(apiDevCombinedListenerHardeningPolicy.specGapRange, ['SPEC_GAP-0736', 'SPEC_GAP-0775']);
+assert.equal(apiDevCombinedListenerHardeningPolicy.status, 'resolved');
+assert.equal(apiDevCombinedListenerHardeningPolicy.selectedOption, 'option-1');
+assert.equal(apiDevCombinedListenerHardeningPolicy.routeCoverageRequired, 'all_36_health_and_all_36_dashboard_routes');
+assert.equal(apiDevCombinedListenerHardeningPolicy.lifecycleCoverageRequired, 'idempotent_start_and_close');
+assert.equal(apiDevCombinedListenerHardeningPolicy.productionExposureAuthorized, false);
+assert.equal(apiDevCombinedListenerHardeningPolicy.auditEndpointExpansionAuthorized, false);
+assert.equal(apiDevCombinedListenerHardeningPolicy.stateChangingEndpointExpansionAuthorized, false);
+assert.equal(apiDevCombinedListenerHardeningPolicy.productBehaviorImplemented, false);
+assert.equal(apiDevCombinedListenerProductionExposureBlockers.length, 5);
+assert(apiDevCombinedListenerProductionExposureBlockers.some((blocker) => blocker.blockerId === 'PRODUCTION_HOST_BINDING'));
+assert(apiDevCombinedListenerProductionExposureBlockers.every((blocker) => blocker.currentlyAllowed === false));
+
+const combinedRouteCoverageReport = buildApiDevCombinedListenerRouteCoverageReport();
+assert.equal(combinedRouteCoverageReport.expectedRouteCount, 72);
+assert.equal(combinedRouteCoverageReport.actualRouteCount, 72);
+assert.equal(combinedRouteCoverageReport.healthRouteCount, 36);
+assert.equal(combinedRouteCoverageReport.dashboardRouteCount, 36);
+assert.equal(combinedRouteCoverageReport.allRoutesAreGet, true);
+assert.equal(combinedRouteCoverageReport.allRoutesAreHealthOrDashboard, true);
+assert.equal(combinedRouteCoverageReport.nonMetadataRoutesExposed, 0);
+assert.equal(combinedRouteCoverageReport.routeCoverage.length, 72);
+assert(combinedRouteCoverageReport.routeCoverage.some((route) => route.operationId === 'getApiV61M07Health'));
+assert(combinedRouteCoverageReport.routeCoverage.some((route) => route.operationId === 'getApiV61M07Dashboard'));
+
+const combinedHardeningReport = buildApiDevCombinedListenerHardeningReport();
+assert.equal(combinedHardeningReport.sourceHealth.generatedSpecGaps, 0);
+assert.equal(combinedHardeningReport.sourceHealth.productBehaviorImplemented, false);
+assert.equal(combinedHardeningReport.routeCoverage.actualRouteCount, 72);
+assert.equal(combinedHardeningReport.listenerValidation.ok, true);
+assert.equal(combinedHardeningReport.hostFallbackEvidence.normalizedHost, '127.0.0.1');
+assert.equal(combinedHardeningReport.hostFallbackEvidence.bindsOnlyLocalhost, true);
+assert.equal(combinedHardeningReport.lifecycleEvidence.startsServerOnImport, false);
+assert.equal(combinedHardeningReport.securityHeaderEvidence['cache-control'], 'no-store');
+assert.equal(combinedHardeningReport.securityHeaderEvidence['x-content-type-options'], 'nosniff');
+assert(combinedHardeningReport.productionExposureBlockers.every((blocker) => blocker.currentlyAllowed === false));
+assert.equal(combinedHardeningReport.productBehaviorImplemented, false);
+
+const combinedHardeningValidation = validateApiDevCombinedListenerHardening();
+assert.equal(combinedHardeningValidation.ok, true);
+assert.deepEqual(combinedHardeningValidation.errors, []);
+
 assert.deepEqual(apiNonHealthReadOnlyMetadataSequencingDecision.specGapRange, ['SPEC_GAP-0616', 'SPEC_GAP-0625']);
 assert.equal(apiNonHealthReadOnlyMetadataSequencingDecision.status, 'resolved');
 assert.equal(apiNonHealthReadOnlyMetadataSequencingDecision.selectedOption, 'option-1');
@@ -1285,9 +1481,11 @@ assert.equal(runtimeNextDecisionPacketsReport.currentHealthRuntime.healthHandler
 assert.equal(runtimeNextDecisionPacketsReport.currentHealthRuntime.dashboardHandlerCount, 36);
 assert.equal(runtimeNextDecisionPacketsReport.currentHealthRuntime.devHealthRouteCount, 36);
 assert.equal(runtimeNextDecisionPacketsReport.currentHealthRuntime.devDashboardRouteCount, 36);
+assert.equal(runtimeNextDecisionPacketsReport.currentHealthRuntime.devCombinedMetadataRouteCount, 72);
 assert.equal(runtimeNextDecisionPacketsReport.currentHealthRuntime.nonHealthRoutesExposed, 0);
 assert.equal(runtimeNextDecisionPacketsReport.currentHealthRuntime.dashboardRoutesExposed, 0);
 assert.equal(runtimeNextDecisionPacketsReport.currentHealthRuntime.dashboardRoutesExposedWhenExplicitlyStarted, 36);
+assert.equal(runtimeNextDecisionPacketsReport.currentHealthRuntime.combinedMetadataRoutesExposedWhenExplicitlyStarted, 72);
 assert.equal(runtimeNextDecisionPacketsReport.safety.metadataOnlyDecisionPackets, true);
 assert.equal(runtimeNextDecisionPacketsReport.safety.productBehaviorImplemented, false);
 
@@ -1447,6 +1645,83 @@ try {
   assert.equal(closeAgainResult.alreadyClosed, true);
 }
 
+const fallbackCombinedListener = createApiDevCombinedMetadataListener({ port: 0, host: '0.0.0.0' });
+assert.equal(fallbackCombinedListener.host, '127.0.0.1');
+assert.equal(fallbackCombinedListener.bindsOnlyLocalhost, true);
+assert.equal(fallbackCombinedListener.url, null);
+
+const devCombinedListener = createApiDevCombinedMetadataListener({ port: 0, host: '127.0.0.1' });
+assert.equal(devCombinedListener.startsServerOnImport, false);
+assert.equal(devCombinedListener.url, null);
+const startedDevCombinedListener = await devCombinedListener.start();
+assert.equal(startedDevCombinedListener.ok, true);
+assert.equal(startedDevCombinedListener.host, '127.0.0.1');
+assert.equal(startedDevCombinedListener.routeCount, 72);
+assert.equal(startedDevCombinedListener.productBehaviorImplemented, false);
+const startedDevCombinedListenerAgain = await devCombinedListener.start();
+assert.equal(startedDevCombinedListenerAgain.ok, true);
+assert.equal(startedDevCombinedListenerAgain.alreadyStarted, true);
+assert.equal(startedDevCombinedListenerAgain.url, startedDevCombinedListener.url);
+
+try {
+  const liveCombinedHealthResponse = await fetch(`${startedDevCombinedListener.url}/api/v6.1/m07/health`);
+  const liveCombinedHealthEnvelope = await liveCombinedHealthResponse.json();
+  assert.equal(liveCombinedHealthResponse.status, 200);
+  assert.equal(liveCombinedHealthResponse.headers.get('cache-control'), 'no-store');
+  assert.equal(liveCombinedHealthResponse.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(liveCombinedHealthEnvelope.data.operationId, 'getApiV61M07Health');
+  assert.equal(liveCombinedHealthEnvelope.auditRef, 'not_persisted');
+
+  const liveCombinedDashboardResponse = await fetch(`${startedDevCombinedListener.url}/api/v6.1/m07/dashboard`);
+  const liveCombinedDashboardEnvelope = await liveCombinedDashboardResponse.json();
+  assert.equal(liveCombinedDashboardResponse.status, 200);
+  assert.equal(liveCombinedDashboardResponse.headers.get('cache-control'), 'no-store');
+  assert.equal(liveCombinedDashboardResponse.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(liveCombinedDashboardEnvelope.data.operationId, 'getApiV61M07Dashboard');
+  assert.equal(liveCombinedDashboardEnvelope.auditRef, 'not_persisted');
+  assert.equal(liveCombinedDashboardEnvelope.permissions.authorizedRolesEnforced, false);
+
+  for (const route of apiDevCombinedMetadataRouteDescriptors) {
+    const routeResponse = await fetch(`${startedDevCombinedListener.url}${route.path}`);
+    const routeEnvelope = await routeResponse.json();
+    assert.equal(routeResponse.status, 200, `${route.operationId} should return 200`);
+    assert.equal(routeEnvelope.data.operationId, route.operationId);
+    assert.equal(routeEnvelope.data.routePath, route.path);
+    assert.equal(routeEnvelope.auditRef, 'not_persisted');
+  }
+
+  const liveCombinedAuditResponse = await fetch(`${startedDevCombinedListener.url}/api/v6.1/m07/audit`);
+  const liveCombinedAuditEnvelope = await liveCombinedAuditResponse.json();
+  assert.equal(liveCombinedAuditResponse.status, 404);
+  assert(liveCombinedAuditEnvelope.errors.some((error) => error.code === 'DEV_METADATA_ROUTE_NOT_FOUND'));
+
+  const liveCombinedWrongMethodResponse = await fetch(`${startedDevCombinedListener.url}/api/v6.1/m07/dashboard`, {
+    method: 'POST'
+  });
+  const liveCombinedWrongMethodEnvelope = await liveCombinedWrongMethodResponse.json();
+  assert.equal(liveCombinedWrongMethodResponse.status, 405);
+  assert(liveCombinedWrongMethodEnvelope.errors.some((error) => error.code === 'DEV_METADATA_METHOD_NOT_ALLOWED'));
+
+  const liveCombinedUnknownRouteResponse = await fetch(`${startedDevCombinedListener.url}/api/v6.1/m07/patient/Jane-Doe`);
+  const liveCombinedUnknownRouteEnvelope = await liveCombinedUnknownRouteResponse.json();
+  const liveCombinedUnknownRouteJson = JSON.stringify(liveCombinedUnknownRouteEnvelope);
+  assert.equal(liveCombinedUnknownRouteResponse.status, 404);
+  assert.equal(liveCombinedUnknownRouteJson.includes('Jane-Doe'), false);
+
+  const liveCombinedQueryResponse = await fetch(`${startedDevCombinedListener.url}/api/v6.1/m07/dashboard?patient=Jane-Doe`);
+  const liveCombinedQueryEnvelope = await liveCombinedQueryResponse.json();
+  const liveCombinedQueryJson = JSON.stringify(liveCombinedQueryEnvelope);
+  assert.equal(liveCombinedQueryResponse.status, 400);
+  assert(liveCombinedQueryEnvelope.errors.some((error) => error.code === 'DEV_METADATA_QUERY_NOT_ACCEPTED'));
+  assert.equal(liveCombinedQueryJson.includes('Jane-Doe'), false);
+} finally {
+  const closeResult = await devCombinedListener.close();
+  assert.equal(closeResult.ok, true);
+  const closeAgainResult = await devCombinedListener.close();
+  assert.equal(closeAgainResult.ok, true);
+  assert.equal(closeAgainResult.alreadyClosed, true);
+}
+
 const report = buildApiStubRegistryReport();
 assert.equal(report.sourceHealth.generatedSpecGaps, 0);
 assert.equal(report.sourceHealth.productBehaviorImplemented, false);
@@ -1537,6 +1812,28 @@ assert.equal(report.devDashboardListenerHardening.hostFallbackEvidence.normalize
 assert.equal(report.devDashboardListenerHardening.lifecycleEvidence.startsServerOnImport, false);
 assert(report.devDashboardListenerHardening.productionExposureBlockers.every((blocker) => blocker.currentlyAllowed === false));
 assert.equal(report.devDashboardListenerHardening.productBehaviorImplemented, false);
+assert.equal(report.devCombinedMetadataListener.policy.status, 'resolved');
+assert.equal(report.devCombinedMetadataListener.routeCount, 72);
+assert.equal(report.devCombinedMetadataListener.healthRouteCount, 36);
+assert.equal(report.devCombinedMetadataListener.dashboardRouteCount, 36);
+assert.equal(report.devCombinedMetadataListener.nonMetadataRoutesExposed, 0);
+assert.equal(report.devCombinedMetadataListener.healthResponse.statusCode, 200);
+assert.equal(report.devCombinedMetadataListener.dashboardResponse.statusCode, 200);
+assert.equal(report.devCombinedMetadataListener.wrongMethodResponse.statusCode, 405);
+assert.equal(report.devCombinedMetadataListener.auditRouteResponse.statusCode, 404);
+assert.equal(report.devCombinedMetadataListener.detailRouteResponse.statusCode, 404);
+assert.equal(report.devCombinedMetadataListener.unknownRouteResponse.statusCode, 404);
+assert.equal(report.devCombinedMetadataListener.startsServerOnImport, false);
+assert.equal(report.devCombinedMetadataListener.safety.productBehaviorImplemented, false);
+assert.equal(report.devCombinedListenerHardening.policy.status, 'resolved');
+assert.equal(report.devCombinedListenerHardening.routeCoverage.actualRouteCount, 72);
+assert.equal(report.devCombinedListenerHardening.routeCoverage.healthRouteCount, 36);
+assert.equal(report.devCombinedListenerHardening.routeCoverage.dashboardRouteCount, 36);
+assert.equal(report.devCombinedListenerHardening.routeCoverage.nonMetadataRoutesExposed, 0);
+assert.equal(report.devCombinedListenerHardening.hostFallbackEvidence.normalizedHost, '127.0.0.1');
+assert.equal(report.devCombinedListenerHardening.lifecycleEvidence.startsServerOnImport, false);
+assert(report.devCombinedListenerHardening.productionExposureBlockers.every((blocker) => blocker.currentlyAllowed === false));
+assert.equal(report.devCombinedListenerHardening.productBehaviorImplemented, false);
 assert.equal(report.runtimeNextDecisionPackets.nonHealthReadOnlySequencing.status, 'resolved');
 assert.equal(report.runtimeNextDecisionPackets.nonHealthReadOnlySequencing.implementationAuthorized, false);
 assert.equal(report.runtimeNextDecisionPackets.nonHealthReadOnlyCandidateCount, apiNonHealthReadOnlyMetadataCandidateMatrix.length);
@@ -1547,6 +1844,7 @@ assert.equal(report.runtimeNextDecisionPackets.currentHealthRuntime.dashboardHan
 assert.equal(report.runtimeNextDecisionPackets.currentHealthRuntime.nonHealthRoutesExposed, 0);
 assert.equal(report.runtimeNextDecisionPackets.currentHealthRuntime.dashboardRoutesExposed, 0);
 assert.equal(report.runtimeNextDecisionPackets.currentHealthRuntime.dashboardRoutesExposedWhenExplicitlyStarted, 36);
+assert.equal(report.runtimeNextDecisionPackets.currentHealthRuntime.combinedMetadataRoutesExposedWhenExplicitlyStarted, 72);
 assert.equal(report.runtimeNextDecisionPackets.safety.metadataOnlyDecisionPackets, true);
 assert.equal(report.runtimeNextDecisionPackets.safety.productBehaviorImplemented, false);
 
