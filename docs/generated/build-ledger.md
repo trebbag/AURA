@@ -1788,3 +1788,94 @@ Completed locally on 2026-05-20 as a stacked branch from `codex/aura-dev-health-
 ## Next Stop Condition
 
 Stop for human review at Spree 607. A later explicit SPEC_GAP is required before adding non-health endpoint handlers, production/cloud listener exposure, auth/RBAC enforcement, audit persistence, idempotency storage, database access, event/workflow side effects, API client transport, Azure provisioning, writeback, or product behavior.
+
+---
+
+# Spree 608-647: API Runtime Next Decision Packets
+
+## Status
+
+Completed locally on 2026-05-20 as a stacked branch from `codex/aura-dev-health-listener-hardening-spree-607`. Human review is required before implementing non-health endpoint handlers, live auth/RBAC enforcement, API client HTTP transport, audit/access-log persistence, database access, event/workflow side effects, Azure provisioning, writeback, or product behavior. This tranche implements the requested next four lanes as metadata-only decision packets.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0616-non-health-readonly-metadata-sequencing-authorization.md`
+- `SPEC_GAP-0617-non-health-readonly-source-artifact-lock.md`
+- `SPEC_GAP-0618-non-health-readonly-operation-family-classification.md`
+- `SPEC_GAP-0619-non-health-readonly-exclusion-policy.md`
+- `SPEC_GAP-0620-non-health-readonly-risk-tier-policy.md`
+- `SPEC_GAP-0621-non-health-readonly-handler-prerequisite-matrix.md`
+- `SPEC_GAP-0622-non-health-readonly-no-handler-implementation-proof.md`
+- `SPEC_GAP-0623-non-health-readonly-acceptance-test-pack.md`
+- `SPEC_GAP-0624-non-health-readonly-pr-evidence-pack.md`
+- `SPEC_GAP-0625-non-health-readonly-human-review-checkpoint.md`
+- `SPEC_GAP-0626-api-auth-rbac-prerequisite-authorization.md`
+- `SPEC_GAP-0627-api-auth-rbac-source-artifact-lock.md`
+- `SPEC_GAP-0628-api-auth-rbac-identity-boundary-policy.md`
+- `SPEC_GAP-0629-api-auth-rbac-permission-enforcement-matrix.md`
+- `SPEC_GAP-0630-api-auth-rbac-denied-action-prerequisite-policy.md`
+- `SPEC_GAP-0631-api-auth-rbac-break-glass-consent-prerequisite-policy.md`
+- `SPEC_GAP-0632-api-auth-rbac-audit-dependency-policy.md`
+- `SPEC_GAP-0633-api-auth-rbac-no-enforcement-proof.md`
+- `SPEC_GAP-0634-api-auth-rbac-acceptance-test-pack.md`
+- `SPEC_GAP-0635-api-auth-rbac-human-review-checkpoint.md`
+- `SPEC_GAP-0636-api-client-transport-prerequisite-authorization.md`
+- `SPEC_GAP-0637-api-client-transport-source-artifact-lock.md`
+- `SPEC_GAP-0638-api-client-base-url-environment-policy.md`
+- `SPEC_GAP-0639-api-client-auth-injection-boundary.md`
+- `SPEC_GAP-0640-api-client-retry-timeout-policy.md`
+- `SPEC_GAP-0641-api-client-idempotency-key-policy.md`
+- `SPEC_GAP-0642-api-client-envelope-parsing-runtime-policy.md`
+- `SPEC_GAP-0643-api-client-no-http-transport-proof.md`
+- `SPEC_GAP-0644-api-client-transport-acceptance-test-pack.md`
+- `SPEC_GAP-0645-api-client-transport-human-review-checkpoint.md`
+- `SPEC_GAP-0646-api-audit-access-log-prerequisite-authorization.md`
+- `SPEC_GAP-0647-api-audit-access-log-source-artifact-lock.md`
+- `SPEC_GAP-0648-api-audit-access-log-evidence-label-policy.md`
+- `SPEC_GAP-0649-api-audit-access-log-redaction-policy.md`
+- `SPEC_GAP-0650-api-audit-access-log-storage-dependency-policy.md`
+- `SPEC_GAP-0651-api-audit-access-log-tenant-idempotency-policy.md`
+- `SPEC_GAP-0652-api-audit-access-log-no-persistence-proof.md`
+- `SPEC_GAP-0653-api-audit-access-log-acceptance-test-pack.md`
+- `SPEC_GAP-0654-api-audit-access-log-pr-evidence-pack.md`
+- `SPEC_GAP-0655-api-audit-access-log-human-review-checkpoint.md`
+
+## Implementation Summary
+
+- Extended `@aura/api` with `apiNonHealthReadOnlyMetadataSequencingDecision`, `apiNonHealthReadOnlyMetadataCandidateMatrix`, `apiAuthRbacRuntimePrerequisiteDecisionPack`, `apiAuthRbacRuntimePrerequisiteMatrix`, `apiAuditAccessLogPrerequisiteDecisionPack`, `apiAuditAccessLogPrerequisiteMatrix`, `buildApiRuntimeNextDecisionPacketsReport()`, and `validateApiRuntimeNextDecisionPackets()`.
+- Extended `@aura/api-client` with `apiClientTransportPrerequisiteDecisionPack`, `apiClientTransportPrerequisiteMatrix`, `apiClientTransportPrerequisiteSafety`, `buildApiClientTransportPrerequisiteReport()`, and `validateApiClientTransportPrerequisites()`.
+- Added deterministic smoke coverage proving these four lanes are decision packets only. The existing dev-only health listener remains unchanged and all non-health operations remain unimplemented.
+
+## Tests Run
+
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm --filter @aura/api-client lint`
+- `pnpm --filter @aura/api-client typecheck`
+- `pnpm --filter @aura/api-client test`
+- `pnpm --filter @aura/api-client build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## QA / Healthcare-Safety Review
+
+- This tranche adds decision evidence only. It does not add non-health endpoint handlers, production/cloud listener exposure, auth/RBAC enforcement, denied-action behavior, audit record creation, access-log persistence, database access, API client HTTP transport, event emission, workflow routing, identity-system calls, external-service calls, Azure provisioning, generated patient-like records, writeback, patient communications, clinical decisioning, billing/coding/claim actions, infection-control decisioning, AI behavior, or product behavior.
+- PHI-safe outputs are limited to source-backed operation IDs, route paths, module IDs, HTTP method labels, risk labels, policy labels, prerequisite labels, source artifact paths, SPEC_GAP IDs, counts, and disabled behavior flags.
+
+## Build Hygiene Notes
+
+- `generatedSpecGaps` is expected to remain `0` after the spec index refresh.
+- The known moderate advisory remains follow-up-only under the repo's high/critical security gate policy; this tranche performs no dependency upgrade.
+
+## Next Stop Condition
+
+Stop for human review at Spree 647. A later explicit SPEC_GAP is required before implementing any one of the four decision lanes as executable runtime behavior.
