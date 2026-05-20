@@ -103,6 +103,7 @@ export interface ApiStubRegistryReport {
   runtimeDisabledShellSmokeGate: typeof apiRuntimeDisabledShellSmokeGate;
   disabledValidationShell: Readonly<Record<string, unknown>>;
   handlerDecisionPack: Readonly<Record<string, unknown>>;
+  readOnlyHealthRuntime: Readonly<Record<string, unknown>>;
   safety: typeof apiStubSafety;
 }
 
@@ -195,6 +196,13 @@ export declare const apiOperationRiskTierMatrix: Readonly<Record<string, unknown
 export declare const apiHandlerActivationDependencyMatrix: readonly Readonly<Record<string, unknown>>[];
 export declare const recommendedFirstEndpointFamily: Readonly<Record<string, unknown>>;
 export declare const apiRuntimePhiSafeErrorExpansion: Readonly<Record<string, unknown>>;
+export declare const apiReadOnlyHealthMetadataRuntimeSafety: Readonly<Record<string, boolean>>;
+export declare const apiReadOnlyHealthMetadataRuntimePolicy: Readonly<Record<string, unknown>>;
+export declare const apiReadOnlyHealthEndpointDescriptors: readonly Readonly<Record<string, unknown>>[];
+export declare const apiReadOnlyHealthEndpointDescriptorsByOperationId: Partial<Record<OperationId, Readonly<Record<string, unknown>>>>;
+export declare const apiReadOnlyHealthEndpointHandlers: Partial<
+  Record<OperationId, (requestMetadata?: Readonly<Record<string, unknown>>) => Readonly<Record<string, unknown>>>
+>;
 export declare const apiOperationStubs: readonly ApiOperationStub[];
 export declare const apiOperationStubsById: Partial<Record<OperationId, ApiOperationStub>>;
 export declare const apiOperationStubsByModule: Partial<Record<ModuleId, readonly ApiOperationStub[]>>;
@@ -214,6 +222,13 @@ export declare function buildApiDisabledValidationShellReport(): Readonly<Record
 export declare function validateApiDisabledValidationShell(input?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
 export declare function buildApiHandlerDecisionPackReport(): Readonly<Record<string, unknown>>;
 export declare function validateApiHandlerDecisionPack(input?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
+export declare function handleApiHealthMetadataRequest(input?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
+export declare function buildApiHealthMetadataEnvelope(
+  operationId: OperationId | string,
+  requestMetadata?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
+export declare function buildApiReadOnlyHealthRuntimeReport(): Readonly<Record<string, unknown>>;
+export declare function validateApiReadOnlyHealthRuntime(): Readonly<Record<string, unknown>>;
 export declare function buildApiStubRegistryReport(): ApiStubRegistryReport;
 export declare function validateApiStubRegistry(): Readonly<{
   ok: boolean;
@@ -256,12 +271,19 @@ declare const defaultExport: Readonly<{
   apiHandlerDecisionPackSafety: typeof apiHandlerDecisionPackSafety;
   apiOperationFamilyTaxonomy: typeof apiOperationFamilyTaxonomy;
   apiOperationRiskTierMatrix: typeof apiOperationRiskTierMatrix;
+  apiReadOnlyHealthEndpointDescriptors: typeof apiReadOnlyHealthEndpointDescriptors;
+  apiReadOnlyHealthEndpointDescriptorsByOperationId: typeof apiReadOnlyHealthEndpointDescriptorsByOperationId;
+  apiReadOnlyHealthEndpointHandlers: typeof apiReadOnlyHealthEndpointHandlers;
+  apiReadOnlyHealthMetadataRuntimePolicy: typeof apiReadOnlyHealthMetadataRuntimePolicy;
+  apiReadOnlyHealthMetadataRuntimeSafety: typeof apiReadOnlyHealthMetadataRuntimeSafety;
   apiDisabledValidationShellPolicy: typeof apiDisabledValidationShellPolicy;
   apiDisabledValidationShellReadinessMatrix: typeof apiDisabledValidationShellReadinessMatrix;
   apiDisabledValidationShellSafety: typeof apiDisabledValidationShellSafety;
   apiRuntimePhiSafeErrorExpansion: typeof apiRuntimePhiSafeErrorExpansion;
   recommendedFirstEndpointFamily: typeof recommendedFirstEndpointFamily;
+  buildApiHealthMetadataEnvelope: typeof buildApiHealthMetadataEnvelope;
   buildApiHandlerDecisionPackReport: typeof buildApiHandlerDecisionPackReport;
+  buildApiReadOnlyHealthRuntimeReport: typeof buildApiReadOnlyHealthRuntimeReport;
   buildApiResponseEnvelopePreview: typeof buildApiResponseEnvelopePreview;
   buildApiDisabledValidationShellReport: typeof buildApiDisabledValidationShellReport;
   buildApiStubRegistryReport: typeof buildApiStubRegistryReport;
@@ -270,10 +292,12 @@ declare const defaultExport: Readonly<{
   getApiOperationStubsForModule: typeof getApiOperationStubsForModule;
   getApiRouteDescriptor: typeof getApiRouteDescriptor;
   getApiRouteDescriptorsForPath: typeof getApiRouteDescriptorsForPath;
+  handleApiHealthMetadataRequest: typeof handleApiHealthMetadataRequest;
   previewApiGovernanceForOperation: typeof previewApiGovernanceForOperation;
   previewApiDisabledValidationShell: typeof previewApiDisabledValidationShell;
   previewApiRequestValidation: typeof previewApiRequestValidation;
   validateApiHandlerDecisionPack: typeof validateApiHandlerDecisionPack;
+  validateApiReadOnlyHealthRuntime: typeof validateApiReadOnlyHealthRuntime;
   validateApiDisabledValidationShell: typeof validateApiDisabledValidationShell;
   validateApiStubRegistry: typeof validateApiStubRegistry;
 }>;

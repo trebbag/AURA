@@ -16,13 +16,20 @@ import {
   apiHandlerDecisionPackSafety,
   apiOperationFamilyTaxonomy,
   apiOperationRiskTierMatrix,
+  apiReadOnlyHealthEndpointDescriptors,
+  apiReadOnlyHealthEndpointDescriptorsByOperationId,
+  apiReadOnlyHealthEndpointHandlers,
+  apiReadOnlyHealthMetadataRuntimePolicy,
+  apiReadOnlyHealthMetadataRuntimeSafety,
   apiDisabledValidationShellErrorCatalog,
   apiDisabledValidationShellPolicy,
   apiDisabledValidationShellReadinessMatrix,
   apiDisabledValidationShellSafety,
   apiRuntimePhiSafeErrorExpansion,
   recommendedFirstEndpointFamily,
+  buildApiHealthMetadataEnvelope,
   buildApiHandlerDecisionPackReport,
+  buildApiReadOnlyHealthRuntimeReport,
   buildApiDisabledValidationShellReport,
   buildApiResponseEnvelopePreview,
   buildApiStubRegistryReport,
@@ -31,10 +38,12 @@ import {
   getApiOperationStubsForModule,
   getApiRouteDescriptor,
   getApiRouteDescriptorsForPath,
+  handleApiHealthMetadataRequest,
   previewApiGovernanceForOperation,
   previewApiDisabledValidationShell,
   previewApiRequestValidation,
   validateApiHandlerDecisionPack,
+  validateApiReadOnlyHealthRuntime,
   validateApiDisabledValidationShell,
   validateApiStubRegistry
 } from './index.mjs';
@@ -381,6 +390,159 @@ assert.equal(noisyHandlerDecisionJson.includes('Jane Doe'), false);
 assert.equal(noisyHandlerDecisionJson.includes('MRN'), false);
 assert.equal(noisyHandlerDecisionJson.includes('raw clinical text'), false);
 
+assert.deepEqual(apiReadOnlyHealthMetadataRuntimePolicy.specGapRange, ['SPEC_GAP-0456', 'SPEC_GAP-0495']);
+assert.equal(apiReadOnlyHealthMetadataRuntimePolicy.status, 'resolved');
+assert.equal(apiReadOnlyHealthMetadataRuntimePolicy.selectedOption, 'option-1');
+assert.equal(apiReadOnlyHealthMetadataRuntimePolicy.endpointFamily, 'READ_ONLY_HEALTH_METADATA_ENDPOINTS');
+assert.equal(apiReadOnlyHealthMetadataRuntimePolicy.healthOperationCount, 36);
+assert.equal(apiReadOnlyHealthMetadataRuntimePolicy.nonHealthOperationCount, 1242);
+assert.deepEqual(apiReadOnlyHealthMetadataRuntimePolicy.responseEnvelopeFields, apiResponseEnvelopeContract.fields);
+assert.equal(apiReadOnlyHealthMetadataRuntimePolicy.startsServer, false);
+assert.equal(apiReadOnlyHealthMetadataRuntimePolicy.listensOnPort, false);
+assert.equal(apiReadOnlyHealthMetadataRuntimePolicy.registersEndpointHandlers, false);
+assert.equal(apiReadOnlyHealthMetadataRuntimePolicy.registersNonHealthHandlers, false);
+assert.equal(apiReadOnlyHealthMetadataRuntimePolicy.enforcesAuthorization, false);
+assert.equal(apiReadOnlyHealthMetadataRuntimePolicy.enforcesRbac, false);
+assert.equal(apiReadOnlyHealthMetadataRuntimePolicy.createsAuditRecords, false);
+assert.equal(apiReadOnlyHealthMetadataRuntimePolicy.persistsAuditRecords, false);
+assert.equal(apiReadOnlyHealthMetadataRuntimePolicy.performsDatabaseAccess, false);
+assert.equal(apiReadOnlyHealthMetadataRuntimePolicy.emitsEvents, false);
+assert.equal(apiReadOnlyHealthMetadataRuntimePolicy.implementsWorkflowRouting, false);
+assert.equal(apiReadOnlyHealthMetadataRuntimePolicy.performsWriteback, false);
+assert.equal(apiReadOnlyHealthMetadataRuntimePolicy.productBehaviorImplemented, false);
+
+assert.equal(apiReadOnlyHealthEndpointDescriptors.length, 36);
+assert.equal(Object.keys(apiReadOnlyHealthEndpointHandlers).length, 36);
+assert.equal(apiReadOnlyHealthEndpointDescriptorsByOperationId.getApiV61M07Health?.operationId, 'getApiV61M07Health');
+assert(apiReadOnlyHealthEndpointDescriptors.every((descriptor) => descriptor.method === 'GET'));
+assert(apiReadOnlyHealthEndpointDescriptors.every((descriptor) => descriptor.path.endsWith('/health')));
+assert(apiReadOnlyHealthEndpointDescriptors.every((descriptor) => descriptor.handlerImplemented === true));
+assert(apiReadOnlyHealthEndpointDescriptors.every((descriptor) => descriptor.registeredInRouter === false));
+assert(apiReadOnlyHealthEndpointDescriptors.every((descriptor) => descriptor.productBehaviorImplemented === false));
+assert(apiOperationFamilyTaxonomy.filter((operation) => operation.familyLabels.includes('health_metadata')).length === 36);
+assert(apiOperationFamilyTaxonomy.filter((operation) => !operation.familyLabels.includes('health_metadata')).length === 1242);
+
+const healthRuntimeResponse = handleApiHealthMetadataRequest({
+  operationId: 'getApiV61M07Health',
+  method: 'GET',
+  path: '/api/v6.1/m07/health',
+  requestId: 'request-label-only',
+  tenantId: 'tenant-label-only',
+  correlationId: 'correlation-label-only'
+});
+assert.equal(healthRuntimeResponse.ok, true);
+assert.equal(healthRuntimeResponse.sideEffectFree, true);
+assert.equal(healthRuntimeResponse.readOnly, true);
+assert.equal(healthRuntimeResponse.importOnly, true);
+assert.equal(healthRuntimeResponse.operationId, 'getApiV61M07Health');
+assert.deepEqual(Object.keys(healthRuntimeResponse.envelope), apiResponseEnvelopeContract.fields);
+assert.equal(healthRuntimeResponse.envelope.requestId, 'request_id_provided');
+assert.equal(healthRuntimeResponse.envelope.tenantId, 'tenant_id_provided');
+assert.equal(healthRuntimeResponse.envelope.data.moduleId, 'M07');
+assert.equal(healthRuntimeResponse.envelope.data.operationId, 'getApiV61M07Health');
+assert.equal(healthRuntimeResponse.envelope.data.routePath, '/api/v6.1/m07/health');
+assert.equal(healthRuntimeResponse.envelope.data.method, 'GET');
+assert.equal(healthRuntimeResponse.envelope.data.handlerStatus, 'import_only_read_only_health_metadata_handler');
+assert.equal(healthRuntimeResponse.envelope.data.disabledBehaviorFlags.startsServer, false);
+assert.equal(healthRuntimeResponse.envelope.data.disabledBehaviorFlags.productBehaviorImplemented, false);
+assert.deepEqual(healthRuntimeResponse.envelope.errors, []);
+assert.equal(healthRuntimeResponse.envelope.auditRef, 'not_persisted');
+assert.equal(healthRuntimeResponse.envelope.permissions.enforcementStatus, 'not_enforced_metadata_only');
+assert.equal(healthRuntimeResponse.startsServer, false);
+assert.equal(healthRuntimeResponse.registersNonHealthHandlers, false);
+assert.equal(healthRuntimeResponse.enforcesAuthorization, false);
+assert.equal(healthRuntimeResponse.performsDatabaseAccess, false);
+assert.equal(healthRuntimeResponse.productBehaviorImplemented, false);
+
+const directHealthEnvelope = buildApiHealthMetadataEnvelope('getApiV61M07Health');
+assert.equal(directHealthEnvelope.data.operationId, 'getApiV61M07Health');
+assert.equal(directHealthEnvelope.data.routePath, '/api/v6.1/m07/health');
+assert.deepEqual(directHealthEnvelope.errors, []);
+
+const directHandlerResponse = apiReadOnlyHealthEndpointHandlers.getApiV61M07Health?.();
+assert.equal(directHandlerResponse?.ok, true);
+assert.equal(directHandlerResponse?.envelope.data.operationId, 'getApiV61M07Health');
+
+const wrongMethodHealthResponse = handleApiHealthMetadataRequest({
+  operationId: 'getApiV61M07Health',
+  method: 'POST',
+  path: '/api/v6.1/m07/health'
+});
+assert.equal(wrongMethodHealthResponse.ok, false);
+assert(wrongMethodHealthResponse.envelope.errors.some((error) => error.code === 'METHOD_UNSUPPORTED_FOR_HEALTH_METADATA'));
+
+const wrongPathHealthResponse = handleApiHealthMetadataRequest({
+  operationId: 'getApiV61M07Health',
+  method: 'GET',
+  path: '/api/v6.1/m07/dashboard'
+});
+assert.equal(wrongPathHealthResponse.ok, false);
+assert(wrongPathHealthResponse.envelope.errors.some((error) => error.code === 'PATH_UNSUPPORTED_FOR_OPERATION'));
+
+const nonHealthRuntimeResponse = handleApiHealthMetadataRequest({
+  operationId: 'getApiV61M07Dashboard',
+  method: 'GET',
+  path: '/api/v6.1/m07/dashboard'
+});
+assert.equal(nonHealthRuntimeResponse.ok, false);
+assert.equal(nonHealthRuntimeResponse.operationId, 'unknown_operation');
+assert(nonHealthRuntimeResponse.envelope.errors.some((error) => error.code === 'NON_HEALTH_OPERATION_NOT_ACTIVE'));
+assert.equal(nonHealthRuntimeResponse.envelope.data, null);
+
+const noisyHealthRuntimeResponse = handleApiHealthMetadataRequest({
+  operationId: 'patient Jane Doe MRN 123',
+  method: 'diagnosis text',
+  path: '/secret/token/path',
+  headers: { authorization: 'secret token' },
+  query: { patient: 'Jane Doe' },
+  body: { clinicalText: 'raw clinical text' }
+});
+const noisyHealthRuntimeJson = JSON.stringify(noisyHealthRuntimeResponse);
+assert.equal(noisyHealthRuntimeResponse.ok, false);
+assert.equal(noisyHealthRuntimeResponse.operationId, 'unknown_operation');
+assert.equal(noisyHealthRuntimeResponse.path, 'unknown_path');
+assert.equal(noisyHealthRuntimeJson.includes('Jane Doe'), false);
+assert.equal(noisyHealthRuntimeJson.includes('MRN'), false);
+assert.equal(noisyHealthRuntimeJson.includes('secret token'), false);
+assert.equal(noisyHealthRuntimeJson.includes('raw clinical text'), false);
+assert.equal(noisyHealthRuntimeJson.includes('/secret/token/path'), false);
+
+for (const descriptor of apiReadOnlyHealthEndpointDescriptors) {
+  const handler = apiReadOnlyHealthEndpointHandlers[descriptor.operationId];
+  assert.equal(typeof handler, 'function');
+  const response = handler();
+  assert.equal(response.ok, true);
+  assert.equal(response.envelope.data.operationId, descriptor.operationId);
+  assert.equal(response.envelope.data.routePath, descriptor.path);
+  assert.equal(response.envelope.data.method, 'GET');
+  assert.equal(response.envelope.data.disabledBehaviorFlags.productBehaviorImplemented, false);
+}
+
+for (const [key, value] of Object.entries(apiReadOnlyHealthMetadataRuntimeSafety)) {
+  if (key === 'syntheticDataOnly' || key === 'readOnlyHealthHandlersImplemented') {
+    assert.equal(value, true);
+  } else {
+    assert.equal(value, false, `${key} must remain false`);
+  }
+}
+
+const readOnlyHealthRuntimeReport = buildApiReadOnlyHealthRuntimeReport();
+assert.equal(readOnlyHealthRuntimeReport.sourceHealth.generatedSpecGaps, 0);
+assert.equal(readOnlyHealthRuntimeReport.sourceHealth.productBehaviorImplemented, false);
+assert.equal(readOnlyHealthRuntimeReport.endpointDescriptorCount, 36);
+assert.equal(readOnlyHealthRuntimeReport.handlerCount, 36);
+assert.equal(readOnlyHealthRuntimeReport.nonHealthOperationCount, 1242);
+assert.equal(readOnlyHealthRuntimeReport.knownResponse.ok, true);
+assert.equal(readOnlyHealthRuntimeReport.nonHealthResponse.ok, false);
+assert.equal(readOnlyHealthRuntimeReport.noisyResponse.ok, false);
+assert.deepEqual(readOnlyHealthRuntimeReport.forbiddenRuntimeExportsDetected, []);
+assert.equal(readOnlyHealthRuntimeReport.safety.startsServer, false);
+assert.equal(readOnlyHealthRuntimeReport.safety.productBehaviorImplemented, false);
+
+const readOnlyHealthRuntimeValidation = validateApiReadOnlyHealthRuntime();
+assert.equal(readOnlyHealthRuntimeValidation.ok, true);
+assert.deepEqual(readOnlyHealthRuntimeValidation.errors, []);
+
 const report = buildApiStubRegistryReport();
 assert.equal(report.sourceHealth.generatedSpecGaps, 0);
 assert.equal(report.sourceHealth.productBehaviorImplemented, false);
@@ -406,6 +568,15 @@ assert.equal(report.handlerDecisionPack.inventory.status, 'resolved');
 assert.equal(report.handlerDecisionPack.inventory.activeHandlerCount, 0);
 assert.equal(report.handlerDecisionPack.recommendedFirstEndpointFamily.implementationAuthorized, false);
 assert.deepEqual(report.handlerDecisionPack.forbiddenRuntimeExportsDetected, []);
+assert.equal(report.readOnlyHealthRuntime.policy.status, 'resolved');
+assert.equal(report.readOnlyHealthRuntime.endpointDescriptorCount, 36);
+assert.equal(report.readOnlyHealthRuntime.handlerCount, 36);
+assert.equal(report.readOnlyHealthRuntime.nonHealthOperationCount, 1242);
+assert.equal(report.readOnlyHealthRuntime.knownResponse.ok, true);
+assert.equal(report.readOnlyHealthRuntime.nonHealthResponse.ok, false);
+assert.equal(report.readOnlyHealthRuntime.noisyResponse.ok, false);
+assert.equal(report.readOnlyHealthRuntime.safety.startsServer, false);
+assert.equal(report.readOnlyHealthRuntime.safety.productBehaviorImplemented, false);
 
 const healthStub = getApiOperationStub('getApiV61M07Health');
 assert.equal(healthStub?.operationId, 'getApiV61M07Health');

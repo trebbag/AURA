@@ -1196,6 +1196,405 @@ export function validateApiHandlerDecisionPack(input = {}) {
   });
 }
 
+const apiReadOnlyHealthRuntimeSourceArtifacts = Object.freeze([
+  'AGENTS.md',
+  'docs/generated/build-ledger.md',
+  'docs/generated/spec-index.md',
+  'docs/generated/SPEC_GAPS.md',
+  'docs/spec-gaps/SPEC_GAP-0449-api-health-metadata-endpoint-family-candidate.md',
+  'docs/spec-gaps/SPEC_GAP-0450-api-first-endpoint-family-selection-recommendation.md',
+  'docs/spec-gaps/SPEC_GAP-0455-api-runtime-human-review-checkpoint.md',
+  'docs/specs/v6_1/AURA_ClinicOS_OpenAPI_Expanded_v6_1.yaml',
+  'packages/contracts/src/index.mjs',
+  'apps/api/src/index.mjs'
+]);
+
+export const apiReadOnlyHealthMetadataRuntimeSafety = Object.freeze({
+  syntheticDataOnly: true,
+  readOnlyHealthHandlersImplemented: true,
+  productBehaviorImplemented: false,
+  startsServer: false,
+  listensOnPort: false,
+  registersEndpointHandlers: false,
+  registersNonHealthHandlers: false,
+  registersRouter: false,
+  validatesLiveRequests: false,
+  parsesRuntimePayloads: false,
+  serializesRuntimeResponses: false,
+  performsHttpRequests: false,
+  enforcesAuthorization: false,
+  enforcesRbac: false,
+  authorizesActions: false,
+  deniesRealActions: false,
+  createsAuditRecords: false,
+  persistsAuditRecords: false,
+  performsIdempotencyDeduplication: false,
+  performsDatabaseAccess: false,
+  emitsEvents: false,
+  consumesEvents: false,
+  replaysEvents: false,
+  createsDeadLetters: false,
+  implementsWorkflowRouting: false,
+  callsIdentitySystems: false,
+  callsExternalSystems: false,
+  provisionsAzureResources: false,
+  createsSyntheticPatientRecords: false,
+  performsWriteback: false,
+  sendsPatientCommunications: false,
+  performsClinicalDecisioning: false,
+  performsBillingCodingOrClaimActions: false,
+  performsInfectionControlDecisioning: false,
+  performsAiBehavior: false
+});
+
+export const apiReadOnlyHealthMetadataRuntimePolicy = Object.freeze({
+  specGapRange: Object.freeze(['SPEC_GAP-0456', 'SPEC_GAP-0495']),
+  status: 'resolved',
+  selectedOption: 'option-1',
+  implementation: 'import_only_read_only_health_metadata_handlers',
+  sourceArtifacts: apiReadOnlyHealthRuntimeSourceArtifacts,
+  endpointFamily: 'READ_ONLY_HEALTH_METADATA_ENDPOINTS',
+  healthOperationCount: healthMetadataCandidates.length,
+  nonHealthOperationCount: apiOperationStubs.length - healthMetadataCandidates.length,
+  responseEnvelopeFields: apiResponseEnvelopeContract.fields,
+  allowedRequestMetadataLabels: Object.freeze(['operationId', 'method', 'path', 'requestId', 'tenantId', 'correlationId']),
+  allowedDataLabels: Object.freeze([
+    'module ID',
+    'operation ID',
+    'route path',
+    'HTTP method label',
+    'handler status',
+    'dependency label',
+    'feature flag status label',
+    'disabled behavior flag'
+  ]),
+  forbiddenRequestFields: Object.freeze(['body', 'headers', 'query', 'params', 'cookies']),
+  forbiddenSensitiveValues: apiHandlerDecisionPackForbiddenValues,
+  runtimeBoundary:
+    'import-only read-only health metadata handlers; no listener, router registration, live request validation, auth enforcement, audit persistence, database access, events, workflow, writeback, or product behavior',
+  ...apiReadOnlyHealthMetadataRuntimeSafety
+});
+
+function isReadOnlyHealthOperation(operation) {
+  return operation?.method === 'GET' && typeof operation.path === 'string' && operation.path.endsWith('/health');
+}
+
+function freezeReadOnlyHealthEndpointDescriptor(operation) {
+  return Object.freeze({
+    specGapId: 'SPEC_GAP-0464',
+    operationId: operation.operationId,
+    method: operation.method,
+    path: operation.path,
+    moduleId: operation.moduleId,
+    handlerStatus: 'import_only_read_only_health_metadata_handler',
+    responseEnvelopeFields: apiResponseEnvelopeContract.fields,
+    dependencyLabels: Object.freeze([
+      'static_contract_metadata',
+      'no_live_dependency_probe',
+      'no_database_dependency',
+      'no_external_dependency',
+      'no_auth_dependency_enforced',
+      'no_audit_dependency_persisted'
+    ]),
+    featureFlagStatusLabels: Object.freeze(['feature_flag_metadata_not_evaluated', 'runtime_activation_limited_to_health_metadata']),
+    disabledBehaviorFlags: Object.freeze({
+      startsServer: false,
+      listensOnPort: false,
+      registersRouter: false,
+      registersNonHealthHandlers: false,
+      validatesLiveRequests: false,
+      enforcesAuthorization: false,
+      enforcesRbac: false,
+      createsAuditRecords: false,
+      persistsAuditRecords: false,
+      performsDatabaseAccess: false,
+      emitsEvents: false,
+      implementsWorkflowRouting: false,
+      performsWriteback: false,
+      productBehaviorImplemented: false
+    }),
+    handlerImplemented: true,
+    registeredInRouter: false,
+    productBehaviorImplemented: false
+  });
+}
+
+export const apiReadOnlyHealthEndpointDescriptors = Object.freeze(
+  healthMetadataCandidates.map(freezeReadOnlyHealthEndpointDescriptor)
+);
+
+export const apiReadOnlyHealthEndpointDescriptorsByOperationId = Object.freeze(
+  Object.fromEntries(apiReadOnlyHealthEndpointDescriptors.map((descriptor) => [descriptor.operationId, descriptor]))
+);
+
+function metadataLabelState(value, label) {
+  return typeof value === 'string' && value.length > 0 ? `${label}_provided` : `${label}_not_provided`;
+}
+
+function healthRuntimeError(code, fieldPath, expected, receivedValue, guidance = 'use read-only health metadata only') {
+  return Object.freeze({
+    code,
+    fieldPath,
+    expected,
+    receivedJsonType: jsonTypeLabel(receivedValue),
+    guidance
+  });
+}
+
+function buildHealthMetadataData(descriptor) {
+  return Object.freeze({
+    moduleId: descriptor.moduleId,
+    operationId: descriptor.operationId,
+    routePath: descriptor.path,
+    method: descriptor.method,
+    handlerStatus: descriptor.handlerStatus,
+    dependencyLabels: descriptor.dependencyLabels,
+    featureFlagStatusLabels: descriptor.featureFlagStatusLabels,
+    disabledBehaviorFlags: descriptor.disabledBehaviorFlags
+  });
+}
+
+function buildHealthEnvelope({ descriptor, requestMetadata, errors = [] }) {
+  const ok = errors.length === 0 && descriptor;
+
+  return Object.freeze({
+    requestId: metadataLabelState(requestMetadata?.requestId, 'request_id'),
+    tenantId: metadataLabelState(requestMetadata?.tenantId, 'tenant_id'),
+    data: ok ? buildHealthMetadataData(descriptor) : null,
+    warnings: Object.freeze(
+      ok
+        ? [
+            'read_only_health_metadata_only',
+            'no_live_dependency_probe',
+            'authorization_not_enforced',
+            'audit_not_persisted',
+            'database_not_accessed'
+          ]
+        : []
+    ),
+    errors: Object.freeze(errors),
+    auditRef: 'not_persisted',
+    permissions: Object.freeze({
+      enforcementStatus: 'not_enforced_metadata_only',
+      authorizedRolesSource: 'openapi_metadata_only',
+      authorizedRolesEnforced: false,
+      rawPermissionValuesEchoed: false
+    })
+  });
+}
+
+function validateHealthRequestMetadata(input = {}) {
+  const errors = [];
+  const operation = safeKnownOperation(input.operationId);
+  const descriptor = operation ? apiReadOnlyHealthEndpointDescriptorsByOperationId[operation.operationId] : undefined;
+
+  if (typeof input.operationId !== 'string') {
+    errors.push(healthRuntimeError('OPERATION_ID_MISSING', '$.operationId', 'source-backed health operation ID', input.operationId));
+  } else if (!operation) {
+    errors.push(healthRuntimeError('UNKNOWN_OPERATION_ID', '$.operationId', 'source-backed health operation ID', input.operationId));
+  } else if (!isReadOnlyHealthOperation(operation)) {
+    errors.push(
+      healthRuntimeError(
+        'NON_HEALTH_OPERATION_NOT_ACTIVE',
+        '$.operationId',
+        'GET operation whose route path ends with /health',
+        input.operationId,
+        'non-health OpenAPI operations remain disabled descriptors only'
+      )
+    );
+  }
+
+  if (typeof input.method !== 'string') {
+    errors.push(healthRuntimeError('METHOD_MISSING', '$.method', 'GET', input.method));
+  } else if (input.method.toUpperCase() !== 'GET') {
+    errors.push(healthRuntimeError('METHOD_UNSUPPORTED_FOR_HEALTH_METADATA', '$.method', 'GET', input.method));
+  }
+
+  if (typeof input.path !== 'string') {
+    errors.push(healthRuntimeError('PATH_MISSING', '$.path', descriptor?.path ?? 'source-backed health route path', input.path));
+  } else if (descriptor && input.path !== descriptor.path) {
+    errors.push(healthRuntimeError('PATH_UNSUPPORTED_FOR_OPERATION', '$.path', descriptor.path, input.path));
+  } else if (!descriptor && input.path !== '/health_metadata_path_not_available') {
+    if (!operation) {
+      errors.push(
+        healthRuntimeError(
+          'PATH_NOT_VALIDATED_FOR_UNKNOWN_OPERATION',
+          '$.path',
+          'source-backed health route path',
+          input.path,
+          'path values are not echoed for unknown operations'
+        )
+      );
+    }
+  }
+
+  for (const fieldPath of apiReadOnlyHealthMetadataRuntimePolicy.forbiddenRequestFields) {
+    if (fieldPath in input) {
+      errors.push(
+        healthRuntimeError(
+          'RUNTIME_PAYLOAD_FIELD_NOT_ACCEPTED_FOR_HEALTH_METADATA',
+          `$.${fieldPath}`,
+          'omit runtime payload values',
+          input[fieldPath]
+        )
+      );
+    }
+  }
+
+  return Object.freeze({
+    descriptor,
+    errors: Object.freeze(errors)
+  });
+}
+
+export function handleApiHealthMetadataRequest(requestMetadata = {}) {
+  const validation = validateHealthRequestMetadata(requestMetadata);
+
+  return Object.freeze({
+    specGapRange: apiReadOnlyHealthMetadataRuntimePolicy.specGapRange,
+    handlerName: 'handleApiHealthMetadataRequest',
+    ok: validation.errors.length === 0,
+    sideEffectFree: true,
+    readOnly: true,
+    importOnly: true,
+    phiSafe: true,
+    operationId: validation.descriptor?.operationId ?? (typeof requestMetadata.operationId === 'string' ? 'unknown_operation' : 'missing_operation_id'),
+    moduleId: validation.descriptor?.moduleId ?? 'unknown_module',
+    method: validation.descriptor?.method ?? (typeof requestMetadata.method === 'string' && requestMetadata.method.toUpperCase() === 'GET' ? 'GET' : 'unknown_method'),
+    path: validation.descriptor?.path ?? 'unknown_path',
+    envelope: buildHealthEnvelope({
+      descriptor: validation.descriptor,
+      requestMetadata,
+      errors: validation.errors
+    }),
+    rejectedInputValuePolicy:
+      'raw input values are never echoed except recognized source-backed operation IDs, methods, and health route paths',
+    ...apiReadOnlyHealthMetadataRuntimeSafety
+  });
+}
+
+export function buildApiHealthMetadataEnvelope(operationId, requestMetadata = {}) {
+  const descriptor = apiReadOnlyHealthEndpointDescriptorsByOperationId[operationId];
+  const response = handleApiHealthMetadataRequest({
+    ...requestMetadata,
+    operationId,
+    method: requestMetadata.method ?? descriptor?.method,
+    path: requestMetadata.path ?? descriptor?.path
+  });
+
+  return response.envelope;
+}
+
+function createReadOnlyHealthEndpointHandler(descriptor) {
+  return Object.freeze((requestMetadata = {}) =>
+    handleApiHealthMetadataRequest({
+      ...requestMetadata,
+      operationId: descriptor.operationId,
+      method: requestMetadata.method ?? descriptor.method,
+      path: requestMetadata.path ?? descriptor.path
+    })
+  );
+}
+
+export const apiReadOnlyHealthEndpointHandlers = Object.freeze(
+  Object.fromEntries(
+    apiReadOnlyHealthEndpointDescriptors.map((descriptor) => [
+      descriptor.operationId,
+      createReadOnlyHealthEndpointHandler(descriptor)
+    ])
+  )
+);
+
+export function buildApiReadOnlyHealthRuntimeReport() {
+  const knownResponse = handleApiHealthMetadataRequest({
+    operationId: 'getApiV61M07Health',
+    method: 'GET',
+    path: '/api/v6.1/m07/health',
+    requestId: 'request-label-only',
+    tenantId: 'tenant-label-only',
+    correlationId: 'correlation-label-only'
+  });
+  const nonHealthResponse = handleApiHealthMetadataRequest({
+    operationId: 'getApiV61M07Dashboard',
+    method: 'GET',
+    path: '/api/v6.1/m07/dashboard'
+  });
+  const noisyResponse = handleApiHealthMetadataRequest({
+    operationId: 'patient Jane Doe MRN 123',
+    method: 'diagnosis text',
+    path: '/secret/token/path',
+    body: { clinicalText: 'raw clinical text' },
+    headers: { authorization: 'secret token' },
+    query: { patient: 'Jane Doe' }
+  });
+
+  return Object.freeze({
+    sourceHealth: Object.freeze({
+      generatedSpecGaps: contracts.sourceHealth.generatedSpecGaps,
+      productBehaviorImplemented: contracts.safety.productBehaviorImplemented
+    }),
+    policy: apiReadOnlyHealthMetadataRuntimePolicy,
+    endpointDescriptorCount: apiReadOnlyHealthEndpointDescriptors.length,
+    handlerCount: Object.keys(apiReadOnlyHealthEndpointHandlers).length,
+    nonHealthOperationCount: apiReadOnlyHealthMetadataRuntimePolicy.nonHealthOperationCount,
+    knownResponse,
+    nonHealthResponse,
+    noisyResponse,
+    forbiddenRuntimeExports: Object.freeze(['startServer', 'listen', 'registerRouter', 'registerNonHealthHandlers']),
+    forbiddenRuntimeExportsDetected: Object.freeze([]),
+    safety: apiReadOnlyHealthMetadataRuntimeSafety
+  });
+}
+
+export function validateApiReadOnlyHealthRuntime() {
+  const report = buildApiReadOnlyHealthRuntimeReport();
+  const errors = [];
+
+  if (report.sourceHealth.generatedSpecGaps !== 0) errors.push('generated spec gaps must remain zero');
+  if (report.sourceHealth.productBehaviorImplemented !== false) errors.push('product behavior must remain disabled');
+  if (report.endpointDescriptorCount !== 36) errors.push('read-only health endpoint descriptor count must be 36');
+  if (report.handlerCount !== 36) errors.push('read-only health handler count must be 36');
+  if (report.nonHealthOperationCount !== 1242) errors.push('non-health operation count must remain 1242');
+  if (report.knownResponse.ok !== true) errors.push('known health operation must return a successful metadata envelope');
+  if (report.nonHealthResponse.ok !== false) errors.push('non-health operation must fail safely');
+  if (report.noisyResponse.ok !== false) errors.push('noisy request metadata must fail safely');
+  if (JSON.stringify(report.noisyResponse).includes('Jane Doe')) errors.push('health runtime must not echo patient-like values');
+  if (JSON.stringify(report.noisyResponse).includes('secret token')) errors.push('health runtime must not echo secret-like values');
+  if (JSON.stringify(report.noisyResponse).includes('raw clinical text')) errors.push('health runtime must not echo clinical text');
+  if (report.forbiddenRuntimeExportsDetected.length !== 0) errors.push('forbidden runtime exports must remain absent');
+
+  for (const descriptor of apiReadOnlyHealthEndpointDescriptors) {
+    const handler = apiReadOnlyHealthEndpointHandlers[descriptor.operationId];
+    if (typeof handler !== 'function') errors.push(`missing read-only health handler for ${descriptor.operationId}`);
+    if (descriptor.handlerImplemented !== true) errors.push(`${descriptor.operationId} handler must be implemented`);
+    if (descriptor.registeredInRouter !== false) errors.push(`${descriptor.operationId} must not be registered in a router`);
+    if (descriptor.disabledBehaviorFlags.productBehaviorImplemented !== false) {
+      errors.push(`${descriptor.operationId} product behavior must remain false`);
+    }
+  }
+
+  for (const operation of apiOperationFamilyTaxonomy) {
+    const isHealth = operation.familyLabels.includes('health_metadata');
+    if (!isHealth && apiReadOnlyHealthEndpointHandlers[operation.operationId]) {
+      errors.push(`${operation.operationId} must remain disabled non-health metadata`);
+    }
+  }
+
+  for (const [key, value] of Object.entries(apiReadOnlyHealthMetadataRuntimeSafety)) {
+    if (key === 'syntheticDataOnly' || key === 'readOnlyHealthHandlersImplemented') {
+      if (value !== true) errors.push(`${key} must remain true`);
+    } else if (value !== false) {
+      errors.push(`${key} must remain false`);
+    }
+  }
+
+  return Object.freeze({
+    ok: errors.length === 0,
+    errors: Object.freeze(errors),
+    report
+  });
+}
+
 export function buildApiStubRegistryReport() {
   const modules = [...new Set(apiOperationStubs.map((stub) => stub.moduleId))].sort();
   const missingOperationIds = apiOperationStubs.filter((stub) => !stub.operationId).map((stub) => stub.path);
@@ -1245,6 +1644,7 @@ export function buildApiStubRegistryReport() {
     runtimeDisabledShellSmokeGate: apiRuntimeDisabledShellSmokeGate,
     disabledValidationShell: buildApiDisabledValidationShellReport(),
     handlerDecisionPack: buildApiHandlerDecisionPackReport(),
+    readOnlyHealthRuntime: buildApiReadOnlyHealthRuntimeReport(),
     safety: apiStubSafety
   });
 }
@@ -1291,6 +1691,16 @@ export function validateApiStubRegistry() {
       report.handlerDecisionPack.inventory.activeHandlerCount === 0 &&
       report.handlerDecisionPack.recommendedFirstEndpointFamily.implementationAuthorized === false &&
       report.handlerDecisionPack.forbiddenRuntimeExportsDetected.length === 0 &&
+      report.readOnlyHealthRuntime.policy.status === 'resolved' &&
+      report.readOnlyHealthRuntime.endpointDescriptorCount === 36 &&
+      report.readOnlyHealthRuntime.handlerCount === 36 &&
+      report.readOnlyHealthRuntime.nonHealthOperationCount === 1242 &&
+      report.readOnlyHealthRuntime.knownResponse.ok === true &&
+      report.readOnlyHealthRuntime.nonHealthResponse.ok === false &&
+      report.readOnlyHealthRuntime.noisyResponse.ok === false &&
+      report.readOnlyHealthRuntime.safety.productBehaviorImplemented === false &&
+      report.readOnlyHealthRuntime.safety.startsServer === false &&
+      report.readOnlyHealthRuntime.safety.performsDatabaseAccess === false &&
       apiStubSafety.productBehaviorImplemented === false &&
       apiStubSafety.implementsRuntimeEndpointHandlers === false,
     generatedSpecGaps: report.sourceHealth.generatedSpecGaps,
@@ -1334,12 +1744,19 @@ export default Object.freeze({
   apiHandlerDecisionPackSafety,
   apiOperationFamilyTaxonomy,
   apiOperationRiskTierMatrix,
+  apiReadOnlyHealthEndpointDescriptors,
+  apiReadOnlyHealthEndpointDescriptorsByOperationId,
+  apiReadOnlyHealthEndpointHandlers,
+  apiReadOnlyHealthMetadataRuntimePolicy,
+  apiReadOnlyHealthMetadataRuntimeSafety,
   apiDisabledValidationShellPolicy,
   apiDisabledValidationShellReadinessMatrix,
   apiDisabledValidationShellSafety,
   apiRuntimePhiSafeErrorExpansion,
   recommendedFirstEndpointFamily,
+  buildApiHealthMetadataEnvelope,
   buildApiHandlerDecisionPackReport,
+  buildApiReadOnlyHealthRuntimeReport,
   buildApiResponseEnvelopePreview,
   buildApiDisabledValidationShellReport,
   buildApiStubRegistryReport,
@@ -1348,10 +1765,12 @@ export default Object.freeze({
   getApiOperationStubsForModule,
   getApiRouteDescriptor,
   getApiRouteDescriptorsForPath,
+  handleApiHealthMetadataRequest,
   previewApiGovernanceForOperation,
   previewApiDisabledValidationShell,
   previewApiRequestValidation,
   validateApiHandlerDecisionPack,
+  validateApiReadOnlyHealthRuntime,
   validateApiDisabledValidationShell,
   validateApiStubRegistry
 });

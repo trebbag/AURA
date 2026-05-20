@@ -1424,3 +1424,94 @@ Completed locally on 2026-05-20 as a stacked branch from `codex/aura-api-disable
 ## Next Stop Condition
 
 Stop for human review at Spree 447. A later explicit SPEC_GAP is required before implementing read-only health/metadata endpoint handlers or any other live API runtime behavior, including listeners, handlers, auth/RBAC enforcement, audit/idempotency persistence, database access, event/workflow side effects, writeback, or product behavior.
+
+---
+
+# Spree 448-487: Read-Only Health/Metadata API Runtime Activation
+
+## Status
+
+Completed locally on 2026-05-20 as a stacked branch from `codex/aura-api-handler-decision-pack-spree-447`. Human review is required before adding any API listener, router registration, non-health endpoint handler, authorization enforcement, audit persistence, idempotency store, database access, event/workflow side effect, API client transport, writeback, or product behavior. This tranche activates only import-only read-only health metadata handler functions for the 36 source-backed `GET /api/v6.1/mXX/health` operations.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0456-readonly-health-api-runtime-activation-authorization.md`
+- `SPEC_GAP-0457-readonly-health-source-artifact-lock.md`
+- `SPEC_GAP-0458-readonly-health-operation-inventory-lock.md`
+- `SPEC_GAP-0459-import-only-health-handler-boundary.md`
+- `SPEC_GAP-0460-readonly-health-response-envelope-scope.md`
+- `SPEC_GAP-0461-readonly-health-request-metadata-label-contract.md`
+- `SPEC_GAP-0462-authorized-roles-metadata-only-policy.md`
+- `SPEC_GAP-0463-readonly-health-runtime-safety-boundary.md`
+- `SPEC_GAP-0464-readonly-health-handler-contract.md`
+- `SPEC_GAP-0465-readonly-health-request-validation-contract.md`
+- `SPEC_GAP-0466-readonly-health-response-envelope-binding.md`
+- `SPEC_GAP-0467-readonly-health-phi-safe-error-catalog.md`
+- `SPEC_GAP-0468-readonly-health-unknown-operation-route-policy.md`
+- `SPEC_GAP-0469-readonly-health-payload-rejection-policy.md`
+- `SPEC_GAP-0470-readonly-health-non-health-operation-block-policy.md`
+- `SPEC_GAP-0471-readonly-health-runtime-report-contract.md`
+- `SPEC_GAP-0472-readonly-health-no-listener-proof.md`
+- `SPEC_GAP-0473-readonly-health-no-router-registration-proof.md`
+- `SPEC_GAP-0474-readonly-health-no-auth-rbac-enforcement-proof.md`
+- `SPEC_GAP-0475-readonly-health-no-audit-persistence-proof.md`
+- `SPEC_GAP-0476-readonly-health-no-idempotency-store-proof.md`
+- `SPEC_GAP-0477-readonly-health-no-database-access-proof.md`
+- `SPEC_GAP-0478-readonly-health-no-event-workflow-writeback-proof.md`
+- `SPEC_GAP-0479-readonly-health-no-product-behavior-proof.md`
+- `SPEC_GAP-0480-readonly-health-all-operation-handler-test-pack.md`
+- `SPEC_GAP-0481-readonly-health-non-health-disabled-operation-test-pack.md`
+- `SPEC_GAP-0482-readonly-health-negative-request-metadata-test-pack.md`
+- `SPEC_GAP-0483-readonly-health-envelope-field-conformance-test.md`
+- `SPEC_GAP-0484-readonly-health-forbidden-export-regression.md`
+- `SPEC_GAP-0485-readonly-health-idempotence-generated-control-freshness.md`
+- `SPEC_GAP-0486-readonly-health-ci-local-gate-integration.md`
+- `SPEC_GAP-0487-readonly-health-openapi-crosslink.md`
+- `SPEC_GAP-0488-readonly-health-healthcare-safety-review.md`
+- `SPEC_GAP-0489-readonly-health-privacy-redaction-review.md`
+- `SPEC_GAP-0490-readonly-health-pr-evidence-pack.md`
+- `SPEC_GAP-0491-readonly-health-release-boundary-language.md`
+- `SPEC_GAP-0492-readonly-health-known-moderate-advisory-followup.md`
+- `SPEC_GAP-0493-readonly-health-stack-branch-pr-packaging.md`
+- `SPEC_GAP-0494-readonly-health-next-runtime-blocker-index.md`
+- `SPEC_GAP-0495-readonly-health-human-review-checkpoint.md`
+
+## Implementation Summary
+
+- Extended `@aura/api` with `apiReadOnlyHealthMetadataRuntimePolicy`, `apiReadOnlyHealthEndpointDescriptors`, `apiReadOnlyHealthEndpointHandlers`, `buildApiHealthMetadataEnvelope()`, `handleApiHealthMetadataRequest()`, `buildApiReadOnlyHealthRuntimeReport()`, and `validateApiReadOnlyHealthRuntime()`.
+- Added exactly 36 import-only read-only handlers, one per source-backed `GET /api/v6.1/mXX/health` operation from M00 through M35. All 1,242 non-health OpenAPI operations remain disabled descriptors only.
+- Health handlers accept only metadata labels: operation ID, method, path, optional request ID label, optional tenant ID label, and optional correlation ID label. Body, headers, query, params, and cookies are rejected with PHI-safe errors.
+- Health handlers return the canonical response envelope fields only: `requestId`, `tenantId`, `data`, `warnings`, `errors`, `auditRef`, and `permissions`.
+- Successful `data` contains only static non-sensitive labels: module ID, operation ID, route path, method, handler status, dependency labels, feature-flag status labels, and disabled behavior flags.
+- Negative paths for unknown operation IDs, wrong methods, wrong paths, non-health operations, and noisy payload fields return PHI-safe metadata only and do not echo raw patient-like, secret-like, clinical-text, or path values.
+
+## Tests Run
+
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## QA / Healthcare-Safety Review
+
+- This tranche does not start servers, listen on ports, register routers, register non-health handlers, validate live requests, parse runtime payloads, serialize live HTTP responses, perform HTTP requests, enforce authorization or RBAC, authorize actions, deny real actions, create audit records, persist audit records, deduplicate idempotency keys, access databases, emit events, consume events, replay events, create dead letters, route workflows, call identity systems, call external systems, provision Azure resources, create synthetic patient records, perform writeback, send patient communications, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control decisioning, perform AI behavior, or implement product behavior.
+- PHI-safe output is limited to source-backed operation IDs, route paths, module IDs, HTTP method labels, handler status labels, dependency labels, feature-flag status labels, response envelope field names, error codes, field paths, expected labels, received JSON type labels, counts, and disabled behavior flags.
+- This is not a deployable API service and does not prove MVP, pilot, production, compliance, or commercial readiness.
+
+## Build Hygiene Notes
+
+- `generatedSpecGaps` remained `0`.
+- `pnpm ci:security` passed under the repo's high/critical gate policy. It continued to report the known single moderate advisory; this tranche records it as follow-up-only and performs no dependency upgrade.
+
+## Next Stop Condition
+
+Stop for human review at Spree 487. A later explicit SPEC_GAP is required before adding a live server/listener, router registration, non-health handlers, auth/RBAC enforcement, audit persistence, idempotency storage, database access, event/workflow side effects, API client transport, writeback, or product behavior.
