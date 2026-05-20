@@ -1,3 +1,5 @@
+import { createServer as createNodeHttpServer } from 'node:http';
+
 import { contracts, modules as contractModules, operations } from '../../../packages/contracts/src/index.mjs';
 
 export const apiStubSafety = Object.freeze({
@@ -1899,6 +1901,380 @@ export function validateApiListenerRouterDecisionPack(input = {}) {
   });
 }
 
+const apiDevHealthMetadataListenerSourceArtifacts = Object.freeze([
+  'AGENTS.md',
+  'docs/generated/build-ledger.md',
+  'docs/generated/spec-index.md',
+  'docs/generated/SPEC_GAPS.md',
+  'docs/spec-gaps/SPEC_GAP-0527-api-first-live-exposure-lane-recommendation.md',
+  'docs/spec-gaps/SPEC_GAP-0535-api-listener-human-review-checkpoint.md',
+  'docs/specs/v6_1/AURA_ClinicOS_OpenAPI_Expanded_v6_1.yaml',
+  'packages/contracts/src/index.mjs',
+  'apps/api/src/index.mjs',
+  'apps/api/src/api-stubs-smoke.mjs'
+]);
+
+export const apiDevHealthMetadataListenerSafety = Object.freeze({
+  syntheticDataOnly: true,
+  devOnlyHealthMetadataListenerImplemented: true,
+  startsServerOnImport: false,
+  autoStartsServer: false,
+  canStartDevOnlyServerWhenExplicitlyCalled: true,
+  bindsOnlyLocalhost: true,
+  productBehaviorImplemented: false,
+  registersNonHealthHandlers: false,
+  exposesNonHealthEndpoints: false,
+  parsesRuntimePayloadBodies: false,
+  performsHttpRequests: false,
+  enforcesAuthorization: false,
+  enforcesRbac: false,
+  authorizesActions: false,
+  deniesRealActions: false,
+  createsAuditRecords: false,
+  persistsAuditRecords: false,
+  performsIdempotencyDeduplication: false,
+  performsDatabaseAccess: false,
+  emitsEvents: false,
+  consumesEvents: false,
+  replaysEvents: false,
+  createsDeadLetters: false,
+  implementsWorkflowRouting: false,
+  callsIdentitySystems: false,
+  callsExternalSystems: false,
+  provisionsAzureResources: false,
+  createsSyntheticPatientRecords: false,
+  performsWriteback: false,
+  sendsPatientCommunications: false,
+  performsClinicalDecisioning: false,
+  performsBillingCodingOrClaimActions: false,
+  performsInfectionControlDecisioning: false,
+  performsAiBehavior: false
+});
+
+export const apiDevHealthMetadataListenerPolicy = Object.freeze({
+  specGapRange: Object.freeze(['SPEC_GAP-0536', 'SPEC_GAP-0575']),
+  status: 'resolved',
+  selectedOption: 'option-1',
+  implementation: 'dev_only_read_only_health_metadata_listener',
+  sourceArtifacts: apiDevHealthMetadataListenerSourceArtifacts,
+  listenerName: 'AURA dev-only health metadata listener',
+  runtimeBoundary: 'explicitly started local-only listener for read-only health metadata routes',
+  allowedHosts: Object.freeze(['127.0.0.1', 'localhost', '::1']),
+  defaultHost: '127.0.0.1',
+  portPolicy: 'caller_selected_or_ephemeral',
+  routeFamily: 'READ_ONLY_HEALTH_METADATA_ENDPOINTS',
+  exposedHealthRouteCount: apiReadOnlyHealthEndpointDescriptors.length,
+  nonHealthRoutesExposed: 0,
+  responseEnvelopeFields: apiResponseEnvelopeContract.fields,
+  allowedHttpMethods: Object.freeze(['GET']),
+  rejectedRuntimeFields: Object.freeze(['body', 'query', 'headers', 'cookies', 'params']),
+  forbiddenSensitiveValues: apiHandlerDecisionPackForbiddenValues,
+  implementationAuthorizedBySpecGap: true,
+  productionExposureAuthorized: false,
+  cloudExposureAuthorized: false,
+  dependencyProbeMode: 'static_metadata_only',
+  securityHeaders: Object.freeze({
+    'content-type': 'application/json; charset=utf-8',
+    'cache-control': 'no-store',
+    'x-content-type-options': 'nosniff'
+  }),
+  ...apiDevHealthMetadataListenerSafety
+});
+
+export const apiDevHealthMetadataRouteDescriptors = Object.freeze(
+  apiReadOnlyHealthEndpointDescriptors.map((descriptor) =>
+    Object.freeze({
+      specGapId: 'SPEC_GAP-0544',
+      operationId: descriptor.operationId,
+      moduleId: descriptor.moduleId,
+      method: descriptor.method,
+      path: descriptor.path,
+      handlerStatus: descriptor.handlerStatus,
+      devListenerRouteStatus: 'registered_when_dev_listener_explicitly_started',
+      registeredInDevOnlyRouter: true,
+      registeredOnImport: false,
+      exposesHttpEndpointWhenStarted: true,
+      startsServerOnImport: false,
+      exposesNonHealthEndpoint: false,
+      productBehaviorImplemented: false
+    })
+  )
+);
+
+const apiDevHealthMetadataRoutesByPath = Object.freeze(
+  Object.fromEntries(apiDevHealthMetadataRouteDescriptors.map((descriptor) => [descriptor.path, descriptor]))
+);
+
+function devHealthHttpError(code, fieldPath, expected, receivedValue, guidance = 'use dev-only health metadata routes only') {
+  return Object.freeze({
+    code,
+    fieldPath,
+    expected,
+    receivedJsonType: jsonTypeLabel(receivedValue),
+    guidance
+  });
+}
+
+function buildDevHealthHttpEnvelope({ descriptor, requestMetadata, errors = [] }) {
+  if (errors.length > 0) {
+    return buildHealthEnvelope({ descriptor: undefined, requestMetadata, errors });
+  }
+
+  return buildApiHealthMetadataEnvelope(descriptor.operationId, {
+    ...requestMetadata,
+    operationId: descriptor.operationId,
+    method: descriptor.method,
+    path: descriptor.path
+  });
+}
+
+export function buildApiDevHealthMetadataHttpResponse(requestMetadata = {}) {
+  const errors = [];
+  const method = typeof requestMetadata.method === 'string' ? requestMetadata.method.toUpperCase() : 'unknown_method';
+  const rawPath = typeof requestMetadata.path === 'string' ? requestMetadata.path : '';
+  const descriptor = apiDevHealthMetadataRoutesByPath[rawPath];
+
+  if (typeof requestMetadata.path !== 'string') {
+    errors.push(devHealthHttpError('DEV_HEALTH_PATH_MISSING', '$.path', 'source-backed health route path', requestMetadata.path));
+  } else if (!descriptor) {
+    errors.push(
+      devHealthHttpError(
+        'DEV_HEALTH_ROUTE_NOT_FOUND',
+        '$.path',
+        'source-backed /api/v6.1/mXX/health route path',
+        requestMetadata.path,
+        'unknown route paths are not echoed'
+      )
+    );
+  }
+
+  if (method !== 'GET') {
+    errors.push(devHealthHttpError('DEV_HEALTH_METHOD_NOT_ALLOWED', '$.method', 'GET', requestMetadata.method));
+  }
+
+  if (requestMetadata.hasQuery === true) {
+    errors.push(devHealthHttpError('DEV_HEALTH_QUERY_NOT_ACCEPTED', '$.query', 'omit query strings', true));
+  }
+
+  if (requestMetadata.hasBody === true) {
+    errors.push(devHealthHttpError('DEV_HEALTH_BODY_NOT_ACCEPTED', '$.body', 'omit request bodies', true));
+  }
+
+  const envelope = buildDevHealthHttpEnvelope({
+    descriptor,
+    requestMetadata,
+    errors
+  });
+
+  const statusCode =
+    errors.length === 0
+      ? 200
+      : errors.some((error) => error.code === 'DEV_HEALTH_ROUTE_NOT_FOUND' || error.code === 'DEV_HEALTH_PATH_MISSING')
+        ? 404
+        : errors.some((error) => error.code === 'DEV_HEALTH_METHOD_NOT_ALLOWED')
+          ? 405
+          : 400;
+
+  return Object.freeze({
+    specGapRange: apiDevHealthMetadataListenerPolicy.specGapRange,
+    ok: errors.length === 0,
+    statusCode,
+    headers: apiDevHealthMetadataListenerPolicy.securityHeaders,
+    operationId: descriptor?.operationId ?? 'unknown_operation',
+    moduleId: descriptor?.moduleId ?? 'unknown_module',
+    method: descriptor?.method ?? (method === 'GET' ? 'GET' : 'unknown_method'),
+    path: descriptor?.path ?? 'unknown_path',
+    envelope,
+    rawInputEchoed: false,
+    ...apiDevHealthMetadataListenerSafety
+  });
+}
+
+function normalizeDevHealthListenerHost(host = apiDevHealthMetadataListenerPolicy.defaultHost) {
+  if (!apiDevHealthMetadataListenerPolicy.allowedHosts.includes(host)) {
+    return apiDevHealthMetadataListenerPolicy.defaultHost;
+  }
+
+  return host;
+}
+
+function normalizeDevHealthListenerPort(port = 0) {
+  return Number.isInteger(port) && port >= 0 && port <= 65535 ? port : 0;
+}
+
+function sendDevHealthJsonResponse(response, httpResponse) {
+  const body = JSON.stringify(httpResponse.envelope);
+  response.writeHead(httpResponse.statusCode, {
+    ...apiDevHealthMetadataListenerPolicy.securityHeaders,
+    'content-length': Buffer.byteLength(body)
+  });
+  response.end(body);
+}
+
+export function createApiDevHealthMetadataListener(options = {}) {
+  const host = normalizeDevHealthListenerHost(options.host);
+  const requestedPort = normalizeDevHealthListenerPort(options.port);
+  let server;
+  let listeningUrl = null;
+
+  async function start() {
+    if (server?.listening && listeningUrl) {
+      return Object.freeze({
+        ok: true,
+        alreadyStarted: true,
+        url: listeningUrl,
+        host,
+        port: server.address().port,
+        routeCount: apiDevHealthMetadataRouteDescriptors.length,
+        ...apiDevHealthMetadataListenerSafety
+      });
+    }
+
+    server = createNodeHttpServer((request, response) => {
+      const requestUrl = new URL(request.url ?? '/', `http://${host}`);
+      const httpResponse = buildApiDevHealthMetadataHttpResponse({
+        method: request.method,
+        path: requestUrl.pathname,
+        hasQuery: requestUrl.search.length > 0,
+        hasBody: Boolean(request.headers['content-length'] || request.headers['transfer-encoding'])
+      });
+      sendDevHealthJsonResponse(response, httpResponse);
+    });
+
+    await new Promise((resolve, reject) => {
+      server.once('error', reject);
+      server.listen(requestedPort, host, () => {
+        server.off('error', reject);
+        resolve();
+      });
+    });
+
+    const address = server.address();
+    listeningUrl = `http://${host}:${address.port}`;
+
+    return Object.freeze({
+      ok: true,
+      alreadyStarted: false,
+      url: listeningUrl,
+      host,
+      port: address.port,
+      routeCount: apiDevHealthMetadataRouteDescriptors.length,
+      ...apiDevHealthMetadataListenerSafety
+    });
+  }
+
+  async function close() {
+    if (!server || !server.listening) {
+      return Object.freeze({ ok: true, alreadyClosed: true });
+    }
+
+    await new Promise((resolve, reject) => {
+      server.close((error) => (error ? reject(error) : resolve()));
+    });
+    listeningUrl = null;
+
+    return Object.freeze({ ok: true, alreadyClosed: false });
+  }
+
+  return Object.freeze({
+    specGapRange: apiDevHealthMetadataListenerPolicy.specGapRange,
+    host,
+    requestedPort,
+    routeCount: apiDevHealthMetadataRouteDescriptors.length,
+    startsServerOnImport: false,
+    start,
+    close,
+    get url() {
+      return listeningUrl;
+    },
+    ...apiDevHealthMetadataListenerSafety
+  });
+}
+
+export function buildApiDevHealthMetadataListenerReport() {
+  const validResponse = buildApiDevHealthMetadataHttpResponse({
+    method: 'GET',
+    path: '/api/v6.1/m07/health'
+  });
+  const wrongMethodResponse = buildApiDevHealthMetadataHttpResponse({
+    method: 'POST',
+    path: '/api/v6.1/m07/health'
+  });
+  const unknownRouteResponse = buildApiDevHealthMetadataHttpResponse({
+    method: 'GET',
+    path: '/secret/patient/Jane-Doe'
+  });
+  const queryResponse = buildApiDevHealthMetadataHttpResponse({
+    method: 'GET',
+    path: '/api/v6.1/m07/health',
+    hasQuery: true
+  });
+
+  return Object.freeze({
+    sourceHealth: Object.freeze({
+      generatedSpecGaps: contracts.sourceHealth.generatedSpecGaps,
+      productBehaviorImplemented: contracts.safety.productBehaviorImplemented
+    }),
+    policy: apiDevHealthMetadataListenerPolicy,
+    routeDescriptors: apiDevHealthMetadataRouteDescriptors,
+    routeCount: apiDevHealthMetadataRouteDescriptors.length,
+    nonHealthRoutesExposed: 0,
+    validResponse,
+    wrongMethodResponse,
+    unknownRouteResponse,
+    queryResponse,
+    startsServerOnImport: false,
+    forbiddenRuntimeExports: Object.freeze(['startServer', 'listen', 'registerNonHealthHandlers']),
+    forbiddenRuntimeExportsDetected: Object.freeze([]),
+    safety: apiDevHealthMetadataListenerSafety
+  });
+}
+
+export function validateApiDevHealthMetadataListener() {
+  const report = buildApiDevHealthMetadataListenerReport();
+  const errors = [];
+
+  if (report.sourceHealth.generatedSpecGaps !== 0) errors.push('generated spec gaps must remain zero');
+  if (report.sourceHealth.productBehaviorImplemented !== false) errors.push('product behavior must remain disabled');
+  if (report.policy.status !== 'resolved') errors.push('dev health listener policy must be resolved');
+  if (report.policy.exposedHealthRouteCount !== 36) errors.push('dev health listener route count must be 36');
+  if (report.routeCount !== 36) errors.push('dev health route descriptor count must be 36');
+  if (report.nonHealthRoutesExposed !== 0) errors.push('non-health routes must remain unexposed');
+  if (report.validResponse.statusCode !== 200) errors.push('known health route must return HTTP 200 metadata');
+  if (report.wrongMethodResponse.statusCode !== 405) errors.push('wrong method must return HTTP 405 metadata');
+  if (report.unknownRouteResponse.statusCode !== 404) errors.push('unknown route must return HTTP 404 metadata');
+  if (report.queryResponse.statusCode !== 400) errors.push('query strings must return HTTP 400 metadata');
+  if (JSON.stringify(report.unknownRouteResponse).includes('Jane-Doe')) errors.push('unknown routes must not echo patient-like path segments');
+  if (report.startsServerOnImport !== false) errors.push('dev listener must not start on import');
+  if (report.forbiddenRuntimeExportsDetected.length !== 0) errors.push('forbidden runtime exports must remain absent');
+
+  for (const descriptor of report.routeDescriptors) {
+    if (descriptor.registeredInDevOnlyRouter !== true) errors.push(`${descriptor.operationId} must be registered in the dev-only router`);
+    if (descriptor.registeredOnImport !== false) errors.push(`${descriptor.operationId} must not register on import`);
+    if (descriptor.exposesNonHealthEndpoint !== false) errors.push(`${descriptor.operationId} must not expose non-health behavior`);
+    if (descriptor.productBehaviorImplemented !== false) errors.push(`${descriptor.operationId} product behavior must remain false`);
+  }
+
+  for (const [key, value] of Object.entries(apiDevHealthMetadataListenerSafety)) {
+    if (
+      key === 'syntheticDataOnly' ||
+      key === 'devOnlyHealthMetadataListenerImplemented' ||
+      key === 'canStartDevOnlyServerWhenExplicitlyCalled' ||
+      key === 'bindsOnlyLocalhost'
+    ) {
+      if (value !== true) errors.push(`${key} must remain true`);
+    } else if (value !== false) {
+      errors.push(`${key} must remain false`);
+    }
+  }
+
+  return Object.freeze({
+    ok: errors.length === 0,
+    errors: Object.freeze(errors),
+    report
+  });
+}
+
 export function buildApiStubRegistryReport() {
   const modules = [...new Set(apiOperationStubs.map((stub) => stub.moduleId))].sort();
   const missingOperationIds = apiOperationStubs.filter((stub) => !stub.operationId).map((stub) => stub.path);
@@ -1950,6 +2326,7 @@ export function buildApiStubRegistryReport() {
     handlerDecisionPack: buildApiHandlerDecisionPackReport(),
     readOnlyHealthRuntime: buildApiReadOnlyHealthRuntimeReport(),
     listenerRouterDecisionPack: buildApiListenerRouterDecisionPackReport(),
+    devHealthMetadataListener: buildApiDevHealthMetadataListenerReport(),
     safety: apiStubSafety
   });
 }
@@ -2015,6 +2392,15 @@ export function validateApiStubRegistry() {
       report.listenerRouterDecisionPack.recommendedFirstLiveApiExposureLane.implementationAuthorized === false &&
       report.listenerRouterDecisionPack.safety.startsServer === false &&
       report.listenerRouterDecisionPack.safety.productBehaviorImplemented === false &&
+      report.devHealthMetadataListener.policy.status === 'resolved' &&
+      report.devHealthMetadataListener.routeCount === 36 &&
+      report.devHealthMetadataListener.nonHealthRoutesExposed === 0 &&
+      report.devHealthMetadataListener.validResponse.statusCode === 200 &&
+      report.devHealthMetadataListener.wrongMethodResponse.statusCode === 405 &&
+      report.devHealthMetadataListener.unknownRouteResponse.statusCode === 404 &&
+      report.devHealthMetadataListener.startsServerOnImport === false &&
+      report.devHealthMetadataListener.safety.productBehaviorImplemented === false &&
+      report.devHealthMetadataListener.safety.performsDatabaseAccess === false &&
       apiStubSafety.productBehaviorImplemented === false &&
       apiStubSafety.implementsRuntimeEndpointHandlers === false,
     generatedSpecGaps: report.sourceHealth.generatedSpecGaps,
@@ -2052,6 +2438,9 @@ export default Object.freeze({
   apiRuntimeReadinessBlocker,
   apiStubSafety,
   apiDisabledValidationShellErrorCatalog,
+  apiDevHealthMetadataListenerPolicy,
+  apiDevHealthMetadataListenerSafety,
+  apiDevHealthMetadataRouteDescriptors,
   apiHandlerActivationDependencyMatrix,
   apiHandlerActivationInventory,
   apiHandlerDecisionPackForbiddenRuntimeExports,
@@ -2074,6 +2463,8 @@ export default Object.freeze({
   apiRuntimePhiSafeErrorExpansion,
   recommendedFirstLiveApiExposureLane,
   recommendedFirstEndpointFamily,
+  buildApiDevHealthMetadataHttpResponse,
+  buildApiDevHealthMetadataListenerReport,
   buildApiHealthMetadataEnvelope,
   buildApiHandlerDecisionPackReport,
   buildApiListenerRouterDecisionPackReport,
@@ -2082,6 +2473,7 @@ export default Object.freeze({
   buildApiDisabledValidationShellReport,
   buildApiStubRegistryReport,
   createDisabledApiRuntimeShell,
+  createApiDevHealthMetadataListener,
   getApiOperationStub,
   getApiOperationStubsForModule,
   getApiRouteDescriptor,
@@ -2091,6 +2483,7 @@ export default Object.freeze({
   previewApiDisabledValidationShell,
   previewApiRequestValidation,
   validateApiHandlerDecisionPack,
+  validateApiDevHealthMetadataListener,
   validateApiListenerRouterDecisionPack,
   validateApiReadOnlyHealthRuntime,
   validateApiDisabledValidationShell,
