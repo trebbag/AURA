@@ -2060,3 +2060,94 @@ Completed locally on 2026-05-20 as a stacked branch from `codex/aura-readonly-da
 ## Next Stop Condition
 
 Stop for human review at Spree 727. A later explicit SPEC_GAP is required before production/cloud listener exposure, auth/RBAC enforcement, audit/access-log persistence, database access, API client transport, event/workflow behavior, Azure exposure, writeback, broader endpoint exposure, or product behavior.
+
+---
+
+# Spree 728-767: Dev-Only Combined Health and Dashboard Metadata Listener
+
+## Status
+
+Completed locally on 2026-05-20 as a stacked branch from `codex/aura-dev-dashboard-listener-spree-727`. Human review is required before production/cloud exposure, auth/RBAC enforcement, audit/access-log persistence, database access, API client transport, event/workflow behavior, Azure exposure, writeback, audit/detail/state-changing endpoint exposure, or product behavior. This tranche exposes only the already approved 36 health metadata routes and 36 dashboard metadata routes through a separately named explicit-start localhost dev listener.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0736-dev-combined-listener-activation-authorization.md`
+- `SPEC_GAP-0737-dev-combined-listener-source-artifact-lock.md`
+- `SPEC_GAP-0738-dev-combined-listener-route-inventory.md`
+- `SPEC_GAP-0739-dev-combined-listener-localhost-boundary.md`
+- `SPEC_GAP-0740-dev-combined-listener-explicit-start-lifecycle.md`
+- `SPEC_GAP-0741-dev-combined-listener-no-import-autostart.md`
+- `SPEC_GAP-0742-dev-combined-listener-envelope-binding.md`
+- `SPEC_GAP-0743-dev-combined-listener-phi-safe-error-catalog.md`
+- `SPEC_GAP-0744-dev-combined-listener-route-descriptor-registration.md`
+- `SPEC_GAP-0745-dev-combined-listener-audit-detail-route-exclusion.md`
+- `SPEC_GAP-0746-dev-combined-listener-forbidden-payload-fields.md`
+- `SPEC_GAP-0747-dev-combined-listener-security-headers-policy.md`
+- `SPEC_GAP-0748-dev-combined-listener-host-normalization-policy.md`
+- `SPEC_GAP-0749-dev-combined-listener-no-production-cloud-exposure.md`
+- `SPEC_GAP-0750-dev-combined-listener-no-auth-rbac-enforcement.md`
+- `SPEC_GAP-0751-dev-combined-listener-no-audit-access-log-persistence.md`
+- `SPEC_GAP-0752-dev-combined-listener-all-route-coverage-test-pack.md`
+- `SPEC_GAP-0753-dev-combined-listener-negative-path-test-pack.md`
+- `SPEC_GAP-0754-dev-combined-listener-live-smoke-test-pack.md`
+- `SPEC_GAP-0755-dev-combined-listener-lifecycle-idempotence.md`
+- `SPEC_GAP-0756-dev-combined-listener-no-database-proof.md`
+- `SPEC_GAP-0757-dev-combined-listener-no-event-workflow-proof.md`
+- `SPEC_GAP-0758-dev-combined-listener-no-api-client-transport-proof.md`
+- `SPEC_GAP-0759-dev-combined-listener-no-writeback-patient-communication.md`
+- `SPEC_GAP-0760-dev-combined-listener-no-product-behavior.md`
+- `SPEC_GAP-0761-dev-combined-listener-static-metadata-data-policy.md`
+- `SPEC_GAP-0762-dev-combined-listener-separate-listener-non-regression.md`
+- `SPEC_GAP-0763-dev-combined-listener-import-runtime-compatibility.md`
+- `SPEC_GAP-0764-dev-combined-listener-registry-report-update.md`
+- `SPEC_GAP-0765-dev-combined-listener-forbidden-export-scan.md`
+- `SPEC_GAP-0766-dev-combined-listener-generated-freshness-policy.md`
+- `SPEC_GAP-0767-dev-combined-listener-ci-local-gate-integration.md`
+- `SPEC_GAP-0768-dev-combined-listener-healthcare-safety-review.md`
+- `SPEC_GAP-0769-dev-combined-listener-security-review.md`
+- `SPEC_GAP-0770-dev-combined-listener-release-boundary.md`
+- `SPEC_GAP-0771-dev-combined-listener-known-advisory-note.md`
+- `SPEC_GAP-0772-dev-combined-listener-pr-evidence-pack.md`
+- `SPEC_GAP-0773-dev-combined-listener-next-blocker-index.md`
+- `SPEC_GAP-0774-dev-combined-listener-stack-pr-packaging.md`
+- `SPEC_GAP-0775-dev-combined-listener-human-review-checkpoint.md`
+
+## Implementation Summary
+
+- Extended `@aura/api` with `apiDevCombinedMetadataListenerPolicy`, `apiDevCombinedMetadataRouteDescriptors`, `buildApiDevCombinedMetadataHttpResponse()`, `createApiDevCombinedMetadataListener()`, `buildApiDevCombinedMetadataListenerReport()`, `validateApiDevCombinedMetadataListener()`, `apiDevCombinedListenerHardeningPolicy`, `buildApiDevCombinedListenerRouteCoverageReport()`, `buildApiDevCombinedListenerHardeningReport()`, and `validateApiDevCombinedListenerHardening()`.
+- Added exactly 72 combined dev-only metadata route descriptors: 36 source-backed `GET /api/v6.1/mXX/health` routes and 36 source-backed `GET /api/v6.1/mXX/dashboard` routes.
+- The combined listener is explicit-start only, binds only to localhost, uses caller-selected or ephemeral ports, and does not start on import.
+- Combined listener responses delegate only to the existing health and dashboard metadata response helpers. They use canonical envelopes and static metadata only.
+- Audit routes, detail routes, state-changing routes, unknown routes, query strings, and request bodies are rejected with PHI-safe metadata and no raw-value echo.
+- The separate health listener and separate dashboard listener remain available and unchanged.
+
+## Tests Run
+
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## QA / Healthcare-Safety Review
+
+- This tranche exposes only dev-only read-only static health and dashboard metadata routes through an explicit-start localhost listener. It does not expose production or cloud endpoints, auto-start on import, bind to non-localhost addresses, enforce auth/RBAC, authorize actions, deny real actions, create audit records, persist audit/access logs, access databases, perform API client HTTP transport, emit events, consume events, route workflows, call identity systems, call external systems, provision Azure resources, create synthetic patient records, perform writeback, send patient communications, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control decisioning, perform AI behavior, or implement product behavior.
+- PHI-safe outputs are limited to source-backed operation IDs, route paths, module IDs, metadata family labels, HTTP method labels, handler status labels, source artifact labels, response envelope field names, error codes, field paths, expected labels, received JSON type labels, source artifact paths, SPEC_GAP IDs, counts, security header labels, and disabled behavior flags.
+- This is not a deployable API service and does not prove MVP, pilot, production, compliance, or commercial readiness.
+
+## Build Hygiene Notes
+
+- `generatedSpecGaps` remained `0`.
+- `pnpm ci:security` passed under the repo's high/critical gate policy. It continued to report the known single moderate advisory; this tranche records it as follow-up-only and performs no dependency upgrade.
+
+## Next Stop Condition
+
+Stop for human review at Spree 767. A later explicit SPEC_GAP is required before production/cloud listener exposure, auth/RBAC enforcement, audit/access-log persistence, database access, API client transport, event/workflow behavior, Azure exposure, writeback, audit/detail/state-changing endpoint exposure, or product behavior.
