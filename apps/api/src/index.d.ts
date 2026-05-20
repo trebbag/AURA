@@ -113,6 +113,7 @@ export interface ApiStubRegistryReport {
   devCombinedMetadataListener: Readonly<Record<string, unknown>>;
   devCombinedListenerHardening: Readonly<Record<string, unknown>>;
   productionListenerDecisionPack: Readonly<Record<string, unknown>>;
+  productionMetadataListenerSecurityBoundary: Readonly<Record<string, unknown>>;
   runtimeNextDecisionPackets: Readonly<Record<string, unknown>>;
   safety: typeof apiStubSafety;
 }
@@ -247,6 +248,13 @@ export declare const apiProductionListenerActivationPrerequisiteMatrix: readonly
 export declare const apiProductionListenerRouteExposureMatrix: readonly Readonly<Record<string, unknown>>[];
 export declare const apiProductionListenerExposureBlockerRegister: readonly Readonly<Record<string, unknown>>[];
 export declare const recommendedNextApiProductionListenerLane: Readonly<Record<string, unknown>>;
+export declare const apiProductionMetadataListenerSecurityBoundarySafety: Readonly<Record<string, boolean>>;
+export declare const apiProductionMetadataListenerSecurityBoundaryPolicy: Readonly<Record<string, unknown>>;
+export declare const apiProductionMetadataListenerHostIngressBoundaryMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare const apiProductionMetadataListenerAuthAuditBoundaryMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare const apiProductionMetadataListenerOperationalControlMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare const apiProductionMetadataListenerRollbackDisablementMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare const apiProductionMetadataListenerSecurityAcceptanceMatrix: readonly Readonly<Record<string, unknown>>[];
 export declare const apiRuntimeNextDecisionPacketSafety: Readonly<Record<string, boolean>>;
 export declare const apiNonHealthReadOnlyMetadataSequencingDecision: Readonly<Record<string, unknown>>;
 export declare const apiNonHealthReadOnlyMetadataCandidateMatrix: readonly Readonly<Record<string, unknown>>[];
@@ -324,6 +332,10 @@ export declare function buildApiProductionListenerDecisionPackReport(): Readonly
 export declare function validateApiProductionListenerDecisionPack(
   input?: Readonly<Record<string, unknown>>
 ): Readonly<Record<string, unknown>>;
+export declare function buildApiProductionMetadataListenerSecurityBoundaryReport(): Readonly<Record<string, unknown>>;
+export declare function validateApiProductionMetadataListenerSecurityBoundary(
+  input?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
 export declare function buildApiRuntimeNextDecisionPacketsReport(): Readonly<Record<string, unknown>>;
 export declare function validateApiRuntimeNextDecisionPackets(
   input?: Readonly<Record<string, unknown>>
@@ -384,6 +396,13 @@ declare const defaultExport: Readonly<{
   apiProductionListenerExposureDecisionPack: typeof apiProductionListenerExposureDecisionPack;
   apiProductionListenerExposureDecisionSafety: typeof apiProductionListenerExposureDecisionSafety;
   apiProductionListenerRouteExposureMatrix: typeof apiProductionListenerRouteExposureMatrix;
+  apiProductionMetadataListenerAuthAuditBoundaryMatrix: typeof apiProductionMetadataListenerAuthAuditBoundaryMatrix;
+  apiProductionMetadataListenerHostIngressBoundaryMatrix: typeof apiProductionMetadataListenerHostIngressBoundaryMatrix;
+  apiProductionMetadataListenerOperationalControlMatrix: typeof apiProductionMetadataListenerOperationalControlMatrix;
+  apiProductionMetadataListenerRollbackDisablementMatrix: typeof apiProductionMetadataListenerRollbackDisablementMatrix;
+  apiProductionMetadataListenerSecurityAcceptanceMatrix: typeof apiProductionMetadataListenerSecurityAcceptanceMatrix;
+  apiProductionMetadataListenerSecurityBoundaryPolicy: typeof apiProductionMetadataListenerSecurityBoundaryPolicy;
+  apiProductionMetadataListenerSecurityBoundarySafety: typeof apiProductionMetadataListenerSecurityBoundarySafety;
   apiRuntimeNextDecisionPacketSafety: typeof apiRuntimeNextDecisionPacketSafety;
   apiNonHealthReadOnlyMetadataSequencingDecision: typeof apiNonHealthReadOnlyMetadataSequencingDecision;
   apiNonHealthReadOnlyMetadataCandidateMatrix: typeof apiNonHealthReadOnlyMetadataCandidateMatrix;
@@ -419,6 +438,7 @@ declare const defaultExport: Readonly<{
   recommendedNextApiProductionListenerLane: typeof recommendedNextApiProductionListenerLane;
   recommendedFirstLiveApiExposureLane: typeof recommendedFirstLiveApiExposureLane;
   recommendedFirstEndpointFamily: typeof recommendedFirstEndpointFamily;
+  buildApiProductionMetadataListenerSecurityBoundaryReport: typeof buildApiProductionMetadataListenerSecurityBoundaryReport;
   buildApiProductionListenerDecisionPackReport: typeof buildApiProductionListenerDecisionPackReport;
   buildApiDevDashboardListenerHardeningReport: typeof buildApiDevDashboardListenerHardeningReport;
   buildApiDevDashboardListenerRouteCoverageReport: typeof buildApiDevDashboardListenerRouteCoverageReport;
@@ -461,6 +481,7 @@ declare const defaultExport: Readonly<{
   validateApiDevCombinedListenerHardening: typeof validateApiDevCombinedListenerHardening;
   validateApiDevCombinedMetadataListener: typeof validateApiDevCombinedMetadataListener;
   validateApiProductionListenerDecisionPack: typeof validateApiProductionListenerDecisionPack;
+  validateApiProductionMetadataListenerSecurityBoundary: typeof validateApiProductionMetadataListenerSecurityBoundary;
   validateApiDevHealthListenerHardening: typeof validateApiDevHealthListenerHardening;
   validateApiRuntimeNextDecisionPackets: typeof validateApiRuntimeNextDecisionPackets;
   validateApiDevHealthMetadataListener: typeof validateApiDevHealthMetadataListener;

@@ -4460,6 +4460,426 @@ export function validateApiProductionListenerDecisionPack(input = {}) {
   });
 }
 
+const apiProductionMetadataListenerSecurityBoundarySourceArtifacts = Object.freeze([
+  'AGENTS.md',
+  'docs/generated/build-ledger.md',
+  'docs/generated/spec-index.md',
+  'docs/generated/SPEC_GAPS.md',
+  'docs/spec-gaps/SPEC_GAP-0815-production-listener-human-review-checkpoint.md',
+  'docs/specs/v6_1/AURA_ClinicOS_OpenAPI_Expanded_v6_1.yaml',
+  'docs/specs/v6_1/AURA_ClinicOS_RBAC_Matrix_v6_1.csv',
+  'packages/contracts/src/index.mjs',
+  'apps/api/src/index.mjs',
+  'apps/api/src/api-stubs-smoke.mjs'
+]);
+
+export const apiProductionMetadataListenerSecurityBoundarySafety = Object.freeze({
+  syntheticDataOnly: true,
+  metadataOnlySecurityBoundary: true,
+  productBehaviorImplemented: false,
+  productionListenerImplemented: false,
+  productionExposureAuthorized: false,
+  cloudExposureAuthorized: false,
+  startsServerOnImport: false,
+  bindsNonLocalhostAddress: false,
+  registersProductionRouter: false,
+  exposesProductionEndpoints: false,
+  terminatesTls: false,
+  readsSecretsOrCertificates: false,
+  validatesLiveTokens: false,
+  enforcesAuthorization: false,
+  enforcesRbac: false,
+  createsAuditRecords: false,
+  persistsAuditRecords: false,
+  persistsAccessLogs: false,
+  evaluatesRateLimits: false,
+  emitsTelemetry: false,
+  logsRuntimeRequests: false,
+  performsDatabaseAccess: false,
+  performsHttpRequests: false,
+  emitsEvents: false,
+  consumesEvents: false,
+  implementsWorkflowRouting: false,
+  provisionsAzureResources: false,
+  performsWriteback: false,
+  sendsPatientCommunications: false,
+  performsClinicalDecisioning: false,
+  performsBillingCodingOrClaimActions: false,
+  performsInfectionControlDecisioning: false,
+  performsAiBehavior: false
+});
+
+export const apiProductionMetadataListenerSecurityBoundaryPolicy = Object.freeze({
+  specGapRange: Object.freeze(['SPEC_GAP-0816', 'SPEC_GAP-0855']),
+  status: 'resolved',
+  selectedOption: 'option-1',
+  implementation: 'metadata_only_production_metadata_listener_security_boundary',
+  sourceArtifacts: apiProductionMetadataListenerSecurityBoundarySourceArtifacts,
+  predecessorSpecGapRange: apiProductionListenerExposureDecisionPack.specGapRange,
+  currentDecisionPackStatus: apiProductionListenerExposureDecisionPack.status,
+  futureLaneId: recommendedNextApiProductionListenerLane.laneId,
+  boundaryStatus: 'security_boundary_defined_for_future_review_only',
+  implementationAuthorized: false,
+  productionExposureAuthorized: false,
+  cloudExposureAuthorized: false,
+  candidateRouteCount: apiProductionListenerRouteExposureMatrix.length,
+  productionExposedRouteCount: 0,
+  requiredFutureActivationSpecGap: true,
+  allowedEvidenceLabels: Object.freeze([
+    'operation ID',
+    'module ID',
+    'route path',
+    'HTTP method label',
+    'environment label',
+    'host boundary label',
+    'ingress boundary label',
+    'auth posture label',
+    'audit posture label',
+    'rate-limit posture label',
+    'observability posture label',
+    'rollback posture label',
+    'SPEC_GAP ID',
+    'disabled behavior flag'
+  ]),
+  forbiddenSensitiveValues: apiHandlerDecisionPackForbiddenValues,
+  ...apiProductionMetadataListenerSecurityBoundarySafety
+});
+
+export const apiProductionMetadataListenerHostIngressBoundaryMatrix = Object.freeze([
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0818',
+    boundaryId: 'HOST_BINDING',
+    selectedBoundary: 'no_non_localhost_binding_until_activation',
+    futureRequiredDecision: 'Choose production bind address policy and fail-closed startup behavior.',
+    currentlyAuthorized: false,
+    bindsNonLocalhostAddress: false,
+    exposesProductionEndpoints: false
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0819',
+    boundaryId: 'INGRESS_GATEWAY',
+    selectedBoundary: 'ingress_metadata_only',
+    futureRequiredDecision: 'Choose ingress gateway, reverse proxy, trusted host, and forwarded-header policy.',
+    currentlyAuthorized: false,
+    provisionsAzureResources: false,
+    callsExternalSystems: false
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0820',
+    boundaryId: 'TLS_CERTIFICATE',
+    selectedBoundary: 'tls_termination_not_implemented',
+    futureRequiredDecision: 'Choose TLS termination ownership and certificate/secret handling policy.',
+    currentlyAuthorized: false,
+    terminatesTls: false,
+    readsSecretsOrCertificates: false
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0821',
+    boundaryId: 'ENVIRONMENT_CONFIGURATION',
+    selectedBoundary: 'environment_labels_only',
+    futureRequiredDecision: 'Choose environment configuration source and drift/fallback behavior.',
+    currentlyAuthorized: false,
+    startsServerOnImport: false,
+    exposesProductionEndpoints: false
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0822',
+    boundaryId: 'SECURITY_HEADERS',
+    selectedBoundary: 'static_header_requirements_only',
+    requiredHeaders: Object.freeze(['content-type', 'cache-control', 'x-content-type-options', 'strict-transport-security']),
+    currentlyAuthorized: false,
+    exposesProductionEndpoints: false
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0823',
+    boundaryId: 'CORS_ORIGIN_POLICY',
+    selectedBoundary: 'cors_origin_allowlist_not_implemented',
+    futureRequiredDecision: 'Choose source-backed origin allowlist and preflight behavior.',
+    currentlyAuthorized: false,
+    validatesLiveRequests: false
+  })
+]);
+
+export const apiProductionMetadataListenerAuthAuditBoundaryMatrix = Object.freeze([
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0824',
+    boundaryId: 'AUTH_POSTURE',
+    selectedBoundary: 'auth_required_decision_pending',
+    futureRequiredDecision: 'Approve token validation or a narrower unauthenticated metadata-health exception.',
+    currentlyAuthorized: false,
+    validatesLiveTokens: false,
+    enforcesAuthorization: false
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0825',
+    boundaryId: 'RBAC_POSTURE',
+    selectedBoundary: 'rbac_enforcement_not_implemented',
+    futureRequiredDecision: 'Approve generated permission binding and deny behavior before live enforcement.',
+    currentlyAuthorized: false,
+    enforcesRbac: false,
+    deniesRealActions: false
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0826',
+    boundaryId: 'AUDIT_ACCESS_LOG_POSTURE',
+    selectedBoundary: 'audit_access_log_persistence_not_implemented',
+    futureRequiredDecision: 'Approve PHI-safe access-log evidence, storage, retention, and failure modes.',
+    currentlyAuthorized: false,
+    createsAuditRecords: false,
+    persistsAuditRecords: false,
+    persistsAccessLogs: false
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0827',
+    boundaryId: 'TENANT_CONTEXT_POSTURE',
+    selectedBoundary: 'tenant_labels_only',
+    futureRequiredDecision: 'Approve tenant context source and isolation behavior before production exposure.',
+    currentlyAuthorized: false,
+    performsDatabaseAccess: false,
+    enforcesAuthorization: false
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0828',
+    boundaryId: 'SENSITIVE_ERROR_REDACTION',
+    selectedBoundary: 'phi_safe_error_labels_only',
+    futureRequiredDecision: 'Approve runtime error redaction tests before production listener activation.',
+    currentlyAuthorized: false,
+    logsRuntimeRequests: false
+  })
+]);
+
+export const apiProductionMetadataListenerOperationalControlMatrix = Object.freeze([
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0829',
+    controlId: 'RATE_LIMIT_POLICY',
+    selectedBoundary: 'rate_limit_policy_metadata_only',
+    futureRequiredDecision: 'Approve rate-limit counters, storage, and failure behavior.',
+    currentlyImplemented: false,
+    evaluatesRateLimits: false,
+    performsDatabaseAccess: false
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0830',
+    controlId: 'REQUEST_SIZE_TIMEOUT_POLICY',
+    selectedBoundary: 'size_timeout_labels_only',
+    futureRequiredDecision: 'Approve request size and timeout behavior before live parsing.',
+    currentlyImplemented: false,
+    validatesLiveRequests: false,
+    parsesRuntimePayloadBodies: false
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0831',
+    controlId: 'OBSERVABILITY_POLICY',
+    selectedBoundary: 'observability_labels_only',
+    futureRequiredDecision: 'Approve metrics/logging/tracing labels and sensitive logging exclusions.',
+    currentlyImplemented: false,
+    emitsTelemetry: false,
+    logsRuntimeRequests: false
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0832',
+    controlId: 'HEALTH_DEPENDENCY_PROBE_POLICY',
+    selectedBoundary: 'static_dependency_labels_only',
+    futureRequiredDecision: 'Approve whether production metadata endpoints may report live dependency health.',
+    currentlyImplemented: false,
+    performsHttpRequests: false,
+    performsDatabaseAccess: false
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0833',
+    controlId: 'ABUSE_AND_LOCKOUT_POLICY',
+    selectedBoundary: 'abuse_policy_metadata_only',
+    futureRequiredDecision: 'Approve abuse detection and lockout behavior without unsafe care denial.',
+    currentlyImplemented: false,
+    deniesRealActions: false
+  })
+]);
+
+export const apiProductionMetadataListenerRollbackDisablementMatrix = Object.freeze([
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0834',
+    controlId: 'FEATURE_FLAG_DISABLEMENT',
+    selectedBoundary: 'feature_flag_metadata_only',
+    futureRequiredDecision: 'Approve disablement flag source and default-off behavior.',
+    currentlyImplemented: false,
+    productBehaviorImplemented: false
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0835',
+    controlId: 'ROLLBACK_COMMAND_PACK',
+    selectedBoundary: 'rollback_command_labels_only',
+    futureRequiredDecision: 'Approve rollback commands and environment-specific stop procedures.',
+    currentlyImplemented: false,
+    startsServerOnImport: false,
+    productBehaviorImplemented: false
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0836',
+    controlId: 'INCIDENT_RESPONSE_HANDOFF',
+    selectedBoundary: 'incident_handoff_metadata_only',
+    futureRequiredDecision: 'Approve incident handoff labels before production exposure.',
+    currentlyImplemented: false,
+    emitsEvents: false,
+    implementsWorkflowRouting: false,
+    productBehaviorImplemented: false
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0837',
+    controlId: 'PRODUCTION_READINESS_CLAIM_BOUNDARY',
+    selectedBoundary: 'no_readiness_overclaim',
+    futureRequiredDecision: 'Keep release notes clear that security-boundary metadata is not production readiness.',
+    currentlyImplemented: false,
+    productBehaviorImplemented: false
+  })
+]);
+
+export const apiProductionMetadataListenerSecurityAcceptanceMatrix = Object.freeze([
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0838',
+    acceptanceId: 'ZERO_PRODUCTION_EXPOSURE',
+    expectedStatus: 'passing_current_metadata',
+    expectedValue: 0,
+    actualValue: apiProductionListenerExposureDecisionPack.productionExposedRouteCount
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0839',
+    acceptanceId: 'ZERO_CLOUD_EXPOSURE',
+    expectedStatus: 'passing_current_metadata',
+    expectedValue: 0,
+    actualValue: apiProductionListenerExposureDecisionPack.cloudExposedRouteCount
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0840',
+    acceptanceId: 'CANDIDATE_ROUTE_COUNT_LOCK',
+    expectedStatus: 'passing_current_metadata',
+    expectedValue: 72,
+    actualValue: apiProductionListenerRouteExposureMatrix.length
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0841',
+    acceptanceId: 'NO_RUNTIME_SECURITY_CONTROLS',
+    expectedStatus: 'passing_current_metadata',
+    expectedValue: false,
+    actualValue: apiProductionMetadataListenerSecurityBoundarySafety.enforcesAuthorization
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0842',
+    acceptanceId: 'NO_AUDIT_ACCESS_LOG_PERSISTENCE',
+    expectedStatus: 'passing_current_metadata',
+    expectedValue: false,
+    actualValue: apiProductionMetadataListenerSecurityBoundarySafety.persistsAccessLogs
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0843',
+    acceptanceId: 'NO_AZURE_PROVISIONING',
+    expectedStatus: 'passing_current_metadata',
+    expectedValue: false,
+    actualValue: apiProductionMetadataListenerSecurityBoundarySafety.provisionsAzureResources
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0844',
+    acceptanceId: 'NO_PRODUCT_BEHAVIOR',
+    expectedStatus: 'passing_current_metadata',
+    expectedValue: false,
+    actualValue: apiProductionMetadataListenerSecurityBoundarySafety.productBehaviorImplemented
+  })
+]);
+
+export function buildApiProductionMetadataListenerSecurityBoundaryReport() {
+  return Object.freeze({
+    sourceHealth: Object.freeze({
+      generatedSpecGaps: contracts.sourceHealth.generatedSpecGaps,
+      productBehaviorImplemented: contracts.safety.productBehaviorImplemented
+    }),
+    policy: apiProductionMetadataListenerSecurityBoundaryPolicy,
+    hostIngressBoundaryMatrix: apiProductionMetadataListenerHostIngressBoundaryMatrix,
+    authAuditBoundaryMatrix: apiProductionMetadataListenerAuthAuditBoundaryMatrix,
+    operationalControlMatrix: apiProductionMetadataListenerOperationalControlMatrix,
+    rollbackDisablementMatrix: apiProductionMetadataListenerRollbackDisablementMatrix,
+    securityAcceptanceMatrix: apiProductionMetadataListenerSecurityAcceptanceMatrix,
+    predecessorDecisionPack: Object.freeze({
+      status: apiProductionListenerExposureDecisionPack.status,
+      implementationAuthorized: apiProductionListenerExposureDecisionPack.implementationAuthorized,
+      productionExposedRouteCount: apiProductionListenerExposureDecisionPack.productionExposedRouteCount,
+      cloudExposedRouteCount: apiProductionListenerExposureDecisionPack.cloudExposedRouteCount,
+      candidateRouteCount: apiProductionListenerRouteExposureMatrix.length
+    }),
+    futureActivationBlockers: apiProductionListenerExposureBlockerRegister,
+    recommendation: Object.freeze({
+      currentRecommendation: recommendedNextApiProductionListenerLane.laneId,
+      nextRequiredDecision: 'future_explicit_activation_spec_gap',
+      implementationAuthorized: false,
+      productionExposureAuthorized: false
+    }),
+    safety: apiProductionMetadataListenerSecurityBoundarySafety
+  });
+}
+
+export function validateApiProductionMetadataListenerSecurityBoundary(input = {}) {
+  const report = buildApiProductionMetadataListenerSecurityBoundaryReport();
+  const operation = safeKnownOperation(input.operationId);
+  const routeCandidate = operation
+    ? apiProductionListenerRouteExposureMatrix.find((route) => route.operationId === operation.operationId)
+    : undefined;
+  const errors = [];
+
+  if (report.sourceHealth.generatedSpecGaps !== 0) errors.push('generated spec gaps must remain zero');
+  if (report.sourceHealth.productBehaviorImplemented !== false) errors.push('product behavior must remain disabled');
+  if (report.policy.status !== 'resolved') errors.push('production metadata listener security boundary must be resolved');
+  if (report.policy.selectedOption !== 'option-1') errors.push('production metadata listener security boundary must select option 1');
+  if (report.policy.implementationAuthorized !== false) errors.push('security boundary must not authorize implementation');
+  if (report.policy.productionExposureAuthorized !== false) errors.push('production exposure must remain unauthorized');
+  if (report.policy.cloudExposureAuthorized !== false) errors.push('cloud exposure must remain unauthorized');
+  if (report.policy.candidateRouteCount !== 72) errors.push('security boundary candidate route count must be 72');
+  if (report.policy.productionExposedRouteCount !== 0) errors.push('security boundary production route count must be zero');
+  if (report.predecessorDecisionPack.implementationAuthorized !== false) {
+    errors.push('predecessor decision pack must remain non-executable');
+  }
+  if (report.predecessorDecisionPack.productionExposedRouteCount !== 0) errors.push('predecessor production exposure must remain zero');
+  if (report.predecessorDecisionPack.cloudExposedRouteCount !== 0) errors.push('predecessor cloud exposure must remain zero');
+  if (report.hostIngressBoundaryMatrix.some((boundary) => boundary.currentlyAuthorized !== false)) {
+    errors.push('host/ingress boundaries must remain unauthorized');
+  }
+  if (report.authAuditBoundaryMatrix.some((boundary) => boundary.currentlyAuthorized !== false)) {
+    errors.push('auth/audit boundaries must remain unauthorized');
+  }
+  if (report.operationalControlMatrix.some((control) => control.currentlyImplemented !== false)) {
+    errors.push('operational controls must remain metadata-only');
+  }
+  if (report.rollbackDisablementMatrix.some((control) => control.productBehaviorImplemented !== false)) {
+    errors.push('rollback/disablement controls must not implement product behavior');
+  }
+  if (report.securityAcceptanceMatrix.some((acceptance) => acceptance.actualValue !== acceptance.expectedValue)) {
+    errors.push('security acceptance evidence must match expected metadata values');
+  }
+  if (report.futureActivationBlockers.some((blocker) => blocker.currentlyAllowed !== false)) {
+    errors.push('future activation blockers must remain blocked');
+  }
+  if (report.recommendation.implementationAuthorized !== false) errors.push('recommendation must remain non-executable');
+
+  for (const [key, value] of Object.entries(apiProductionMetadataListenerSecurityBoundarySafety)) {
+    if (key === 'syntheticDataOnly' || key === 'metadataOnlySecurityBoundary') {
+      if (value !== true) errors.push(`${key} must remain true`);
+    } else if (value !== false) {
+      errors.push(`${key} must remain false`);
+    }
+  }
+
+  const inputPreview = Object.freeze({
+    operationId: routeCandidate?.operationId ?? (typeof input.operationId === 'string' ? 'unknown_operation' : 'missing_operation_id'),
+    moduleId: routeCandidate?.moduleId ?? 'unknown_module',
+    securityBoundaryStatus: routeCandidate ? 'candidate_requires_future_activation_spec_gap' : 'not_a_metadata_listener_candidate',
+    rawInputEchoed: false
+  });
+
+  return Object.freeze({
+    ok: errors.length === 0,
+    errors: Object.freeze(errors),
+    inputPreview,
+    report
+  });
+}
+
 const apiRuntimeNextDecisionPacketSourceArtifacts = Object.freeze([
   'AGENTS.md',
   'docs/generated/build-ledger.md',
@@ -4768,7 +5188,9 @@ export function buildApiRuntimeNextDecisionPacketsReport() {
       combinedMetadataRoutesExposedWhenExplicitlyStarted: apiDevCombinedMetadataRouteDescriptors.length,
       productionExposureAuthorized: apiDevHealthListenerHardeningPolicy.productionExposureAuthorized,
       productionListenerDecisionPackStatus: apiProductionListenerExposureDecisionPack.status,
-      productionListenerImplementationAuthorized: apiProductionListenerExposureDecisionPack.implementationAuthorized
+      productionListenerImplementationAuthorized: apiProductionListenerExposureDecisionPack.implementationAuthorized,
+      productionSecurityBoundaryStatus: apiProductionMetadataListenerSecurityBoundaryPolicy.status,
+      productionSecurityBoundaryImplementationAuthorized: apiProductionMetadataListenerSecurityBoundaryPolicy.implementationAuthorized
     }),
     safety: apiRuntimeNextDecisionPacketSafety
   });
@@ -4802,6 +5224,12 @@ export function validateApiRuntimeNextDecisionPackets(input = {}) {
   }
   if (report.currentHealthRuntime.productionListenerImplementationAuthorized !== false) {
     errors.push('production listener implementation must remain unauthorized');
+  }
+  if (report.currentHealthRuntime.productionSecurityBoundaryStatus !== 'resolved') {
+    errors.push('production security boundary status must be resolved');
+  }
+  if (report.currentHealthRuntime.productionSecurityBoundaryImplementationAuthorized !== false) {
+    errors.push('production security boundary implementation must remain unauthorized');
   }
   if (report.nonHealthReadOnlyCandidateCount <= 0) errors.push('non-health read-only candidate count must be source-backed');
   if (report.nonHealthReadOnlySequencing.implementationAuthorized !== false) {
@@ -4918,6 +5346,7 @@ export function buildApiStubRegistryReport() {
     devCombinedMetadataListener: buildApiDevCombinedMetadataListenerReport(),
     devCombinedListenerHardening: buildApiDevCombinedListenerHardeningReport(),
     productionListenerDecisionPack: buildApiProductionListenerDecisionPackReport(),
+    productionMetadataListenerSecurityBoundary: buildApiProductionMetadataListenerSecurityBoundaryReport(),
     runtimeNextDecisionPackets: buildApiRuntimeNextDecisionPacketsReport(),
     safety: apiStubSafety
   });
@@ -5067,6 +5496,19 @@ export function validateApiStubRegistry() {
       report.productionListenerDecisionPack.recommendedNextLane.implementationAuthorized === false &&
       report.productionListenerDecisionPack.safety.productionListenerImplemented === false &&
       report.productionListenerDecisionPack.safety.productBehaviorImplemented === false &&
+      report.productionMetadataListenerSecurityBoundary.policy.status === 'resolved' &&
+      report.productionMetadataListenerSecurityBoundary.policy.implementationAuthorized === false &&
+      report.productionMetadataListenerSecurityBoundary.policy.productionExposureAuthorized === false &&
+      report.productionMetadataListenerSecurityBoundary.policy.candidateRouteCount === 72 &&
+      report.productionMetadataListenerSecurityBoundary.predecessorDecisionPack.productionExposedRouteCount === 0 &&
+      report.productionMetadataListenerSecurityBoundary.hostIngressBoundaryMatrix.every((boundary) => boundary.currentlyAuthorized === false) &&
+      report.productionMetadataListenerSecurityBoundary.authAuditBoundaryMatrix.every((boundary) => boundary.currentlyAuthorized === false) &&
+      report.productionMetadataListenerSecurityBoundary.operationalControlMatrix.every((control) => control.currentlyImplemented === false) &&
+      report.productionMetadataListenerSecurityBoundary.securityAcceptanceMatrix.every(
+        (acceptance) => acceptance.actualValue === acceptance.expectedValue
+      ) &&
+      report.productionMetadataListenerSecurityBoundary.safety.productionListenerImplemented === false &&
+      report.productionMetadataListenerSecurityBoundary.safety.productBehaviorImplemented === false &&
       report.runtimeNextDecisionPackets.nonHealthReadOnlySequencing.status === 'resolved' &&
       report.runtimeNextDecisionPackets.nonHealthReadOnlySequencing.implementationAuthorized === false &&
       report.runtimeNextDecisionPackets.nonHealthReadOnlyCandidateCount > 0 &&
@@ -5076,6 +5518,7 @@ export function validateApiStubRegistry() {
       report.runtimeNextDecisionPackets.currentHealthRuntime.dashboardRoutesExposedWhenExplicitlyStarted === 36 &&
       report.runtimeNextDecisionPackets.currentHealthRuntime.combinedMetadataRoutesExposedWhenExplicitlyStarted === 72 &&
       report.runtimeNextDecisionPackets.currentHealthRuntime.productionListenerImplementationAuthorized === false &&
+      report.runtimeNextDecisionPackets.currentHealthRuntime.productionSecurityBoundaryImplementationAuthorized === false &&
       report.runtimeNextDecisionPackets.authRbacPrerequisites.enforcementAuthorized === false &&
       report.runtimeNextDecisionPackets.auditAccessLogPrerequisites.auditPersistenceAuthorized === false &&
       report.runtimeNextDecisionPackets.safety.metadataOnlyDecisionPackets === true &&
@@ -5137,6 +5580,13 @@ export default Object.freeze({
   apiProductionListenerExposureDecisionPack,
   apiProductionListenerExposureDecisionSafety,
   apiProductionListenerRouteExposureMatrix,
+  apiProductionMetadataListenerAuthAuditBoundaryMatrix,
+  apiProductionMetadataListenerHostIngressBoundaryMatrix,
+  apiProductionMetadataListenerOperationalControlMatrix,
+  apiProductionMetadataListenerRollbackDisablementMatrix,
+  apiProductionMetadataListenerSecurityAcceptanceMatrix,
+  apiProductionMetadataListenerSecurityBoundaryPolicy,
+  apiProductionMetadataListenerSecurityBoundarySafety,
   apiRuntimeNextDecisionPacketSafety,
   apiNonHealthReadOnlyMetadataSequencingDecision,
   apiNonHealthReadOnlyMetadataCandidateMatrix,
@@ -5172,6 +5622,7 @@ export default Object.freeze({
   recommendedNextApiProductionListenerLane,
   recommendedFirstLiveApiExposureLane,
   recommendedFirstEndpointFamily,
+  buildApiProductionMetadataListenerSecurityBoundaryReport,
   buildApiProductionListenerDecisionPackReport,
   buildApiDevDashboardListenerHardeningReport,
   buildApiDevDashboardListenerRouteCoverageReport,
@@ -5214,6 +5665,7 @@ export default Object.freeze({
   validateApiDevCombinedListenerHardening,
   validateApiDevCombinedMetadataListener,
   validateApiProductionListenerDecisionPack,
+  validateApiProductionMetadataListenerSecurityBoundary,
   validateApiDevHealthListenerHardening,
   validateApiRuntimeNextDecisionPackets,
   validateApiDevHealthMetadataListener,
