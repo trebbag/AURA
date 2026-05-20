@@ -1597,6 +1597,482 @@ export function validateApiReadOnlyHealthRuntime() {
   });
 }
 
+const apiReadOnlyDashboardRuntimeSourceArtifacts = Object.freeze([
+  'AGENTS.md',
+  'docs/generated/build-ledger.md',
+  'docs/generated/spec-index.md',
+  'docs/generated/SPEC_GAPS.md',
+  'docs/spec-gaps/SPEC_GAP-0625-non-health-readonly-human-review-checkpoint.md',
+  'docs/specs/v6_1/AURA_ClinicOS_OpenAPI_Expanded_v6_1.yaml',
+  'packages/contracts/src/index.mjs',
+  'apps/api/src/index.mjs'
+]);
+
+export const apiReadOnlyDashboardMetadataRuntimeSafety = Object.freeze({
+  syntheticDataOnly: true,
+  readOnlyDashboardHandlersImplemented: true,
+  productBehaviorImplemented: false,
+  startsServer: false,
+  listensOnPort: false,
+  registersRouter: false,
+  registersEndpointHandlers: false,
+  registersDashboardRoutes: false,
+  registersNonHealthNonDashboardHandlers: false,
+  exposesDashboardEndpoints: false,
+  validatesLiveRequests: false,
+  parsesRuntimePayloads: false,
+  serializesRuntimeResponses: false,
+  performsHttpRequests: false,
+  enforcesAuthorization: false,
+  enforcesRbac: false,
+  authorizesActions: false,
+  deniesRealActions: false,
+  createsAuditRecords: false,
+  persistsAuditRecords: false,
+  performsIdempotencyDeduplication: false,
+  performsDatabaseAccess: false,
+  emitsEvents: false,
+  consumesEvents: false,
+  replaysEvents: false,
+  createsDeadLetters: false,
+  implementsWorkflowRouting: false,
+  callsIdentitySystems: false,
+  callsExternalSystems: false,
+  provisionsAzureResources: false,
+  createsSyntheticPatientRecords: false,
+  performsWriteback: false,
+  sendsPatientCommunications: false,
+  performsClinicalDecisioning: false,
+  performsBillingCodingOrClaimActions: false,
+  performsInfectionControlDecisioning: false,
+  performsAiBehavior: false
+});
+
+function isReadOnlyDashboardOperation(operation) {
+  return operation?.method === 'GET' && typeof operation.path === 'string' && operation.path.endsWith('/dashboard');
+}
+
+const dashboardMetadataCandidates = Object.freeze(apiOperationStubs.filter(isReadOnlyDashboardOperation));
+
+export const apiReadOnlyDashboardMetadataRuntimePolicy = Object.freeze({
+  specGapRange: Object.freeze(['SPEC_GAP-0656', 'SPEC_GAP-0695']),
+  status: 'resolved',
+  selectedOption: 'option-1',
+  implementation: 'import_only_read_only_dashboard_metadata_handlers',
+  sourceArtifacts: apiReadOnlyDashboardRuntimeSourceArtifacts,
+  endpointFamily: 'READ_ONLY_DASHBOARD_METADATA_ENDPOINTS',
+  dashboardOperationCount: dashboardMetadataCandidates.length,
+  healthOperationCount: apiReadOnlyHealthEndpointDescriptors.length,
+  remainingDisabledOperationCount: apiOperationStubs.length - apiReadOnlyHealthEndpointDescriptors.length - dashboardMetadataCandidates.length,
+  devListenerDashboardRouteCount: 0,
+  responseEnvelopeFields: apiResponseEnvelopeContract.fields,
+  allowedRequestMetadataLabels: Object.freeze(['operationId', 'method', 'path', 'requestId', 'tenantId', 'correlationId']),
+  allowedDataLabels: Object.freeze([
+    'module ID',
+    'operation ID',
+    'route path',
+    'HTTP method label',
+    'handler status',
+    'dashboard metadata policy label',
+    'source artifact label',
+    'disabled behavior flag'
+  ]),
+  forbiddenRequestFields: Object.freeze(['body', 'headers', 'query', 'params', 'cookies']),
+  forbiddenSensitiveValues: apiHandlerDecisionPackForbiddenValues,
+  runtimeBoundary:
+    'import-only read-only dashboard metadata handlers; no listener exposure, router registration, live request validation, auth enforcement, audit persistence, database access, events, workflow, API client transport, writeback, or product behavior',
+  ...apiReadOnlyDashboardMetadataRuntimeSafety
+});
+
+function freezeReadOnlyDashboardEndpointDescriptor(operation) {
+  return Object.freeze({
+    specGapId: 'SPEC_GAP-0664',
+    operationId: operation.operationId,
+    method: operation.method,
+    path: operation.path,
+    moduleId: operation.moduleId,
+    handlerStatus: 'import_only_read_only_dashboard_metadata_handler',
+    dashboardMetadataPolicy: 'static_service_metadata_only',
+    sourceArtifactLabels: Object.freeze([
+      'openapi_operation_metadata',
+      'generated_contract_metadata',
+      'no_live_dashboard_metrics',
+      'no_patient_state',
+      'no_clinical_state',
+      'no_billing_state',
+      'no_operational_state'
+    ]),
+    disabledBehaviorFlags: Object.freeze({
+      startsServer: false,
+      listensOnPort: false,
+      registersRouter: false,
+      registersEndpointHandlers: false,
+      registersDashboardRoutes: false,
+      exposesDashboardEndpoints: false,
+      validatesLiveRequests: false,
+      enforcesAuthorization: false,
+      enforcesRbac: false,
+      createsAuditRecords: false,
+      persistsAuditRecords: false,
+      performsDatabaseAccess: false,
+      emitsEvents: false,
+      implementsWorkflowRouting: false,
+      performsHttpRequests: false,
+      performsWriteback: false,
+      productBehaviorImplemented: false
+    }),
+    handlerImplemented: true,
+    registeredInRouter: false,
+    exposedByDevListener: false,
+    productBehaviorImplemented: false
+  });
+}
+
+export const apiReadOnlyDashboardEndpointDescriptors = Object.freeze(
+  dashboardMetadataCandidates.map(freezeReadOnlyDashboardEndpointDescriptor)
+);
+
+export const apiReadOnlyDashboardEndpointDescriptorsByOperationId = Object.freeze(
+  Object.fromEntries(apiReadOnlyDashboardEndpointDescriptors.map((descriptor) => [descriptor.operationId, descriptor]))
+);
+
+function dashboardRuntimeError(code, fieldPath, expected, receivedValue, guidance = 'use read-only dashboard metadata only') {
+  return Object.freeze({
+    code,
+    fieldPath,
+    expected,
+    receivedJsonType: jsonTypeLabel(receivedValue),
+    guidance
+  });
+}
+
+function dashboardRejectedOperationError(operation, receivedValue) {
+  if (!operation) {
+    return dashboardRuntimeError('UNKNOWN_OPERATION_ID', '$.operationId', 'source-backed dashboard operation ID', receivedValue);
+  }
+
+  if (isReadOnlyHealthOperation(operation)) {
+    return dashboardRuntimeError(
+      'HEALTH_OPERATION_NOT_ACTIVE_FOR_DASHBOARD_METADATA',
+      '$.operationId',
+      'GET operation whose route path ends with /dashboard',
+      receivedValue,
+      'health operations remain handled only by the health metadata runtime'
+    );
+  }
+
+  if (operation.path.endsWith('/audit')) {
+    return dashboardRuntimeError(
+      'AUDIT_OPERATION_NOT_ACTIVE_FOR_DASHBOARD_METADATA',
+      '$.operationId',
+      'GET operation whose route path ends with /dashboard',
+      receivedValue,
+      'audit operations remain disabled descriptors only'
+    );
+  }
+
+  if (operation.path.includes('{id}')) {
+    return dashboardRuntimeError(
+      'DETAIL_OPERATION_NOT_ACTIVE_FOR_DASHBOARD_METADATA',
+      '$.operationId',
+      'GET operation whose route path ends with /dashboard',
+      receivedValue,
+      'detail operations remain disabled descriptors only'
+    );
+  }
+
+  if (operation.method !== 'GET') {
+    return dashboardRuntimeError(
+      'STATE_CHANGING_OPERATION_NOT_ACTIVE_FOR_DASHBOARD_METADATA',
+      '$.operationId',
+      'GET operation whose route path ends with /dashboard',
+      receivedValue,
+      'state-changing operations remain disabled descriptors only'
+    );
+  }
+
+  return dashboardRuntimeError(
+    'NON_DASHBOARD_OPERATION_NOT_ACTIVE',
+    '$.operationId',
+    'GET operation whose route path ends with /dashboard',
+    receivedValue,
+    'non-dashboard OpenAPI operations remain disabled descriptors only'
+  );
+}
+
+function buildDashboardMetadataData(descriptor) {
+  return Object.freeze({
+    moduleId: descriptor.moduleId,
+    operationId: descriptor.operationId,
+    routePath: descriptor.path,
+    method: descriptor.method,
+    handlerStatus: descriptor.handlerStatus,
+    dashboardMetadataPolicy: descriptor.dashboardMetadataPolicy,
+    sourceArtifactLabels: descriptor.sourceArtifactLabels,
+    disabledBehaviorFlags: descriptor.disabledBehaviorFlags
+  });
+}
+
+function buildDashboardEnvelope({ descriptor, requestMetadata, errors = [] }) {
+  const ok = errors.length === 0 && descriptor;
+
+  return Object.freeze({
+    requestId: metadataLabelState(requestMetadata?.requestId, 'request_id'),
+    tenantId: metadataLabelState(requestMetadata?.tenantId, 'tenant_id'),
+    data: ok ? buildDashboardMetadataData(descriptor) : null,
+    warnings: Object.freeze(
+      ok
+        ? [
+            'read_only_dashboard_metadata_only',
+            'static_service_metadata_only',
+            'authorization_not_enforced',
+            'audit_not_persisted',
+            'database_not_accessed',
+            'not_exposed_by_dev_listener'
+          ]
+        : []
+    ),
+    errors: Object.freeze(errors),
+    auditRef: 'not_persisted',
+    permissions: Object.freeze({
+      enforcementStatus: 'not_enforced_metadata_only',
+      authorizedRolesSource: 'openapi_metadata_only',
+      authorizedRolesEnforced: false,
+      rawPermissionValuesEchoed: false
+    })
+  });
+}
+
+function validateDashboardRequestMetadata(input = {}) {
+  const errors = [];
+  const operation = safeKnownOperation(input.operationId);
+  const descriptor = operation ? apiReadOnlyDashboardEndpointDescriptorsByOperationId[operation.operationId] : undefined;
+
+  if (typeof input.operationId !== 'string') {
+    errors.push(dashboardRuntimeError('OPERATION_ID_MISSING', '$.operationId', 'source-backed dashboard operation ID', input.operationId));
+  } else if (!descriptor) {
+    errors.push(dashboardRejectedOperationError(operation, input.operationId));
+  }
+
+  if (typeof input.method !== 'string') {
+    errors.push(dashboardRuntimeError('METHOD_MISSING', '$.method', 'GET', input.method));
+  } else if (input.method.toUpperCase() !== 'GET') {
+    errors.push(dashboardRuntimeError('METHOD_UNSUPPORTED_FOR_DASHBOARD_METADATA', '$.method', 'GET', input.method));
+  }
+
+  if (typeof input.path !== 'string') {
+    errors.push(dashboardRuntimeError('PATH_MISSING', '$.path', descriptor?.path ?? 'source-backed dashboard route path', input.path));
+  } else if (descriptor && input.path !== descriptor.path) {
+    errors.push(dashboardRuntimeError('PATH_UNSUPPORTED_FOR_OPERATION', '$.path', descriptor.path, input.path));
+  } else if (!descriptor && !operation) {
+    errors.push(
+      dashboardRuntimeError(
+        'PATH_NOT_VALIDATED_FOR_UNKNOWN_OPERATION',
+        '$.path',
+        'source-backed dashboard route path',
+        input.path,
+        'path values are not echoed for unknown operations'
+      )
+    );
+  }
+
+  for (const fieldPath of apiReadOnlyDashboardMetadataRuntimePolicy.forbiddenRequestFields) {
+    if (fieldPath in input) {
+      errors.push(
+        dashboardRuntimeError(
+          'RUNTIME_PAYLOAD_FIELD_NOT_ACCEPTED_FOR_DASHBOARD_METADATA',
+          `$.${fieldPath}`,
+          'omit runtime payload values',
+          input[fieldPath]
+        )
+      );
+    }
+  }
+
+  return Object.freeze({
+    descriptor,
+    errors: Object.freeze(errors)
+  });
+}
+
+export function handleApiDashboardMetadataRequest(requestMetadata = {}) {
+  const validation = validateDashboardRequestMetadata(requestMetadata);
+
+  return Object.freeze({
+    specGapRange: apiReadOnlyDashboardMetadataRuntimePolicy.specGapRange,
+    handlerName: 'handleApiDashboardMetadataRequest',
+    ok: validation.errors.length === 0,
+    sideEffectFree: true,
+    readOnly: true,
+    importOnly: true,
+    phiSafe: true,
+    operationId:
+      validation.descriptor?.operationId ?? (typeof requestMetadata.operationId === 'string' ? 'unknown_operation' : 'missing_operation_id'),
+    moduleId: validation.descriptor?.moduleId ?? 'unknown_module',
+    method:
+      validation.descriptor?.method ??
+      (typeof requestMetadata.method === 'string' && requestMetadata.method.toUpperCase() === 'GET' ? 'GET' : 'unknown_method'),
+    path: validation.descriptor?.path ?? 'unknown_path',
+    envelope: buildDashboardEnvelope({
+      descriptor: validation.descriptor,
+      requestMetadata,
+      errors: validation.errors
+    }),
+    rejectedInputValuePolicy:
+      'raw input values are never echoed except recognized source-backed operation IDs, GET, and dashboard route paths',
+    ...apiReadOnlyDashboardMetadataRuntimeSafety
+  });
+}
+
+export function buildApiDashboardMetadataEnvelope(operationId, requestMetadata = {}) {
+  const descriptor = apiReadOnlyDashboardEndpointDescriptorsByOperationId[operationId];
+  const response = handleApiDashboardMetadataRequest({
+    ...requestMetadata,
+    operationId,
+    method: requestMetadata.method ?? descriptor?.method,
+    path: requestMetadata.path ?? descriptor?.path
+  });
+
+  return response.envelope;
+}
+
+function createReadOnlyDashboardEndpointHandler(descriptor) {
+  return Object.freeze((requestMetadata = {}) =>
+    handleApiDashboardMetadataRequest({
+      ...requestMetadata,
+      operationId: descriptor.operationId,
+      method: requestMetadata.method ?? descriptor.method,
+      path: requestMetadata.path ?? descriptor.path
+    })
+  );
+}
+
+export const apiReadOnlyDashboardEndpointHandlers = Object.freeze(
+  Object.fromEntries(
+    apiReadOnlyDashboardEndpointDescriptors.map((descriptor) => [
+      descriptor.operationId,
+      createReadOnlyDashboardEndpointHandler(descriptor)
+    ])
+  )
+);
+
+export function buildApiReadOnlyDashboardRuntimeReport() {
+  const knownResponse = handleApiDashboardMetadataRequest({
+    operationId: 'getApiV61M07Dashboard',
+    method: 'GET',
+    path: '/api/v6.1/m07/dashboard',
+    requestId: 'request-label-only',
+    tenantId: 'tenant-label-only',
+    correlationId: 'correlation-label-only'
+  });
+  const healthResponse = handleApiDashboardMetadataRequest({
+    operationId: 'getApiV61M07Health',
+    method: 'GET',
+    path: '/api/v6.1/m07/health'
+  });
+  const auditResponse = handleApiDashboardMetadataRequest({
+    operationId: 'getApiV61M07Audit',
+    method: 'GET',
+    path: '/api/v6.1/m07/audit'
+  });
+  const detailResponse = handleApiDashboardMetadataRequest({
+    operationId: 'getApiV61M07ChartscrubId',
+    method: 'GET',
+    path: '/api/v6.1/m07/chartscrub/{id}'
+  });
+  const stateChangingResponse = handleApiDashboardMetadataRequest({
+    operationId: 'postApiV61M07Chartscrub',
+    method: 'POST',
+    path: '/api/v6.1/m07/chartscrub'
+  });
+  const noisyResponse = handleApiDashboardMetadataRequest({
+    operationId: 'patient Jane Doe MRN 123',
+    method: 'diagnosis text',
+    path: '/secret/token/path',
+    body: { clinicalText: 'raw clinical text' },
+    headers: { authorization: 'secret token' },
+    query: { patient: 'Jane Doe' },
+    params: { patientId: 'external-id-123' },
+    cookies: { session: 'secret token' }
+  });
+
+  return Object.freeze({
+    sourceHealth: Object.freeze({
+      generatedSpecGaps: contracts.sourceHealth.generatedSpecGaps,
+      productBehaviorImplemented: contracts.safety.productBehaviorImplemented
+    }),
+    policy: apiReadOnlyDashboardMetadataRuntimePolicy,
+    endpointDescriptorCount: apiReadOnlyDashboardEndpointDescriptors.length,
+    handlerCount: Object.keys(apiReadOnlyDashboardEndpointHandlers).length,
+    exposedDashboardRouteCount: 0,
+    remainingDisabledOperationCount: apiReadOnlyDashboardMetadataRuntimePolicy.remainingDisabledOperationCount,
+    knownResponse,
+    healthResponse,
+    auditResponse,
+    detailResponse,
+    stateChangingResponse,
+    noisyResponse,
+    forbiddenRuntimeExports: Object.freeze(['startServer', 'listen', 'registerRouter', 'registerDashboardRoutes']),
+    forbiddenRuntimeExportsDetected: Object.freeze([]),
+    safety: apiReadOnlyDashboardMetadataRuntimeSafety
+  });
+}
+
+export function validateApiReadOnlyDashboardRuntime() {
+  const report = buildApiReadOnlyDashboardRuntimeReport();
+  const errors = [];
+
+  if (report.sourceHealth.generatedSpecGaps !== 0) errors.push('generated spec gaps must remain zero');
+  if (report.sourceHealth.productBehaviorImplemented !== false) errors.push('product behavior must remain disabled');
+  if (report.endpointDescriptorCount !== 36) errors.push('read-only dashboard endpoint descriptor count must be 36');
+  if (report.handlerCount !== 36) errors.push('read-only dashboard handler count must be 36');
+  if (report.exposedDashboardRouteCount !== 0) errors.push('dashboard route exposure count must remain zero');
+  if (report.remainingDisabledOperationCount !== 1206) errors.push('remaining disabled operation count must remain 1206');
+  if (report.knownResponse.ok !== true) errors.push('known dashboard operation must return a successful metadata envelope');
+  if (report.healthResponse.ok !== false) errors.push('health operation must fail safely in dashboard runtime');
+  if (report.auditResponse.ok !== false) errors.push('audit operation must fail safely in dashboard runtime');
+  if (report.detailResponse.ok !== false) errors.push('detail operation must fail safely in dashboard runtime');
+  if (report.stateChangingResponse.ok !== false) errors.push('state-changing operation must fail safely in dashboard runtime');
+  if (report.noisyResponse.ok !== false) errors.push('noisy request metadata must fail safely');
+  if (JSON.stringify(report.noisyResponse).includes('Jane Doe')) errors.push('dashboard runtime must not echo patient-like values');
+  if (JSON.stringify(report.noisyResponse).includes('secret token')) errors.push('dashboard runtime must not echo secret-like values');
+  if (JSON.stringify(report.noisyResponse).includes('raw clinical text')) errors.push('dashboard runtime must not echo clinical text');
+  if (JSON.stringify(report.noisyResponse).includes('external-id-123')) errors.push('dashboard runtime must not echo external IDs');
+  if (report.forbiddenRuntimeExportsDetected.length !== 0) errors.push('forbidden runtime exports must remain absent');
+
+  for (const descriptor of apiReadOnlyDashboardEndpointDescriptors) {
+    const handler = apiReadOnlyDashboardEndpointHandlers[descriptor.operationId];
+    if (typeof handler !== 'function') errors.push(`missing read-only dashboard handler for ${descriptor.operationId}`);
+    if (descriptor.handlerImplemented !== true) errors.push(`${descriptor.operationId} handler must be implemented`);
+    if (descriptor.registeredInRouter !== false) errors.push(`${descriptor.operationId} must not be registered in a router`);
+    if (descriptor.exposedByDevListener !== false) errors.push(`${descriptor.operationId} must not be exposed by the dev listener`);
+    if (descriptor.disabledBehaviorFlags.productBehaviorImplemented !== false) {
+      errors.push(`${descriptor.operationId} product behavior must remain false`);
+    }
+  }
+
+  for (const operation of apiOperationFamilyTaxonomy) {
+    const isDashboard = isReadOnlyDashboardOperation(operation);
+    if (!isDashboard && apiReadOnlyDashboardEndpointHandlers[operation.operationId]) {
+      errors.push(`${operation.operationId} must remain disabled outside dashboard metadata runtime`);
+    }
+  }
+
+  for (const [key, value] of Object.entries(apiReadOnlyDashboardMetadataRuntimeSafety)) {
+    if (key === 'syntheticDataOnly' || key === 'readOnlyDashboardHandlersImplemented') {
+      if (value !== true) errors.push(`${key} must remain true`);
+    } else if (value !== false) {
+      errors.push(`${key} must remain false`);
+    }
+  }
+
+  return Object.freeze({
+    ok: errors.length === 0,
+    errors: Object.freeze(errors),
+    report
+  });
+}
+
 const apiListenerRouterDecisionPackSourceArtifacts = Object.freeze([
   'AGENTS.md',
   'docs/generated/build-ledger.md',
@@ -2490,8 +2966,9 @@ export const apiRuntimeNextDecisionPacketSafety = Object.freeze({
 const nonHealthReadOnlyMetadataCandidates = Object.freeze(
   apiOperationFamilyTaxonomy
     .filter((operation) => operation.method === 'GET' && !operation.path.endsWith('/health'))
-    .map((operation) =>
-      Object.freeze({
+    .map((operation) => {
+      const dashboardDescriptor = apiReadOnlyDashboardEndpointDescriptorsByOperationId[operation.operationId];
+      return Object.freeze({
         specGapId: 'SPEC_GAP-0618',
         operationId: operation.operationId,
         method: operation.method,
@@ -2500,12 +2977,13 @@ const nonHealthReadOnlyMetadataCandidates = Object.freeze(
         primaryFamily: operation.primaryFamily,
         riskTier: operation.riskTier,
         riskLabels: operation.riskLabels,
-        activationStatus: 'sequencing_candidate_only',
-        handlerImplemented: false,
+        activationStatus: dashboardDescriptor ? 'import_only_dashboard_metadata_handler' : 'sequencing_candidate_only',
+        handlerImplemented: Boolean(dashboardDescriptor),
         registeredInRouter: false,
+        exposedByDevListener: false,
         productBehaviorImplemented: false
-      })
-    )
+      });
+    })
 );
 
 export const apiNonHealthReadOnlyMetadataSequencingDecision = Object.freeze({
@@ -2517,6 +2995,10 @@ export const apiNonHealthReadOnlyMetadataSequencingDecision = Object.freeze({
   currentActiveRuntimeLane: 'DEV_ONLY_HEALTH_METADATA_LISTENER',
   nextLaneStatus: 'decision_packet_only',
   candidateOperationCount: nonHealthReadOnlyMetadataCandidates.length,
+  activatedDashboardMetadataHandlerCount: apiReadOnlyDashboardEndpointDescriptors.length,
+  remainingNonHealthReadOnlyCandidateCount: nonHealthReadOnlyMetadataCandidates.filter(
+    (candidate) => candidate.activationStatus === 'sequencing_candidate_only'
+  ).length,
   candidateSelectionRule: 'GET operations whose OpenAPI path does not end with /health',
   excludedHealthOperationCount: apiReadOnlyHealthEndpointDescriptors.length,
   excludedStateChangingOperationCount: apiOperationStubs.filter((operation) => operation.method !== 'GET').length,
@@ -2725,8 +3207,10 @@ export function buildApiRuntimeNextDecisionPacketsReport() {
     auditAccessLogPrerequisiteMatrix: apiAuditAccessLogPrerequisiteMatrix,
     currentHealthRuntime: Object.freeze({
       healthHandlerCount: apiReadOnlyHealthEndpointDescriptors.length,
+      dashboardHandlerCount: apiReadOnlyDashboardEndpointDescriptors.length,
       devHealthRouteCount: apiDevHealthMetadataRouteDescriptors.length,
       nonHealthRoutesExposed: 0,
+      dashboardRoutesExposed: 0,
       productionExposureAuthorized: apiDevHealthListenerHardeningPolicy.productionExposureAuthorized
     }),
     safety: apiRuntimeNextDecisionPacketSafety
@@ -2744,8 +3228,10 @@ export function validateApiRuntimeNextDecisionPackets(input = {}) {
   if (report.sourceHealth.generatedSpecGaps !== 0) errors.push('generated spec gaps must remain zero');
   if (report.sourceHealth.productBehaviorImplemented !== false) errors.push('product behavior must remain disabled');
   if (report.currentHealthRuntime.healthHandlerCount !== 36) errors.push('health handler count must remain 36');
+  if (report.currentHealthRuntime.dashboardHandlerCount !== 36) errors.push('dashboard handler count must remain 36');
   if (report.currentHealthRuntime.devHealthRouteCount !== 36) errors.push('dev health route count must remain 36');
   if (report.currentHealthRuntime.nonHealthRoutesExposed !== 0) errors.push('non-health routes must remain unexposed');
+  if (report.currentHealthRuntime.dashboardRoutesExposed !== 0) errors.push('dashboard routes must remain unexposed');
   if (report.nonHealthReadOnlyCandidateCount <= 0) errors.push('non-health read-only candidate count must be source-backed');
   if (report.nonHealthReadOnlySequencing.implementationAuthorized !== false) {
     errors.push('non-health read-only implementation must remain unauthorized');
@@ -2756,10 +3242,15 @@ export function validateApiRuntimeNextDecisionPackets(input = {}) {
   }
 
   for (const candidate of apiNonHealthReadOnlyMetadataCandidateMatrix) {
+    const isDashboard = candidate.activationStatus === 'import_only_dashboard_metadata_handler';
     if (candidate.method !== 'GET') errors.push(`${candidate.operationId} must be a GET candidate`);
     if (candidate.path.endsWith('/health')) errors.push(`${candidate.operationId} must not be a health-route candidate`);
-    if (candidate.handlerImplemented !== false) errors.push(`${candidate.operationId} must not implement a handler`);
+    if (candidate.path.endsWith('/dashboard') !== isDashboard) {
+      errors.push(`${candidate.operationId} dashboard activation status must match route path`);
+    }
+    if (candidate.handlerImplemented !== isDashboard) errors.push(`${candidate.operationId} handler status must match dashboard activation`);
     if (candidate.registeredInRouter !== false) errors.push(`${candidate.operationId} must not be registered in a router`);
+    if (candidate.exposedByDevListener !== false) errors.push(`${candidate.operationId} must not be exposed by the dev listener`);
   }
 
   for (const prerequisite of apiAuthRbacRuntimePrerequisiteMatrix) {
@@ -2847,6 +3338,7 @@ export function buildApiStubRegistryReport() {
     disabledValidationShell: buildApiDisabledValidationShellReport(),
     handlerDecisionPack: buildApiHandlerDecisionPackReport(),
     readOnlyHealthRuntime: buildApiReadOnlyHealthRuntimeReport(),
+    readOnlyDashboardRuntime: buildApiReadOnlyDashboardRuntimeReport(),
     listenerRouterDecisionPack: buildApiListenerRouterDecisionPackReport(),
     devHealthMetadataListener: buildApiDevHealthMetadataListenerReport(),
     devHealthListenerHardening: buildApiDevHealthListenerHardeningReport(),
@@ -2907,6 +3399,20 @@ export function validateApiStubRegistry() {
       report.readOnlyHealthRuntime.safety.productBehaviorImplemented === false &&
       report.readOnlyHealthRuntime.safety.startsServer === false &&
       report.readOnlyHealthRuntime.safety.performsDatabaseAccess === false &&
+      report.readOnlyDashboardRuntime.policy.status === 'resolved' &&
+      report.readOnlyDashboardRuntime.endpointDescriptorCount === 36 &&
+      report.readOnlyDashboardRuntime.handlerCount === 36 &&
+      report.readOnlyDashboardRuntime.exposedDashboardRouteCount === 0 &&
+      report.readOnlyDashboardRuntime.remainingDisabledOperationCount === 1206 &&
+      report.readOnlyDashboardRuntime.knownResponse.ok === true &&
+      report.readOnlyDashboardRuntime.healthResponse.ok === false &&
+      report.readOnlyDashboardRuntime.auditResponse.ok === false &&
+      report.readOnlyDashboardRuntime.detailResponse.ok === false &&
+      report.readOnlyDashboardRuntime.stateChangingResponse.ok === false &&
+      report.readOnlyDashboardRuntime.noisyResponse.ok === false &&
+      report.readOnlyDashboardRuntime.safety.startsServer === false &&
+      report.readOnlyDashboardRuntime.safety.exposesDashboardEndpoints === false &&
+      report.readOnlyDashboardRuntime.safety.productBehaviorImplemented === false &&
       report.listenerRouterDecisionPack.policy.status === 'resolved' &&
       report.listenerRouterDecisionPack.policy.implementationAuthorized === false &&
       report.listenerRouterDecisionPack.compatibilityCount === 36 &&
@@ -2935,6 +3441,9 @@ export function validateApiStubRegistry() {
       report.runtimeNextDecisionPackets.nonHealthReadOnlySequencing.status === 'resolved' &&
       report.runtimeNextDecisionPackets.nonHealthReadOnlySequencing.implementationAuthorized === false &&
       report.runtimeNextDecisionPackets.nonHealthReadOnlyCandidateCount > 0 &&
+      report.runtimeNextDecisionPackets.nonHealthReadOnlySequencing.activatedDashboardMetadataHandlerCount === 36 &&
+      report.runtimeNextDecisionPackets.currentHealthRuntime.dashboardHandlerCount === 36 &&
+      report.runtimeNextDecisionPackets.currentHealthRuntime.dashboardRoutesExposed === 0 &&
       report.runtimeNextDecisionPackets.authRbacPrerequisites.enforcementAuthorized === false &&
       report.runtimeNextDecisionPackets.auditAccessLogPrerequisites.auditPersistenceAuthorized === false &&
       report.runtimeNextDecisionPackets.safety.metadataOnlyDecisionPackets === true &&
@@ -3004,6 +3513,11 @@ export default Object.freeze({
   apiReadOnlyHealthEndpointHandlers,
   apiReadOnlyHealthMetadataRuntimePolicy,
   apiReadOnlyHealthMetadataRuntimeSafety,
+  apiReadOnlyDashboardMetadataRuntimePolicy,
+  apiReadOnlyDashboardMetadataRuntimeSafety,
+  apiReadOnlyDashboardEndpointDescriptors,
+  apiReadOnlyDashboardEndpointDescriptorsByOperationId,
+  apiReadOnlyDashboardEndpointHandlers,
   apiDisabledValidationShellPolicy,
   apiDisabledValidationShellReadinessMatrix,
   apiDisabledValidationShellSafety,
@@ -3016,9 +3530,11 @@ export default Object.freeze({
   buildApiDevHealthMetadataListenerReport,
   buildApiRuntimeNextDecisionPacketsReport,
   buildApiHealthMetadataEnvelope,
+  buildApiDashboardMetadataEnvelope,
   buildApiHandlerDecisionPackReport,
   buildApiListenerRouterDecisionPackReport,
   buildApiReadOnlyHealthRuntimeReport,
+  buildApiReadOnlyDashboardRuntimeReport,
   buildApiResponseEnvelopePreview,
   buildApiDisabledValidationShellReport,
   buildApiStubRegistryReport,
@@ -3029,6 +3545,7 @@ export default Object.freeze({
   getApiRouteDescriptor,
   getApiRouteDescriptorsForPath,
   handleApiHealthMetadataRequest,
+  handleApiDashboardMetadataRequest,
   previewApiGovernanceForOperation,
   previewApiDisabledValidationShell,
   previewApiRequestValidation,
@@ -3038,6 +3555,7 @@ export default Object.freeze({
   validateApiDevHealthMetadataListener,
   validateApiListenerRouterDecisionPack,
   validateApiReadOnlyHealthRuntime,
+  validateApiReadOnlyDashboardRuntime,
   validateApiDisabledValidationShell,
   validateApiStubRegistry
 });
