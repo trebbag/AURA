@@ -2433,6 +2433,370 @@ export function validateApiDevHealthListenerHardening() {
   });
 }
 
+const apiRuntimeNextDecisionPacketSourceArtifacts = Object.freeze([
+  'AGENTS.md',
+  'docs/generated/build-ledger.md',
+  'docs/generated/spec-index.md',
+  'docs/generated/SPEC_GAPS.md',
+  'docs/spec-gaps/SPEC_GAP-0615-dev-health-listener-final-hardening-checkpoint.md',
+  'docs/specs/v6_1/AURA_ClinicOS_OpenAPI_Expanded_v6_1.yaml',
+  'docs/specs/v6_1/AURA_ClinicOS_RBAC_Matrix_v6_1.csv',
+  'packages/contracts/src/index.mjs',
+  'apps/api/src/index.mjs',
+  'packages/api-client/src/index.mjs'
+]);
+
+export const apiRuntimeNextDecisionPacketSafety = Object.freeze({
+  syntheticDataOnly: true,
+  metadataOnlyDecisionPackets: true,
+  productBehaviorImplemented: false,
+  implementsNonHealthHandlers: false,
+  startsServerOnImport: false,
+  registersEndpointHandlers: false,
+  registersNonHealthHandlers: false,
+  exposesNonHealthEndpoints: false,
+  validatesLiveRequests: false,
+  parsesRuntimePayloads: false,
+  serializesRuntimeResponses: false,
+  enforcesAuthorization: false,
+  enforcesRbac: false,
+  enforcesRbacAbac: false,
+  authorizesActions: false,
+  deniesRealActions: false,
+  createsAuditRecords: false,
+  persistsAuditRecords: false,
+  persistsAccessLogs: false,
+  performsIdempotencyDeduplication: false,
+  performsDatabaseAccess: false,
+  emitsEvents: false,
+  consumesEvents: false,
+  replaysEvents: false,
+  createsDeadLetters: false,
+  implementsWorkflowRouting: false,
+  performsHttpRequests: false,
+  createsRuntimeClient: false,
+  callsIdentitySystems: false,
+  callsExternalSystems: false,
+  provisionsAzureResources: false,
+  createsSyntheticPatientRecords: false,
+  performsWriteback: false,
+  sendsPatientCommunications: false,
+  performsClinicalDecisioning: false,
+  performsBillingCodingOrClaimActions: false,
+  performsInfectionControlDecisioning: false,
+  performsAiBehavior: false
+});
+
+const nonHealthReadOnlyMetadataCandidates = Object.freeze(
+  apiOperationFamilyTaxonomy
+    .filter((operation) => operation.method === 'GET' && !operation.path.endsWith('/health'))
+    .map((operation) =>
+      Object.freeze({
+        specGapId: 'SPEC_GAP-0618',
+        operationId: operation.operationId,
+        method: operation.method,
+        path: operation.path,
+        moduleId: operation.moduleId,
+        primaryFamily: operation.primaryFamily,
+        riskTier: operation.riskTier,
+        riskLabels: operation.riskLabels,
+        activationStatus: 'sequencing_candidate_only',
+        handlerImplemented: false,
+        registeredInRouter: false,
+        productBehaviorImplemented: false
+      })
+    )
+);
+
+export const apiNonHealthReadOnlyMetadataSequencingDecision = Object.freeze({
+  specGapRange: Object.freeze(['SPEC_GAP-0616', 'SPEC_GAP-0625']),
+  status: 'resolved',
+  selectedOption: 'option-1',
+  implementation: 'metadata_only_non_health_readonly_activation_sequence',
+  sourceArtifacts: apiRuntimeNextDecisionPacketSourceArtifacts,
+  currentActiveRuntimeLane: 'DEV_ONLY_HEALTH_METADATA_LISTENER',
+  nextLaneStatus: 'decision_packet_only',
+  candidateOperationCount: nonHealthReadOnlyMetadataCandidates.length,
+  candidateSelectionRule: 'GET operations whose OpenAPI path does not end with /health',
+  excludedHealthOperationCount: apiReadOnlyHealthEndpointDescriptors.length,
+  excludedStateChangingOperationCount: apiOperationStubs.filter((operation) => operation.method !== 'GET').length,
+  implementationAuthorized: false,
+  requiredFutureSpecGapBeforeImplementation: true,
+  requiredBeforeActivation: Object.freeze([
+    'operation-by-operation source review',
+    'read-only response data policy',
+    'auth/RBAC enforcement decision or dev-only exemption decision',
+    'audit/access-log persistence decision',
+    'PHI-safe runtime error expansion',
+    'negative-path acceptance tests',
+    'healthcare safety review'
+  ]),
+  allowedEvidenceLabels: Object.freeze([
+    'operation ID',
+    'module ID',
+    'route path',
+    'HTTP method label',
+    'operation family label',
+    'risk tier label',
+    'source artifact path',
+    'SPEC_GAP ID',
+    'count',
+    'disabled behavior flag'
+  ]),
+  forbiddenSensitiveValues: apiHandlerDecisionPackForbiddenValues,
+  ...apiRuntimeNextDecisionPacketSafety
+});
+
+export const apiNonHealthReadOnlyMetadataCandidateMatrix = nonHealthReadOnlyMetadataCandidates;
+
+export const apiAuthRbacRuntimePrerequisiteDecisionPack = Object.freeze({
+  specGapRange: Object.freeze(['SPEC_GAP-0626', 'SPEC_GAP-0635']),
+  status: 'resolved',
+  selectedOption: 'option-1',
+  implementation: 'metadata_only_api_auth_rbac_prerequisite_packet',
+  sourceArtifacts: apiRuntimeNextDecisionPacketSourceArtifacts,
+  currentStatus: 'blocked_until_future_spec_gap',
+  enforcementAuthorized: false,
+  identityIntegrationAuthorized: false,
+  deniedActionAuditAuthorized: false,
+  breakGlassExecutionAuthorized: false,
+  consentEvaluationAuthorized: false,
+  requiredBeforeActivation: Object.freeze([
+    'identity provider integration boundary',
+    'token verification and issuer/audience policy',
+    'role and permission source binding',
+    'ABAC context labels required by operation family',
+    'denied-action audit persistence decision',
+    'break-glass and consent runtime decisions',
+    'PHI-safe denied-response envelope policy',
+    'authorization regression test pack'
+  ]),
+  allowedEvidenceLabels: Object.freeze([
+    'role label',
+    'permission label',
+    'module ID',
+    'operation ID',
+    'policy gate ID',
+    'reason code',
+    'review requirement label',
+    'SPEC_GAP ID',
+    'disabled behavior flag'
+  ]),
+  forbiddenSensitiveValues: apiHandlerDecisionPackForbiddenValues,
+  ...apiRuntimeNextDecisionPacketSafety
+});
+
+export const apiAuthRbacRuntimePrerequisiteMatrix = Object.freeze([
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0628',
+    prerequisiteId: 'IDENTITY_BOUNDARY',
+    status: 'blocked_until_future_spec_gap',
+    requiredDecision: 'Select token validation, issuer/audience policy, and identity-system integration boundary.',
+    callsIdentitySystems: false,
+    enforcesAuthorization: false
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0629',
+    prerequisiteId: 'PERMISSION_ENFORCEMENT_MATRIX',
+    status: 'blocked_until_future_spec_gap',
+    requiredDecision: 'Bind operation IDs to generated permission metadata and explicit deny behavior.',
+    enforcesRbac: false,
+    authorizesActions: false,
+    deniesRealActions: false
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0630',
+    prerequisiteId: 'DENIED_ACTION_EVIDENCE',
+    status: 'blocked_until_future_spec_gap',
+    requiredDecision: 'Define denied-action evidence and persistence before real denials occur.',
+    createsAuditRecords: false,
+    persistsAuditRecords: false
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0631',
+    prerequisiteId: 'BREAK_GLASS_AND_CONSENT',
+    status: 'blocked_until_future_spec_gap',
+    requiredDecision: 'Authorize break-glass and consent runtime evaluation separately from API handler activation.',
+    authorizesActions: false,
+    deniesRealActions: false
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0632',
+    prerequisiteId: 'AUDIT_DEPENDENCY',
+    status: 'blocked_until_future_spec_gap',
+    requiredDecision: 'Authorization enforcement needs audit/access-log persistence rules before live use.',
+    createsAuditRecords: false,
+    persistsAuditRecords: false
+  })
+]);
+
+export const apiAuditAccessLogPrerequisiteDecisionPack = Object.freeze({
+  specGapRange: Object.freeze(['SPEC_GAP-0646', 'SPEC_GAP-0655']),
+  status: 'resolved',
+  selectedOption: 'option-1',
+  implementation: 'metadata_only_api_audit_access_log_prerequisite_packet',
+  sourceArtifacts: apiRuntimeNextDecisionPacketSourceArtifacts,
+  currentStatus: 'blocked_until_future_spec_gap',
+  auditPersistenceAuthorized: false,
+  accessLogPersistenceAuthorized: false,
+  auditRecordCreationAuthorized: false,
+  requiredBeforeActivation: Object.freeze([
+    'storage object and migration decision',
+    'retention and redaction runtime policy',
+    'tenant isolation and idempotency labels',
+    'denied-action evidence labels',
+    'access-log sensitive value policy',
+    'write failure mode policy',
+    'audit replay/dead-letter relationship decision',
+    'security and healthcare-safety review'
+  ]),
+  allowedEvidenceLabels: Object.freeze([
+    'operation ID',
+    'module ID',
+    'tenant label',
+    'correlation label',
+    'request label',
+    'reason code',
+    'status code label',
+    'policy gate ID',
+    'SPEC_GAP ID',
+    'disabled behavior flag'
+  ]),
+  forbiddenSensitiveValues: apiHandlerDecisionPackForbiddenValues,
+  ...apiRuntimeNextDecisionPacketSafety
+});
+
+export const apiAuditAccessLogPrerequisiteMatrix = Object.freeze([
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0648',
+    prerequisiteId: 'EVIDENCE_LABELS',
+    status: 'metadata_only_defined_for_future_review',
+    allowedLabels: apiAuditAccessLogPrerequisiteDecisionPack.allowedEvidenceLabels,
+    createsAuditRecords: false,
+    persistsAccessLogs: false
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0649',
+    prerequisiteId: 'REDACTION_POLICY',
+    status: 'blocked_until_future_spec_gap',
+    requiredDecision: 'Runtime access logs must exclude payload snippets, raw identifiers, secrets, tokens, and clinical/billing text.',
+    createsAuditRecords: false,
+    persistsAuditRecords: false
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0650',
+    prerequisiteId: 'STORAGE_DEPENDENCY',
+    status: 'blocked_until_future_spec_gap',
+    requiredDecision: 'Select storage object, migration, failure mode, and retention behavior before persistence.',
+    performsDatabaseAccess: false,
+    persistsAuditRecords: false,
+    persistsAccessLogs: false
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0651',
+    prerequisiteId: 'TENANT_IDEMPOTENCY',
+    status: 'blocked_until_future_spec_gap',
+    requiredDecision: 'Define tenant labels, correlation labels, request labels, and duplicate prevention semantics.',
+    performsIdempotencyDeduplication: false,
+    persistsAuditRecords: false
+  }),
+  Object.freeze({
+    specGapId: 'SPEC_GAP-0652',
+    prerequisiteId: 'NO_PERSISTENCE_PROOF',
+    status: 'passing_current_metadata',
+    requiredDecision: 'Current package exports no audit persistence or access-log writing behavior.',
+    createsAuditRecords: false,
+    persistsAuditRecords: false,
+    persistsAccessLogs: false
+  })
+]);
+
+export function buildApiRuntimeNextDecisionPacketsReport() {
+  return Object.freeze({
+    sourceHealth: Object.freeze({
+      generatedSpecGaps: contracts.sourceHealth.generatedSpecGaps,
+      productBehaviorImplemented: contracts.safety.productBehaviorImplemented
+    }),
+    nonHealthReadOnlySequencing: apiNonHealthReadOnlyMetadataSequencingDecision,
+    nonHealthReadOnlyCandidateCount: apiNonHealthReadOnlyMetadataCandidateMatrix.length,
+    authRbacPrerequisites: apiAuthRbacRuntimePrerequisiteDecisionPack,
+    authRbacPrerequisiteMatrix: apiAuthRbacRuntimePrerequisiteMatrix,
+    auditAccessLogPrerequisites: apiAuditAccessLogPrerequisiteDecisionPack,
+    auditAccessLogPrerequisiteMatrix: apiAuditAccessLogPrerequisiteMatrix,
+    currentHealthRuntime: Object.freeze({
+      healthHandlerCount: apiReadOnlyHealthEndpointDescriptors.length,
+      devHealthRouteCount: apiDevHealthMetadataRouteDescriptors.length,
+      nonHealthRoutesExposed: 0,
+      productionExposureAuthorized: apiDevHealthListenerHardeningPolicy.productionExposureAuthorized
+    }),
+    safety: apiRuntimeNextDecisionPacketSafety
+  });
+}
+
+export function validateApiRuntimeNextDecisionPackets(input = {}) {
+  const report = buildApiRuntimeNextDecisionPacketsReport();
+  const operation = safeKnownOperation(input.operationId);
+  const nonHealthCandidate = operation
+    ? apiNonHealthReadOnlyMetadataCandidateMatrix.find((candidate) => candidate.operationId === operation.operationId)
+    : undefined;
+  const errors = [];
+
+  if (report.sourceHealth.generatedSpecGaps !== 0) errors.push('generated spec gaps must remain zero');
+  if (report.sourceHealth.productBehaviorImplemented !== false) errors.push('product behavior must remain disabled');
+  if (report.currentHealthRuntime.healthHandlerCount !== 36) errors.push('health handler count must remain 36');
+  if (report.currentHealthRuntime.devHealthRouteCount !== 36) errors.push('dev health route count must remain 36');
+  if (report.currentHealthRuntime.nonHealthRoutesExposed !== 0) errors.push('non-health routes must remain unexposed');
+  if (report.nonHealthReadOnlyCandidateCount <= 0) errors.push('non-health read-only candidate count must be source-backed');
+  if (report.nonHealthReadOnlySequencing.implementationAuthorized !== false) {
+    errors.push('non-health read-only implementation must remain unauthorized');
+  }
+  if (report.authRbacPrerequisites.enforcementAuthorized !== false) errors.push('RBAC enforcement must remain unauthorized');
+  if (report.auditAccessLogPrerequisites.auditPersistenceAuthorized !== false) {
+    errors.push('audit persistence must remain unauthorized');
+  }
+
+  for (const candidate of apiNonHealthReadOnlyMetadataCandidateMatrix) {
+    if (candidate.method !== 'GET') errors.push(`${candidate.operationId} must be a GET candidate`);
+    if (candidate.path.endsWith('/health')) errors.push(`${candidate.operationId} must not be a health-route candidate`);
+    if (candidate.handlerImplemented !== false) errors.push(`${candidate.operationId} must not implement a handler`);
+    if (candidate.registeredInRouter !== false) errors.push(`${candidate.operationId} must not be registered in a router`);
+  }
+
+  for (const prerequisite of apiAuthRbacRuntimePrerequisiteMatrix) {
+    if (prerequisite.enforcesAuthorization === true) errors.push(`${prerequisite.prerequisiteId} must not enforce authorization`);
+    if (prerequisite.enforcesRbac === true) errors.push(`${prerequisite.prerequisiteId} must not enforce RBAC`);
+    if (prerequisite.createsAuditRecords === true) errors.push(`${prerequisite.prerequisiteId} must not create audit records`);
+  }
+
+  for (const prerequisite of apiAuditAccessLogPrerequisiteMatrix) {
+    if (prerequisite.createsAuditRecords === true) errors.push(`${prerequisite.prerequisiteId} must not create audit records`);
+    if (prerequisite.persistsAuditRecords === true) errors.push(`${prerequisite.prerequisiteId} must not persist audit records`);
+    if (prerequisite.persistsAccessLogs === true) errors.push(`${prerequisite.prerequisiteId} must not persist access logs`);
+  }
+
+  for (const [key, value] of Object.entries(apiRuntimeNextDecisionPacketSafety)) {
+    if (key === 'syntheticDataOnly' || key === 'metadataOnlyDecisionPackets') {
+      if (value !== true) errors.push(`${key} must remain true`);
+    } else if (value !== false) {
+      errors.push(`${key} must remain false`);
+    }
+  }
+
+  const inputPreview = Object.freeze({
+    operationId: nonHealthCandidate?.operationId ?? (typeof input.operationId === 'string' ? 'unknown_operation' : 'missing_operation_id'),
+    moduleId: nonHealthCandidate?.moduleId ?? 'unknown_module',
+    sequencingStatus: nonHealthCandidate?.activationStatus ?? 'not_a_non_health_readonly_candidate',
+    rawInputEchoed: false
+  });
+
+  return Object.freeze({
+    ok: errors.length === 0,
+    errors: Object.freeze(errors),
+    inputPreview,
+    report
+  });
+}
+
 export function buildApiStubRegistryReport() {
   const modules = [...new Set(apiOperationStubs.map((stub) => stub.moduleId))].sort();
   const missingOperationIds = apiOperationStubs.filter((stub) => !stub.operationId).map((stub) => stub.path);
@@ -2486,6 +2850,7 @@ export function buildApiStubRegistryReport() {
     listenerRouterDecisionPack: buildApiListenerRouterDecisionPackReport(),
     devHealthMetadataListener: buildApiDevHealthMetadataListenerReport(),
     devHealthListenerHardening: buildApiDevHealthListenerHardeningReport(),
+    runtimeNextDecisionPackets: buildApiRuntimeNextDecisionPacketsReport(),
     safety: apiStubSafety
   });
 }
@@ -2567,6 +2932,13 @@ export function validateApiStubRegistry() {
       report.devHealthListenerHardening.lifecycleEvidence.startsServerOnImport === false &&
       report.devHealthListenerHardening.productionExposureBlockers.every((blocker) => blocker.currentlyAllowed === false) &&
       report.devHealthListenerHardening.productBehaviorImplemented === false &&
+      report.runtimeNextDecisionPackets.nonHealthReadOnlySequencing.status === 'resolved' &&
+      report.runtimeNextDecisionPackets.nonHealthReadOnlySequencing.implementationAuthorized === false &&
+      report.runtimeNextDecisionPackets.nonHealthReadOnlyCandidateCount > 0 &&
+      report.runtimeNextDecisionPackets.authRbacPrerequisites.enforcementAuthorized === false &&
+      report.runtimeNextDecisionPackets.auditAccessLogPrerequisites.auditPersistenceAuthorized === false &&
+      report.runtimeNextDecisionPackets.safety.metadataOnlyDecisionPackets === true &&
+      report.runtimeNextDecisionPackets.safety.productBehaviorImplemented === false &&
       apiStubSafety.productBehaviorImplemented === false &&
       apiStubSafety.implementsRuntimeEndpointHandlers === false,
     generatedSpecGaps: report.sourceHealth.generatedSpecGaps,
@@ -2609,6 +2981,13 @@ export default Object.freeze({
   apiDevHealthMetadataListenerPolicy,
   apiDevHealthMetadataListenerSafety,
   apiDevHealthMetadataRouteDescriptors,
+  apiRuntimeNextDecisionPacketSafety,
+  apiNonHealthReadOnlyMetadataSequencingDecision,
+  apiNonHealthReadOnlyMetadataCandidateMatrix,
+  apiAuthRbacRuntimePrerequisiteDecisionPack,
+  apiAuthRbacRuntimePrerequisiteMatrix,
+  apiAuditAccessLogPrerequisiteDecisionPack,
+  apiAuditAccessLogPrerequisiteMatrix,
   apiHandlerActivationDependencyMatrix,
   apiHandlerActivationInventory,
   apiHandlerDecisionPackForbiddenRuntimeExports,
@@ -2635,6 +3014,7 @@ export default Object.freeze({
   buildApiDevHealthListenerRouteCoverageReport,
   buildApiDevHealthMetadataHttpResponse,
   buildApiDevHealthMetadataListenerReport,
+  buildApiRuntimeNextDecisionPacketsReport,
   buildApiHealthMetadataEnvelope,
   buildApiHandlerDecisionPackReport,
   buildApiListenerRouterDecisionPackReport,
@@ -2654,6 +3034,7 @@ export default Object.freeze({
   previewApiRequestValidation,
   validateApiHandlerDecisionPack,
   validateApiDevHealthListenerHardening,
+  validateApiRuntimeNextDecisionPackets,
   validateApiDevHealthMetadataListener,
   validateApiListenerRouterDecisionPack,
   validateApiReadOnlyHealthRuntime,

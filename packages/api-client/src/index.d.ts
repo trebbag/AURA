@@ -12,11 +12,15 @@ export interface ApiClientGenerationReport {
   };
   generation: typeof apiClientGenerationContract;
   transportPolicy: typeof apiClientTransportPolicy;
+  transportPrerequisites: Readonly<Record<string, unknown>>;
   safety: typeof apiClientSafety;
 }
 
 export declare const apiClientSafety: Readonly<Record<string, boolean>>;
 export declare const apiClientTransportPolicy: Readonly<Record<string, unknown>>;
+export declare const apiClientTransportPrerequisiteSafety: Readonly<Record<string, boolean>>;
+export declare const apiClientTransportPrerequisiteDecisionPack: Readonly<Record<string, unknown>>;
+export declare const apiClientTransportPrerequisiteMatrix: readonly Readonly<Record<string, unknown>>[];
 export declare const apiClientGenerationContract: Readonly<{
   sourceGapId: 'SPEC_GAP-0039';
   sourceGapStatus: 'resolved';
@@ -35,8 +39,12 @@ export declare const apiClientGenerationContract: Readonly<{
 }>;
 export declare function buildApiClientRequestDescriptor(input?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
 export declare function buildApiClientGenerationReport(): ApiClientGenerationReport;
+export declare function buildApiClientTransportPrerequisiteReport(): Readonly<Record<string, unknown>>;
 export declare function parseApiClientEnvelopePreview(envelope?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
 export declare function readGeneratedOpenApiDeclaration(): Promise<string>;
+export declare function validateApiClientTransportPrerequisites(
+  input?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
 export declare function validateApiClientGeneration(): Promise<
   Readonly<{
     ok: boolean;
@@ -51,16 +59,22 @@ export declare function validateApiClientGeneration(): Promise<
     executableClientImplemented: false;
     performsHttpRequests: false;
     transportPolicySpecGapId: unknown;
+    transportPrerequisiteSpecGapRange: unknown;
   }>
 >;
 declare const defaultExport: Readonly<{
   apiClientGenerationContract: typeof apiClientGenerationContract;
   apiClientSafety: typeof apiClientSafety;
   apiClientTransportPolicy: typeof apiClientTransportPolicy;
+  apiClientTransportPrerequisiteDecisionPack: typeof apiClientTransportPrerequisiteDecisionPack;
+  apiClientTransportPrerequisiteMatrix: typeof apiClientTransportPrerequisiteMatrix;
+  apiClientTransportPrerequisiteSafety: typeof apiClientTransportPrerequisiteSafety;
   buildApiClientRequestDescriptor: typeof buildApiClientRequestDescriptor;
   buildApiClientGenerationReport: typeof buildApiClientGenerationReport;
+  buildApiClientTransportPrerequisiteReport: typeof buildApiClientTransportPrerequisiteReport;
   parseApiClientEnvelopePreview: typeof parseApiClientEnvelopePreview;
   readGeneratedOpenApiDeclaration: typeof readGeneratedOpenApiDeclaration;
+  validateApiClientTransportPrerequisites: typeof validateApiClientTransportPrerequisites;
   validateApiClientGeneration: typeof validateApiClientGeneration;
 }>;
 export default defaultExport;

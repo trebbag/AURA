@@ -7,6 +7,10 @@ import {
   apiDevHealthMetadataListenerPolicy,
   apiDevHealthMetadataListenerSafety,
   apiDevHealthMetadataRouteDescriptors,
+  apiAuditAccessLogPrerequisiteDecisionPack,
+  apiAuditAccessLogPrerequisiteMatrix,
+  apiAuthRbacRuntimePrerequisiteDecisionPack,
+  apiAuthRbacRuntimePrerequisiteMatrix,
   apiOperationStubs,
   apiRouteDescriptors,
   apiResponseEnvelopeContract,
@@ -15,6 +19,9 @@ import {
   apiRuntimeBoundaryContract,
   apiRuntimeReadinessBlocker,
   apiStubSafety,
+  apiNonHealthReadOnlyMetadataCandidateMatrix,
+  apiNonHealthReadOnlyMetadataSequencingDecision,
+  apiRuntimeNextDecisionPacketSafety,
   apiHandlerActivationDependencyMatrix,
   apiHandlerActivationInventory,
   apiHandlerDecisionPackForbiddenRuntimeExports,
@@ -40,6 +47,7 @@ import {
   recommendedFirstEndpointFamily,
   buildApiDevHealthListenerHardeningReport,
   buildApiDevHealthListenerRouteCoverageReport,
+  buildApiRuntimeNextDecisionPacketsReport,
   buildApiHealthMetadataEnvelope,
   buildApiDevHealthMetadataHttpResponse,
   buildApiDevHealthMetadataListenerReport,
@@ -61,6 +69,7 @@ import {
   previewApiRequestValidation,
   validateApiHandlerDecisionPack,
   validateApiDevHealthListenerHardening,
+  validateApiRuntimeNextDecisionPackets,
   validateApiDevHealthMetadataListener,
   validateApiListenerRouterDecisionPack,
   validateApiReadOnlyHealthRuntime,
@@ -810,6 +819,104 @@ const hardeningValidation = validateApiDevHealthListenerHardening();
 assert.equal(hardeningValidation.ok, true);
 assert.deepEqual(hardeningValidation.errors, []);
 
+assert.deepEqual(apiNonHealthReadOnlyMetadataSequencingDecision.specGapRange, ['SPEC_GAP-0616', 'SPEC_GAP-0625']);
+assert.equal(apiNonHealthReadOnlyMetadataSequencingDecision.status, 'resolved');
+assert.equal(apiNonHealthReadOnlyMetadataSequencingDecision.selectedOption, 'option-1');
+assert.equal(apiNonHealthReadOnlyMetadataSequencingDecision.currentActiveRuntimeLane, 'DEV_ONLY_HEALTH_METADATA_LISTENER');
+assert.equal(apiNonHealthReadOnlyMetadataSequencingDecision.nextLaneStatus, 'decision_packet_only');
+assert(apiNonHealthReadOnlyMetadataSequencingDecision.candidateOperationCount > 0);
+assert.equal(apiNonHealthReadOnlyMetadataSequencingDecision.excludedHealthOperationCount, 36);
+assert.equal(apiNonHealthReadOnlyMetadataSequencingDecision.implementationAuthorized, false);
+assert.equal(apiNonHealthReadOnlyMetadataSequencingDecision.requiredFutureSpecGapBeforeImplementation, true);
+assert.equal(apiNonHealthReadOnlyMetadataSequencingDecision.implementsNonHealthHandlers, false);
+assert.equal(apiNonHealthReadOnlyMetadataSequencingDecision.registersNonHealthHandlers, false);
+assert.equal(apiNonHealthReadOnlyMetadataSequencingDecision.productBehaviorImplemented, false);
+assert.equal(apiNonHealthReadOnlyMetadataCandidateMatrix.length, apiNonHealthReadOnlyMetadataSequencingDecision.candidateOperationCount);
+assert(apiNonHealthReadOnlyMetadataCandidateMatrix.every((candidate) => candidate.method === 'GET'));
+assert(apiNonHealthReadOnlyMetadataCandidateMatrix.every((candidate) => !candidate.path.endsWith('/health')));
+assert(apiNonHealthReadOnlyMetadataCandidateMatrix.every((candidate) => candidate.handlerImplemented === false));
+assert(apiNonHealthReadOnlyMetadataCandidateMatrix.every((candidate) => candidate.registeredInRouter === false));
+assert(apiNonHealthReadOnlyMetadataCandidateMatrix.some((candidate) => candidate.operationId === 'getApiV61M07Dashboard'));
+
+assert.deepEqual(apiAuthRbacRuntimePrerequisiteDecisionPack.specGapRange, ['SPEC_GAP-0626', 'SPEC_GAP-0635']);
+assert.equal(apiAuthRbacRuntimePrerequisiteDecisionPack.status, 'resolved');
+assert.equal(apiAuthRbacRuntimePrerequisiteDecisionPack.currentStatus, 'blocked_until_future_spec_gap');
+assert.equal(apiAuthRbacRuntimePrerequisiteDecisionPack.enforcementAuthorized, false);
+assert.equal(apiAuthRbacRuntimePrerequisiteDecisionPack.identityIntegrationAuthorized, false);
+assert.equal(apiAuthRbacRuntimePrerequisiteDecisionPack.deniedActionAuditAuthorized, false);
+assert.equal(apiAuthRbacRuntimePrerequisiteDecisionPack.breakGlassExecutionAuthorized, false);
+assert.equal(apiAuthRbacRuntimePrerequisiteDecisionPack.consentEvaluationAuthorized, false);
+assert.equal(apiAuthRbacRuntimePrerequisiteDecisionPack.enforcesAuthorization, false);
+assert.equal(apiAuthRbacRuntimePrerequisiteDecisionPack.enforcesRbac, false);
+assert.equal(apiAuthRbacRuntimePrerequisiteDecisionPack.deniesRealActions, false);
+assert.equal(apiAuthRbacRuntimePrerequisiteMatrix.length, 5);
+assert(apiAuthRbacRuntimePrerequisiteMatrix.some((prerequisite) => prerequisite.prerequisiteId === 'IDENTITY_BOUNDARY'));
+assert(apiAuthRbacRuntimePrerequisiteMatrix.some((prerequisite) => prerequisite.prerequisiteId === 'PERMISSION_ENFORCEMENT_MATRIX'));
+assert(apiAuthRbacRuntimePrerequisiteMatrix.every((prerequisite) => prerequisite.status.includes('future_spec_gap')));
+assert(apiAuthRbacRuntimePrerequisiteMatrix.every((prerequisite) => prerequisite.enforcesAuthorization !== true));
+assert(apiAuthRbacRuntimePrerequisiteMatrix.every((prerequisite) => prerequisite.enforcesRbac !== true));
+assert(apiAuthRbacRuntimePrerequisiteMatrix.every((prerequisite) => prerequisite.createsAuditRecords !== true));
+
+assert.deepEqual(apiAuditAccessLogPrerequisiteDecisionPack.specGapRange, ['SPEC_GAP-0646', 'SPEC_GAP-0655']);
+assert.equal(apiAuditAccessLogPrerequisiteDecisionPack.status, 'resolved');
+assert.equal(apiAuditAccessLogPrerequisiteDecisionPack.currentStatus, 'blocked_until_future_spec_gap');
+assert.equal(apiAuditAccessLogPrerequisiteDecisionPack.auditPersistenceAuthorized, false);
+assert.equal(apiAuditAccessLogPrerequisiteDecisionPack.accessLogPersistenceAuthorized, false);
+assert.equal(apiAuditAccessLogPrerequisiteDecisionPack.auditRecordCreationAuthorized, false);
+assert.equal(apiAuditAccessLogPrerequisiteDecisionPack.createsAuditRecords, false);
+assert.equal(apiAuditAccessLogPrerequisiteDecisionPack.persistsAuditRecords, false);
+assert.equal(apiAuditAccessLogPrerequisiteDecisionPack.persistsAccessLogs, false);
+assert.equal(apiAuditAccessLogPrerequisiteMatrix.length, 5);
+assert(apiAuditAccessLogPrerequisiteMatrix.some((prerequisite) => prerequisite.prerequisiteId === 'EVIDENCE_LABELS'));
+assert(apiAuditAccessLogPrerequisiteMatrix.some((prerequisite) => prerequisite.prerequisiteId === 'NO_PERSISTENCE_PROOF'));
+assert(apiAuditAccessLogPrerequisiteMatrix.every((prerequisite) => prerequisite.createsAuditRecords !== true));
+assert(apiAuditAccessLogPrerequisiteMatrix.every((prerequisite) => prerequisite.persistsAuditRecords !== true));
+assert(apiAuditAccessLogPrerequisiteMatrix.every((prerequisite) => prerequisite.persistsAccessLogs !== true));
+
+for (const [key, value] of Object.entries(apiRuntimeNextDecisionPacketSafety)) {
+  if (key === 'syntheticDataOnly' || key === 'metadataOnlyDecisionPackets') {
+    assert.equal(value, true);
+  } else {
+    assert.equal(value, false, `${key} must remain false`);
+  }
+}
+
+const runtimeNextDecisionPacketsReport = buildApiRuntimeNextDecisionPacketsReport();
+assert.equal(runtimeNextDecisionPacketsReport.sourceHealth.generatedSpecGaps, 0);
+assert.equal(runtimeNextDecisionPacketsReport.sourceHealth.productBehaviorImplemented, false);
+assert.equal(runtimeNextDecisionPacketsReport.nonHealthReadOnlySequencing.implementationAuthorized, false);
+assert.equal(runtimeNextDecisionPacketsReport.nonHealthReadOnlyCandidateCount, apiNonHealthReadOnlyMetadataCandidateMatrix.length);
+assert.equal(runtimeNextDecisionPacketsReport.authRbacPrerequisites.enforcementAuthorized, false);
+assert.equal(runtimeNextDecisionPacketsReport.auditAccessLogPrerequisites.auditPersistenceAuthorized, false);
+assert.equal(runtimeNextDecisionPacketsReport.currentHealthRuntime.healthHandlerCount, 36);
+assert.equal(runtimeNextDecisionPacketsReport.currentHealthRuntime.devHealthRouteCount, 36);
+assert.equal(runtimeNextDecisionPacketsReport.currentHealthRuntime.nonHealthRoutesExposed, 0);
+assert.equal(runtimeNextDecisionPacketsReport.safety.metadataOnlyDecisionPackets, true);
+assert.equal(runtimeNextDecisionPacketsReport.safety.productBehaviorImplemented, false);
+
+const runtimeNextDecisionPacketsValidation = validateApiRuntimeNextDecisionPackets({
+  operationId: 'getApiV61M07Dashboard'
+});
+assert.equal(runtimeNextDecisionPacketsValidation.ok, true);
+assert.deepEqual(runtimeNextDecisionPacketsValidation.errors, []);
+assert.equal(runtimeNextDecisionPacketsValidation.inputPreview.operationId, 'getApiV61M07Dashboard');
+assert.equal(runtimeNextDecisionPacketsValidation.inputPreview.sequencingStatus, 'sequencing_candidate_only');
+assert.equal(runtimeNextDecisionPacketsValidation.inputPreview.rawInputEchoed, false);
+
+const noisyRuntimeNextDecisionPacketsValidation = validateApiRuntimeNextDecisionPackets({
+  operationId: 'patient Jane Doe MRN 123',
+  payload: 'raw clinical text'
+});
+const noisyRuntimeNextDecisionPacketsJson = JSON.stringify(noisyRuntimeNextDecisionPacketsValidation.inputPreview);
+assert.equal(noisyRuntimeNextDecisionPacketsValidation.ok, true);
+assert.equal(noisyRuntimeNextDecisionPacketsValidation.inputPreview.operationId, 'unknown_operation');
+assert.equal(noisyRuntimeNextDecisionPacketsValidation.inputPreview.moduleId, 'unknown_module');
+assert.equal(noisyRuntimeNextDecisionPacketsValidation.inputPreview.sequencingStatus, 'not_a_non_health_readonly_candidate');
+assert.equal(noisyRuntimeNextDecisionPacketsValidation.inputPreview.rawInputEchoed, false);
+assert.equal(noisyRuntimeNextDecisionPacketsJson.includes('Jane Doe'), false);
+assert.equal(noisyRuntimeNextDecisionPacketsJson.includes('MRN'), false);
+assert.equal(noisyRuntimeNextDecisionPacketsJson.includes('raw clinical text'), false);
+
 const fallbackListener = createApiDevHealthMetadataListener({ port: 0, host: '0.0.0.0' });
 assert.equal(fallbackListener.host, '127.0.0.1');
 assert.equal(fallbackListener.bindsOnlyLocalhost, true);
@@ -932,6 +1039,14 @@ assert.equal(report.devHealthListenerHardening.hostFallbackEvidence.normalizedHo
 assert.equal(report.devHealthListenerHardening.lifecycleEvidence.startsServerOnImport, false);
 assert(report.devHealthListenerHardening.productionExposureBlockers.every((blocker) => blocker.currentlyAllowed === false));
 assert.equal(report.devHealthListenerHardening.productBehaviorImplemented, false);
+assert.equal(report.runtimeNextDecisionPackets.nonHealthReadOnlySequencing.status, 'resolved');
+assert.equal(report.runtimeNextDecisionPackets.nonHealthReadOnlySequencing.implementationAuthorized, false);
+assert.equal(report.runtimeNextDecisionPackets.nonHealthReadOnlyCandidateCount, apiNonHealthReadOnlyMetadataCandidateMatrix.length);
+assert.equal(report.runtimeNextDecisionPackets.authRbacPrerequisites.enforcementAuthorized, false);
+assert.equal(report.runtimeNextDecisionPackets.auditAccessLogPrerequisites.auditPersistenceAuthorized, false);
+assert.equal(report.runtimeNextDecisionPackets.currentHealthRuntime.nonHealthRoutesExposed, 0);
+assert.equal(report.runtimeNextDecisionPackets.safety.metadataOnlyDecisionPackets, true);
+assert.equal(report.runtimeNextDecisionPackets.safety.productBehaviorImplemented, false);
 
 const healthStub = getApiOperationStub('getApiV61M07Health');
 assert.equal(healthStub?.operationId, 'getApiV61M07Health');

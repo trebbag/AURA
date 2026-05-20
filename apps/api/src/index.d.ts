@@ -107,6 +107,7 @@ export interface ApiStubRegistryReport {
   listenerRouterDecisionPack: Readonly<Record<string, unknown>>;
   devHealthMetadataListener: Readonly<Record<string, unknown>>;
   devHealthListenerHardening: Readonly<Record<string, unknown>>;
+  runtimeNextDecisionPackets: Readonly<Record<string, unknown>>;
   safety: typeof apiStubSafety;
 }
 
@@ -217,6 +218,13 @@ export declare const apiDevHealthMetadataListenerPolicy: Readonly<Record<string,
 export declare const apiDevHealthMetadataRouteDescriptors: readonly Readonly<Record<string, unknown>>[];
 export declare const apiDevHealthListenerHardeningPolicy: Readonly<Record<string, unknown>>;
 export declare const apiDevHealthListenerProductionExposureBlockers: readonly Readonly<Record<string, unknown>>[];
+export declare const apiRuntimeNextDecisionPacketSafety: Readonly<Record<string, boolean>>;
+export declare const apiNonHealthReadOnlyMetadataSequencingDecision: Readonly<Record<string, unknown>>;
+export declare const apiNonHealthReadOnlyMetadataCandidateMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare const apiAuthRbacRuntimePrerequisiteDecisionPack: Readonly<Record<string, unknown>>;
+export declare const apiAuthRbacRuntimePrerequisiteMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare const apiAuditAccessLogPrerequisiteDecisionPack: Readonly<Record<string, unknown>>;
+export declare const apiAuditAccessLogPrerequisiteMatrix: readonly Readonly<Record<string, unknown>>[];
 export declare const apiOperationStubs: readonly ApiOperationStub[];
 export declare const apiOperationStubsById: Partial<Record<OperationId, ApiOperationStub>>;
 export declare const apiOperationStubsByModule: Partial<Record<ModuleId, readonly ApiOperationStub[]>>;
@@ -254,6 +262,10 @@ export declare function validateApiDevHealthMetadataListener(): Readonly<Record<
 export declare function buildApiDevHealthListenerRouteCoverageReport(): Readonly<Record<string, unknown>>;
 export declare function buildApiDevHealthListenerHardeningReport(): Readonly<Record<string, unknown>>;
 export declare function validateApiDevHealthListenerHardening(): Readonly<Record<string, unknown>>;
+export declare function buildApiRuntimeNextDecisionPacketsReport(): Readonly<Record<string, unknown>>;
+export declare function validateApiRuntimeNextDecisionPackets(
+  input?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
 export declare function buildApiStubRegistryReport(): ApiStubRegistryReport;
 export declare function validateApiStubRegistry(): Readonly<{
   ok: boolean;
@@ -295,6 +307,13 @@ declare const defaultExport: Readonly<{
   apiDevHealthMetadataListenerPolicy: typeof apiDevHealthMetadataListenerPolicy;
   apiDevHealthMetadataListenerSafety: typeof apiDevHealthMetadataListenerSafety;
   apiDevHealthMetadataRouteDescriptors: typeof apiDevHealthMetadataRouteDescriptors;
+  apiRuntimeNextDecisionPacketSafety: typeof apiRuntimeNextDecisionPacketSafety;
+  apiNonHealthReadOnlyMetadataSequencingDecision: typeof apiNonHealthReadOnlyMetadataSequencingDecision;
+  apiNonHealthReadOnlyMetadataCandidateMatrix: typeof apiNonHealthReadOnlyMetadataCandidateMatrix;
+  apiAuthRbacRuntimePrerequisiteDecisionPack: typeof apiAuthRbacRuntimePrerequisiteDecisionPack;
+  apiAuthRbacRuntimePrerequisiteMatrix: typeof apiAuthRbacRuntimePrerequisiteMatrix;
+  apiAuditAccessLogPrerequisiteDecisionPack: typeof apiAuditAccessLogPrerequisiteDecisionPack;
+  apiAuditAccessLogPrerequisiteMatrix: typeof apiAuditAccessLogPrerequisiteMatrix;
   apiHandlerActivationDependencyMatrix: typeof apiHandlerActivationDependencyMatrix;
   apiHandlerActivationInventory: typeof apiHandlerActivationInventory;
   apiHandlerDecisionPackForbiddenRuntimeExports: typeof apiHandlerDecisionPackForbiddenRuntimeExports;
@@ -321,6 +340,7 @@ declare const defaultExport: Readonly<{
   buildApiDevHealthListenerRouteCoverageReport: typeof buildApiDevHealthListenerRouteCoverageReport;
   buildApiDevHealthMetadataHttpResponse: typeof buildApiDevHealthMetadataHttpResponse;
   buildApiDevHealthMetadataListenerReport: typeof buildApiDevHealthMetadataListenerReport;
+  buildApiRuntimeNextDecisionPacketsReport: typeof buildApiRuntimeNextDecisionPacketsReport;
   buildApiHealthMetadataEnvelope: typeof buildApiHealthMetadataEnvelope;
   buildApiHandlerDecisionPackReport: typeof buildApiHandlerDecisionPackReport;
   buildApiListenerRouterDecisionPackReport: typeof buildApiListenerRouterDecisionPackReport;
@@ -340,6 +360,7 @@ declare const defaultExport: Readonly<{
   previewApiRequestValidation: typeof previewApiRequestValidation;
   validateApiHandlerDecisionPack: typeof validateApiHandlerDecisionPack;
   validateApiDevHealthListenerHardening: typeof validateApiDevHealthListenerHardening;
+  validateApiRuntimeNextDecisionPackets: typeof validateApiRuntimeNextDecisionPackets;
   validateApiDevHealthMetadataListener: typeof validateApiDevHealthMetadataListener;
   validateApiListenerRouterDecisionPack: typeof validateApiListenerRouterDecisionPack;
   validateApiReadOnlyHealthRuntime: typeof validateApiReadOnlyHealthRuntime;
