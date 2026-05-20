@@ -1515,3 +1515,94 @@ Completed locally on 2026-05-20 as a stacked branch from `codex/aura-api-handler
 ## Next Stop Condition
 
 Stop for human review at Spree 487. A later explicit SPEC_GAP is required before adding a live server/listener, router registration, non-health handlers, auth/RBAC enforcement, audit persistence, idempotency storage, database access, event/workflow side effects, API client transport, writeback, or product behavior.
+
+---
+
+# Spree 488-527: API Listener/Router Activation Decision Pack
+
+## Status
+
+Completed locally on 2026-05-20 as a stacked branch from `codex/aura-readonly-health-metadata-api-spree-487`. Human review is required before adding any live server/listener, router registration, route mounting, non-health endpoint exposure, authorization enforcement, audit persistence, idempotency store, database access, event/workflow side effect, API client transport, Azure exposure, writeback, or product behavior. This tranche is metadata-only listener/router activation decision evidence.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0496-api-listener-router-activation-inventory.md`
+- `SPEC_GAP-0497-api-listener-router-source-artifact-lock.md`
+- `SPEC_GAP-0498-api-server-bootstrap-decision-boundary.md`
+- `SPEC_GAP-0499-api-router-registration-decision-boundary.md`
+- `SPEC_GAP-0500-api-health-route-exposure-candidate.md`
+- `SPEC_GAP-0501-api-dev-only-listener-boundary.md`
+- `SPEC_GAP-0502-api-no-production-deployment-boundary.md`
+- `SPEC_GAP-0503-api-listener-auth-rbac-dependency.md`
+- `SPEC_GAP-0504-api-listener-audit-access-log-dependency.md`
+- `SPEC_GAP-0505-api-listener-security-header-cors-rate-limit-policy.md`
+- `SPEC_GAP-0506-api-listener-observability-phi-safe-logging-boundary.md`
+- `SPEC_GAP-0507-api-listener-error-serialization-boundary.md`
+- `SPEC_GAP-0508-api-listener-request-parsing-boundary.md`
+- `SPEC_GAP-0509-api-listener-response-serialization-boundary.md`
+- `SPEC_GAP-0510-api-non-health-route-exposure-blocker.md`
+- `SPEC_GAP-0511-api-listener-no-live-dependency-probe-policy.md`
+- `SPEC_GAP-0512-api-listener-no-event-workflow-side-effect-policy.md`
+- `SPEC_GAP-0513-api-listener-no-api-client-transport-coupling-policy.md`
+- `SPEC_GAP-0514-api-listener-no-cloud-deployment-exposure-policy.md`
+- `SPEC_GAP-0515-api-listener-forbidden-export-scan.md`
+- `SPEC_GAP-0516-api-router-descriptor-readiness-policy.md`
+- `SPEC_GAP-0517-api-health-handler-router-compatibility-matrix.md`
+- `SPEC_GAP-0518-api-health-listener-acceptance-test-pack.md`
+- `SPEC_GAP-0519-api-health-listener-negative-path-test-requirements.md`
+- `SPEC_GAP-0520-api-listener-ci-local-gate-integration.md`
+- `SPEC_GAP-0521-api-listener-generated-control-freshness.md`
+- `SPEC_GAP-0522-api-listener-security-review.md`
+- `SPEC_GAP-0523-api-listener-healthcare-safety-review.md`
+- `SPEC_GAP-0524-api-listener-privacy-redaction-review.md`
+- `SPEC_GAP-0525-api-listener-pr-evidence-pack.md`
+- `SPEC_GAP-0526-api-listener-release-boundary-language.md`
+- `SPEC_GAP-0527-api-first-live-exposure-lane-recommendation.md`
+- `SPEC_GAP-0528-api-listener-runtime-blocker-register.md`
+- `SPEC_GAP-0529-api-listener-stack-branch-pr-packaging.md`
+- `SPEC_GAP-0530-api-listener-no-readiness-overclaim-policy.md`
+- `SPEC_GAP-0531-api-listener-dependency-advisory-followup.md`
+- `SPEC_GAP-0532-api-listener-human-review-command-pack.md`
+- `SPEC_GAP-0533-api-listener-qa-evidence-index.md`
+- `SPEC_GAP-0534-api-listener-next-runtime-blocker-index.md`
+- `SPEC_GAP-0535-api-listener-human-review-checkpoint.md`
+
+## Implementation Summary
+
+- Extended `@aura/api` with `apiListenerRouterActivationPolicy`, `apiListenerRouterActivationBlockerMatrix`, `apiHealthHandlerRouterCompatibilityMatrix`, `recommendedFirstLiveApiExposureLane`, `apiListenerRouterForbiddenRuntimeExports`, `buildApiListenerRouterDecisionPackReport()`, and `validateApiListenerRouterDecisionPack()`.
+- The new decision pack recommends `DEV_ONLY_HEALTH_METADATA_LISTENER` as the next future explicit SPEC_GAP lane only. It does not authorize implementation.
+- Added compatibility metadata for all 36 import-only read-only health metadata handlers. Each remains `registeredInRouter: false`, `exposesHttpEndpoint: false`, `startsServer: false`, and `productBehaviorImplemented: false`.
+- Added a blocker matrix for server bootstrap/listener, router registration, auth/RBAC exposure policy, audit/access logging, security headers/CORS/rate limits, request/response serialization, deployment/cloud exposure, and health endpoint acceptance tests.
+- Added forbidden-export smoke coverage for listener/router names such as `startServer`, `listen`, `createHttpServer`, `registerRouter`, `registerRoute`, `mountHealthRoute`, `exposeEndpoint`, and `handleHttpRequest`.
+- Refreshed generated source-control artifacts with `pnpm spec:index`; `generatedSpecGaps` remained `0`.
+
+## Tests Run
+
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## QA / Healthcare-Safety Review
+
+- This tranche does not start servers, listen on ports, open network sockets, register routers, register endpoint handlers, mount routes, expose HTTP endpoints, mount middleware, parse live requests, serialize live HTTP responses, perform HTTP requests, enforce authorization or RBAC, authorize actions, deny real actions, create audit records, persist audit records, deduplicate idempotency keys, access databases, emit events, consume events, replay events, create dead letters, route workflows, call identity systems, call external systems, provision Azure resources, create synthetic patient records, perform writeback, send patient communications, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control decisioning, perform AI behavior, or implement product behavior.
+- PHI-safe output is limited to source-backed operation IDs, route paths, module IDs, HTTP method labels, handler status labels, dependency labels, security-control labels, source artifact paths, SPEC_GAP IDs, counts, and disabled behavior flags.
+- This is not a deployable API service and does not prove MVP, pilot, production, compliance, or commercial readiness.
+
+## Build Hygiene Notes
+
+- `generatedSpecGaps` remained `0`.
+- `pnpm ci:security` passed under the repo's high/critical gate policy. It continued to report the known single moderate advisory; this tranche records it as follow-up-only and performs no dependency upgrade.
+
+## Next Stop Condition
+
+Stop for human review at Spree 527. A later explicit SPEC_GAP is required before adding a live server/listener, router registration, route mounting, non-health handlers, auth/RBAC enforcement, audit persistence, idempotency storage, database access, event/workflow side effects, API client transport, Azure provisioning or exposure, writeback, or product behavior.

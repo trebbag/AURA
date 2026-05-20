@@ -14,6 +14,11 @@ import {
   apiHandlerActivationInventory,
   apiHandlerDecisionPackForbiddenRuntimeExports,
   apiHandlerDecisionPackSafety,
+  apiHealthHandlerRouterCompatibilityMatrix,
+  apiListenerRouterActivationBlockerMatrix,
+  apiListenerRouterActivationPolicy,
+  apiListenerRouterDecisionPackSafety,
+  apiListenerRouterForbiddenRuntimeExports,
   apiOperationFamilyTaxonomy,
   apiOperationRiskTierMatrix,
   apiReadOnlyHealthEndpointDescriptors,
@@ -26,9 +31,11 @@ import {
   apiDisabledValidationShellReadinessMatrix,
   apiDisabledValidationShellSafety,
   apiRuntimePhiSafeErrorExpansion,
+  recommendedFirstLiveApiExposureLane,
   recommendedFirstEndpointFamily,
   buildApiHealthMetadataEnvelope,
   buildApiHandlerDecisionPackReport,
+  buildApiListenerRouterDecisionPackReport,
   buildApiReadOnlyHealthRuntimeReport,
   buildApiDisabledValidationShellReport,
   buildApiResponseEnvelopePreview,
@@ -43,6 +50,7 @@ import {
   previewApiDisabledValidationShell,
   previewApiRequestValidation,
   validateApiHandlerDecisionPack,
+  validateApiListenerRouterDecisionPack,
   validateApiReadOnlyHealthRuntime,
   validateApiDisabledValidationShell,
   validateApiStubRegistry
@@ -543,6 +551,118 @@ const readOnlyHealthRuntimeValidation = validateApiReadOnlyHealthRuntime();
 assert.equal(readOnlyHealthRuntimeValidation.ok, true);
 assert.deepEqual(readOnlyHealthRuntimeValidation.errors, []);
 
+assert.deepEqual(apiListenerRouterActivationPolicy.specGapRange, ['SPEC_GAP-0496', 'SPEC_GAP-0535']);
+assert.equal(apiListenerRouterActivationPolicy.status, 'resolved');
+assert.equal(apiListenerRouterActivationPolicy.selectedOption, 'option-1');
+assert.equal(apiListenerRouterActivationPolicy.implementation, 'metadata_only_listener_router_decision_pack');
+assert.equal(apiListenerRouterActivationPolicy.recommendedFutureLane, 'DEV_ONLY_HEALTH_METADATA_LISTENER');
+assert.equal(apiListenerRouterActivationPolicy.recommendationOnly, true);
+assert.equal(apiListenerRouterActivationPolicy.implementationAuthorized, false);
+assert.equal(apiListenerRouterActivationPolicy.futureActivationRequiresSpecGap, true);
+assert.equal(apiListenerRouterActivationPolicy.healthHandlerCount, 36);
+assert.equal(apiListenerRouterActivationPolicy.nonHealthOperationCount, 1242);
+assert.equal(apiListenerRouterActivationPolicy.sourceBackedOperationCount, 1278);
+assert.equal(apiListenerRouterActivationPolicy.activeListenerCount, 0);
+assert.equal(apiListenerRouterActivationPolicy.activeRouterCount, 0);
+assert.equal(apiListenerRouterActivationPolicy.activeExposedRouteCount, 0);
+assert.equal(apiListenerRouterActivationPolicy.startsServer, false);
+assert.equal(apiListenerRouterActivationPolicy.listensOnPort, false);
+assert.equal(apiListenerRouterActivationPolicy.registersRouter, false);
+assert.equal(apiListenerRouterActivationPolicy.registersEndpointHandlers, false);
+assert.equal(apiListenerRouterActivationPolicy.exposesHttpEndpoints, false);
+assert.equal(apiListenerRouterActivationPolicy.productBehaviorImplemented, false);
+
+assert.equal(apiListenerRouterActivationBlockerMatrix.length, 8);
+assert(apiListenerRouterActivationBlockerMatrix.some((blocker) => blocker.blockerId === 'SERVER_BOOTSTRAP_AND_LISTENER'));
+assert(apiListenerRouterActivationBlockerMatrix.some((blocker) => blocker.blockerId === 'ROUTER_REGISTRATION_BOUNDARY'));
+assert(apiListenerRouterActivationBlockerMatrix.some((blocker) => blocker.blockerId === 'AUTH_RBAC_EXPOSURE_POLICY'));
+assert(apiListenerRouterActivationBlockerMatrix.every((blocker) => blocker.implementationAuthorized === false));
+assert(apiListenerRouterActivationBlockerMatrix.every((blocker) => blocker.startsServer === false));
+assert(apiListenerRouterActivationBlockerMatrix.every((blocker) => blocker.registersRouter === false));
+assert(apiListenerRouterActivationBlockerMatrix.every((blocker) => blocker.productBehaviorImplemented === false));
+
+assert.equal(apiHealthHandlerRouterCompatibilityMatrix.length, 36);
+const healthRouterCompatibility = apiHealthHandlerRouterCompatibilityMatrix.find(
+  (entry) => entry.operationId === 'getApiV61M07Health'
+);
+assert.equal(healthRouterCompatibility?.moduleId, 'M07');
+assert.equal(healthRouterCompatibility?.method, 'GET');
+assert.equal(healthRouterCompatibility?.path, '/api/v6.1/m07/health');
+assert.equal(healthRouterCompatibility?.futureExposureCandidate, true);
+assert.equal(healthRouterCompatibility?.routerCompatibilityStatus, 'compatible_metadata_only_not_registered');
+assert.equal(healthRouterCompatibility?.routeRegistrationStatus, 'not_registered_decision_only');
+assert.equal(healthRouterCompatibility?.registeredInRouter, false);
+assert.equal(healthRouterCompatibility?.exposesHttpEndpoint, false);
+assert.equal(healthRouterCompatibility?.startsServer, false);
+assert.equal(healthRouterCompatibility?.productBehaviorImplemented, false);
+assert(apiHealthHandlerRouterCompatibilityMatrix.every((entry) => entry.registeredInRouter === false));
+assert(apiHealthHandlerRouterCompatibilityMatrix.every((entry) => entry.exposesHttpEndpoint === false));
+
+assert.equal(recommendedFirstLiveApiExposureLane.laneId, 'DEV_ONLY_HEALTH_METADATA_LISTENER');
+assert.equal(recommendedFirstLiveApiExposureLane.status, 'recommended_for_future_explicit_spec_gap_only');
+assert.equal(recommendedFirstLiveApiExposureLane.recommendationOnly, true);
+assert.equal(recommendedFirstLiveApiExposureLane.implementationAuthorized, false);
+assert.equal(recommendedFirstLiveApiExposureLane.candidateHandlerCount, 36);
+assert.equal(recommendedFirstLiveApiExposureLane.excludedNonHealthOperationCount, 1242);
+assert.equal(recommendedFirstLiveApiExposureLane.requiredFutureSpecGapBeforeImplementation, true);
+assert.equal(recommendedFirstLiveApiExposureLane.startsServer, false);
+assert.equal(recommendedFirstLiveApiExposureLane.registersRouter, false);
+assert.equal(recommendedFirstLiveApiExposureLane.productBehaviorImplemented, false);
+
+for (const forbiddenExportName of apiListenerRouterForbiddenRuntimeExports) {
+  assert.equal(Object.hasOwn(apiExports, forbiddenExportName), false, `${forbiddenExportName} must not be exported`);
+}
+
+for (const [key, value] of Object.entries(apiListenerRouterDecisionPackSafety)) {
+  if (key === 'syntheticDataOnly' || key === 'readOnlyHealthHandlersRemainImportOnly') {
+    assert.equal(value, true);
+  } else {
+    assert.equal(value, false, `${key} must remain false`);
+  }
+}
+
+const listenerRouterDecisionPackReport = buildApiListenerRouterDecisionPackReport();
+assert.equal(listenerRouterDecisionPackReport.sourceHealth.generatedSpecGaps, 0);
+assert.equal(listenerRouterDecisionPackReport.sourceHealth.productBehaviorImplemented, false);
+assert.equal(listenerRouterDecisionPackReport.policy.status, 'resolved');
+assert.equal(listenerRouterDecisionPackReport.policy.implementationAuthorized, false);
+assert.equal(listenerRouterDecisionPackReport.compatibilityCount, 36);
+assert.equal(listenerRouterDecisionPackReport.readOnlyHealthRuntimeValidation.ok, true);
+assert.equal(listenerRouterDecisionPackReport.readOnlyHealthRuntimeValidation.handlerCount, 36);
+assert.equal(listenerRouterDecisionPackReport.readOnlyHealthRuntimeValidation.nonHealthOperationCount, 1242);
+assert.deepEqual(listenerRouterDecisionPackReport.forbiddenRuntimeExportsDetected, []);
+assert.equal(listenerRouterDecisionPackReport.activeListenerCount, 0);
+assert.equal(listenerRouterDecisionPackReport.activeRouterCount, 0);
+assert.equal(listenerRouterDecisionPackReport.activeExposedRouteCount, 0);
+assert.equal(listenerRouterDecisionPackReport.nonHealthRoutesExposed, 0);
+assert.equal(listenerRouterDecisionPackReport.recommendedFirstLiveApiExposureLane.implementationAuthorized, false);
+assert.equal(listenerRouterDecisionPackReport.safety.startsServer, false);
+assert.equal(listenerRouterDecisionPackReport.safety.productBehaviorImplemented, false);
+
+const listenerRouterValidation = validateApiListenerRouterDecisionPack({
+  operationId: 'getApiV61M07Health'
+});
+assert.equal(listenerRouterValidation.ok, true);
+assert.deepEqual(listenerRouterValidation.errors, []);
+assert.equal(listenerRouterValidation.inputPreview.operationId, 'getApiV61M07Health');
+assert.equal(listenerRouterValidation.inputPreview.moduleId, 'M07');
+assert.equal(listenerRouterValidation.inputPreview.routerCompatibilityStatus, 'compatible_metadata_only_not_registered');
+assert.equal(listenerRouterValidation.inputPreview.rawInputEchoed, false);
+
+const noisyListenerRouterValidation = validateApiListenerRouterDecisionPack({
+  operationId: 'patient Jane Doe MRN 123',
+  payload: 'raw clinical text'
+});
+const noisyListenerRouterJson = JSON.stringify(noisyListenerRouterValidation.inputPreview);
+assert.equal(noisyListenerRouterValidation.ok, true);
+assert.equal(noisyListenerRouterValidation.inputPreview.operationId, 'unknown_operation');
+assert.equal(noisyListenerRouterValidation.inputPreview.moduleId, 'unknown_module');
+assert.equal(noisyListenerRouterValidation.inputPreview.routerCompatibilityStatus, 'not_a_health_route_candidate');
+assert.equal(noisyListenerRouterValidation.inputPreview.rawInputEchoed, false);
+assert.equal(noisyListenerRouterJson.includes('Jane Doe'), false);
+assert.equal(noisyListenerRouterJson.includes('MRN'), false);
+assert.equal(noisyListenerRouterJson.includes('raw clinical text'), false);
+
 const report = buildApiStubRegistryReport();
 assert.equal(report.sourceHealth.generatedSpecGaps, 0);
 assert.equal(report.sourceHealth.productBehaviorImplemented, false);
@@ -577,6 +697,15 @@ assert.equal(report.readOnlyHealthRuntime.nonHealthResponse.ok, false);
 assert.equal(report.readOnlyHealthRuntime.noisyResponse.ok, false);
 assert.equal(report.readOnlyHealthRuntime.safety.startsServer, false);
 assert.equal(report.readOnlyHealthRuntime.safety.productBehaviorImplemented, false);
+assert.equal(report.listenerRouterDecisionPack.policy.status, 'resolved');
+assert.equal(report.listenerRouterDecisionPack.policy.implementationAuthorized, false);
+assert.equal(report.listenerRouterDecisionPack.compatibilityCount, 36);
+assert.equal(report.listenerRouterDecisionPack.activeListenerCount, 0);
+assert.equal(report.listenerRouterDecisionPack.activeRouterCount, 0);
+assert.equal(report.listenerRouterDecisionPack.activeExposedRouteCount, 0);
+assert.equal(report.listenerRouterDecisionPack.recommendedFirstLiveApiExposureLane.implementationAuthorized, false);
+assert.equal(report.listenerRouterDecisionPack.safety.startsServer, false);
+assert.equal(report.listenerRouterDecisionPack.safety.productBehaviorImplemented, false);
 
 const healthStub = getApiOperationStub('getApiV61M07Health');
 assert.equal(healthStub?.operationId, 'getApiV61M07Health');

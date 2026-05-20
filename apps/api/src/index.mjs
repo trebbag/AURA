@@ -1595,6 +1595,310 @@ export function validateApiReadOnlyHealthRuntime() {
   });
 }
 
+const apiListenerRouterDecisionPackSourceArtifacts = Object.freeze([
+  'AGENTS.md',
+  'docs/generated/build-ledger.md',
+  'docs/generated/spec-index.md',
+  'docs/generated/SPEC_GAPS.md',
+  'docs/spec-gaps/SPEC_GAP-0495-readonly-health-human-review-checkpoint.md',
+  'docs/specs/v6_1/AURA_ClinicOS_OpenAPI_Expanded_v6_1.yaml',
+  'packages/contracts/src/index.mjs',
+  'apps/api/src/index.mjs',
+  'apps/api/src/api-stubs-smoke.mjs'
+]);
+
+export const apiListenerRouterDecisionPackSafety = Object.freeze({
+  syntheticDataOnly: true,
+  readOnlyHealthHandlersRemainImportOnly: true,
+  productBehaviorImplemented: false,
+  startsServer: false,
+  listensOnPort: false,
+  opensNetworkSockets: false,
+  registersRouter: false,
+  registersEndpointHandlers: false,
+  registersNonHealthHandlers: false,
+  exposesHttpEndpoints: false,
+  mountsMiddleware: false,
+  validatesLiveRequests: false,
+  parsesRuntimePayloads: false,
+  serializesRuntimeResponses: false,
+  performsHttpRequests: false,
+  enforcesAuthorization: false,
+  enforcesRbac: false,
+  authorizesActions: false,
+  deniesRealActions: false,
+  createsAuditRecords: false,
+  persistsAuditRecords: false,
+  performsIdempotencyDeduplication: false,
+  performsDatabaseAccess: false,
+  emitsEvents: false,
+  consumesEvents: false,
+  replaysEvents: false,
+  createsDeadLetters: false,
+  implementsWorkflowRouting: false,
+  callsIdentitySystems: false,
+  callsExternalSystems: false,
+  provisionsAzureResources: false,
+  createsSyntheticPatientRecords: false,
+  performsWriteback: false,
+  sendsPatientCommunications: false,
+  performsClinicalDecisioning: false,
+  performsBillingCodingOrClaimActions: false,
+  performsInfectionControlDecisioning: false,
+  performsAiBehavior: false
+});
+
+export const apiListenerRouterForbiddenRuntimeExports = Object.freeze([
+  'startServer',
+  'listen',
+  'createHttpServer',
+  'createServer',
+  'registerRouter',
+  'registerRoute',
+  'registerEndpointHandler',
+  'mountHealthRoute',
+  'mountMiddleware',
+  'exposeEndpoint',
+  'serveHttp',
+  'handleHttpRequest'
+]);
+
+export const apiListenerRouterActivationPolicy = Object.freeze({
+  specGapRange: Object.freeze(['SPEC_GAP-0496', 'SPEC_GAP-0535']),
+  status: 'resolved',
+  selectedOption: 'option-1',
+  implementation: 'metadata_only_listener_router_decision_pack',
+  sourceArtifacts: apiListenerRouterDecisionPackSourceArtifacts,
+  currentRuntimeBoundary: 'import-only read-only health metadata handlers',
+  recommendedFutureLane: 'DEV_ONLY_HEALTH_METADATA_LISTENER',
+  recommendationOnly: true,
+  implementationAuthorized: false,
+  futureActivationRequiresSpecGap: true,
+  healthHandlerCount: apiReadOnlyHealthEndpointDescriptors.length,
+  nonHealthOperationCount: apiReadOnlyHealthMetadataRuntimePolicy.nonHealthOperationCount,
+  sourceBackedOperationCount: apiOperationStubs.length,
+  activeListenerCount: 0,
+  activeRouterCount: 0,
+  activeExposedRouteCount: 0,
+  responseEnvelopeFields: apiResponseEnvelopeContract.fields,
+  allowedEvidenceLabels: Object.freeze([
+    'operation ID',
+    'module ID',
+    'route path',
+    'HTTP method label',
+    'source artifact path',
+    'SPEC_GAP ID',
+    'dependency label',
+    'security control label',
+    'disabled behavior flag',
+    'count'
+  ]),
+  forbiddenSensitiveValues: apiHandlerDecisionPackForbiddenValues,
+  nextDecisionQuestion:
+    'Should AURA expose the 36 read-only health metadata handlers through a dev-only listener/router in a later tranche?',
+  ...apiListenerRouterDecisionPackSafety
+});
+
+function freezeListenerRouterBlocker(blocker) {
+  return Object.freeze({
+    status: 'blocked_until_future_spec_gap',
+    implementationAuthorized: false,
+    startsServer: false,
+    listensOnPort: false,
+    registersRouter: false,
+    registersEndpointHandlers: false,
+    productBehaviorImplemented: false,
+    ...blocker
+  });
+}
+
+export const apiListenerRouterActivationBlockerMatrix = Object.freeze([
+  freezeListenerRouterBlocker({
+    blockerId: 'SERVER_BOOTSTRAP_AND_LISTENER',
+    sourceSpecGapId: 'SPEC_GAP-0496',
+    requiredFutureDecision: 'Select dev-only server bootstrap behavior, allowed host/port policy, and shutdown semantics.',
+    riskLabels: Object.freeze(['network_exposure', 'deployment_boundary'])
+  }),
+  freezeListenerRouterBlocker({
+    blockerId: 'ROUTER_REGISTRATION_BOUNDARY',
+    sourceSpecGapId: 'SPEC_GAP-0499',
+    requiredFutureDecision: 'Authorize whether the 36 health metadata handlers may be mounted as route registrations.',
+    riskLabels: Object.freeze(['route_exposure', 'non_health_route_exclusion'])
+  }),
+  freezeListenerRouterBlocker({
+    blockerId: 'AUTH_RBAC_EXPOSURE_POLICY',
+    sourceSpecGapId: 'SPEC_GAP-0503',
+    requiredFutureDecision: 'Decide whether exposed health metadata endpoints require auth/RBAC or remain dev-only.',
+    riskLabels: Object.freeze(['identity_boundary', 'rbac_dependency'])
+  }),
+  freezeListenerRouterBlocker({
+    blockerId: 'AUDIT_AND_ACCESS_LOG_POLICY',
+    sourceSpecGapId: 'SPEC_GAP-0504',
+    requiredFutureDecision: 'Define PHI-safe access logging and audit behavior before any exposed endpoint exists.',
+    riskLabels: Object.freeze(['audit_dependency', 'privacy_logging'])
+  }),
+  freezeListenerRouterBlocker({
+    blockerId: 'SECURITY_HEADER_CORS_RATE_LIMIT_POLICY',
+    sourceSpecGapId: 'SPEC_GAP-0505',
+    requiredFutureDecision: 'Define CORS, security header, and rate-limit policy for any listener exposure.',
+    riskLabels: Object.freeze(['api_security', 'abuse_prevention'])
+  }),
+  freezeListenerRouterBlocker({
+    blockerId: 'REQUEST_RESPONSE_SERIALIZATION_POLICY',
+    sourceSpecGapId: 'SPEC_GAP-0508',
+    requiredFutureDecision: 'Define live request parsing and HTTP response serialization boundaries without payload echo.',
+    riskLabels: Object.freeze(['phi_safe_errors', 'runtime_payload_boundary'])
+  }),
+  freezeListenerRouterBlocker({
+    blockerId: 'DEPLOYMENT_AND_CLOUD_EXPOSURE_POLICY',
+    sourceSpecGapId: 'SPEC_GAP-0514',
+    requiredFutureDecision: 'Keep listener work local/dev-only unless a separate Azure/deployment SPEC_GAP authorizes exposure.',
+    riskLabels: Object.freeze(['cloud_exposure', 'environment_boundary'])
+  }),
+  freezeListenerRouterBlocker({
+    blockerId: 'HEALTH_ENDPOINT_ACCEPTANCE_TESTS',
+    sourceSpecGapId: 'SPEC_GAP-0518',
+    requiredFutureDecision: 'Approve live-listener tests for all 36 health routes and negative paths before implementation.',
+    riskLabels: Object.freeze(['acceptance_gate', 'regression_coverage'])
+  })
+]);
+
+export const apiHealthHandlerRouterCompatibilityMatrix = Object.freeze(
+  apiReadOnlyHealthEndpointDescriptors.map((descriptor) =>
+    Object.freeze({
+      specGapId: 'SPEC_GAP-0517',
+      operationId: descriptor.operationId,
+      moduleId: descriptor.moduleId,
+      method: descriptor.method,
+      path: descriptor.path,
+      handlerStatus: descriptor.handlerStatus,
+      handlerImplemented: descriptor.handlerImplemented,
+      futureExposureCandidate: true,
+      routerCompatibilityStatus: 'compatible_metadata_only_not_registered',
+      routeRegistrationStatus: 'not_registered_decision_only',
+      registeredInRouter: false,
+      exposesHttpEndpoint: false,
+      startsServer: false,
+      listensOnPort: false,
+      productBehaviorImplemented: false
+    })
+  )
+);
+
+export const recommendedFirstLiveApiExposureLane = Object.freeze({
+  specGapId: 'SPEC_GAP-0527',
+  laneId: 'DEV_ONLY_HEALTH_METADATA_LISTENER',
+  status: 'recommended_for_future_explicit_spec_gap_only',
+  recommendationOnly: true,
+  implementationAuthorized: false,
+  candidateHandlerCount: apiHealthHandlerRouterCompatibilityMatrix.length,
+  excludedNonHealthOperationCount: apiReadOnlyHealthMetadataRuntimePolicy.nonHealthOperationCount,
+  rationale: Object.freeze([
+    'uses the existing 36 source-backed read-only health metadata handlers',
+    'can be constrained to dev-only exposure in a future SPEC_GAP',
+    'does not require database access, audit persistence, event middleware, workflow routing, API client transport, Azure provisioning, writeback, or product behavior'
+  ]),
+  requiredFutureSpecGapBeforeImplementation: true,
+  requiredFutureAcceptanceTests: Object.freeze([
+    'all 36 health routes return canonical envelopes through the listener',
+    'all non-health routes remain unavailable',
+    'wrong method, wrong path, unknown operation, and runtime payloads fail with PHI-safe errors',
+    'server can start and shut down deterministically in tests without external services',
+    'no auth, audit, database, event, workflow, writeback, or product side effects occur'
+  ]),
+  ...apiListenerRouterDecisionPackSafety
+});
+
+export function buildApiListenerRouterDecisionPackReport() {
+  const readOnlyHealthValidation = validateApiReadOnlyHealthRuntime();
+
+  return Object.freeze({
+    sourceHealth: Object.freeze({
+      generatedSpecGaps: contracts.sourceHealth.generatedSpecGaps,
+      productBehaviorImplemented: contracts.safety.productBehaviorImplemented
+    }),
+    policy: apiListenerRouterActivationPolicy,
+    blockerMatrix: apiListenerRouterActivationBlockerMatrix,
+    compatibilityMatrix: apiHealthHandlerRouterCompatibilityMatrix,
+    compatibilityCount: apiHealthHandlerRouterCompatibilityMatrix.length,
+    recommendedFirstLiveApiExposureLane,
+    readOnlyHealthRuntimeValidation: Object.freeze({
+      ok: readOnlyHealthValidation.ok,
+      handlerCount: readOnlyHealthValidation.report.handlerCount,
+      endpointDescriptorCount: readOnlyHealthValidation.report.endpointDescriptorCount,
+      nonHealthOperationCount: readOnlyHealthValidation.report.nonHealthOperationCount
+    }),
+    forbiddenRuntimeExports: apiListenerRouterForbiddenRuntimeExports,
+    forbiddenRuntimeExportsDetected: Object.freeze([]),
+    activeListenerCount: 0,
+    activeRouterCount: 0,
+    activeExposedRouteCount: 0,
+    nonHealthRoutesExposed: 0,
+    safety: apiListenerRouterDecisionPackSafety
+  });
+}
+
+export function validateApiListenerRouterDecisionPack(input = {}) {
+  const report = buildApiListenerRouterDecisionPackReport();
+  const errors = [];
+  const operation = safeKnownOperation(input.operationId);
+  const compatibilityEntry = operation
+    ? apiHealthHandlerRouterCompatibilityMatrix.find((entry) => entry.operationId === operation.operationId)
+    : undefined;
+
+  if (report.sourceHealth.generatedSpecGaps !== 0) errors.push('generated spec gaps must remain zero');
+  if (report.sourceHealth.productBehaviorImplemented !== false) errors.push('product behavior must remain disabled');
+  if (report.policy.status !== 'resolved') errors.push('listener/router policy must be resolved');
+  if (report.policy.implementationAuthorized !== false) errors.push('listener/router implementation must remain unauthorized');
+  if (report.compatibilityCount !== 36) errors.push('health router compatibility count must be 36');
+  if (report.readOnlyHealthRuntimeValidation.ok !== true) errors.push('read-only health runtime validation must remain green');
+  if (report.readOnlyHealthRuntimeValidation.handlerCount !== 36) errors.push('read-only health handler count must be 36');
+  if (report.readOnlyHealthRuntimeValidation.nonHealthOperationCount !== 1242) {
+    errors.push('non-health operation count must remain 1242');
+  }
+  if (report.forbiddenRuntimeExportsDetected.length !== 0) errors.push('forbidden listener/router exports must remain absent');
+  if (report.activeListenerCount !== 0) errors.push('active listener count must remain zero');
+  if (report.activeRouterCount !== 0) errors.push('active router count must remain zero');
+  if (report.activeExposedRouteCount !== 0) errors.push('active exposed route count must remain zero');
+  if (report.nonHealthRoutesExposed !== 0) errors.push('non-health routes must remain unexposed');
+  if (report.recommendedFirstLiveApiExposureLane.implementationAuthorized !== false) {
+    errors.push('future live API lane recommendation must not authorize implementation');
+  }
+
+  for (const blocker of report.blockerMatrix) {
+    if (blocker.implementationAuthorized !== false) errors.push(`${blocker.blockerId} must remain unauthorized`);
+    if (blocker.startsServer !== false) errors.push(`${blocker.blockerId} must not start a server`);
+    if (blocker.registersRouter !== false) errors.push(`${blocker.blockerId} must not register routers`);
+  }
+
+  for (const compatibility of report.compatibilityMatrix) {
+    if (compatibility.registeredInRouter !== false) errors.push(`${compatibility.operationId} must not be registered in a router`);
+    if (compatibility.exposesHttpEndpoint !== false) errors.push(`${compatibility.operationId} must not expose an HTTP endpoint`);
+  }
+
+  for (const [key, value] of Object.entries(apiListenerRouterDecisionPackSafety)) {
+    if (key === 'syntheticDataOnly' || key === 'readOnlyHealthHandlersRemainImportOnly') {
+      if (value !== true) errors.push(`${key} must remain true`);
+    } else if (value !== false) {
+      errors.push(`${key} must remain false`);
+    }
+  }
+
+  const inputPreview = Object.freeze({
+    operationId: compatibilityEntry?.operationId ?? (typeof input.operationId === 'string' ? 'unknown_operation' : 'missing_operation_id'),
+    moduleId: compatibilityEntry?.moduleId ?? 'unknown_module',
+    routerCompatibilityStatus: compatibilityEntry?.routerCompatibilityStatus ?? 'not_a_health_route_candidate',
+    rawInputEchoed: false
+  });
+
+  return Object.freeze({
+    ok: errors.length === 0,
+    errors: Object.freeze(errors),
+    inputPreview,
+    report
+  });
+}
+
 export function buildApiStubRegistryReport() {
   const modules = [...new Set(apiOperationStubs.map((stub) => stub.moduleId))].sort();
   const missingOperationIds = apiOperationStubs.filter((stub) => !stub.operationId).map((stub) => stub.path);
@@ -1645,6 +1949,7 @@ export function buildApiStubRegistryReport() {
     disabledValidationShell: buildApiDisabledValidationShellReport(),
     handlerDecisionPack: buildApiHandlerDecisionPackReport(),
     readOnlyHealthRuntime: buildApiReadOnlyHealthRuntimeReport(),
+    listenerRouterDecisionPack: buildApiListenerRouterDecisionPackReport(),
     safety: apiStubSafety
   });
 }
@@ -1701,6 +2006,15 @@ export function validateApiStubRegistry() {
       report.readOnlyHealthRuntime.safety.productBehaviorImplemented === false &&
       report.readOnlyHealthRuntime.safety.startsServer === false &&
       report.readOnlyHealthRuntime.safety.performsDatabaseAccess === false &&
+      report.listenerRouterDecisionPack.policy.status === 'resolved' &&
+      report.listenerRouterDecisionPack.policy.implementationAuthorized === false &&
+      report.listenerRouterDecisionPack.compatibilityCount === 36 &&
+      report.listenerRouterDecisionPack.activeListenerCount === 0 &&
+      report.listenerRouterDecisionPack.activeRouterCount === 0 &&
+      report.listenerRouterDecisionPack.activeExposedRouteCount === 0 &&
+      report.listenerRouterDecisionPack.recommendedFirstLiveApiExposureLane.implementationAuthorized === false &&
+      report.listenerRouterDecisionPack.safety.startsServer === false &&
+      report.listenerRouterDecisionPack.safety.productBehaviorImplemented === false &&
       apiStubSafety.productBehaviorImplemented === false &&
       apiStubSafety.implementsRuntimeEndpointHandlers === false,
     generatedSpecGaps: report.sourceHealth.generatedSpecGaps,
@@ -1742,6 +2056,11 @@ export default Object.freeze({
   apiHandlerActivationInventory,
   apiHandlerDecisionPackForbiddenRuntimeExports,
   apiHandlerDecisionPackSafety,
+  apiHealthHandlerRouterCompatibilityMatrix,
+  apiListenerRouterActivationBlockerMatrix,
+  apiListenerRouterActivationPolicy,
+  apiListenerRouterDecisionPackSafety,
+  apiListenerRouterForbiddenRuntimeExports,
   apiOperationFamilyTaxonomy,
   apiOperationRiskTierMatrix,
   apiReadOnlyHealthEndpointDescriptors,
@@ -1753,9 +2072,11 @@ export default Object.freeze({
   apiDisabledValidationShellReadinessMatrix,
   apiDisabledValidationShellSafety,
   apiRuntimePhiSafeErrorExpansion,
+  recommendedFirstLiveApiExposureLane,
   recommendedFirstEndpointFamily,
   buildApiHealthMetadataEnvelope,
   buildApiHandlerDecisionPackReport,
+  buildApiListenerRouterDecisionPackReport,
   buildApiReadOnlyHealthRuntimeReport,
   buildApiResponseEnvelopePreview,
   buildApiDisabledValidationShellReport,
@@ -1770,6 +2091,7 @@ export default Object.freeze({
   previewApiDisabledValidationShell,
   previewApiRequestValidation,
   validateApiHandlerDecisionPack,
+  validateApiListenerRouterDecisionPack,
   validateApiReadOnlyHealthRuntime,
   validateApiDisabledValidationShell,
   validateApiStubRegistry
