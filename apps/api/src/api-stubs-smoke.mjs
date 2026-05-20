@@ -22,6 +22,13 @@ import {
   apiProductionListenerExposureDecisionPack,
   apiProductionListenerExposureDecisionSafety,
   apiProductionListenerRouteExposureMatrix,
+  apiProductionMetadataListenerAuthAuditBoundaryMatrix,
+  apiProductionMetadataListenerHostIngressBoundaryMatrix,
+  apiProductionMetadataListenerOperationalControlMatrix,
+  apiProductionMetadataListenerRollbackDisablementMatrix,
+  apiProductionMetadataListenerSecurityAcceptanceMatrix,
+  apiProductionMetadataListenerSecurityBoundaryPolicy,
+  apiProductionMetadataListenerSecurityBoundarySafety,
   apiAuditAccessLogPrerequisiteDecisionPack,
   apiAuditAccessLogPrerequisiteMatrix,
   apiAuthRbacRuntimePrerequisiteDecisionPack,
@@ -66,6 +73,7 @@ import {
   recommendedNextApiProductionListenerLane,
   recommendedFirstLiveApiExposureLane,
   recommendedFirstEndpointFamily,
+  buildApiProductionMetadataListenerSecurityBoundaryReport,
   buildApiProductionListenerDecisionPackReport,
   buildApiDevDashboardListenerHardeningReport,
   buildApiDevDashboardListenerRouteCoverageReport,
@@ -108,6 +116,7 @@ import {
   validateApiDevCombinedListenerHardening,
   validateApiDevCombinedMetadataListener,
   validateApiProductionListenerDecisionPack,
+  validateApiProductionMetadataListenerSecurityBoundary,
   validateApiDevHealthListenerHardening,
   validateApiRuntimeNextDecisionPackets,
   validateApiDevHealthMetadataListener,
@@ -1497,6 +1506,108 @@ assert.equal(noisyProductionListenerDecisionPackJson.includes('Jane Doe'), false
 assert.equal(noisyProductionListenerDecisionPackJson.includes('MRN'), false);
 assert.equal(noisyProductionListenerDecisionPackJson.includes('raw billing text'), false);
 
+assert.deepEqual(apiProductionMetadataListenerSecurityBoundaryPolicy.specGapRange, ['SPEC_GAP-0816', 'SPEC_GAP-0855']);
+assert.equal(apiProductionMetadataListenerSecurityBoundaryPolicy.status, 'resolved');
+assert.equal(apiProductionMetadataListenerSecurityBoundaryPolicy.selectedOption, 'option-1');
+assert.equal(
+  apiProductionMetadataListenerSecurityBoundaryPolicy.implementation,
+  'metadata_only_production_metadata_listener_security_boundary'
+);
+assert.equal(apiProductionMetadataListenerSecurityBoundaryPolicy.currentDecisionPackStatus, 'resolved');
+assert.equal(apiProductionMetadataListenerSecurityBoundaryPolicy.futureLaneId, 'PRODUCTION_METADATA_LISTENER_SECURITY_BOUNDARY');
+assert.equal(apiProductionMetadataListenerSecurityBoundaryPolicy.implementationAuthorized, false);
+assert.equal(apiProductionMetadataListenerSecurityBoundaryPolicy.productionExposureAuthorized, false);
+assert.equal(apiProductionMetadataListenerSecurityBoundaryPolicy.cloudExposureAuthorized, false);
+assert.equal(apiProductionMetadataListenerSecurityBoundaryPolicy.candidateRouteCount, 72);
+assert.equal(apiProductionMetadataListenerSecurityBoundaryPolicy.productionExposedRouteCount, 0);
+assert.equal(apiProductionMetadataListenerSecurityBoundaryPolicy.productBehaviorImplemented, false);
+
+assert.equal(apiProductionMetadataListenerHostIngressBoundaryMatrix.length, 6);
+assert(apiProductionMetadataListenerHostIngressBoundaryMatrix.some((boundary) => boundary.boundaryId === 'HOST_BINDING'));
+assert(apiProductionMetadataListenerHostIngressBoundaryMatrix.some((boundary) => boundary.boundaryId === 'TLS_CERTIFICATE'));
+assert(apiProductionMetadataListenerHostIngressBoundaryMatrix.every((boundary) => boundary.currentlyAuthorized === false));
+assert(apiProductionMetadataListenerHostIngressBoundaryMatrix.every((boundary) => boundary.exposesProductionEndpoints !== true));
+
+assert.equal(apiProductionMetadataListenerAuthAuditBoundaryMatrix.length, 5);
+assert(apiProductionMetadataListenerAuthAuditBoundaryMatrix.some((boundary) => boundary.boundaryId === 'AUTH_POSTURE'));
+assert(apiProductionMetadataListenerAuthAuditBoundaryMatrix.some((boundary) => boundary.boundaryId === 'AUDIT_ACCESS_LOG_POSTURE'));
+assert(apiProductionMetadataListenerAuthAuditBoundaryMatrix.every((boundary) => boundary.currentlyAuthorized === false));
+assert(apiProductionMetadataListenerAuthAuditBoundaryMatrix.every((boundary) => boundary.enforcesAuthorization !== true));
+assert(apiProductionMetadataListenerAuthAuditBoundaryMatrix.every((boundary) => boundary.persistsAuditRecords !== true));
+
+assert.equal(apiProductionMetadataListenerOperationalControlMatrix.length, 5);
+assert(apiProductionMetadataListenerOperationalControlMatrix.some((control) => control.controlId === 'RATE_LIMIT_POLICY'));
+assert(apiProductionMetadataListenerOperationalControlMatrix.some((control) => control.controlId === 'OBSERVABILITY_POLICY'));
+assert(apiProductionMetadataListenerOperationalControlMatrix.every((control) => control.currentlyImplemented === false));
+assert(apiProductionMetadataListenerOperationalControlMatrix.every((control) => control.evaluatesRateLimits !== true));
+assert(apiProductionMetadataListenerOperationalControlMatrix.every((control) => control.emitsTelemetry !== true));
+
+assert.equal(apiProductionMetadataListenerRollbackDisablementMatrix.length, 4);
+assert(apiProductionMetadataListenerRollbackDisablementMatrix.some((control) => control.controlId === 'FEATURE_FLAG_DISABLEMENT'));
+assert(apiProductionMetadataListenerRollbackDisablementMatrix.some((control) => control.controlId === 'PRODUCTION_READINESS_CLAIM_BOUNDARY'));
+assert(apiProductionMetadataListenerRollbackDisablementMatrix.every((control) => control.currentlyImplemented === false));
+assert(apiProductionMetadataListenerRollbackDisablementMatrix.every((control) => control.productBehaviorImplemented === false));
+
+assert.equal(apiProductionMetadataListenerSecurityAcceptanceMatrix.length, 7);
+assert(apiProductionMetadataListenerSecurityAcceptanceMatrix.every((acceptance) => acceptance.expectedStatus === 'passing_current_metadata'));
+assert(apiProductionMetadataListenerSecurityAcceptanceMatrix.every((acceptance) => acceptance.actualValue === acceptance.expectedValue));
+
+for (const [key, value] of Object.entries(apiProductionMetadataListenerSecurityBoundarySafety)) {
+  if (key === 'syntheticDataOnly' || key === 'metadataOnlySecurityBoundary') {
+    assert.equal(value, true);
+  } else {
+    assert.equal(value, false, `${key} must remain false`);
+  }
+}
+
+const productionMetadataSecurityBoundaryReport = buildApiProductionMetadataListenerSecurityBoundaryReport();
+assert.equal(productionMetadataSecurityBoundaryReport.sourceHealth.generatedSpecGaps, 0);
+assert.equal(productionMetadataSecurityBoundaryReport.sourceHealth.productBehaviorImplemented, false);
+assert.equal(productionMetadataSecurityBoundaryReport.policy.implementationAuthorized, false);
+assert.equal(productionMetadataSecurityBoundaryReport.policy.productionExposureAuthorized, false);
+assert.equal(productionMetadataSecurityBoundaryReport.predecessorDecisionPack.productionExposedRouteCount, 0);
+assert.equal(productionMetadataSecurityBoundaryReport.predecessorDecisionPack.cloudExposedRouteCount, 0);
+assert.equal(productionMetadataSecurityBoundaryReport.predecessorDecisionPack.candidateRouteCount, 72);
+assert(productionMetadataSecurityBoundaryReport.hostIngressBoundaryMatrix.every((boundary) => boundary.currentlyAuthorized === false));
+assert(productionMetadataSecurityBoundaryReport.authAuditBoundaryMatrix.every((boundary) => boundary.currentlyAuthorized === false));
+assert(productionMetadataSecurityBoundaryReport.operationalControlMatrix.every((control) => control.currentlyImplemented === false));
+assert(productionMetadataSecurityBoundaryReport.rollbackDisablementMatrix.every((control) => control.productBehaviorImplemented === false));
+assert(
+  productionMetadataSecurityBoundaryReport.securityAcceptanceMatrix.every(
+    (acceptance) => acceptance.actualValue === acceptance.expectedValue
+  )
+);
+assert(productionMetadataSecurityBoundaryReport.futureActivationBlockers.every((blocker) => blocker.currentlyAllowed === false));
+assert.equal(productionMetadataSecurityBoundaryReport.recommendation.implementationAuthorized, false);
+assert.equal(productionMetadataSecurityBoundaryReport.safety.productionListenerImplemented, false);
+assert.equal(productionMetadataSecurityBoundaryReport.safety.productBehaviorImplemented, false);
+
+const productionMetadataSecurityBoundaryValidation = validateApiProductionMetadataListenerSecurityBoundary({
+  operationId: 'getApiV61M07Health'
+});
+assert.equal(productionMetadataSecurityBoundaryValidation.ok, true);
+assert.deepEqual(productionMetadataSecurityBoundaryValidation.errors, []);
+assert.equal(productionMetadataSecurityBoundaryValidation.inputPreview.operationId, 'getApiV61M07Health');
+assert.equal(
+  productionMetadataSecurityBoundaryValidation.inputPreview.securityBoundaryStatus,
+  'candidate_requires_future_activation_spec_gap'
+);
+assert.equal(productionMetadataSecurityBoundaryValidation.inputPreview.rawInputEchoed, false);
+
+const noisyProductionMetadataSecurityBoundaryValidation = validateApiProductionMetadataListenerSecurityBoundary({
+  operationId: 'patient Jane Doe MRN 123',
+  payload: 'raw clinical text'
+});
+const noisyProductionMetadataSecurityBoundaryJson = JSON.stringify(noisyProductionMetadataSecurityBoundaryValidation.inputPreview);
+assert.equal(noisyProductionMetadataSecurityBoundaryValidation.ok, true);
+assert.equal(noisyProductionMetadataSecurityBoundaryValidation.inputPreview.operationId, 'unknown_operation');
+assert.equal(noisyProductionMetadataSecurityBoundaryValidation.inputPreview.moduleId, 'unknown_module');
+assert.equal(noisyProductionMetadataSecurityBoundaryValidation.inputPreview.securityBoundaryStatus, 'not_a_metadata_listener_candidate');
+assert.equal(noisyProductionMetadataSecurityBoundaryValidation.inputPreview.rawInputEchoed, false);
+assert.equal(noisyProductionMetadataSecurityBoundaryJson.includes('Jane Doe'), false);
+assert.equal(noisyProductionMetadataSecurityBoundaryJson.includes('MRN'), false);
+assert.equal(noisyProductionMetadataSecurityBoundaryJson.includes('raw clinical text'), false);
+
 assert.deepEqual(apiNonHealthReadOnlyMetadataSequencingDecision.specGapRange, ['SPEC_GAP-0616', 'SPEC_GAP-0625']);
 assert.equal(apiNonHealthReadOnlyMetadataSequencingDecision.status, 'resolved');
 assert.equal(apiNonHealthReadOnlyMetadataSequencingDecision.selectedOption, 'option-1');
@@ -1951,6 +2062,33 @@ assert(report.productionListenerDecisionPack.blockerRegister.every((blocker) => 
 assert.equal(report.productionListenerDecisionPack.recommendedNextLane.implementationAuthorized, false);
 assert.equal(report.productionListenerDecisionPack.safety.productionListenerImplemented, false);
 assert.equal(report.productionListenerDecisionPack.safety.productBehaviorImplemented, false);
+assert.equal(report.productionMetadataListenerSecurityBoundary.policy.status, 'resolved');
+assert.equal(report.productionMetadataListenerSecurityBoundary.policy.implementationAuthorized, false);
+assert.equal(report.productionMetadataListenerSecurityBoundary.policy.productionExposureAuthorized, false);
+assert.equal(report.productionMetadataListenerSecurityBoundary.policy.candidateRouteCount, 72);
+assert.equal(report.productionMetadataListenerSecurityBoundary.predecessorDecisionPack.productionExposedRouteCount, 0);
+assert(
+  report.productionMetadataListenerSecurityBoundary.hostIngressBoundaryMatrix.every(
+    (boundary) => boundary.currentlyAuthorized === false
+  )
+);
+assert(
+  report.productionMetadataListenerSecurityBoundary.authAuditBoundaryMatrix.every(
+    (boundary) => boundary.currentlyAuthorized === false
+  )
+);
+assert(
+  report.productionMetadataListenerSecurityBoundary.operationalControlMatrix.every(
+    (control) => control.currentlyImplemented === false
+  )
+);
+assert(
+  report.productionMetadataListenerSecurityBoundary.securityAcceptanceMatrix.every(
+    (acceptance) => acceptance.actualValue === acceptance.expectedValue
+  )
+);
+assert.equal(report.productionMetadataListenerSecurityBoundary.safety.productionListenerImplemented, false);
+assert.equal(report.productionMetadataListenerSecurityBoundary.safety.productBehaviorImplemented, false);
 assert.equal(report.runtimeNextDecisionPackets.nonHealthReadOnlySequencing.status, 'resolved');
 assert.equal(report.runtimeNextDecisionPackets.nonHealthReadOnlySequencing.implementationAuthorized, false);
 assert.equal(report.runtimeNextDecisionPackets.nonHealthReadOnlyCandidateCount, apiNonHealthReadOnlyMetadataCandidateMatrix.length);
@@ -1963,6 +2101,7 @@ assert.equal(report.runtimeNextDecisionPackets.currentHealthRuntime.dashboardRou
 assert.equal(report.runtimeNextDecisionPackets.currentHealthRuntime.dashboardRoutesExposedWhenExplicitlyStarted, 36);
 assert.equal(report.runtimeNextDecisionPackets.currentHealthRuntime.combinedMetadataRoutesExposedWhenExplicitlyStarted, 72);
 assert.equal(report.runtimeNextDecisionPackets.currentHealthRuntime.productionListenerImplementationAuthorized, false);
+assert.equal(report.runtimeNextDecisionPackets.currentHealthRuntime.productionSecurityBoundaryImplementationAuthorized, false);
 assert.equal(report.runtimeNextDecisionPackets.safety.metadataOnlyDecisionPackets, true);
 assert.equal(report.runtimeNextDecisionPackets.safety.productBehaviorImplemented, false);
 

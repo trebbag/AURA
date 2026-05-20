@@ -2241,3 +2241,93 @@ Completed locally on 2026-05-20 as a stacked branch from `codex/aura-dev-combine
 ## Next Stop Condition
 
 Stop for human review at Spree 807. A later explicit SPEC_GAP is required before implementing the recommended production metadata listener security-boundary lane or any production/cloud listener exposure, non-localhost binding, auth/RBAC enforcement, audit/access-log persistence, database access, API client transport, event/workflow behavior, Azure provisioning/exposure, writeback, broader endpoint exposure, or product behavior.
+
+---
+
+# Spree 808-847: Production Metadata Listener Security Boundary
+
+## Status
+
+Completed locally on 2026-05-20 as a stacked branch from `codex/aura-production-listener-decision-pack-spree-807`. Human review is required before any production listener implementation, production/cloud exposure, non-localhost binding, TLS termination, certificate or secret handling, live token validation, auth/RBAC enforcement, audit/access-log persistence, rate-limit evaluation, telemetry emission, runtime request logging, database access, API client transport, event/workflow behavior, Azure provisioning/exposure, writeback, broader endpoint exposure, or product behavior. This tranche is metadata-only and defines the security-boundary review packet for a future production metadata listener activation SPEC_GAP.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0816-production-metadata-listener-security-boundary-authorization.md`
+- `SPEC_GAP-0817-production-metadata-listener-source-artifact-lock.md`
+- `SPEC_GAP-0818-production-metadata-listener-host-binding-boundary.md`
+- `SPEC_GAP-0819-production-metadata-listener-ingress-gateway-boundary.md`
+- `SPEC_GAP-0820-production-metadata-listener-tls-certificate-boundary.md`
+- `SPEC_GAP-0821-production-metadata-listener-environment-config-boundary.md`
+- `SPEC_GAP-0822-production-metadata-listener-security-header-boundary.md`
+- `SPEC_GAP-0823-production-metadata-listener-cors-origin-boundary.md`
+- `SPEC_GAP-0824-production-metadata-listener-auth-posture-boundary.md`
+- `SPEC_GAP-0825-production-metadata-listener-rbac-posture-boundary.md`
+- `SPEC_GAP-0826-production-metadata-listener-audit-access-log-boundary.md`
+- `SPEC_GAP-0827-production-metadata-listener-tenant-context-boundary.md`
+- `SPEC_GAP-0828-production-metadata-listener-error-redaction-boundary.md`
+- `SPEC_GAP-0829-production-metadata-listener-rate-limit-boundary.md`
+- `SPEC_GAP-0830-production-metadata-listener-request-size-timeout-boundary.md`
+- `SPEC_GAP-0831-production-metadata-listener-observability-boundary.md`
+- `SPEC_GAP-0832-production-metadata-listener-health-dependency-probe-boundary.md`
+- `SPEC_GAP-0833-production-metadata-listener-abuse-lockout-boundary.md`
+- `SPEC_GAP-0834-production-metadata-listener-feature-flag-disablement-boundary.md`
+- `SPEC_GAP-0835-production-metadata-listener-rollback-command-boundary.md`
+- `SPEC_GAP-0836-production-metadata-listener-incident-handoff-boundary.md`
+- `SPEC_GAP-0837-production-metadata-listener-readiness-claim-boundary.md`
+- `SPEC_GAP-0838-production-metadata-listener-zero-exposure-acceptance.md`
+- `SPEC_GAP-0839-production-metadata-listener-zero-cloud-exposure-acceptance.md`
+- `SPEC_GAP-0840-production-metadata-listener-candidate-route-count-lock.md`
+- `SPEC_GAP-0841-production-metadata-listener-no-runtime-security-controls-proof.md`
+- `SPEC_GAP-0842-production-metadata-listener-no-audit-log-persistence-proof.md`
+- `SPEC_GAP-0843-production-metadata-listener-no-azure-provisioning-proof-v2.md`
+- `SPEC_GAP-0844-production-metadata-listener-no-product-behavior-proof-v2.md`
+- `SPEC_GAP-0845-production-metadata-listener-sensitive-output-regression.md`
+- `SPEC_GAP-0846-production-metadata-listener-forbidden-export-regression.md`
+- `SPEC_GAP-0847-production-metadata-listener-local-ci-gate-pack.md`
+- `SPEC_GAP-0848-production-metadata-listener-healthcare-safety-review.md`
+- `SPEC_GAP-0849-production-metadata-listener-security-review-pack.md`
+- `SPEC_GAP-0850-production-metadata-listener-release-boundary-v2.md`
+- `SPEC_GAP-0851-production-metadata-listener-known-advisory-note-v2.md`
+- `SPEC_GAP-0852-production-metadata-listener-pr-evidence-pack.md`
+- `SPEC_GAP-0853-production-metadata-listener-next-blocker-index.md`
+- `SPEC_GAP-0854-production-metadata-listener-stack-pr-packaging.md`
+- `SPEC_GAP-0855-production-metadata-listener-human-review-checkpoint.md`
+
+## Implementation Summary
+
+- Extended `@aura/api` with `apiProductionMetadataListenerSecurityBoundaryPolicy`, `apiProductionMetadataListenerHostIngressBoundaryMatrix`, `apiProductionMetadataListenerAuthAuditBoundaryMatrix`, `apiProductionMetadataListenerOperationalControlMatrix`, `apiProductionMetadataListenerRollbackDisablementMatrix`, `apiProductionMetadataListenerSecurityAcceptanceMatrix`, `buildApiProductionMetadataListenerSecurityBoundaryReport()`, and `validateApiProductionMetadataListenerSecurityBoundary()`.
+- Defined host/ingress, TLS/certificate, environment configuration, security header, CORS, auth/RBAC, audit/access-log, tenant context, error redaction, rate-limit, timeout, observability, dependency-probe, abuse/lockout, rollback, disablement, and readiness-claim boundaries as metadata only.
+- Preserved zero production-exposed routes, zero cloud-exposed routes, and 72 source-backed future metadata candidates.
+- Updated the API registry report and runtime-next decision packet evidence so the security-boundary status is visible but non-executable.
+
+## Tests Run
+
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## QA / Healthcare-Safety Review
+
+- This tranche adds production metadata listener security-boundary metadata only. It does not expose production or cloud endpoints, auto-start on import, bind to non-localhost addresses, terminate TLS, read secrets or certificates, validate live tokens, register production routers, enforce auth/RBAC, authorize actions, deny real actions, create audit records, persist audit/access logs, evaluate rate limits, emit telemetry, log runtime requests, access databases, perform API client HTTP transport, emit events, consume events, route workflows, call identity systems, call external systems, provision Azure resources, create synthetic patient records, perform writeback, send patient communications, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control decisioning, perform AI behavior, or implement product behavior.
+- PHI-safe outputs are limited to source-backed operation IDs, route paths, module IDs, metadata family labels, HTTP method labels, environment labels, host boundary labels, ingress boundary labels, auth posture labels, audit posture labels, rate-limit posture labels, observability posture labels, rollback posture labels, source artifact paths, SPEC_GAP IDs, counts, and disabled behavior flags.
+- Healthcare-safety review found no autonomous diagnosis, coding, medical necessity, charges/claims, orders, denial of care, coercive collections, unsafe infection-control bypass, unsupported risk-adjustment behavior, real PHI, or secrets.
+- This is not a deployable API service and does not prove MVP, pilot, production, compliance, or commercial readiness.
+
+## Build Hygiene Notes
+
+- `generatedSpecGaps` remained `0`.
+- `pnpm ci:security` passed under the repo's high/critical gate policy. It continued to report the known single moderate advisory; this tranche records it as follow-up-only and performs no dependency upgrade.
+
+## Next Stop Condition
+
+Stop for human review at Spree 847. A later explicit SPEC_GAP is required before implementing production/cloud listener exposure, non-localhost binding, TLS/certificate handling, live auth/RBAC enforcement, audit/access-log persistence, rate-limit evaluation, observability emission, database access, API client transport, event/workflow behavior, Azure provisioning/exposure, writeback, broader endpoint exposure, or product behavior.
