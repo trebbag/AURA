@@ -2331,3 +2331,94 @@ Completed locally on 2026-05-20 as a stacked branch from `codex/aura-production-
 ## Next Stop Condition
 
 Stop for human review at Spree 847. A later explicit SPEC_GAP is required before implementing production/cloud listener exposure, non-localhost binding, TLS/certificate handling, live auth/RBAC enforcement, audit/access-log persistence, rate-limit evaluation, observability emission, database access, API client transport, event/workflow behavior, Azure provisioning/exposure, writeback, broader endpoint exposure, or product behavior.
+
+---
+
+# Spree 848-887: Production Metadata Listener Activation Readiness Pack
+
+## Status
+
+Completed locally on 2026-05-20 as a stacked branch from `codex/aura-production-security-boundary-spree-847`. Human review is required before any executable production metadata listener activation, production/cloud exposure, non-localhost binding, TLS termination, certificate or secret handling, live token validation, auth/RBAC enforcement, audit/access-log persistence, rate-limit evaluation, telemetry emission, runtime request logging, database access, API client transport, event/workflow behavior, Azure provisioning/exposure, writeback, broader endpoint exposure, or product behavior. This tranche is metadata-only and defines activation-readiness evidence for a future production metadata listener activation SPEC_GAP.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0856-production-metadata-listener-activation-readiness-authorization.md`
+- `SPEC_GAP-0857-production-metadata-listener-activation-source-lock.md`
+- `SPEC_GAP-0858-production-metadata-listener-activation-route-scope-lock.md`
+- `SPEC_GAP-0859-production-metadata-listener-activation-environment-readiness.md`
+- `SPEC_GAP-0860-production-metadata-listener-activation-security-boundary-readiness.md`
+- `SPEC_GAP-0861-production-metadata-listener-activation-auth-rbac-readiness.md`
+- `SPEC_GAP-0862-production-metadata-listener-activation-audit-access-log-readiness.md`
+- `SPEC_GAP-0863-production-metadata-listener-activation-rate-limit-readiness.md`
+- `SPEC_GAP-0864-production-metadata-listener-activation-observability-readiness.md`
+- `SPEC_GAP-0865-production-metadata-listener-activation-rollback-disablement-readiness.md`
+- `SPEC_GAP-0866-production-metadata-listener-activation-acceptance-criteria.md`
+- `SPEC_GAP-0867-production-metadata-listener-activation-zero-exposure-proof.md`
+- `SPEC_GAP-0868-production-metadata-listener-activation-zero-cloud-exposure-proof.md`
+- `SPEC_GAP-0869-production-metadata-listener-activation-no-secret-read-proof.md`
+- `SPEC_GAP-0870-production-metadata-listener-activation-no-token-validation-proof.md`
+- `SPEC_GAP-0871-production-metadata-listener-activation-no-rbac-enforcement-proof.md`
+- `SPEC_GAP-0872-production-metadata-listener-activation-no-audit-persistence-proof.md`
+- `SPEC_GAP-0873-production-metadata-listener-activation-no-rate-limit-runtime-proof.md`
+- `SPEC_GAP-0874-production-metadata-listener-activation-no-telemetry-proof.md`
+- `SPEC_GAP-0875-production-metadata-listener-activation-no-database-proof.md`
+- `SPEC_GAP-0876-production-metadata-listener-activation-no-api-client-proof.md`
+- `SPEC_GAP-0877-production-metadata-listener-activation-no-event-workflow-proof.md`
+- `SPEC_GAP-0878-production-metadata-listener-activation-no-writeback-communication-proof.md`
+- `SPEC_GAP-0879-production-metadata-listener-activation-no-product-behavior-proof.md`
+- `SPEC_GAP-0880-production-metadata-listener-activation-sensitive-output-regression.md`
+- `SPEC_GAP-0881-production-metadata-listener-activation-forbidden-export-regression.md`
+- `SPEC_GAP-0882-production-metadata-listener-activation-generated-freshness.md`
+- `SPEC_GAP-0883-production-metadata-listener-activation-local-ci-gate-pack.md`
+- `SPEC_GAP-0884-production-metadata-listener-activation-healthcare-safety-review.md`
+- `SPEC_GAP-0885-production-metadata-listener-activation-security-review-pack.md`
+- `SPEC_GAP-0886-production-metadata-listener-activation-release-boundary.md`
+- `SPEC_GAP-0887-production-metadata-listener-activation-known-advisory-note.md`
+- `SPEC_GAP-0888-production-metadata-listener-activation-pr-evidence-pack.md`
+- `SPEC_GAP-0889-production-metadata-listener-activation-human-decision-options.md`
+- `SPEC_GAP-0890-production-metadata-listener-activation-rollout-blocker-index.md`
+- `SPEC_GAP-0891-production-metadata-listener-activation-rollback-command-pack.md`
+- `SPEC_GAP-0892-production-metadata-listener-activation-reviewer-checklist.md`
+- `SPEC_GAP-0893-production-metadata-listener-activation-next-blocker-index.md`
+- `SPEC_GAP-0894-production-metadata-listener-activation-stack-pr-packaging.md`
+- `SPEC_GAP-0895-production-metadata-listener-activation-human-review-checkpoint.md`
+
+## Implementation Summary
+
+- Extended `@aura/api` with `apiProductionMetadataListenerActivationReadinessPolicy`, `apiProductionMetadataListenerActivationChecklist`, `apiProductionMetadataListenerEnvironmentReadinessMatrix`, `apiProductionMetadataListenerSecurityControlReadinessMatrix`, `apiProductionMetadataListenerAcceptanceCriteriaMatrix`, `recommendedProductionMetadataListenerActivationDecision`, `buildApiProductionMetadataListenerActivationReadinessReport()`, and `validateApiProductionMetadataListenerActivationReadiness()`.
+- Locked the readiness pack to the existing 72 source-backed metadata listener candidates: 36 health routes and 36 dashboard routes.
+- Preserved zero production-exposed routes, zero cloud-exposed routes, zero production handlers, and zero production listener activation.
+- Recorded environment, security, audit, auth/RBAC, observability, rollback, and acceptance checklist statuses only as `blocked_until_future_spec_gap` or `metadata_only_defined_for_future_review`.
+- Updated the API registry report and runtime-next decision packet evidence so the activation-readiness state is visible but non-executable.
+
+## Tests Run
+
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## QA / Healthcare-Safety Review
+
+- This tranche adds production metadata listener activation-readiness metadata only. It does not expose production or cloud endpoints, auto-start on import, bind to non-localhost addresses, terminate TLS, read secrets or certificates, validate live tokens, register production routers, enforce auth/RBAC, authorize actions, deny real actions, create audit records, persist audit/access logs, evaluate rate limits, emit telemetry, log runtime requests, access databases, perform API client HTTP transport, emit events, consume events, replay events, create dead letters, route workflows, call identity systems, call external systems, provision Azure resources, create synthetic patient records, perform writeback, send patient communications, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control decisioning, perform AI behavior, or implement product behavior.
+- PHI-safe outputs are limited to source-backed operation IDs, route paths, module IDs, route IDs, HTTP method labels, environment labels, security control IDs, acceptance criterion IDs, source artifact paths, SPEC_GAP IDs, counts, and disabled behavior flags.
+- Healthcare-safety review found no autonomous diagnosis, coding, medical necessity, charges/claims, orders, denial of care, coercive collections, unsafe infection-control bypass, unsupported risk-adjustment behavior, real PHI, or secrets.
+- This is not a deployable API service and does not prove MVP, pilot, production, compliance, or commercial readiness.
+
+## Build Hygiene Notes
+
+- `generatedSpecGaps` remained `0`.
+- `pnpm ci:security` passed under the repo's high/critical gate policy. It continued to report the known single moderate advisory; this tranche records it as follow-up-only and performs no dependency upgrade.
+
+## Next Stop Condition
+
+Stop for human review at Spree 887. A later explicit SPEC_GAP is required before implementing any executable production metadata listener, production/cloud listener exposure, non-localhost binding, TLS/certificate handling, live auth/RBAC enforcement, audit/access-log persistence, rate-limit evaluation, observability emission, database access, API client transport, event/workflow behavior, Azure provisioning/exposure, writeback, broader endpoint exposure, or product behavior.
