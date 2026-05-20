@@ -2151,3 +2151,93 @@ Completed locally on 2026-05-20 as a stacked branch from `codex/aura-dev-dashboa
 ## Next Stop Condition
 
 Stop for human review at Spree 767. A later explicit SPEC_GAP is required before production/cloud listener exposure, auth/RBAC enforcement, audit/access-log persistence, database access, API client transport, event/workflow behavior, Azure exposure, writeback, audit/detail/state-changing endpoint exposure, or product behavior.
+
+---
+
+# Spree 768-807: Production Listener Exposure Decision Pack
+
+## Status
+
+Completed locally on 2026-05-20 as a stacked branch from `codex/aura-dev-combined-metadata-listener-spree-767`. Human review is required before any production/cloud listener exposure, non-localhost binding, ingress, TLS termination, secret or credential handling, auth/RBAC enforcement, audit/access-log persistence, rate limiting, observability pipeline, database access, API client transport, event/workflow behavior, Azure exposure, writeback, broader endpoint exposure, or product behavior. This tranche is metadata-only and recommends a future production metadata listener security-boundary SPEC_GAP without implementing it.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0776-production-listener-activation-inventory.md`
+- `SPEC_GAP-0777-production-listener-source-artifact-lock.md`
+- `SPEC_GAP-0778-production-listener-route-scope-matrix.md`
+- `SPEC_GAP-0779-production-listener-non-localhost-binding-blocker.md`
+- `SPEC_GAP-0780-production-listener-environment-configuration-boundary.md`
+- `SPEC_GAP-0781-production-listener-tls-termination-boundary.md`
+- `SPEC_GAP-0782-production-listener-auth-rbac-prerequisite-matrix.md`
+- `SPEC_GAP-0783-production-listener-audit-access-log-prerequisite-matrix.md`
+- `SPEC_GAP-0784-production-listener-rate-limit-abuse-boundary.md`
+- `SPEC_GAP-0785-production-listener-cors-security-header-policy.md`
+- `SPEC_GAP-0786-production-listener-health-dashboard-candidate-pack.md`
+- `SPEC_GAP-0787-production-listener-audit-detail-state-changing-exclusion.md`
+- `SPEC_GAP-0788-production-listener-no-azure-provisioning-proof.md`
+- `SPEC_GAP-0789-production-listener-no-secret-credential-boundary.md`
+- `SPEC_GAP-0790-production-listener-no-database-proof.md`
+- `SPEC_GAP-0791-production-listener-no-api-client-transport-proof.md`
+- `SPEC_GAP-0792-production-listener-no-event-workflow-proof.md`
+- `SPEC_GAP-0793-production-listener-no-writeback-patient-communication-proof.md`
+- `SPEC_GAP-0794-production-listener-no-product-behavior-proof.md`
+- `SPEC_GAP-0795-production-listener-error-redaction-policy.md`
+- `SPEC_GAP-0796-production-listener-observability-placeholder-policy.md`
+- `SPEC_GAP-0797-production-listener-tenant-context-boundary.md`
+- `SPEC_GAP-0798-production-listener-request-correlation-boundary.md`
+- `SPEC_GAP-0799-production-listener-dependency-state-policy.md`
+- `SPEC_GAP-0800-production-listener-acceptance-test-pack.md`
+- `SPEC_GAP-0801-production-listener-local-ci-gate-integration.md`
+- `SPEC_GAP-0802-production-listener-forbidden-export-scan.md`
+- `SPEC_GAP-0803-production-listener-route-count-lock.md`
+- `SPEC_GAP-0804-production-listener-unknown-route-safety.md`
+- `SPEC_GAP-0805-production-listener-healthcare-safety-review.md`
+- `SPEC_GAP-0806-production-listener-security-review-pack.md`
+- `SPEC_GAP-0807-production-listener-release-boundary.md`
+- `SPEC_GAP-0808-production-listener-known-advisory-note.md`
+- `SPEC_GAP-0809-production-listener-pr-evidence-pack.md`
+- `SPEC_GAP-0810-production-listener-human-approval-decision-options.md`
+- `SPEC_GAP-0811-production-listener-rollback-disablement-policy.md`
+- `SPEC_GAP-0812-production-listener-stack-pr-packaging.md`
+- `SPEC_GAP-0813-production-listener-next-blocker-index.md`
+- `SPEC_GAP-0814-production-listener-generated-freshness-policy.md`
+- `SPEC_GAP-0815-production-listener-human-review-checkpoint.md`
+
+## Implementation Summary
+
+- Extended `@aura/api` with `apiProductionListenerExposureDecisionPack`, `apiProductionListenerActivationPrerequisiteMatrix`, `apiProductionListenerRouteExposureMatrix`, `apiProductionListenerExposureBlockerRegister`, `recommendedNextApiProductionListenerLane`, `buildApiProductionListenerDecisionPackReport()`, and `validateApiProductionListenerDecisionPack()`.
+- Locked the future production listener candidate scope to the already source-backed 72 metadata routes: 36 health routes and 36 dashboard routes.
+- Recorded zero production-exposed routes, zero cloud-exposed routes, zero production handlers, and zero production-router registrations.
+- Added prerequisite and blocker metadata for non-localhost binding, environment configuration, TLS/ingress, auth/RBAC, audit/access logs, rate limiting, CORS/security headers, production acceptance tests, Azure/cloud exposure, secrets, database access, API client transport, events/workflows, writeback, patient communication, and product behavior.
+- Updated the API registry report and runtime-next decision packet evidence so the production listener decision state is visible but non-executable.
+
+## Tests Run
+
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## QA / Healthcare-Safety Review
+
+- This tranche adds production-listener decision metadata only. It does not expose production or cloud endpoints, auto-start on import, bind to non-localhost addresses, register production routers, enforce auth/RBAC, authorize actions, deny real actions, create audit records, persist audit/access logs, access databases, perform API client HTTP transport, emit events, consume events, route workflows, call identity systems, call external systems, provision Azure resources, create synthetic patient records, perform writeback, send patient communications, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control decisioning, perform AI behavior, or implement product behavior.
+- PHI-safe outputs are limited to source-backed operation IDs, route paths, module IDs, metadata family labels, HTTP method labels, route family labels, environment labels, host boundary labels, policy gate IDs, source artifact paths, SPEC_GAP IDs, counts, and disabled behavior flags.
+- This is not a deployable API service and does not prove MVP, pilot, production, compliance, or commercial readiness.
+
+## Build Hygiene Notes
+
+- `generatedSpecGaps` remained `0`.
+- `pnpm ci:security` passed under the repo's high/critical gate policy. It continued to report the known single moderate advisory; this tranche records it as follow-up-only and performs no dependency upgrade.
+
+## Next Stop Condition
+
+Stop for human review at Spree 807. A later explicit SPEC_GAP is required before implementing the recommended production metadata listener security-boundary lane or any production/cloud listener exposure, non-localhost binding, auth/RBAC enforcement, audit/access-log persistence, database access, API client transport, event/workflow behavior, Azure provisioning/exposure, writeback, broader endpoint exposure, or product behavior.
