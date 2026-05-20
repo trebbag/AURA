@@ -102,6 +102,7 @@ export interface ApiStubRegistryReport {
   routeDescriptorCount: number;
   runtimeDisabledShellSmokeGate: typeof apiRuntimeDisabledShellSmokeGate;
   disabledValidationShell: Readonly<Record<string, unknown>>;
+  handlerDecisionPack: Readonly<Record<string, unknown>>;
   safety: typeof apiStubSafety;
 }
 
@@ -186,6 +187,14 @@ export declare const apiDisabledValidationShellSafety: Readonly<Record<string, b
 export declare const apiDisabledValidationShellPolicy: Readonly<Record<string, unknown>>;
 export declare const apiDisabledValidationShellErrorCatalog: readonly Readonly<Record<string, unknown>>[];
 export declare const apiDisabledValidationShellReadinessMatrix: Readonly<Record<string, unknown>>;
+export declare const apiHandlerDecisionPackForbiddenRuntimeExports: readonly string[];
+export declare const apiHandlerDecisionPackSafety: Readonly<Record<string, boolean>>;
+export declare const apiHandlerActivationInventory: Readonly<Record<string, unknown>>;
+export declare const apiOperationFamilyTaxonomy: readonly Readonly<Record<string, unknown>>[];
+export declare const apiOperationRiskTierMatrix: Readonly<Record<string, unknown>>;
+export declare const apiHandlerActivationDependencyMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare const recommendedFirstEndpointFamily: Readonly<Record<string, unknown>>;
+export declare const apiRuntimePhiSafeErrorExpansion: Readonly<Record<string, unknown>>;
 export declare const apiOperationStubs: readonly ApiOperationStub[];
 export declare const apiOperationStubsById: Partial<Record<OperationId, ApiOperationStub>>;
 export declare const apiOperationStubsByModule: Partial<Record<ModuleId, readonly ApiOperationStub[]>>;
@@ -203,6 +212,8 @@ export declare function previewApiGovernanceForOperation(input?: Readonly<Record
 export declare function previewApiDisabledValidationShell(input?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
 export declare function buildApiDisabledValidationShellReport(): Readonly<Record<string, unknown>>;
 export declare function validateApiDisabledValidationShell(input?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
+export declare function buildApiHandlerDecisionPackReport(): Readonly<Record<string, unknown>>;
+export declare function validateApiHandlerDecisionPack(input?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
 export declare function buildApiStubRegistryReport(): ApiStubRegistryReport;
 export declare function validateApiStubRegistry(): Readonly<{
   ok: boolean;
@@ -239,9 +250,18 @@ declare const defaultExport: Readonly<{
   apiRuntimeReadinessBlocker: typeof apiRuntimeReadinessBlocker;
   apiStubSafety: typeof apiStubSafety;
   apiDisabledValidationShellErrorCatalog: typeof apiDisabledValidationShellErrorCatalog;
+  apiHandlerActivationDependencyMatrix: typeof apiHandlerActivationDependencyMatrix;
+  apiHandlerActivationInventory: typeof apiHandlerActivationInventory;
+  apiHandlerDecisionPackForbiddenRuntimeExports: typeof apiHandlerDecisionPackForbiddenRuntimeExports;
+  apiHandlerDecisionPackSafety: typeof apiHandlerDecisionPackSafety;
+  apiOperationFamilyTaxonomy: typeof apiOperationFamilyTaxonomy;
+  apiOperationRiskTierMatrix: typeof apiOperationRiskTierMatrix;
   apiDisabledValidationShellPolicy: typeof apiDisabledValidationShellPolicy;
   apiDisabledValidationShellReadinessMatrix: typeof apiDisabledValidationShellReadinessMatrix;
   apiDisabledValidationShellSafety: typeof apiDisabledValidationShellSafety;
+  apiRuntimePhiSafeErrorExpansion: typeof apiRuntimePhiSafeErrorExpansion;
+  recommendedFirstEndpointFamily: typeof recommendedFirstEndpointFamily;
+  buildApiHandlerDecisionPackReport: typeof buildApiHandlerDecisionPackReport;
   buildApiResponseEnvelopePreview: typeof buildApiResponseEnvelopePreview;
   buildApiDisabledValidationShellReport: typeof buildApiDisabledValidationShellReport;
   buildApiStubRegistryReport: typeof buildApiStubRegistryReport;
@@ -253,6 +273,7 @@ declare const defaultExport: Readonly<{
   previewApiGovernanceForOperation: typeof previewApiGovernanceForOperation;
   previewApiDisabledValidationShell: typeof previewApiDisabledValidationShell;
   previewApiRequestValidation: typeof previewApiRequestValidation;
+  validateApiHandlerDecisionPack: typeof validateApiHandlerDecisionPack;
   validateApiDisabledValidationShell: typeof validateApiDisabledValidationShell;
   validateApiStubRegistry: typeof validateApiStubRegistry;
 }>;

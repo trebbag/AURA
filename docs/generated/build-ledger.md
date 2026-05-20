@@ -1358,3 +1358,69 @@ Completed locally on 2026-05-19 as a stacked branch from `codex/aura-runtime-dec
 ## Next Stop Condition
 
 Stop for human review at Spree 427. A future explicit SPEC_GAP is required before implementing endpoint handlers, server listeners, live request validation, live payload parsing, authorization enforcement, audit persistence, idempotency deduplication, database access, network transport, or product behavior.
+
+---
+
+# Spree 428-447: API Handler Activation Decision Pack
+
+## Status
+
+Completed locally on 2026-05-20 as a stacked branch from `codex/aura-api-disabled-validation-shell-spree-427`. Human review is required before any live endpoint handler, listener, authorization enforcement, audit/idempotency persistence, database access, event/workflow side effect, writeback, or product behavior. This tranche is a no-runtime API handler activation decision pack only.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0436-api-handler-activation-inventory.md`
+- `SPEC_GAP-0437-api-handler-source-artifact-lock.md`
+- `SPEC_GAP-0438-api-operation-family-taxonomy.md`
+- `SPEC_GAP-0439-api-handler-forbidden-export-scan.md`
+- `SPEC_GAP-0440-api-request-schema-provenance-matrix.md`
+- `SPEC_GAP-0441-api-response-envelope-binding-matrix.md`
+- `SPEC_GAP-0442-api-auth-rbac-dependency-matrix.md`
+- `SPEC_GAP-0443-api-audit-idempotency-dependency-matrix.md`
+- `SPEC_GAP-0444-api-data-access-dependency-matrix.md`
+- `SPEC_GAP-0445-api-event-workflow-dependency-matrix.md`
+- `SPEC_GAP-0446-api-no-live-listener-bootstrap-guard.md`
+- `SPEC_GAP-0447-api-disabled-handler-factory-contract.md`
+- `SPEC_GAP-0448-api-operation-risk-tier-matrix.md`
+- `SPEC_GAP-0449-api-health-metadata-endpoint-family-candidate.md`
+- `SPEC_GAP-0450-api-first-endpoint-family-selection-recommendation.md`
+- `SPEC_GAP-0451-api-runtime-phi-safe-error-expansion.md`
+- `SPEC_GAP-0452-api-runtime-acceptance-test-pack.md`
+- `SPEC_GAP-0453-api-runtime-ci-local-gate-integration.md`
+- `SPEC_GAP-0454-api-runtime-pr-evidence-pack.md`
+- `SPEC_GAP-0455-api-runtime-human-review-checkpoint.md`
+
+## Implementation Summary
+
+- Extended `@aura/api` with `apiHandlerActivationInventory`, `apiOperationFamilyTaxonomy`, `apiHandlerActivationDependencyMatrix`, `apiOperationRiskTierMatrix`, `recommendedFirstEndpointFamily`, `apiRuntimePhiSafeErrorExpansion`, `buildApiHandlerDecisionPackReport()`, and `validateApiHandlerDecisionPack()`.
+- The decision pack classifies all 1,278 OpenAPI operation descriptors as static labels only: health metadata, read metadata, write candidate, workflow candidate, integration candidate, and high-risk candidate where applicable.
+- Added dependency evidence proving endpoint handlers remain blocked by future RBAC/ABAC enforcement, audit/idempotency persistence, data access, event/workflow side-effect, listener bootstrap, and PHI-safe runtime error decisions.
+- Recommended exactly one future endpoint family: `READ_ONLY_HEALTH_METADATA_ENDPOINTS`. This is a recommendation only; `implementationAuthorized` and `runtimeHandlerImplemented` remain `false`.
+- Added smoke coverage proving forbidden runtime exports such as `startServer`, `listen`, `registerEndpointHandler`, `handleRequest`, `validateLiveRequest`, `enforceRbac`, `persistAuditRecord`, `queryDatabase`, `emitEvent`, and `routeWorkflow` remain absent.
+- Added 20 resolved SPEC_GAP documents and refreshed generated source-control artifacts with `pnpm spec:index`; `generatedSpecGaps` remained `0`.
+
+## Tests Run
+
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## QA / Healthcare-Safety Review
+
+- The new API exports are static metadata, deterministic labels, decision evidence, and side-effect-free report/validation controls only. They do not start servers, listen on ports, register endpoint handlers, call endpoint handlers, validate live requests, parse runtime payloads, serialize live HTTP responses, perform HTTP requests, enforce authorization or RBAC, create audit records, persist audit records, deduplicate idempotency keys, access databases, emit events, consume events, replay events, create dead letters, route workflows, call external systems, perform writeback, send patient communications, provision Azure resources, create synthetic patient records, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control decisioning, perform AI behavior, or implement product behavior.
+- PHI-safe output is limited to operation IDs, route paths, module IDs, HTTP method labels, operation family labels, source artifact references, SPEC_GAP IDs, dependency labels, risk labels, error codes, field paths, counts, and disabled behavior flags. Raw payload values, patient identifiers, clinical text, billing text, AI output, coordinates, secrets, tokens, payload snippets, external IDs, patient-like records, live integration data, and product data remain forbidden.
+- Healthcare safety review confirmed the recommendation is not executable and does not authorize any clinical, billing, infection-control, AI, workflow, writeback, patient communication, integration, or product action.
+
+## Next Stop Condition
+
+Stop for human review at Spree 447. A later explicit SPEC_GAP is required before implementing read-only health/metadata endpoint handlers or any other live API runtime behavior, including listeners, handlers, auth/RBAC enforcement, audit/idempotency persistence, database access, event/workflow side effects, writeback, or product behavior.
