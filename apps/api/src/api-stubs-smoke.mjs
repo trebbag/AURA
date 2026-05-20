@@ -10,10 +10,19 @@ import {
   apiRuntimeBoundaryContract,
   apiRuntimeReadinessBlocker,
   apiStubSafety,
+  apiHandlerActivationDependencyMatrix,
+  apiHandlerActivationInventory,
+  apiHandlerDecisionPackForbiddenRuntimeExports,
+  apiHandlerDecisionPackSafety,
+  apiOperationFamilyTaxonomy,
+  apiOperationRiskTierMatrix,
   apiDisabledValidationShellErrorCatalog,
   apiDisabledValidationShellPolicy,
   apiDisabledValidationShellReadinessMatrix,
   apiDisabledValidationShellSafety,
+  apiRuntimePhiSafeErrorExpansion,
+  recommendedFirstEndpointFamily,
+  buildApiHandlerDecisionPackReport,
   buildApiDisabledValidationShellReport,
   buildApiResponseEnvelopePreview,
   buildApiStubRegistryReport,
@@ -25,9 +34,11 @@ import {
   previewApiGovernanceForOperation,
   previewApiDisabledValidationShell,
   previewApiRequestValidation,
+  validateApiHandlerDecisionPack,
   validateApiDisabledValidationShell,
   validateApiStubRegistry
 } from './index.mjs';
+import * as apiExports from './index.mjs';
 
 assert.equal(apiStubSafety.syntheticDataOnly, true);
 assert.equal(apiStubSafety.productBehaviorImplemented, false);
@@ -271,6 +282,105 @@ const disabledValidation = validateApiDisabledValidationShell();
 assert.equal(disabledValidation.ok, true);
 assert.deepEqual(disabledValidation.errors, []);
 
+assert.deepEqual(apiHandlerActivationInventory.specGapRange, ['SPEC_GAP-0436', 'SPEC_GAP-0455']);
+assert.equal(apiHandlerActivationInventory.status, 'resolved');
+assert.equal(apiHandlerActivationInventory.selectedOption, 'option-1');
+assert.equal(apiHandlerActivationInventory.openApiOperationCount, 1278);
+assert.equal(apiHandlerActivationInventory.routeDescriptorCount, 1278);
+assert.equal(apiHandlerActivationInventory.moduleCount, 36);
+assert.equal(apiHandlerActivationInventory.activeHandlerCount, 0);
+assert.equal(apiHandlerActivationInventory.activeListenerCount, 0);
+assert.equal(apiHandlerActivationInventory.futureActivationRequiresSpecGap, true);
+assert.equal(apiHandlerActivationInventory.startsApiServers, false);
+assert.equal(apiHandlerActivationInventory.registersEndpointHandlers, false);
+assert.equal(apiHandlerActivationInventory.validatesLiveRequests, false);
+assert.equal(apiHandlerActivationInventory.performsDatabaseAccess, false);
+assert.equal(apiHandlerActivationInventory.productBehaviorImplemented, false);
+
+assert.equal(apiOperationFamilyTaxonomy.length, 1278);
+const healthFamilyEntry = apiOperationFamilyTaxonomy.find((operation) => operation.operationId === 'getApiV61M07Health');
+assert.equal(healthFamilyEntry?.primaryFamily, 'health_metadata');
+assert.deepEqual(healthFamilyEntry?.familyLabels, ['health_metadata']);
+assert(healthFamilyEntry?.riskLabels.includes('low_risk_metadata'));
+assert.equal(healthFamilyEntry?.riskTier, 'lowest_runtime_risk');
+assert.equal(healthFamilyEntry?.registersEndpointHandler, false);
+assert.equal(healthFamilyEntry?.validatesLiveRequests, false);
+assert.equal(healthFamilyEntry?.productBehaviorImplemented, false);
+assert.equal(apiOperationRiskTierMatrix.operationCount, 1278);
+assert.equal(apiOperationRiskTierMatrix.activeHandlerCount, 0);
+assert(apiOperationRiskTierMatrix.familyLabelCounts.health_metadata > 0);
+assert(apiOperationRiskTierMatrix.familyLabelCounts.write_candidate > 0);
+assert(apiOperationRiskTierMatrix.riskTierCounts.lowest_runtime_risk > 0);
+assert.equal(apiOperationRiskTierMatrix.productBehaviorImplemented, false);
+
+assert.equal(apiHandlerActivationDependencyMatrix.length, 6);
+assert(apiHandlerActivationDependencyMatrix.some((dependency) => dependency.dependencyId === 'AUTH_RBAC_ENFORCEMENT'));
+assert(apiHandlerActivationDependencyMatrix.some((dependency) => dependency.dependencyId === 'AUDIT_IDEMPOTENCY_PERSISTENCE'));
+assert(apiHandlerActivationDependencyMatrix.every((dependency) => dependency.status.includes('future_spec_gap') || dependency.status.includes('metadata_only')));
+assert(apiHandlerActivationDependencyMatrix.every((dependency) => dependency.enforcesRbacAbac !== true));
+assert(apiHandlerActivationDependencyMatrix.every((dependency) => dependency.createsAuditRecords !== true));
+assert(apiHandlerActivationDependencyMatrix.every((dependency) => dependency.performsDatabaseAccess !== true));
+
+assert.equal(recommendedFirstEndpointFamily.familyId, 'READ_ONLY_HEALTH_METADATA_ENDPOINTS');
+assert.equal(recommendedFirstEndpointFamily.status, 'recommended_for_future_explicit_spec_gap_only');
+assert.equal(recommendedFirstEndpointFamily.recommendationOnly, true);
+assert.equal(recommendedFirstEndpointFamily.implementationAuthorized, false);
+assert.equal(recommendedFirstEndpointFamily.runtimeHandlerImplemented, false);
+assert(recommendedFirstEndpointFamily.candidateOperationCount > 0);
+assert(recommendedFirstEndpointFamily.candidateOperations.some((operation) => operation.operationId === 'getApiV61M07Health'));
+assert.equal(recommendedFirstEndpointFamily.productBehaviorImplemented, false);
+
+assert.equal(apiRuntimePhiSafeErrorExpansion.specGapId, 'SPEC_GAP-0451');
+assert(apiRuntimePhiSafeErrorExpansion.errorCodes.includes('API_HANDLER_NOT_ACTIVATED'));
+assert.equal(apiRuntimePhiSafeErrorExpansion.emitsLiveErrors, false);
+assert.equal(apiRuntimePhiSafeErrorExpansion.productBehaviorImplemented, false);
+
+for (const forbiddenExportName of apiHandlerDecisionPackForbiddenRuntimeExports) {
+  assert.equal(Object.hasOwn(apiExports, forbiddenExportName), false, `${forbiddenExportName} must not be exported`);
+}
+
+for (const [key, value] of Object.entries(apiHandlerDecisionPackSafety)) {
+  if (key === 'syntheticDataOnly') {
+    assert.equal(value, true);
+  } else {
+    assert.equal(value, false, `${key} must remain false`);
+  }
+}
+
+const handlerDecisionReport = buildApiHandlerDecisionPackReport();
+assert.equal(handlerDecisionReport.sourceHealth.generatedSpecGaps, 0);
+assert.equal(handlerDecisionReport.sourceHealth.productBehaviorImplemented, false);
+assert.equal(handlerDecisionReport.inventory.status, 'resolved');
+assert.equal(handlerDecisionReport.operationFamilyTaxonomy.operationCount, 1278);
+assert.equal(handlerDecisionReport.riskTierMatrix.operationCount, 1278);
+assert.equal(handlerDecisionReport.recommendedFirstEndpointFamily.implementationAuthorized, false);
+assert.deepEqual(handlerDecisionReport.forbiddenRuntimeExportsDetected, []);
+assert.equal(handlerDecisionReport.acceptanceTestPack.handlerTestsImplemented, false);
+assert.equal(handlerDecisionReport.safety.startsApiServers, false);
+assert.equal(handlerDecisionReport.safety.productBehaviorImplemented, false);
+
+const handlerDecisionValidation = validateApiHandlerDecisionPack({
+  operationId: 'getApiV61M07Health'
+});
+assert.equal(handlerDecisionValidation.ok, true);
+assert.deepEqual(handlerDecisionValidation.errors, []);
+assert.equal(handlerDecisionValidation.inputPreview.operationId, 'getApiV61M07Health');
+assert.equal(handlerDecisionValidation.inputPreview.rawInputEchoed, false);
+
+const noisyHandlerDecisionValidation = validateApiHandlerDecisionPack({
+  operationId: 'patient Jane Doe MRN 123',
+  payload: 'raw clinical text'
+});
+const noisyHandlerDecisionJson = JSON.stringify(noisyHandlerDecisionValidation.inputPreview);
+assert.equal(noisyHandlerDecisionValidation.ok, true);
+assert.equal(noisyHandlerDecisionValidation.inputPreview.operationId, 'unknown_operation');
+assert.equal(noisyHandlerDecisionValidation.inputPreview.moduleId, 'unknown_module');
+assert.deepEqual(noisyHandlerDecisionValidation.inputPreview.familyLabels, ['unknown_operation']);
+assert.equal(noisyHandlerDecisionValidation.inputPreview.rawInputEchoed, false);
+assert.equal(noisyHandlerDecisionJson.includes('Jane Doe'), false);
+assert.equal(noisyHandlerDecisionJson.includes('MRN'), false);
+assert.equal(noisyHandlerDecisionJson.includes('raw clinical text'), false);
+
 const report = buildApiStubRegistryReport();
 assert.equal(report.sourceHealth.generatedSpecGaps, 0);
 assert.equal(report.sourceHealth.productBehaviorImplemented, false);
@@ -292,6 +402,10 @@ assert.equal(report.runtimeDisabledShellSmokeGate.activeRouteCount, 0);
 assert.equal(report.disabledValidationShell.policy.status, 'resolved');
 assert.equal(report.disabledValidationShell.validPreview.ok, true);
 assert.equal(report.disabledValidationShell.unknownPreview.ok, false);
+assert.equal(report.handlerDecisionPack.inventory.status, 'resolved');
+assert.equal(report.handlerDecisionPack.inventory.activeHandlerCount, 0);
+assert.equal(report.handlerDecisionPack.recommendedFirstEndpointFamily.implementationAuthorized, false);
+assert.deepEqual(report.handlerDecisionPack.forbiddenRuntimeExportsDetected, []);
 
 const healthStub = getApiOperationStub('getApiV61M07Health');
 assert.equal(healthStub?.operationId, 'getApiV61M07Health');
