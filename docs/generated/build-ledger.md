@@ -1879,3 +1879,94 @@ Completed locally on 2026-05-20 as a stacked branch from `codex/aura-dev-health-
 ## Next Stop Condition
 
 Stop for human review at Spree 647. A later explicit SPEC_GAP is required before implementing any one of the four decision lanes as executable runtime behavior.
+
+---
+
+# Spree 648-687: Import-Only Read-Only Dashboard Metadata API Handlers
+
+## Status
+
+Completed locally on 2026-05-20 as a stacked branch from `codex/aura-api-next-decision-packets-spree-647`. Human review is required before exposing dashboard routes through any listener, adding auth/RBAC enforcement, audit/access-log persistence, database access, API client transport, event/workflow behavior, Azure exposure, writeback, or product behavior. This tranche activates only import-only read-only dashboard metadata handler functions for the 36 source-backed `GET /api/v6.1/mXX/dashboard` operations.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0656-readonly-dashboard-activation-authorization.md`
+- `SPEC_GAP-0657-readonly-dashboard-source-artifact-lock.md`
+- `SPEC_GAP-0658-readonly-dashboard-route-inventory.md`
+- `SPEC_GAP-0659-readonly-dashboard-non-product-boundary.md`
+- `SPEC_GAP-0660-readonly-dashboard-health-audit-detail-exclusion.md`
+- `SPEC_GAP-0661-readonly-dashboard-dev-listener-exclusion.md`
+- `SPEC_GAP-0662-readonly-dashboard-remaining-disabled-count-lock.md`
+- `SPEC_GAP-0663-readonly-dashboard-human-review-entry.md`
+- `SPEC_GAP-0664-readonly-dashboard-handler-contract.md`
+- `SPEC_GAP-0665-readonly-dashboard-request-metadata-contract.md`
+- `SPEC_GAP-0666-readonly-dashboard-response-envelope-binding.md`
+- `SPEC_GAP-0667-readonly-dashboard-static-data-policy.md`
+- `SPEC_GAP-0668-readonly-dashboard-phi-safe-error-catalog.md`
+- `SPEC_GAP-0669-readonly-dashboard-unknown-route-behavior.md`
+- `SPEC_GAP-0670-readonly-dashboard-forbidden-payload-fields.md`
+- `SPEC_GAP-0671-readonly-dashboard-permissions-auditref-contract.md`
+- `SPEC_GAP-0672-readonly-dashboard-no-listener-proof.md`
+- `SPEC_GAP-0673-readonly-dashboard-no-router-registration-proof.md`
+- `SPEC_GAP-0674-readonly-dashboard-no-auth-enforcement-proof.md`
+- `SPEC_GAP-0675-readonly-dashboard-no-audit-persistence-proof.md`
+- `SPEC_GAP-0676-readonly-dashboard-no-database-proof.md`
+- `SPEC_GAP-0677-readonly-dashboard-no-event-workflow-proof.md`
+- `SPEC_GAP-0678-readonly-dashboard-no-api-client-transport-proof.md`
+- `SPEC_GAP-0679-readonly-dashboard-no-product-behavior-proof.md`
+- `SPEC_GAP-0680-readonly-dashboard-all-route-handler-test-pack.md`
+- `SPEC_GAP-0681-readonly-dashboard-negative-path-test-pack.md`
+- `SPEC_GAP-0682-readonly-dashboard-forbidden-export-scan.md`
+- `SPEC_GAP-0683-readonly-dashboard-generated-freshness-policy.md`
+- `SPEC_GAP-0684-readonly-dashboard-ci-local-gate-integration.md`
+- `SPEC_GAP-0685-readonly-dashboard-registry-report-update.md`
+- `SPEC_GAP-0686-readonly-dashboard-sensitive-output-regression.md`
+- `SPEC_GAP-0687-readonly-dashboard-handler-idempotence-proof.md`
+- `SPEC_GAP-0688-readonly-dashboard-healthcare-safety-review.md`
+- `SPEC_GAP-0689-readonly-dashboard-security-review-pack.md`
+- `SPEC_GAP-0690-readonly-dashboard-release-boundary.md`
+- `SPEC_GAP-0691-readonly-dashboard-known-advisory-note.md`
+- `SPEC_GAP-0692-readonly-dashboard-pr-evidence-pack.md`
+- `SPEC_GAP-0693-readonly-dashboard-next-blocker-index.md`
+- `SPEC_GAP-0694-readonly-dashboard-stack-pr-packaging.md`
+- `SPEC_GAP-0695-readonly-dashboard-human-review-checkpoint.md`
+
+## Implementation Summary
+
+- Extended `@aura/api` with `apiReadOnlyDashboardMetadataRuntimePolicy`, `apiReadOnlyDashboardEndpointDescriptors`, `apiReadOnlyDashboardEndpointHandlers`, `buildApiDashboardMetadataEnvelope()`, `handleApiDashboardMetadataRequest()`, `buildApiReadOnlyDashboardRuntimeReport()`, and `validateApiReadOnlyDashboardRuntime()`.
+- Added exactly 36 import-only dashboard metadata handlers, one per source-backed `GET /api/v6.1/mXX/dashboard` operation from M00 through M35.
+- Dashboard handlers return the canonical response envelope fields only: `requestId`, `tenantId`, `data`, `warnings`, `errors`, `auditRef`, and `permissions`.
+- Dashboard `data` contains only static service metadata, source artifact labels, and disabled behavior flags. It does not include dashboard metrics, analytics, counts, clinical state, billing state, quality state, patient state, or operational state.
+- The existing dev-only health listener remains unchanged and exposes exactly the 36 health routes and 0 dashboard routes.
+- Updated the Spree 608-647 next-decision packet report so dashboard operations are marked `import_only_dashboard_metadata_handler`; all other non-health read-only operations remain sequencing candidates only.
+
+## Tests Run
+
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## QA / Healthcare-Safety Review
+
+- This tranche activates only import-only read-only static dashboard metadata handlers. It does not expose dashboard routes through a listener, start servers, listen on ports, register routers, register endpoint handlers, enforce auth/RBAC, authorize actions, deny real actions, create audit records, persist audit/access logs, access databases, perform API client HTTP transport, emit events, consume events, route workflows, call identity systems, call external systems, provision Azure resources, create synthetic patient records, perform writeback, send patient communications, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control decisioning, perform AI behavior, or implement product behavior.
+- PHI-safe outputs are limited to source-backed operation IDs, route paths, module IDs, HTTP method labels, handler status labels, dashboard metadata policy labels, source artifact labels, response envelope field names, error codes, field paths, expected labels, received JSON type labels, source artifact paths, SPEC_GAP IDs, counts, and disabled behavior flags.
+- This is not a deployable API service and does not prove MVP, pilot, production, compliance, or commercial readiness.
+
+## Build Hygiene Notes
+
+- `generatedSpecGaps` remained `0`.
+- `pnpm ci:security` passed under the repo's high/critical gate policy. It continued to report the known single moderate advisory; this tranche records it as follow-up-only and performs no dependency upgrade.
+
+## Next Stop Condition
+
+Stop for human review at Spree 687. A later explicit SPEC_GAP is required before exposing dashboard routes through any listener, adding auth/RBAC enforcement, audit/access-log persistence, database access, API client transport, event/workflow behavior, Azure exposure, writeback, or product behavior.
