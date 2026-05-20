@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 
 import {
   apiDisabledRuntimeShell,
+  apiDevHealthMetadataListenerPolicy,
+  apiDevHealthMetadataListenerSafety,
+  apiDevHealthMetadataRouteDescriptors,
   apiOperationStubs,
   apiRouteDescriptors,
   apiResponseEnvelopeContract,
@@ -34,12 +37,15 @@ import {
   recommendedFirstLiveApiExposureLane,
   recommendedFirstEndpointFamily,
   buildApiHealthMetadataEnvelope,
+  buildApiDevHealthMetadataHttpResponse,
+  buildApiDevHealthMetadataListenerReport,
   buildApiHandlerDecisionPackReport,
   buildApiListenerRouterDecisionPackReport,
   buildApiReadOnlyHealthRuntimeReport,
   buildApiDisabledValidationShellReport,
   buildApiResponseEnvelopePreview,
   buildApiStubRegistryReport,
+  createApiDevHealthMetadataListener,
   createDisabledApiRuntimeShell,
   getApiOperationStub,
   getApiOperationStubsForModule,
@@ -50,6 +56,7 @@ import {
   previewApiDisabledValidationShell,
   previewApiRequestValidation,
   validateApiHandlerDecisionPack,
+  validateApiDevHealthMetadataListener,
   validateApiListenerRouterDecisionPack,
   validateApiReadOnlyHealthRuntime,
   validateApiDisabledValidationShell,
@@ -663,6 +670,144 @@ assert.equal(noisyListenerRouterJson.includes('Jane Doe'), false);
 assert.equal(noisyListenerRouterJson.includes('MRN'), false);
 assert.equal(noisyListenerRouterJson.includes('raw clinical text'), false);
 
+assert.deepEqual(apiDevHealthMetadataListenerPolicy.specGapRange, ['SPEC_GAP-0536', 'SPEC_GAP-0575']);
+assert.equal(apiDevHealthMetadataListenerPolicy.status, 'resolved');
+assert.equal(apiDevHealthMetadataListenerPolicy.selectedOption, 'option-1');
+assert.equal(apiDevHealthMetadataListenerPolicy.implementation, 'dev_only_read_only_health_metadata_listener');
+assert.equal(apiDevHealthMetadataListenerPolicy.implementationAuthorizedBySpecGap, true);
+assert.equal(apiDevHealthMetadataListenerPolicy.productionExposureAuthorized, false);
+assert.equal(apiDevHealthMetadataListenerPolicy.cloudExposureAuthorized, false);
+assert.equal(apiDevHealthMetadataListenerPolicy.exposedHealthRouteCount, 36);
+assert.equal(apiDevHealthMetadataListenerPolicy.nonHealthRoutesExposed, 0);
+assert.equal(apiDevHealthMetadataListenerPolicy.startsServerOnImport, false);
+assert.equal(apiDevHealthMetadataListenerPolicy.autoStartsServer, false);
+assert.equal(apiDevHealthMetadataListenerPolicy.canStartDevOnlyServerWhenExplicitlyCalled, true);
+assert.equal(apiDevHealthMetadataListenerPolicy.bindsOnlyLocalhost, true);
+assert.equal(apiDevHealthMetadataListenerPolicy.productBehaviorImplemented, false);
+
+assert.equal(apiDevHealthMetadataRouteDescriptors.length, 36);
+const devHealthRoute = apiDevHealthMetadataRouteDescriptors.find((route) => route.operationId === 'getApiV61M07Health');
+assert.equal(devHealthRoute?.moduleId, 'M07');
+assert.equal(devHealthRoute?.path, '/api/v6.1/m07/health');
+assert.equal(devHealthRoute?.registeredInDevOnlyRouter, true);
+assert.equal(devHealthRoute?.registeredOnImport, false);
+assert.equal(devHealthRoute?.exposesHttpEndpointWhenStarted, true);
+assert.equal(devHealthRoute?.startsServerOnImport, false);
+assert.equal(devHealthRoute?.exposesNonHealthEndpoint, false);
+assert.equal(devHealthRoute?.productBehaviorImplemented, false);
+
+const devHealthHttpResponse = buildApiDevHealthMetadataHttpResponse({
+  method: 'GET',
+  path: '/api/v6.1/m07/health'
+});
+assert.equal(devHealthHttpResponse.ok, true);
+assert.equal(devHealthHttpResponse.statusCode, 200);
+assert.equal(devHealthHttpResponse.operationId, 'getApiV61M07Health');
+assert.equal(devHealthHttpResponse.envelope.data.operationId, 'getApiV61M07Health');
+assert.equal(devHealthHttpResponse.envelope.auditRef, 'not_persisted');
+assert.equal(devHealthHttpResponse.enforcesAuthorization, false);
+assert.equal(devHealthHttpResponse.performsDatabaseAccess, false);
+assert.equal(devHealthHttpResponse.productBehaviorImplemented, false);
+
+const devHealthWrongMethodResponse = buildApiDevHealthMetadataHttpResponse({
+  method: 'POST',
+  path: '/api/v6.1/m07/health'
+});
+assert.equal(devHealthWrongMethodResponse.ok, false);
+assert.equal(devHealthWrongMethodResponse.statusCode, 405);
+assert(devHealthWrongMethodResponse.envelope.errors.some((error) => error.code === 'DEV_HEALTH_METHOD_NOT_ALLOWED'));
+
+const devHealthUnknownRouteResponse = buildApiDevHealthMetadataHttpResponse({
+  method: 'GET',
+  path: '/secret/patient/Jane-Doe'
+});
+const devHealthUnknownRouteJson = JSON.stringify(devHealthUnknownRouteResponse);
+assert.equal(devHealthUnknownRouteResponse.ok, false);
+assert.equal(devHealthUnknownRouteResponse.statusCode, 404);
+assert.equal(devHealthUnknownRouteResponse.path, 'unknown_path');
+assert.equal(devHealthUnknownRouteJson.includes('Jane-Doe'), false);
+assert.equal(devHealthUnknownRouteJson.includes('/secret/patient'), false);
+
+const devHealthQueryResponse = buildApiDevHealthMetadataHttpResponse({
+  method: 'GET',
+  path: '/api/v6.1/m07/health',
+  hasQuery: true
+});
+assert.equal(devHealthQueryResponse.ok, false);
+assert.equal(devHealthQueryResponse.statusCode, 400);
+assert(devHealthQueryResponse.envelope.errors.some((error) => error.code === 'DEV_HEALTH_QUERY_NOT_ACCEPTED'));
+
+for (const [key, value] of Object.entries(apiDevHealthMetadataListenerSafety)) {
+  if (
+    key === 'syntheticDataOnly' ||
+    key === 'devOnlyHealthMetadataListenerImplemented' ||
+    key === 'canStartDevOnlyServerWhenExplicitlyCalled' ||
+    key === 'bindsOnlyLocalhost'
+  ) {
+    assert.equal(value, true);
+  } else {
+    assert.equal(value, false, `${key} must remain false`);
+  }
+}
+
+const devHealthListenerReport = buildApiDevHealthMetadataListenerReport();
+assert.equal(devHealthListenerReport.sourceHealth.generatedSpecGaps, 0);
+assert.equal(devHealthListenerReport.sourceHealth.productBehaviorImplemented, false);
+assert.equal(devHealthListenerReport.routeCount, 36);
+assert.equal(devHealthListenerReport.nonHealthRoutesExposed, 0);
+assert.equal(devHealthListenerReport.validResponse.statusCode, 200);
+assert.equal(devHealthListenerReport.wrongMethodResponse.statusCode, 405);
+assert.equal(devHealthListenerReport.unknownRouteResponse.statusCode, 404);
+assert.equal(devHealthListenerReport.queryResponse.statusCode, 400);
+assert.equal(devHealthListenerReport.startsServerOnImport, false);
+assert.deepEqual(devHealthListenerReport.forbiddenRuntimeExportsDetected, []);
+assert.equal(devHealthListenerReport.safety.productBehaviorImplemented, false);
+
+const devHealthListenerValidation = validateApiDevHealthMetadataListener();
+assert.equal(devHealthListenerValidation.ok, true);
+assert.deepEqual(devHealthListenerValidation.errors, []);
+
+const devHealthListener = createApiDevHealthMetadataListener({ port: 0, host: '127.0.0.1' });
+assert.equal(devHealthListener.startsServerOnImport, false);
+assert.equal(devHealthListener.url, null);
+const startedDevHealthListener = await devHealthListener.start();
+assert.equal(startedDevHealthListener.ok, true);
+assert.equal(startedDevHealthListener.host, '127.0.0.1');
+assert.equal(startedDevHealthListener.routeCount, 36);
+assert.equal(startedDevHealthListener.productBehaviorImplemented, false);
+
+try {
+  const liveHealthResponse = await fetch(`${startedDevHealthListener.url}/api/v6.1/m07/health`);
+  const liveHealthEnvelope = await liveHealthResponse.json();
+  assert.equal(liveHealthResponse.status, 200);
+  assert.equal(liveHealthEnvelope.data.operationId, 'getApiV61M07Health');
+  assert.equal(liveHealthEnvelope.auditRef, 'not_persisted');
+  assert.equal(liveHealthEnvelope.permissions.authorizedRolesEnforced, false);
+
+  const liveWrongMethodResponse = await fetch(`${startedDevHealthListener.url}/api/v6.1/m07/health`, {
+    method: 'POST'
+  });
+  const liveWrongMethodEnvelope = await liveWrongMethodResponse.json();
+  assert.equal(liveWrongMethodResponse.status, 405);
+  assert(liveWrongMethodEnvelope.errors.some((error) => error.code === 'DEV_HEALTH_METHOD_NOT_ALLOWED'));
+
+  const liveUnknownRouteResponse = await fetch(`${startedDevHealthListener.url}/api/v6.1/m07/patient/Jane-Doe`);
+  const liveUnknownRouteEnvelope = await liveUnknownRouteResponse.json();
+  const liveUnknownRouteJson = JSON.stringify(liveUnknownRouteEnvelope);
+  assert.equal(liveUnknownRouteResponse.status, 404);
+  assert.equal(liveUnknownRouteJson.includes('Jane-Doe'), false);
+
+  const liveQueryResponse = await fetch(`${startedDevHealthListener.url}/api/v6.1/m07/health?patient=Jane-Doe`);
+  const liveQueryEnvelope = await liveQueryResponse.json();
+  const liveQueryJson = JSON.stringify(liveQueryEnvelope);
+  assert.equal(liveQueryResponse.status, 400);
+  assert(liveQueryEnvelope.errors.some((error) => error.code === 'DEV_HEALTH_QUERY_NOT_ACCEPTED'));
+  assert.equal(liveQueryJson.includes('Jane-Doe'), false);
+} finally {
+  const closeResult = await devHealthListener.close();
+  assert.equal(closeResult.ok, true);
+}
+
 const report = buildApiStubRegistryReport();
 assert.equal(report.sourceHealth.generatedSpecGaps, 0);
 assert.equal(report.sourceHealth.productBehaviorImplemented, false);
@@ -706,6 +851,14 @@ assert.equal(report.listenerRouterDecisionPack.activeExposedRouteCount, 0);
 assert.equal(report.listenerRouterDecisionPack.recommendedFirstLiveApiExposureLane.implementationAuthorized, false);
 assert.equal(report.listenerRouterDecisionPack.safety.startsServer, false);
 assert.equal(report.listenerRouterDecisionPack.safety.productBehaviorImplemented, false);
+assert.equal(report.devHealthMetadataListener.policy.status, 'resolved');
+assert.equal(report.devHealthMetadataListener.routeCount, 36);
+assert.equal(report.devHealthMetadataListener.nonHealthRoutesExposed, 0);
+assert.equal(report.devHealthMetadataListener.validResponse.statusCode, 200);
+assert.equal(report.devHealthMetadataListener.wrongMethodResponse.statusCode, 405);
+assert.equal(report.devHealthMetadataListener.unknownRouteResponse.statusCode, 404);
+assert.equal(report.devHealthMetadataListener.startsServerOnImport, false);
+assert.equal(report.devHealthMetadataListener.safety.productBehaviorImplemented, false);
 
 const healthStub = getApiOperationStub('getApiV61M07Health');
 assert.equal(healthStub?.operationId, 'getApiV61M07Health');
