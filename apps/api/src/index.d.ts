@@ -106,6 +106,7 @@ export interface ApiStubRegistryReport {
   readOnlyHealthRuntime: Readonly<Record<string, unknown>>;
   listenerRouterDecisionPack: Readonly<Record<string, unknown>>;
   devHealthMetadataListener: Readonly<Record<string, unknown>>;
+  devHealthListenerHardening: Readonly<Record<string, unknown>>;
   safety: typeof apiStubSafety;
 }
 
@@ -214,6 +215,8 @@ export declare const recommendedFirstLiveApiExposureLane: Readonly<Record<string
 export declare const apiDevHealthMetadataListenerSafety: Readonly<Record<string, boolean>>;
 export declare const apiDevHealthMetadataListenerPolicy: Readonly<Record<string, unknown>>;
 export declare const apiDevHealthMetadataRouteDescriptors: readonly Readonly<Record<string, unknown>>[];
+export declare const apiDevHealthListenerHardeningPolicy: Readonly<Record<string, unknown>>;
+export declare const apiDevHealthListenerProductionExposureBlockers: readonly Readonly<Record<string, unknown>>[];
 export declare const apiOperationStubs: readonly ApiOperationStub[];
 export declare const apiOperationStubsById: Partial<Record<OperationId, ApiOperationStub>>;
 export declare const apiOperationStubsByModule: Partial<Record<ModuleId, readonly ApiOperationStub[]>>;
@@ -248,6 +251,9 @@ export declare function buildApiDevHealthMetadataHttpResponse(
 export declare function createApiDevHealthMetadataListener(options?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
 export declare function buildApiDevHealthMetadataListenerReport(): Readonly<Record<string, unknown>>;
 export declare function validateApiDevHealthMetadataListener(): Readonly<Record<string, unknown>>;
+export declare function buildApiDevHealthListenerRouteCoverageReport(): Readonly<Record<string, unknown>>;
+export declare function buildApiDevHealthListenerHardeningReport(): Readonly<Record<string, unknown>>;
+export declare function validateApiDevHealthListenerHardening(): Readonly<Record<string, unknown>>;
 export declare function buildApiStubRegistryReport(): ApiStubRegistryReport;
 export declare function validateApiStubRegistry(): Readonly<{
   ok: boolean;
@@ -284,6 +290,8 @@ declare const defaultExport: Readonly<{
   apiRuntimeReadinessBlocker: typeof apiRuntimeReadinessBlocker;
   apiStubSafety: typeof apiStubSafety;
   apiDisabledValidationShellErrorCatalog: typeof apiDisabledValidationShellErrorCatalog;
+  apiDevHealthListenerHardeningPolicy: typeof apiDevHealthListenerHardeningPolicy;
+  apiDevHealthListenerProductionExposureBlockers: typeof apiDevHealthListenerProductionExposureBlockers;
   apiDevHealthMetadataListenerPolicy: typeof apiDevHealthMetadataListenerPolicy;
   apiDevHealthMetadataListenerSafety: typeof apiDevHealthMetadataListenerSafety;
   apiDevHealthMetadataRouteDescriptors: typeof apiDevHealthMetadataRouteDescriptors;
@@ -309,6 +317,8 @@ declare const defaultExport: Readonly<{
   apiRuntimePhiSafeErrorExpansion: typeof apiRuntimePhiSafeErrorExpansion;
   recommendedFirstLiveApiExposureLane: typeof recommendedFirstLiveApiExposureLane;
   recommendedFirstEndpointFamily: typeof recommendedFirstEndpointFamily;
+  buildApiDevHealthListenerHardeningReport: typeof buildApiDevHealthListenerHardeningReport;
+  buildApiDevHealthListenerRouteCoverageReport: typeof buildApiDevHealthListenerRouteCoverageReport;
   buildApiDevHealthMetadataHttpResponse: typeof buildApiDevHealthMetadataHttpResponse;
   buildApiDevHealthMetadataListenerReport: typeof buildApiDevHealthMetadataListenerReport;
   buildApiHealthMetadataEnvelope: typeof buildApiHealthMetadataEnvelope;
@@ -329,6 +339,7 @@ declare const defaultExport: Readonly<{
   previewApiDisabledValidationShell: typeof previewApiDisabledValidationShell;
   previewApiRequestValidation: typeof previewApiRequestValidation;
   validateApiHandlerDecisionPack: typeof validateApiHandlerDecisionPack;
+  validateApiDevHealthListenerHardening: typeof validateApiDevHealthListenerHardening;
   validateApiDevHealthMetadataListener: typeof validateApiDevHealthMetadataListener;
   validateApiListenerRouterDecisionPack: typeof validateApiListenerRouterDecisionPack;
   validateApiReadOnlyHealthRuntime: typeof validateApiReadOnlyHealthRuntime;

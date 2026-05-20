@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 
 import {
   apiDisabledRuntimeShell,
+  apiDevHealthListenerHardeningPolicy,
+  apiDevHealthListenerProductionExposureBlockers,
   apiDevHealthMetadataListenerPolicy,
   apiDevHealthMetadataListenerSafety,
   apiDevHealthMetadataRouteDescriptors,
@@ -36,6 +38,8 @@ import {
   apiRuntimePhiSafeErrorExpansion,
   recommendedFirstLiveApiExposureLane,
   recommendedFirstEndpointFamily,
+  buildApiDevHealthListenerHardeningReport,
+  buildApiDevHealthListenerRouteCoverageReport,
   buildApiHealthMetadataEnvelope,
   buildApiDevHealthMetadataHttpResponse,
   buildApiDevHealthMetadataListenerReport,
@@ -56,6 +60,7 @@ import {
   previewApiDisabledValidationShell,
   previewApiRequestValidation,
   validateApiHandlerDecisionPack,
+  validateApiDevHealthListenerHardening,
   validateApiDevHealthMetadataListener,
   validateApiListenerRouterDecisionPack,
   validateApiReadOnlyHealthRuntime,
@@ -767,6 +772,49 @@ const devHealthListenerValidation = validateApiDevHealthMetadataListener();
 assert.equal(devHealthListenerValidation.ok, true);
 assert.deepEqual(devHealthListenerValidation.errors, []);
 
+assert.deepEqual(apiDevHealthListenerHardeningPolicy.specGapRange, ['SPEC_GAP-0576', 'SPEC_GAP-0615']);
+assert.equal(apiDevHealthListenerHardeningPolicy.status, 'resolved');
+assert.equal(apiDevHealthListenerHardeningPolicy.selectedOption, 'option-1');
+assert.equal(apiDevHealthListenerHardeningPolicy.routeCoverageRequired, 'all_36_health_routes');
+assert.equal(apiDevHealthListenerHardeningPolicy.lifecycleCoverageRequired, 'idempotent_start_and_close');
+assert.equal(apiDevHealthListenerHardeningPolicy.productionExposureAuthorized, false);
+assert.equal(apiDevHealthListenerHardeningPolicy.nonHealthEndpointExpansionAuthorized, false);
+assert.equal(apiDevHealthListenerHardeningPolicy.productBehaviorImplemented, false);
+assert.equal(apiDevHealthListenerProductionExposureBlockers.length, 5);
+assert(apiDevHealthListenerProductionExposureBlockers.some((blocker) => blocker.blockerId === 'PRODUCTION_HOST_BINDING'));
+assert(apiDevHealthListenerProductionExposureBlockers.every((blocker) => blocker.currentlyAllowed === false));
+
+const routeCoverageReport = buildApiDevHealthListenerRouteCoverageReport();
+assert.equal(routeCoverageReport.expectedRouteCount, 36);
+assert.equal(routeCoverageReport.actualRouteCount, 36);
+assert.equal(routeCoverageReport.allRoutesAreGet, true);
+assert.equal(routeCoverageReport.allRoutesEndWithHealth, true);
+assert.equal(routeCoverageReport.nonHealthRoutesExposed, 0);
+assert.equal(routeCoverageReport.routeCoverage.length, 36);
+assert(routeCoverageReport.routeCoverage.some((route) => route.operationId === 'getApiV61M07Health'));
+
+const hardeningReport = buildApiDevHealthListenerHardeningReport();
+assert.equal(hardeningReport.sourceHealth.generatedSpecGaps, 0);
+assert.equal(hardeningReport.sourceHealth.productBehaviorImplemented, false);
+assert.equal(hardeningReport.routeCoverage.actualRouteCount, 36);
+assert.equal(hardeningReport.listenerValidation.ok, true);
+assert.equal(hardeningReport.hostFallbackEvidence.normalizedHost, '127.0.0.1');
+assert.equal(hardeningReport.hostFallbackEvidence.bindsOnlyLocalhost, true);
+assert.equal(hardeningReport.lifecycleEvidence.startsServerOnImport, false);
+assert.equal(hardeningReport.securityHeaderEvidence['cache-control'], 'no-store');
+assert.equal(hardeningReport.securityHeaderEvidence['x-content-type-options'], 'nosniff');
+assert(hardeningReport.productionExposureBlockers.every((blocker) => blocker.currentlyAllowed === false));
+assert.equal(hardeningReport.productBehaviorImplemented, false);
+
+const hardeningValidation = validateApiDevHealthListenerHardening();
+assert.equal(hardeningValidation.ok, true);
+assert.deepEqual(hardeningValidation.errors, []);
+
+const fallbackListener = createApiDevHealthMetadataListener({ port: 0, host: '0.0.0.0' });
+assert.equal(fallbackListener.host, '127.0.0.1');
+assert.equal(fallbackListener.bindsOnlyLocalhost, true);
+assert.equal(fallbackListener.url, null);
+
 const devHealthListener = createApiDevHealthMetadataListener({ port: 0, host: '127.0.0.1' });
 assert.equal(devHealthListener.startsServerOnImport, false);
 assert.equal(devHealthListener.url, null);
@@ -775,14 +823,29 @@ assert.equal(startedDevHealthListener.ok, true);
 assert.equal(startedDevHealthListener.host, '127.0.0.1');
 assert.equal(startedDevHealthListener.routeCount, 36);
 assert.equal(startedDevHealthListener.productBehaviorImplemented, false);
+const startedDevHealthListenerAgain = await devHealthListener.start();
+assert.equal(startedDevHealthListenerAgain.ok, true);
+assert.equal(startedDevHealthListenerAgain.alreadyStarted, true);
+assert.equal(startedDevHealthListenerAgain.url, startedDevHealthListener.url);
 
 try {
   const liveHealthResponse = await fetch(`${startedDevHealthListener.url}/api/v6.1/m07/health`);
   const liveHealthEnvelope = await liveHealthResponse.json();
   assert.equal(liveHealthResponse.status, 200);
+  assert.equal(liveHealthResponse.headers.get('cache-control'), 'no-store');
+  assert.equal(liveHealthResponse.headers.get('x-content-type-options'), 'nosniff');
   assert.equal(liveHealthEnvelope.data.operationId, 'getApiV61M07Health');
   assert.equal(liveHealthEnvelope.auditRef, 'not_persisted');
   assert.equal(liveHealthEnvelope.permissions.authorizedRolesEnforced, false);
+
+  for (const route of apiDevHealthMetadataRouteDescriptors) {
+    const routeResponse = await fetch(`${startedDevHealthListener.url}${route.path}`);
+    const routeEnvelope = await routeResponse.json();
+    assert.equal(routeResponse.status, 200, `${route.operationId} should return 200`);
+    assert.equal(routeEnvelope.data.operationId, route.operationId);
+    assert.equal(routeEnvelope.data.routePath, route.path);
+    assert.equal(routeEnvelope.auditRef, 'not_persisted');
+  }
 
   const liveWrongMethodResponse = await fetch(`${startedDevHealthListener.url}/api/v6.1/m07/health`, {
     method: 'POST'
@@ -806,6 +869,9 @@ try {
 } finally {
   const closeResult = await devHealthListener.close();
   assert.equal(closeResult.ok, true);
+  const closeAgainResult = await devHealthListener.close();
+  assert.equal(closeAgainResult.ok, true);
+  assert.equal(closeAgainResult.alreadyClosed, true);
 }
 
 const report = buildApiStubRegistryReport();
@@ -859,6 +925,13 @@ assert.equal(report.devHealthMetadataListener.wrongMethodResponse.statusCode, 40
 assert.equal(report.devHealthMetadataListener.unknownRouteResponse.statusCode, 404);
 assert.equal(report.devHealthMetadataListener.startsServerOnImport, false);
 assert.equal(report.devHealthMetadataListener.safety.productBehaviorImplemented, false);
+assert.equal(report.devHealthListenerHardening.policy.status, 'resolved');
+assert.equal(report.devHealthListenerHardening.routeCoverage.actualRouteCount, 36);
+assert.equal(report.devHealthListenerHardening.routeCoverage.nonHealthRoutesExposed, 0);
+assert.equal(report.devHealthListenerHardening.hostFallbackEvidence.normalizedHost, '127.0.0.1');
+assert.equal(report.devHealthListenerHardening.lifecycleEvidence.startsServerOnImport, false);
+assert(report.devHealthListenerHardening.productionExposureBlockers.every((blocker) => blocker.currentlyAllowed === false));
+assert.equal(report.devHealthListenerHardening.productBehaviorImplemented, false);
 
 const healthStub = getApiOperationStub('getApiV61M07Health');
 assert.equal(healthStub?.operationId, 'getApiV61M07Health');
