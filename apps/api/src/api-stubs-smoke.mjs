@@ -42,6 +42,12 @@ import {
   m07SyntheticTaskStateRuntimePolicy,
   m07SyntheticTaskStateRuntimeSafety,
   m07SyntheticTaskStateStore,
+  m07SyntheticTaskStatePersistenceBlockerRegister,
+  m07SyntheticTaskStatePersistenceDecisionRecommendation,
+  m07SyntheticTaskStatePersistenceFieldMap,
+  m07SyntheticTaskStatePersistenceReadinessPolicy,
+  m07SyntheticTaskStatePersistenceReadinessSafety,
+  m07SyntheticTaskStatePersistenceRepositoryContract,
   apiAuditAccessLogPrerequisiteDecisionPack,
   apiAuditAccessLogPrerequisiteMatrix,
   apiAuthRbacRuntimePrerequisiteDecisionPack,
@@ -103,6 +109,7 @@ import {
   buildApiRuntimeNextDecisionPacketsReport,
   buildM07DevSyntheticTaskStateHttpResponse,
   buildM07DevSyntheticTaskStateListenerReport,
+  buildM07SyntheticTaskStatePersistenceReadinessReport,
   buildM07SyntheticTaskStateEnvelope,
   buildM07SyntheticTaskStateRuntimeReport,
   buildApiHealthMetadataEnvelope,
@@ -128,6 +135,7 @@ import {
   handleApiHealthMetadataRequest,
   handleApiDashboardMetadataRequest,
   handleM07SyntheticTaskStateRequest,
+  previewM07SyntheticTaskStatePersistenceInput,
   previewApiGovernanceForOperation,
   previewApiDisabledValidationShell,
   previewApiRequestValidation,
@@ -142,6 +150,7 @@ import {
   validateApiDevHealthListenerHardening,
   validateApiRuntimeNextDecisionPackets,
   validateM07DevSyntheticTaskStateListener,
+  validateM07SyntheticTaskStatePersistenceReadiness,
   validateM07SyntheticTaskStateRuntime,
   validateApiDevHealthMetadataListener,
   validateApiListenerRouterDecisionPack,
@@ -2564,6 +2573,78 @@ const m07DevNoisyRouteJson = JSON.stringify(m07DevNoisyRouteResponse);
 assert.equal(m07DevNoisyRouteResponse.statusCode, 404);
 assert(!m07DevNoisyRouteJson.includes('Jane-Doe'));
 assert(!m07DevNoisyRouteJson.includes('MRN-123'));
+
+assert.equal(m07SyntheticTaskStatePersistenceReadinessPolicy.status, 'resolved');
+assert.equal(m07SyntheticTaskStatePersistenceReadinessPolicy.specGapRange, 'SPEC_GAP-1071..SPEC_GAP-1110');
+assert.equal(m07SyntheticTaskStatePersistenceReadinessPolicy.sourceSqlObject, 'aura.m07_visit_prep_task');
+assert.equal(m07SyntheticTaskStatePersistenceReadinessPolicy.sourceSqlColumnCount, 30);
+assert.equal(m07SyntheticTaskStatePersistenceReadinessPolicy.sourceSqlIndexCount, 5);
+assert.equal(m07SyntheticTaskStatePersistenceReadinessSafety.syntheticDataOnly, true);
+assert.equal(m07SyntheticTaskStatePersistenceReadinessSafety.readinessMetadataOnly, true);
+assert.equal(m07SyntheticTaskStatePersistenceReadinessSafety.repositoryContractDefined, true);
+assert.equal(m07SyntheticTaskStatePersistenceReadinessSafety.databasePersistenceImplemented, false);
+assert.equal(m07SyntheticTaskStatePersistenceReadinessSafety.repositoryAdapterConfigured, false);
+assert.equal(m07SyntheticTaskStatePersistenceReadinessSafety.databaseClientConfigured, false);
+assert.equal(m07SyntheticTaskStatePersistenceReadinessSafety.sqlMigrationAdded, false);
+assert.equal(m07SyntheticTaskStatePersistenceReadinessSafety.performsDatabaseAccess, false);
+assert.equal(m07SyntheticTaskStatePersistenceReadinessSafety.performsDatabaseWrites, false);
+assert.equal(m07SyntheticTaskStatePersistenceReadinessSafety.performsDatabaseReads, false);
+assert.equal(m07SyntheticTaskStatePersistenceReadinessSafety.enforcesRbac, false);
+assert.equal(m07SyntheticTaskStatePersistenceReadinessSafety.persistsAuditRecords, false);
+assert.equal(m07SyntheticTaskStatePersistenceReadinessSafety.emitsEvents, false);
+assert.equal(m07SyntheticTaskStatePersistenceReadinessSafety.performsWorkflowRouting, false);
+assert.equal(m07SyntheticTaskStatePersistenceReadinessSafety.performsWriteback, false);
+assert.equal(m07SyntheticTaskStatePersistenceReadinessSafety.sendsPatientCommunications, false);
+assert.equal(m07SyntheticTaskStatePersistenceReadinessSafety.performsClinicalDecisioning, false);
+assert.equal(m07SyntheticTaskStatePersistenceReadinessSafety.performsBillingCodingOrClaimActions, false);
+assert.equal(m07SyntheticTaskStatePersistenceReadinessSafety.performsInfectionControlDecisioning, false);
+assert.equal(m07SyntheticTaskStatePersistenceReadinessSafety.performsAiBehavior, false);
+assert.equal(m07SyntheticTaskStatePersistenceReadinessSafety.productBehaviorImplemented, false);
+assert.equal(m07SyntheticTaskStatePersistenceFieldMap.length, 30);
+assert(m07SyntheticTaskStatePersistenceFieldMap.some((field) => field.columnName === 'tenant_id'));
+assert(m07SyntheticTaskStatePersistenceFieldMap.some((field) => field.columnName === 'payload_json'));
+assert.equal(m07SyntheticTaskStatePersistenceRepositoryContract.implementationStatus, 'not_implemented_blocked_until_future_spec_gap');
+assert.equal(m07SyntheticTaskStatePersistenceRepositoryContract.currentlyCallableMethods.length, 0);
+assert.equal(m07SyntheticTaskStatePersistenceRepositoryContract.performsDatabaseAccess, false);
+assert.equal(m07SyntheticTaskStatePersistenceRepositoryContract.performsDatabaseWrites, false);
+assert.equal(m07SyntheticTaskStatePersistenceBlockerRegister.length >= 8, true);
+assert(m07SyntheticTaskStatePersistenceBlockerRegister.some((blocker) => blocker.blockerCode === 'M07_DB_AUDIT_PERSISTENCE_UNRESOLVED'));
+assert.equal(m07SyntheticTaskStatePersistenceDecisionRecommendation.implementationAuthorized, false);
+assert.equal(m07SyntheticTaskStatePersistenceDecisionRecommendation.databasePersistenceAuthorized, false);
+
+const m07PersistenceReadinessReport = buildM07SyntheticTaskStatePersistenceReadinessReport();
+assert.equal(validateM07SyntheticTaskStatePersistenceReadiness().ok, true);
+assert.equal(report.m07SyntheticTaskStatePersistenceReadiness.policy.status, 'resolved');
+assert.equal(m07PersistenceReadinessReport.sourceSqlObject, 'aura.m07_visit_prep_task');
+assert.equal(m07PersistenceReadinessReport.sourceSqlColumnCount, 30);
+assert.equal(m07PersistenceReadinessReport.sourceSqlIndexCount, 5);
+assert.equal(m07PersistenceReadinessReport.predecessorRuntime.recognizedTaskKeyCount, 5);
+assert.equal(m07PersistenceReadinessReport.repositoryContract.currentlyCallableMethods.length, 0);
+assert.equal(m07PersistenceReadinessReport.repositoryContract.performsDatabaseAccess, false);
+assert.equal(m07PersistenceReadinessReport.unresolvedBlockerCount >= 8, true);
+assert.equal(m07PersistenceReadinessReport.recommendation.implementationAuthorized, false);
+assert.deepEqual(m07PersistenceReadinessReport.forbiddenMatches, []);
+
+const m07PersistenceUnknownPreview = previewM07SyntheticTaskStatePersistenceInput({
+  sourceColumn: 'patient Jane Doe MRN 123',
+  blockerCode: 'secret-token'
+});
+const m07PersistenceUnknownJson = JSON.stringify(m07PersistenceUnknownPreview);
+assert.equal(m07PersistenceUnknownPreview.ok, false);
+assert.equal(m07PersistenceUnknownPreview.sourceColumn, 'unknown_source_column');
+assert.equal(m07PersistenceUnknownPreview.blockerCode, 'unknown_blocker_code');
+assert.equal(m07PersistenceUnknownPreview.rawInputEchoed, false);
+assert(!m07PersistenceUnknownJson.includes('Jane Doe'));
+assert(!m07PersistenceUnknownJson.includes('MRN 123'));
+assert(!m07PersistenceUnknownJson.includes('secret-token'));
+
+const m07PersistenceKnownPreview = previewM07SyntheticTaskStatePersistenceInput({
+  sourceColumn: 'tenant_id',
+  blockerCode: 'M07_DB_TENANT_IDENTITY_UNRESOLVED'
+});
+assert.equal(m07PersistenceKnownPreview.ok, true);
+assert.equal(m07PersistenceKnownPreview.sourceColumn, 'tenant_id');
+assert.equal(m07PersistenceKnownPreview.databasePersistenceImplemented, false);
 
 const healthStub = getApiOperationStub('getApiV61M07Health');
 assert.equal(healthStub?.operationId, 'getApiV61M07Health');

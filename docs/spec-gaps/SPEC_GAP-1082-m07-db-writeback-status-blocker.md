@@ -1,0 +1,11 @@
+# SPEC_GAP-1082: M07 DB Writeback Status Blocker
+
+Area: M07 PreVisit / writeback
+
+Source artifacts: Document `writeback_status` as blocked.
+
+Missing or conflicting detail: EHR/PM writeback is not authorized.
+
+Safe fallback: Option 1. Keep writeback status unmapped.
+
+Status: Resolved with Option 1. Spree 1071-1110 records M07 database persistence readiness only; no database client, SQL migration, repository adapter, durable read/write, auth/RBAC enforcement, audit persistence, event emission, workflow routing, EHR/PM writeback, patient messaging, clinical behavior, billing behavior, infection-control behavior, AI behavior, or production behavior is implemented.

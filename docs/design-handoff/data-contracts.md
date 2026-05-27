@@ -2715,3 +2715,29 @@ Validation requirements:
 
 Backend endpoint/server action used:
 - None.
+
+## M07 Synthetic Task-State Persistence Readiness
+
+This section is a design/runtime boundary note for the M07 PreVisit task-state work. It does not change the browser product UI and does not create durable backend persistence.
+
+Displayed fields in developer or review evidence:
+- `moduleId`: `M07`
+- `sourceSqlObject`: `aura.m07_visit_prep_task`
+- `syntheticTaskKeyCount`: `5`
+- `repositoryStatus`: `not_implemented_blocked_until_future_spec_gap`
+- `databasePersistenceStatus`: `blocked_until_future_spec_gap`
+- `auditRef`: `not_persisted`
+- `permissionMode`: `visible_role_scaffolding_only`
+- `blockerCodes`: `M07_DB_TENANT_IDENTITY_UNRESOLVED`, `M07_DB_AUDIT_PERSISTENCE_UNRESOLVED`, `M07_DB_IDEMPOTENCY_AND_CONCURRENCY_UNRESOLVED`
+
+Editable fields:
+- None. The current browser product UI remains browser-local for synthetic task review state. The process-local dev listener remains engineering-only when explicitly started. The database persistence readiness package exposes no callable repository methods.
+
+Validation requirements:
+- No database client, SQL migration, repository adapter, durable read/write path, browser network call, auth/RBAC enforcement, audit persistence, event emission, workflow routing, EHR/PM writeback, patient messaging, clinical behavior, billing behavior, infection-control behavior, AI behavior, or production behavior.
+- Unknown persistence inputs must return PHI-safe labels such as `unknown_source_column` and `unknown_blocker_code` without echoing raw values.
+- Do not display or require patient IDs, appointment IDs, visit IDs, owner user IDs, external IDs, clinical text, billing text, payload snippets, secrets, tokens, or live integration data.
+
+Backend endpoint/server action used:
+- None for the product UI.
+- Review-only import surface: `@aura/api` exports `buildM07SyntheticTaskStatePersistenceReadinessReport()` and `validateM07SyntheticTaskStatePersistenceReadiness()`.

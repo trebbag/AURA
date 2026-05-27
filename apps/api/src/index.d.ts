@@ -118,6 +118,7 @@ export interface ApiStubRegistryReport {
   runtimeNextDecisionPackets: Readonly<Record<string, unknown>>;
   m07SyntheticTaskStateRuntime: Readonly<Record<string, unknown>>;
   m07DevSyntheticTaskStateListener: Readonly<Record<string, unknown>>;
+  m07SyntheticTaskStatePersistenceReadiness: Readonly<Record<string, unknown>>;
   safety: typeof apiStubSafety;
 }
 
@@ -281,6 +282,12 @@ export declare const m07SyntheticTaskStateHandlers: Readonly<
 export declare const m07DevSyntheticTaskStateListenerSafety: Readonly<Record<string, boolean>>;
 export declare const m07DevSyntheticTaskStateListenerPolicy: Readonly<Record<string, unknown>>;
 export declare const m07DevSyntheticTaskStateRouteDescriptor: Readonly<Record<string, unknown>>;
+export declare const m07SyntheticTaskStatePersistenceReadinessSafety: Readonly<Record<string, boolean>>;
+export declare const m07SyntheticTaskStatePersistenceReadinessPolicy: Readonly<Record<string, unknown>>;
+export declare const m07SyntheticTaskStatePersistenceFieldMap: readonly Readonly<Record<string, unknown>>[];
+export declare const m07SyntheticTaskStatePersistenceRepositoryContract: Readonly<Record<string, unknown>>;
+export declare const m07SyntheticTaskStatePersistenceBlockerRegister: readonly Readonly<Record<string, unknown>>[];
+export declare const m07SyntheticTaskStatePersistenceDecisionRecommendation: Readonly<Record<string, unknown>>;
 export declare const apiOperationStubs: readonly ApiOperationStub[];
 export declare const apiOperationStubsById: Partial<Record<OperationId, ApiOperationStub>>;
 export declare const apiOperationStubsByModule: Partial<Record<ModuleId, readonly ApiOperationStub[]>>;
@@ -380,6 +387,11 @@ export declare function createM07DevSyntheticTaskStateListener(
 ): Readonly<Record<string, unknown>>;
 export declare function buildM07DevSyntheticTaskStateListenerReport(): Readonly<Record<string, unknown>>;
 export declare function validateM07DevSyntheticTaskStateListener(): Readonly<Record<string, unknown>>;
+export declare function previewM07SyntheticTaskStatePersistenceInput(
+  input?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
+export declare function buildM07SyntheticTaskStatePersistenceReadinessReport(): Readonly<Record<string, unknown>>;
+export declare function validateM07SyntheticTaskStatePersistenceReadiness(): Readonly<Record<string, unknown>>;
 export declare function buildApiStubRegistryReport(): ApiStubRegistryReport;
 export declare function validateApiStubRegistry(): Readonly<{
   ok: boolean;
@@ -453,6 +465,12 @@ declare const defaultExport: Readonly<{
   m07DevSyntheticTaskStateListenerPolicy: typeof m07DevSyntheticTaskStateListenerPolicy;
   m07DevSyntheticTaskStateListenerSafety: typeof m07DevSyntheticTaskStateListenerSafety;
   m07DevSyntheticTaskStateRouteDescriptor: typeof m07DevSyntheticTaskStateRouteDescriptor;
+  m07SyntheticTaskStatePersistenceBlockerRegister: typeof m07SyntheticTaskStatePersistenceBlockerRegister;
+  m07SyntheticTaskStatePersistenceDecisionRecommendation: typeof m07SyntheticTaskStatePersistenceDecisionRecommendation;
+  m07SyntheticTaskStatePersistenceFieldMap: typeof m07SyntheticTaskStatePersistenceFieldMap;
+  m07SyntheticTaskStatePersistenceReadinessPolicy: typeof m07SyntheticTaskStatePersistenceReadinessPolicy;
+  m07SyntheticTaskStatePersistenceReadinessSafety: typeof m07SyntheticTaskStatePersistenceReadinessSafety;
+  m07SyntheticTaskStatePersistenceRepositoryContract: typeof m07SyntheticTaskStatePersistenceRepositoryContract;
   apiNonHealthReadOnlyMetadataSequencingDecision: typeof apiNonHealthReadOnlyMetadataSequencingDecision;
   apiNonHealthReadOnlyMetadataCandidateMatrix: typeof apiNonHealthReadOnlyMetadataCandidateMatrix;
   apiAuthRbacRuntimePrerequisiteDecisionPack: typeof apiAuthRbacRuntimePrerequisiteDecisionPack;
@@ -506,6 +524,7 @@ declare const defaultExport: Readonly<{
   buildApiRuntimeNextDecisionPacketsReport: typeof buildApiRuntimeNextDecisionPacketsReport;
   buildM07DevSyntheticTaskStateHttpResponse: typeof buildM07DevSyntheticTaskStateHttpResponse;
   buildM07DevSyntheticTaskStateListenerReport: typeof buildM07DevSyntheticTaskStateListenerReport;
+  buildM07SyntheticTaskStatePersistenceReadinessReport: typeof buildM07SyntheticTaskStatePersistenceReadinessReport;
   buildApiHealthMetadataEnvelope: typeof buildApiHealthMetadataEnvelope;
   buildApiDashboardMetadataEnvelope: typeof buildApiDashboardMetadataEnvelope;
   buildApiHandlerDecisionPackReport: typeof buildApiHandlerDecisionPackReport;
@@ -540,6 +559,7 @@ declare const defaultExport: Readonly<{
   validateApiDevHealthListenerHardening: typeof validateApiDevHealthListenerHardening;
   validateApiRuntimeNextDecisionPackets: typeof validateApiRuntimeNextDecisionPackets;
   validateM07DevSyntheticTaskStateListener: typeof validateM07DevSyntheticTaskStateListener;
+  validateM07SyntheticTaskStatePersistenceReadiness: typeof validateM07SyntheticTaskStatePersistenceReadiness;
   validateApiDevHealthMetadataListener: typeof validateApiDevHealthMetadataListener;
   validateApiListenerRouterDecisionPack: typeof validateApiListenerRouterDecisionPack;
   validateApiReadOnlyHealthRuntime: typeof validateApiReadOnlyHealthRuntime;
