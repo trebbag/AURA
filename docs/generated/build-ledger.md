@@ -4015,3 +4015,62 @@ Focused API syntax and smoke checks passed after adding the dev listener, includ
 ## Next Stop Condition
 
 Stop for human review after full gates and a stacked draft PR. A later explicit SPEC_GAP is required before database-backed synthetic task persistence, auth/RBAC enforcement, audit/access-log persistence, production listener exposure, EHR/PM writeback, patient messaging, clinical behavior, billing/coding/claim behavior, infection-control behavior, AI behavior, or production use.
+
+# Spree 1071-1110: M07 Database Persistence Readiness
+
+## Status
+
+Implemented locally on 2026-05-27 as the next stacked runtime-readiness tranche after the dev-only M07 synthetic task-state listener. This tranche maps the existing process-local synthetic M07 task-state runtime to the source SQL object `aura.m07_visit_prep_task` and records the database persistence blockers that must be resolved before any durable persistence can be implemented.
+
+This tranche does not add a database client, SQL migration, repository adapter, durable database read/write, new API route, dev listener change, browser network call, auth/RBAC enforcement, audit/access-log persistence, event emission, workflow routing, EHR/PM writeback, patient messaging, clinical behavior, billing behavior, infection-control behavior, AI behavior, or production behavior.
+
+## Source Artifacts
+
+- `AGENTS.md`
+- `docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1.sql#aura.m07_visit_prep_task`
+- `apps/api/src/m07-synthetic-task-state-runtime.mjs`
+- `apps/api/src/m07-dev-synthetic-task-state-listener.mjs`
+- `docs/spec-gaps/SPEC_GAP-1004-m07-database-persistence-blocker.md`
+- `docs/spec-gaps/SPEC_GAP-1028-m07-database-persistence-next-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1051-m07-dev-task-state-no-database.md`
+- `docs/spec-gaps/SPEC_GAP-1071-m07-db-persistence-readiness-source-lock.md` through `docs/spec-gaps/SPEC_GAP-1110-m07-db-human-review-checkpoint.md`
+- `docs/review-packages/m07-db-persistence-readiness-spree-1071-1110.md`
+
+## Implementation Evidence
+
+- Added `apps/api/src/m07-synthetic-task-state-persistence-readiness.mjs`.
+- Exported `m07SyntheticTaskStatePersistenceReadinessPolicy`, `m07SyntheticTaskStatePersistenceFieldMap`, `m07SyntheticTaskStatePersistenceRepositoryContract`, `m07SyntheticTaskStatePersistenceBlockerRegister`, `m07SyntheticTaskStatePersistenceDecisionRecommendation`, `buildM07SyntheticTaskStatePersistenceReadinessReport()`, `previewM07SyntheticTaskStatePersistenceInput()`, and `validateM07SyntheticTaskStatePersistenceReadiness()` through `@aura/api`.
+- Registered the readiness report in the API registry report and validation gate.
+- Added API smoke assertions proving 30 source SQL columns, five source indexes, zero callable repository methods, safe unknown input redaction, unresolved persistence blockers, and disabled database/runtime side-effect flags.
+- Added the Spree 1071-1110 SPEC_GAP set and a review package.
+- Updated design handoff data contracts to clarify that database persistence is readiness-only and not product UI behavior.
+
+## Safety Boundary
+
+The readiness report emits table names, column names, index names, synthetic task key counts, repository method labels, blocker codes, SPEC_GAP IDs, and disabled behavior flags only. It does not emit PHI, patient-like identifiers, MRNs, DOBs, addresses, phone/email, payer IDs, chart IDs, claim IDs, diagnosis text, medication text, billing text, clinical free text, AI output, secrets, tokens, payload snippets, external IDs, or live integration data.
+
+Unknown persistence inputs return `unknown_source_column` and `unknown_blocker_code` without raw-value echo.
+
+## Tests And Verification
+
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Focused API syntax and smoke checks passed after adding the database persistence readiness module. Full workspace checks passed with 83 web smoke checks and 183 statically generated Next pages. Generated controls remained fresh with `generatedSpecGaps: 0`; generated counts remained 36 modules, 180 screens, 180 routes, 1,278 OpenAPI operations, 262 database tables, 1,271 database indexes, 261 database triggers, 211 events, 1,800 RBAC permission grants, 338 test references, and 180 backlog items.
+
+`pnpm ci:security` passed the repository's current high/critical gate and continued to report one known moderate advisory as follow-up-only.
+
+## Next Stop Condition
+
+Stop for human review after full gates and a stacked draft PR. A later explicit SPEC_GAP is required before database-backed synthetic task persistence, auth/RBAC enforcement, audit/access-log persistence, production listener exposure, EHR/PM writeback, patient messaging, clinical behavior, billing/coding/claim behavior, infection-control behavior, AI behavior, or production use.
