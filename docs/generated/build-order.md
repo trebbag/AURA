@@ -1,6 +1,6 @@
 # Recommended Build Order
 
-Generated: source-content-sha256:26473e8e9bff84c6f7739c6b6eb25822db7447dd8c26a3987eb546bb268a0a82
+Generated: source-content-sha256:c2cb55c62c83a945d195977537a2bba9dda562350f49e276c485eee61307767e
 
 This order is derived from `AGENTS.md` first-build rules plus current source-of-truth artifact traceability. It is not a feature implementation plan.
 

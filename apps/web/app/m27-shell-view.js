@@ -1,13 +1,11 @@
 import React from 'react';
 
-import { StaticModuleShellView } from './static-module-shell-view.js';
+import { M27VirtualCareDepthClient } from './remaining-module-m07-depth-client.js';
 import { virtualCareRuntimeRoutes } from '../src/virtualcare-shells.mjs';
 
-export function M27ShellView({ shell, stateKey = 'ready' }) {
-  return React.createElement(StaticModuleShellView, {
-    moduleLabel: 'VirtualCare',
+export function M27ShellView({ shell }) {
+  return React.createElement(M27VirtualCareDepthClient, {
     runtimeRoutes: virtualCareRuntimeRoutes,
-    shell,
-    stateKey
+    shell
   });
 }

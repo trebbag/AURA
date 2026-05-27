@@ -48,14 +48,16 @@ for (const runtimeRoute of revCycleRuntimeRoutes) {
   assert(markup.includes(`data-module-id="${shell.moduleId}"`));
   assert(markup.includes(`data-screen-id="${shell.screenId}"`));
   assert(markup.includes('data-product-behavior-implemented="false"'));
+  assert(markup.includes('data-m11-product-ui-finalized="true"'));
+  assert(markup.includes('AURA RevCycle'));
+  assert(markup.includes('Synthetic review mode'));
   assert(markup.includes('API calls'));
-  assert(markup.includes('eligibility checks'));
-  assert(markup.includes('GFEs'));
-  assert(markup.includes('payments'));
-  assert(markup.includes('financial-assistance routing'));
-  assert(markup.includes('final charge/code/claim actions'));
-  assert(markup.includes('collections pressure'));
-  assert(markup.includes('denial of care'));
+  assert(markup.includes('eligibility'));
+  assert(markup.includes('GFE'));
+  assert(markup.includes('payment'));
+  assert(markup.includes('financial assistance'));
+  assert(markup.includes('finalize charge disabled'));
+  assert(markup.includes('submit claim disabled'));
   assert(markup.includes('disabled=""'));
   assert(markup.includes('Required Layout Zones'));
   assert(markup.includes('View Model Fields'));
@@ -64,20 +66,22 @@ for (const runtimeRoute of revCycleRuntimeRoutes) {
   assert(markup.includes('permission-denied: Show a non-PHI denial message'));
   assert(markup.includes('Do not finalize codes'));
   assert(markup.includes('coercive collection'));
+  assert(!markup.includes('undefined'));
 
   if (shell.screenId === 'M11-S01') {
-    assert(markup.includes('Filter bar'));
-    assert(markup.includes('Queue board or data grid'));
+    assert(markup.includes('revenue blockers grouped by owner'));
+    assert(markup.includes('Revenue readiness board'));
   }
 
   if (shell.screenId === 'M11-S03') {
-    assert(markup.includes('Compact header'));
-    assert(markup.includes('Audit mini-timeline'));
+    assert(markup.includes('respectful financial experience boundary'));
+    assert(markup.includes('payment and collection controls disabled'));
+    assert(markup.includes('no denial-of-care boundary'));
   }
 
   if (shell.screenId === 'M11-S05') {
-    assert(markup.includes('Context header'));
-    assert(markup.includes('Action panel'));
+    assert(markup.includes('assistance routing context without routing'));
+    assert(markup.includes('route financial assistance disabled'));
   }
 }
 

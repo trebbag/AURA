@@ -1,13 +1,11 @@
 import React from 'react';
 
-import { StaticModuleShellView } from './static-module-shell-view.js';
+import { M28RulesStudioDepthClient } from './remaining-module-m07-depth-client.js';
 import { rulesStudioRuntimeRoutes } from '../src/rules-studio-shells.mjs';
 
-export function M28ShellView({ shell, stateKey = 'ready' }) {
-  return React.createElement(StaticModuleShellView, {
-    moduleLabel: 'Rules Studio',
+export function M28ShellView({ shell }) {
+  return React.createElement(M28RulesStudioDepthClient, {
     runtimeRoutes: rulesStudioRuntimeRoutes,
-    shell,
-    stateKey
+    shell
   });
 }

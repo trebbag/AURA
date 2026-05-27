@@ -54,51 +54,51 @@ for (const runtimeRoute of careOpsRuntimeRoutes) {
   assert(markup.includes(`data-module-id="${shell.moduleId}"`));
   assert(markup.includes(`data-screen-id="${shell.screenId}"`));
   assert(markup.includes('data-product-behavior-implemented="false"'));
-  assert(markup.includes('API calls'));
-  assert(markup.includes('care-management eligibility detection'));
-  assert(markup.includes('clinical appropriateness decisions'));
-  assert(markup.includes('payer coverage decisions'));
-  assert(markup.includes('care program activation'));
+  assert(markup.includes('CareOps synthetic continuity surface'));
+  assert(markup.includes('CareOps continuity loop'));
+  assert(markup.includes('Connected to 40-route clinic-day workflow / 45-route synthetic continuity'));
+  assert(markup.includes('View all 5 CareOps continuity screens'));
+  assert(markup.includes('data-careops-route-count="5"'));
+  assert(markup.includes('data-connected-clinic-day-route-count="40"'));
+  assert(markup.includes('data-combined-continuity-route-count="45"'));
+  assert(markup.includes('Source trace and implementation controls'));
+  assert(markup.includes('does not determine eligibility'));
+  assert(markup.includes('does not determine eligibility') || markup.includes('no eligibility detection'));
+  assert(markup.includes('activate care programs'));
   assert(markup.includes('consent capture'));
-  assert(markup.includes('care-plan creation or approval'));
-  assert(markup.includes('monthly time/activity tracking'));
+  assert(markup.includes('care-plan approval'));
+  assert(markup.includes('monthly tracking'));
   assert(markup.includes('billing readiness'));
-  assert(markup.includes('duplicate-billing decisions'));
-  assert(markup.includes('TCM workflow starts'));
-  assert(markup.includes('RPM device assignment'));
   assert(markup.includes('patient outreach'));
   assert(markup.includes('disabled=""'));
-  assert(markup.includes('Required Layout Zones'));
-  assert(markup.includes('View Model Fields'));
-  assert(markup.includes('copilotContext'));
-  assert(markup.includes('State Behavior Source Map'));
-  assert(markup.includes('permission-denied: Show a non-PHI denial message'));
-  assert(markup.includes('Do not detect care-management eligibility'));
-  assert(markup.includes('Do not let staff or AI decide final billing'));
+  assert(markup.includes('Safe degraded states'));
+  assert(markup.includes('permission-denied'));
+  assert(markup.includes('PHI-safe label only'));
 
   if (shell.screenId === 'M15-S01') {
-    assert(markup.includes('Filter bar'));
-    assert(markup.includes('Queue board or data grid'));
+    assert(markup.includes('CareOps opportunity registry'));
+    assert(markup.includes('detect eligibility disabled'));
+    assert(markup.includes('duplicate review'));
   }
 
   if (shell.screenId === 'M15-S02') {
-    assert(markup.includes('Workflow context header'));
-    assert(markup.includes('prepare contact task'));
+    assert(markup.includes('TCM command flow review'));
+    assert(markup.includes('start TCM workflow disabled'));
   }
 
   if (shell.screenId === 'M15-S03') {
-    assert(markup.includes('CCM/APCM enrollment panel'));
-    assert(markup.includes('prepare consent'));
+    assert(markup.includes('Enrollment readiness panel'));
+    assert(markup.includes('activate program disabled'));
   }
 
   if (shell.screenId === 'M15-S04') {
-    assert(markup.includes('RPM device board'));
-    assert(markup.includes('Future RPM/RTM behavior'));
+    assert(markup.includes('RPM device readiness board'));
+    assert(markup.includes('assign RPM device disabled'));
   }
 
   if (shell.screenId === 'M15-S05') {
-    assert(markup.includes('Care plan builder'));
-    assert(markup.includes('request approval'));
+    assert(markup.includes('Care plan draft builder'));
+    assert(markup.includes('approve care plan disabled'));
   }
 }
 

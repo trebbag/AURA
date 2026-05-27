@@ -1,13 +1,11 @@
 import React from 'react';
 
-import { StaticModuleShellView } from './static-module-shell-view.js';
+import { M33ValueBasedDepthClient } from './remaining-module-m07-depth-client.js';
 import { valueBasedRuntimeRoutes } from '../src/value-based-shells.mjs';
 
-export function M33ShellView({ shell, stateKey = 'ready' }) {
-  return React.createElement(StaticModuleShellView, {
-    moduleLabel: 'Value-Based Contract',
+export function M33ShellView({ shell }) {
+  return React.createElement(M33ValueBasedDepthClient, {
     runtimeRoutes: valueBasedRuntimeRoutes,
-    shell,
-    stateKey
+    shell
   });
 }

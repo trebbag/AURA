@@ -54,44 +54,43 @@ for (const runtimeRoute of infectionShieldRuntimeRoutes) {
   assert(markup.includes(`data-module-id="${shell.moduleId}"`));
   assert(markup.includes(`data-screen-id="${shell.screenId}"`));
   assert(markup.includes('data-product-behavior-implemented="false"'));
-  assert(markup.includes('API calls'));
-  assert(markup.includes('infection-risk screening'));
-  assert(markup.includes('direct-rooming decisions'));
-  assert(markup.includes('room assignment'));
-  assert(markup.includes('room release'));
-  assert(markup.includes('cleaning task creation'));
-  assert(markup.includes('contact-time timers'));
-  assert(markup.includes('PPE confirmation'));
-  assert(markup.includes('equipment cleaning'));
-  assert(markup.includes('exposure reconstruction'));
-  assert(markup.includes('infection-control policy overrides'));
+  assert(markup.includes('InfectionShield safety loop'));
+  assert(markup.includes('Connected to 40-route clinic-day workflow'));
+  assert(markup.includes('View all 5 InfectionShield safety screens'));
+  assert(markup.includes('Synthetic safety review mode'));
+  assert(markup.includes('no infection-risk screening'));
+  assert(markup.includes('no direct-rooming decision'));
+  assert(markup.includes('no room release'));
+  assert(markup.includes('no cleaning verification'));
+  assert(markup.includes('no exposure reconstruction'));
+  assert(markup.includes('no patient instruction'));
+  assert(markup.includes('no policy override'));
   assert(markup.includes('disabled=""'));
-  assert(markup.includes('Required Layout Zones'));
-  assert(markup.includes('View Model Fields'));
-  assert(markup.includes('copilotContext'));
-  assert(markup.includes('State Behavior Source Map'));
-  assert(markup.includes('permission-denied: Show a non-PHI denial message'));
+  assert(markup.includes('Safe degraded states'));
+  assert(markup.includes('permission-denied'));
+  assert(markup.includes('Show a non-PHI denial message'));
+  assert(markup.includes('Source trace and implementation controls'));
   assert(markup.includes('Do not screen infection risk'));
   assert(markup.includes('Do not reconstruct exposure windows'));
 
   if (shell.screenId === 'M14-S01') {
-    assert(markup.includes('Filter bar'));
-    assert(markup.includes('Queue board or data grid'));
+    assert(markup.includes('release room disabled'));
+    assert(markup.includes('start contact-time timer disabled'));
   }
 
   if (shell.screenId === 'M14-S03') {
-    assert(markup.includes('Filter bar'));
-    assert(markup.includes('create cleaning task'));
+    assert(markup.includes('create cleaning task disabled'));
+    assert(markup.includes('complete cleaning disabled'));
   }
 
   if (shell.screenId === 'M14-S04') {
-    assert(markup.includes('Visualization canvas'));
-    assert(markup.includes('Export/share controls'));
+    assert(markup.includes('calculate exposure window disabled'));
+    assert(markup.includes('publish exposure finding disabled'));
   }
 
   if (shell.screenId === 'M14-S05') {
     assert(markup.includes('Equipment contamination queue'));
-    assert(markup.includes('block unsafe room release'));
+    assert(markup.includes('record equipment cleaning disabled'));
   }
 }
 

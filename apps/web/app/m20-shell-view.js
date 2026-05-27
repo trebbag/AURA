@@ -1,14 +1,11 @@
 import React from 'react';
 
-import { StaticModuleShellView } from './static-module-shell-view.js';
+import { M20AssetOpsDepthClient } from './remaining-module-m07-depth-client.js';
 import { assetOpsRuntimeRoutes } from '../src/assetops-shells.mjs';
 
-export function M20ShellView({ shell, stateKey = 'ready' }) {
-  return React.createElement(StaticModuleShellView, {
-    moduleLabel: 'AssetOps',
+export function M20ShellView({ shell }) {
+  return React.createElement(M20AssetOpsDepthClient, {
     runtimeRoutes: assetOpsRuntimeRoutes,
-    shell,
-    stateKey
+    shell
   });
 }
-

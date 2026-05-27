@@ -1,13 +1,11 @@
 import React from 'react';
 
-import { StaticModuleShellView } from './static-module-shell-view.js';
+import { M31SpecialtyPackDepthClient } from './remaining-module-m07-depth-client.js';
 import { specialtyPackRuntimeRoutes } from '../src/specialty-pack-shells.mjs';
 
-export function M31ShellView({ shell, stateKey = 'ready' }) {
-  return React.createElement(StaticModuleShellView, {
-    moduleLabel: 'Specialty Pack',
+export function M31ShellView({ shell }) {
+  return React.createElement(M31SpecialtyPackDepthClient, {
     runtimeRoutes: specialtyPackRuntimeRoutes,
-    shell,
-    stateKey
+    shell
   });
 }
