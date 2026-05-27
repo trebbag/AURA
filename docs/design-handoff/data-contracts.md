@@ -1,8 +1,10 @@
 <!-- Generated design handoff from current static shell catalogs and source-trace metadata. Do not treat these docs as runtime behavior authority. -->
 
-## M07 Synthetic Task-State Runtime Boundary
+## M07 Product UI Recovery Sprint Boundary
 
-The M07 PreVisit product UI still uses browser-local synthetic state for visible task review controls. A dev-only API package listener now exists for engineering review of the same synthetic task-state foundation at `/__aura/dev/m07/synthetic-task-state`, but the browser UI must not call it by default. Designers should treat it as implementation evidence, not a user-facing product route.
+The M07 PreVisit product UI uses React in-memory synthetic state for visible task review controls during the Product UI Recovery Sprint. Mark-reviewed and reset affordances are local to the current browser session and may reset on refresh. They must not be designed as persisted product behavior.
+
+A dev-only API package listener exists for engineering review of the same synthetic task-state foundation at `/__aura/dev/m07/synthetic-task-state`, but the browser UI must not call it by default. Designers should treat it as implementation evidence, not a user-facing product route.
 
 Allowed dev listener labels are `taskKey`, `action`, `requestId`, `tenantLabel`, `actorRoleLabel`, and `clientStateVersion`. Allowed actions are `read_snapshot`, `mark_reviewed`, and `reset_synthetic_state`. Responses use the canonical envelope fields `requestId`, `tenantId`, `data`, `warnings`, `errors`, `auditRef`, and `permissions`; `auditRef` remains `not_persisted`, and `permissions` remains visible role scaffolding only.
 
@@ -313,7 +315,7 @@ These examples are safe labels for the current synthetic M07-to-M17 slice. They 
 
 | Screen | Dynamic fields displayed | Example realistic safe values | Editable fields | Validation requirements | Backend endpoint/server action |
 |---|---|---|---|---|---|
-| M07-S01 through M07-S05 | `visitLabel`, `visitTypeLabel`, `ownerLabel`, `npLabel`, `timeWindowLabel`, `readinessLabel`, `lockStatus`, `taskLabel`, `status`, `priorityLabel`, `dueWindowLabel`, `sourceRef`, `disabledAction` | `Synthetic Visit A`; `AWV/IPPE readiness`; `MA Pod 1`; `NP Owner`; `Morning block`; `readiness_yellow`; `human_review_required`; `Confirm source links for readiness packet`; `needs_review`; `high`; `Before huddle`; `M07_ui_core_behavior`; `Writeback disabled` | Local selection/filter state only; no persisted edits. | No patient names, MRNs, DOBs, addresses, phone/email, payer IDs, chart IDs, claim IDs, diagnosis text, medication text, billing text, clinical free text, AI output, tokens, secrets, payload snippets, or external IDs. | None. Browser-local synthetic state only. |
+| M07-S01 through M07-S05 | `visitLabel`, `visitTypeLabel`, `ownerLabel`, `npLabel`, `timeWindowLabel`, `readinessLabel`, `lockStatus`, `taskLabel`, `status`, `priorityLabel`, `dueWindowLabel`, `sourceRef`, `disabledAction` | `Synthetic Visit A`; `AWV/IPPE readiness`; `MA Pod 1`; `NP Owner`; `Morning block`; `readiness_yellow`; `human_review_required`; `Confirm source links for readiness packet`; `needs_review`; `high`; `Before huddle`; `M07_ui_core_behavior`; `Writeback disabled` | Local selection/filter/task-review state only; React in-memory state resets on refresh. No persisted edits. | No patient names, MRNs, DOBs, addresses, phone/email, payer IDs, chart IDs, claim IDs, diagnosis text, medication text, billing text, clinical free text, AI output, tokens, secrets, payload snippets, or external IDs. | None. React in-memory synthetic state only. |
 | M16-S05 | `bridgeId`, `visitLabel`, `readinessLabel`, `handoffStatus`, `reviewRequirement`, `blockerCount`, `taskCount`, `auditRef`, `sourceScreenId`, `forbiddenRuntimeActions` | `m07-m16-m17-synthetic-handoff-bridge`; `Synthetic Visit B`; `readiness_red`; `draft_only`; `human_review_required`; `2`; `4`; `not_persisted`; `M07-S05`; `finalize handoff disabled` | Local handoff row selection only. | Must not complete rooming, record vitals, perform screening, execute standing orders, finalize handoff, write audit, write back, send message, route workflow, or call API. | None. Read-only synthetic bridge. |
 | M17-S04 | `bridgeId`, `visitLabel`, `readinessLabel`, `handoffStatus`, `reviewRequirement`, `staffCompletedPreparation`, `npDecisionsNeeded`, `sourceArtifacts`, `forbiddenRuntimeActions` | `m07-m16-m17-synthetic-handoff-bridge`; `Synthetic Visit D`; `readiness_black`; `draft_only`; `human_review_required`; `Source-link labels reviewed`; `Review safety-boundary label`; `docs/generated/spec-index.md#M17-S04`; `acknowledge handoff disabled` | Local handoff row selection only. | Must not provide NP decision support, acknowledge prompts, complete chart review, decide clinical plan, place orders, determine medical necessity, code, charge, writeback, or persist audit. | None. Read-only synthetic bridge. |
 
@@ -2542,7 +2544,7 @@ Backend endpoint/server action used:
 
 The M07 task-state slice now has two deliberately separate state surfaces:
 
-- Browser-visible state: local `localStorage` demo persistence for synthetic task review labels.
+- Browser-visible state: React in-memory demo state for synthetic task review labels; no persistence.
 - API package foundation: import-only process-local synthetic task-state handlers for review and smoke tests.
 
 Dynamic fields displayed:
@@ -2566,13 +2568,13 @@ Backend endpoint/server action used:
 
 ## M07 Synthetic Task-State Runtime Slice
 
-M07 now includes browser-local synthetic task-state persistence for review demos only.
+M07 Product UI Recovery Sprint now displays in-memory synthetic task-state controls for review demos only. Earlier browser-local persistence artifacts remain historical review evidence, not the active visible product boundary.
 
 - Dynamic fields displayed: synthetic task label, task key, owner role label, due-window label, priority label, source reference label, source status label, local review-state label, and local review marker label.
 - Example values: `synthetic-task-a`, `Confirm source links for readiness packet`, `MA Pod 1`, `Before huddle`, `high`, `M07_ui_core_behavior`, `open`, `locally_reviewed`, `local_demo_review_marker`.
-- Editable fields: only the local synthetic task review state. The user can mark a recognized synthetic task as reviewed locally or reset the local task state.
-- Validation requirements: store recognized synthetic task keys and PHI-safe state labels only; ignore unknown task keys; never store patient labels, MRN, DOB, address, phone/email, payer ID, chart ID, claim ID, diagnosis text, medication text, billing text, clinical free text, AI output, secrets, tokens, payload snippets, or external IDs.
-- Backend endpoint/server action used: none. Storage is browser `localStorage` under `aura:m07:synthetic-task-state:v1`.
+- Editable fields: only the local synthetic task review state. The user can mark a recognized synthetic task as reviewed locally or reset the in-memory task state.
+- Validation requirements: keep recognized synthetic task keys and PHI-safe state labels in React state only; ignore unknown task keys; never store patient labels, MRN, DOB, address, phone/email, payer ID, chart ID, claim ID, diagnosis text, medication text, billing text, clinical free text, AI output, secrets, tokens, payload snippets, or external IDs.
+- Backend endpoint/server action used: none. No browser storage, network call, or server action is used by the visible M07 product UI.
 - Runtime boundaries: no API request, database persistence, auth/RBAC enforcement, audit persistence, event emission, workflow routing, EHR/PM writeback, patient messaging, clinical action, billing/coding/claim action, infection-control automation, AI execution, or production behavior.
 
 ## Current Remaining Module Product Depth Pass
@@ -2731,7 +2733,7 @@ Displayed fields in developer or review evidence:
 - `blockerCodes`: `M07_DB_TENANT_IDENTITY_UNRESOLVED`, `M07_DB_AUDIT_PERSISTENCE_UNRESOLVED`, `M07_DB_IDEMPOTENCY_AND_CONCURRENCY_UNRESOLVED`
 
 Editable fields:
-- None. The current browser product UI remains browser-local for synthetic task review state. The process-local dev listener remains engineering-only when explicitly started. The database persistence readiness package exposes no callable repository methods.
+- None. The current browser product UI remains React in-memory only for synthetic task review state. The process-local dev listener remains engineering-only when explicitly started. The database persistence readiness package exposes no callable repository methods.
 
 Validation requirements:
 - No database client, SQL migration, repository adapter, durable read/write path, browser network call, auth/RBAC enforcement, audit persistence, event emission, workflow routing, EHR/PM writeback, patient messaging, clinical behavior, billing behavior, infection-control behavior, AI behavior, or production behavior.

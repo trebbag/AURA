@@ -338,6 +338,8 @@ Static source traceability must move into a developer drawer, footer, or dev-mod
 
 A screen that only displays source-trace metadata and disabled buttons is incomplete for the product UI layer.
 
+Current active product UI priority: M07 AURA PreVisit Product UI Recovery Sprint. Broad generic static shell expansion is paused until M07-S01 through M07-S05 present a product-first, reviewable synthetic clinic-operations experience with source traceability secondary.
+
 Do not create a SPEC_GAP merely because an interaction updates synthetic local UI state. Create a SPEC_GAP only if the behavior requires real runtime side effects or ambiguous clinical, billing, compliance, infection-control, AI, or writeback behavior.
 
 ---

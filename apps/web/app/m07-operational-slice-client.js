@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 
 import {
   m07SyntheticTaskStateRuntimePolicy as m07ApiSyntheticTaskStateRuntimePolicy,
@@ -14,11 +14,8 @@ import {
 } from '../src/m07-synthetic-previsit-slice.mjs';
 import {
   buildInitialM07SyntheticTaskState,
-  M07_SYNTHETIC_TASK_STATE_STORAGE_KEY,
   markM07SyntheticTaskReviewed,
-  resetM07SyntheticTaskState,
-  sanitizeM07SyntheticTaskState,
-  serializeM07SyntheticTaskState
+  resetM07SyntheticTaskState
 } from '../src/m07-task-state-runtime.mjs';
 import { SyntheticClinicWorkflowRail } from './synthetic-clinic-workflow-rail.js';
 
@@ -44,28 +41,6 @@ function statusTone(value) {
 
 function displayLabel(value) {
   return String(value).replaceAll('_', ' ');
-}
-
-function readStoredSyntheticTaskState() {
-  if (typeof window === 'undefined' || !window.localStorage) return buildInitialM07SyntheticTaskState();
-
-  try {
-    const storedValue = window.localStorage.getItem(M07_SYNTHETIC_TASK_STATE_STORAGE_KEY);
-    if (!storedValue) return buildInitialM07SyntheticTaskState();
-    return sanitizeM07SyntheticTaskState(JSON.parse(storedValue));
-  } catch {
-    return buildInitialM07SyntheticTaskState();
-  }
-}
-
-function writeStoredSyntheticTaskState(nextState) {
-  if (typeof window === 'undefined' || !window.localStorage) return;
-
-  try {
-    window.localStorage.setItem(M07_SYNTHETIC_TASK_STATE_STORAGE_KEY, serializeM07SyntheticTaskState(nextState));
-  } catch {
-    // Browser storage can be unavailable in private or restricted contexts. The UI still works in memory.
-  }
 }
 
 function routeNav(currentScreenId, runtimeRoutes) {
@@ -105,8 +80,8 @@ function ProductHeader({ shell, selectedVisit }) {
         ),
         React.createElement(
           'div',
-          { className: 'product-status-strip', 'aria-label': 'Synthetic safety boundary' },
-          ['Synthetic data', 'No PHI', 'Local UI only', 'No API calls', 'No writeback', 'Actions disabled', m07SyntheticPreVisitScenario.auditRef].map((value) =>
+          { className: 'product-status-strip', 'aria-label': 'Reference clinic context' },
+          ['Reference Site 01', '4 NP pods', '4 MA owners', 'Tomorrow', 'Human review lock', m07SyntheticPreVisitScenario.auditRef].map((value) =>
             chip(value, 'product-status-chip')
           )
         )
@@ -294,7 +269,7 @@ function WorkQueue({ selectedVisit, selectedTaskKey, onSelectTask, statusFilter,
       React.createElement(
         'aside',
         { className: 'product-task-detail', 'aria-label': 'Selected task detail' },
-        React.createElement('span', null, 'Browser-local synthetic task state'),
+        React.createElement('span', null, 'In-memory synthetic task state'),
         React.createElement(
           'div',
           {
@@ -313,11 +288,11 @@ function WorkQueue({ selectedVisit, selectedTaskKey, onSelectTask, statusFilter,
         React.createElement('span', null, selectedVisit.fixturePatientLabel),
         React.createElement('h3', null, selectedTask.taskLabel),
         React.createElement('p', null, `${selectedTask.ownerLabel} owns this task before ${selectedTask.dueWindowLabel}.`),
-        React.createElement('p', null, `Persisted local state: ${selectedTaskRuntimeState.stateLabel} / ${selectedTaskRuntimeState.updatedAtLabel}`),
+        React.createElement('p', null, `Current session state: ${selectedTaskRuntimeState.stateLabel} / ${selectedTaskRuntimeState.updatedAtLabel}`),
         React.createElement('p', null, selectedTask.disabledAction),
         React.createElement(
           'div',
-          { className: 'previsit-filter-row', 'aria-label': 'Synthetic task-state persistence controls' },
+          { className: 'previsit-filter-row', 'aria-label': 'Synthetic in-memory task-state controls' },
           React.createElement(
             'button',
             {
@@ -615,21 +590,16 @@ export function M07OperationalSliceClient({ shell, runtimeRoutes }) {
   );
   const reviewedTaskCount = taskRuntimeState.taskStates.filter((taskState) => taskState.reviewed).length;
 
-  useEffect(() => {
-    setTaskRuntimeState(readStoredSyntheticTaskState());
-  }, []);
-
-  function persistTaskRuntimeState(nextState) {
+  function updateTaskRuntimeState(nextState) {
     setTaskRuntimeState(nextState);
-    writeStoredSyntheticTaskState(nextState);
   }
 
   function handleMarkTaskReviewed(taskKey) {
-    persistTaskRuntimeState(markM07SyntheticTaskReviewed(taskRuntimeState, taskKey));
+    updateTaskRuntimeState(markM07SyntheticTaskReviewed(taskRuntimeState, taskKey));
   }
 
   function handleResetTaskState() {
-    persistTaskRuntimeState(resetM07SyntheticTaskState());
+    updateTaskRuntimeState(resetM07SyntheticTaskState());
   }
 
   return React.createElement(
@@ -655,7 +625,7 @@ export function M07OperationalSliceClient({ shell, runtimeRoutes }) {
           'data-route': shell.route,
           'data-product-ui-recovery': 'true',
           'data-source-trace-primary': 'false',
-          'data-m07-task-state-persistence': 'browser_local_synthetic_only',
+          'data-m07-task-state-persistence': 'none_react_memory_only',
           'data-m07-reviewed-task-count': `${reviewedTaskCount}`,
           'data-product-behavior-implemented': 'false'
         },

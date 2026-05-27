@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -18,7 +20,7 @@ import {
 import {
   buildInitialM07SyntheticTaskState,
   buildM07SyntheticTaskStateRuntimeReport,
-  M07_SYNTHETIC_TASK_STATE_STORAGE_KEY,
+  M07_SYNTHETIC_TASK_STATE_MEMORY_SCOPE,
   markM07SyntheticTaskReviewed,
   serializeM07SyntheticTaskState,
   validateM07SyntheticTaskStateRuntime
@@ -43,7 +45,7 @@ const requiredProductMarkers = [
   'Infection / rooming caveat',
   'Draft NP handoff preview',
   'Actions disabled in synthetic sprint',
-  'Browser-local synthetic task state',
+  'In-memory synthetic task state',
   'Import-only process-local runtime foundation available',
   'process_local_in_memory_synthetic_store',
   'no browser network request',
@@ -91,6 +93,13 @@ const forbiddenRuntimeMarkers = [
 ];
 
 const forbiddenPhiMarkers = ['MRN', 'DOB', 'SSN', 'phone', 'email', 'address', 'member ID', 'claim ID'];
+const m07OperationalClientSource = readFileSync(new URL('../app/m07-operational-slice-client.js', import.meta.url), 'utf8');
+
+assert(!m07OperationalClientSource.includes('localStorage'), 'M07 visible product UI must not use browser storage in the recovery sprint');
+assert(!m07OperationalClientSource.includes('fetch('), 'M07 visible product UI must not call browser fetch');
+assert(!m07OperationalClientSource.includes('XMLHttpRequest'), 'M07 visible product UI must not use XMLHttpRequest');
+assert(!m07OperationalClientSource.includes('WebSocket'), 'M07 visible product UI must not open sockets');
+assert(fileURLToPath(new URL('../app/m07-operational-slice-client.js', import.meta.url)).endsWith('m07-operational-slice-client.js'));
 
 assert.equal(m07SyntheticPreVisitSliceSafety.syntheticDataOnly, true);
 assert.equal(m07SyntheticPreVisitSliceSafety.productUiRecoveryImplemented, true);
@@ -117,11 +126,14 @@ assert.equal(validateM07SyntheticPreVisitSlice().ok, true);
 const taskRuntimeReport = buildM07SyntheticTaskStateRuntimeReport();
 assert.equal(validateM07SyntheticTaskStateRuntime().ok, true);
 assert.equal(taskRuntimeReport.specGapId, 'SPEC_GAP-0990');
-assert.equal(taskRuntimeReport.storageKey, M07_SYNTHETIC_TASK_STATE_STORAGE_KEY);
+assert.equal(taskRuntimeReport.stateScope, M07_SYNTHETIC_TASK_STATE_MEMORY_SCOPE);
 assert.equal(taskRuntimeReport.taskCount, m07SyntheticPreVisitScenario.tasks.length);
 assert.equal(taskRuntimeReport.reviewedTaskCountAfterMark, 1);
 assert.equal(taskRuntimeReport.unknownTaskKeysIgnored, true);
 assert.deepEqual(taskRuntimeReport.forbiddenMatches, []);
+assert.equal(taskRuntimeReport.safety.browserLocalPersistenceImplemented, false);
+assert.equal(taskRuntimeReport.safety.persistsSyntheticTaskState, false);
+assert.equal(taskRuntimeReport.safety.storageMedium, 'react_in_memory_state');
 assert.equal(m07ApiSyntheticTaskStateRuntimePolicy.status, 'resolved');
 assert.equal(m07ApiSyntheticTaskStateRuntimePolicy.specGapRange, 'SPEC_GAP-0991..SPEC_GAP-1030');
 assert.equal(m07ApiSyntheticTaskStateRuntimeSafety.startsServer, false);
@@ -170,7 +182,7 @@ for (const runtimeRoute of preVisitRuntimeRoutes) {
   assert(markup.includes('data-product-behavior-implemented="false"'));
   assert(markup.includes('data-workflow-route-count="40"'));
   assert(markup.includes('data-traceability-placement="developer-drawer"'));
-  assert(markup.includes('data-m07-task-state-persistence="browser_local_synthetic_only"'));
+  assert(markup.includes('data-m07-task-state-persistence="none_react_memory_only"'));
   assert(markup.includes('data-m07-process-local-runtime-foundation="resolved"'));
   assert(markup.includes('data-m07-runtime-network-calls="false"'));
   assert(markup.includes('data-m07-reviewed-task-count="0"'));

@@ -4016,6 +4016,69 @@ Focused API syntax and smoke checks passed after adding the dev listener, includ
 
 Stop for human review after full gates and a stacked draft PR. A later explicit SPEC_GAP is required before database-backed synthetic task persistence, auth/RBAC enforcement, audit/access-log persistence, production listener exposure, EHR/PM writeback, patient messaging, clinical behavior, billing/coding/claim behavior, infection-control behavior, AI behavior, or production use.
 
+# M07 Product UI Recovery Sprint Refresh
+
+## Status
+
+Implemented locally on 2026-05-27 as the active M07 product UI recovery pass. Broad generic static source-trace shell expansion is paused for this branch. The five M07 PreVisit routes remain the review target until they present product-first, high-fidelity synthetic clinic-operations UI with developer traceability secondary.
+
+This pass does not add persistence, API calls, event emission, database access, workflow routing, EHR/PM writeback, patient messaging, audit persistence, AI execution, RBAC enforcement, clinical finalization, billing/coding/claim behavior, infection-control release, or production behavior.
+
+## Source Artifacts
+
+- `AGENTS.md`
+- `docs/decisions/2026-05-18-product-ui-synthetic-runtime-mode.md`
+- `docs/decisions/2026-05-27-m07-product-ui-recovery-sprint.md`
+- `docs/spec-gaps/SPEC_GAP-0963-m07-product-ui-recovery-sprint.md`
+- `docs/design-handoff/data-contracts.md`
+- `apps/web/src/m07-synthetic-previsit-slice.mjs`
+- `apps/web/src/m07-task-state-runtime.mjs`
+- `apps/web/app/m07-operational-slice-client.js`
+- `apps/web/src/m07-product-ui-recovery-smoke.mjs`
+
+## Implementation Evidence
+
+- Patched the repo operating contract to make the M07 Product UI Recovery Sprint the active product UI priority and pause broad generic static shell expansion.
+- Added a dedicated M07 product UI recovery decision document.
+- Kept the existing five M07 route contracts and product UI surface.
+- Moved visible M07 task-review controls to React in-memory synthetic state only. Mark-reviewed and reset interactions still work for review, but they do not use browser storage and may reset on refresh.
+- Kept the process-local runtime foundation indicator as engineering evidence only; the browser product UI makes no network call.
+- Kept source/spec/route traceability in the developer drawer as a secondary surface.
+- Updated design handoff data contracts to reflect the current in-memory M07 sprint boundary.
+
+## Tests And Verification
+
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Focused web and full workspace gates passed. Web smoke coverage passed with 83 checks, including M07-specific assertions that product content renders before developer traceability, visible task review state is React in-memory only, no browser storage/network markers appear in the visible M07 product UI, and high-risk actions remain disabled. Next generated 183 static pages.
+
+Browser verification opened all five M07 routes locally:
+
+- `/app/m07/pre-visit-command-center`
+- `/app/m07/day-before-scrub-board`
+- `/app/m07/huddle-board`
+- `/app/m07/readiness-lock-console`
+- `/app/m07/np-handoff-builder`
+
+Screenshots were captured under `.codex-session/screenshots/m07-product-ui-recovery-sprint/`. Browser checks confirmed visible synthetic patient cards, readiness score content, in-memory task-state controls, secondary developer traceability, and local mark-reviewed/reset interaction with no `localStorage` text in the rendered UI.
+
+Generated controls remained fresh with `generatedSpecGaps: 0`; generated counts remained 36 modules, 180 screens, 180 routes, 1,278 OpenAPI operations, 262 database tables, 1,271 database indexes, 261 database triggers, 211 events, 1,800 RBAC permission grants, 338 test references, and 180 backlog items. `pnpm ci:security` passed the repository high/critical gate and continued to report one known moderate advisory as follow-up-only.
+
+## Next Stop Condition
+
+Stop after M07 is visually and interactively reviewable as AURA ClinicOS PreVisit product UI. A later explicit SPEC_GAP remains required before durable persistence, production API exposure, auth/RBAC enforcement, audit persistence, EHR/PM writeback, patient messaging, clinical behavior, billing/coding/claim behavior, infection-control behavior, AI behavior, or production use.
+
 # Spree 1111-1130: M07 Database Row Projection Preview
 
 ## Status

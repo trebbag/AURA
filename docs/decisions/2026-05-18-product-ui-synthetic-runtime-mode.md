@@ -88,6 +88,12 @@ Implement:
 
 These screens must look and feel like the real product using synthetic data.
 
+## M07 Product UI Recovery Sprint update
+
+As of the 2026-05-27 M07 Product UI Recovery Sprint, broad static source-trace shell expansion is paused. M07-S01 through M07-S05 are the active product-quality target.
+
+Visible M07 task-review interactions use React in-memory state only. They do not use browser storage, API calls, event emission, database access, writeback, patient messaging, audit persistence, AI execution, or production behavior. Prior task-state runtime-readiness artifacts remain engineering review evidence and do not change this visible product UI boundary.
+
 ## Acceptance criteria
 
 M07 product UI is acceptable when:
