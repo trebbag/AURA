@@ -2530,6 +2530,17 @@ Validation requirements:
 Backend endpoint/server action used:
 - None.
 
+## M07 Synthetic Task-State Runtime Slice
+
+M07 now includes browser-local synthetic task-state persistence for review demos only.
+
+- Dynamic fields displayed: synthetic task label, task key, owner role label, due-window label, priority label, source reference label, source status label, local review-state label, and local review marker label.
+- Example values: `synthetic-task-a`, `Confirm source links for readiness packet`, `MA Pod 1`, `Before huddle`, `high`, `M07_ui_core_behavior`, `open`, `locally_reviewed`, `local_demo_review_marker`.
+- Editable fields: only the local synthetic task review state. The user can mark a recognized synthetic task as reviewed locally or reset the local task state.
+- Validation requirements: store recognized synthetic task keys and PHI-safe state labels only; ignore unknown task keys; never store patient labels, MRN, DOB, address, phone/email, payer ID, chart ID, claim ID, diagnosis text, medication text, billing text, clinical free text, AI output, secrets, tokens, payload snippets, or external IDs.
+- Backend endpoint/server action used: none. Storage is browser `localStorage` under `aura:m07:synthetic-task-state:v1`.
+- Runtime boundaries: no API request, database persistence, auth/RBAC enforcement, audit persistence, event emission, workflow routing, EHR/PM writeback, patient messaging, clinical action, billing/coding/claim action, infection-control automation, AI execution, or production behavior.
+
 ## Current Remaining Module Product Depth Pass
 
 The remaining-module product surfaces use synthetic product-depth metadata only.

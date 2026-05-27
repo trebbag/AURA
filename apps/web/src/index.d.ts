@@ -12,6 +12,7 @@ export * from './remaining-module-vertical-slices.mjs';
 export * from './remaining-module-m07-depth-slices.mjs';
 export * from './previsit-shells.mjs';
 export * from './m07-synthetic-previsit-slice.mjs';
+export * from './m07-task-state-runtime.mjs';
 export * from './m16-m17-synthetic-workflows.mjs';
 export * from './m07-m16-m17-synthetic-clinic-workflow.mjs';
 export * from './synthetic-clinic-day-readiness.mjs';

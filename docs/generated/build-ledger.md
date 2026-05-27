@@ -3849,3 +3849,45 @@ The tranche stays within synthetic product UI only. High-risk controls remain di
 ## Next Stop Condition
 
 Stop for human review after completing the M07-depth product pass for the 19 remaining module groups. A later explicit SPEC_GAP is required before any live identity, RTLS, patient concierge, asset operations, analytics, AI/copilot, governance, integration, data platform, virtual care, rules publishing, excellence loop, service playbook, specialty pack, supervision, value-based contract, developer platform, security operations, persistence, audit, writeback, messaging, clinical, billing, claim, infection-control, workflow, infrastructure, or production behavior.
+
+# Spree 990: M07 Synthetic Task-State Persistence Decision And Runtime Slice
+
+## Status
+
+Implemented locally on 2026-05-26 as the first runtime-adjacent M07 operational task-state slice after the synthetic UI review package. This tranche adds browser-local synthetic task-state persistence only; it does not add backend persistence, API handlers, auth/RBAC enforcement, audit persistence, database access, event emission, workflow routing, EHR/PM writeback, patient messaging, clinical behavior, billing behavior, infection-control behavior, AI behavior, or production behavior.
+
+## Source Artifacts
+
+- `AGENTS.md`
+- `docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1.sql#aura.m07_visit_prep_task`
+- `docs/specs/v6_1/AURA_ClinicOS_Event_Catalog_v6_1.json#task.events`
+- `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Screen_Catalog_v6_1.json#M07`
+- `apps/web/src/m07-synthetic-previsit-slice.mjs`
+- `apps/web/app/m07-operational-slice-client.js`
+- `docs/spec-gaps/SPEC_GAP-0990-m07-synthetic-task-state-persistence.md`
+
+## Implementation Evidence
+
+- Added `apps/web/src/m07-task-state-runtime.mjs` and `.d.ts` with the M07 task-state persistence decision packet, PHI-safe storage policy, initial-state builder, sanitizer, mark-reviewed helper, reset helper, serializer, report, and validator.
+- Added browser-local synthetic task-state controls to the M07 work queue: `Mark reviewed locally` and `Reset local task state`.
+- Persisted only recognized synthetic task keys and state labels under `aura:m07:synthetic-task-state:v1`.
+- Updated M07 smoke coverage to verify `SPEC_GAP-0990`, safe serialization, unknown-task-key handling, local persistence markers, and disabled runtime boundaries.
+- Updated design handoff data contracts and added `docs/review-packages/m07-task-state-persistence-spree-990.md`.
+
+## Safety Boundary
+
+The runtime slice stores only synthetic task-state labels in browser local storage. It stores no PHI, patient-like identifiers, patient labels, MRNs, DOBs, addresses, phone/email, payer IDs, chart IDs, claim IDs, diagnosis text, medication text, billing text, clinical free text, AI output, secrets, tokens, payload snippets, or external IDs. Unknown task keys are ignored safely.
+
+No API request, database persistence, auth/RBAC enforcement, audit persistence, event emission, workflow routing, EHR/PM writeback, patient messaging, clinical decisioning, billing/coding/claim action, medical-necessity decision, infection-control automation, AI execution, infrastructure provisioning, or production behavior is implemented.
+
+## Tests And Verification
+
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web test`
+- `pnpm spec:index`
+
+Focused web lint passed with 231 checked modules. Web smoke coverage passed with 83 checks, including the updated M07 product UI recovery smoke assertions for browser-local synthetic task-state persistence. Generated controls refreshed with `generatedSpecGaps: 0`; generated counts remained 36 modules, 180 screens, 180 routes, 1,278 OpenAPI operations, 262 database tables, 1,271 database indexes, 261 database triggers, 211 events, 1,800 RBAC permission grants, 338 test references, and 180 backlog items.
+
+## Next Stop Condition
+
+Continue only after review of the stacked synthetic UI PR and this M07 runtime-adjacent persistence branch. A later explicit SPEC_GAP is required before backend task persistence, database migration, API handler activation, auth/RBAC enforcement, audit/access-log persistence, event emission, workflow routing, EHR/PM writeback, patient messaging, clinical behavior, billing/coding/claim behavior, infection-control automation, AI behavior, or production use.
