@@ -3950,3 +3950,68 @@ Focused API smoke coverage passed and the M07 web smoke assertions passed after 
 ## Next Stop Condition
 
 Stop for human review after the stacked draft PR is opened. A later explicit SPEC_GAP is required before database-backed synthetic task persistence, public or dev-only API route exposure, auth/RBAC enforcement, audit/access-log persistence, event emission, workflow routing, EHR/PM writeback, patient messaging, clinical behavior, billing/coding/claim behavior, infection-control behavior, AI behavior, or production use.
+
+# Spree 1031-1070: M07 Dev-Only Synthetic Task-State Listener
+
+## Status
+
+Implemented locally on 2026-05-27 as the next stacked runtime slice after the process-local M07 synthetic task-state foundation. This tranche exposes the existing process-local synthetic task-state handler through one explicitly started localhost-only dev listener route for engineering review:
+
+- `GET /__aura/dev/m07/synthetic-task-state` reads the synthetic snapshot.
+- `POST /__aura/dev/m07/synthetic-task-state` accepts label-only synthetic actions such as `mark_reviewed`.
+- `DELETE /__aura/dev/m07/synthetic-task-state` resets the process-local synthetic state.
+
+The listener does not start on import and is not a production OpenAPI route.
+
+## Source Artifacts
+
+- `AGENTS.md`
+- `apps/api/src/m07-synthetic-task-state-runtime.mjs`
+- `apps/api/src/m07-dev-synthetic-task-state-listener.mjs`
+- `apps/web/src/m07-task-state-runtime.mjs`
+- `apps/web/src/m07-synthetic-previsit-slice.mjs`
+- `docs/spec-gaps/SPEC_GAP-1031-m07-dev-task-state-listener-source-lock.md` through `docs/spec-gaps/SPEC_GAP-1070-m07-dev-task-state-human-review-checkpoint.md`
+- `docs/review-packages/m07-dev-task-state-listener-spree-1031-1070.md`
+
+## Implementation Evidence
+
+- Added `apps/api/src/m07-dev-synthetic-task-state-listener.mjs` with a localhost-only explicit `start()`/`close()` listener lifecycle.
+- Added `buildM07DevSyntheticTaskStateHttpResponse()` for deterministic HTTP-style response checks without starting a listener.
+- Added `m07DevSyntheticTaskStateListenerPolicy`, `m07DevSyntheticTaskStateRouteDescriptor`, report, and validator exports through `@aura/api`.
+- Registered the dev listener report in the API stub registry.
+- Extended API smoke coverage with static response assertions and live ephemeral-port probes for read snapshot, mark reviewed, repeated mark reviewed, reset, unknown route, query rejection, unknown task key, unsupported field, safe redaction, headers, localhost binding, and close idempotence.
+- Updated design handoff data contracts to distinguish the dev listener from the browser product UI and future production runtime.
+
+## Safety Boundary
+
+This tranche remains synthetic and local-only. It exposes only one internal dev route when explicitly started and uses only the process-local synthetic M07 task-state store. It does not persist data, enforce auth/RBAC, create audit/access-log records, emit events, route workflows, write back to EHR/PM, send patient messages, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control automation, execute AI, provision infrastructure, expose cloud routes, or implement production behavior.
+
+Unknown routes, unknown task keys, unsupported actions, unsupported body fields, invalid bodies, oversized bodies, and query strings return PHI-safe errors without raw-value echo.
+
+## Tests And Verification
+
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Focused API syntax and smoke checks passed after adding the dev listener, including live ephemeral-port probes for the new dev route. Web smoke coverage still passed with 83 checks, and Next generated 183 static pages. Generated controls remained fresh with `generatedSpecGaps: 0`; generated counts remained 36 modules, 180 screens, 180 routes, 1,278 OpenAPI operations, 262 database tables, 1,271 database indexes, 261 database triggers, 211 events, 1,800 RBAC permission grants, 338 test references, and 180 backlog items.
+
+`pnpm ci:security` passed the repository's current high/critical gate and continued to report one known moderate advisory as follow-up-only.
+
+## Next Stop Condition
+
+Stop for human review after full gates and a stacked draft PR. A later explicit SPEC_GAP is required before database-backed synthetic task persistence, auth/RBAC enforcement, audit/access-log persistence, production listener exposure, EHR/PM writeback, patient messaging, clinical behavior, billing/coding/claim behavior, infection-control behavior, AI behavior, or production use.

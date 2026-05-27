@@ -36,6 +36,9 @@ import {
   apiProductionMetadataListenerSecurityBoundaryPolicy,
   apiProductionMetadataListenerSecurityBoundarySafety,
   m07SyntheticTaskStateHandlers,
+  m07DevSyntheticTaskStateListenerPolicy,
+  m07DevSyntheticTaskStateListenerSafety,
+  m07DevSyntheticTaskStateRouteDescriptor,
   m07SyntheticTaskStateRuntimePolicy,
   m07SyntheticTaskStateRuntimeSafety,
   m07SyntheticTaskStateStore,
@@ -98,6 +101,8 @@ import {
   buildApiDevHealthListenerHardeningReport,
   buildApiDevHealthListenerRouteCoverageReport,
   buildApiRuntimeNextDecisionPacketsReport,
+  buildM07DevSyntheticTaskStateHttpResponse,
+  buildM07DevSyntheticTaskStateListenerReport,
   buildM07SyntheticTaskStateEnvelope,
   buildM07SyntheticTaskStateRuntimeReport,
   buildApiHealthMetadataEnvelope,
@@ -114,6 +119,7 @@ import {
   createApiDevHealthMetadataListener,
   createApiDevDashboardMetadataListener,
   createApiDevCombinedMetadataListener,
+  createM07DevSyntheticTaskStateListener,
   createDisabledApiRuntimeShell,
   getApiOperationStub,
   getApiOperationStubsForModule,
@@ -135,6 +141,7 @@ import {
   validateApiProductionMetadataListenerSecurityBoundary,
   validateApiDevHealthListenerHardening,
   validateApiRuntimeNextDecisionPackets,
+  validateM07DevSyntheticTaskStateListener,
   validateM07SyntheticTaskStateRuntime,
   validateApiDevHealthMetadataListener,
   validateApiListenerRouterDecisionPack,
@@ -2102,6 +2109,125 @@ try {
   assert.equal(closeAgainResult.alreadyClosed, true);
 }
 
+const fallbackM07TaskStateListener = createM07DevSyntheticTaskStateListener({ port: 0, host: '0.0.0.0' });
+assert.equal(fallbackM07TaskStateListener.host, '127.0.0.1');
+assert.equal(fallbackM07TaskStateListener.bindsOnlyLocalhost, true);
+assert.equal(fallbackM07TaskStateListener.url, null);
+
+const devM07TaskStateListener = createM07DevSyntheticTaskStateListener({ port: 0, host: '127.0.0.1' });
+assert.equal(devM07TaskStateListener.startsServerOnImport, false);
+assert.equal(devM07TaskStateListener.url, null);
+const startedDevM07TaskStateListener = await devM07TaskStateListener.start();
+assert.equal(startedDevM07TaskStateListener.ok, true);
+assert.equal(startedDevM07TaskStateListener.host, '127.0.0.1');
+assert.equal(startedDevM07TaskStateListener.routeCount, 1);
+assert.equal(startedDevM07TaskStateListener.productBehaviorImplemented, false);
+const startedDevM07TaskStateListenerAgain = await devM07TaskStateListener.start();
+assert.equal(startedDevM07TaskStateListenerAgain.ok, true);
+assert.equal(startedDevM07TaskStateListenerAgain.alreadyStarted, true);
+assert.equal(startedDevM07TaskStateListenerAgain.url, startedDevM07TaskStateListener.url);
+
+try {
+  const liveTaskReadResponse = await fetch(`${startedDevM07TaskStateListener.url}/__aura/dev/m07/synthetic-task-state`);
+  const liveTaskReadEnvelope = await liveTaskReadResponse.json();
+  assert.equal(liveTaskReadResponse.status, 200);
+  assert.equal(liveTaskReadResponse.headers.get('cache-control'), 'no-store');
+  assert.equal(liveTaskReadResponse.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(liveTaskReadEnvelope.data.taskCount, 5);
+  assert.equal(liveTaskReadEnvelope.auditRef, 'not_persisted');
+  assert.equal(liveTaskReadEnvelope.permissions.enforcesRbac, false);
+
+  const liveTaskMarkResponse = await fetch(`${startedDevM07TaskStateListener.url}/__aura/dev/m07/synthetic-task-state`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      action: 'mark_reviewed',
+      taskKey: 'synthetic-task-a',
+      actorRoleLabel: 'MA Pod 1',
+      tenantLabel: 'Reference Site 01',
+      requestId: 'live-task-state-review'
+    })
+  });
+  const liveTaskMarkEnvelope = await liveTaskMarkResponse.json();
+  assert.equal(liveTaskMarkResponse.status, 200);
+  assert.equal(liveTaskMarkEnvelope.data.reviewedTaskCount >= 1, true);
+  assert.equal(liveTaskMarkEnvelope.auditRef, 'not_persisted');
+
+  const liveTaskMarkRepeatResponse = await fetch(`${startedDevM07TaskStateListener.url}/__aura/dev/m07/synthetic-task-state`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      action: 'mark_reviewed',
+      taskKey: 'synthetic-task-a',
+      actorRoleLabel: 'MA Pod 1',
+      tenantLabel: 'Reference Site 01',
+      requestId: 'live-task-state-review-repeat'
+    })
+  });
+  const liveTaskMarkRepeatEnvelope = await liveTaskMarkRepeatResponse.json();
+  assert.equal(liveTaskMarkRepeatResponse.status, 200);
+  assert.equal(
+    liveTaskMarkRepeatEnvelope.data.taskStates.filter((taskState) => taskState.reviewed && taskState.taskKey === 'synthetic-task-a').length,
+    1
+  );
+
+  const liveTaskUnknownResponse = await fetch(`${startedDevM07TaskStateListener.url}/__aura/dev/m07/synthetic-task-state`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      action: 'mark_reviewed',
+      taskKey: 'Patient Jane Doe MRN 123',
+      requestId: 'unsafe request id with spaces'
+    })
+  });
+  const liveTaskUnknownEnvelope = await liveTaskUnknownResponse.json();
+  const liveTaskUnknownJson = JSON.stringify(liveTaskUnknownEnvelope);
+  assert.equal(liveTaskUnknownResponse.status, 400);
+  assert(liveTaskUnknownEnvelope.errors.some((error) => error.code === 'M07_TASK_STATE_UNKNOWN_TASK_KEY'));
+  assert.equal(liveTaskUnknownJson.includes('Jane Doe'), false);
+  assert.equal(liveTaskUnknownJson.includes('MRN 123'), false);
+  assert.equal(liveTaskUnknownJson.includes('unsafe request id with spaces'), false);
+
+  const liveTaskUnsupportedFieldResponse = await fetch(`${startedDevM07TaskStateListener.url}/__aura/dev/m07/synthetic-task-state`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ action: 'read_snapshot', patientName: 'Jane Doe' })
+  });
+  const liveTaskUnsupportedFieldEnvelope = await liveTaskUnsupportedFieldResponse.json();
+  const liveTaskUnsupportedFieldJson = JSON.stringify(liveTaskUnsupportedFieldEnvelope);
+  assert.equal(liveTaskUnsupportedFieldResponse.status, 400);
+  assert(liveTaskUnsupportedFieldEnvelope.errors.some((error) => error.code === 'M07_DEV_TASK_STATE_UNSUPPORTED_FIELD'));
+  assert.equal(liveTaskUnsupportedFieldJson.includes('Jane Doe'), false);
+  assert.equal(liveTaskUnsupportedFieldJson.includes('patientName'), false);
+
+  const liveTaskQueryResponse = await fetch(`${startedDevM07TaskStateListener.url}/__aura/dev/m07/synthetic-task-state?patient=Jane-Doe`);
+  const liveTaskQueryEnvelope = await liveTaskQueryResponse.json();
+  const liveTaskQueryJson = JSON.stringify(liveTaskQueryEnvelope);
+  assert.equal(liveTaskQueryResponse.status, 400);
+  assert(liveTaskQueryEnvelope.errors.some((error) => error.code === 'M07_DEV_TASK_STATE_QUERY_NOT_ACCEPTED'));
+  assert.equal(liveTaskQueryJson.includes('Jane-Doe'), false);
+
+  const liveTaskUnknownRouteResponse = await fetch(`${startedDevM07TaskStateListener.url}/patient/Jane-Doe/MRN-123`);
+  const liveTaskUnknownRouteEnvelope = await liveTaskUnknownRouteResponse.json();
+  const liveTaskUnknownRouteJson = JSON.stringify(liveTaskUnknownRouteEnvelope);
+  assert.equal(liveTaskUnknownRouteResponse.status, 404);
+  assert.equal(liveTaskUnknownRouteJson.includes('Jane-Doe'), false);
+  assert.equal(liveTaskUnknownRouteJson.includes('MRN-123'), false);
+
+  const liveTaskResetResponse = await fetch(`${startedDevM07TaskStateListener.url}/__aura/dev/m07/synthetic-task-state`, {
+    method: 'DELETE'
+  });
+  const liveTaskResetEnvelope = await liveTaskResetResponse.json();
+  assert.equal(liveTaskResetResponse.status, 200);
+  assert.equal(liveTaskResetEnvelope.data.reviewedTaskCount, 0);
+} finally {
+  const closeResult = await devM07TaskStateListener.close();
+  assert.equal(closeResult.ok, true);
+  const closeAgainResult = await devM07TaskStateListener.close();
+  assert.equal(closeAgainResult.ok, true);
+  assert.equal(closeAgainResult.alreadyClosed, true);
+}
+
 const report = buildApiStubRegistryReport();
 assert.equal(report.sourceHealth.generatedSpecGaps, 0);
 assert.equal(report.sourceHealth.productBehaviorImplemented, false);
@@ -2369,6 +2495,75 @@ assert(!m07NoisyJson.includes('Synthetic Patient Jane'));
 assert(!m07NoisyJson.includes('MRN 123'));
 assert(!m07NoisyJson.includes('send_patient_message'));
 assert(!m07NoisyJson.includes('bad raw request id with spaces'));
+
+assert.equal(m07DevSyntheticTaskStateListenerPolicy.status, 'resolved');
+assert.equal(m07DevSyntheticTaskStateListenerPolicy.specGapRange[0], 'SPEC_GAP-1031');
+assert.equal(m07DevSyntheticTaskStateListenerPolicy.specGapRange.at(-1), 'SPEC_GAP-1070');
+assert.equal(m07DevSyntheticTaskStateListenerSafety.syntheticDataOnly, true);
+assert.equal(m07DevSyntheticTaskStateListenerSafety.devOnlyTaskStateListenerImplemented, true);
+assert.equal(m07DevSyntheticTaskStateListenerSafety.startsServerOnImport, false);
+assert.equal(m07DevSyntheticTaskStateListenerSafety.canStartDevOnlyServerWhenExplicitlyCalled, true);
+assert.equal(m07DevSyntheticTaskStateListenerSafety.bindsOnlyLocalhost, true);
+assert.equal(m07DevSyntheticTaskStateListenerSafety.productionExposureAuthorized, false);
+assert.equal(m07DevSyntheticTaskStateListenerSafety.enforcesRbac, false);
+assert.equal(m07DevSyntheticTaskStateListenerSafety.persistsAuditRecords, false);
+assert.equal(m07DevSyntheticTaskStateListenerSafety.performsDatabaseAccess, false);
+assert.equal(m07DevSyntheticTaskStateListenerSafety.emitsEvents, false);
+assert.equal(m07DevSyntheticTaskStateListenerSafety.performsWorkflowRouting, false);
+assert.equal(m07DevSyntheticTaskStateListenerSafety.sendsPatientCommunications, false);
+assert.equal(m07DevSyntheticTaskStateListenerSafety.performsClinicalDecisioning, false);
+assert.equal(m07DevSyntheticTaskStateListenerSafety.performsBillingCodingOrClaimActions, false);
+assert.equal(m07DevSyntheticTaskStateListenerSafety.performsInfectionControlDecisioning, false);
+assert.equal(m07DevSyntheticTaskStateListenerSafety.performsAiBehavior, false);
+assert.equal(m07DevSyntheticTaskStateListenerSafety.productBehaviorImplemented, false);
+assert.equal(m07DevSyntheticTaskStateRouteDescriptor.path, '/__aura/dev/m07/synthetic-task-state');
+assert.deepEqual(m07DevSyntheticTaskStateRouteDescriptor.methods, ['GET', 'POST', 'DELETE']);
+assert.equal(m07DevSyntheticTaskStateRouteDescriptor.registeredOnImport, false);
+assert.equal(m07DevSyntheticTaskStateRouteDescriptor.registeredWhenDevListenerExplicitlyStarted, true);
+
+const m07DevTaskStateReport = buildM07DevSyntheticTaskStateListenerReport();
+assert.equal(validateM07DevSyntheticTaskStateListener().ok, true);
+assert.equal(report.m07DevSyntheticTaskStateListener.policy.status, 'resolved');
+assert.equal(m07DevTaskStateReport.routeCount, 1);
+assert.equal(m07DevTaskStateReport.readResponse.statusCode, 200);
+assert.equal(m07DevTaskStateReport.markResponse.statusCode, 200);
+assert.equal(m07DevTaskStateReport.repeatedMarkResponse.statusCode, 200);
+assert.equal(m07DevTaskStateReport.resetResponse.statusCode, 200);
+assert.equal(m07DevTaskStateReport.unknownTaskResponse.statusCode, 400);
+assert.equal(m07DevTaskStateReport.unsupportedActionResponse.statusCode, 400);
+assert.equal(m07DevTaskStateReport.unknownRouteResponse.statusCode, 404);
+assert.equal(m07DevTaskStateReport.unsupportedFieldResponse.statusCode, 400);
+assert.equal(m07DevTaskStateReport.idempotentReviewedCount, 1);
+assert.deepEqual(m07DevTaskStateReport.forbiddenMatches, []);
+assert.equal(m07DevTaskStateReport.markResponse.envelope.auditRef, 'not_persisted');
+assert.equal(m07DevTaskStateReport.markResponse.envelope.permissions.enforcesRbac, false);
+
+const m07DevReadResponse = buildM07DevSyntheticTaskStateHttpResponse({
+  method: 'GET',
+  path: '/__aura/dev/m07/synthetic-task-state'
+});
+assert.equal(m07DevReadResponse.statusCode, 200);
+assert.equal(m07DevReadResponse.envelope.data.taskCount, 5);
+
+const m07DevUnsupportedFieldResponse = buildM07DevSyntheticTaskStateHttpResponse({
+  method: 'POST',
+  path: '/__aura/dev/m07/synthetic-task-state',
+  hasBody: true,
+  body: { action: 'read_snapshot', patientName: 'Jane Doe' }
+});
+const m07DevUnsupportedFieldJson = JSON.stringify(m07DevUnsupportedFieldResponse);
+assert.equal(m07DevUnsupportedFieldResponse.statusCode, 400);
+assert(!m07DevUnsupportedFieldJson.includes('Jane Doe'));
+assert(!m07DevUnsupportedFieldJson.includes('patientName'));
+
+const m07DevNoisyRouteResponse = buildM07DevSyntheticTaskStateHttpResponse({
+  method: 'GET',
+  path: '/patient/Jane-Doe/MRN-123'
+});
+const m07DevNoisyRouteJson = JSON.stringify(m07DevNoisyRouteResponse);
+assert.equal(m07DevNoisyRouteResponse.statusCode, 404);
+assert(!m07DevNoisyRouteJson.includes('Jane-Doe'));
+assert(!m07DevNoisyRouteJson.includes('MRN-123'));
 
 const healthStub = getApiOperationStub('getApiV61M07Health');
 assert.equal(healthStub?.operationId, 'getApiV61M07Health');

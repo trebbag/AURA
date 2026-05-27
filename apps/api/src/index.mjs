@@ -9,6 +9,25 @@ import {
   m07SyntheticTaskStateStore,
   validateM07SyntheticTaskStateRuntime
 } from './m07-synthetic-task-state-runtime.mjs';
+import {
+  buildM07DevSyntheticTaskStateHttpResponse,
+  buildM07DevSyntheticTaskStateListenerReport,
+  createM07DevSyntheticTaskStateListener,
+  m07DevSyntheticTaskStateListenerPolicy,
+  m07DevSyntheticTaskStateListenerSafety,
+  m07DevSyntheticTaskStateRouteDescriptor,
+  validateM07DevSyntheticTaskStateListener
+} from './m07-dev-synthetic-task-state-listener.mjs';
+
+export {
+  buildM07DevSyntheticTaskStateHttpResponse,
+  buildM07DevSyntheticTaskStateListenerReport,
+  createM07DevSyntheticTaskStateListener,
+  m07DevSyntheticTaskStateListenerPolicy,
+  m07DevSyntheticTaskStateListenerSafety,
+  m07DevSyntheticTaskStateRouteDescriptor,
+  validateM07DevSyntheticTaskStateListener
+} from './m07-dev-synthetic-task-state-listener.mjs';
 
 export {
   buildM07SyntheticTaskStateEnvelope,
@@ -5870,6 +5889,7 @@ export function buildApiStubRegistryReport() {
     productionMetadataListenerActivationReadiness: buildApiProductionMetadataListenerActivationReadinessReport(),
     runtimeNextDecisionPackets: buildApiRuntimeNextDecisionPacketsReport(),
     m07SyntheticTaskStateRuntime: buildM07SyntheticTaskStateRuntimeReport(),
+    m07DevSyntheticTaskStateListener: buildM07DevSyntheticTaskStateListenerReport(),
     safety: apiStubSafety
   });
 }
@@ -6098,6 +6118,28 @@ export function validateApiStubRegistry() {
       report.m07SyntheticTaskStateRuntime.safety.performsWorkflowRouting === false &&
       report.m07SyntheticTaskStateRuntime.safety.productBehaviorImplemented === false &&
       validateM07SyntheticTaskStateRuntime().ok === true &&
+      report.m07DevSyntheticTaskStateListener.policy.status === 'resolved' &&
+      report.m07DevSyntheticTaskStateListener.routeCount === 1 &&
+      report.m07DevSyntheticTaskStateListener.readResponse.statusCode === 200 &&
+      report.m07DevSyntheticTaskStateListener.markResponse.statusCode === 200 &&
+      report.m07DevSyntheticTaskStateListener.repeatedMarkResponse.statusCode === 200 &&
+      report.m07DevSyntheticTaskStateListener.resetResponse.statusCode === 200 &&
+      report.m07DevSyntheticTaskStateListener.unknownTaskResponse.statusCode === 400 &&
+      report.m07DevSyntheticTaskStateListener.unsupportedActionResponse.statusCode === 400 &&
+      report.m07DevSyntheticTaskStateListener.unknownRouteResponse.statusCode === 404 &&
+      report.m07DevSyntheticTaskStateListener.unsupportedFieldResponse.statusCode === 400 &&
+      report.m07DevSyntheticTaskStateListener.idempotentReviewedCount === 1 &&
+      report.m07DevSyntheticTaskStateListener.forbiddenMatches.length === 0 &&
+      report.m07DevSyntheticTaskStateListener.startsServerOnImport === false &&
+      report.m07DevSyntheticTaskStateListener.activeRouteCountOnImport === 0 &&
+      report.m07DevSyntheticTaskStateListener.productionExposedRouteCount === 0 &&
+      report.m07DevSyntheticTaskStateListener.safety.canStartDevOnlyServerWhenExplicitlyCalled === true &&
+      report.m07DevSyntheticTaskStateListener.safety.performsDatabaseAccess === false &&
+      report.m07DevSyntheticTaskStateListener.safety.persistsAuditRecords === false &&
+      report.m07DevSyntheticTaskStateListener.safety.emitsEvents === false &&
+      report.m07DevSyntheticTaskStateListener.safety.performsWorkflowRouting === false &&
+      report.m07DevSyntheticTaskStateListener.safety.productBehaviorImplemented === false &&
+      validateM07DevSyntheticTaskStateListener().ok === true &&
       apiStubSafety.productBehaviorImplemented === false &&
       apiStubSafety.implementsRuntimeEndpointHandlers === false,
     generatedSpecGaps: report.sourceHealth.generatedSpecGaps,
@@ -6169,6 +6211,9 @@ export default Object.freeze({
   apiProductionMetadataListenerSecurityBoundaryPolicy,
   apiProductionMetadataListenerSecurityBoundarySafety,
   apiRuntimeNextDecisionPacketSafety,
+  m07DevSyntheticTaskStateListenerPolicy,
+  m07DevSyntheticTaskStateListenerSafety,
+  m07DevSyntheticTaskStateRouteDescriptor,
   m07SyntheticTaskStateHandlers,
   m07SyntheticTaskStateRuntimePolicy,
   m07SyntheticTaskStateRuntimeSafety,
@@ -6224,6 +6269,8 @@ export default Object.freeze({
   buildApiDevHealthMetadataHttpResponse,
   buildApiDevHealthMetadataListenerReport,
   buildApiRuntimeNextDecisionPacketsReport,
+  buildM07DevSyntheticTaskStateHttpResponse,
+  buildM07DevSyntheticTaskStateListenerReport,
   buildM07SyntheticTaskStateRuntimeReport,
   buildApiHealthMetadataEnvelope,
   buildApiDashboardMetadataEnvelope,
@@ -6235,6 +6282,7 @@ export default Object.freeze({
   buildApiDisabledValidationShellReport,
   buildApiStubRegistryReport,
   createDisabledApiRuntimeShell,
+  createM07DevSyntheticTaskStateListener,
   createApiDevDashboardMetadataListener,
   createApiDevCombinedMetadataListener,
   createApiDevHealthMetadataListener,
@@ -6257,6 +6305,7 @@ export default Object.freeze({
   validateApiProductionMetadataListenerSecurityBoundary,
   validateApiDevHealthListenerHardening,
   validateApiRuntimeNextDecisionPackets,
+  validateM07DevSyntheticTaskStateListener,
   validateM07SyntheticTaskStateRuntime,
   validateApiDevHealthMetadataListener,
   validateApiListenerRouterDecisionPack,
