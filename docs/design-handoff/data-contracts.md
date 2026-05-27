@@ -1,4 +1,12 @@
 <!-- Generated design handoff from current static shell catalogs and source-trace metadata. Do not treat these docs as runtime behavior authority. -->
+
+## M07 Synthetic Task-State Runtime Boundary
+
+The M07 PreVisit product UI still uses browser-local synthetic state for visible task review controls. A dev-only API package listener now exists for engineering review of the same synthetic task-state foundation at `/__aura/dev/m07/synthetic-task-state`, but the browser UI must not call it by default. Designers should treat it as implementation evidence, not a user-facing product route.
+
+Allowed dev listener labels are `taskKey`, `action`, `requestId`, `tenantLabel`, `actorRoleLabel`, and `clientStateVersion`. Allowed actions are `read_snapshot`, `mark_reviewed`, and `reset_synthetic_state`. Responses use the canonical envelope fields `requestId`, `tenantId`, `data`, `warnings`, `errors`, `auditRef`, and `permissions`; `auditRef` remains `not_persisted`, and `permissions` remains visible role scaffolding only.
+
+Do not design production persistence, auth/RBAC enforcement, audit persistence, workflow routing, EHR/PM writeback, patient messaging, billing/coding/claim behavior, clinical decisioning, infection-control automation, or AI behavior from this dev listener. Those remain blocked until later explicit SPEC_GAPs.
 # AURA ClinicOS Design Handoff Data Contracts
 
 Generated: 2026-05-21
