@@ -10,6 +10,14 @@ import {
   m07SyntheticPreVisitSliceSafety,
   validateM07SyntheticPreVisitSlice
 } from './m07-synthetic-previsit-slice.mjs';
+import {
+  buildInitialM07SyntheticTaskState,
+  buildM07SyntheticTaskStateRuntimeReport,
+  M07_SYNTHETIC_TASK_STATE_STORAGE_KEY,
+  markM07SyntheticTaskReviewed,
+  serializeM07SyntheticTaskState,
+  validateM07SyntheticTaskStateRuntime
+} from './m07-task-state-runtime.mjs';
 import { getPreVisitScreenShell, preVisitRuntimeRoutes } from './previsit-shells.mjs';
 
 const requiredProductMarkers = [
@@ -29,7 +37,10 @@ const requiredProductMarkers = [
   'Care-management opportunity',
   'Infection / rooming caveat',
   'Draft NP handoff preview',
-  'Actions disabled in synthetic sprint'
+  'Actions disabled in synthetic sprint',
+  'Browser-local synthetic task state',
+  'Mark reviewed locally',
+  'Reset local task state'
 ];
 
 const requiredFixtureMarkers = [
@@ -95,6 +106,26 @@ assert.equal(report.serviceMixCount, 10);
 assert.equal(report.hasReadinessScoreBreakdown, true);
 assert.equal(validateM07SyntheticPreVisitSlice().ok, true);
 
+const taskRuntimeReport = buildM07SyntheticTaskStateRuntimeReport();
+assert.equal(validateM07SyntheticTaskStateRuntime().ok, true);
+assert.equal(taskRuntimeReport.specGapId, 'SPEC_GAP-0990');
+assert.equal(taskRuntimeReport.storageKey, M07_SYNTHETIC_TASK_STATE_STORAGE_KEY);
+assert.equal(taskRuntimeReport.taskCount, m07SyntheticPreVisitScenario.tasks.length);
+assert.equal(taskRuntimeReport.reviewedTaskCountAfterMark, 1);
+assert.equal(taskRuntimeReport.unknownTaskKeysIgnored, true);
+assert.deepEqual(taskRuntimeReport.forbiddenMatches, []);
+
+const initialTaskState = buildInitialM07SyntheticTaskState();
+const reviewedTaskState = markM07SyntheticTaskReviewed(initialTaskState, m07SyntheticPreVisitScenario.tasks[0].taskKey);
+const serializedTaskState = serializeM07SyntheticTaskState(reviewedTaskState);
+assert(serializedTaskState.includes('locally_reviewed'));
+assert(!serializedTaskState.includes('Synthetic Patient'));
+assert(!serializedTaskState.includes('MRN'));
+assert(!serializedTaskState.includes('DOB'));
+assert(!serializedTaskState.includes('diagnosis'));
+assert(!serializedTaskState.includes('billing'));
+assert(!serializedTaskState.includes('medication'));
+
 for (const visit of m07SyntheticPreVisitScenario.visits) {
   assert.equal(typeof visit.fixturePatientLabel, 'string');
   assert(visit.fixturePatientLabel.startsWith('Synthetic Patient '));
@@ -121,6 +152,8 @@ for (const runtimeRoute of preVisitRuntimeRoutes) {
   assert(markup.includes('data-product-behavior-implemented="false"'));
   assert(markup.includes('data-workflow-route-count="40"'));
   assert(markup.includes('data-traceability-placement="developer-drawer"'));
+  assert(markup.includes('data-m07-task-state-persistence="browser_local_synthetic_only"'));
+  assert(markup.includes('data-m07-reviewed-task-count="0"'));
   assert(markup.includes('Developer traceability and implementation controls'));
 
   for (const marker of requiredProductMarkers) assert(markup.includes(marker), `${runtimeRoute.screenId} missing product marker ${marker}`);
