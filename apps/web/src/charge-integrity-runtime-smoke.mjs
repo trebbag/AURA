@@ -16,10 +16,15 @@ runStaticRuntimeShellSmoke({
     'risk-adjustment-evidence-viewer',
     'denial-learning-console'
   ]),
-  expectedDisabledText: Object.freeze(['charge.candidate.created', 'claim.readiness.scored', 'Do not score claim readiness']),
+  expectedDisabledText: Object.freeze([
+    'Charge Integrity review loop',
+    'Connected to 45-route synthetic continuity / 50-route revenue review',
+    'no claim scoring',
+    'no charge creation',
+    'no medical-necessity finalization'
+  ]),
   getRouteShellBySlug: getChargeIntegrityRouteShellBySlug,
   runtimeRoutes: chargeIntegrityRuntimeRoutes,
   validateShellCatalog: validateChargeIntegrityShellCatalog,
   ViewComponent: M21ShellView
 });
-

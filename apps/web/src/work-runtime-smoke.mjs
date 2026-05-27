@@ -52,53 +52,51 @@ for (const runtimeRoute of workRuntimeRoutes) {
   assert(markup.includes(`data-module-id="${shell.moduleId}"`));
   assert(markup.includes(`data-screen-id="${shell.screenId}"`));
   assert(markup.includes('data-product-behavior-implemented="false"'));
-  assert(markup.includes('API calls'));
-  assert(markup.includes('task creation'));
-  assert(markup.includes('task assignment'));
-  assert(markup.includes('task escalation'));
-  assert(markup.includes('task completion'));
-  assert(markup.includes('workflow execution'));
-  assert(markup.includes('workflow routing'));
-  assert(markup.includes('event emission'));
-  assert(markup.includes('event consumption'));
-  assert(markup.includes('event replay'));
-  assert(markup.includes('audit persistence'));
-  assert(markup.includes('writeback'));
+  assert(markup.includes('data-m04-product-ui-finalized="true"'));
+  assert(markup.includes('AURA Work'));
+  assert(markup.includes('Synthetic task queue'));
+  assert(markup.includes('Ordered product finalization'));
+  assert(markup.includes('Synthetic Patient A'));
+  assert(markup.includes('synthetic Work product surface'));
+  assert(markup.includes('API calls=false'));
+  assert(markup.includes('task mutation=false'));
+  assert(markup.includes('workflow execution=false'));
+  assert(markup.includes('workflow routing=false'));
+  assert(markup.includes('event emission=false'));
+  assert(markup.includes('replay=false'));
+  assert(markup.includes('audit persistence=false'));
+  assert(markup.includes('writeback=false'));
   assert(markup.includes('disabled=""'));
   assert(markup.includes('Required Layout Zones'));
   assert(markup.includes('View Model Fields'));
-  assert(markup.includes('eventRuntimeBoundary'));
-  assert(markup.includes('safetyBoundary'));
-  assert(markup.includes('State Behavior Source Map'));
-  assert(markup.includes('event-runtime-disabled: Show SPEC_GAP-0041 metadata-only event runtime planning'));
-  assert(markup.includes('task-source-missing: Show missing task source field paths'));
+  assert(markup.includes('Guardrails Kept Disabled'));
   assert(markup.includes('Do not create, update, assign'));
   assert(markup.includes('Do not start, advance, retry'));
   assert(markup.includes('Do not emit, consume'));
 
   if (shell.screenId === 'M04-S01') {
     assert(markup.includes('Work queue board'));
-    assert(markup.includes('Read-only work queue board'));
+    assert(markup.includes('Synthetic work queue board'));
   }
 
   if (shell.screenId === 'M04-S02') {
     assert(markup.includes('Task SLA heatmap'));
-    assert(markup.includes('inspect workflow definition'));
+    assert(markup.includes('Synthetic task SLA heatmap'));
   }
 
   if (shell.screenId === 'M04-S03') {
     assert(markup.includes('Workflow run inspector'));
-    assert(markup.includes('inspect workflow run'));
+    assert(markup.includes('Synthetic workflow run inspector'));
   }
 
   if (shell.screenId === 'M04-S04') {
     assert(markup.includes('Escalation chain viewer'));
-    assert(markup.includes('inspect escalation chain'));
+    assert(markup.includes('Synthetic escalation chain viewer'));
   }
 
   if (shell.screenId === 'M04-S05') {
     assert(markup.includes('Temporal execution trace'));
-    assert(markup.includes('inspect event reference'));
+    assert(markup.includes('Synthetic Temporal execution trace'));
   }
 }
 

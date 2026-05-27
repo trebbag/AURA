@@ -1,14 +1,12 @@
 import React from 'react';
 
-import { StaticModuleShellView } from './static-module-shell-view.js';
 import { accessRuntimeRoutes } from '../src/access-shells.mjs';
+import { PreVisitSupportVerticalSliceClient } from './previsit-support-vertical-slice-client.js';
 
 export function M06ShellView({ shell, stateKey = 'ready' }) {
-  return React.createElement(StaticModuleShellView, {
-    moduleLabel: 'Access',
+  return React.createElement(PreVisitSupportVerticalSliceClient, {
     runtimeRoutes: accessRuntimeRoutes,
     shell,
     stateKey
   });
 }
-

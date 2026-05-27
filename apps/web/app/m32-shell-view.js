@@ -1,13 +1,11 @@
 import React from 'react';
 
-import { StaticModuleShellView } from './static-module-shell-view.js';
+import { M32SupervisionDepthClient } from './remaining-module-m07-depth-client.js';
 import { supervisionRuntimeRoutes } from '../src/supervision-shells.mjs';
 
-export function M32ShellView({ shell, stateKey = 'ready' }) {
-  return React.createElement(StaticModuleShellView, {
-    moduleLabel: 'Supervision',
+export function M32ShellView({ shell }) {
+  return React.createElement(M32SupervisionDepthClient, {
     runtimeRoutes: supervisionRuntimeRoutes,
-    shell,
-    stateKey
+    shell
   });
 }

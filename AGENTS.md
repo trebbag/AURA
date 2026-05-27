@@ -293,6 +293,55 @@ Do not start with live AI, live EHR, live payer, live PHI, or live RTLS integrat
 
 ---
 
+## 10.1 Product UI Synthetic Runtime Mode
+
+The prior static route shells are development traceability scaffolds only. They are not the intended AURA ClinicOS product experience.
+
+Codex must now build high-fidelity synthetic product UI slices.
+
+A synthetic product UI slice is allowed to be interactive when all behavior is local, in-memory, deterministic, synthetic, non-PHI, non-persistent, and side-effect-free.
+
+Allowed synthetic frontend behavior:
+- filtering;
+- sorting;
+- opening drawers;
+- selecting patients;
+- expanding readiness score details;
+- assigning synthetic task owners;
+- marking synthetic tasks complete;
+- moving synthetic cards between readiness columns;
+- adding synthetic issues to a huddle list;
+- creating a synthetic handoff preview;
+- approving synthetic handoff sections;
+- toggling synthetic rooming/check-in states;
+- displaying synthetic action logs;
+- showing synthetic event names as display-only traceability;
+- updating local demo state through React state, reducer, or fixture store.
+
+Forbidden runtime behavior remains forbidden:
+- API calls;
+- event emission;
+- event consumption;
+- database writes;
+- audit persistence;
+- workflow routing;
+- EHR/PM writeback;
+- patient messages;
+- real RTLS ingestion;
+- payer calls;
+- AI execution;
+- care-program activation;
+- infection-control room release;
+- charge, code, claim, diagnosis, order, or medical necessity finalization.
+
+Static source traceability must move into a developer drawer, footer, or dev-mode panel. It must not dominate the main UI.
+
+A screen that only displays source-trace metadata and disabled buttons is incomplete for the product UI layer.
+
+Do not create a SPEC_GAP merely because an interaction updates synthetic local UI state. Create a SPEC_GAP only if the behavior requires real runtime side effects or ambiguous clinical, billing, compliance, infection-control, AI, or writeback behavior.
+
+---
+
 ## 11. SPEC_GAP process
 
 Create SPEC_GAP files in `docs/spec-gaps/` using the template.

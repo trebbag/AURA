@@ -1,0 +1,146 @@
+import assert from 'node:assert/strict';
+
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+
+import { M07ShellView } from '../app/m07-shell-view.js';
+import {
+  buildM07SyntheticPreVisitReport,
+  m07SyntheticPreVisitScenario,
+  m07SyntheticPreVisitSliceSafety,
+  validateM07SyntheticPreVisitSlice
+} from './m07-synthetic-previsit-slice.mjs';
+import { getPreVisitScreenShell, preVisitRuntimeRoutes } from './previsit-shells.mjs';
+
+const requiredProductMarkers = [
+  'M07 PreVisit clinic-day readiness',
+  'Tomorrow clinic day workbench',
+  'data-workflow-variant="compact"',
+  'PreVisit feeds rooming and NP review',
+  'Synthetic patient cards',
+  'Readiness score',
+  'Reference service mix',
+  'Tomorrow / day-before scrub board',
+  'Source status',
+  'Payer / auth / estimate',
+  'Quality gaps',
+  'Medication issues',
+  'Records status',
+  'Care-management opportunity',
+  'Infection / rooming caveat',
+  'Draft NP handoff preview',
+  'Actions disabled in synthetic sprint'
+];
+
+const requiredFixtureMarkers = [
+  'Synthetic Patient A',
+  'Synthetic Patient B',
+  'Synthetic Patient C',
+  'Synthetic Patient D',
+  'NP Owner',
+  'Supervised NP 1',
+  'Supervised NP 2',
+  'Supervised NP 3',
+  'MA Pod 1',
+  'MA Pod 2',
+  'MA Pod 3',
+  'MA Pod 4',
+  'AWV',
+  'TCM',
+  'chronic follow-up',
+  'preventive + E/M',
+  'care-management',
+  'RPM',
+  'labs',
+  'vaccines',
+  'telehealth',
+  'urgent/same-day'
+];
+
+const forbiddenRuntimeMarkers = [
+  'fetch(',
+  'XMLHttpRequest',
+  'localStorage.setItem',
+  'navigator.sendBeacon',
+  'EventSource',
+  'WebSocket',
+  'submit claim',
+  'finalize diagnosis',
+  'finalize code',
+  'place order',
+  'send message'
+];
+
+const forbiddenPhiMarkers = ['MRN', 'DOB', 'SSN', 'phone', 'email', 'address', 'member ID', 'claim ID'];
+
+assert.equal(m07SyntheticPreVisitSliceSafety.syntheticDataOnly, true);
+assert.equal(m07SyntheticPreVisitSliceSafety.productUiRecoveryImplemented, true);
+assert.equal(m07SyntheticPreVisitSliceSafety.traceabilityPrimarySurface, false);
+assert.equal(m07SyntheticPreVisitSliceSafety.productBehaviorImplemented, false);
+assert.equal(m07SyntheticPreVisitSliceSafety.callsApi, false);
+assert.equal(m07SyntheticPreVisitSliceSafety.emitsEvents, false);
+assert.equal(m07SyntheticPreVisitSliceSafety.persistsAuditRecords, false);
+assert.equal(m07SyntheticPreVisitSliceSafety.performsWorkflowRouting, false);
+assert.equal(m07SyntheticPreVisitSliceSafety.performsWriteback, false);
+assert.equal(m07SyntheticPreVisitSliceSafety.sendsPatientCommunications, false);
+assert.equal(m07SyntheticPreVisitSliceSafety.performsClinicalDecisioning, false);
+assert.equal(m07SyntheticPreVisitSliceSafety.performsBillingCodingOrClaimActions, false);
+assert.equal(m07SyntheticPreVisitSliceSafety.performsInfectionControlDecisioning, false);
+assert.equal(m07SyntheticPreVisitSliceSafety.performsAiBehavior, false);
+
+const report = buildM07SyntheticPreVisitReport();
+assert.equal(report.productUiRecoveryImplemented, true);
+assert.equal(report.traceabilityPrimarySurface, false);
+assert.equal(report.serviceMixCount, 10);
+assert.equal(report.hasReadinessScoreBreakdown, true);
+assert.equal(validateM07SyntheticPreVisitSlice().ok, true);
+
+for (const visit of m07SyntheticPreVisitScenario.visits) {
+  assert.equal(typeof visit.fixturePatientLabel, 'string');
+  assert(visit.fixturePatientLabel.startsWith('Synthetic Patient '));
+  assert.equal(typeof visit.readinessScore, 'number');
+  assert(visit.scoreBreakdown.length >= 5);
+  assert(visit.sourceStatusLabel.length > 0);
+  assert(visit.payerAuthEstimateStatus.length > 0);
+  assert(visit.qualityGapLabels.length > 0);
+  assert(visit.medicationIssueLabels.length > 0);
+  assert(visit.recordsStatusLabel.length > 0);
+  assert(visit.careManagementOpportunityLabel.length > 0);
+  assert(visit.infectionRoomingCaveatLabel.length > 0);
+  assert(visit.huddleExceptionLabel.length > 0);
+  assert(visit.finalHandoffPreview.length > 0);
+}
+
+for (const runtimeRoute of preVisitRuntimeRoutes) {
+  const shell = getPreVisitScreenShell(runtimeRoute.screenId);
+  assert(shell, `Missing shell for ${runtimeRoute.screenId}`);
+  const markup = renderToStaticMarkup(React.createElement(M07ShellView, { shell }));
+
+  assert(markup.includes('data-product-ui-recovery="true"'));
+  assert(markup.includes('data-source-trace-primary="false"'));
+  assert(markup.includes('data-product-behavior-implemented="false"'));
+  assert(markup.includes('data-workflow-route-count="40"'));
+  assert(markup.includes('data-traceability-placement="developer-drawer"'));
+  assert(markup.includes('Developer traceability and implementation controls'));
+
+  for (const marker of requiredProductMarkers) assert(markup.includes(marker), `${runtimeRoute.screenId} missing product marker ${marker}`);
+  for (const marker of requiredFixtureMarkers) assert(markup.includes(marker), `${runtimeRoute.screenId} missing fixture marker ${marker}`);
+  for (const marker of forbiddenRuntimeMarkers) assert(!markup.includes(marker), `${runtimeRoute.screenId} exposes forbidden runtime marker ${marker}`);
+  for (const marker of forbiddenPhiMarkers) assert(!markup.includes(marker), `${runtimeRoute.screenId} exposes forbidden PHI marker ${marker}`);
+  assert(!markup.includes('undefined'), `${runtimeRoute.screenId} exposes undefined UI text`);
+
+  const patientCardIndex = markup.indexOf('Synthetic patient cards');
+  const scoreIndex = markup.indexOf('Readiness score');
+  const compactRailIndex = markup.indexOf('PreVisit feeds rooming and NP review');
+  const traceIndex = markup.indexOf('Developer traceability and implementation controls');
+  assert(patientCardIndex > -1);
+  assert(scoreIndex > -1);
+  assert(compactRailIndex > -1);
+  assert(traceIndex > -1);
+  assert(compactRailIndex < patientCardIndex, `${runtimeRoute.screenId} should render compact workflow context before patient cards`);
+  assert(patientCardIndex < traceIndex, `${runtimeRoute.screenId} should render patient cards before traceability`);
+  assert(scoreIndex < traceIndex, `${runtimeRoute.screenId} should render readiness score before traceability`);
+  assert(!markup.includes('Product behavior is not implemented'), `${runtimeRoute.screenId} still presents generic static-shell copy`);
+}
+
+console.log('AURA M07 product UI recovery smoke checks passed');

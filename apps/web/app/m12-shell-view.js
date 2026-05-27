@@ -1,14 +1,12 @@
 import React from 'react';
 
-import { StaticModuleShellView } from './static-module-shell-view.js';
 import { authRuntimeRoutes } from '../src/auth-shells.mjs';
+import { PreVisitSupportVerticalSliceClient } from './previsit-support-vertical-slice-client.js';
 
 export function M12ShellView({ shell, stateKey = 'ready' }) {
-  return React.createElement(StaticModuleShellView, {
-    moduleLabel: 'Auth',
+  return React.createElement(PreVisitSupportVerticalSliceClient, {
     runtimeRoutes: authRuntimeRoutes,
     shell,
     stateKey
   });
 }
-

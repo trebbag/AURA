@@ -1,13 +1,11 @@
 import React from 'react';
 
-import { StaticModuleShellView } from './static-module-shell-view.js';
+import { M35SecurityOpsDepthClient } from './remaining-module-m07-depth-client.js';
 import { securityOpsRuntimeRoutes } from '../src/security-ops-shells.mjs';
 
-export function M35ShellView({ shell, stateKey = 'ready' }) {
-  return React.createElement(StaticModuleShellView, {
-    moduleLabel: 'Security Operations',
+export function M35ShellView({ shell }) {
+  return React.createElement(M35SecurityOpsDepthClient, {
     runtimeRoutes: securityOpsRuntimeRoutes,
-    shell,
-    stateKey
+    shell
   });
 }

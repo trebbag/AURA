@@ -1,14 +1,11 @@
 import React from 'react';
 
-import { StaticModuleShellView } from './static-module-shell-view.js';
 import { chargeIntegrityRuntimeRoutes } from '../src/charge-integrity-shells.mjs';
+import { M21ChargeIntegritySliceClient } from './m21-charge-integrity-slice-client.js';
 
-export function M21ShellView({ shell, stateKey = 'ready' }) {
-  return React.createElement(StaticModuleShellView, {
-    moduleLabel: 'Charge Integrity',
+export function M21ShellView({ shell }) {
+  return React.createElement(M21ChargeIntegritySliceClient, {
     runtimeRoutes: chargeIntegrityRuntimeRoutes,
-    shell,
-    stateKey
+    shell
   });
 }
-

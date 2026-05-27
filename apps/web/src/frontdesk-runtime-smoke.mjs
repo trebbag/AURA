@@ -40,30 +40,38 @@ for (const runtimeRoute of frontDeskRuntimeRoutes) {
   assert(markup.includes(`data-module-id="${shell.moduleId}"`));
   assert(markup.includes(`data-screen-id="${shell.screenId}"`));
   assert(markup.includes('data-product-behavior-implemented="false"'));
+  assert(markup.includes('data-m08-product-ui-finalized="true"'));
+  assert(markup.includes('AURA FrontDesk'));
+  assert(markup.includes('Synthetic arrival readiness'));
   assert(markup.includes('API calls'));
-  assert(markup.includes('Identity verification'));
-  assert(markup.includes('financial counseling'));
+  assert(markup.includes('identity verification=false'));
+  assert(markup.includes('eligibility check=false'));
+  assert(markup.includes('complete check-in disabled'));
   assert(markup.includes('disabled=""'));
   assert(markup.includes('Required Layout Zones'));
   assert(markup.includes('View Model Fields'));
-  assert(markup.includes('copilotContext'));
-  assert(markup.includes('State Behavior Source Map'));
-  assert(markup.includes('permission-denied: Show a non-PHI denial message'));
+  assert(markup.includes('Arrival state coverage'));
+  assert(markup.includes('permission label only'));
   assert(markup.includes('Mask PHI by default'));
 
   if (shell.screenId === 'M08-S01') {
-    assert(markup.includes('Sticky context header'));
-    assert(markup.includes('Metric tile row'));
+    assert(markup.includes('arrival readiness command view'));
+    assert(markup.includes('arrival pressure by due window'));
   }
 
   if (shell.screenId === 'M08-S02') {
-    assert(markup.includes('Compact header'));
-    assert(markup.includes('Audit mini-timeline'));
+    assert(markup.includes('identity review without verification'));
+    assert(markup.includes('caregiver and ROI review placeholder'));
   }
 
   if (shell.screenId === 'M08-S05') {
-    assert(markup.includes('Queue board or data grid'));
-    assert(markup.includes('Escalation and handoff panel'));
+    assert(markup.includes('queue visibility without check-in completion'));
+    assert(markup.includes('complete check-in action disabled'));
+  }
+
+  if (shell.screenId === 'M08-S04') {
+    assert(markup.includes('financial conversation guardrails'));
+    assert(markup.includes('no collection pressure boundary'));
   }
 }
 

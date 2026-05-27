@@ -1,14 +1,12 @@
 import React from 'react';
 
-import { StaticModuleShellView } from './static-module-shell-view.js';
 import { panelRuntimeRoutes } from '../src/panel-shells.mjs';
+import { PreVisitSupportVerticalSliceClient } from './previsit-support-vertical-slice-client.js';
 
 export function M05ShellView({ shell, stateKey = 'ready' }) {
-  return React.createElement(StaticModuleShellView, {
-    moduleLabel: 'Panel',
+  return React.createElement(PreVisitSupportVerticalSliceClient, {
     runtimeRoutes: panelRuntimeRoutes,
     shell,
     stateKey
   });
 }
-

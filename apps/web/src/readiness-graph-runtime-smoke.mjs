@@ -48,50 +48,48 @@ for (const runtimeRoute of readinessGraphRuntimeRoutes) {
   assert(markup.includes(`data-module-id="${shell.moduleId}"`));
   assert(markup.includes(`data-screen-id="${shell.screenId}"`));
   assert(markup.includes('data-product-behavior-implemented="false"'));
+  assert(markup.includes('data-m03-product-ui-finalized="true"'));
+  assert(markup.includes('AURA Readiness Graph'));
+  assert(markup.includes('Synthetic readiness dependency spine'));
   assert(markup.includes('API calls'));
-  assert(markup.includes('graph creation'));
   assert(markup.includes('graph mutation'));
-  assert(markup.includes('readiness-score creation or calculation'));
-  assert(markup.includes('blocking-issue creation or resolution'));
-  assert(markup.includes('source-link creation or validation'));
-  assert(markup.includes('confidence-score calculation'));
-  assert(markup.includes('readiness locking'));
+  assert(markup.includes('score calculation=false'));
+  assert(markup.includes('readiness lock=false'));
+  assert(markup.includes('blocker resolution=false'));
+  assert(markup.includes('source validation=false'));
   assert(markup.includes('audit persistence'));
-  assert(markup.includes('event emission'));
   assert(markup.includes('workflow routing'));
   assert(markup.includes('disabled=""'));
   assert(markup.includes('Required Layout Zones'));
   assert(markup.includes('View Model Fields'));
   assert(markup.includes('safetyBoundary'));
-  assert(markup.includes('State Behavior Source Map'));
-  assert(markup.includes('source-link-missing: Show missing source-link field paths'));
-  assert(markup.includes('readiness-lock-disabled: Show readiness lock is unavailable'));
-  assert(markup.includes('Do not create, update, score'));
-  assert(markup.includes('Do not compute readiness scores'));
+  assert(markup.includes('Graph state coverage'));
+  assert(markup.includes('readiness lock disabled label'));
+  assert(markup.includes('calculate readiness disabled'));
 
   if (shell.screenId === 'M03-S01') {
     assert(markup.includes('Visit Readiness Graph canvas'));
-    assert(markup.includes('Read-only graph or timeline canvas'));
+    assert(markup.includes('dependency graph labels without graph mutation'));
   }
 
   if (shell.screenId === 'M03-S02') {
     assert(markup.includes('Score dissection drawer'));
-    assert(markup.includes('inspect score basis'));
+    assert(markup.includes('score breakdown labels without calculation'));
   }
 
   if (shell.screenId === 'M03-S03') {
     assert(markup.includes('Patient-state timeline'));
-    assert(markup.includes('Read-only graph or timeline canvas'));
+    assert(markup.includes('timeline labels without patient history'));
   }
 
   if (shell.screenId === 'M03-S04') {
     assert(markup.includes('Stop/warning logic panel'));
-    assert(markup.includes('open disabled readiness lock'));
+    assert(markup.includes('stop/warning labels without stop-rule execution'));
   }
 
   if (shell.screenId === 'M03-S05') {
     assert(markup.includes('Cross-module dependency view'));
-    assert(markup.includes('Dependency board'));
+    assert(markup.includes('cross-module blocker visibility without workflow routing'));
   }
 }
 

@@ -1,13 +1,11 @@
 import React from 'react';
 
-import { StaticModuleShellView } from './static-module-shell-view.js';
+import { M24GovernDepthClient } from './remaining-module-m07-depth-client.js';
 import { governRuntimeRoutes } from '../src/govern-shells.mjs';
 
-export function M24ShellView({ shell, stateKey = 'ready' }) {
-  return React.createElement(StaticModuleShellView, {
-    moduleLabel: 'Govern',
+export function M24ShellView({ shell }) {
+  return React.createElement(M24GovernDepthClient, {
     runtimeRoutes: governRuntimeRoutes,
-    shell,
-    stateKey
+    shell
   });
 }

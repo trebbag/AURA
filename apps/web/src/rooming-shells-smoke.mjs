@@ -1,6 +1,24 @@
 import assert from 'node:assert/strict';
 
 import {
+  buildM07M16M17SyntheticHandoffBridgeReport,
+  m07M16M17SyntheticHandoffBridge,
+  m07SyntheticPreVisitHandoffPreview,
+  validateM07M16M17SyntheticHandoffBridge
+} from './m07-synthetic-previsit-slice.mjs';
+import {
+  buildM07M16M17SyntheticClinicWorkflowReport,
+  getM07M16M17SyntheticClinicWorkflowPhaseRoutes,
+  getM07M16M17SyntheticClinicWorkflowRoute,
+  validateM07M16M17SyntheticClinicWorkflow
+} from './m07-m16-m17-synthetic-clinic-workflow.mjs';
+import {
+  buildM16SyntheticRoomingWorkbenchReport,
+  getM16SyntheticRoomingScreen,
+  m16SyntheticRoomingWorkbench,
+  validateM16SyntheticRoomingWorkbench
+} from './m16-m17-synthetic-workflows.mjs';
+import {
   getRoomingRouteShell,
   getRoomingRouteShellBySlug,
   getRoomingScreenShell,
@@ -65,6 +83,8 @@ assert.equal(roomingShellSafety.performsClinicalDecisioning, false);
 
 assert.equal(roomingScreenShells.length, 5);
 assert.deepEqual(roomingScreenShells.map((shell) => shell.route), expectedRoutes);
+assert.equal(m16SyntheticRoomingWorkbench.screens.length, 5);
+assert.deepEqual(m16SyntheticRoomingWorkbench.screens.map((screen) => screen.route), expectedRoutes);
 assert.equal(roomingRuntimeRoutes.length, 5);
 assert.deepEqual(roomingRuntimeRoutes.map((runtimeRoute) => runtimeRoute.route), expectedRoutes);
 assert.equal(roomingShellCatalog.module?.moduleId, 'M16');
@@ -125,8 +145,12 @@ assert(finalHandoff?.detailBlueprint, 'M16-S05 should expose static shell detail
 assert(finalHandoff.detailBlueprint.requiredLayoutZones.some((zone) => zone.includes('Audit trail and CopilotSidecar')));
 assert(finalHandoff.detailBlueprint.dataRequirements.some((requirement) => requirement.includes('staff-verified')));
 assert(finalHandoff.detailBlueprint.primaryActions.includes('refresh data'));
+assert.equal(m07M16M17SyntheticHandoffBridge.sourceScreens.some((screen) => screen.screenId === 'M16-S05' && screen.route === '/app/m16/final-handoff-screen'), true);
+assert.equal(m07SyntheticPreVisitHandoffPreview.statusLabel, 'draft_only_not_persisted');
 
 assert.equal(getRoomingScreenShell('M16-S01')?.route, '/app/m16/ma-rooming-cockpit');
+assert.equal(getM16SyntheticRoomingScreen('M16-S01')?.route, '/app/m16/ma-rooming-cockpit');
+assert.equal(getM16SyntheticRoomingScreen('UNKNOWN'), undefined);
 assert.equal(getRoomingRouteShell('/app/m16/final-handoff-screen')?.screenId, 'M16-S05');
 assert.equal(getRoomingRouteShellBySlug('final-handoff-screen')?.screenId, 'M16-S05');
 assert.equal(getRoomingScreenShell('UNKNOWN'), undefined);
@@ -153,5 +177,58 @@ assert.deepEqual(validation.shellsMissingStates, []);
 assert.deepEqual(validation.shellsWithEnabledActions, []);
 
 assertNoForbiddenKeys(roomingShellCatalog);
+
+const roomingWorkbenchReport = buildM16SyntheticRoomingWorkbenchReport();
+assert.equal(roomingWorkbenchReport.workbenchId, 'm16-synthetic-rooming-workbench');
+assert.equal(roomingWorkbenchReport.screenCount, 5);
+assert.equal(roomingWorkbenchReport.visitRowCount, 4);
+assert.equal(roomingWorkbenchReport.roomingSectionCount, 4);
+assert.equal(roomingWorkbenchReport.disabledActionCount, 10);
+assert.deepEqual(roomingWorkbenchReport.forbiddenMatches, []);
+assert.equal(roomingWorkbenchReport.productBehaviorImplemented, false);
+assert.equal(roomingWorkbenchReport.callsApi, false);
+assert.equal(roomingWorkbenchReport.persistsAuditRecords, false);
+assert.equal(roomingWorkbenchReport.performsDatabaseAccess, false);
+assert.equal(roomingWorkbenchReport.emitsEvents, false);
+assert.equal(roomingWorkbenchReport.performsWorkflowRouting, false);
+assert.equal(roomingWorkbenchReport.performsWriteback, false);
+assert.equal(roomingWorkbenchReport.sendsPatientCommunications, false);
+assert.equal(roomingWorkbenchReport.recordsVitals, false);
+assert.equal(roomingWorkbenchReport.performsScreening, false);
+assert.equal(roomingWorkbenchReport.performsStandingOrders, false);
+assert.equal(roomingWorkbenchReport.performsTelehealthPreRooming, false);
+assert.equal(roomingWorkbenchReport.performsRoomingCompletion, false);
+assert.equal(roomingWorkbenchReport.finalizesHandoff, false);
+assert.equal(validateM16SyntheticRoomingWorkbench().ok, true);
+assert(m16SyntheticRoomingWorkbench.disabledActionLabels.includes('record vitals disabled'));
+
+const bridgeReport = buildM07M16M17SyntheticHandoffBridgeReport();
+assert.equal(bridgeReport.sourceScreenCount, 3);
+assert.equal(bridgeReport.visitSummaryCount, 4);
+assert.equal(bridgeReport.localSelectionPersists, false);
+assert.equal(bridgeReport.localSelectionRoutesWorkflow, false);
+assert.equal(bridgeReport.performsDatabaseAccess, false);
+assert.equal(bridgeReport.performsWorkflowRouting, false);
+assert.equal(bridgeReport.performsWriteback, false);
+assert.equal(bridgeReport.performsClinicalDecisioning, false);
+assert.equal(bridgeReport.performsBillingCodingOrClaimActions, false);
+assert.deepEqual(bridgeReport.forbiddenMatches, []);
+assert.equal(validateM07M16M17SyntheticHandoffBridge().ok, true);
+
+const clinicWorkflowReport = buildM07M16M17SyntheticClinicWorkflowReport();
+assert.equal(clinicWorkflowReport.routeCount, 15);
+assert.equal(clinicWorkflowReport.m16RouteCount, 5);
+assert.equal(clinicWorkflowReport.designFigmaReady, true);
+assert.equal(clinicWorkflowReport.workflowContinuityImplemented, true);
+assert.equal(clinicWorkflowReport.localSelectionRoutesWorkflow, false);
+assert.equal(clinicWorkflowReport.performsWorkflowRouting, false);
+assert.equal(clinicWorkflowReport.performsDatabaseAccess, false);
+assert.equal(clinicWorkflowReport.performsWriteback, false);
+assert.equal(clinicWorkflowReport.productBehaviorImplemented, false);
+assert.deepEqual(clinicWorkflowReport.forbiddenMatches, []);
+assert.equal(getM07M16M17SyntheticClinicWorkflowRoute('M16-S01')?.route, '/app/m16/ma-rooming-cockpit');
+assert.equal(getM07M16M17SyntheticClinicWorkflowRoute('M16-S05')?.route, '/app/m16/final-handoff-screen');
+assert.equal(getM07M16M17SyntheticClinicWorkflowPhaseRoutes('rooming_review').length, 5);
+assert.equal(validateM07M16M17SyntheticClinicWorkflow().ok, true);
 
 console.log('AURA Rooming web shell smoke checks passed');
