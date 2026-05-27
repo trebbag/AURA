@@ -28,6 +28,14 @@ import {
   m07SyntheticTaskStatePersistenceRepositoryContract,
   validateM07SyntheticTaskStatePersistenceReadiness
 } from './m07-synthetic-task-state-persistence-readiness.mjs';
+import {
+  buildM07SyntheticTaskStateCandidateRows,
+  buildM07SyntheticTaskStateDbRowProjectionReport,
+  m07SyntheticTaskStateDbRowProjectionPolicy,
+  m07SyntheticTaskStateDbRowProjectionSafety,
+  previewM07SyntheticTaskStateDbRowProjectionInput,
+  validateM07SyntheticTaskStateDbRowProjection
+} from './m07-synthetic-task-state-db-row-projection.mjs';
 
 export {
   buildM07DevSyntheticTaskStateHttpResponse,
@@ -62,6 +70,15 @@ export {
   previewM07SyntheticTaskStatePersistenceInput,
   validateM07SyntheticTaskStatePersistenceReadiness
 } from './m07-synthetic-task-state-persistence-readiness.mjs';
+
+export {
+  buildM07SyntheticTaskStateCandidateRows,
+  buildM07SyntheticTaskStateDbRowProjectionReport,
+  m07SyntheticTaskStateDbRowProjectionPolicy,
+  m07SyntheticTaskStateDbRowProjectionSafety,
+  previewM07SyntheticTaskStateDbRowProjectionInput,
+  validateM07SyntheticTaskStateDbRowProjection
+} from './m07-synthetic-task-state-db-row-projection.mjs';
 
 export const apiStubSafety = Object.freeze({
   syntheticDataOnly: true,
@@ -5913,6 +5930,7 @@ export function buildApiStubRegistryReport() {
     m07SyntheticTaskStateRuntime: buildM07SyntheticTaskStateRuntimeReport(),
     m07DevSyntheticTaskStateListener: buildM07DevSyntheticTaskStateListenerReport(),
     m07SyntheticTaskStatePersistenceReadiness: buildM07SyntheticTaskStatePersistenceReadinessReport(),
+    m07SyntheticTaskStateDbRowProjection: buildM07SyntheticTaskStateDbRowProjectionReport(),
     safety: apiStubSafety
   });
 }
@@ -6185,6 +6203,22 @@ export function validateApiStubRegistry() {
       report.m07SyntheticTaskStatePersistenceReadiness.safety.performsWorkflowRouting === false &&
       report.m07SyntheticTaskStatePersistenceReadiness.safety.productBehaviorImplemented === false &&
       validateM07SyntheticTaskStatePersistenceReadiness().ok === true &&
+      report.m07SyntheticTaskStateDbRowProjection.policy.status === 'resolved' &&
+      report.m07SyntheticTaskStateDbRowProjection.policy.specGapRange === 'SPEC_GAP-1111..SPEC_GAP-1130' &&
+      report.m07SyntheticTaskStateDbRowProjection.sourceSqlObject === 'aura.m07_visit_prep_task' &&
+      report.m07SyntheticTaskStateDbRowProjection.candidateRowCount === 5 &&
+      report.m07SyntheticTaskStateDbRowProjection.fieldMapColumnCount === 30 &&
+      report.m07SyntheticTaskStateDbRowProjection.repositoryCallableMethodCount === 0 &&
+      report.m07SyntheticTaskStateDbRowProjection.candidateRows.every((row) => row.durableWriteAuthorized === false) &&
+      report.m07SyntheticTaskStateDbRowProjection.candidateRows.every((row) => row.sqlStatementGenerated === false) &&
+      report.m07SyntheticTaskStateDbRowProjection.forbiddenMatches.length === 0 &&
+      report.m07SyntheticTaskStateDbRowProjection.safety.databasePersistenceImplemented === false &&
+      report.m07SyntheticTaskStateDbRowProjection.safety.performsDatabaseAccess === false &&
+      report.m07SyntheticTaskStateDbRowProjection.safety.performsDatabaseWrites === false &&
+      report.m07SyntheticTaskStateDbRowProjection.safety.persistsAuditRecords === false &&
+      report.m07SyntheticTaskStateDbRowProjection.safety.emitsEvents === false &&
+      report.m07SyntheticTaskStateDbRowProjection.safety.productBehaviorImplemented === false &&
+      validateM07SyntheticTaskStateDbRowProjection().ok === true &&
       apiStubSafety.productBehaviorImplemented === false &&
       apiStubSafety.implementsRuntimeEndpointHandlers === false,
     generatedSpecGaps: report.sourceHealth.generatedSpecGaps,
@@ -6269,6 +6303,8 @@ export default Object.freeze({
   m07SyntheticTaskStatePersistenceReadinessPolicy,
   m07SyntheticTaskStatePersistenceReadinessSafety,
   m07SyntheticTaskStatePersistenceRepositoryContract,
+  m07SyntheticTaskStateDbRowProjectionPolicy,
+  m07SyntheticTaskStateDbRowProjectionSafety,
   apiNonHealthReadOnlyMetadataSequencingDecision,
   apiNonHealthReadOnlyMetadataCandidateMatrix,
   apiAuthRbacRuntimePrerequisiteDecisionPack,
@@ -6323,6 +6359,8 @@ export default Object.freeze({
   buildM07DevSyntheticTaskStateHttpResponse,
   buildM07DevSyntheticTaskStateListenerReport,
   buildM07SyntheticTaskStatePersistenceReadinessReport,
+  buildM07SyntheticTaskStateCandidateRows,
+  buildM07SyntheticTaskStateDbRowProjectionReport,
   buildM07SyntheticTaskStateRuntimeReport,
   buildApiHealthMetadataEnvelope,
   buildApiDashboardMetadataEnvelope,
@@ -6359,6 +6397,7 @@ export default Object.freeze({
   validateApiRuntimeNextDecisionPackets,
   validateM07DevSyntheticTaskStateListener,
   validateM07SyntheticTaskStatePersistenceReadiness,
+  validateM07SyntheticTaskStateDbRowProjection,
   validateM07SyntheticTaskStateRuntime,
   validateApiDevHealthMetadataListener,
   validateApiListenerRouterDecisionPack,

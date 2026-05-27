@@ -2741,3 +2741,30 @@ Validation requirements:
 Backend endpoint/server action used:
 - None for the product UI.
 - Review-only import surface: `@aura/api` exports `buildM07SyntheticTaskStatePersistenceReadinessReport()` and `validateM07SyntheticTaskStatePersistenceReadiness()`.
+
+## M07 Synthetic Task-State Database Row Projection Preview
+
+This section is a developer/reviewer boundary note only. It does not change the browser product UI and does not create database persistence.
+
+Displayed fields in review evidence:
+- `sourceSqlObject`: `aura.m07_visit_prep_task`
+- `candidateRowCount`: `5`
+- `taskKey`: `synthetic-task-a`
+- `projectionStatus`: `blocked_required_policy_missing`
+- `databaseAction`: `none`
+- `durableWriteAuthorized`: `false`
+- `sqlStatementGenerated`: `false`
+- `requiredBlockedColumns`: `tenant_id`, `patient_id`, `appointment_id`, `visit_id`, `owner_user_id`
+- `candidateColumnLabels`: `module_code`, `object_type`, `status`, `state`, `priority`, `source_system`, `human_review_status`, `ai_generated`, `writeback_status`, `sensitivity_classification`, `payload_json`, `metadata_json`, `row_version`
+
+Editable fields:
+- None. Candidate rows are projection previews only and cannot be saved, submitted, inserted, updated, or queried.
+
+Validation requirements:
+- Candidate row previews must not include patient IDs, appointment IDs, visit IDs, owner user IDs, external IDs, clinical text, billing text, payload snippets, secrets, tokens, or live integration data.
+- Unknown task keys must return `unknown_task_key` without raw-value echo.
+- Every projected row must keep `durableWriteAuthorized: false`, `databaseAction: none`, and `sqlStatementGenerated: false`.
+
+Backend endpoint/server action used:
+- None for the product UI.
+- Review-only import surface: `@aura/api` exports `buildM07SyntheticTaskStateCandidateRows()`, `buildM07SyntheticTaskStateDbRowProjectionReport()`, and `validateM07SyntheticTaskStateDbRowProjection()`.
