@@ -119,6 +119,7 @@ export interface ApiStubRegistryReport {
   m07SyntheticTaskStateRuntime: Readonly<Record<string, unknown>>;
   m07DevSyntheticTaskStateListener: Readonly<Record<string, unknown>>;
   m07SyntheticTaskStatePersistenceReadiness: Readonly<Record<string, unknown>>;
+  m07SyntheticTaskStateDbRowProjection: Readonly<Record<string, unknown>>;
   safety: typeof apiStubSafety;
 }
 
@@ -288,6 +289,8 @@ export declare const m07SyntheticTaskStatePersistenceFieldMap: readonly Readonly
 export declare const m07SyntheticTaskStatePersistenceRepositoryContract: Readonly<Record<string, unknown>>;
 export declare const m07SyntheticTaskStatePersistenceBlockerRegister: readonly Readonly<Record<string, unknown>>[];
 export declare const m07SyntheticTaskStatePersistenceDecisionRecommendation: Readonly<Record<string, unknown>>;
+export declare const m07SyntheticTaskStateDbRowProjectionSafety: Readonly<Record<string, boolean>>;
+export declare const m07SyntheticTaskStateDbRowProjectionPolicy: Readonly<Record<string, unknown>>;
 export declare const apiOperationStubs: readonly ApiOperationStub[];
 export declare const apiOperationStubsById: Partial<Record<OperationId, ApiOperationStub>>;
 export declare const apiOperationStubsByModule: Partial<Record<ModuleId, readonly ApiOperationStub[]>>;
@@ -392,6 +395,12 @@ export declare function previewM07SyntheticTaskStatePersistenceInput(
 ): Readonly<Record<string, unknown>>;
 export declare function buildM07SyntheticTaskStatePersistenceReadinessReport(): Readonly<Record<string, unknown>>;
 export declare function validateM07SyntheticTaskStatePersistenceReadiness(): Readonly<Record<string, unknown>>;
+export declare function previewM07SyntheticTaskStateDbRowProjectionInput(
+  input?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
+export declare function buildM07SyntheticTaskStateCandidateRows(): readonly Readonly<Record<string, unknown>>[];
+export declare function buildM07SyntheticTaskStateDbRowProjectionReport(): Readonly<Record<string, unknown>>;
+export declare function validateM07SyntheticTaskStateDbRowProjection(): Readonly<Record<string, unknown>>;
 export declare function buildApiStubRegistryReport(): ApiStubRegistryReport;
 export declare function validateApiStubRegistry(): Readonly<{
   ok: boolean;
@@ -471,6 +480,8 @@ declare const defaultExport: Readonly<{
   m07SyntheticTaskStatePersistenceReadinessPolicy: typeof m07SyntheticTaskStatePersistenceReadinessPolicy;
   m07SyntheticTaskStatePersistenceReadinessSafety: typeof m07SyntheticTaskStatePersistenceReadinessSafety;
   m07SyntheticTaskStatePersistenceRepositoryContract: typeof m07SyntheticTaskStatePersistenceRepositoryContract;
+  m07SyntheticTaskStateDbRowProjectionPolicy: typeof m07SyntheticTaskStateDbRowProjectionPolicy;
+  m07SyntheticTaskStateDbRowProjectionSafety: typeof m07SyntheticTaskStateDbRowProjectionSafety;
   apiNonHealthReadOnlyMetadataSequencingDecision: typeof apiNonHealthReadOnlyMetadataSequencingDecision;
   apiNonHealthReadOnlyMetadataCandidateMatrix: typeof apiNonHealthReadOnlyMetadataCandidateMatrix;
   apiAuthRbacRuntimePrerequisiteDecisionPack: typeof apiAuthRbacRuntimePrerequisiteDecisionPack;
@@ -525,6 +536,8 @@ declare const defaultExport: Readonly<{
   buildM07DevSyntheticTaskStateHttpResponse: typeof buildM07DevSyntheticTaskStateHttpResponse;
   buildM07DevSyntheticTaskStateListenerReport: typeof buildM07DevSyntheticTaskStateListenerReport;
   buildM07SyntheticTaskStatePersistenceReadinessReport: typeof buildM07SyntheticTaskStatePersistenceReadinessReport;
+  buildM07SyntheticTaskStateCandidateRows: typeof buildM07SyntheticTaskStateCandidateRows;
+  buildM07SyntheticTaskStateDbRowProjectionReport: typeof buildM07SyntheticTaskStateDbRowProjectionReport;
   buildApiHealthMetadataEnvelope: typeof buildApiHealthMetadataEnvelope;
   buildApiDashboardMetadataEnvelope: typeof buildApiDashboardMetadataEnvelope;
   buildApiHandlerDecisionPackReport: typeof buildApiHandlerDecisionPackReport;
@@ -560,6 +573,7 @@ declare const defaultExport: Readonly<{
   validateApiRuntimeNextDecisionPackets: typeof validateApiRuntimeNextDecisionPackets;
   validateM07DevSyntheticTaskStateListener: typeof validateM07DevSyntheticTaskStateListener;
   validateM07SyntheticTaskStatePersistenceReadiness: typeof validateM07SyntheticTaskStatePersistenceReadiness;
+  validateM07SyntheticTaskStateDbRowProjection: typeof validateM07SyntheticTaskStateDbRowProjection;
   validateApiDevHealthMetadataListener: typeof validateApiDevHealthMetadataListener;
   validateApiListenerRouterDecisionPack: typeof validateApiListenerRouterDecisionPack;
   validateApiReadOnlyHealthRuntime: typeof validateApiReadOnlyHealthRuntime;

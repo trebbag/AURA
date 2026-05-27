@@ -4016,6 +4016,62 @@ Focused API syntax and smoke checks passed after adding the dev listener, includ
 
 Stop for human review after full gates and a stacked draft PR. A later explicit SPEC_GAP is required before database-backed synthetic task persistence, auth/RBAC enforcement, audit/access-log persistence, production listener exposure, EHR/PM writeback, patient messaging, clinical behavior, billing/coding/claim behavior, infection-control behavior, AI behavior, or production use.
 
+# Spree 1111-1130: M07 Database Row Projection Preview
+
+## Status
+
+Implemented locally on 2026-05-27 as the next stacked runtime-readiness tranche after the M07 database persistence readiness package. This tranche adds a non-persistent candidate row projection for the five process-local synthetic M07 task states against the source SQL object `aura.m07_visit_prep_task`.
+
+This is not database persistence. It does not generate SQL, configure a database client, add a repository adapter, add a migration, perform durable database reads or writes, expose routes, change the dev listener, add browser network calls, enforce auth/RBAC, persist audit/access logs, emit events, route workflows, write back to EHR/PM, send patient messages, or activate clinical, billing, infection-control, AI, or production behavior.
+
+## Source Artifacts
+
+- `AGENTS.md`
+- `docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1.sql#aura.m07_visit_prep_task`
+- `apps/api/src/m07-synthetic-task-state-runtime.mjs`
+- `apps/api/src/m07-synthetic-task-state-persistence-readiness.mjs`
+- `docs/spec-gaps/SPEC_GAP-1111-m07-db-row-projection-source-lock.md` through `docs/spec-gaps/SPEC_GAP-1130-m07-db-row-projection-human-checkpoint.md`
+- `docs/review-packages/m07-db-row-projection-spree-1111-1130.md`
+
+## Implementation Evidence
+
+- Added `apps/api/src/m07-synthetic-task-state-db-row-projection.mjs`.
+- Exported `m07SyntheticTaskStateDbRowProjectionPolicy`, `m07SyntheticTaskStateDbRowProjectionSafety`, `buildM07SyntheticTaskStateCandidateRows()`, `previewM07SyntheticTaskStateDbRowProjectionInput()`, `buildM07SyntheticTaskStateDbRowProjectionReport()`, and `validateM07SyntheticTaskStateDbRowProjection()` through `@aura/api`.
+- Registered the row projection report in the API registry validation gate.
+- Added API smoke assertions proving five candidate row previews, required blocked identity columns, no SQL generation, no durable write authorization, safe unknown task redaction, and disabled database/runtime side-effect flags.
+- Added the Spree 1111-1130 SPEC_GAP set and a review package.
+- Updated design handoff data contracts to clarify that row projection is reviewer evidence only and not product UI behavior.
+
+## Safety Boundary
+
+The row projection emits only synthetic task keys, table labels, column labels, blocked-column labels, blocker codes, state labels, and disabled behavior flags. It does not emit PHI, patient-like identifiers, MRNs, DOBs, addresses, phone/email, payer IDs, chart IDs, claim IDs, diagnosis text, medication text, billing text, clinical free text, AI output, secrets, tokens, payload snippets, external IDs, or live integration data.
+
+Unknown task projection inputs return `unknown_task_key` without raw-value echo.
+
+## Tests And Verification
+
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Focused API syntax and smoke checks passed after adding the database row projection preview. Full workspace checks passed with 83 web smoke checks and 183 statically generated Next pages. Generated controls remained fresh with `generatedSpecGaps: 0`; generated counts remained 36 modules, 180 screens, 180 routes, 1,278 OpenAPI operations, 262 database tables, 1,271 database indexes, 261 database triggers, 211 events, 1,800 RBAC permission grants, 338 test references, and 180 backlog items.
+
+`pnpm ci:security` passed the repository's current high/critical gate and continued to report one known moderate advisory as follow-up-only.
+
+## Next Stop Condition
+
+Stop for human review after full gates and a stacked draft PR. A later explicit SPEC_GAP is required before database-backed synthetic task persistence, auth/RBAC enforcement, audit/access-log persistence, production listener exposure, EHR/PM writeback, patient messaging, clinical behavior, billing/coding/claim behavior, infection-control behavior, AI behavior, or production use.
+
 # Spree 1071-1110: M07 Database Persistence Readiness
 
 ## Status

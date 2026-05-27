@@ -48,6 +48,8 @@ import {
   m07SyntheticTaskStatePersistenceReadinessPolicy,
   m07SyntheticTaskStatePersistenceReadinessSafety,
   m07SyntheticTaskStatePersistenceRepositoryContract,
+  m07SyntheticTaskStateDbRowProjectionPolicy,
+  m07SyntheticTaskStateDbRowProjectionSafety,
   apiAuditAccessLogPrerequisiteDecisionPack,
   apiAuditAccessLogPrerequisiteMatrix,
   apiAuthRbacRuntimePrerequisiteDecisionPack,
@@ -109,6 +111,8 @@ import {
   buildApiRuntimeNextDecisionPacketsReport,
   buildM07DevSyntheticTaskStateHttpResponse,
   buildM07DevSyntheticTaskStateListenerReport,
+  buildM07SyntheticTaskStateCandidateRows,
+  buildM07SyntheticTaskStateDbRowProjectionReport,
   buildM07SyntheticTaskStatePersistenceReadinessReport,
   buildM07SyntheticTaskStateEnvelope,
   buildM07SyntheticTaskStateRuntimeReport,
@@ -135,6 +139,7 @@ import {
   handleApiHealthMetadataRequest,
   handleApiDashboardMetadataRequest,
   handleM07SyntheticTaskStateRequest,
+  previewM07SyntheticTaskStateDbRowProjectionInput,
   previewM07SyntheticTaskStatePersistenceInput,
   previewApiGovernanceForOperation,
   previewApiDisabledValidationShell,
@@ -150,6 +155,7 @@ import {
   validateApiDevHealthListenerHardening,
   validateApiRuntimeNextDecisionPackets,
   validateM07DevSyntheticTaskStateListener,
+  validateM07SyntheticTaskStateDbRowProjection,
   validateM07SyntheticTaskStatePersistenceReadiness,
   validateM07SyntheticTaskStateRuntime,
   validateApiDevHealthMetadataListener,
@@ -2645,6 +2651,61 @@ const m07PersistenceKnownPreview = previewM07SyntheticTaskStatePersistenceInput(
 assert.equal(m07PersistenceKnownPreview.ok, true);
 assert.equal(m07PersistenceKnownPreview.sourceColumn, 'tenant_id');
 assert.equal(m07PersistenceKnownPreview.databasePersistenceImplemented, false);
+
+assert.equal(m07SyntheticTaskStateDbRowProjectionPolicy.status, 'resolved');
+assert.equal(m07SyntheticTaskStateDbRowProjectionPolicy.specGapRange, 'SPEC_GAP-1111..SPEC_GAP-1130');
+assert.equal(m07SyntheticTaskStateDbRowProjectionPolicy.sourceSqlObject, 'aura.m07_visit_prep_task');
+assert.equal(m07SyntheticTaskStateDbRowProjectionSafety.syntheticDataOnly, true);
+assert.equal(m07SyntheticTaskStateDbRowProjectionSafety.rowProjectionPreviewImplemented, true);
+assert.equal(m07SyntheticTaskStateDbRowProjectionSafety.projectionMetadataOnly, true);
+assert.equal(m07SyntheticTaskStateDbRowProjectionSafety.databasePersistenceImplemented, false);
+assert.equal(m07SyntheticTaskStateDbRowProjectionSafety.databaseClientConfigured, false);
+assert.equal(m07SyntheticTaskStateDbRowProjectionSafety.repositoryAdapterConfigured, false);
+assert.equal(m07SyntheticTaskStateDbRowProjectionSafety.sqlMigrationAdded, false);
+assert.equal(m07SyntheticTaskStateDbRowProjectionSafety.performsDatabaseAccess, false);
+assert.equal(m07SyntheticTaskStateDbRowProjectionSafety.performsDatabaseWrites, false);
+assert.equal(m07SyntheticTaskStateDbRowProjectionSafety.performsDatabaseReads, false);
+assert.equal(m07SyntheticTaskStateDbRowProjectionSafety.enforcesRbac, false);
+assert.equal(m07SyntheticTaskStateDbRowProjectionSafety.persistsAuditRecords, false);
+assert.equal(m07SyntheticTaskStateDbRowProjectionSafety.emitsEvents, false);
+assert.equal(m07SyntheticTaskStateDbRowProjectionSafety.performsWorkflowRouting, false);
+assert.equal(m07SyntheticTaskStateDbRowProjectionSafety.performsWriteback, false);
+assert.equal(m07SyntheticTaskStateDbRowProjectionSafety.sendsPatientCommunications, false);
+assert.equal(m07SyntheticTaskStateDbRowProjectionSafety.performsClinicalDecisioning, false);
+assert.equal(m07SyntheticTaskStateDbRowProjectionSafety.performsBillingCodingOrClaimActions, false);
+assert.equal(m07SyntheticTaskStateDbRowProjectionSafety.performsInfectionControlDecisioning, false);
+assert.equal(m07SyntheticTaskStateDbRowProjectionSafety.performsAiBehavior, false);
+assert.equal(m07SyntheticTaskStateDbRowProjectionSafety.productBehaviorImplemented, false);
+
+const m07CandidateRows = buildM07SyntheticTaskStateCandidateRows();
+assert.equal(m07CandidateRows.length, 5);
+assert(m07CandidateRows.every((row) => row.sourceSqlObject === 'aura.m07_visit_prep_task'));
+assert(m07CandidateRows.every((row) => row.durableWriteAuthorized === false));
+assert(m07CandidateRows.every((row) => row.sqlStatementGenerated === false));
+assert(m07CandidateRows.every((row) => row.databaseAction === 'none'));
+assert(m07CandidateRows.every((row) => row.requiredBlockedColumns.includes('tenant_id')));
+assert(m07CandidateRows.every((row) => row.requiredBlockedColumns.includes('patient_id')));
+assert(m07CandidateRows.every((row) => row.candidateColumnLabels.ai_generated === false));
+assert(m07CandidateRows.every((row) => row.candidateColumnLabels.writeback_status === 'not_authorized'));
+
+const m07DbRowProjectionReport = buildM07SyntheticTaskStateDbRowProjectionReport();
+assert.equal(validateM07SyntheticTaskStateDbRowProjection().ok, true);
+assert.equal(report.m07SyntheticTaskStateDbRowProjection.policy.status, 'resolved');
+assert.equal(m07DbRowProjectionReport.sourceSqlObject, 'aura.m07_visit_prep_task');
+assert.equal(m07DbRowProjectionReport.candidateRowCount, 5);
+assert.equal(m07DbRowProjectionReport.fieldMapColumnCount, 30);
+assert.equal(m07DbRowProjectionReport.repositoryCallableMethodCount, 0);
+assert.deepEqual(m07DbRowProjectionReport.forbiddenMatches, []);
+
+const m07DbProjectionUnknownPreview = previewM07SyntheticTaskStateDbRowProjectionInput({
+  taskKey: 'Synthetic Patient Jane MRN 123'
+});
+const m07DbProjectionUnknownJson = JSON.stringify(m07DbProjectionUnknownPreview);
+assert.equal(m07DbProjectionUnknownPreview.ok, false);
+assert.equal(m07DbProjectionUnknownPreview.taskKey, 'unknown_task_key');
+assert.equal(m07DbProjectionUnknownPreview.rawInputEchoed, false);
+assert(!m07DbProjectionUnknownJson.includes('Synthetic Patient Jane'));
+assert(!m07DbProjectionUnknownJson.includes('MRN 123'));
 
 const healthStub = getApiOperationStub('getApiV61M07Health');
 assert.equal(healthStub?.operationId, 'getApiV61M07Health');
