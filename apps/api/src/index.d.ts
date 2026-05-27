@@ -116,6 +116,7 @@ export interface ApiStubRegistryReport {
   productionMetadataListenerSecurityBoundary: Readonly<Record<string, unknown>>;
   productionMetadataListenerActivationReadiness: Readonly<Record<string, unknown>>;
   runtimeNextDecisionPackets: Readonly<Record<string, unknown>>;
+  m07SyntheticTaskStateRuntime: Readonly<Record<string, unknown>>;
   safety: typeof apiStubSafety;
 }
 
@@ -270,6 +271,12 @@ export declare const apiAuthRbacRuntimePrerequisiteDecisionPack: Readonly<Record
 export declare const apiAuthRbacRuntimePrerequisiteMatrix: readonly Readonly<Record<string, unknown>>[];
 export declare const apiAuditAccessLogPrerequisiteDecisionPack: Readonly<Record<string, unknown>>;
 export declare const apiAuditAccessLogPrerequisiteMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare const m07SyntheticTaskStateRuntimeSafety: Readonly<Record<string, boolean>>;
+export declare const m07SyntheticTaskStateRuntimePolicy: Readonly<Record<string, unknown>>;
+export declare const m07SyntheticTaskStateStore: Readonly<Record<string, unknown>>;
+export declare const m07SyntheticTaskStateHandlers: Readonly<
+  Record<string, (request?: Readonly<Record<string, unknown>>) => Readonly<Record<string, unknown>>>
+>;
 export declare const apiOperationStubs: readonly ApiOperationStub[];
 export declare const apiOperationStubsById: Partial<Record<OperationId, ApiOperationStub>>;
 export declare const apiOperationStubsByModule: Partial<Record<ModuleId, readonly ApiOperationStub[]>>;
@@ -352,6 +359,15 @@ export declare function buildApiRuntimeNextDecisionPacketsReport(): Readonly<Rec
 export declare function validateApiRuntimeNextDecisionPackets(
   input?: Readonly<Record<string, unknown>>
 ): Readonly<Record<string, unknown>>;
+export declare function buildM07SyntheticTaskStateEnvelope(
+  request?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
+export declare function handleM07SyntheticTaskStateRequest(
+  request?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
+export declare function resetM07SyntheticTaskStateStore(): Readonly<Record<string, unknown>>;
+export declare function buildM07SyntheticTaskStateRuntimeReport(): Readonly<Record<string, unknown>>;
+export declare function validateM07SyntheticTaskStateRuntime(): Readonly<Record<string, unknown>>;
 export declare function buildApiStubRegistryReport(): ApiStubRegistryReport;
 export declare function validateApiStubRegistry(): Readonly<{
   ok: boolean;

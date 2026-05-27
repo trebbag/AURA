@@ -3,6 +3,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
 
 import {
+  m07SyntheticTaskStateRuntimePolicy as m07ApiSyntheticTaskStateRuntimePolicy,
+  m07SyntheticTaskStateRuntimeSafety as m07ApiSyntheticTaskStateRuntimeSafety
+} from '../../api/src/m07-synthetic-task-state-runtime.mjs';
+import {
   getM07SyntheticPreVisitTasksForVisit,
   m07SyntheticPreVisitHandoffPreview,
   m07SyntheticPreVisitScenario,
@@ -291,6 +295,21 @@ function WorkQueue({ selectedVisit, selectedTaskKey, onSelectTask, statusFilter,
         'aside',
         { className: 'product-task-detail', 'aria-label': 'Selected task detail' },
         React.createElement('span', null, 'Browser-local synthetic task state'),
+        React.createElement(
+          'div',
+          {
+            className: 'product-runtime-foundation-indicator',
+            'data-m07-process-local-runtime-foundation': m07ApiSyntheticTaskStateRuntimePolicy.status,
+            'data-m07-runtime-starts-server': String(m07ApiSyntheticTaskStateRuntimeSafety.startsServer),
+            'data-m07-runtime-network-calls': String(m07ApiSyntheticTaskStateRuntimeSafety.performsHttpRequests)
+          },
+          React.createElement('strong', null, 'Import-only process-local runtime foundation available'),
+          React.createElement(
+            'p',
+            null,
+            `${m07ApiSyntheticTaskStateRuntimePolicy.storeBoundary} / ${m07ApiSyntheticTaskStateRuntimePolicy.recognizedTaskKeyCount} synthetic task keys / no browser network request`
+          )
+        ),
         React.createElement('span', null, selectedVisit.fixturePatientLabel),
         React.createElement('h3', null, selectedTask.taskLabel),
         React.createElement('p', null, `${selectedTask.ownerLabel} owns this task before ${selectedTask.dueWindowLabel}.`),

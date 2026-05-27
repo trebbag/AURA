@@ -3,6 +3,11 @@ import assert from 'node:assert/strict';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
+import {
+  m07SyntheticTaskStateRuntimePolicy as m07ApiSyntheticTaskStateRuntimePolicy,
+  m07SyntheticTaskStateRuntimeSafety as m07ApiSyntheticTaskStateRuntimeSafety,
+  validateM07SyntheticTaskStateRuntime as validateApiM07SyntheticTaskStateRuntime
+} from '../../api/src/m07-synthetic-task-state-runtime.mjs';
 import { M07ShellView } from '../app/m07-shell-view.js';
 import {
   buildM07SyntheticPreVisitReport,
@@ -39,6 +44,9 @@ const requiredProductMarkers = [
   'Draft NP handoff preview',
   'Actions disabled in synthetic sprint',
   'Browser-local synthetic task state',
+  'Import-only process-local runtime foundation available',
+  'process_local_in_memory_synthetic_store',
+  'no browser network request',
   'Mark reviewed locally',
   'Reset local task state'
 ];
@@ -114,6 +122,16 @@ assert.equal(taskRuntimeReport.taskCount, m07SyntheticPreVisitScenario.tasks.len
 assert.equal(taskRuntimeReport.reviewedTaskCountAfterMark, 1);
 assert.equal(taskRuntimeReport.unknownTaskKeysIgnored, true);
 assert.deepEqual(taskRuntimeReport.forbiddenMatches, []);
+assert.equal(m07ApiSyntheticTaskStateRuntimePolicy.status, 'resolved');
+assert.equal(m07ApiSyntheticTaskStateRuntimePolicy.specGapRange, 'SPEC_GAP-0991..SPEC_GAP-1030');
+assert.equal(m07ApiSyntheticTaskStateRuntimeSafety.startsServer, false);
+assert.equal(m07ApiSyntheticTaskStateRuntimeSafety.performsHttpRequests, false);
+assert.equal(m07ApiSyntheticTaskStateRuntimeSafety.performsDatabaseAccess, false);
+assert.equal(m07ApiSyntheticTaskStateRuntimeSafety.persistsAuditRecords, false);
+assert.equal(m07ApiSyntheticTaskStateRuntimeSafety.emitsEvents, false);
+assert.equal(m07ApiSyntheticTaskStateRuntimeSafety.performsWorkflowRouting, false);
+assert.equal(m07ApiSyntheticTaskStateRuntimeSafety.productBehaviorImplemented, false);
+assert.equal(validateApiM07SyntheticTaskStateRuntime().ok, true);
 
 const initialTaskState = buildInitialM07SyntheticTaskState();
 const reviewedTaskState = markM07SyntheticTaskReviewed(initialTaskState, m07SyntheticPreVisitScenario.tasks[0].taskKey);
@@ -153,6 +171,8 @@ for (const runtimeRoute of preVisitRuntimeRoutes) {
   assert(markup.includes('data-workflow-route-count="40"'));
   assert(markup.includes('data-traceability-placement="developer-drawer"'));
   assert(markup.includes('data-m07-task-state-persistence="browser_local_synthetic_only"'));
+  assert(markup.includes('data-m07-process-local-runtime-foundation="resolved"'));
+  assert(markup.includes('data-m07-runtime-network-calls="false"'));
   assert(markup.includes('data-m07-reviewed-task-count="0"'));
   assert(markup.includes('Developer traceability and implementation controls'));
 
