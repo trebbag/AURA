@@ -35,6 +35,10 @@ import {
   apiProductionMetadataListenerSecurityControlReadinessMatrix,
   apiProductionMetadataListenerSecurityBoundaryPolicy,
   apiProductionMetadataListenerSecurityBoundarySafety,
+  m07SyntheticTaskStateHandlers,
+  m07SyntheticTaskStateRuntimePolicy,
+  m07SyntheticTaskStateRuntimeSafety,
+  m07SyntheticTaskStateStore,
   apiAuditAccessLogPrerequisiteDecisionPack,
   apiAuditAccessLogPrerequisiteMatrix,
   apiAuthRbacRuntimePrerequisiteDecisionPack,
@@ -94,6 +98,8 @@ import {
   buildApiDevHealthListenerHardeningReport,
   buildApiDevHealthListenerRouteCoverageReport,
   buildApiRuntimeNextDecisionPacketsReport,
+  buildM07SyntheticTaskStateEnvelope,
+  buildM07SyntheticTaskStateRuntimeReport,
   buildApiHealthMetadataEnvelope,
   buildApiDashboardMetadataEnvelope,
   buildApiDevHealthMetadataHttpResponse,
@@ -115,6 +121,7 @@ import {
   getApiRouteDescriptorsForPath,
   handleApiHealthMetadataRequest,
   handleApiDashboardMetadataRequest,
+  handleM07SyntheticTaskStateRequest,
   previewApiGovernanceForOperation,
   previewApiDisabledValidationShell,
   previewApiRequestValidation,
@@ -128,6 +135,7 @@ import {
   validateApiProductionMetadataListenerSecurityBoundary,
   validateApiDevHealthListenerHardening,
   validateApiRuntimeNextDecisionPackets,
+  validateM07SyntheticTaskStateRuntime,
   validateApiDevHealthMetadataListener,
   validateApiListenerRouterDecisionPack,
   validateApiReadOnlyHealthRuntime,
@@ -2296,6 +2304,71 @@ assert.equal(report.runtimeNextDecisionPackets.currentHealthRuntime.productionSe
 assert.equal(report.runtimeNextDecisionPackets.currentHealthRuntime.productionActivationReadinessImplementationAuthorized, false);
 assert.equal(report.runtimeNextDecisionPackets.safety.metadataOnlyDecisionPackets, true);
 assert.equal(report.runtimeNextDecisionPackets.safety.productBehaviorImplemented, false);
+assert.equal(m07SyntheticTaskStateRuntimePolicy.status, 'resolved');
+assert.equal(m07SyntheticTaskStateRuntimePolicy.specGapRange, 'SPEC_GAP-0991..SPEC_GAP-1030');
+assert.equal(m07SyntheticTaskStateRuntimeSafety.syntheticDataOnly, true);
+assert.equal(m07SyntheticTaskStateRuntimeSafety.importOnlyRuntimeImplemented, true);
+assert.equal(m07SyntheticTaskStateRuntimeSafety.processLocalSyntheticStoreImplemented, true);
+assert.equal(m07SyntheticTaskStateRuntimeSafety.startsServer, false);
+assert.equal(m07SyntheticTaskStateRuntimeSafety.listensOnPort, false);
+assert.equal(m07SyntheticTaskStateRuntimeSafety.registersEndpointHandlers, false);
+assert.equal(m07SyntheticTaskStateRuntimeSafety.performsDatabaseAccess, false);
+assert.equal(m07SyntheticTaskStateRuntimeSafety.persistsAuditRecords, false);
+assert.equal(m07SyntheticTaskStateRuntimeSafety.emitsEvents, false);
+assert.equal(m07SyntheticTaskStateRuntimeSafety.performsWorkflowRouting, false);
+assert.equal(m07SyntheticTaskStateRuntimeSafety.performsWriteback, false);
+assert.equal(m07SyntheticTaskStateRuntimeSafety.sendsPatientCommunications, false);
+assert.equal(m07SyntheticTaskStateRuntimeSafety.performsClinicalDecisioning, false);
+assert.equal(m07SyntheticTaskStateRuntimeSafety.performsBillingCodingOrClaimActions, false);
+assert.equal(m07SyntheticTaskStateRuntimeSafety.performsInfectionControlDecisioning, false);
+assert.equal(m07SyntheticTaskStateRuntimeSafety.performsAiBehavior, false);
+assert.equal(m07SyntheticTaskStateRuntimeSafety.productBehaviorImplemented, false);
+assert.equal(m07SyntheticTaskStateStore.recognizedTaskKeyCount, 5);
+assert.equal(typeof m07SyntheticTaskStateHandlers.read_snapshot, 'function');
+assert.equal(typeof m07SyntheticTaskStateHandlers.mark_reviewed, 'function');
+assert.equal(typeof m07SyntheticTaskStateHandlers.reset_synthetic_state, 'function');
+
+const m07TaskRuntimeReport = buildM07SyntheticTaskStateRuntimeReport();
+assert.equal(validateM07SyntheticTaskStateRuntime().ok, true);
+assert.equal(report.m07SyntheticTaskStateRuntime.policy.status, 'resolved');
+assert.equal(m07TaskRuntimeReport.recognizedTaskKeyCount, 5);
+assert.equal(m07TaskRuntimeReport.initialResponse.ok, true);
+assert.equal(m07TaskRuntimeReport.reviewedOnce.ok, true);
+assert.equal(m07TaskRuntimeReport.reviewedTwice.ok, true);
+assert.equal(m07TaskRuntimeReport.unknownTask.ok, false);
+assert.equal(m07TaskRuntimeReport.unsupportedAction.ok, false);
+assert.equal(m07TaskRuntimeReport.resetResponse.ok, true);
+assert.equal(m07TaskRuntimeReport.idempotentReviewedCount, 1);
+assert.deepEqual(m07TaskRuntimeReport.forbiddenMatches, []);
+
+const m07TaskEnvelope = buildM07SyntheticTaskStateEnvelope({ action: 'read_snapshot', requestId: 'api-smoke-read' });
+assert.deepEqual(Object.keys(m07TaskEnvelope), apiResponseEnvelopeContract.fields);
+assert.equal(m07TaskEnvelope.auditRef, 'not_persisted');
+assert.equal(m07TaskEnvelope.permissions.enforcesRbac, false);
+
+const m07ReviewedTask = handleM07SyntheticTaskStateRequest({
+  action: 'mark_reviewed',
+  taskKey: 'synthetic-task-a',
+  requestId: 'api-smoke-review',
+  tenantLabel: 'Reference Site 01',
+  actorRoleLabel: 'MA Pod 1'
+});
+assert.equal(m07ReviewedTask.ok, true);
+assert.equal(m07ReviewedTask.importOnly, true);
+assert.equal(m07ReviewedTask.envelope.data.reviewedTaskCount >= 1, true);
+assert.equal(m07ReviewedTask.envelope.auditRef, 'not_persisted');
+
+const m07NoisyTask = handleM07SyntheticTaskStateRequest({
+  action: 'send_patient_message',
+  taskKey: 'Synthetic Patient Jane MRN 123',
+  requestId: 'bad raw request id with spaces'
+});
+const m07NoisyJson = JSON.stringify(m07NoisyTask);
+assert.equal(m07NoisyTask.ok, false);
+assert(!m07NoisyJson.includes('Synthetic Patient Jane'));
+assert(!m07NoisyJson.includes('MRN 123'));
+assert(!m07NoisyJson.includes('send_patient_message'));
+assert(!m07NoisyJson.includes('bad raw request id with spaces'));
 
 const healthStub = getApiOperationStub('getApiV61M07Health');
 assert.equal(healthStub?.operationId, 'getApiV61M07Health');

@@ -2530,6 +2530,32 @@ Validation requirements:
 Backend endpoint/server action used:
 - None.
 
+## M07 Task-State Runtime Foundation
+
+The M07 task-state slice now has two deliberately separate state surfaces:
+
+- Browser-visible state: local `localStorage` demo persistence for synthetic task review labels.
+- API package foundation: import-only process-local synthetic task-state handlers for review and smoke tests.
+
+Dynamic fields displayed:
+- `taskKey`: `synthetic-task-a`
+- `stateLabel`: `open` or `locally_reviewed`
+- `reviewMarkerLabel`: `process_local_review_marker`
+- `storeBoundary`: `process_local_in_memory_synthetic_store`
+- `auditRef`: `not_persisted`
+- `permissions.mode`: `visible_role_scaffolding_only`
+
+Editable fields:
+- Browser UI can mark a synthetic task as locally reviewed and reset local task state.
+- Import-only handlers can process `read_snapshot`, `mark_reviewed`, and `reset_synthetic_state` for smoke/review tooling only.
+
+Validation requirements:
+- Unknown task keys and unsupported actions return PHI-safe errors without raw-value echo.
+- No browser API call, public route, listener, database persistence, auth/RBAC enforcement, audit persistence, event emission, workflow routing, EHR/PM writeback, patient messaging, clinical action, billing action, infection-control action, AI behavior, or production behavior is allowed.
+
+Backend endpoint/server action used:
+- None. The API foundation is import-only and not exposed as an HTTP endpoint.
+
 ## M07 Synthetic Task-State Runtime Slice
 
 M07 now includes browser-local synthetic task-state persistence for review demos only.

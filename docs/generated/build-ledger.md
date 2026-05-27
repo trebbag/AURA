@@ -3891,3 +3891,62 @@ Focused web lint passed with 231 checked modules. Web smoke coverage passed with
 ## Next Stop Condition
 
 Continue only after review of the stacked synthetic UI PR and this M07 runtime-adjacent persistence branch. A later explicit SPEC_GAP is required before backend task persistence, database migration, API handler activation, auth/RBAC enforcement, audit/access-log persistence, event emission, workflow routing, EHR/PM writeback, patient messaging, clinical behavior, billing/coding/claim behavior, infection-control automation, AI behavior, or production use.
+
+# Spree 991-1030: M07 Process-Local Synthetic Task-State Runtime Foundation
+
+## Status
+
+Implemented locally on 2026-05-27 as the next stacked runtime foundation after PR #17. This tranche adds an import-only, process-local synthetic task-state runtime in `@aura/api` and a static runtime-foundation indicator in the M07 product UI. It does not expose HTTP routes, start listeners, persist to a database, enforce auth/RBAC, persist audit/access logs, emit events, route workflows, write back to EHR/PM, send patient messages, or activate clinical, billing, infection-control, AI, or production behavior.
+
+## Source Artifacts
+
+- `AGENTS.md`
+- `docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1.sql#aura.m07_visit_prep_task`
+- `docs/specs/v6_1/AURA_ClinicOS_Event_Catalog_v6_1.json#task.events`
+- `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Screen_Catalog_v6_1.json#M07`
+- `apps/web/src/m07-synthetic-previsit-slice.mjs`
+- `apps/web/src/m07-task-state-runtime.mjs`
+- `apps/api/src/m07-synthetic-task-state-runtime.mjs`
+- `docs/spec-gaps/SPEC_GAP-0991-m07-task-state-runtime-source-lock.md` through `docs/spec-gaps/SPEC_GAP-1030-m07-task-state-human-review-checkpoint.md`
+
+## Implementation Evidence
+
+- Added `apps/api/src/m07-synthetic-task-state-runtime.mjs` with `m07SyntheticTaskStateRuntimePolicy`, process-local store metadata, import-only handler map, canonical envelope builder, request handler, reset helper, report, and validator.
+- Exported the new runtime surface through `@aura/api` and included it in the API registry report and validation smoke gate.
+- Added API smoke assertions proving five recognized synthetic task keys, supported actions, idempotent `mark_reviewed`, safe unknown-key and unsupported-action errors, canonical envelope fields, `auditRef: not_persisted`, and disabled runtime side-effect flags.
+- Added an M07 web review indicator showing that the process-local runtime foundation is available while preserving browser-local task-state persistence as the visible product default and making no browser network call.
+- Added `docs/review-packages/m07-process-local-task-state-runtime-spree-991-1030.md` and updated design handoff data contracts.
+
+## Safety Boundary
+
+The runtime foundation stores only process-local synthetic task-state labels. It emits only recognized synthetic task keys, source visit keys, owner role labels, store labels, state labels, counts, and PHI-safe error codes. It does not store PHI, patient-like identifiers, MRNs, DOBs, addresses, phone/email, payer IDs, chart IDs, claim IDs, diagnosis text, medication text, billing text, clinical free text, AI output, secrets, tokens, payload snippets, or external IDs. Unknown task keys and unsupported actions do not echo raw inputs.
+
+No public route, API listener, database persistence, auth/RBAC enforcement, audit persistence, event emission, workflow routing, EHR/PM writeback, patient messaging, clinical decisioning, billing/coding/claim action, medical-necessity decision, infection-control automation, AI execution, infrastructure provisioning, or production behavior is implemented.
+
+## Tests And Verification
+
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/web test`
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api build`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Focused API smoke coverage passed and the M07 web smoke assertions passed after adding the static runtime-foundation indicator. Full workspace checks passed with 83 web smoke checks and 183 statically generated Next pages. Generated controls remained fresh with `generatedSpecGaps: 0`; generated counts remained 36 modules, 180 screens, 180 routes, 1,278 OpenAPI operations, 262 database tables, 1,271 database indexes, 261 database triggers, 211 events, 1,800 RBAC permission grants, 338 test references, and 180 backlog items.
+
+`pnpm ci:security` passed under the current high/critical gate and continued to report one known moderate advisory as follow-up-only.
+
+## Next Stop Condition
+
+Stop for human review after the stacked draft PR is opened. A later explicit SPEC_GAP is required before database-backed synthetic task persistence, public or dev-only API route exposure, auth/RBAC enforcement, audit/access-log persistence, event emission, workflow routing, EHR/PM writeback, patient messaging, clinical behavior, billing/coding/claim behavior, infection-control behavior, AI behavior, or production use.

@@ -1,6 +1,26 @@
 import { createServer as createNodeHttpServer } from 'node:http';
 
 import { contracts, modules as contractModules, operations } from '../../../packages/contracts/src/index.mjs';
+import {
+  buildM07SyntheticTaskStateRuntimeReport,
+  m07SyntheticTaskStateHandlers,
+  m07SyntheticTaskStateRuntimePolicy,
+  m07SyntheticTaskStateRuntimeSafety,
+  m07SyntheticTaskStateStore,
+  validateM07SyntheticTaskStateRuntime
+} from './m07-synthetic-task-state-runtime.mjs';
+
+export {
+  buildM07SyntheticTaskStateEnvelope,
+  buildM07SyntheticTaskStateRuntimeReport,
+  handleM07SyntheticTaskStateRequest,
+  m07SyntheticTaskStateHandlers,
+  m07SyntheticTaskStateRuntimePolicy,
+  m07SyntheticTaskStateRuntimeSafety,
+  m07SyntheticTaskStateStore,
+  resetM07SyntheticTaskStateStore,
+  validateM07SyntheticTaskStateRuntime
+} from './m07-synthetic-task-state-runtime.mjs';
 
 export const apiStubSafety = Object.freeze({
   syntheticDataOnly: true,
@@ -5849,6 +5869,7 @@ export function buildApiStubRegistryReport() {
     productionMetadataListenerSecurityBoundary: buildApiProductionMetadataListenerSecurityBoundaryReport(),
     productionMetadataListenerActivationReadiness: buildApiProductionMetadataListenerActivationReadinessReport(),
     runtimeNextDecisionPackets: buildApiRuntimeNextDecisionPacketsReport(),
+    m07SyntheticTaskStateRuntime: buildM07SyntheticTaskStateRuntimeReport(),
     safety: apiStubSafety
   });
 }
@@ -6057,6 +6078,26 @@ export function validateApiStubRegistry() {
       report.runtimeNextDecisionPackets.auditAccessLogPrerequisites.auditPersistenceAuthorized === false &&
       report.runtimeNextDecisionPackets.safety.metadataOnlyDecisionPackets === true &&
       report.runtimeNextDecisionPackets.safety.productBehaviorImplemented === false &&
+      report.m07SyntheticTaskStateRuntime.policy.status === 'resolved' &&
+      report.m07SyntheticTaskStateRuntime.policy.specGapRange === 'SPEC_GAP-0991..SPEC_GAP-1030' &&
+      report.m07SyntheticTaskStateRuntime.recognizedTaskKeyCount === 5 &&
+      report.m07SyntheticTaskStateRuntime.initialResponse.ok === true &&
+      report.m07SyntheticTaskStateRuntime.reviewedOnce.ok === true &&
+      report.m07SyntheticTaskStateRuntime.reviewedTwice.ok === true &&
+      report.m07SyntheticTaskStateRuntime.unknownTask.ok === false &&
+      report.m07SyntheticTaskStateRuntime.unsupportedAction.ok === false &&
+      report.m07SyntheticTaskStateRuntime.resetResponse.ok === true &&
+      report.m07SyntheticTaskStateRuntime.idempotentReviewedCount === 1 &&
+      report.m07SyntheticTaskStateRuntime.forbiddenMatches.length === 0 &&
+      report.m07SyntheticTaskStateRuntime.safety.processLocalSyntheticStoreImplemented === true &&
+      report.m07SyntheticTaskStateRuntime.safety.startsServer === false &&
+      report.m07SyntheticTaskStateRuntime.safety.registersEndpointHandlers === false &&
+      report.m07SyntheticTaskStateRuntime.safety.performsDatabaseAccess === false &&
+      report.m07SyntheticTaskStateRuntime.safety.persistsAuditRecords === false &&
+      report.m07SyntheticTaskStateRuntime.safety.emitsEvents === false &&
+      report.m07SyntheticTaskStateRuntime.safety.performsWorkflowRouting === false &&
+      report.m07SyntheticTaskStateRuntime.safety.productBehaviorImplemented === false &&
+      validateM07SyntheticTaskStateRuntime().ok === true &&
       apiStubSafety.productBehaviorImplemented === false &&
       apiStubSafety.implementsRuntimeEndpointHandlers === false,
     generatedSpecGaps: report.sourceHealth.generatedSpecGaps,
@@ -6128,6 +6169,10 @@ export default Object.freeze({
   apiProductionMetadataListenerSecurityBoundaryPolicy,
   apiProductionMetadataListenerSecurityBoundarySafety,
   apiRuntimeNextDecisionPacketSafety,
+  m07SyntheticTaskStateHandlers,
+  m07SyntheticTaskStateRuntimePolicy,
+  m07SyntheticTaskStateRuntimeSafety,
+  m07SyntheticTaskStateStore,
   apiNonHealthReadOnlyMetadataSequencingDecision,
   apiNonHealthReadOnlyMetadataCandidateMatrix,
   apiAuthRbacRuntimePrerequisiteDecisionPack,
@@ -6179,6 +6224,7 @@ export default Object.freeze({
   buildApiDevHealthMetadataHttpResponse,
   buildApiDevHealthMetadataListenerReport,
   buildApiRuntimeNextDecisionPacketsReport,
+  buildM07SyntheticTaskStateRuntimeReport,
   buildApiHealthMetadataEnvelope,
   buildApiDashboardMetadataEnvelope,
   buildApiHandlerDecisionPackReport,
@@ -6211,6 +6257,7 @@ export default Object.freeze({
   validateApiProductionMetadataListenerSecurityBoundary,
   validateApiDevHealthListenerHardening,
   validateApiRuntimeNextDecisionPackets,
+  validateM07SyntheticTaskStateRuntime,
   validateApiDevHealthMetadataListener,
   validateApiListenerRouterDecisionPack,
   validateApiReadOnlyHealthRuntime,
