@@ -12,73 +12,69 @@ One full module per review cycle.
 
 ## Current module
 
-M23 - AURA Copilot UI
+M24 - AURA AI Governance
 
 ## Current objective
 
-Build a high-fidelity synthetic product UI for the full M23 AI Agent Runtime, Copilots, RAG, Prompt Registry, and Human-in-the-Loop Automation module.
+Build a high-fidelity synthetic product UI for the full M24 AI Safety, Model Governance, Regulatory Boundary, and Compliance Evidence module.
 
-## Required M23 routes
+## Required M24 routes
 
-- /app/m23/copilot-panel
-- /app/m23/agent-run-inspector
-- /app/m23/prompt-registry
-- /app/m23/tool-approval-queue
-- /app/m23/rag-source-viewer
+- /app/m24/ai-governance-console
+- /app/m24/model-registry
+- /app/m24/bias-drift-monitor
+- /app/m24/human-override-audit
+- /app/m24/regulatory-boundary-board
 
-## Required M23 product experience
+## Required M24 product experience
 
 The user must see:
-- synthetic Copilot review cards;
-- green/yellow/red/black Copilot-readiness status;
-- review lanes for draft review, run-trace review, source review, tool review, RAG source review, prompt review, copilot-ready, and human-review-needed states;
+- synthetic Govern review cards;
+- green/yellow/red/black governance-readiness status;
+- review lanes for governance review, registry review, bias/drift review, override audit review, boundary review, evidence review, govern-ready, and human-review-needed states;
 - owner assignments;
 - due windows;
-- prompt template labels;
-- source evidence labels;
-- model policy labels;
-- tool policy labels;
+- model-card labels;
+- risk assessment labels;
+- bias/drift labels;
+- evidence-pack labels;
+- regulatory-boundary labels;
+- AI incident labels;
 - human-review labels;
-- safety-gate labels;
-- draft-placeholder labels;
-- route-specific product workbenches for Copilot panel, agent run inspector, prompt registry, tool approval queue, and RAG source viewer;
-- disabled model gateway, Azure OpenAI, RAG retrieval, prompt execution, tool execution, agent run, AI output generation, approval, rejection, prompt publication, model evaluation, hallucination/bias/drift detection, event, audit, database, workflow, writeback, patient-message, clinical, billing, and legal/financial conclusion controls;
+- route-specific product workbenches for AI governance console, model registry, bias/drift monitor, human override audit, and regulatory boundary board;
+- disabled model-governance execution, model-registry mutation, bias/drift evaluation, evidence-pack generation, regulatory conclusion, AI incident logging, model evaluation, compliance-system, event, audit, database, workflow, writeback, patient-message, clinical, billing, and legal/financial conclusion controls;
 - local synthetic action log;
 - developer traceability as a secondary drawer.
 
 ## Allowed local synthetic actions
 
-- filter Copilot review items;
-- sort Copilot review items;
-- select synthetic Copilot review item;
-- open Copilot drawer;
-- mark synthetic Copilot evidence reviewed;
+- filter Govern review items;
+- sort Govern review items;
+- select synthetic Govern review item;
+- open Govern drawer;
+- mark synthetic Govern evidence reviewed;
 - assign synthetic owner label;
-- move synthetic Copilot lane;
-- add synthetic prompt note;
-- add synthetic source note;
-- add synthetic tool note;
-- add synthetic safety note;
-- add synthetic human-review note.
+- move synthetic Govern lane;
+- add synthetic model-card note;
+- add synthetic risk note;
+- add synthetic bias/drift note;
+- add synthetic evidence note;
+- add synthetic boundary note;
+- add synthetic incident note.
 
 ## Forbidden runtime actions
 
 - API calls;
-- model gateway calls;
-- Azure OpenAI calls;
-- RAG retrieval;
-- prompt execution;
-- tool execution;
-- agent runs;
-- AI output generation;
-- risk classification;
-- confidence calculation;
-- source attribution execution;
-- output approval or rejection execution;
-- prompt version publication;
+- model governance execution;
+- model registry mutation;
+- bias or drift evaluation;
+- evidence pack generation;
+- regulatory conclusions;
+- AI incident logging;
+- AI behavior;
 - model evaluation;
-- hallucination detection;
-- bias or drift detection;
+- model gateway calls;
+- external compliance calls;
 - event emission;
 - event consumption;
 - database writes;
@@ -94,6 +90,6 @@ The user must see:
 
 ## Stop condition
 
-M23 is complete as a synthetic full module and is ready for user review.
+M24 is complete as a synthetic full module and is ready for user review.
 
-Do not proceed to M24, M00, or any other module until the user approves or says "Continue with the plan."
+Do not proceed to M00, M01, or any other module until the user approves or says "Continue with the plan."

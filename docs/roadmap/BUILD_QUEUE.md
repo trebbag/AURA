@@ -48,8 +48,8 @@ Reconciliation note: modules inserted into earlier phases after prior review cyc
 | 22 | M35 Resilience | Full synthetic product UI module | Done |
 | 23 | M18 Patient Concierge | Full synthetic product UI module | Done |
 | 24 | M27 Hybrid Care | Full synthetic product UI module | Done |
-| 25 | M23 Copilot UI | Full synthetic product UI module | Review |
-| 26 | M24 AI Governance | Full synthetic product UI module | Queued |
+| 25 | M23 Copilot UI | Full synthetic product UI module | Done |
+| 26 | M24 AI Governance | Full synthetic product UI module | Review |
 | 27 | M00 Admin Studio | Full synthetic product UI module | Queued |
 | 28 | M01 Trust | Full synthetic product UI module | Queued |
 | 29 | M25 Integration Hub | Full synthetic product UI module | Queued |

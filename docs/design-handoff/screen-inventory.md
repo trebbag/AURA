@@ -705,3 +705,14 @@ For all five M23 screens, the first viewport should feel like a draft-only AI op
 - `/app/m23/rag-source-viewer`: title `RAG Source Viewer`; primary CTA is local source metadata review; secondary actions add local source note and open source trace. No RAG retrieval, source text display, or model call occurs.
 
 Mobile considerations: Copilot cards stack into a single-column safety review list, filters remain reachable above cards, selected detail drawer appears after the card grid, disabled runtime actions remain visible, and the dev trace drawer stays collapsed by default.
+## M24 AURA Govern Product UI Addendum
+
+For all five M24 screens, the first viewport should feel like a model governance and regulatory-boundary review workspace rather than a compliance engine. Main sections include the product shell, route navigation, synthetic Govern context, readiness summary, synthetic model governance cards, selected-model drawer, readiness breakdown, route-specific panel, disabled runtime flags, local action log, and secondary dev trace drawer.
+
+- `/app/m24/ai-governance-console`: title `AI Governance Console`; primary CTA is local governance evidence review; secondary actions assign governance chair, move lane, add local model-card/risk/evidence notes, and open source trace. No governance workflow executes.
+- `/app/m24/model-registry`: title `Model Registry`; primary CTA is local model-card review; secondary actions add local model-card note and mark evidence reviewed. No registry mutation or model-card publication occurs.
+- `/app/m24/bias-drift-monitor`: title `Bias/Drift Monitor`; primary CTA is local bias/drift review; secondary actions add local bias/drift note and assign owner. No bias/drift evaluation or model evaluation occurs.
+- `/app/m24/human-override-audit`: title `Human Override Audit`; primary CTA is local override evidence review; secondary actions add local incident/evidence notes. No audit persistence, incident logging, or workflow routing occurs.
+- `/app/m24/regulatory-boundary-board`: title `Regulatory Boundary Board`; primary CTA is local regulatory-boundary review; secondary actions add local boundary note and open source trace. No regulatory conclusion or evidence pack generation occurs.
+
+Mobile considerations: model governance cards stack into a single-column review list, filters remain reachable above cards, selected detail drawer appears after the card grid, disabled runtime actions remain visible, and the dev trace drawer stays collapsed by default.

@@ -886,3 +886,13 @@ Routes:
 - `/app/m23/rag-source-viewer` - Source metadata and retrieval guardrail review without RAG retrieval, source text display, model calls, or source export.
 
 Required user actions are synthetic only: filter, sort, select Copilot cards, open the Copilot drawer, mark evidence reviewed locally, assign owner labels, move local lane labels, and add prompt/source/tool/safety/review notes. Auth and role requirements are displayed as source-backed role labels only; no RBAC/ABAC enforcement or AI runtime behavior is implemented.
+## M24 AURA Govern Product UI Addendum
+
+Routes:
+- `/app/m24/ai-governance-console` - Model-governance review readiness without executing governance workflows, AI behavior, or compliance-system calls.
+- `/app/m24/model-registry` - Model-card and registry metadata review without registry mutation, model-card publishing, or model service calls.
+- `/app/m24/bias-drift-monitor` - Bias/drift signal review labels without bias/drift evaluation, model evaluation, or evidence generation.
+- `/app/m24/human-override-audit` - Human override evidence placeholder review without audit persistence, incident logging, workflow routing, or writeback.
+- `/app/m24/regulatory-boundary-board` - Regulatory boundary metadata review without regulatory conclusions, evidence-pack publication, or incident opening.
+
+Required user actions are synthetic only: filter, sort, select Govern cards, open the Govern drawer, mark evidence reviewed locally, assign owner labels, move local lane labels, and add model-card/risk/bias-drift/evidence/boundary/incident notes. Auth and role requirements are displayed as source-backed role labels only; no RBAC/ABAC enforcement, governance execution, or compliance runtime behavior is implemented.

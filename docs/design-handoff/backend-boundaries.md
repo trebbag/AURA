@@ -356,3 +356,23 @@ Figma and frontend design must not decide or imply:
 - clinical, billing, coding, claim, order, medical-necessity, infection-control, final financial, or legal behavior.
 
 M23 may display synthetic labels, local review state, source traceability, disabled action labels, draft-only placeholders, and role scaffolding only.
+## M24 AURA Govern Product UI Addendum
+
+Figma and frontend design must not decide or imply:
+- model governance execution;
+- model registry mutation;
+- model-card publication;
+- bias/drift evaluation;
+- model evaluation;
+- evidence-pack generation or publication;
+- AI incident logging;
+- regulatory conclusions;
+- legal or financial conclusions;
+- compliance-system calls;
+- AI audit persistence;
+- workflow routing;
+- EHR/PM writeback;
+- patient messaging;
+- clinical, billing, coding, claim, order, medical-necessity, infection-control, final financial, or legal behavior.
+
+M24 may display synthetic labels, local review state, source traceability, disabled action labels, model-governance placeholders, and role scaffolding only.

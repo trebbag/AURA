@@ -412,3 +412,19 @@ M23-specific component candidates to extract if this pattern repeats:
 - `CopilotStateCoverage` for loading, empty, ready, degraded/model-unavailable/source-missing, permission-denied, and error states.
 
 Do not create components that imply model calls, generated output, RAG retrieval, tool execution, prompt publication, output approval/rejection execution, audit persistence, workflow routing, source text display, or writeback.
+## M24 AURA Govern Product UI Addendum
+
+Existing reusable pieces used by M24:
+- `AuraProductShell`
+- `DevTraceDrawer`
+- `ReadinessBadge`
+- `StatusChip`
+
+M24-specific component candidates to extract if this pattern repeats:
+- `GovernReviewCard` for synthetic model-card, risk, bias/drift, evidence, regulatory-boundary, incident, and human-review labels.
+- `GovernReviewDrawer` for selected-model evidence review and local owner/lane controls.
+- `GovernReadinessBreakdown` for model-card, risk assessment, bias/drift, evidence-pack, regulatory-boundary, incident, and human-review labels.
+- `GovernRouteSpecificPanel` for AI governance console, model registry, bias/drift monitor, human override audit, and regulatory boundary board screen intent.
+- `GovernStateCoverage` for loading, empty, ready, degraded/source-stale/evidence-missing, permission-denied, and error states.
+
+Do not create components that imply governance execution, model registry mutation, bias/drift evaluation, evidence-pack generation, AI incident logging, regulatory conclusions, audit persistence, workflow routing, external compliance-system calls, or writeback.

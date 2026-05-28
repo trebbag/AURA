@@ -3256,3 +3256,26 @@ Displayed synthetic fields:
 Backend endpoint/server action used: none. The M23 product UI uses local in-memory synthetic state only. Do not expose PHI, patient identifiers, raw prompts, prompt payloads, source text, retrieved chunks, model outputs, generated answers, secrets, tokens, tool payloads, clinical free text, billing free text, AI output, coordinates, or external IDs.
 
 Validation requirements: local owner and lane labels must come from the synthetic option set; evidence review is idempotent; local notes are display labels only and must not be sent to a server.
+## M24 AURA Govern Product UI Addendum
+
+Displayed synthetic fields:
+- `modelLabel`: example `Synthetic Model A`; not editable.
+- `timeLabel`: example `08:00`; not editable.
+- `reviewTypeLabel`: example `AI governance console review`; not editable.
+- `ownerLabel`: example `AI Governance Reviewer`; editable only as local synthetic owner assignment.
+- `laneLabel`: examples `governance_review`, `registry_review`, `bias_drift_review`, `override_audit_review`, `boundary_review`, `evidence_review`, `govern_ready`, `human_review_needed`; editable only as local synthetic lane movement.
+- `readinessLabel`: examples `readiness_green`, `readiness_yellow`, `readiness_red`, `readiness_black`; derived from local synthetic lane label.
+- `scoreLabel`: examples `89`, `74`, `42`, `16`; derived display label only, not risk or model evaluation.
+- `modelCardLabel`: example `model card display label`; not editable except local model-card note.
+- `riskAssessmentLabel`: example `risk assessment placeholder label`; not editable except local risk note.
+- `biasDriftLabel`: example `bias drift review placeholder label`; not editable except local bias/drift note.
+- `evidencePackLabel`: example `evidence pack blocked label`; not editable except local evidence note.
+- `regulatoryBoundaryLabel`: example `regulatory boundary display label`; not editable except local boundary note.
+- `incidentLabel`: example `incident logging disabled label`; not editable except local incident note.
+- `reviewLabel`: example `human governance review label`; display-only.
+- `dueWindowLabel`: examples `first wave`, `mid-morning`, `midday`, `afternoon`; not editable.
+- `auditRef`: always `not_persisted`.
+
+Backend endpoint/server action used: none. The M24 product UI uses local in-memory synthetic state only. Do not expose PHI, patient identifiers, raw model outputs, evaluation datasets, incident payloads, audit payloads, compliance-system records, secrets, tokens, tool payloads, clinical free text, billing free text, AI output, coordinates, or external IDs.
+
+Validation requirements: local owner and lane labels must come from the synthetic option set; evidence review is idempotent; local notes are display labels only and must not be sent to a server.

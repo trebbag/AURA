@@ -26,6 +26,69 @@ All real runtime side effects remain disabled.
 
 The default review cadence is now one full module per review cycle.
 
+## M24 Product UI Module Review Checkpoint
+
+Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M24-S01` `/app/m24/ai-governance-console`
+- `M24-S02` `/app/m24/model-registry`
+- `M24-S03` `/app/m24/bias-drift-monitor`
+- `M24-S04` `/app/m24/human-override-audit`
+- `M24-S05` `/app/m24/regulatory-boundary-board`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- `docs/design-handoff/data-contracts.md`
+- `docs/design-handoff/component-needs.md`
+- `docs/design-handoff/backend-boundaries.md`
+- `docs/design-handoff/figma-prompt.md`
+- `apps/web/app/m24-shell-view.js`
+- `apps/web/app/m24-govern-product-client.js`
+- `apps/web/src/state/useSyntheticGovernStore.js`
+- `apps/web/src/product-ui/m24-product-module-smoke.mjs`
+
+Implementation evidence:
+- M24 now renders a full-module Govern product UI across all five source-backed routes.
+- The main M24 route experience is product UI, not a static source-trace shell.
+- The AI governance console, model registry, bias/drift monitor, human override audit, and regulatory boundary board each have route-specific workbench content.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic Govern item selection, evidence review, owner assignment, lane movement, local model-card/risk/bias-drift/evidence/boundary/incident notes, and local action log updates.
+- All behavior is local synthetic UI state only.
+- No API calls, model governance execution, model registry mutation, bias/drift evaluation, evidence pack generation, regulatory conclusions, AI incident logging, AI behavior, model evaluation, model gateway calls, external compliance calls, event emission/consumption, database writes, audit persistence, workflow routing, writeback, patient messaging, payer calls, clinical finalization, billing/coding/claim/order finalization, medical-necessity decisions, infection-control overrides, final financial/legal conclusions, or product runtime behavior were enabled.
+
+Healthcare, AI, and compliance safety review:
+- The module is synthetic governance review UI only.
+- It displays model-card, risk, bias/drift, evidence, regulatory-boundary, AI incident, and human-review labels only.
+- It does not execute governance decisions, mutate registry records, evaluate bias/drift, generate evidence packs, log AI incidents, make regulatory conclusions, call models, or persist audit.
+- It does not diagnose, order, code, bill, determine medical necessity, deny care, override infection-control policy, send patient communications, or make legal/financial conclusions.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/m24-product-module-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+
+Browser verification:
+- Captured `M24-S01` through `M24-S05` screenshots under `.codex-session/screenshots/m24-full-product-module/`.
+- The local dev server returned `200` for all five M24 review routes.
+- Screenshot verification confirmed the `data-m24-product-ui-finalized="true"` marker and confirmed source traceability appears after the synthetic Govern product content.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M23 Copilot UI` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M24 AI Governance` as `Review`.
+- `M00 Admin Studio` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M00, M01, or any other module.
+
 ## M23 Product UI Module Review Checkpoint
 
 Status: Review.

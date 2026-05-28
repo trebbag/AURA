@@ -1080,3 +1080,27 @@ Required product objects:
 Visual goal: a cautious, high-trust Copilot governance and review workspace. The UI should help reviewers see what is draft-only, what needs source or safety review, and which AI/runtime actions remain blocked. Use operational density, clear safety hierarchy, compact badges, disabled action rails, and strong traceability without making the main viewport feel like a spec dump.
 
 Forbidden design implications: do not show generated answers, live prompts, source text chunks, model output, tool payloads, patient records, PHI, model calls, RAG retrieval, tool execution, prompt publication, output approval/rejection execution, audit persistence, workflow launch, or production-readiness claims.
+## M24 AURA Govern Product UI Addendum
+
+Design five M24 AURA Govern screens as a synthetic model governance and regulatory-boundary review workspace, not a compliance decision engine and not a static spec viewer:
+
+Routes:
+- `/app/m24/ai-governance-console`
+- `/app/m24/model-registry`
+- `/app/m24/bias-drift-monitor`
+- `/app/m24/human-override-audit`
+- `/app/m24/regulatory-boundary-board`
+
+Required product objects:
+- synthetic governance cards such as `Synthetic Model A` through `Synthetic Model F`;
+- readiness colors green/yellow/red/black;
+- owner labels such as `AI Governance Reviewer`, `Compliance Lead`, `Model Risk Reviewer`, `Medical Director`, `Legal Compliance Reviewer`, and `Governance Chair`;
+- lane labels such as `governance_review`, `registry_review`, `bias_drift_review`, `override_audit_review`, `boundary_review`, `evidence_review`, `govern_ready`, and `human_review_needed`;
+- model-card labels, risk assessment labels, bias/drift labels, evidence-pack labels, regulatory-boundary labels, AI incident labels, and human-review labels;
+- selected-model drawer with local evidence review;
+- local synthetic action log;
+- collapsed developer trace drawer.
+
+Visual goal: a cautious, high-trust governance review console. The UI should help reviewers see which synthetic model governance packages are ready for human review, which need source evidence, which are blocked for legal/compliance review, and which actions remain disabled. Use operational density, clear safety hierarchy, compact badges, disabled action rails, and strong traceability without making the main viewport feel like a spec dump.
+
+Forbidden design implications: do not show model approvals, live AI outputs, real evaluation metrics, bias/drift calculations, incident records, evidence-pack generation, regulatory conclusions, legal conclusions, audit persistence, workflow launch, or production-readiness claims.
