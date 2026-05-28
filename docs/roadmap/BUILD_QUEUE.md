@@ -57,6 +57,6 @@ Reconciliation note: modules inserted into earlier phases after prior review cyc
 | 31 | M28 Rules Studio | Full synthetic product UI module | Done |
 | 32 | M29 Excellence Loop | Full synthetic product UI module | Done |
 | 33 | M30 Service Playbooks | Full synthetic product UI module | Done |
-| 34 | M31 Specialty Packs | Full synthetic product UI module | Review |
-| 35 | M32 Supervision | Full synthetic product UI module | Queued |
+| 34 | M31 Specialty Packs | Full synthetic product UI module | Done |
+| 35 | M32 Supervision | Full synthetic product UI module | Review |
 | 36 | M34 Developer Platform | Full synthetic product UI module | Queued |

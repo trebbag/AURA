@@ -1304,3 +1304,28 @@ Required product objects:
 Visual goal: a high-trust specialty expansion review console for specialty SMEs, workflow designers, UI reviewers, metric and RCM mappers, deployment reviewers, and compliance reviewers. The UI should help reviewers see which synthetic specialty packages are ready for human review, which need workflow, UI, metric, RCM, fixture, or deployment evidence, which are blocked for SME or safety review, and which actions remain disabled. Use operational density, clear safety hierarchy, compact badges, disabled action rails, and strong traceability without making the main viewport feel like a spec dump.
 
 Forbidden design implications: do not show specialty pack installation, enablement, workflow creation, fixture execution, rule-bundle activation, specialty deployment, UI pack publishing, metric persistence, RCM execution, payer calls, clinical decisions, billing/coding/claim behavior, audit persistence, workflow launch, or production-readiness claims.
+
+## M32 AURA Supervision Product UI Addendum
+
+Design five M32 AURA Supervision screens as a synthetic supervision governance and medical-director review workspace, not a signoff engine and not a static spec viewer:
+
+Routes:
+- `/app/m32/supervision-assignment-board`
+- `/app/m32/chart-review-queue`
+- `/app/m32/medical-director-oversight-console`
+- `/app/m32/credentialing-and-payer-enrollment-tracker`
+- `/app/m32/scope-policy-matrix`
+
+Required product objects:
+- synthetic Supervision packet cards such as `Synthetic Supervision Packet A` through `Synthetic Supervision Packet F`;
+- readiness colors green/yellow/red/black;
+- owner labels such as `Supervision Coordinator`, `Chart Review Coordinator`, `Medical Director`, `Credentialing Coordinator`, `Scope Policy Reviewer`, and `Supervision Reviewer`;
+- lane labels such as `assignment_review`, `chart_review_queue`, `medical_director_review`, `credentialing_review`, `scope_policy_review`, `supervision_ready`, and `human_review_needed`;
+- NP supervision labels, collaborator labels, chart-review labels, credentialing labels, payer-enrollment labels, scope-policy labels, collaboration-agreement labels, medical-director oversight labels, and human-review labels;
+- selected-packet drawer with local evidence review;
+- local synthetic action log;
+- collapsed developer trace drawer.
+
+Visual goal: a high-trust supervision governance review console for owner NPs, supervised NPs, collaborating physician labels, medical directors, chart review coordinators, credentialing reviewers, scope policy reviewers, and compliance reviewers. The UI should help reviewers see which synthetic supervision packets are ready for human review, which need chart-review, credentialing, payer-enrollment, scope-policy, or medical-director evidence, which are blocked for legal or safety review, and which actions remain disabled. Use operational density, clear safety hierarchy, compact badges, disabled action rails, and strong traceability without making the main viewport feel like a spec dump.
+
+Forbidden design implications: do not show supervision assignment, chart-review routing, chart-review completion, medical director signoff, credentialing mutation, payer enrollment mutation, payer calls, scope-policy enforcement, collaboration-agreement publication, legal conclusions, clinical decisions, billing/coding/claim behavior, audit persistence, workflow launch, or production-readiness claims.

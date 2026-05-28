@@ -564,3 +564,20 @@ M31-specific component candidates to extract if this pattern repeats:
 - `SpecialtyPackStateCoverage` for loading, empty, ready, workflow-blocked, fixture-blocked, deployment-blocked, permission-denied, and error states.
 
 Do not create components that imply specialty pack install, specialty pack enablement, specialty workflow creation, fixture execution, rule-bundle activation, deployment, specialty automation, audit persistence, event emission, workflow routing, external integration behavior, orders, billing actions, claims, or writeback.
+
+## M32 AURA Supervision Product UI Addendum
+
+Existing reusable pieces used by M32:
+- `AuraProductShell`
+- `DevTraceDrawer`
+- `ReadinessBadge`
+- `StatusChip`
+
+M32-specific component candidates to extract if this pattern repeats:
+- `SupervisionReviewCard` for synthetic supervision relationship, NP, collaborator, chart-review, credentialing, payer-enrollment, scope-policy, collaboration-agreement, and oversight labels.
+- `SupervisionReviewDrawer` for selected-packet evidence review and local owner/lane controls.
+- `SupervisionReadinessBreakdown` for NP supervision, collaborator, chart review, credentialing, payer enrollment, scope policy, collaboration agreement, and medical-director oversight labels.
+- `SupervisionRouteSpecificPanel` for supervision assignment, chart review queue, medical director oversight, credentialing/payer enrollment, and scope policy screen intent.
+- `SupervisionStateCoverage` for loading, empty, ready, chart-review-blocked, credentialing-blocked, scope-policy-blocked, permission-denied, and error states.
+
+Do not create components that imply supervision assignment, chart-review routing, chart-review completion, medical-director signoff, credentialing mutation, payer-enrollment mutation, scope-policy enforcement, legal conclusions, audit persistence, event emission, workflow routing, external integration behavior, clinical actions, billing actions, claims, or writeback.

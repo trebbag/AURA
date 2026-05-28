@@ -624,3 +624,34 @@ Figma and frontend design must not decide or imply:
 - final financial, legal, or AI behavior.
 
 M31 may display synthetic labels, local review state, source traceability, disabled action labels, Specialty Pack placeholders, event-name trace labels, and role scaffolding only.
+
+## M32 AURA Supervision Product UI Addendum
+
+Figma and frontend design must not decide or imply:
+- supervision assignment;
+- supervision relationship mutation;
+- chart-review routing;
+- chart-review completion;
+- medical director signoff;
+- supervision decisioning;
+- intervention approval;
+- credentialing mutation;
+- payer enrollment mutation;
+- payer calls;
+- scope-policy enforcement;
+- collaboration-agreement publication;
+- legal conclusions;
+- audit event logging or persistence;
+- authentication;
+- authorization;
+- RBAC/ABAC enforcement;
+- database reads/writes;
+- API client transport;
+- event emission/consumption;
+- workflow routing;
+- EHR/PM writeback;
+- external integration calls;
+- patient messaging;
+- clinical, billing, coding, claim, order, medical-necessity, infection-control, final financial, legal, or AI behavior.
+
+M32 may display synthetic labels, local review state, source traceability, disabled action labels, Supervision placeholders, event-name trace labels, and role scaffolding only.

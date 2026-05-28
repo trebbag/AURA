@@ -812,3 +812,15 @@ For all five M31 screens, the first viewport should feel like a Specialty Pack e
 - `/app/m31/specialty-deployment-simulator`: title `Specialty Deployment Simulator`; primary CTA is local deployment evidence review; secondary actions add local deployment note and open source trace. No deployment, fixture execution, rule-bundle activation, or external integration call occurs.
 
 Mobile considerations: Specialty cards stack into a single-column review list, filters remain reachable above cards, selected detail drawer appears after the card grid, disabled runtime actions remain visible, and the dev trace drawer stays collapsed by default.
+
+## M32 AURA Supervision Product UI Addendum
+
+For all five M32 screens, the first viewport should feel like a supervision governance and medical-director review workspace rather than a signoff engine or static spec viewer. Main sections include the product shell, route navigation, synthetic Supervision context, readiness summary, synthetic Supervision packet cards, selected-packet drawer, readiness breakdown, route-specific panel, disabled runtime flags, local action log, and secondary dev trace drawer.
+
+- `/app/m32/supervision-assignment-board`: title `Supervision Assignment Board`; primary CTA is local supervision relationship, collaborator, and owner evidence review; secondary actions assign Supervision reviewer, move lane, add local assignment note, and open source trace. No supervision assignment, relationship mutation, or chart routing occurs.
+- `/app/m32/chart-review-queue`: title `Chart Review Queue`; primary CTA is local chart-review evidence review; secondary actions add local chart-review note and mark evidence reviewed. No chart-review routing, completion, signoff, or audit persistence occurs.
+- `/app/m32/medical-director-oversight-console`: title `Medical Director Oversight Console`; primary CTA is local oversight evidence review; secondary actions add local oversight note and assign owner. No medical-director signoff, intervention approval, legal conclusion, or governance mutation occurs.
+- `/app/m32/credentialing-and-payer-enrollment-tracker`: title `Credentialing and Payer Enrollment Tracker`; primary CTA is local credentialing and payer-enrollment evidence review; secondary actions add local credentialing note and mark evidence reviewed. No credentialing mutation, payer enrollment update, payer call, or billing behavior occurs.
+- `/app/m32/scope-policy-matrix`: title `Scope Policy Matrix`; primary CTA is local scope-policy and collaboration-agreement evidence review; secondary actions add local scope-policy note and open source trace. No scope-policy enforcement, agreement publication, legal conclusion, or workflow routing occurs.
+
+Mobile considerations: Supervision cards stack into a single-column review list, filters remain reachable above cards, selected detail drawer appears after the card grid, disabled runtime actions remain visible, and the dev trace drawer stays collapsed by default.

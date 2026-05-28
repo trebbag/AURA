@@ -984,3 +984,14 @@ Routes:
 - `/app/m31/specialty-deployment-simulator` - Specialty deployment simulation review without deployment execution, fixture execution, rule-bundle activation, or external integration calls.
 
 Required user actions are synthetic only: filter, sort, select Specialty cards, open the Specialty drawer, mark evidence reviewed locally, assign owner labels, move local lane labels, and add pack/workflow/UI-pack/metric/RCM/deployment notes. Auth and role requirements are displayed as source-backed role labels only; no RBAC/ABAC enforcement, specialty pack install, workflow creation, fixture execution, rule-bundle activation, deployment, audit persistence, or Specialty Pack runtime behavior is implemented.
+
+## M32 AURA Supervision Product UI Addendum
+
+Routes:
+- `/app/m32/supervision-assignment-board` - Supervision relationship and assignment review without assignment execution, chart routing, or supervision decisioning.
+- `/app/m32/chart-review-queue` - Chart review queue review without chart-review routing, completion, signoff, audit persistence, or workflow routing.
+- `/app/m32/medical-director-oversight-console` - Medical director oversight review without signoff, intervention approval, legal conclusions, or governance mutation.
+- `/app/m32/credentialing-and-payer-enrollment-tracker` - Credentialing and payer enrollment review without credentialing mutation, payer calls, enrollment updates, or billing behavior.
+- `/app/m32/scope-policy-matrix` - Scope policy review without scope-policy enforcement, collaboration-agreement publication, or legal conclusions.
+
+Required user actions are synthetic only: filter, sort, select Supervision cards, open the Supervision drawer, mark evidence reviewed locally, assign owner labels, move local lane labels, and add assignment/chart-review/credentialing/scope-policy/oversight notes. Auth and role requirements are displayed as source-backed role labels only; no RBAC/ABAC enforcement, supervision assignment, chart-review completion, medical-director signoff, credentialing mutation, payer-enrollment mutation, scope-policy enforcement, audit persistence, or Supervision runtime behavior is implemented.

@@ -3234,6 +3234,31 @@ Backend endpoint/server action used: none. The M22 product UI uses local in-memo
 
 Validation requirements: local owner and lane labels must come from the synthetic option set; evidence review is idempotent; local notes are display labels only and must not be sent to a server.
 
+## M32 AURA Supervision Product UI Addendum
+
+Displayed synthetic fields:
+- `packetLabel`: example `Synthetic Supervision Packet A`; not editable.
+- `timeLabel`: example `08:00`; not editable.
+- `reviewTypeLabel`: example `Supervision assignment board review`; not editable.
+- `ownerLabel`: example `Supervision Coordinator`; editable only as local synthetic owner assignment.
+- `laneLabel`: examples `assignment_review`, `chart_review_queue`, `medical_director_review`, `credentialing_review`, `scope_policy_review`, `supervision_ready`, `human_review_needed`; editable only as local synthetic lane movement.
+- `readinessLabel`: examples `readiness_green`, `readiness_yellow`, `readiness_red`, `readiness_black`; derived from local synthetic lane label.
+- `scoreLabel`: examples `90`, `74`, `42`, `16`; derived display label only, not supervision, credentialing, payer, or legal risk calculation.
+- `npLabel`: example `Supervised NP 1`; display-only synthetic role label.
+- `collaboratorLabel`: example `collaborating physician review label`; not editable except local assignment or oversight note.
+- `chartReviewLabel`: example `chart review completion blocked label`; not editable except local chart-review note.
+- `credentialingLabel`: example `credentialing mutation blocked label`; not editable except local credentialing note.
+- `payerEnrollmentLabel`: example `payer enrollment mutation blocked label`; display-only.
+- `scopePolicyLabel`: example `scope policy enforcement blocked label`; not editable except local scope-policy note.
+- `collaborationAgreementLabel`: example `collaboration agreement human review label`; display-only.
+- `oversightLabel`: example `human legal and medical director review required label`; not editable except local oversight note.
+- `supervisionWindowLabel`: examples `first wave`, `mid-morning`, `midday`, `afternoon`; not editable.
+- `auditRef`: always `not_persisted`.
+
+Backend endpoint/server action used: none. The M32 product UI uses local in-memory synthetic state only. Do not expose PHI, patient identifiers, chart IDs, credential numbers, payer enrollment IDs, collaboration-agreement payloads, legal text, audit payloads, secrets, tokens, clinical free text, billing free text, AI output, coordinates, or external IDs.
+
+Validation requirements: local owner and lane labels must come from the synthetic option set; evidence review is idempotent; local notes are display labels only and must not be sent to a server.
+
 ## M31 AURA Specialty Pack Product UI Addendum
 
 Displayed synthetic fields:

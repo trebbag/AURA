@@ -26,9 +26,73 @@ All real runtime side effects remain disabled.
 
 The default review cadence is now one full module per review cycle.
 
-## M31 Product UI Module Review Checkpoint
+## M32 Product UI Module Review Checkpoint
 
 Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M32-S01` `/app/m32/supervision-assignment-board`
+- `M32-S02` `/app/m32/chart-review-queue`
+- `M32-S03` `/app/m32/medical-director-oversight-console`
+- `M32-S04` `/app/m32/credentialing-and-payer-enrollment-tracker`
+- `M32-S05` `/app/m32/scope-policy-matrix`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- `docs/design-handoff/data-contracts.md`
+- `docs/design-handoff/component-needs.md`
+- `docs/design-handoff/backend-boundaries.md`
+- `docs/design-handoff/figma-prompt.md`
+- `apps/web/app/m32-shell-view.js`
+- `apps/web/app/m32-supervision-product-client.js`
+- `apps/web/src/state/useSyntheticSupervisionStore.js`
+- `apps/web/src/product-ui/m32-product-module-smoke.mjs`
+
+Implementation evidence:
+- M32 now renders a full-module Supervision product UI across all five source-backed routes.
+- The main M32 route experience is product UI, not a static source-trace shell.
+- The Supervision assignment board, Chart review queue, Medical Director oversight console, Credentialing and payer enrollment tracker, and Scope policy matrix each have route-specific workbench content.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic Supervision packet selection, evidence review, owner assignment, lane movement, local assignment/chart-review/credentialing/scope-policy/oversight notes, and local action log updates.
+- All behavior is local synthetic UI state only.
+- No API calls, supervision assignment, chart-review routing, chart-review completion, medical director signoff, credentialing mutation, payer enrollment mutation, scope-policy enforcement, legal conclusions, authentication, authorization, RBAC/ABAC enforcement, audit event logging, audit persistence, event emission/consumption, database writes, workflow routing, EHR/PM writeback, model gateway calls, external integrations, patient messaging, clinical finalization, billing/coding/claim/order finalization, medical-necessity decisions, infection-control overrides, AI behavior, or product runtime behavior were enabled.
+
+Healthcare, privacy, security, and compliance safety review:
+- The module is synthetic Supervision review UI only.
+- It displays supervision packet, NP supervision, collaborator, chart-review, credentialing, payer-enrollment, scope-policy, collaboration-agreement, medical-director oversight, and human-review labels only.
+- It does not make supervision decisions, route chart reviews, complete chart reviews, sign off medical director review, mutate credentials, update payer enrollment, enforce scope policy, publish collaboration agreements, persist audit records, emit events, or write back.
+- It does not display PHI, credential values, secrets, payload snippets, clinical free text, billing free text, payer payloads, AI output, external identifiers, or patient communications.
+- It does not diagnose, order, code, bill, determine medical necessity, deny care, override infection-control policy, send patient communications, or make legal/financial conclusions.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/m32-product-module-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+
+Browser verification:
+- Captured `M32-S01` through `M32-S05` screenshots under `.codex-session/screenshots/m32-full-product-module/`.
+- The local dev server returned `200` for all five M32 review routes.
+- Screenshot verification confirmed the `data-m32-product-ui-finalized="true"` marker and source traceability after product content.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M31 Specialty Packs` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M32 Supervision` as `Review`.
+- `M34 Developer Platform` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M34 or any other module.
+
+## M31 Product UI Module Review Checkpoint
+
+Status: Done after user continued the build queue.
 
 Routes implemented as product-first synthetic UI:
 - `M31-S01` `/app/m31/specialty-pack-catalog`
