@@ -673,3 +673,13 @@ Primary CTA: select a synthetic Panel card and review source evidence locally.
 Secondary actions: filter by lane, filter by owner, sort by risk/owner/time, mark evidence reviewed locally, assign owner locally, move to panel-ready locally, and add local panel-review notes.
 
 States: loading, empty, ready, degraded, permission-denied, and error states are documented as PHI-safe display states. Mobile should stack route navigation, cards, drawer, and readiness breakdown in a single-column review flow while keeping disabled risk-scoring/outreach/campaign/recall/scheduling/message actions visible but non-dominant.
+
+## M06 Access Screen Inventory Addendum
+
+All five M06 routes use the M06 Access full product UI pattern: product shell, route navigation, compact clinic workflow rail, product users, readiness domains, green/yellow/red/black access readiness counts, synthetic access-review cards, selected Access drawer, route-specific workbench, access-readiness breakdown, state coverage, local synthetic action log, disabled runtime action rail, and secondary developer trace drawer.
+
+Primary CTA: select a synthetic Access card and review schedule/access evidence locally.
+
+Secondary actions: filter by lane, filter by owner, sort by risk/owner/time, mark evidence reviewed locally, assign owner locally, move to access-ready locally, and add local schedule/capacity/classification/template/continuity notes.
+
+States: loading, empty, ready, degraded, permission-denied, and error states are documented as PHI-safe display states. Mobile should stack route navigation, cards, drawer, and readiness breakdown in a single-column review flow while keeping disabled visit-classification/capacity-simulation/schedule-risk/slot/booking/template/patient-message actions visible but non-dominant.

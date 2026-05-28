@@ -853,3 +853,16 @@ Routes:
 - `/app/m05/value-based-opportunity-explorer` (`M05-S05`): review value-based opportunity labels without calculating opportunity, scheduling outreach, payer calls, or revenue actions.
 
 Required user actions are local synthetic actions only: filter, sort, select panel-review item, mark evidence reviewed locally, assign owner label, move lane, and add local outreach/recall/no-show/opportunity/scheduling notes. Auth/role requirements remain visible role scaffolding only; no RBAC/ABAC enforcement is implemented.
+
+## M06 Access Full Product UI Module
+
+Status: Review-ready synthetic full-module UI.
+
+Routes:
+- `/app/m06/smart-schedule-board` (`M06-S01`): review schedule readiness, appointment request labels, owner, due window, and access blockers without reserving slots or booking appointments.
+- `/app/m06/capacity-simulator` (`M06-S02`): review capacity pressure labels without running simulations, optimizing schedules, or mutating templates.
+- `/app/m06/visit-type-classifier` (`M06-S03`): review visit-type decision labels without classifying visits, applying scheduling rules, or changing visit duration.
+- `/app/m06/slot-template-studio` (`M06-S04`): review slot-template labels without publishing templates, reserving slots, or changing capacity.
+- `/app/m06/provider-ma-continuity-map` (`M06-S05`): review provider/MA continuity labels without assigning staff, booking patients, or making access decisions.
+
+Required user actions are local synthetic actions only: filter, sort, select access-review item, mark evidence reviewed locally, assign owner label, move lane, and add local schedule/capacity/classification/template/continuity notes. Auth/role requirements remain visible role scaffolding only; no RBAC/ABAC enforcement is implemented.

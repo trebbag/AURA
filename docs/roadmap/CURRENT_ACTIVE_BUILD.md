@@ -12,65 +12,65 @@ One full module per review cycle.
 
 ## Current module
 
-M05 - AURA Panel
+M06 - AURA Access
 
 ## Current objective
 
-Build a high-fidelity synthetic product UI for the full M05 Panel Intelligence and Proactive Outreach module.
+Build a high-fidelity synthetic product UI for the full M06 Scheduling, Access, Visit-Type Optimization, and Capacity Design module.
 
-## Required M05 routes
+## Required M06 routes
 
-- /app/m05/panel-risk-registry
-- /app/m05/outreach-campaign-builder
-- /app/m05/recall-gap-board
-- /app/m05/no-show-risk-segmenter
-- /app/m05/value-based-opportunity-explorer
+- /app/m06/smart-schedule-board
+- /app/m06/capacity-simulator
+- /app/m06/visit-type-classifier
+- /app/m06/slot-template-studio
+- /app/m06/provider-ma-continuity-map
 
-## Required M05 product experience
+## Required M06 product experience
 
 The user must see:
-- synthetic Panel review cards;
-- green/yellow/red/black panel-readiness status;
-- review lanes for panel-risk review, outreach review, recall-gap review, no-show review, opportunity review, panel-ready, and human-review-needed states;
+- synthetic Access review cards;
+- green/yellow/red/black access-readiness status;
+- review lanes for schedule review, capacity review, classification review, template review, continuity review, access-ready, and human-review-needed states;
 - owner assignments;
 - due windows;
-- panel risk display labels;
-- outreach candidate review labels;
-- recall gap review labels;
-- no-show risk display labels;
-- value-based opportunity labels;
-- scheduling status labels;
-- consent boundary labels;
-- disabled risk scoring, outreach candidate creation, campaign launch, recall closure, no-show segmentation, patient scheduling, patient messaging, payer, event, audit, workflow, database, writeback, and AI controls;
+- appointment request labels;
+- schedule board labels;
+- capacity pressure labels;
+- visit type decision labels;
+- slot template labels;
+- provider/MA continuity labels;
+- schedule risk labels;
+- disabled visit-type classification, capacity simulation, schedule-risk scoring, slot reservation, appointment booking, template publishing, patient messaging, scheduling-system, event, audit, workflow, database, writeback, and AI controls;
 - local synthetic action log;
 - developer traceability as a secondary drawer.
 
 ## Allowed local synthetic actions
 
-- filter Panel items;
-- sort Panel items;
-- select synthetic panel-review item;
-- open Panel drawer;
-- mark synthetic panel evidence reviewed;
+- filter Access items;
+- sort Access items;
+- select synthetic access-review item;
+- open Access drawer;
+- mark synthetic access evidence reviewed;
 - assign synthetic owner label;
-- move synthetic Panel lane;
-- add synthetic outreach note;
-- add synthetic recall note;
-- add synthetic no-show note;
-- add synthetic opportunity note;
-- add synthetic scheduling note.
+- move synthetic Access lane;
+- add synthetic schedule note;
+- add synthetic capacity note;
+- add synthetic classification note;
+- add synthetic template note;
+- add synthetic continuity note.
 
 ## Forbidden runtime actions
 
 - API calls;
-- panel risk scoring;
-- outreach candidate creation;
-- campaign launch;
-- recall gap closure;
-- no-show risk segmentation;
-- patient scheduling;
+- visit type classification;
+- capacity simulation;
+- schedule risk scoring;
+- slot reservation;
+- appointment booking;
+- slot template publishing;
 - patient messaging;
-- payer calls;
+- scheduling system calls;
 - event emission;
 - event consumption;
 - database writes;
@@ -83,6 +83,6 @@ The user must see:
 
 ## Stop condition
 
-M05 is complete as a synthetic full module and is ready for user review.
+M06 is complete as a synthetic full module and is ready for user review.
 
-Do not proceed to M06 until the user approves or says "Continue with the plan."
+Do not proceed to M22, M23, or any other module until the user approves or says "Continue with the plan."

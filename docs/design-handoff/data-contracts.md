@@ -3202,3 +3202,11 @@ Displayed synthetic fields: `patientLabel`, `timeLabel`, `visitTypeLabel`, `podL
 Example values: `Synthetic Patient A`, `AWV panel readiness review`, `Quality Analyst`, `panel_risk_review`, `readiness_yellow`, `panel risk display label`, `outreach candidate review label`, `recall gap review label`, `no-show risk display label`, `value-based opportunity review label`, `scheduling status display label`, `not_persisted`.
 
 Editable fields are local synthetic UI state only: selected item, lane filter, owner filter, sort mode, reviewed evidence labels, owner assignment label, lane override label, and local note labels. Validation requirements: no real PHI, patient identifiers, outreach content, message text, contact details, payer payloads, campaign payloads, scheduling payloads, source-system secrets, API payloads, risk model output, clinical free text, billing free text, or external identifiers. Backend endpoint/server action used: none.
+
+## M06 Access Data Contract Addendum
+
+Displayed synthetic fields: `patientLabel`, `timeLabel`, `visitTypeLabel`, `podLabel`, `ownerLabel`, `laneLabel`, `readinessLabel`, `scoreLabel`, `appointmentRequestLabel`, `scheduleLabel`, `capacityLabel`, `visitTypeDecisionLabel`, `slotTemplateLabel`, `continuityLabel`, `scheduleRiskLabel`, `dueWindowLabel`, and `auditRef`.
+
+Example values: `Synthetic Patient A`, `AWV access readiness review`, `Scheduler`, `schedule_review`, `readiness_yellow`, `appointment request display label`, `schedule board review label`, `capacity pressure display label`, `visit type classification review label`, `slot template draft label`, `provider MA continuity display label`, `not_persisted`.
+
+Editable fields are local synthetic UI state only: selected item, lane filter, owner filter, sort mode, reviewed evidence labels, owner assignment label, lane override label, and local note labels. Validation requirements: no real PHI, patient identifiers, appointment IDs, scheduling payloads, portal payloads, patient-message content, contact details, payer payloads, source-system secrets, API payloads, risk model output, clinical free text, billing free text, or external identifiers. Backend endpoint/server action used: none.

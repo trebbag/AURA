@@ -32,8 +32,8 @@ Reconciliation note: modules inserted into earlier phases after prior review cyc
 | 6 | M17 NP Cockpit | Full synthetic product UI module | Done |
 | 7 | M04 Work Queues | Full synthetic product UI module | Done |
 | 8 | M03 Readiness Graph | Full synthetic product UI module | Done |
-| 9 | M05 Panel | Full synthetic product UI module | Review |
-| 10 | M06 Access | Full synthetic product UI module | Queued |
+| 9 | M05 Panel | Full synthetic product UI module | Done |
+| 10 | M06 Access | Full synthetic product UI module | Review |
 | 11 | M11 RevCycle | Full synthetic product UI module | Done |
 | 12 | M12 Auth | Full synthetic product UI module | Done |
 | 13 | M13 QualityGuard | Full synthetic product UI module | Done |

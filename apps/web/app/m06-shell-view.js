@@ -1,12 +1,12 @@
 import React from 'react';
 
+import { M06AccessProductClient } from './m06-access-product-client.js';
 import { accessRuntimeRoutes } from '../src/access-shells.mjs';
-import { PreVisitSupportVerticalSliceClient } from './previsit-support-vertical-slice-client.js';
 
 export function M06ShellView({ shell, stateKey = 'ready' }) {
-  return React.createElement(PreVisitSupportVerticalSliceClient, {
+  void stateKey;
+  return React.createElement(M06AccessProductClient, {
     runtimeRoutes: accessRuntimeRoutes,
-    shell,
-    stateKey
+    shell
   });
 }

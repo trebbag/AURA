@@ -373,3 +373,9 @@ M10 reuses the product shell, developer trace drawer, readiness badges, status c
 M05 reuses the product shell, developer trace drawer, readiness badges, status chips, route navigation, workflow rail, card grid, selected-item drawer, readiness breakdown, state coverage panel, disabled action rail, and action log patterns. M05-specific components are currently implemented inside `apps/web/app/m05-panel-product-client.js`; future extraction candidates are PanelCard, PanelDrawer, PanelBreakdown, PanelRouteSpecificPanel, and PanelStateCoverage.
 
 Figma should consider stronger component variants for panel-risk review cards, outreach campaign draft rows, recall gap ownership cards, no-show context chips, value-based opportunity tiles, consent boundary chips, and disabled action rails that clearly separate local synthetic review from real outreach, scheduling, messaging, payer, and writeback behavior.
+
+## M06 Access Component Needs Addendum
+
+M06 reuses the product shell, developer trace drawer, readiness badges, status chips, route navigation, workflow rail, card grid, selected-item drawer, readiness breakdown, state coverage panel, disabled action rail, and action log patterns. M06-specific components are currently implemented inside `apps/web/app/m06-access-product-client.js`; future extraction candidates are AccessCard, AccessDrawer, AccessBreakdown, AccessRouteSpecificPanel, and AccessStateCoverage.
+
+Figma should consider stronger component variants for smart schedule cards, capacity pressure tiles, visit-type decision rows, slot-template review cards, provider/MA continuity chips, schedule-risk boundary badges, and disabled action rails that clearly separate local synthetic review from real classification, simulation, booking, messaging, scheduling-system, and writeback behavior.

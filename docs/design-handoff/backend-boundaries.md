@@ -307,3 +307,7 @@ Figma and frontend review must not decide medication reconciliation rules, clini
 ## M05 Panel Backend Boundary Addendum
 
 Figma and frontend review must not decide panel risk scoring rules, care gap calculation, recall closure logic, outreach candidate creation, campaign launch rules, no-show segmentation, patient scheduling, patient communication, consent evaluation, payer integration, audit payloads, RBAC/ABAC enforcement, database schema behavior, workflow routing, EHR/PM writeback, AI model behavior, or population-health automation. The current M05 UI is synthetic, local, and non-executable.
+
+## M06 Access Backend Boundary Addendum
+
+Figma and frontend review must not decide visit-type classification rules, duration prediction, capacity optimization, schedule-risk scoring, slot reservation, appointment booking, template publishing, provider/MA continuity assignment, patient access decisions, patient communication, audit payloads, RBAC/ABAC enforcement, database schema behavior, scheduling-system integration, workflow routing, EHR/PM writeback, AI model behavior, or access automation. The current M06 UI is synthetic, local, and non-executable.
