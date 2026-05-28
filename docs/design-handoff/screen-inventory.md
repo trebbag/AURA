@@ -824,3 +824,15 @@ For all five M32 screens, the first viewport should feel like a supervision gove
 - `/app/m32/scope-policy-matrix`: title `Scope Policy Matrix`; primary CTA is local scope-policy and collaboration-agreement evidence review; secondary actions add local scope-policy note and open source trace. No scope-policy enforcement, agreement publication, legal conclusion, or workflow routing occurs.
 
 Mobile considerations: Supervision cards stack into a single-column review list, filters remain reachable above cards, selected detail drawer appears after the card grid, disabled runtime actions remain visible, and the dev trace drawer stays collapsed by default.
+
+## M34 AURA Developer Platform Product UI Addendum
+
+For all five M34 screens, the first viewport should feel like a developer-platform operations and contract-readiness review workspace rather than an SDK generator, secret console, CI runner, or static spec viewer. Main sections include the product shell, route navigation, synthetic Developer Platform context, readiness summary, synthetic Developer packet cards, selected-packet drawer, readiness breakdown, route-specific panel, disabled runtime flags, local action log, and secondary dev trace drawer.
+
+- `/app/m34/developer-portal-home`: title `Developer Portal Home`; primary CTA is local sandbox, fixture, schema, contract, SDK, replay, environment, and harness evidence review; secondary actions assign Developer reviewer, move lane, add local sandbox note, and open source trace. No sandbox creation, API-key creation, contract publication, or runtime execution occurs.
+- `/app/m34/sdk-explorer`: title `SDK Explorer`; primary CTA is local SDK and contract evidence review; secondary actions add local SDK note and mark evidence reviewed. No SDK generation, SDK build, package-registry call, or artifact publication occurs.
+- `/app/m34/api-key-and-environment-console`: title `API Key and Environment Console`; primary CTA is local environment and redaction evidence review; secondary actions add local schema or contract note and assign owner. No API-key creation, secret display/storage, cloud call, or credential validation occurs.
+- `/app/m34/sandbox-data-seeder`: title `Sandbox Data Seeder`; primary CTA is local sandbox and fixture evidence review; secondary actions add local fixture note and mark evidence reviewed. No sandbox creation, fixture-patient generation, fixture seeding, or patient-like record creation occurs.
+- `/app/m34/codex-build-harness-dashboard`: title `Codex Build Harness Dashboard`; primary CTA is local build-harness evidence review; secondary actions add local harness note and open source trace. No Codex task execution, run persistence, event replay, workflow routing, or CI call occurs.
+
+Mobile considerations: Developer Platform cards stack into a single-column review list, filters remain reachable above cards, selected detail drawer appears after the card grid, disabled runtime actions remain visible, and the dev trace drawer stays collapsed by default.

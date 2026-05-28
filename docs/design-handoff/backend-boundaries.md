@@ -655,3 +655,40 @@ Figma and frontend design must not decide or imply:
 - clinical, billing, coding, claim, order, medical-necessity, infection-control, final financial, legal, or AI behavior.
 
 M32 may display synthetic labels, local review state, source traceability, disabled action labels, Supervision placeholders, event-name trace labels, and role scaffolding only.
+
+## M34 AURA Developer Platform Product UI Addendum
+
+Figma and frontend design must not decide or imply:
+- API-key creation;
+- secret display, storage, validation, rotation, or retrieval;
+- credential, token, private key, or connection-string handling;
+- developer sandbox creation;
+- fixture patient generation;
+- sandbox data seeding;
+- SDK generation;
+- SDK builds;
+- package-registry calls;
+- schema registration;
+- contract publication;
+- generated-code publication;
+- event replay;
+- event migration;
+- event replay job creation;
+- Codex task execution;
+- Codex run persistence;
+- CI/CD execution;
+- cloud service calls;
+- audit event logging or persistence;
+- authentication;
+- authorization;
+- RBAC/ABAC enforcement;
+- database reads/writes;
+- API client transport;
+- event emission/consumption;
+- workflow routing;
+- EHR/PM writeback;
+- external integration calls;
+- patient messaging;
+- clinical, billing, coding, claim, order, medical-necessity, infection-control, final financial, legal, or AI behavior.
+
+M34 may display synthetic labels, local review state, source traceability, disabled action labels, Developer Platform placeholders, redaction labels, event-name trace labels, and role scaffolding only.

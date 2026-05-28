@@ -12,68 +12,75 @@ One full module per review cycle.
 
 ## Current module
 
-M32 - AURA Supervision
+M34 - AURA Developer Platform
 
 ## Current objective
 
-Build a high-fidelity synthetic product UI for the full M32 Supervision module.
+Build a high-fidelity synthetic product UI for the full M34 Developer Platform module.
 
-## Required M32 routes
+## Required M34 routes
 
-- /app/m32/supervision-assignment-board
-- /app/m32/chart-review-queue
-- /app/m32/medical-director-oversight-console
-- /app/m32/credentialing-and-payer-enrollment-tracker
-- /app/m32/scope-policy-matrix
+- /app/m34/developer-portal-home
+- /app/m34/sdk-explorer
+- /app/m34/api-key-and-environment-console
+- /app/m34/sandbox-data-seeder
+- /app/m34/codex-build-harness-dashboard
 
-## Required M32 product experience
+## Required M34 product experience
 
 The user must see:
-- synthetic Supervision packet cards;
-- green/yellow/red/black Supervision-readiness status;
-- review lanes for assignment review, chart review queue, medical director review, credentialing review, scope policy review, supervision-ready, and human-review-needed states;
+- synthetic Developer Platform packet cards;
+- green/yellow/red/black Developer-readiness status;
+- review lanes for developer portal review, SDK explorer review, environment console review, sandbox review, build harness review, developer-ready, and human-review-needed states;
 - owner assignments;
-- supervision due windows;
-- NP supervision labels;
-- collaborator labels;
-- chart-review labels;
-- credentialing labels;
-- payer enrollment labels;
-- scope policy labels;
-- collaboration agreement labels;
-- medical director oversight labels;
-- route-specific product workbenches for Supervision assignment board, Chart review queue, Medical Director oversight console, Credentialing and payer enrollment tracker, and Scope policy matrix;
-- disabled supervision assignment, chart-review routing, chart-review completion, medical director signoff, credentialing mutation, payer enrollment mutation, scope-policy enforcement, legal-conclusion, API, audit, event, database, workflow, writeback, external-integration, patient-message, clinical, billing, infection-control, and AI controls;
+- due windows;
+- developer sandbox labels;
+- synthetic fixture labels;
+- schema registry labels;
+- contract artifact labels;
+- SDK build labels;
+- event replay labels;
+- API key and environment redaction labels;
+- Codex build harness labels;
+- route-specific product workbenches for Developer portal home, SDK explorer, API key and environment console, Sandbox data seeder, and Codex build harness dashboard;
+- disabled API-key creation, secret display/storage, sandbox creation, fixture generation, fixture seeding, SDK generation/build, schema registration, contract publication, event replay, Codex task execution, audit, event, database, workflow, writeback, external-integration, patient-message, clinical, billing, infection-control, and AI controls;
 - local synthetic action log;
 - developer traceability as a secondary drawer.
 
 ## Allowed local synthetic actions
 
-- filter Supervision review items;
-- sort Supervision review items;
-- select synthetic Supervision review item;
-- open Supervision drawer;
-- mark synthetic Supervision evidence reviewed;
+- filter Developer Platform review items;
+- sort Developer Platform review items;
+- select synthetic Developer Platform review item;
+- open Developer drawer;
+- mark synthetic Developer evidence reviewed;
 - assign synthetic owner label;
-- move synthetic Supervision lane;
-- add synthetic assignment note;
-- add synthetic chart-review note;
-- add synthetic credentialing note;
-- add synthetic scope-policy note;
-- add synthetic oversight note.
+- move synthetic Developer lane;
+- add synthetic sandbox note;
+- add synthetic fixture note;
+- add synthetic schema note;
+- add synthetic contract note;
+- add synthetic SDK note;
+- add synthetic harness note.
 
 ## Forbidden runtime actions
 
 - API calls;
-- supervision assignment;
-- chart-review routing;
-- chart-review completion;
-- medical director signoff;
-- credentialing mutation;
-- payer enrollment mutation;
-- scope-policy enforcement;
-- legal conclusions;
-- payer calls;
+- API-key creation;
+- secret storage;
+- secret display;
+- sandbox creation;
+- fixture patient generation;
+- sandbox data seeding;
+- SDK generation;
+- SDK builds;
+- schema registration;
+- contract publication;
+- event replay;
+- event migration;
+- event replay job creation;
+- Codex task execution;
+- Codex run persistence;
 - authentication;
 - authorization;
 - RBAC enforcement;
@@ -95,6 +102,6 @@ The user must see:
 
 ## Stop condition
 
-M32 is complete as a synthetic full module and is ready for user review.
+M34 is complete as a synthetic full module and is ready for user review.
 
-Do not proceed to M34 or any other module until the user approves or says "Continue with the plan."
+The current build queue has no remaining queued full-module synthetic product UI modules after M34.

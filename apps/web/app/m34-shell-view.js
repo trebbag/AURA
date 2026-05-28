@@ -1,10 +1,10 @@
 import React from 'react';
 
-import { M34DeveloperPlatformDepthClient } from './remaining-module-m07-depth-client.js';
+import { M34DeveloperPlatformProductClient } from './m34-developer-platform-product-client.js';
 import { developerPlatformRuntimeRoutes } from '../src/developer-platform-shells.mjs';
 
 export function M34ShellView({ shell }) {
-  return React.createElement(M34DeveloperPlatformDepthClient, {
+  return React.createElement(M34DeveloperPlatformProductClient, {
     runtimeRoutes: developerPlatformRuntimeRoutes,
     shell
   });

@@ -1329,3 +1329,28 @@ Required product objects:
 Visual goal: a high-trust supervision governance review console for owner NPs, supervised NPs, collaborating physician labels, medical directors, chart review coordinators, credentialing reviewers, scope policy reviewers, and compliance reviewers. The UI should help reviewers see which synthetic supervision packets are ready for human review, which need chart-review, credentialing, payer-enrollment, scope-policy, or medical-director evidence, which are blocked for legal or safety review, and which actions remain disabled. Use operational density, clear safety hierarchy, compact badges, disabled action rails, and strong traceability without making the main viewport feel like a spec dump.
 
 Forbidden design implications: do not show supervision assignment, chart-review routing, chart-review completion, medical director signoff, credentialing mutation, payer enrollment mutation, payer calls, scope-policy enforcement, collaboration-agreement publication, legal conclusions, clinical decisions, billing/coding/claim behavior, audit persistence, workflow launch, or production-readiness claims.
+
+## M34 AURA Developer Platform Product UI Addendum
+
+Design five M34 AURA Developer Platform screens as a synthetic developer operations and contract-readiness review workspace, not an API-key console, SDK generator, CI runner, or static spec viewer:
+
+Routes:
+- `/app/m34/developer-portal-home`
+- `/app/m34/sdk-explorer`
+- `/app/m34/api-key-and-environment-console`
+- `/app/m34/sandbox-data-seeder`
+- `/app/m34/codex-build-harness-dashboard`
+
+Required product objects:
+- synthetic Developer packet cards such as `Synthetic Developer Packet A` through `Synthetic Developer Packet F`;
+- readiness colors green/yellow/red/black;
+- owner labels such as `Developer Platform Lead`, `SDK Reviewer`, `Environment Reviewer`, `Sandbox Reviewer`, `Build Harness Reviewer`, and `Developer Reviewer`;
+- lane labels such as `developer_portal_review`, `sdk_explorer_review`, `environment_console_review`, `sandbox_review`, `build_harness_review`, `developer_ready`, and `human_review_needed`;
+- developer sandbox labels, synthetic fixture labels, schema registry labels, contract artifact labels, SDK build labels, event replay labels, API key environment redaction labels, and Codex build harness labels;
+- selected-packet drawer with local evidence review;
+- local synthetic action log;
+- collapsed developer trace drawer.
+
+Visual goal: a high-trust developer-platform review console for developer leads, SDK reviewers, environment/security reviewers, sandbox reviewers, build harness reviewers, and implementation reviewers. The UI should help reviewers see which synthetic Developer Platform packets are ready for human review, which need SDK, environment, sandbox, contract, schema, replay, or harness evidence, which are blocked for security review, and which actions remain disabled. Use operational density, clear safety hierarchy, compact badges, disabled action rails, and strong traceability without making the main viewport feel like a spec dump.
+
+Forbidden design implications: do not show API-key creation, secret display/storage, credential validation, sandbox creation, fixture-patient generation, fixture seeding, SDK generation, SDK builds, schema registration, contract publication, generated-code publishing, event replay, event migration, Codex task execution, Codex run persistence, CI/CD execution, cloud calls, audit persistence, workflow launch, or production-readiness claims.

@@ -581,3 +581,20 @@ M32-specific component candidates to extract if this pattern repeats:
 - `SupervisionStateCoverage` for loading, empty, ready, chart-review-blocked, credentialing-blocked, scope-policy-blocked, permission-denied, and error states.
 
 Do not create components that imply supervision assignment, chart-review routing, chart-review completion, medical-director signoff, credentialing mutation, payer-enrollment mutation, scope-policy enforcement, legal conclusions, audit persistence, event emission, workflow routing, external integration behavior, clinical actions, billing actions, claims, or writeback.
+
+## M34 AURA Developer Platform Product UI Addendum
+
+Existing reusable pieces used by M34:
+- `AuraProductShell`
+- `DevTraceDrawer`
+- `ReadinessBadge`
+- `StatusChip`
+
+M34-specific component candidates to extract if this pattern repeats:
+- `DeveloperPlatformReviewCard` for synthetic sandbox, fixture, schema registry, contract artifact, SDK build, event replay, API key environment, and Codex harness labels.
+- `DeveloperPlatformReviewDrawer` for selected-packet evidence review and local owner/lane controls.
+- `DeveloperPlatformReadinessBreakdown` for sandbox, fixture, schema registry, contract artifact, SDK build, event replay, API key environment, and Codex harness labels.
+- `DeveloperPlatformRouteSpecificPanel` for developer portal, SDK explorer, API key/environment console, sandbox seeder, and Codex build harness screen intent.
+- `DeveloperPlatformStateCoverage` for loading, empty, ready, secret-redacted, sandbox-disabled, contract-drift, permission-denied, and error states.
+
+Do not create components that imply API-key creation, secret display/storage, sandbox creation, fixture-patient generation, sandbox data seeding, SDK generation/builds, schema registration, contract publication, event replay, event migration, Codex task execution, Codex run persistence, audit persistence, event emission, workflow routing, external integration behavior, clinical actions, billing actions, claims, or writeback.

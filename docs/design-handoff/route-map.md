@@ -995,3 +995,14 @@ Routes:
 - `/app/m32/scope-policy-matrix` - Scope policy review without scope-policy enforcement, collaboration-agreement publication, or legal conclusions.
 
 Required user actions are synthetic only: filter, sort, select Supervision cards, open the Supervision drawer, mark evidence reviewed locally, assign owner labels, move local lane labels, and add assignment/chart-review/credentialing/scope-policy/oversight notes. Auth and role requirements are displayed as source-backed role labels only; no RBAC/ABAC enforcement, supervision assignment, chart-review completion, medical-director signoff, credentialing mutation, payer-enrollment mutation, scope-policy enforcement, audit persistence, or Supervision runtime behavior is implemented.
+
+## M34 AURA Developer Platform Product UI Addendum
+
+Routes:
+- `/app/m34/developer-portal-home` - Developer portal review without sandbox creation, API-key creation, contract publication, or runtime execution.
+- `/app/m34/sdk-explorer` - SDK and contract review without SDK generation, SDK builds, package-registry calls, or artifact publishing.
+- `/app/m34/api-key-and-environment-console` - API key and environment review without key creation, secret display/storage, cloud calls, or credential validation.
+- `/app/m34/sandbox-data-seeder` - Sandbox and fixture review without sandbox creation, fixture patient generation, fixture seeding, or patient-like records.
+- `/app/m34/codex-build-harness-dashboard` - Codex build harness review without Codex task execution, Codex run persistence, event replay, or workflow routing.
+
+Required user actions are synthetic only: filter, sort, select Developer Platform cards, open the Developer drawer, mark evidence reviewed locally, assign owner labels, move local lane labels, and add sandbox/fixture/schema/contract/SDK/harness notes. Auth and role requirements are displayed as source-backed role labels only; no RBAC/ABAC enforcement, API-key creation, secret display/storage, sandbox creation, fixture generation/seeding, SDK generation/builds, schema registration, contract publication, event replay, Codex task execution, audit persistence, or Developer Platform runtime behavior is implemented.

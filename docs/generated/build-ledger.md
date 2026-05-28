@@ -26,9 +26,75 @@ All real runtime side effects remain disabled.
 
 The default review cadence is now one full module per review cycle.
 
-## M32 Product UI Module Review Checkpoint
+## M34 Product UI Module Review Checkpoint
 
 Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M34-S01` `/app/m34/developer-portal-home`
+- `M34-S02` `/app/m34/sdk-explorer`
+- `M34-S03` `/app/m34/api-key-and-environment-console`
+- `M34-S04` `/app/m34/sandbox-data-seeder`
+- `M34-S05` `/app/m34/codex-build-harness-dashboard`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- `docs/design-handoff/data-contracts.md`
+- `docs/design-handoff/component-needs.md`
+- `docs/design-handoff/backend-boundaries.md`
+- `docs/design-handoff/figma-prompt.md`
+- `apps/web/app/m34-shell-view.js`
+- `apps/web/app/m34-developer-platform-product-client.js`
+- `apps/web/src/state/useSyntheticDeveloperPlatformStore.js`
+- `apps/web/src/product-ui/m34-product-module-smoke.mjs`
+
+Implementation evidence:
+- M34 now renders a full-module Developer Platform product UI across all five source-backed routes.
+- The main M34 route experience is product UI, not a static source-trace shell.
+- The Developer portal home, SDK explorer, API key and environment console, Sandbox data seeder, and Codex build harness dashboard each have route-specific workbench content.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic Developer Platform packet selection, evidence review, owner assignment, lane movement, local sandbox/fixture/schema/contract/SDK/harness notes, and local action log updates.
+- All behavior is local synthetic UI state only.
+- No API calls, API-key creation, secret storage/display, sandbox creation, fixture patient generation, sandbox data seeding, SDK generation/builds, schema registration, contract publication, event replay/migration/replay jobs, Codex task execution, Codex run persistence, authentication, authorization, RBAC/ABAC enforcement, audit event logging, audit persistence, event emission/consumption, database writes, workflow routing, EHR/PM writeback, model gateway calls, external integrations, patient messaging, clinical finalization, billing/coding/claim/order finalization, medical-necessity decisions, infection-control overrides, AI behavior, or product runtime behavior were enabled.
+
+Healthcare, privacy, security, and compliance safety review:
+- The module is synthetic Developer Platform review UI only.
+- It displays developer packet, sandbox, fixture, schema registry, contract artifact, SDK build, event replay, API key environment, Codex harness, and human-review labels only.
+- It does not create, rotate, display, store, or validate API keys, secrets, credentials, connection strings, private keys, or tokens.
+- It does not create developer sandboxes, seed sandbox data, generate fixture patients, run SDK builds, execute Codex tasks, register schemas, publish contracts, replay events, migrate events, persist audit records, emit events, or write back.
+- It does not display PHI, patient-like identifiers, credential values, secrets, payload snippets, clinical free text, billing free text, AI output, external identifiers, or patient communications.
+- It does not diagnose, order, code, bill, determine medical necessity, deny care, override infection-control policy, send patient communications, or make legal/financial conclusions.
+
+Tests run for this checkpoint:
+- `node apps/web/src/developer-platform-runtime-smoke.mjs`
+- `node apps/web/src/product-ui/m34-product-module-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+
+Browser verification:
+- Captured `M34-S01` through `M34-S05` screenshots under `.codex-session/screenshots/m34-full-product-module/`.
+- The local dev server returned `200` for all five M34 review routes.
+- Screenshot verification confirmed the `data-m34-product-ui-finalized="true"` marker and source traceability after the primary product content.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M32 Supervision` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M34 Developer Platform` as `Review`.
+- No remaining module is currently marked `Queued`.
+
+Stop condition:
+- Stop for user review before starting runtime activation, backend persistence, API wiring, event runtime, database work, AI runtime, or a new product phase.
+
+## M32 Product UI Module Review Checkpoint
+
+Status: Done after user continued the build queue.
 
 Routes implemented as product-first synthetic UI:
 - `M32-S01` `/app/m32/supervision-assignment-board`

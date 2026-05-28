@@ -3234,6 +3234,31 @@ Backend endpoint/server action used: none. The M22 product UI uses local in-memo
 
 Validation requirements: local owner and lane labels must come from the synthetic option set; evidence review is idempotent; local notes are display labels only and must not be sent to a server.
 
+## M34 AURA Developer Platform Product UI Addendum
+
+Displayed synthetic fields:
+- `packetLabel`: example `Synthetic Developer Packet A`; not editable.
+- `timeLabel`: example `08:00`; not editable.
+- `reviewTypeLabel`: example `Developer portal home review`; not editable.
+- `ownerLabel`: example `Developer Platform Lead`; editable only as local synthetic owner assignment.
+- `laneLabel`: examples `developer_portal_review`, `sdk_explorer_review`, `environment_console_review`, `sandbox_review`, `build_harness_review`, `developer_ready`, `human_review_needed`; editable only as local synthetic lane movement.
+- `readinessLabel`: examples `readiness_green`, `readiness_yellow`, `readiness_red`, `readiness_black`; derived from local synthetic lane label.
+- `scoreLabel`: examples `90`, `74`, `42`, `16`; derived display label only, not runtime, security, contract, or CI readiness calculation.
+- `sandboxLabel`: example `developer sandbox creation blocked label`; not editable except local sandbox note.
+- `fixtureLabel`: example `fixture seeding disabled label`; not editable except local fixture note.
+- `schemaRegistryLabel`: example `schema registry mutation blocked label`; not editable except local schema note.
+- `contractArtifactLabel`: example `contract artifact publication blocked label`; not editable except local contract note.
+- `sdkBuildLabel`: example `SDK generation blocked label`; not editable except local SDK note.
+- `eventReplayLabel`: example `event replay blocked label`; display-only.
+- `apiKeyEnvironmentLabel`: example `API key and secret values redacted label`; display-only redaction label, never a secret value.
+- `codexHarnessLabel`: example `Codex task execution blocked label`; not editable except local harness note.
+- `dueWindowLabel`: examples `first wave`, `mid-morning`, `midday`, `afternoon`; not editable.
+- `auditRef`: always `not_persisted`.
+
+Backend endpoint/server action used: none. The M34 product UI uses local in-memory synthetic state only. Do not expose PHI, patient identifiers, patient-like records, API keys, secret values, key fragments, tokens, credentials, private keys, connection strings, payload snippets, SDK artifacts, generated code, replay payloads, audit payloads, clinical free text, billing free text, AI output, coordinates, or external IDs.
+
+Validation requirements: local owner and lane labels must come from the synthetic option set; evidence review is idempotent; local notes are display labels only and must not be sent to a server.
+
 ## M32 AURA Supervision Product UI Addendum
 
 Displayed synthetic fields:
