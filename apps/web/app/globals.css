@@ -915,6 +915,468 @@ a {
   background: #f8fcfa;
 }
 
+.aura-product-shell {
+  min-height: 100vh;
+  background: #eef2f6;
+}
+
+.aura-product-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border-bottom: 1px solid #d8e0ea;
+  padding: 14px clamp(16px, 3vw, 34px);
+  background: #ffffff;
+}
+
+.aura-product-brand,
+.aura-product-context,
+.aura-card-chip-row,
+.aura-drawer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.aura-product-brand strong {
+  color: #17253d;
+  font-size: 18px;
+}
+
+.aura-product-brand span,
+.aura-product-context span {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.aura-product-main {
+  display: grid;
+  gap: 18px;
+  max-width: 1540px;
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 32px);
+}
+
+.aura-product-hero,
+.aura-command-center > section,
+.aura-dev-trace-drawer,
+.aura-task-drawer,
+.aura-readiness-breakdown,
+.aura-command-side-panel article {
+  border: 1px solid #d8e0ea;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.06);
+}
+
+.aura-product-hero {
+  display: grid;
+  gap: 8px;
+  padding: clamp(20px, 4vw, 34px);
+}
+
+.aura-product-eyebrow {
+  margin: 0;
+  color: #2455a6;
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.aura-product-hero h1 {
+  margin: 0;
+  color: #17253d;
+  font-size: clamp(34px, 5vw, 56px);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.aura-product-hero p,
+.aura-command-metric p,
+.aura-pod-grid p,
+.aura-task-drawer p,
+.aura-mini-row span {
+  margin: 0;
+  color: #475569;
+  line-height: 1.45;
+}
+
+.aura-command-center {
+  display: grid;
+  gap: 18px;
+}
+
+.aura-module-route-nav {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.aura-module-route-nav a {
+  border: 1px solid #cad6e5;
+  border-radius: 8px;
+  color: #17253d;
+  font-size: 13px;
+  font-weight: 900;
+  padding: 10px 12px;
+  text-decoration: none;
+}
+
+.aura-module-route-nav a[aria-current='page'] {
+  background: #17253d;
+  border-color: #17253d;
+  color: #ffffff;
+}
+
+.aura-command-summary,
+.aura-readiness-distribution,
+.aura-pod-panel,
+.aura-command-filters,
+.aura-readiness-breakdown,
+.aura-command-side-panel,
+.aura-safety-footer {
+  padding: 18px;
+}
+
+.aura-command-summary {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.aura-command-metric {
+  display: grid;
+  gap: 8px;
+  border-left: 5px solid #64748b;
+  padding: 8px 12px;
+}
+
+.aura-command-metric-green {
+  border-left-color: #1f7a4f;
+}
+
+.aura-command-metric-yellow {
+  border-left-color: #c17a00;
+}
+
+.aura-command-metric-red {
+  border-left-color: #b42318;
+}
+
+.aura-command-metric span,
+.aura-pod-panel h2,
+.aura-task-item span,
+.aura-task-drawer label,
+.aura-readiness-breakdown h2,
+.aura-command-side-panel h2,
+.aura-dev-trace-drawer h2 {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.aura-command-metric strong {
+  color: #17253d;
+  font-size: 30px;
+}
+
+.aura-readiness-distribution,
+.aura-pod-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.aura-readiness-distribution article,
+.aura-pod-grid article {
+  display: grid;
+  gap: 8px;
+  border: 1px solid #dfe7ef;
+  border-radius: 8px;
+  padding: 14px;
+  background: #f8fafc;
+}
+
+.aura-readiness-distribution strong,
+.aura-pod-grid strong,
+.aura-patient-visit-card h2,
+.aura-task-drawer h2,
+.aura-task-item strong,
+.aura-mini-row strong {
+  color: #17253d;
+}
+
+.aura-status-chip,
+.aura-readiness-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  border: 1px solid #cfd8e3;
+  border-radius: 999px;
+  padding: 4px 10px;
+  color: #17253d;
+  background: #f8fafc;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.aura-readiness-green,
+.aura-readiness-border-green {
+  border-color: #1f7a4f;
+}
+
+.aura-readiness-yellow,
+.aura-readiness-border-yellow {
+  border-color: #c17a00;
+}
+
+.aura-readiness-red,
+.aura-readiness-border-red {
+  border-color: #b42318;
+}
+
+.aura-readiness-black,
+.aura-readiness-border-black {
+  border-color: #111827;
+}
+
+.aura-command-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.aura-command-filters label {
+  display: grid;
+  gap: 6px;
+  min-width: 210px;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.aura-command-filters select,
+.aura-command-filters button,
+.aura-task-item select,
+.aura-task-item button,
+.aura-drawer-actions button {
+  min-height: 40px;
+  border: 1px solid #cfd8e3;
+  border-radius: 8px;
+  padding: 8px 10px;
+  color: #17253d;
+  background: #ffffff;
+  font: inherit;
+  font-weight: 800;
+}
+
+.aura-command-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(340px, 0.65fr);
+  gap: 18px;
+}
+
+.aura-patient-grid-v2 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.aura-patient-visit-card {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  min-height: 300px;
+  border: 1px solid #d8e0ea;
+  border-top-width: 5px;
+  border-radius: 8px;
+  padding: 16px;
+  color: #17253d;
+  background: #ffffff;
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.06);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.aura-patient-visit-card.is-selected {
+  border-color: #2455a6;
+  box-shadow: 0 0 0 3px rgba(36, 85, 166, 0.14), 0 14px 30px rgba(15, 23, 42, 0.08);
+}
+
+.aura-card-topline,
+.aura-patient-visit-card footer,
+.aura-task-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.aura-patient-visit-card h2,
+.aura-patient-visit-card p,
+.aura-patient-visit-card footer {
+  margin: 0;
+}
+
+.aura-visit-status-list {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+}
+
+.aura-visit-status-list div {
+  display: grid;
+  gap: 2px;
+}
+
+.aura-visit-status-list dt {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.aura-visit-status-list dd {
+  margin: 0;
+  color: #17253d;
+  font-size: 13px;
+}
+
+.aura-task-drawer {
+  display: grid;
+  align-self: start;
+  gap: 14px;
+  padding: 18px;
+}
+
+.aura-task-list {
+  display: grid;
+  gap: 10px;
+}
+
+.aura-task-item {
+  border: 1px solid #dfe7ef;
+  border-radius: 8px;
+  padding: 12px;
+  background: #f8fafc;
+}
+
+.aura-task-item.is-complete {
+  background: #f2faf5;
+}
+
+.aura-task-item div,
+.aura-task-item label {
+  display: grid;
+  gap: 5px;
+}
+
+.aura-readiness-breakdown {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+}
+
+.aura-readiness-domain-list {
+  display: grid;
+  gap: 10px;
+}
+
+.aura-readiness-domain {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.9fr) minmax(180px, 1fr) 44px;
+  gap: 12px;
+  align-items: center;
+  border: 1px solid #dfe7ef;
+  border-left-width: 5px;
+  border-radius: 8px;
+  padding: 12px;
+  background: #fbfdff;
+}
+
+.aura-readiness-domain div {
+  display: grid;
+  gap: 4px;
+}
+
+.aura-readiness-domain span,
+.aura-readiness-domain em {
+  color: #64748b;
+  font-size: 13px;
+  font-style: normal;
+}
+
+.aura-readiness-domain meter {
+  width: 100%;
+}
+
+.aura-command-side-panel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.aura-command-side-panel article {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+}
+
+.aura-command-side-panel h2,
+.aura-dev-trace-drawer h2 {
+  margin: 0;
+}
+
+.aura-mini-row {
+  display: grid;
+  gap: 4px;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 8px;
+}
+
+.aura-action-log-item {
+  display: block;
+  color: #475569;
+  font-size: 13px;
+}
+
+.aura-safety-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.aura-dev-trace-drawer {
+  padding: 16px;
+}
+
+.aura-dev-trace-drawer summary {
+  cursor: pointer;
+  color: #17253d;
+  font-weight: 900;
+}
+
+.aura-dev-trace-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 14px;
+}
+
+.aura-dev-trace-grid article {
+  border: 1px solid #dfe7ef;
+  border-radius: 8px;
+  padding: 12px;
+  background: #f8fafc;
+}
+
 .workflow-rail-compact {
   gap: 12px;
   padding: 14px 16px;
@@ -1333,6 +1795,13 @@ a {
   .previsit-source-grid,
   .product-previsit-hero-grid,
   .product-patient-grid,
+  .aura-command-summary,
+  .aura-readiness-distribution,
+  .aura-pod-grid,
+  .aura-command-layout,
+  .aura-patient-grid-v2,
+  .aura-command-side-panel,
+  .aura-dev-trace-grid,
   .product-prep-grid,
   .product-card-grid,
   .product-handoff-grid,
@@ -1350,12 +1819,15 @@ a {
   }
 
   .product-workqueue-layout,
-  .score-breakdown-row {
+  .score-breakdown-row,
+  .aura-readiness-domain {
     grid-template-columns: 1fr;
   }
 
-  .product-task-row {
+  .product-task-row,
+  .aura-task-item {
     grid-template-columns: minmax(0, 1fr);
+    display: grid;
   }
 }
 
@@ -1369,6 +1841,13 @@ a {
   .previsit-source-grid,
   .product-previsit-hero-grid,
   .product-patient-grid,
+  .aura-command-summary,
+  .aura-readiness-distribution,
+  .aura-pod-grid,
+  .aura-command-layout,
+  .aura-patient-grid-v2,
+  .aura-command-side-panel,
+  .aura-dev-trace-grid,
   .product-prep-grid,
   .product-card-grid,
   .product-handoff-grid,
@@ -1388,5 +1867,217 @@ a {
 
   .workflow-rail-header {
     display: grid;
+  }
+}
+
+.aura-scrub-board {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(4, minmax(220px, 1fr));
+}
+
+.aura-scrub-column {
+  background: #f8fafc;
+  border: 1px solid #d9e2ef;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px;
+}
+
+.aura-scrub-column h2,
+.aura-scrub-card h3,
+.aura-huddle-issue-card h2,
+.aura-handoff-context-card h3,
+.aura-side-rail h2 {
+  color: #16213a;
+  line-height: 1.25;
+  margin: 0 0 6px;
+}
+
+.aura-scrub-column h2 {
+  font-size: 0.92rem;
+}
+
+.aura-scrub-card,
+.aura-huddle-issue-card,
+.aura-handoff-context-card,
+.aura-handoff-section,
+.aura-lock-status-panel,
+.aura-lock-grid article,
+.aura-side-rail,
+.aura-prep-grid article {
+  background: #ffffff;
+  border: 1px solid #d7e0ec;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+  padding: 14px;
+}
+
+.aura-inline-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.aura-inline-actions button,
+.aura-inline-actions select,
+.aura-section-heading-row button,
+.aura-handoff-section button {
+  background: #ffffff;
+  border: 1px solid #c7d3e3;
+  border-radius: 8px;
+  color: #17223a;
+  font: inherit;
+  font-weight: 700;
+  min-height: 38px;
+  padding: 8px 10px;
+}
+
+.aura-inline-actions button:not(:disabled):hover,
+.aura-section-heading-row button:not(:disabled):hover,
+.aura-handoff-section button:not(:disabled):hover {
+  border-color: #2463eb;
+  color: #1742a4;
+}
+
+.aura-inline-actions button:disabled,
+.aura-handoff-section button:disabled {
+  background: #eef3f8;
+  color: #65738a;
+  cursor: not-allowed;
+}
+
+.aura-huddle-layout,
+.aura-lock-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+}
+
+.aura-huddle-list {
+  display: grid;
+  gap: 12px;
+}
+
+.aura-huddle-issue-card.is-discussed,
+.aura-handoff-section.is-verified {
+  border-color: #18825b;
+}
+
+.aura-side-rail {
+  align-self: start;
+  display: grid;
+  gap: 10px;
+}
+
+.aura-side-rail p {
+  color: #34435c;
+  margin: 0 0 8px;
+}
+
+.aura-lock-status-panel {
+  align-items: center;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+
+.aura-lock-status-panel h2 {
+  color: #16213a;
+  font-size: 1.45rem;
+  margin: 0;
+  text-transform: capitalize;
+}
+
+.aura-lock-status-panel p {
+  color: #34435c;
+  margin: 6px 0 0;
+}
+
+.aura-handoff-preview {
+  background: #ffffff;
+  border: 1px solid #d7e0ec;
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+}
+
+.aura-handoff-preview.is-compact .aura-handoff-section-list {
+  grid-template-columns: 1fr;
+}
+
+.aura-section-heading-row {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.aura-section-heading-row h2 {
+  color: #16213a;
+  font-size: 1.35rem;
+  margin: 0;
+}
+
+.aura-handoff-section-list,
+.aura-prep-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.aura-handoff-section {
+  align-items: start;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.aura-handoff-section strong,
+.aura-prep-grid strong {
+  color: #16213a;
+}
+
+.aura-handoff-section p,
+.aura-prep-grid span {
+  color: #34435c;
+  margin: 4px 0 0;
+}
+
+.aura-prep-grid article {
+  display: grid;
+  gap: 4px;
+}
+
+@media (max-width: 1100px) {
+  .aura-scrub-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .aura-lock-status-panel,
+  .aura-huddle-layout,
+  .aura-lock-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .aura-scrub-board,
+  .aura-handoff-section-list,
+  .aura-prep-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .aura-section-heading-row,
+  .aura-handoff-section {
+    align-items: stretch;
+    grid-template-columns: 1fr;
   }
 }

@@ -658,3 +658,159 @@ The current M07-depth pass keeps the same 95 routes but changes the primary revi
 | M29, M30, M31, M32, M33 | 25 | Excellence, playbook, specialty, supervision, and value-based operating-model review surfaces. | Select synthetic packets locally; review operating-model labels; keep activation/signoff/reporting disabled. | Role labels are metadata only; no RBAC/ABAC enforcement. |
 
 All 95 routes remain synthetic-only and side-effect-free.
+
+## M11 RevCycle Full Product Module Notes
+
+M11 RevCycle is now a full-module synthetic product UI review surface. Its five routes no longer rely on the shared clinic-day card renderer; they use a module-specific revenue-readiness workbench with synthetic visit cards, revenue lanes, owner labels, due windows, estimate/GFE readiness labels, patient-responsibility context, financial-assistance review labels, local non-persistent interactions, and secondary developer traceability.
+
+| Route | Current built purpose | Required user actions | Auth / role requirements |
+|---|---|---|---|
+| `/app/m11/revenue-readiness-board` | Synthetic revenue readiness board with eligibility, benefits, estimate/GFE, responsibility, and assistance labels. | Select a synthetic revenue item; review revenue blocker labels; no payer calls, estimates, payments, financial-assistance routing, charges, claims, collections pressure, or care denial. | Role labels are metadata only; no live auth or RBAC enforcement. |
+| `/app/m11/estimate-gfe-workbench` | Synthetic estimate and GFE workbench with source freshness, service mix dependency, benefit context, and disabled estimate/GFE generation. | Select a synthetic revenue item; review estimate and GFE labels; no calculation, generation, sending, payer notice decisioning, or persistence. | Role labels are metadata only. |
+| `/app/m11/patient-responsibility-panel` | Synthetic patient-responsibility review panel emphasizing respectful financial experience and assistance prompts. | Select a synthetic revenue item; add local assistance note; no payment collection, collections pressure, financial decision, or denial of care. | Role labels are metadata only. |
+| `/app/m11/payment-plan-assistant` | Synthetic payment-plan boundary surface showing draft labels and human approval requirements. | Review payment-plan boundary labels locally; no payment capture, plan creation, audit persistence, or writeback. | Role labels are metadata only. |
+| `/app/m11/financial-assistance-router` | Synthetic financial-assistance routing context with human-review labels and disabled routing. | Add local assistance note; review owner labels; no routing, approval, messaging, persistence, or payer behavior. | Role labels are metadata only. |
+
+## M12 Auth Full Product Module Notes
+
+M12 Auth is now a full-module synthetic product UI review surface. Its five routes no longer rely on the shared PreVisit support renderer; they use a module-specific Auth readiness workbench with synthetic visit cards, Auth lanes, owner labels, due windows, payer-rule source labels, authorization readiness labels, referral readiness labels, medical-necessity human-review boundaries, denial-prevention watch labels, local non-persistent interactions, and secondary developer traceability.
+
+| Route | Current built purpose | Required user actions | Auth / role requirements |
+|---|---|---|---|
+| `/app/m12/payer-rules-library` | Synthetic payer rules library with source freshness, visit-type dependency, and disabled rule evaluation/publishing labels. | Select a synthetic Auth item; review payer rule packet labels; no payer-rule evaluation, payer calls, policy publishing, or persistence. | Role labels are metadata only; no live auth or RBAC enforcement. |
+| `/app/m12/authorization-workbench` | Synthetic authorization workbench with packet completeness, source metadata, and human-review owner labels. | Select a synthetic Auth item; review authorization labels; no authorization submission, payer decision ingestion, audit persistence, or writeback. | Role labels are metadata only. |
+| `/app/m12/referral-tracker` | Synthetic referral tracker with source status, front-desk dependency, owner, and due-window labels. | Add local referral note; review referral labels; no referral routing, payer call, EHR/PM writeback, or workflow routing. | Role labels are metadata only. |
+| `/app/m12/medical-necessity-checker` | Synthetic medical-necessity boundary view with evidence-readiness labels and NP decision-needed labels. | Add local boundary note; review evidence labels; no medical-necessity determination, clinical decisioning, billing decisioning, or finalization. | Role labels are metadata only. |
+| `/app/m12/denial-prevention-queue` | Synthetic denial-prevention watchlist with preventable-risk labels and disabled denial/appeal/claim actions. | Add local prevention note; review watch labels; no denial decisioning, claim behavior, appeal behavior, or denial of care. | Role labels are metadata only. |
+
+## M13 QualityGuard Full Product Module Notes
+
+M13 QualityGuard is now a full-module synthetic product UI review surface. Its five routes no longer rely on the shared clinic-day renderer; they use a module-specific QualityGuard workbench with synthetic visit cards, quality readiness lanes, owner labels, due windows, measure context labels, care-gap review labels, exclusion placeholders, outcome trend source labels, local non-persistent interactions, and secondary developer traceability.
+
+| Route | Current built purpose | Required user actions | Auth / role requirements |
+|---|---|---|---|
+| `/app/m13/qualityguard-registry` | Synthetic QualityGuard registry with measure context, care-gap source labels, exclusion placeholder labels, trend labels, and disabled quality actions. | Select a synthetic QualityGuard item; review registry lane labels; no measure evaluation, gap classification, exclusion recording, outreach, reporting, audit persistence, or writeback. | Role labels are metadata only; no live auth or RBAC enforcement. |
+| `/app/m13/care-gap-workbench` | Synthetic care-gap workbench with source labels, readiness dependencies, NP review labels, and disabled closure/classification controls. | Add local care-gap review note; review source labels; no care-gap classification, closure, outreach, or clinical decisioning. | Role labels are metadata only. |
+| `/app/m13/measure-definition-studio` | Synthetic measure definition studio with source metadata and draft-boundary labels. | Add local measure-boundary note; review source labels; no measure simulation, evaluation, publishing, score calculation, or report generation. | Role labels are metadata only. |
+| `/app/m13/structured-exclusion-panel` | Synthetic structured exclusion review with placeholder evidence labels and human-review requirements. | Add local exclusion-review note; review placeholder labels; no exclusion or declination recording, clinical appropriateness determination, audit persistence, or writeback. | Role labels are metadata only. |
+| `/app/m13/outcome-trend-explorer` | Synthetic outcome trend explorer with trend source labels and disabled calculation/export controls. | Add local trend note; review trend labels; no metric refresh, quality score calculation, registry export, quality report submission, or persisted snapshot. | Role labels are metadata only. |
+
+## M15 CareOps Full Product Module Notes
+
+M15 CareOps is now a full-module synthetic product UI review surface. Its five routes no longer rely on the lighter continuity renderer; they use a module-specific care-management readiness workbench with synthetic patient cards, CareOps lanes, owner labels, due windows, program opportunity labels, consent readiness labels, draft care-plan labels, monthly activity boundaries, duplicate billing review labels, local non-persistent interactions, and secondary developer traceability.
+
+| Route | Current built purpose | Required user actions | Auth / role requirements |
+|---|---|---|---|
+| `/app/m15/careops-eligibility-registry` | Synthetic CareOps opportunity registry with program, consent, coverage, duplicate-review, and disabled eligibility/enrollment labels. | Select a synthetic CareOps item; review opportunity labels; no eligibility detection, enrollment activation, consent capture, outreach, billing readiness, audit persistence, or writeback. | Role labels are metadata only; no live auth or RBAC enforcement. |
+| `/app/m15/tcm-command-flow` | Synthetic TCM continuity flow with discharge source, contact preparation, face-to-face window, and duplicate TCM labels. | Add local TCM continuity note; review transition labels; no TCM workflow start, outreach, scheduling, medication review completion, audit persistence, or writeback. | Role labels are metadata only. |
+| `/app/m15/ccm-apcm-enrollment-panel` | Synthetic CCM/APCM enrollment-readiness panel with consent, care-plan, coverage, and supervision-review labels. | Add local enrollment-boundary note; review enrollment labels; no program activation, enrollment, consent capture, care-plan approval, messaging, audit persistence, or writeback. | Role labels are metadata only. |
+| `/app/m15/rpm-device-board` | Synthetic RPM device-readiness board with device fit, transmission, escalation, and monthly communication labels. | Add local RPM device-readiness note; review device labels; no device assignment, monitoring, alert routing, monthly activity tracking, billing calculation, or persistence. | Role labels are metadata only. |
+| `/app/m15/care-plan-builder` | Synthetic care-plan draft builder with draft goal, staff task, source evidence, and monthly-period labels. | Add local care-plan draft note; review draft sections; no care-plan creation, approval, publication, monthly period opening, patient messaging, or writeback. | Role labels are metadata only. |
+
+## M21 Charge Integrity Full Product Module Notes
+
+M21 Charge Integrity is now a full-module synthetic product UI review surface. Its five routes no longer rely on the lighter review renderer; they use a module-specific Charge Integrity workbench with synthetic patient cards, Charge Integrity lanes, owner labels, due windows, prebill labels, charge candidate source labels, documentation support labels, coding and medical-necessity boundary labels, risk-evidence source labels, denial-learning review labels, local non-persistent interactions, and secondary developer traceability.
+
+| Route | Current built purpose | Required user actions | Auth / role requirements |
+|---|---|---|---|
+| `/app/m21/claimguard-prebill-board` | Synthetic ClaimGuard prebill board with charge-readiness labels, documentation support, coding review boundaries, and disabled prebill/claim actions. | Select a synthetic Charge Integrity item; review prebill labels; no claim scoring, hold creation, charge finalization, claim release, audit persistence, or writeback. | Role labels are metadata only; no live auth or RBAC enforcement. |
+| `/app/m21/charge-candidate-queue` | Synthetic charge candidate queue with source labels and human-review boundaries. | Add local charge candidate note; review candidate labels; no charge creation, approval, coding finalization, PM writeback, or claim submission. | Role labels are metadata only. |
+| `/app/m21/documentation-gap-panel` | Synthetic documentation gap panel with source support and medical-necessity boundaries. | Add local documentation note; review documentation labels; no sufficiency decision, provider query, documentation hold, medical-necessity finalization, or billing action. | Role labels are metadata only. |
+| `/app/m21/risk-adjustment-evidence-viewer` | Synthetic risk evidence viewer with source freshness and diagnosis-evidence boundary labels. | Add local risk evidence note; review source labels; no diagnosis conclusion, risk adjustment, payer export, or claim behavior. | Role labels are metadata only. |
+| `/app/m21/denial-learning-console` | Synthetic denial learning console with review-only denial category, fix, and training labels. | Add local denial learning note; review denial labels; no root-cause logging, rule update, training assignment, appeal submission, or automation. | Role labels are metadata only. |
+
+## M33 Value Studio Full Product Module Notes
+
+M33 Value Studio is now a full-module synthetic product UI review surface. Its five routes no longer rely on the shared remaining-module renderer; they use a module-specific value-based contract workbench with synthetic patient cards, Value Studio lanes, owner labels, due windows, contract performance labels, Stars/HEDIS labels, risk-evidence boundaries, attribution source labels, incentive opportunity labels, local non-persistent interactions, and secondary developer traceability.
+
+| Route | Current built purpose | Required user actions | Auth / role requirements |
+|---|---|---|---|
+| `/app/m33/value-based-contract-cockpit` | Synthetic value-based contract cockpit with contract scorecard, payer performance, measure dependency, and disabled contract action labels. | Select a synthetic Value Studio item; review contract labels; no contract import, performance calculation, payer update, export, audit persistence, or writeback. | Role labels are metadata only; no live auth or RBAC enforcement. |
+| `/app/m33/stars-and-hedis-performance-studio` | Synthetic Stars/HEDIS performance studio with measure readiness and quality publication boundaries. | Add local Stars/HEDIS note; review measure labels; no measure evaluation, gap closure, score calculation, payer report, or publication. | Role labels are metadata only. |
+| `/app/m33/risk-adjustment-review-board` | Synthetic risk adjustment review board with source evidence and diagnosis/risk boundaries. | Add local risk review note; review risk labels; no diagnosis conclusion, risk adjustment, coding completion, payer export, or claim behavior. | Role labels are metadata only. |
+| `/app/m33/payer-attribution-explorer` | Synthetic payer attribution explorer with source, panel, and alignment labels. | Add local attribution note; review attribution labels; no roster import, payer call, attribution update, contract mutation, or persistence. | Role labels are metadata only. |
+| `/app/m33/incentive-opportunity-modeler` | Synthetic incentive opportunity modeler with opportunity, lever, dependency, and payout-boundary labels. | Add local incentive note; review incentive labels; no incentive modeling, financial decision, opportunity publication, payer export, or payer submission. | Role labels are metadata only. |
+
+## M19 Command Center Full Product Module Notes
+
+M19 Command Center is now a full-module synthetic product UI review surface. Its five routes no longer rely on the shared next-clinic-day renderer; they use a module-specific clinic-flow workbench with synthetic patient cards, Command Center lanes, owner labels, due windows, NP pod labels, MA pod labels, schedule pressure labels, room-state labels, staff-load labels, bottleneck labels, intervention boundary labels, autopilot governance labels, local non-persistent interactions, and secondary developer traceability.
+
+| Route | Current built purpose | Required user actions | Auth / role requirements |
+|---|---|---|---|
+| `/app/m19/flow-command-center` | Synthetic flow command center with schedule pressure, room state, front-desk pressure, rooming pressure, intervention boundary, and disabled flow action labels. | Select a synthetic Command Center item; review flow labels; no live RTLS, delay prediction, wait-time calculation, intervention approval, room assignment, audit persistence, or writeback. | Role labels are metadata only; no live auth or RBAC enforcement. |
+| `/app/m19/dynamic-sequence-optimizer` | Synthetic sequence review surface with sequence pressure, late-arrival, dependency, and telehealth-conversion labels. | Add local sequence/recovery note; review sequence labels; no optimizer execution, sequence changes, rescheduling, workflow routing, patient messaging, or telehealth conversion. | Role labels are metadata only. |
+| `/app/m19/staff-load-map` | Synthetic staff load map with NP pod, MA pod, front desk, support-role, and load-pressure labels. | Add local staff-load note; review role pressure labels; no staff redeployment, productivity scoring, assignment update, staff-location tracking, or persistence. | Role labels are metadata only. |
+| `/app/m19/bottleneck-root-cause-card` | Synthetic bottleneck root-cause card with bottleneck source, dependency, recovery option, and continuous-improvement labels. | Add local bottleneck note; review bottleneck labels; no root-cause computation, event emission, incident creation, recovery workflow routing, or defect creation. | Role labels are metadata only. |
+| `/app/m19/autopilot-recommendation-queue` | Synthetic autopilot governance queue with candidate, human safety review, rollback readiness, and telemetry-boundary labels. | Add local autopilot governance note; review candidate labels; no Level 5 autopilot, recommendation approval, rollback activation, telemetry, workflow execution, or product behavior. | Role labels are metadata only. |
+
+## M14 InfectionShield Full Product Module Notes
+
+M14 InfectionShield is now a full-module synthetic product UI review surface. Its five routes no longer present the safety shell as the primary experience; they use a module-specific infection-control readiness workbench with synthetic patient cards, room/PPE/cleaning/equipment/exposure labels, owner labels, due windows, local non-persistent interactions, and secondary developer traceability.
+
+| Route | Current built purpose | Required user actions | Auth / role requirements |
+|---|---|---|---|
+| `/app/m14/infectionshield-room-board` | Synthetic room safety board with room readiness, PPE, cleaning, equipment, and human-review labels. | Select a synthetic safety item; review room safety labels; no room assignment, direct-rooming decision, clean verification, room release, patient instruction, audit persistence, or writeback. | Role labels are metadata only; no live auth or RBAC enforcement. |
+| `/app/m14/ppe-readiness-panel` | Synthetic PPE readiness panel with role PPE, exception, and inventory status labels. | Add local PPE note; review PPE labels; no PPE confirmation, inventory mutation, staff instruction, task routing, audit persistence, or writeback. | Role labels are metadata only. |
+| `/app/m14/cleaning-task-board` | Synthetic cleaning review board with contact-time, room state, owner, and source-status labels. | Add local cleaning note; mark review labels locally; no cleaning task creation, task completion, clean-state verification, timer behavior, audit persistence, or room release. | Role labels are metadata only. |
+| `/app/m14/exposure-reconstruction-graph` | Synthetic exposure-review graph with source freshness, evidence, and policy-review labels. | Add local exposure note; review evidence labels; no exposure reconstruction, exposure-window calculation, investigation start, staff-location analytics, finding publication, or export. | Role labels are metadata only. |
+| `/app/m14/equipment-contamination-queue` | Synthetic equipment clean-state queue with equipment, blocked-room dependency, source-link, and release-boundary labels. | Add local equipment note; review equipment labels; no equipment cleaning record, equipment release, room block/release, EVS routing, audit persistence, or writeback. | Role labels are metadata only. |
+
+## M02 Flow RTLS Full Product Module Notes
+
+M02 Flow RTLS is now a full-module synthetic product UI review surface. Its five routes no longer rely on the shared remaining-module renderer; they use a module-specific clinic digital twin workbench with synthetic patient cards, zone labels, anchor/confidence/asset/room-state labels, mock-adapter boundary labels, local non-persistent interactions, and secondary developer traceability.
+
+| Route | Current built purpose | Required user actions | Auth / role requirements |
+|---|---|---|---|
+| `/app/m02/live-clinic-map` | Synthetic clinic map with zone, confidence, room-state, and flow labels. | Select a synthetic flow item; review map labels; no live RTLS ingestion, map values, patient tracking, room assignment, audit persistence, or writeback. | Role labels are metadata only; no live auth or RBAC enforcement. |
+| `/app/m02/rtls-anchor-health-board` | Synthetic anchor health board with freshness, edge, IoT, and source-health labels. | Add local anchor note; review anchor labels; no vendor adapter calls, Azure IoT Hub calls, edge gateway reads, live device reads, audit persistence, or event publication. | Role labels are metadata only. |
+| `/app/m02/location-confidence-timeline` | Synthetic confidence timeline with source confidence, dwell, and stale-state labels. | Add local confidence note; review source labels; no ping normalization, semantic-location computation, dwell calculation, room-state computation, or event publishing. | Role labels are metadata only. |
+| `/app/m02/asset-proximity-view` | Synthetic asset proximity view with equipment and room dependency labels. | Add local asset note; review asset labels; no live equipment search, asset tracking, staff lookup, staff productivity scoring, room assignment, or workflow routing. | Role labels are metadata only. |
+| `/app/m02/rtls-simulation-console` | Synthetic RTLS simulation console with mock-adapter and replay boundary labels. | Add local simulation note; review simulation boundary labels; no generated pings, event replay, clinic-day replay, device reads, event publication, or persistence. | Role labels are metadata only. |
+
+## M20 AssetOps Full Product Module Notes
+
+M20 AssetOps is now a full-module synthetic product UI review surface. Its five routes no longer rely on the shared remaining-module renderer; they use a module-specific room, equipment, supply, EVS, cleaning, maintenance, and inventory readiness workbench with synthetic patient cards, owner labels, due windows, room/equipment/supply labels, local non-persistent interactions, and secondary developer traceability.
+
+| Route | Current built purpose | Required user actions | Auth / role requirements |
+|---|---|---|---|
+| `/app/m20/asset-command-board` | Synthetic AssetOps command board with room, equipment, supply, cleaning, maintenance, and inventory readiness labels. | Select a synthetic AssetOps item; review asset command labels; no asset assignment, room release, EVS routing, inventory mutation, audit persistence, or writeback. | Role labels are metadata only; no live auth or RBAC enforcement. |
+| `/app/m20/supply-par-level-panel` | Synthetic supply par-level panel with vaccine/supply readiness, low-stock, expiration, and source-status labels. | Add local supply note; review supply labels; no par-level update, inventory write, supply reservation, charge evidence creation, or payer/EHR/PM call. | Role labels are metadata only. |
+| `/app/m20/evs-turnover-queue` | Synthetic EVS turnover queue with cleaning, room, owner, and blocked-state labels. | Add local cleaning note; review turnover labels; no EVS task routing, clean-state verification, timer behavior, room release, audit persistence, or workflow execution. | Role labels are metadata only. |
+| `/app/m20/equipment-cleaning-status` | Synthetic equipment cleaning status with reusable equipment, dirty/clean-source, maintenance, calibration, and blocked-room labels. | Add local equipment or maintenance note; review equipment labels; no cleaning record, maintenance task creation, equipment release, event publication, or inventory mutation. | Role labels are metadata only. |
+| `/app/m20/inventory-event-timeline` | Synthetic inventory event timeline with source events, inventory confidence, maintenance, and charge-evidence review labels. | Add local inventory note; review timeline labels; no event publication, database write, inventory snapshot persistence, charge finalization, or writeback. | Role labels are metadata only. |
+
+## M35 Resilience Full Product Module Notes
+
+M35 Resilience is now a full-module synthetic product UI review surface. Its five routes no longer rely on the shared remaining-module renderer; they use a module-specific security operations, incident response, downtime, continuity, backup/restore, vulnerability, secret, and audit-evidence workbench with synthetic review cards, owner labels, due windows, local non-persistent interactions, and secondary developer traceability.
+
+| Route | Current built purpose | Required user actions | Auth / role requirements |
+|---|---|---|---|
+| `/app/m35/security-operations-center` | Synthetic security operations center with system health, incident, vulnerability, backup, restore, secret, and audit-evidence labels. | Select a synthetic resilience item; review security operations labels; no incident creation, SIEM call, Azure Monitor call, Key Vault call, audit persistence, or workflow routing. | Role labels are metadata only; no live auth or RBAC enforcement. |
+| `/app/m35/incident-response-console` | Synthetic incident response console with triage, owner, escalation, evidence, and source-status labels. | Add local incident note; review incident labels; no incident creation/update, support ticket creation, response routing, event publication, or audit persistence. | Role labels are metadata only. |
+| `/app/m35/downtime-command-board` | Synthetic downtime command board with manual-mode, outage, reconciliation, and safety-boundary labels. | Add local downtime note; review downtime labels; no downtime activation/end, patient messaging, EHR/PM writeback, safety override, or workflow execution. | Role labels are metadata only. |
+| `/app/m35/business-continuity-runbook-viewer` | Synthetic continuity runbook viewer with backup, restore, runbook, audit, and evidence labels. | Add local runbook note; review runbook labels; no policy mutation, backup/restore execution, audit export, support ticket, or deployment behavior. | Role labels are metadata only. |
+| `/app/m35/recovery-drill-simulator` | Synthetic recovery drill simulator with failover, restore, RPO/RTO, vulnerability, and recovery-readiness labels. | Add local recovery note; review drill labels; no recovery drill execution, failover, restore, regional recovery, SIEM call, or infrastructure deployment. | Role labels are metadata only. |
+
+## M18 Patient Concierge Full Product Module Notes
+
+M18 Patient Concierge is now a full-module synthetic product UI review surface. Its five routes no longer rely on the shared remaining-module renderer; they use a module-specific patient engagement, SMS/web draft, digital form, wayfinding/wait-time, preference, access-barrier, and financial-message review workbench with synthetic patient cards, owner labels, due windows, local non-persistent interactions, and secondary developer traceability.
+
+| Route | Current built purpose | Required user actions | Auth / role requirements |
+|---|---|---|---|
+| `/app/m18/patient-concierge-inbox` | Synthetic Patient Concierge inbox with inbound reply, preference, access-barrier, and visit-prep labels. | Select a synthetic engagement item; review inbox labels; no reply processing, message sending, portal call, audit persistence, or workflow routing. | Role labels are metadata only; no live auth or RBAC enforcement. |
+| `/app/m18/sms-web-campaign-builder` | Synthetic SMS/web campaign builder with day-before outreach draft and channel-fit labels. | Add local campaign note; review campaign labels; no campaign launch, patient communication, AI content generation, event publication, or writeback. | Role labels are metadata only. |
+| `/app/m18/digital-forms-portal` | Synthetic digital forms portal with HRA, form readiness, and digital access support labels. | Add local form note; review form labels; no form completion, structured intake write, portal update, audit persistence, or database write. | Role labels are metadata only. |
+| `/app/m18/wayfinding-wait-time-board` | Synthetic wayfinding/wait-time board with arrival, wayfinding, and wait-board labels. | Add local wait note; review wait labels; no wait update sending, operational routing, patient messaging, event emission, or persistence. | Role labels are metadata only. |
+| `/app/m18/patient-financial-message-console` | Synthetic patient financial message console with estimate-language and counselor review labels. | Add local financial-message note; review financial-message labels; no payment messaging, collections pressure, payer call, payment system call, or billing runtime behavior. | Role labels are metadata only. |
+
+## M27 Hybrid Care Full Product Module Notes
+
+M27 Hybrid Care is now a full-module synthetic product UI review surface. Its five routes no longer rely on the shared remaining-module renderer; they use a module-specific VirtualCare workbench with synthetic patient cards, hybrid modality labels, telehealth precheck labels, virtual rooming labels, RPM/RTM signal labels, remote escalation labels, device onboarding labels, owner labels, due windows, local non-persistent interactions, and secondary developer traceability.
+
+| Route | Current built purpose | Required user actions | Auth / role requirements |
+|---|---|---|---|
+| `/app/m27/hybrid-care-board` | Synthetic hybrid care board with modality, telehealth, rooming, signal, device, and escalation readiness labels. | Select a synthetic VirtualCare item; review hybrid-care labels; no modality change, telehealth launch, device call, audit persistence, or workflow routing. | Role labels are metadata only; no live auth or RBAC enforcement. |
+| `/app/m27/telehealth-queue` | Synthetic telehealth queue with precheck, virtual rooming, staff-owner, and video-launch boundary labels. | Add local telehealth note; review precheck labels; no video session launch, patient instructions, virtual rooming completion, or message sending. | Role labels are metadata only. |
+| `/app/m27/rpm-rtm-signal-monitor` | Synthetic RPM/RTM signal monitor with source freshness and remote signal review labels. | Add local signal note; review signal labels; no reading ingestion, threshold evaluation, alert creation, device call, or clinical escalation. | Role labels are metadata only. |
+| `/app/m27/remote-escalation-panel` | Synthetic remote escalation panel with human-review safety and owner labels. | Add local escalation note; review escalation labels; no escalation routing, clinical determination, patient messaging, event publication, or workflow execution. | Role labels are metadata only. |
+| `/app/m27/device-onboarding-workflow` | Synthetic device onboarding workflow with evidence, support, and assignment-boundary labels. | Add local device note; review device labels; no device enrollment, device assignment, platform call, patient instruction, or persistence. | Role labels are metadata only. |

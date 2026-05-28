@@ -37,41 +37,52 @@ for (const runtimeRoute of frontDeskRuntimeRoutes) {
   const shell = getFrontDeskRouteShellBySlug(runtimeRoute.screenSlug);
   assert(shell, `Missing runtime shell for ${runtimeRoute.screenSlug}`);
   const markup = renderToStaticMarkup(React.createElement(M08ShellView, { shell }));
-  assert(markup.includes(`data-module-id="${shell.moduleId}"`));
-  assert(markup.includes(`data-screen-id="${shell.screenId}"`));
-  assert(markup.includes('data-product-behavior-implemented="false"'));
-  assert(markup.includes('data-m08-product-ui-finalized="true"'));
+  assert(markup.includes('data-m08-product-module-ui="true"'));
+  assert(markup.includes('data-static-shell-primary="false"'));
+  assert(markup.includes('data-api-calls="false"'));
+  assert(markup.includes('data-event-emission="false"'));
+  assert(markup.includes('data-database-access="false"'));
+  assert(markup.includes('data-writeback="false"'));
+  assert(markup.includes('data-patient-messages="false"'));
+  assert(markup.includes('data-payer-calls="false"'));
+  assert(markup.includes('data-identity-calls="false"'));
   assert(markup.includes('AURA FrontDesk'));
-  assert(markup.includes('Synthetic arrival readiness'));
-  assert(markup.includes('API calls'));
-  assert(markup.includes('identity verification=false'));
-  assert(markup.includes('eligibility check=false'));
-  assert(markup.includes('complete check-in disabled'));
-  assert(markup.includes('disabled=""'));
-  assert(markup.includes('Required Layout Zones'));
-  assert(markup.includes('View Model Fields'));
-  assert(markup.includes('Arrival state coverage'));
-  assert(markup.includes('permission label only'));
-  assert(markup.includes('Mask PHI by default'));
+  assert(markup.includes('Synthetic Patient A'));
+  assert(markup.includes('Synthetic Patient D'));
+  assert(markup.includes('Developer traceability'));
+  assert(markup.includes('No API calls'));
+  assert(markup.includes('No payer calls'));
+  assert(markup.includes('No identity-system calls'));
+  assert(markup.includes('No patient messages'));
+  assert(markup.includes('No check-in completion'));
+  assert(markup.includes('No writeback'));
+  assert(!markup.includes('Controlled Runtime Shell Routes'));
+  assert(!markup.includes('Product behavior is not implemented'));
+  assert(!markup.includes('undefined'));
 
   if (shell.screenId === 'M08-S01') {
-    assert(markup.includes('arrival readiness command view'));
-    assert(markup.includes('arrival pressure by due window'));
+    assert(markup.includes('Front Desk Cockpit'));
+    assert(markup.includes('FrontDesk operational summary'));
   }
 
   if (shell.screenId === 'M08-S02') {
-    assert(markup.includes('identity review without verification'));
-    assert(markup.includes('caregiver and ROI review placeholder'));
+    assert(markup.includes('Identity Verification Panel'));
+    assert(markup.includes('Identity and consent readiness'));
   }
 
-  if (shell.screenId === 'M08-S05') {
-    assert(markup.includes('queue visibility without check-in completion'));
-    assert(markup.includes('complete check-in action disabled'));
+  if (shell.screenId === 'M08-S03') {
+    assert(markup.includes('Eligibility Exception Drawer'));
+    assert(markup.includes('No payer call'));
   }
 
   if (shell.screenId === 'M08-S04') {
-    assert(markup.includes('financial conversation guardrails'));
-    assert(markup.includes('no collection pressure boundary'));
+    assert(markup.includes('Financial Script Assistant'));
+    assert(markup.includes('No collection pressure'));
+  }
+
+  if (shell.screenId === 'M08-S05') {
+    assert(markup.includes('Check-In Queue'));
+    assert(markup.includes('Check-in queue grouped by arrival lane'));
   }
 }
 

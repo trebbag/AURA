@@ -1,7 +1,7 @@
 {
   "contractName": "AURA ClinicOS shared source-of-truth contracts",
   "contractVersion": "0.1.0",
-  "generatedAt": "source-content-sha256:3c4295489a72204f1a15f1bbb9ce1688234e6916318002731a17764f5c6750b3",
+  "generatedAt": "source-content-sha256:e01a2c2f9e98a67c5dc4817b07939d1862afeb136b69a753c00a6ce3b4caf5df",
   "safety": {
     "syntheticDataOnly": true,
     "productBehaviorImplemented": false,
@@ -16,8 +16,8 @@
     {
       "key": "agents",
       "path": "AGENTS.md",
-      "bytes": 45838,
-      "sha256": "d0ce477e44ff36f1bcc5b16f0bd443b3fd0b1836e4426a5cd8ceeb1daf383199"
+      "bytes": 46931,
+      "sha256": "233693a7fa1843f976a609107505d9ee1b5818e34873cec2fb5b0331a4cf5cd7"
     },
     {
       "key": "manifest",

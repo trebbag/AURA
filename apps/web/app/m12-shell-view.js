@@ -1,12 +1,13 @@
 import React from 'react';
 
 import { authRuntimeRoutes } from '../src/auth-shells.mjs';
-import { PreVisitSupportVerticalSliceClient } from './previsit-support-vertical-slice-client.js';
+import { M12AuthProductClient } from './m12-auth-product-client.js';
 
 export function M12ShellView({ shell, stateKey = 'ready' }) {
-  return React.createElement(PreVisitSupportVerticalSliceClient, {
+  void stateKey;
+
+  return React.createElement(M12AuthProductClient, {
     runtimeRoutes: authRuntimeRoutes,
-    shell,
-    stateKey
+    shell
   });
 }

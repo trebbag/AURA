@@ -409,3 +409,237 @@ The current remaining-module pass upgrades the 19 remaining module groups from b
 - Mobile considerations: keep the hero, selected packet, stage flow, readiness breakdown, workbench content, and disabled boundary visible before source trace.
 
 The following modules should be designed as their own product slices rather than one shared generic template: M00 Admin Studio, M01 Trust, M02 Flow RTLS, M18 Patient Concierge, M20 AssetOps, M22 Intelligence, M23 Copilot, M24 Govern, M25 Integrate, M26 Data, M27 VirtualCare, M28 Rules Studio, M29 Excellence, M30 Primary Care Service Playbook, M31 Specialty Pack, M32 Supervision, M33 Value-Based Contract, M34 Developer Platform, and M35 Security Operations.
+
+## M11 RevCycle Full Product Module Pattern
+
+The current M11 implementation is now a module-specific product UI surface, not a generic source-trace shell or shared clinic-day renderer. Figma should treat it as the revenue-readiness portion of the clinic-day operating system.
+
+- Main sections: AURA product shell, M11 route navigation, compact clinic-day workflow rail, synthetic revenue readiness cards, readiness distribution, revenue lane filters, selected revenue detail drawer, route-specific workbench panel, PHI-safe state pack, disabled RevCycle action rail, local synthetic action log, and collapsed source trace drawer.
+- Primary CTA: select a synthetic revenue item for local review only.
+- Secondary actions: filter/sort revenue items, mark evidence reviewed locally, assign synthetic owner label, move synthetic revenue lane, add synthetic estimate note, add synthetic assistance note, and mark synthetic section reviewed.
+- Empty/loading/error/success states: loading, empty, safe error, permission-denied, payer-degraded, and human-review-required labels only; success is a local reviewed-label state, not a persisted or finalized revenue state.
+- Mobile considerations: stack the route nav, workflow rail, metrics, filters, revenue cards, selected revenue detail, route-specific panel, disabled action rail, and source trace. Keep the no-payer/no-payment/no-claim boundary visible before dense metadata.
+
+The M11 screen emphases are:
+
+- M11-S01: revenue readiness board with eligibility, benefits, estimate/GFE, responsibility, assistance, owner, due-window, and revenue-lane labels.
+- M11-S02: estimate/GFE workbench with source freshness and service mix dependency labels; no calculation, generation, sending, or payer notice decisioning.
+- M11-S03: patient-responsibility panel with respectful assistance context; no payment collection, collections pressure, or care denial.
+- M11-S04: payment-plan assistant with draft boundary and human-approval labels; no payment capture or payment-plan creation.
+- M11-S05: financial-assistance router with routing context only; no routing, approval, patient messaging, persistence, or writeback.
+
+## M12 Auth Full Product Module Pattern
+
+The current M12 implementation is now a module-specific product UI surface, not a generic source-trace shell or shared PreVisit support renderer. Figma should treat it as the payer/auth/readiness companion to RevCycle and PreVisit, with strict human-review boundaries.
+
+- Main sections: AURA product shell, M12 route navigation, compact clinic-day workflow rail, synthetic Auth readiness cards, readiness distribution, Auth lane filters, selected Auth detail drawer, route-specific workbench panel, PHI-safe state pack, disabled Auth action rail, local synthetic action log, and collapsed source trace drawer.
+- Primary CTA: select a synthetic Auth item for local review only.
+- Secondary actions: filter/sort Auth items, mark evidence reviewed locally, assign synthetic owner label, move synthetic Auth lane, add synthetic authorization note, add synthetic referral note, add synthetic medical-necessity boundary note, add synthetic denial-prevention watch note, and mark synthetic section reviewed.
+- Empty/loading/error/success states: loading, empty, safe error, permission-denied, payer-degraded, and human-review-required labels only; success is a local reviewed-label state, not a persisted payer, referral, authorization, denial, or medical-necessity state.
+- Mobile considerations: stack the route nav, workflow rail, metrics, filters, Auth cards, selected Auth detail, route-specific panel, disabled action rail, and source trace. Keep the no-payer/no-submission/no-medical-necessity-determination boundary visible before dense metadata.
+
+The M12 screen emphases are:
+
+- M12-S01: payer rules library with source freshness, visit-type dependency, disabled payer-rule evaluation, and disabled rule publishing.
+- M12-S02: authorization workbench with packet completeness and human-review owner labels; no authorization submission or payer decision ingestion.
+- M12-S03: referral tracker with source status, front-desk dependency, owner, due-window, and disabled referral routing.
+- M12-S04: medical necessity checker with evidence-readiness labels and NP decision-needed labels; no medical-necessity determination, clinical decisioning, or billing finalization.
+- M12-S05: denial-prevention queue with preventable-risk labels; no denial decisioning, claim behavior, appeal behavior, or denial of care.
+
+## M13 QualityGuard Full Product Module Pattern
+
+The current M13 implementation is now a module-specific product UI surface, not a generic source-trace shell or shared clinic-day renderer. Figma should treat it as the quality-readiness portion of the clinic-day operating system, with strict human-review boundaries.
+
+- Main sections: AURA product shell, M13 route navigation, compact clinic-day workflow rail, synthetic QualityGuard cards, readiness distribution, quality lane filters, selected quality detail drawer, route-specific workbench panel, PHI-safe state pack, disabled QualityGuard action rail, local synthetic action log, and collapsed source trace drawer.
+- Primary CTA: select a synthetic QualityGuard item for local review only.
+- Secondary actions: filter/sort QualityGuard items, mark evidence reviewed locally, assign synthetic owner label, move synthetic quality lane, add synthetic care-gap note, add synthetic measure-boundary note, add synthetic exclusion-review note, add synthetic outcome-trend note, and mark synthetic section reviewed.
+- Empty/loading/error/success states: loading, empty, safe error, permission-denied, source-degraded, and human-review-required labels only; success is a local reviewed-label state, not a persisted or finalized quality state.
+- Mobile considerations: stack the route nav, workflow rail, metrics, filters, QualityGuard cards, selected quality detail, route-specific panel, disabled action rail, and source trace. Keep the no-evaluation/no-closure/no-reporting boundary visible before dense metadata.
+
+The M13 screen emphases are:
+
+- M13-S01: QualityGuard registry with measure context, care-gap source labels, exclusion placeholder labels, trend labels, and disabled quality actions.
+- M13-S02: care-gap workbench with source labels, readiness dependencies, NP review labels, and disabled closure/classification controls.
+- M13-S03: measure definition studio with source metadata and draft-boundary labels; no measure simulation, evaluation, publishing, score calculation, or report generation.
+- M13-S04: structured exclusion panel with placeholder evidence labels and human-review requirements; no exclusion or declination recording.
+- M13-S05: outcome trend explorer with trend source labels and disabled calculation/export controls; no metric refresh, quality score calculation, registry export, or report submission.
+
+## M15 CareOps Full Product Module Pattern
+
+The current M15 implementation is now a module-specific product UI surface, not a generic source-trace shell or lighter continuity renderer. Figma should treat it as the care-management readiness portion of the clinic-day operating system, with strict human-review boundaries.
+
+- Main sections: AURA product shell, M15 route navigation, compact clinic-day workflow rail, synthetic CareOps cards, readiness distribution, CareOps lane filters, selected CareOps detail drawer, route-specific workbench panel, PHI-safe state pack, disabled CareOps action rail, local synthetic action log, and collapsed source trace drawer.
+- Primary CTA: select a synthetic CareOps item for local review only.
+- Secondary actions: filter/sort CareOps items, mark evidence reviewed locally, assign synthetic owner label, move synthetic CareOps lane, add synthetic opportunity note, add synthetic TCM continuity note, add synthetic enrollment-boundary note, add synthetic RPM device-readiness note, add synthetic care-plan draft note, and mark synthetic section reviewed.
+- Empty/loading/error/success states: loading, empty, safe error, permission-denied, integration-stale, offline-degraded, and human-review-required labels only; success is a local reviewed-label state, not persisted enrollment, outreach, care-plan, monthly activity, billing, or clinical state.
+- Mobile considerations: stack the route nav, workflow rail, metrics, filters, CareOps cards, selected CareOps detail, route-specific panel, disabled action rail, and source trace. Keep the no-eligibility/no-enrollment/no-outreach/no-billing-readiness boundary visible before dense metadata.
+
+The M15 screen emphases are:
+
+- M15-S01: CareOps eligibility registry with program opportunity, consent, coverage, duplicate-review, and disabled eligibility/enrollment labels.
+- M15-S02: TCM command flow with discharge source, contact preparation, face-to-face window, and duplicate TCM labels; no TCM workflow start or outreach.
+- M15-S03: CCM/APCM enrollment panel with consent, care-plan, coverage, and supervision-review labels; no program activation or enrollment.
+- M15-S04: RPM device board with device fit, transmission, escalation, and monthly communication labels; no device assignment or monitoring.
+- M15-S05: care-plan builder with draft goal, staff task, source evidence, and monthly-period labels; no care-plan creation, approval, publication, or writeback.
+
+## M21 Charge Integrity Full Product Module Pattern
+
+The current M21 implementation is now a module-specific product UI surface, not a generic source-trace shell or lighter review renderer. Figma should treat it as the charge-integrity and revenue-integrity review portion of the clinic-day operating system, with strict human-review boundaries.
+
+- Main sections: AURA product shell, M21 route navigation, compact clinic-day workflow rail, synthetic Charge Integrity cards, readiness distribution, Charge Integrity lane filters, selected charge review detail drawer, route-specific workbench panel, PHI-safe state pack, disabled Charge Integrity action rail, local synthetic action log, and collapsed source trace drawer.
+- Primary CTA: select a synthetic Charge Integrity item for local review only.
+- Secondary actions: filter/sort Charge Integrity items, mark evidence reviewed locally, assign synthetic owner label, move synthetic Charge Integrity lane, add synthetic prebill note, add synthetic charge candidate note, add synthetic documentation note, add synthetic risk evidence note, add synthetic denial learning note, and mark synthetic section reviewed.
+- Empty/loading/error/success states: loading, empty, safe error, permission-denied, source-degraded, and human-review-required labels only; success is a local reviewed-label state, not persisted billing, coding, claim, denial, medical-necessity, or risk-adjustment state.
+- Mobile considerations: stack the route nav, workflow rail, metrics, filters, Charge Integrity cards, selected detail, route-specific panel, disabled action rail, and source trace. Keep the no-scoring/no-charge/no-claim/no-medical-necessity boundary visible before dense metadata.
+
+The M21 screen emphases are:
+
+- M21-S01: ClaimGuard prebill board with prebill, documentation, coding, charge-release, and disabled claim action labels.
+- M21-S02: charge candidate queue with source labels and human-review boundaries; no charge creation, approval, coding finalization, PM writeback, or claim submission.
+- M21-S03: documentation gap panel with support labels and medical-necessity boundaries; no sufficiency decision, provider query, documentation hold, medical-necessity finalization, or billing action.
+- M21-S04: risk-adjustment evidence viewer with source freshness and diagnosis-evidence boundaries; no diagnosis conclusion, risk adjustment, payer export, or claim behavior.
+- M21-S05: denial learning console with category, fix, and training labels; no root-cause logging, rule update, training assignment, appeal submission, or automation.
+
+## M33 Value Studio Full Product Module Pattern
+
+The current M33 implementation is now a module-specific product UI surface, not a generic source-trace shell or shared remaining-module renderer. Figma should treat it as the value-based contract, Stars/HEDIS, risk, attribution, and incentive review portion of the clinic-day operating system, with strict human-review boundaries.
+
+- Main sections: AURA product shell, M33 route navigation, compact clinic-day workflow rail, product user/readiness-domain chips, synthetic Value Studio cards, readiness distribution, Value Studio lane filters, selected value review detail drawer, M07-depth operating flow, synthetic readiness dissection, route-specific workbench panel, PHI-safe state pack, disabled Value Studio action rail, local synthetic action log, and collapsed source trace drawer.
+- Primary CTA: select a synthetic Value Studio item for local review only.
+- Secondary actions: filter/sort Value Studio items, mark evidence reviewed locally, assign synthetic owner label, move synthetic Value Studio lane, add synthetic contract note, add synthetic Stars/HEDIS note, add synthetic risk note, add synthetic attribution note, add synthetic incentive note, and mark synthetic section reviewed.
+- Empty/loading/error/success states: loading, empty, safe error, permission-denied, source-degraded, and human-review-required labels only; success is a local reviewed-label state, not persisted contract, quality, risk, attribution, payer, or incentive state.
+- Mobile considerations: stack the route nav, workflow rail, metrics, filters, Value Studio cards, selected detail, readiness dissection, route-specific panel, disabled action rail, and source trace. Keep the no-contract-import/no-risk-adjustment/no-payer-reporting boundary visible before dense metadata.
+
+The M33 screen emphases are:
+
+- M33-S01: value-based contract cockpit with contract scorecard, payer performance, measure dependency, and disabled performance calculation/export labels.
+- M33-S02: Stars/HEDIS performance studio with measure readiness and quality publication boundaries; no measure evaluation, score calculation, gap closure, or payer reporting.
+- M33-S03: risk adjustment review board with source evidence and diagnosis/risk boundaries; no diagnosis conclusion, risk adjustment finalization, coding, payer export, or claim behavior.
+- M33-S04: payer attribution explorer with attribution source, panel, alignment, and patient-panel labels; no attribution update, roster import, payer call, or persistence.
+- M33-S05: incentive opportunity modeler with opportunity, lever, dependency, and payout labels; no incentive modeling, financial decision, opportunity publication, payer export, or payer submission.
+
+## M19 Command Center Full Product Module Pattern
+
+The current M19 implementation is now a module-specific product UI surface, not a generic source-trace shell or shared next-clinic-day renderer. Figma should treat it as the clinic-day operations command surface for flow, rooming pressure, staffing pressure, bottlenecks, and governed autopilot review, with strict human-review boundaries.
+
+- Main sections: AURA product shell, M19 route navigation, compact clinic-day workflow rail, product user/readiness-domain chips, synthetic Command Center cards, readiness distribution, Command Center lane filters, selected clinic-flow detail drawer, M07-depth operating flow, synthetic readiness dissection, route-specific workbench panel, PHI-safe state pack, disabled Command Center action rail, local synthetic action log, and collapsed source trace drawer.
+- Primary CTA: select a synthetic Command Center item for local review only.
+- Secondary actions: filter/sort Command Center items, mark evidence reviewed locally, assign synthetic owner label, move synthetic Command Center lane, add synthetic recovery review note, add synthetic staff-load note, add synthetic bottleneck note, add synthetic autopilot governance note, and mark synthetic section reviewed.
+- Empty/loading/error/success states: loading, empty, safe error, permission-denied, integration-stale, offline-degraded, and human-review-required labels only; success is a local reviewed-label state, not persisted flow, room, staff, bottleneck, intervention, optimizer, wait-time, or autopilot state.
+- Mobile considerations: stack the route nav, workflow rail, metrics, filters, Command Center cards, selected detail, readiness dissection, route-specific panel, disabled action rail, and source trace. Keep the no-RTLS/no-optimizer/no-intervention/no-autopilot boundary visible before dense metadata.
+
+The M19 screen emphases are:
+
+- M19-S01: flow command center with schedule pressure, room state, front-desk pressure, rooming pressure, and disabled intervention labels.
+- M19-S02: dynamic sequence optimizer with sequence pressure, late-arrival, dependency, and telehealth-conversion labels; no optimizer execution or sequence changes.
+- M19-S03: staff load map with NP pod, MA pod, front-desk, support-role, and pressure labels; no staff redeployment, productivity scoring, or staff-location tracking.
+- M19-S04: bottleneck root-cause card with source, dependency, recovery option, and continuous-improvement labels; no root-cause computation, event emission, incident creation, or recovery routing.
+- M19-S05: autopilot recommendation queue with candidate, human safety review, rollback readiness, and telemetry-boundary labels; no Level 5 autopilot or recommendation execution.
+
+## M14 InfectionShield Full Product Module Pattern
+
+The current M14 implementation is now a module-specific product UI surface, not a generic source-trace shell. Figma should treat it as the infection-control readiness portion of the clinic-day operating system, with strict human-review boundaries.
+
+- Main sections: AURA product shell, M14 route navigation, compact clinic-day workflow rail, product user/readiness-domain chips, synthetic InfectionShield safety cards, readiness distribution, safety lane filters, selected safety detail drawer, M07-depth operating flow, synthetic readiness dissection, route-specific workbench panel, PHI-safe state pack, disabled InfectionShield action rail, local synthetic action log, and collapsed source trace drawer.
+- Primary CTA: select a synthetic InfectionShield safety item for local review only.
+- Secondary actions: filter/sort InfectionShield items, mark evidence reviewed locally, assign synthetic owner label, move synthetic safety lane, add synthetic room safety note, add synthetic PPE note, add synthetic cleaning note, add synthetic exposure note, add synthetic equipment note, and mark synthetic section reviewed.
+- Empty/loading/error/success states: loading, empty, safe error, permission-denied, source-degraded, offline-degraded, and human-review-required labels only; success is a local reviewed-label state, not persisted room, PPE, cleaning, exposure, equipment, or infection-control state.
+- Mobile considerations: stack the route nav, workflow rail, metrics, filters, safety cards, selected detail, readiness dissection, route-specific panel, disabled action rail, and source trace. Keep the no-room-release/no-clean-verification/no-exposure-reconstruction boundary visible before dense metadata.
+
+The M14 screen emphases are:
+
+- M14-S01: InfectionShield room board with room readiness, PPE, cleaning, equipment, and disabled room release labels.
+- M14-S02: PPE readiness panel with PPE requirement, exception, role readiness, and inventory labels; no PPE confirmation or inventory mutation.
+- M14-S03: cleaning task board with contact-time, room state, and source labels; no task creation, completion, verification, timer behavior, or audit writes.
+- M14-S04: exposure reconstruction graph with source gaps and policy-review labels; no exposure reconstruction, exposure-window calculation, staff-location analytics, publication, or export.
+- M14-S05: equipment contamination queue with equipment clean-state and room dependency labels; no cleaning record, equipment release, room block/release, or EVS routing.
+
+## M02 Flow RTLS Full Product Module Pattern
+
+The current M02 implementation is now a module-specific product UI surface, not a generic source-trace shell. Figma should treat it as the clinic digital twin and location-confidence review portion of the clinic-day operating system, with strict synthetic-only and no-live-location boundaries.
+
+- Main sections: AURA product shell, M02 route navigation, compact clinic-day workflow rail, product user/readiness-domain chips, synthetic Flow RTLS cards, readiness distribution, flow lane filters, selected Flow RTLS detail drawer, M07-depth operating flow, synthetic readiness dissection, route-specific workbench panel, PHI-safe state pack, disabled Flow RTLS action rail, local synthetic action log, and collapsed source trace drawer.
+- Primary CTA: select a synthetic Flow RTLS item for local review only.
+- Secondary actions: filter/sort Flow RTLS items, mark evidence reviewed locally, assign synthetic owner label, move synthetic flow lane, add synthetic map review note, add synthetic anchor health note, add synthetic confidence note, add synthetic asset proximity note, add synthetic simulation note, and mark synthetic section reviewed.
+- Empty/loading/error/success states: loading, empty, safe error, permission-denied, integration-stale, offline-degraded, and human-review-required labels only; success is a local reviewed-label state, not persisted location, map, anchor, room, asset, dwell, or flow state.
+- Mobile considerations: stack the route nav, workflow rail, metrics, filters, Flow RTLS cards, selected detail, readiness dissection, route-specific panel, disabled action rail, and source trace. Keep the no-RTLS-ingestion/no-staff-lookup/no-room-assignment boundary visible before dense metadata.
+
+The M02 screen emphases are:
+
+- M02-S01: live clinic map with synthetic zone and map source labels; no live RTLS ingestion, map values, patient tracking, or room assignment.
+- M02-S02: RTLS anchor health board with anchor freshness, edge, and IoT source labels; no device reads or vendor/IoT calls.
+- M02-S03: location confidence timeline with confidence, dwell, and stale-state labels; no ping normalization, semantic-location computation, or dwell calculation.
+- M02-S04: asset proximity view with equipment and room dependency labels; no live equipment search, asset tracking, staff lookup, or workflow routing.
+- M02-S05: RTLS simulation console with mock-adapter and replay boundary labels; no generated pings, event replay, device reads, or event publication.
+
+## M20 AssetOps Full Product Module Pattern
+
+The current M20 implementation is now a module-specific product UI surface, not a generic source-trace shell. Figma should treat it as the rooms, equipment, supplies, EVS, maintenance, and inventory-readiness portion of the clinic-day operating system, with strict synthetic-only and no-runtime-operations boundaries.
+
+- Main sections: AURA product shell, M20 route navigation, compact clinic-day workflow rail, product user/readiness-domain chips, synthetic AssetOps cards, readiness distribution, AssetOps lane filters, selected asset detail drawer, M07-depth operating flow, synthetic readiness dissection, route-specific workbench panel, PHI-safe state pack, disabled AssetOps action rail, local synthetic action log, and collapsed source trace drawer.
+- Primary CTA: select a synthetic AssetOps item for local review only.
+- Secondary actions: filter/sort AssetOps items, mark evidence reviewed locally, assign synthetic owner label, move synthetic AssetOps lane, add synthetic room note, add synthetic equipment note, add synthetic supply note, add synthetic cleaning note, add synthetic maintenance note, add synthetic inventory note, and mark synthetic section reviewed.
+- Empty/loading/error/success states: loading, empty, safe error, permission-denied, source-degraded, inventory-stale, and human-review-required labels only; success is a local reviewed-label state, not persisted room, asset, supply, cleaning, maintenance, inventory, event, or charge-evidence state.
+- Mobile considerations: stack the route nav, workflow rail, metrics, filters, AssetOps cards, selected detail, readiness dissection, route-specific panel, disabled action rail, and source trace. Keep the no-asset-assignment/no-par-update/no-EVS-routing/no-room-release boundary visible before dense metadata.
+
+The M20 screen emphases are:
+
+- M20-S01: asset command board with room, equipment, supply, cleaning, maintenance, and disabled asset-assignment labels.
+- M20-S02: supply par-level panel with vaccine/supply readiness, low-stock, expiration, and source labels; no inventory mutation, par update, or supply reservation.
+- M20-S03: EVS turnover queue with room, cleaning, owner, and blocked-state labels; no EVS routing, cleaning verification, timer behavior, or room release.
+- M20-S04: equipment cleaning status with reusable equipment clean-state, calibration, and maintenance labels; no cleaning record, maintenance task, or equipment release.
+- M20-S05: inventory event timeline with source events, inventory confidence, and charge-evidence boundaries; no event publication, database write, inventory snapshot, or charge finalization.
+
+## M35 Resilience Full Product Module Pattern
+
+The current M35 implementation is now a module-specific product UI surface, not a generic source-trace shell. Figma should treat it as the security operations, incident response, downtime, continuity, backup/restore, vulnerability, secret, and audit-evidence portion of the clinic operating system, with strict synthetic-only and no-security-runtime boundaries.
+
+- Main sections: AURA product shell, M35 route navigation, compact clinic-day workflow rail, product user/readiness-domain chips, synthetic Security Operations cards, readiness distribution, resilience lane filters, selected resilience detail drawer, M07-depth operating flow, synthetic readiness dissection, route-specific workbench panel, PHI-safe state pack, disabled Security Operations action rail, local synthetic action log, and collapsed source trace drawer.
+- Primary CTA: select a synthetic Security Operations item for local review only.
+- Secondary actions: filter/sort Security Operations items, mark evidence reviewed locally, assign synthetic owner label, move synthetic resilience lane, add synthetic incident note, add synthetic downtime note, add synthetic runbook note, add synthetic recovery note, add synthetic vulnerability note, add synthetic audit note, and mark synthetic section reviewed.
+- Empty/loading/error/success states: loading, empty, safe error, permission-denied, source-degraded, security-source-stale, and human-review-required labels only; success is a local reviewed-label state, not persisted incident, downtime, backup, restore, vulnerability, secret, audit, workflow, or security-event state.
+- Mobile considerations: stack the route nav, workflow rail, metrics, filters, Security Operations cards, selected detail, readiness dissection, route-specific panel, disabled action rail, and source trace. Keep the no-incident/no-downtime/no-backup/no-restore/no-secret-rotation boundary visible before dense metadata.
+
+The M35 screen emphases are:
+
+- M35-S01: security operations center with system health, incident, vulnerability, backup, restore, secret, and audit-evidence labels; no SIEM, Azure Monitor, Key Vault, incident, or audit runtime behavior.
+- M35-S02: incident response console with triage, owner, escalation, and evidence labels; no incident creation/update, response routing, support ticket, or event publication.
+- M35-S03: downtime command board with outage, manual-mode, reconciliation, and safety labels; no downtime activation/end, patient messaging, EHR/PM writeback, or safety override.
+- M35-S04: business continuity runbook viewer with backup, restore, runbook, and audit labels; no policy mutation, backup/restore execution, audit export, support ticket, or deployment.
+- M35-S05: recovery drill simulator with failover, restore, RPO/RTO, vulnerability, and recovery-readiness labels; no drill execution, failover, restore, regional recovery, or infrastructure deployment.
+
+## M18 Patient Concierge Full Product Module Pattern
+
+The current M18 implementation is now a module-specific product UI surface, not a generic source-trace shell. Figma should treat it as the patient engagement, digital access, forms, wait-board, and financial-message safety portion of the clinic operating system, with strict synthetic-only and no-patient-communication boundaries.
+
+- Main sections: AURA product shell, M18 route navigation, compact clinic-day workflow rail, product user/readiness-domain chips, synthetic Patient Concierge cards, readiness distribution, concierge lane filters, selected engagement detail drawer, M07-depth operating flow, synthetic readiness dissection, route-specific workbench panel, PHI-safe state pack, disabled Patient Concierge action rail, local synthetic action log, and collapsed source trace drawer.
+- Primary CTA: select a synthetic Patient Concierge item for local review only.
+- Secondary actions: filter/sort Patient Concierge items, mark evidence reviewed locally, assign synthetic owner label, move synthetic concierge lane, add synthetic inbox note, add synthetic campaign note, add synthetic form note, add synthetic wait note, add synthetic financial-message note, add synthetic digital-barrier note, and mark synthetic section reviewed.
+- Empty/loading/error/success states: loading, empty, safe error, permission-denied, source-degraded, form-source-stale, and human-review-required labels only; success is a local reviewed-label state, not persisted message, reply, campaign, form, wait, financial-message, portal, payment, payer, or writeback state.
+- Mobile considerations: stack the route nav, workflow rail, metrics, filters, Patient Concierge cards, selected detail, readiness dissection, route-specific panel, disabled action rail, and source trace. Keep the no-message/no-campaign/no-form-completion/no-financial-message boundary visible before dense metadata.
+
+The M18 screen emphases are:
+
+- M18-S01: Patient Concierge inbox with inbound reply, preference, and digital access labels; no reply processing, message sending, portal calls, or workflow routing.
+- M18-S02: SMS/web campaign builder with draft outreach and channel-fit labels; no campaign launch, AI content generation, event publication, or patient communication.
+- M18-S03: digital forms portal with HRA, form readiness, and access support labels; no form completion, structured intake write, portal update, or database persistence.
+- M18-S04: wayfinding/wait-time board with arrival, wayfinding, and wait-board labels; no wait update sending, patient messaging, or operational routing.
+- M18-S05: patient financial message console with estimate-language, counselor handoff, and financial-message safety labels; no payment message, collections pressure, payer call, payment system call, or billing runtime behavior.
+
+## M27 Hybrid Care Full Product Module Pattern
+
+The current M27 implementation is now a module-specific product UI surface, not a generic source-trace shell. Figma should treat it as the hybrid care, telehealth, RPM/RTM, remote escalation, and device onboarding readiness portion of the clinic operating system, with strict synthetic-only and no-remote-care-runtime boundaries.
+
+- Main sections: AURA product shell, M27 route navigation, compact clinic-day workflow rail, product user/readiness-domain chips, synthetic VirtualCare cards, readiness distribution, hybrid-care lane filters, selected VirtualCare detail drawer, M07-depth operating flow, synthetic readiness dissection, route-specific workbench panel, PHI-safe state pack, disabled VirtualCare action rail, local synthetic action log, and collapsed source trace drawer.
+- Primary CTA: select a synthetic VirtualCare item for local review only.
+- Secondary actions: filter/sort VirtualCare items, mark evidence reviewed locally, assign synthetic owner label, move synthetic virtual-care lane, add synthetic telehealth note, add synthetic virtual-rooming note, add synthetic signal note, add synthetic escalation note, add synthetic device note, add synthetic instruction note, and mark synthetic section reviewed.
+- Empty/loading/error/success states: loading, empty, safe error, permission-denied, source-degraded, remote-source-stale, and human-review-required labels only; success is a local reviewed-label state, not persisted telehealth, rooming, remote reading, device, escalation, message, event, audit, workflow, or writeback state.
+- Mobile considerations: stack the route nav, workflow rail, metrics, filters, VirtualCare cards, selected detail, readiness dissection, route-specific panel, disabled action rail, and source trace. Keep the no-telehealth-launch/no-reading-ingestion/no-device-assignment/no-escalation-route boundary visible before dense metadata.
+
+The M27 screen emphases are:
+
+- M27-S01: hybrid care board with modality, telehealth, rooming, signal, device, and escalation labels; no modality change, telehealth launch, or workflow routing.
+- M27-S02: telehealth queue with precheck and virtual rooming labels; no video launch, patient instruction, rooming completion, or message sending.
+- M27-S03: RPM/RTM signal monitor with source freshness and remote signal labels; no reading ingestion, threshold evaluation, alert creation, or clinical escalation.
+- M27-S04: remote escalation panel with human-review safety and owner labels; no escalation routing, clinical determination, event publication, or workflow execution.
+- M27-S05: device onboarding workflow with evidence and support labels; no device enrollment, device assignment, device platform call, patient instruction, or persistence.

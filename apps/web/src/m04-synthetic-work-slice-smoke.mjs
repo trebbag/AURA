@@ -93,13 +93,13 @@ for (const runtimeRoute of workRuntimeRoutes) {
   assert(markup.includes('Ordered product finalization'));
   assert(markup.includes('Source trace and implementation controls'));
   assert(markup.includes('Disabled Work actions'));
-  assert(markup.includes('claim task disabled'));
-  assert(markup.includes('start workflow disabled'));
-  assert(markup.includes('emit event disabled'));
-  assert(markup.includes('create dead letter disabled'));
-  assert(markup.includes('replay event disabled'));
-  assert(markup.includes('writeback disabled'));
-  assert(markup.includes('Product behavior is not implemented'));
+  assert(markup.includes('No task creation'));
+  assert(markup.includes('No workflow start'));
+  assert(markup.includes('No event emission'));
+  assert(markup.includes('No dead-letter creation'));
+  assert(markup.includes('No event replay'));
+  assert(markup.includes('No writeback'));
+  assert(markup.includes('synthetic Work product surface'));
   assert(markup.indexOf('Synthetic task queue') < markup.indexOf('Source trace and implementation controls'));
 }
 

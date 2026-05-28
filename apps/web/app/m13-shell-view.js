@@ -3,12 +3,12 @@ import React from 'react';
 import {
   qualityGuardRuntimeRoutes
 } from '../src/qualityguard-shells.mjs';
-import { NextClinicDayVerticalSliceClient } from './next-clinic-day-vertical-slice-client.js';
+import { M13QualityGuardProductClient } from './m13-qualityguard-product-client.js';
 
 export function M13ShellView({ shell, stateKey = 'ready' }) {
-  return React.createElement(NextClinicDayVerticalSliceClient, {
+  void stateKey;
+  return React.createElement(M13QualityGuardProductClient, {
     runtimeRoutes: qualityGuardRuntimeRoutes,
-    shell,
-    stateKey
+    shell
   });
 }

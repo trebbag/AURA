@@ -1,7 +1,7 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
 
-import { M07ShellView } from '../../../m07-shell-view.js';
+import { M07PreVisitProductModuleClient } from '../../../m07-previsit-command-center-product-client.js';
 import {
   getPreVisitRouteShellBySlug,
   preVisitRuntimeRoutes
@@ -28,5 +28,5 @@ export default async function M07PreVisitShellPage({ params }) {
 
   if (!shell) notFound();
 
-  return React.createElement(M07ShellView, { shell });
+  return React.createElement(M07PreVisitProductModuleClient, { shell });
 }
