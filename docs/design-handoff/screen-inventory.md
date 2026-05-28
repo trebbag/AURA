@@ -653,3 +653,13 @@ Primary CTA: select a synthetic Records card and review source evidence locally.
 Secondary actions: filter by lane, filter by owner, sort by risk/owner/time, mark evidence reviewed locally, assign owner locally, move to provenance-ready locally, and add local source notes.
 
 States: loading, empty, ready, degraded, permission-denied, and error states are documented as PHI-safe display states. Mobile should stack route navigation, cards, drawer, and readiness breakdown in a single-column review flow while keeping disabled actions visible but non-dominant.
+
+## M10 Medication Sentinel Screen Inventory Addendum
+
+All five M10 routes use the M10 Medication Sentinel full product UI pattern: product shell, route navigation, clinic workflow rail, product users, readiness domains, green/yellow/red/black medication readiness counts, synthetic medication-review cards, selected Medication Sentinel drawer, route-specific workbench, medication-readiness breakdown, state coverage, local synthetic action log, disabled runtime action rail, and secondary developer trace drawer.
+
+Primary CTA: select a synthetic Medication Sentinel card and review source evidence locally.
+
+Secondary actions: filter by lane, filter by owner, sort by risk/owner/time, mark evidence reviewed locally, assign owner locally, move to source-ready locally, and add local medication-review notes.
+
+States: loading, empty, ready, degraded, permission-denied, and error states are documented as PHI-safe display states. Mobile should stack route navigation, cards, drawer, and readiness breakdown in a single-column review flow while keeping disabled medication/pharmacy/order actions visible but non-dominant.

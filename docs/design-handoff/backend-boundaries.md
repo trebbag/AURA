@@ -299,3 +299,7 @@ The M27 UI may show synthetic labels for hybrid modality, telehealth precheck, v
 ## M09 Records Backend Boundary Addendum
 
 Figma and frontend review must not decide source retrieval rules, HIE connectivity, ADT feed consumption, diagnostic interface ingestion, AI/RAG summarization, source provenance validation, missing-data task creation, audit payloads, RBAC/ABAC enforcement, database schema behavior, EHR/PM writeback, or clinical interpretation. The current M09 UI is synthetic, local, and non-executable.
+
+## M10 Medication Sentinel Backend Boundary Addendum
+
+Figma and frontend review must not decide medication reconciliation rules, clinical medication safety rules, dose checks, adherence-risk models, formulary evaluation, PDMP querying, pharmacy messaging, refill synchronization, order behavior, audit payloads, RBAC/ABAC enforcement, database schema behavior, EHR/PM writeback, AI/RAG behavior, or pharmacy/payer integrations. The current M10 UI is synthetic, local, and non-executable.

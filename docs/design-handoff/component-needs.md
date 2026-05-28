@@ -363,3 +363,7 @@ Components that may need stronger design-system treatment in Figma:
 ## M09 Records Component Needs Addendum
 
 M09 reuses the product shell, developer trace drawer, readiness badges, status chips, route navigation, workflow rail, card grid, selected-item drawer, readiness breakdown, state coverage panel, disabled action rail, and action log patterns. M09-specific components are currently implemented inside `apps/web/app/m09-records-product-client.js`; future extraction candidates are RecordsCard, RecordsDrawer, RecordsBreakdown, RecordsRouteSpecificPanel, and RecordsStateCoverage.
+
+## M10 Medication Sentinel Component Needs Addendum
+
+M10 reuses the product shell, developer trace drawer, readiness badges, status chips, route navigation, workflow rail, card grid, selected-item drawer, readiness breakdown, state coverage panel, disabled action rail, and action log patterns. M10-specific components are currently implemented inside `apps/web/app/m10-medication-sentinel-product-client.js`; future extraction candidates are MedicationCard, MedicationDrawer, MedicationBreakdown, MedicationRouteSpecificPanel, and MedicationStateCoverage.

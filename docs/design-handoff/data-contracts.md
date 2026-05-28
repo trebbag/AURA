@@ -3186,3 +3186,11 @@ Displayed synthetic fields: `patientLabel`, `timeLabel`, `visitTypeLabel`, `podL
 Example values: `Synthetic Patient A`, `TCM record readiness review`, `Records Coordinator`, `retrieval_readiness`, `readiness_yellow`, `outside record request draft label`, `ADT source status display label`, `diagnostic result source label`, `source provenance linked label`, `not_persisted`.
 
 Editable fields are local synthetic UI state only: selected item, lane filter, owner filter, sort mode, reviewed evidence labels, owner assignment label, lane override label, and local note labels. Validation requirements: no real PHI, patient identifiers, clinical result values, document payload snippets, diagnostic values, source-system secrets, API payloads, or external identifiers. Backend endpoint/server action used: none.
+
+## M10 Medication Sentinel Data Contract Addendum
+
+Displayed synthetic fields: `patientLabel`, `timeLabel`, `visitTypeLabel`, `podLabel`, `ownerLabel`, `laneLabel`, `readinessLabel`, `scoreLabel`, `medicationSourceLabel`, `fillHistoryLabel`, `adherenceLabel`, `formularyLabel`, `pdmpLabel`, `refillLabel`, `pharmacyTaskLabel`, `dueWindowLabel`, and `auditRef`.
+
+Example values: `Synthetic Patient A`, `TCM medication readiness review`, `Pharmacy Tech`, `medication_review`, `readiness_yellow`, `medication source freshness label`, `fill history review label`, `formulary barrier review label`, `PDMP workflow boundary label`, `refill synchronization review label`, `not_persisted`.
+
+Editable fields are local synthetic UI state only: selected item, lane filter, owner filter, sort mode, reviewed evidence labels, owner assignment label, lane override label, and local note labels. Validation requirements: no real PHI, patient identifiers, medication names, dose values, sig text, pharmacy identifiers, prescription numbers, PDMP payloads, payer payloads, clinical free text, source-system secrets, API payloads, or external identifiers. Backend endpoint/server action used: none.

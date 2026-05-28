@@ -827,3 +827,16 @@ Routes:
 - `/app/m09/source-provenance-viewer` (`M09-S05`): review source-system, freshness, confidence, conflict, and provenance labels without validation runtime or writeback.
 
 Required user actions are local synthetic actions only: filter, sort, select source item, mark evidence reviewed locally, assign owner label, move lane, and add local retrieval/ADT/document/diagnostic/missing-data/provenance notes. Auth/role requirements remain visible role scaffolding only; no RBAC/ABAC enforcement is implemented.
+
+## M10 Medication Sentinel Full Product UI Module
+
+Status: Review-ready synthetic full-module UI.
+
+Routes:
+- `/app/m10/medication-review-workbench` (`M10-S01`): review medication source readiness, owner labels, due windows, and human-review blockers without reconciliation.
+- `/app/m10/fill-history-timeline` (`M10-S02`): review fill-history freshness and gap labels without adherence interpretation or pharmacy ingestion.
+- `/app/m10/formulary-barrier-queue` (`M10-S03`): review formulary barrier labels without payer calls, formulary checks, or substitution guidance.
+- `/app/m10/pdmp-workflow-tracker` (`M10-S04`): review PDMP workflow labels without querying PDMP systems or making medication-safety determinations.
+- `/app/m10/refill-synchronization-panel` (`M10-S05`): review refill timing and pharmacy task labels without refill synchronization, pharmacy calls, or orders.
+
+Required user actions are local synthetic actions only: filter, sort, select medication-review item, mark evidence reviewed locally, assign owner label, move lane, and add local source/fill/adherence/formulary/PDMP/refill/pharmacy notes. Auth/role requirements remain visible role scaffolding only; no RBAC/ABAC enforcement is implemented.

@@ -12,67 +12,68 @@ One full module per review cycle.
 
 ## Current module
 
-M09 - AURA Records
+M10 - AURA Medication Sentinel
 
 ## Current objective
 
-Build a high-fidelity synthetic product UI for the full M09 Records, HIE, ADT, Diagnostics, and External Data Retrieval module.
+Build a high-fidelity synthetic product UI for the full M10 Medication Sentinel and Pharmacy Intelligence module.
 
-## Required M09 routes
+## Required M10 routes
 
-- /app/m09/records-retrieval-workbench
-- /app/m09/adt-event-feed
-- /app/m09/outside-document-summarizer
-- /app/m09/missing-data-queue
-- /app/m09/source-provenance-viewer
+- /app/m10/medication-review-workbench
+- /app/m10/fill-history-timeline
+- /app/m10/formulary-barrier-queue
+- /app/m10/pdmp-workflow-tracker
+- /app/m10/refill-synchronization-panel
 
-## Required M09 product experience
+## Required M10 product experience
 
 The user must see:
-- synthetic records review cards;
-- green/yellow/red/black source-readiness status;
-- review lanes for retrieval readiness, ADT review, document review, missing-data review, source-provenance-ready, and human-review-needed states;
+- synthetic Medication Sentinel review cards;
+- green/yellow/red/black medication-readiness status;
+- review lanes for medication review, fill-history review, formulary-barrier review, refill review, source-ready, and human-review-needed states;
 - owner assignments;
 - due windows;
-- outside record request labels;
-- ADT source labels;
-- outside document index labels;
-- diagnostic source labels;
-- missing-data labels;
-- source provenance labels;
-- NP handoff evidence labels;
-- disabled external record request, record receive, ADT feed consumption, document summarization, missing-data task, provenance validation, source-summary writeback, HIE, EHR/PM, diagnostic interface, event, audit, workflow, database, writeback, and AI controls;
+- medication source labels;
+- fill history labels;
+- adherence signal labels;
+- formulary barrier labels;
+- PDMP workflow boundary labels;
+- refill synchronization labels;
+- pharmacy task labels;
+- disabled medication reconciliation, discrepancy creation, adherence-risk detection, formulary check, PDMP query, refill synchronization, pharmacy call, pharmacy message, order, event, audit, workflow, database, writeback, and AI controls;
 - local synthetic action log;
 - developer traceability as a secondary drawer.
 
 ## Allowed local synthetic actions
 
-- filter Records items;
-- sort Records items;
-- select synthetic record-source item;
-- open Records drawer;
-- mark synthetic source evidence reviewed;
+- filter Medication Sentinel items;
+- sort Medication Sentinel items;
+- select synthetic medication-review item;
+- open Medication Sentinel drawer;
+- mark synthetic medication evidence reviewed;
 - assign synthetic owner label;
-- move synthetic Records lane;
-- add synthetic retrieval note;
-- add synthetic ADT note;
-- add synthetic document note;
-- add synthetic diagnostic note;
-- add synthetic missing-data note;
-- add synthetic provenance note.
+- move synthetic Medication Sentinel lane;
+- add synthetic source note;
+- add synthetic fill note;
+- add synthetic adherence note;
+- add synthetic formulary note;
+- add synthetic PDMP note;
+- add synthetic refill note;
+- add synthetic pharmacy note.
 
 ## Forbidden runtime actions
 
 - API calls;
-- external record requests;
-- record receiving;
-- ADT feed consumption;
-- document summarization;
-- missing-data task creation;
-- source provenance validation;
-- HIE network calls;
-- EHR/PM calls;
-- diagnostic interface calls;
+- medication reconciliation;
+- medication discrepancy creation;
+- adherence-risk detection;
+- formulary barrier checks;
+- PDMP queries;
+- refill synchronization;
+- pharmacy calls;
+- pharmacy messages;
+- order placement;
 - event emission;
 - event consumption;
 - database writes;
@@ -84,6 +85,6 @@ The user must see:
 
 ## Stop condition
 
-M09 is complete as a synthetic full module and is ready for user review.
+M10 is complete as a synthetic full module and is ready for user review.
 
-Do not proceed to M10 until the user approves or says "Continue with the plan."
+Do not proceed to M05 until the user approves or says "Continue with the plan."

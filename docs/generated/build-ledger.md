@@ -110,6 +110,58 @@ Queue status:
 Stop condition:
 - Stop for user review before moving to M10 or any other module.
 
+## M10 Product UI Module Review Checkpoint
+
+Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M10-S01` `/app/m10/medication-review-workbench`
+- `M10-S02` `/app/m10/fill-history-timeline`
+- `M10-S03` `/app/m10/formulary-barrier-queue`
+- `M10-S04` `/app/m10/pdmp-workflow-tracker`
+- `M10-S05` `/app/m10/refill-synchronization-panel`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `apps/web/app/m10-shell-view.js`
+- `apps/web/app/m10-medication-sentinel-product-client.js`
+- `apps/web/src/state/useSyntheticMedicationSentinelStore.js`
+- `apps/web/src/product-ui/m10-product-module-smoke.mjs`
+
+Implementation evidence:
+- M10 now renders a full-module Medication Sentinel product UI across all five source-backed routes.
+- The main M10 route experience is product UI, not a static source-trace shell.
+- The medication review workbench, fill history timeline, formulary barrier queue, PDMP workflow tracker, and refill synchronization panel each have route-specific workbench content.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic medication-review item selection, evidence review, owner assignment, lane movement, local source/fill/adherence/formulary/PDMP/refill/pharmacy notes, and local action log updates.
+- All behavior is local synthetic UI state only.
+- No API calls, medication reconciliation, discrepancy creation, adherence-risk detection, formulary checks, PDMP queries, refill synchronization, pharmacy calls, pharmacy messages, order placement, event emission/consumption, database writes, audit persistence, workflow routing, writeback, AI execution, clinical finalization, billing/coding/claim/order finalization, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/m10-product-module-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `git diff --check`
+
+Browser verification:
+- Captured `M10-S01` through `M10-S05` screenshots under `.codex-session/screenshots/m10-full-product-module/`.
+- The local dev server returned `200` for all five M10 review routes.
+- Screenshot verification confirmed the `data-m10-product-ui-finalized="true"` marker and confirmed source traceability appears after the synthetic patient product content.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M09 Records` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M10 Medication Sentinel` as `Review`.
+- `M05 Panel` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M05 or any other module.
+
 ## M27 Product UI Module Review Checkpoint
 
 Status: Review.

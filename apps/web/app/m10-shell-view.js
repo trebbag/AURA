@@ -1,10 +1,10 @@
 import React from 'react';
 
 import { medicationSentinelRuntimeRoutes } from '../src/medication-sentinel-shells.mjs';
-import { PreVisitSupportVerticalSliceClient } from './previsit-support-vertical-slice-client.js';
+import { M10MedicationSentinelProductClient } from './m10-medication-sentinel-product-client.js';
 
 export function M10ShellView({ shell, stateKey = 'ready' }) {
-  return React.createElement(PreVisitSupportVerticalSliceClient, {
+  return React.createElement(M10MedicationSentinelProductClient, {
     runtimeRoutes: medicationSentinelRuntimeRoutes,
     shell,
     stateKey
