@@ -354,9 +354,9 @@ export function M18PatientConciergeProductClient({ shell, runtimeRoutes }) {
       {
         className: 'aura-command-center-v2',
         'data-m18-product-ui-finalized': 'true',
-        'data-m07-depth-product-slice': 'true',
+        'data-synthetic-full-module-ui': 'true',
         'data-module-depth-client': 'M18',
-        'data-product-depth-level': 'm07_depth_synthetic_vertical_slice',
+        'data-product-depth-level': 'synthetic_full_module',
         'data-static-shell-primary': 'false',
         'data-product-behavior-implemented': 'false',
         'data-patient-concierge-runtime-enabled': 'false',
@@ -372,7 +372,7 @@ export function M18PatientConciergeProductClient({ shell, runtimeRoutes }) {
         React.createElement('p', null, 'Front desk lead, concierge coordinator, digital access guide, financial counselor, MA pod owner, compliance lead, and NP reviewer.'),
         React.createElement('h2', null, 'Readiness domains'),
         React.createElement('p', null, 'Inbox readiness, campaign draft readiness, digital-form readiness, wait-board readiness, preference confidence, financial-message safety, and digital access support.'),
-        React.createElement('h2', null, 'M07-depth operating flow'),
+        React.createElement('h2', null, 'synthetic full-module operating flow'),
         React.createElement('p', null, 'Patient Concierge keeps patient-facing readiness visible while preserving privacy, financial-message safety, clinical safety, and communication consent boundaries.')
       ),
       React.createElement(

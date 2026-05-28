@@ -26,6 +26,38 @@ All real runtime side effects remain disabled.
 
 The default review cadence is now one full module per review cycle.
 
+## Roadmap Reconciliation Checkpoint
+
+Status: Review.
+
+Local Git reconciliation:
+- Merged `codex/aura-m07-product-ui-recovery-sprint-refresh` into local `main`.
+- No push was performed.
+
+Roadmap updates:
+- Added `M09 Records`, `M10 Medication Sentinel`, `M05 Panel`, `M06 Access`, and `M22 Intelligence` to the product UI phase plan and build queue.
+- M09 and M10 are early support modules after M08/M16 context.
+- M05 and M06 follow M03 Readiness Graph.
+- M22 follows M33 Value Studio because Intelligence dashboards depend on completed revenue, quality, charge integrity, and value-contract context.
+- These modules remain `Queued`, not `Done`, until full synthetic product UI modules and product-first tests exist.
+- `M27 Hybrid Care` remains `Review`; `M23 Copilot UI` remains queued and must not start until the reconciled queue is reviewed.
+
+Marker updates:
+- Replaced later-module legacy M07-depth data markers with `data-synthetic-full-module-ui`.
+- Replaced the legacy M07-depth product depth value with `data-product-depth-level="synthetic_full_module"`.
+- Updated smoke expectations and design handoff examples to use module-neutral synthetic full-module language.
+
+Runtime boundary:
+- This reconciliation only changes roadmap, review metadata, marker names, and tests.
+- No API calls, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, payer calls, live RTLS, patient messages, AI execution, clinical finalization, billing/coding/claim/order finalization, infection-control release, care-program activation, or production behavior were enabled.
+
+Checks run:
+- `pnpm --filter @aura/web test`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm spec:index --check`
+- `git diff --check`
+
 ## M27 Product UI Module Review Checkpoint
 
 Status: Review.

@@ -90,3 +90,15 @@ The user must see:
 M27 is complete as a synthetic full module and is ready for user review.
 
 Do not proceed to M23 until the user approves or says "Continue with the plan."
+
+## Roadmap reconciliation note
+
+Before continuing to M23, the build queue has been reconciled to include source-backed modules that were present in app routing but missing from the phased product UI queue:
+
+- M09 Records
+- M10 Medication Sentinel
+- M05 Panel
+- M06 Access
+- M22 Intelligence
+
+These modules remain `Queued`, not `Done`, because they require full synthetic product UI module builds and product-first smoke evidence before completion. After M27 review is accepted, Codex should select the earliest queued reconciled module from `docs/roadmap/BUILD_QUEUE.md` rather than skipping directly to M23.

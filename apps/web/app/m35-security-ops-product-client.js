@@ -350,7 +350,7 @@ function ProductUsers() {
     { className: 'aura-context-card-grid', 'aria-label': 'Product users and readiness domains' },
     React.createElement('article', null, React.createElement('h2', null, 'Product users'), React.createElement('p', null, 'Security lead, continuity lead, compliance reviewer, operations commander, medical director, and platform administrator.')),
     React.createElement('article', null, React.createElement('h2', null, 'Readiness domains'), React.createElement('p', null, 'System health, incident response, downtime readiness, backup readiness, restore evidence, vulnerability response, secret hygiene, and audit evidence.')),
-    React.createElement('article', null, React.createElement('h2', null, 'M07-depth operating flow'), React.createElement('p', null, 'Security Operations protects clinic-day continuity while preserving clinical safety, infection-control safety, and patient communication boundaries.'))
+    React.createElement('article', null, React.createElement('h2', null, 'synthetic full-module operating flow'), React.createElement('p', null, 'Security Operations protects clinic-day continuity while preserving clinical safety, infection-control safety, and patient communication boundaries.'))
   );
 }
 
@@ -398,9 +398,9 @@ export function M35SecurityOpsProductClient({ runtimeRoutes, shell }) {
         'data-module-id': shell.moduleId,
         'data-screen-id': shell.screenId,
         'data-m35-product-ui-finalized': 'true',
-        'data-m07-depth-product-slice': 'true',
+        'data-synthetic-full-module-ui': 'true',
         'data-module-depth-client': 'M35',
-        'data-product-depth-level': 'm07_depth_synthetic_vertical_slice',
+        'data-product-depth-level': 'synthetic_full_module',
         'data-static-shell-primary': 'false',
         'data-product-behavior-implemented': 'false',
         'data-security-ops-runtime-enabled': 'false'

@@ -30,9 +30,9 @@ for (const route of virtualCareRuntimeRoutes) {
   const markup = renderToStaticMarkup(React.createElement(M27VirtualCareProductClient, { runtimeRoutes: virtualCareRuntimeRoutes, shell }));
 
   assert(markup.includes('data-m27-product-ui-finalized="true"'), `${shell.screenId} missing product marker`);
-  assert(markup.includes('data-m07-depth-product-slice="true"'), `${shell.screenId} missing depth marker`);
+  assert(markup.includes('data-synthetic-full-module-ui="true"'), `${shell.screenId} missing depth marker`);
   assert(markup.includes('data-module-depth-client="M27"'), `${shell.screenId} missing module-depth marker`);
-  assert(markup.includes('data-product-depth-level="m07_depth_synthetic_vertical_slice"'), `${shell.screenId} missing depth level`);
+  assert(markup.includes('data-product-depth-level="synthetic_full_module"'), `${shell.screenId} missing depth level`);
   assert(markup.includes('data-static-shell-primary="false"'), `${shell.screenId} must not present as static shell`);
   assert(markup.includes('data-product-behavior-implemented="false"'), `${shell.screenId} must keep product behavior disabled`);
   assert(markup.includes('data-virtual-care-runtime-enabled="false"'), `${shell.screenId} runtime must stay disabled`);
@@ -45,7 +45,7 @@ for (const route of virtualCareRuntimeRoutes) {
   assert(markup.includes('Synthetic Patient D'), `${shell.screenId} missing human-review synthetic VirtualCare card`);
   assert(markup.includes('Product users'), `${shell.screenId} missing product users`);
   assert(markup.includes('Readiness domains'), `${shell.screenId} missing readiness domains`);
-  assert(markup.includes('M07-depth operating flow'), `${shell.screenId} missing M07-depth flow marker`);
+  assert(markup.includes('synthetic full-module operating flow'), `${shell.screenId} missing synthetic full-module flow marker`);
   assert(markup.includes('Synthetic readiness'), `${shell.screenId} missing synthetic readiness`);
   assert(markup.includes('Stage 1'), `${shell.screenId} missing stage marker`);
   assert(markup.includes('Local UI state only'), `${shell.screenId} missing local-state boundary`);

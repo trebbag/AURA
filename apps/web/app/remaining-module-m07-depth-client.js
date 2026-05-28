@@ -10,7 +10,7 @@ import {
 function routeNav(currentScreenId, runtimeRoutes, scenario) {
   return React.createElement(
     'nav',
-    { className: 'shell-nav product-route-nav', 'aria-label': `${scenario.title} M07-depth route navigation` },
+    { className: 'shell-nav product-route-nav', 'aria-label': `${scenario.title} synthetic full-module route navigation` },
     runtimeRoutes.map((runtimeRoute) =>
       React.createElement(
         'a',
@@ -177,7 +177,7 @@ function StageFlow({ scenario, selectedRecord }) {
   return React.createElement(
     'section',
     { className: 'previsit-panel clinic-day-workflow-rail', 'aria-labelledby': `${scenario.moduleId}-m07-depth-stage-title` },
-    React.createElement('p', { className: 'product-eyebrow' }, 'M07-depth operating flow'),
+    React.createElement('p', { className: 'product-eyebrow' }, 'synthetic full-module operating flow'),
     React.createElement('h2', { id: `${scenario.moduleId}-m07-depth-stage-title` }, `${selectedRecord.workstreamLabel} route-to-route review`),
     React.createElement(
       'div',
@@ -312,7 +312,7 @@ function StatePack({ scenario }) {
 function DisabledActions({ scenario }) {
   return React.createElement(
     'section',
-    { className: 'previsit-action-rail', 'aria-label': `Disabled ${scenario.moduleId} M07-depth actions` },
+    { className: 'previsit-action-rail', 'aria-label': `Disabled ${scenario.moduleId} synthetic full-module actions` },
     React.createElement('h2', null, `Disabled ${scenario.moduleId} actions`),
     scenario.disabledActionLabels.map((label) => React.createElement('button', { disabled: true, key: label, type: 'button' }, label))
   );
@@ -339,7 +339,7 @@ function createRemainingModuleM07DepthClient(expectedModuleId) {
       React.createElement(
         'header',
         { className: 'shell-topbar' },
-        React.createElement('div', { className: 'shell-brand' }, React.createElement('strong', null, 'AURA ClinicOS'), React.createElement('span', null, `${scenario.title} M07-depth synthetic slice`)),
+        React.createElement('div', { className: 'shell-brand' }, React.createElement('strong', null, 'AURA ClinicOS'), React.createElement('span', null, `${scenario.title} synthetic full-module synthetic slice`)),
         React.createElement('div', { className: 'shell-trace' }, 'Synthetic review mode')
       ),
       React.createElement(
@@ -350,12 +350,12 @@ function createRemainingModuleM07DepthClient(expectedModuleId) {
           'main',
           {
             className: 'shell-main previsit-main clinic-day-main',
-            'aria-label': `${shell.screenName} M07-depth synthetic product surface`,
+            'aria-label': `${shell.screenName} synthetic full-module synthetic product surface`,
             'data-module-id': shell.moduleId,
             'data-screen-id': shell.screenId,
             'data-route': shell.route,
             [scenario.productMarker]: 'true',
-            'data-m07-depth-product-slice': 'true',
+            'data-synthetic-full-module-ui': 'true',
             'data-module-depth-client': expectedModuleId,
             'data-spec-gap-id': scenario.specGapId,
             'data-product-depth-level': scenario.productDepthLevel,

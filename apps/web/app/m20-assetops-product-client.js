@@ -376,7 +376,7 @@ function ProductUsers() {
     React.createElement(
       'article',
       null,
-      React.createElement('h2', null, 'M07-depth operating flow'),
+      React.createElement('h2', null, 'synthetic full-module operating flow'),
       React.createElement('p', null, 'AssetOps receives readiness context from PreVisit, Flow RTLS, InfectionShield, Rooming, and Charge Integrity as display-only labels.')
     )
   );
@@ -410,9 +410,9 @@ export function M20AssetOpsProductClient({ runtimeRoutes, shell }) {
         'data-module-id': shell.moduleId,
         'data-screen-id': shell.screenId,
         'data-m20-product-ui-finalized': 'true',
-        'data-m07-depth-product-slice': 'true',
+        'data-synthetic-full-module-ui': 'true',
         'data-module-depth-client': 'M20',
-        'data-product-depth-level': 'm07_depth_synthetic_vertical_slice',
+        'data-product-depth-level': 'synthetic_full_module',
         'data-static-shell-primary': 'false',
         'data-product-behavior-implemented': 'false',
         'data-assetops-runtime-enabled': 'false'

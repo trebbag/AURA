@@ -123,9 +123,15 @@ Order:
 1. M07 PreVisit
 2. M08 FrontDesk
 3. M16 Rooming
-4. M17 NP Cockpit
-5. M04 Work Queues
-6. M03 Readiness Graph
+4. M09 Records
+5. M10 Medication Sentinel
+6. M17 NP Cockpit
+7. M04 Work Queues
+8. M03 Readiness Graph
+9. M05 Panel
+10. M06 Access
+
+M09 and M10 are early support modules for M08/M16/M17 clinical operations context. M05 and M06 follow M03 so panel risk, recall, outreach, scheduling, access, and capacity context can reuse the shared readiness spine.
 
 ### Phase 2 — Revenue, quality, and care-management UI
 
@@ -136,6 +142,9 @@ Order:
 4. M15 CareOps
 5. M21 Charge Integrity
 6. M33 Value Studio
+7. M22 Intelligence
+
+M22 follows M33 so executive, quality, revenue, outcomes, equity, forecasting, and metric drilldown surfaces can depend on the completed revenue, quality, charge integrity, and value-contract dashboard context.
 
 ### Phase 3 — Flow, infection, and operations UI
 

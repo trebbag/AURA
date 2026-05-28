@@ -218,7 +218,7 @@ Designers should keep the Charge Integrity screen operational and review-oriente
 
 The M33 product pass adds value-based contract specific component needs to the existing AURA product UI system:
 
-- `M33ValueStudioProductClient`: renderer for M33-S01 through M33-S05 with Value Studio cards, filters, readiness distribution, selected review detail, M07-depth stage flow, readiness dissection, route-specific workbench panels, disabled Value Studio action rail, local action log, and secondary source trace.
+- `M33ValueStudioProductClient`: renderer for M33-S01 through M33-S05 with Value Studio cards, filters, readiness distribution, selected review detail, synthetic full-module stage flow, readiness dissection, route-specific workbench panels, disabled Value Studio action rail, local action log, and secondary source trace.
 - `ValueStudioReviewCard`: synthetic patient/value review card showing time, review type, readiness, lane, owner, contract label, Stars/HEDIS label, risk boundary, attribution boundary, incentive boundary, payer submission boundary, and audit reference labels.
 - `ValueStudioEvidenceDrawer`: selected value review detail with contract, Stars/HEDIS, risk, attribution, incentive, and payer-reporting evidence rows plus local review buttons.
 - `ValueStudioLaneDistribution`: green/yellow/red/black readiness distribution and Value Studio lane counts.
@@ -234,7 +234,7 @@ Designers should keep the Value Studio screen operational and review-oriented, b
 
 The M19 product pass adds clinic-flow and operations-command specific component needs to the existing AURA product UI system:
 
-- `M19CommandCenterProductClient`: renderer for M19-S01 through M19-S05 with Command Center cards, filters, readiness distribution, selected clinic-flow detail, M07-depth stage flow, readiness dissection, route-specific workbench panels, disabled Command Center action rail, local action log, and secondary source trace.
+- `M19CommandCenterProductClient`: renderer for M19-S01 through M19-S05 with Command Center cards, filters, readiness distribution, selected clinic-flow detail, synthetic full-module stage flow, readiness dissection, route-specific workbench panels, disabled Command Center action rail, local action log, and secondary source trace.
 - `CommandCenterFlowCard`: synthetic patient/flow card showing time, review type, readiness, lane, owner, NP pod, MA pod, schedule pressure, room state, staff load, bottleneck source, intervention boundary, and audit reference labels.
 - `CommandCenterEvidenceDrawer`: selected clinic-flow detail with schedule, room, staff, bottleneck, intervention, and autopilot evidence rows plus local review buttons.
 - `CommandCenterLaneDistribution`: green/yellow/red/black readiness distribution and Command Center lane counts.
@@ -250,7 +250,7 @@ Designers should keep the Command Center screen operational and review-oriented,
 
 The M14 product pass adds infection-control readiness specific component needs to the existing AURA product UI system:
 
-- `M14InfectionShieldProductClient`: renderer for M14-S01 through M14-S05 with InfectionShield cards, filters, readiness distribution, selected safety detail, M07-depth stage flow, readiness dissection, route-specific workbench panels, disabled InfectionShield action rail, local action log, and secondary source trace.
+- `M14InfectionShieldProductClient`: renderer for M14-S01 through M14-S05 with InfectionShield cards, filters, readiness distribution, selected safety detail, synthetic full-module stage flow, readiness dissection, route-specific workbench panels, disabled InfectionShield action rail, local action log, and secondary source trace.
 - `InfectionShieldSafetyCard`: synthetic patient/safety card showing time, visit type, readiness, lane, owner, room status, PPE status, cleaning status, exposure review, equipment state, infection/rooming caveat, and audit reference labels.
 - `InfectionShieldEvidenceDrawer`: selected safety detail with room, PPE, cleaning, exposure, equipment, and source evidence rows plus local review buttons.
 - `InfectionShieldLaneDistribution`: green/yellow/red/black readiness distribution and safety lane counts.
@@ -266,7 +266,7 @@ Designers should keep the InfectionShield screen operational and safety-oriented
 
 The M02 product pass adds clinic digital twin and location-confidence specific component needs to the existing AURA product UI system:
 
-- `M02FlowRtlsProductClient`: renderer for M02-S01 through M02-S05 with Flow RTLS cards, filters, readiness distribution, selected flow detail, M07-depth stage flow, readiness dissection, route-specific workbench panels, disabled Flow RTLS action rail, local action log, and secondary source trace.
+- `M02FlowRtlsProductClient`: renderer for M02-S01 through M02-S05 with Flow RTLS cards, filters, readiness distribution, selected flow detail, synthetic full-module stage flow, readiness dissection, route-specific workbench panels, disabled Flow RTLS action rail, local action log, and secondary source trace.
 - `FlowRtlsReviewCard`: synthetic patient/flow card showing time, visit type, readiness, lane, owner, zone label, map source, anchor health, confidence, asset proximity, room state, and audit reference labels.
 - `FlowRtlsEvidenceDrawer`: selected flow detail with map, anchor, confidence, asset, room, and simulation evidence rows plus local review buttons.
 - `FlowRtlsLaneDistribution`: green/yellow/red/black readiness distribution and flow lane counts.

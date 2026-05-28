@@ -232,7 +232,7 @@ function makeDepthScenario(baseScenario) {
     ...baseScenario,
     specGapId: remainingModuleM07DepthSpecGaps[baseScenario.moduleId],
     checkpointSpecGapId: 'SPEC_GAP-0989',
-    productDepthLevel: 'm07_depth_synthetic_vertical_slice',
+    productDepthLevel: 'synthetic_full_module',
     sharedRendererPrimary: false,
     moduleSpecificClientRequired: true,
     batchId: batch?.batchId ?? 'remaining-module-depth',
@@ -307,7 +307,7 @@ export function buildRemainingModuleM07DepthReport() {
     batchCount: remainingModuleM07DepthBatches.length,
     namedClientCount: remainingModuleM07DepthScenarios.length,
     moduleIds: remainingModuleM07DepthScenarios.map((scenario) => scenario.moduleId),
-    productDepthLevel: 'm07_depth_synthetic_vertical_slice',
+    productDepthLevel: 'synthetic_full_module',
     sharedRendererPrimary: false,
     routeSpecificLayoutsImplemented: true,
     productBehaviorImplemented: false,
@@ -326,7 +326,7 @@ export function validateRemainingModuleM07DepthSlices() {
     if (!remainingModuleM07DepthSpecGaps[scenario.moduleId]) errors.push(`${scenario.moduleId} missing SPEC_GAP`);
     if (scenario.routeCount !== 5) errors.push(`${scenario.moduleId} expected five routes`);
     if (scenario.routeSpecificSections.length !== 5) errors.push(`${scenario.moduleId} expected five route-specific sections`);
-    if (scenario.productDepthLevel !== 'm07_depth_synthetic_vertical_slice') errors.push(`${scenario.moduleId} expected M07-depth level`);
+    if (scenario.productDepthLevel !== 'synthetic_full_module') errors.push(`${scenario.moduleId} expected synthetic full-module level`);
     if (scenario.sharedRendererPrimary !== false) errors.push(`${scenario.moduleId} shared renderer must not be primary`);
     if (scenario.moduleSpecificClientRequired !== true) errors.push(`${scenario.moduleId} expected module-specific client`);
     if (scenario.safety.productBehaviorImplemented !== false) errors.push(`${scenario.moduleId} product behavior must remain false`);

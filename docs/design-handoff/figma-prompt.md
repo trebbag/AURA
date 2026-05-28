@@ -761,7 +761,7 @@ Use synthetic Value Studio rows only:
 - `Synthetic Patient C`, risk adjustment review, readiness red, risk review.
 - `Synthetic Patient D`, attribution and incentive decision review, readiness black, human decision needed.
 
-Each route should include an AURA product shell, route tabs, compact clinic-day rail, product user/readiness-domain chips, Value Studio metrics, green/yellow/red/black readiness distribution, synthetic Value Studio cards, selected review drawer, M07-depth route-to-route review, synthetic readiness dissection, route-specific workbench content, PHI-safe state pack, disabled action rail, local synthetic action log, and collapsed developer trace drawer.
+Each route should include an AURA product shell, route tabs, compact clinic-day rail, product user/readiness-domain chips, Value Studio metrics, green/yellow/red/black readiness distribution, synthetic Value Studio cards, selected review drawer, synthetic full-module route-to-route review, synthetic readiness dissection, route-specific workbench content, PHI-safe state pack, disabled action rail, local synthetic action log, and collapsed developer trace drawer.
 
 Visual goals:
 
@@ -791,7 +791,7 @@ Use synthetic Command Center rows only:
 - `Synthetic Patient C`, staff load and bottleneck review, readiness red, bottleneck review.
 - `Synthetic Patient D`, autopilot governance review, readiness black, human decision needed.
 
-Each route should include an AURA product shell, route tabs, compact clinic-day rail, product user/readiness-domain chips, Command Center metrics, green/yellow/red/black readiness distribution, synthetic Command Center cards, selected clinic-flow drawer, M07-depth route-to-route review, synthetic readiness dissection, route-specific workbench content, PHI-safe state pack, disabled action rail, local synthetic action log, and collapsed developer trace drawer.
+Each route should include an AURA product shell, route tabs, compact clinic-day rail, product user/readiness-domain chips, Command Center metrics, green/yellow/red/black readiness distribution, synthetic Command Center cards, selected clinic-flow drawer, synthetic full-module route-to-route review, synthetic readiness dissection, route-specific workbench content, PHI-safe state pack, disabled action rail, local synthetic action log, and collapsed developer trace drawer.
 
 Visual goals:
 
@@ -821,7 +821,7 @@ Use synthetic InfectionShield rows only:
 - `Synthetic Patient C`, RPM review visit, readiness red, PPE review.
 - `Synthetic Patient D`, urgent same-day visit, readiness black, human decision needed.
 
-Each route should include an AURA product shell, route tabs, compact clinic-day rail, product user/readiness-domain chips, InfectionShield metrics, green/yellow/red/black readiness distribution, synthetic InfectionShield safety cards, selected safety drawer, M07-depth route-to-route review, synthetic readiness dissection, route-specific workbench content, PHI-safe state pack, disabled action rail, local synthetic action log, and collapsed developer trace drawer.
+Each route should include an AURA product shell, route tabs, compact clinic-day rail, product user/readiness-domain chips, InfectionShield metrics, green/yellow/red/black readiness distribution, synthetic InfectionShield safety cards, selected safety drawer, synthetic full-module route-to-route review, synthetic readiness dissection, route-specific workbench content, PHI-safe state pack, disabled action rail, local synthetic action log, and collapsed developer trace drawer.
 
 Visual goals:
 
@@ -851,7 +851,7 @@ Use synthetic Flow RTLS rows only:
 - `Synthetic Patient C`, RPM review visit, readiness red, asset review.
 - `Synthetic Patient D`, urgent same-day visit, readiness black, human decision needed.
 
-Each route should include an AURA product shell, route tabs, compact clinic-day rail, product user/readiness-domain chips, Flow RTLS metrics, green/yellow/red/black readiness distribution, synthetic Flow RTLS cards, selected flow drawer, M07-depth route-to-route review, synthetic readiness dissection, route-specific workbench content, PHI-safe state pack, disabled action rail, local synthetic action log, and collapsed developer trace drawer.
+Each route should include an AURA product shell, route tabs, compact clinic-day rail, product user/readiness-domain chips, Flow RTLS metrics, green/yellow/red/black readiness distribution, synthetic Flow RTLS cards, selected flow drawer, synthetic full-module route-to-route review, synthetic readiness dissection, route-specific workbench content, PHI-safe state pack, disabled action rail, local synthetic action log, and collapsed developer trace drawer.
 
 Visual goals:
 

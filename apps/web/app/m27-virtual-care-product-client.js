@@ -355,9 +355,9 @@ export function M27VirtualCareProductClient({ shell, runtimeRoutes }) {
       {
         className: 'aura-command-center-v2',
         'data-m27-product-ui-finalized': 'true',
-        'data-m07-depth-product-slice': 'true',
+        'data-synthetic-full-module-ui': 'true',
         'data-module-depth-client': 'M27',
-        'data-product-depth-level': 'm07_depth_synthetic_vertical_slice',
+        'data-product-depth-level': 'synthetic_full_module',
         'data-static-shell-primary': 'false',
         'data-product-behavior-implemented': 'false',
         'data-virtual-care-runtime-enabled': 'false',
@@ -373,7 +373,7 @@ export function M27VirtualCareProductClient({ shell, runtimeRoutes }) {
         React.createElement('p', null, 'Virtual care coordinator, RPM coordinator, RN care manager, MA pod owner, NP reviewer, flow lead, compliance lead, and support coordinator.'),
         React.createElement('h2', null, 'Readiness domains'),
         React.createElement('p', null, 'Hybrid modality, telehealth precheck, virtual rooming, remote signal confidence, escalation safety, device onboarding, and patient instruction boundaries.'),
-        React.createElement('h2', null, 'M07-depth operating flow'),
+        React.createElement('h2', null, 'synthetic full-module operating flow'),
         React.createElement('p', null, 'VirtualCare keeps remote-care readiness visible while preserving clinical safety, communication consent, device safety, and human review boundaries.')
       ),
       React.createElement(

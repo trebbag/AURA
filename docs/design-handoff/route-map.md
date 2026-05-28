@@ -647,7 +647,7 @@ Spree 969 adds a module-specific depth layer to these same route groups. Require
 
 ## Remaining Module M07-Depth Route Groups
 
-The current M07-depth pass keeps the same 95 routes but changes the primary review expectation: each route should now be treated as a route-specific product workbench, not merely a module-level card.
+The current synthetic full-module pass keeps the same 95 routes but changes the primary review expectation: each route should now be treated as a route-specific product workbench, not merely a module-level card.
 
 | Module group | Route count | Built purpose | Required user actions | Auth/role requirement |
 |---|---:|---|---|---|
