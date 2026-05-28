@@ -33,14 +33,14 @@ Reconciliation note: modules inserted into earlier phases after prior review cyc
 | 7 | M04 Work Queues | Full synthetic product UI module | Done |
 | 8 | M03 Readiness Graph | Full synthetic product UI module | Done |
 | 9 | M05 Panel | Full synthetic product UI module | Done |
-| 10 | M06 Access | Full synthetic product UI module | Review |
+| 10 | M06 Access | Full synthetic product UI module | Done |
 | 11 | M11 RevCycle | Full synthetic product UI module | Done |
 | 12 | M12 Auth | Full synthetic product UI module | Done |
 | 13 | M13 QualityGuard | Full synthetic product UI module | Done |
 | 14 | M15 CareOps | Full synthetic product UI module | Done |
 | 15 | M21 Charge Integrity | Full synthetic product UI module | Done |
 | 16 | M33 Value Studio | Full synthetic product UI module | Done |
-| 17 | M22 Intelligence | Full synthetic product UI module | Queued |
+| 17 | M22 Intelligence | Full synthetic product UI module | Review |
 | 18 | M19 Command Center | Full synthetic product UI module | Done |
 | 19 | M14 InfectionShield | Full synthetic product UI module | Done |
 | 20 | M02 Flow RTLS | Full synthetic product UI module | Done |

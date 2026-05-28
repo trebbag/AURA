@@ -866,3 +866,13 @@ Routes:
 - `/app/m06/provider-ma-continuity-map` (`M06-S05`): review provider/MA continuity labels without assigning staff, booking patients, or making access decisions.
 
 Required user actions are local synthetic actions only: filter, sort, select access-review item, mark evidence reviewed locally, assign owner label, move lane, and add local schedule/capacity/classification/template/continuity notes. Auth/role requirements remain visible role scaffolding only; no RBAC/ABAC enforcement is implemented.
+## M22 AURA Intelligence Product UI Addendum
+
+Routes:
+- `/app/m22/executive-intelligence-dashboard` - Executive metric/readiness review for synthetic cohorts without metric refresh, dashboard export, insight publication, or warehouse calls.
+- `/app/m22/quality-revenue-outcomes-cockpit` - Side-by-side quality, revenue, and outcomes review labels without analytics computation, billing calculation, or outcomes scoring.
+- `/app/m22/equity-stratification-explorer` - Equity denominator and stratification review labels without stratifier execution, prediction, or publication.
+- `/app/m22/forecasting-studio` - Forecast scenario and control-limit review labels without forecast runs, predictive models, or live source refresh.
+- `/app/m22/metric-drilldown-workbench` - Metric drilldown evidence review without dashboard export, persisted snapshots, or warehouse queries.
+
+Required user actions are synthetic only: filter, sort, select cohort cards, open the Intelligence drawer, mark evidence reviewed locally, assign owner labels, move local lane labels, and add metric/quality/equity/forecast/drilldown notes. Auth and role requirements are displayed as source-backed role labels only; no RBAC/ABAC enforcement is implemented in this synthetic UI module.

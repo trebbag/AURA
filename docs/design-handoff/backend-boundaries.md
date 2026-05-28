@@ -311,3 +311,23 @@ Figma and frontend review must not decide panel risk scoring rules, care gap cal
 ## M06 Access Backend Boundary Addendum
 
 Figma and frontend review must not decide visit-type classification rules, duration prediction, capacity optimization, schedule-risk scoring, slot reservation, appointment booking, template publishing, provider/MA continuity assignment, patient access decisions, patient communication, audit payloads, RBAC/ABAC enforcement, database schema behavior, scheduling-system integration, workflow routing, EHR/PM writeback, AI model behavior, or access automation. The current M06 UI is synthetic, local, and non-executable.
+## M22 AURA Intelligence Product UI Addendum
+
+Figma and frontend design must not decide or imply:
+- metric calculation logic;
+- analytics warehouse refresh behavior;
+- executive insight generation or publication;
+- predictive model execution;
+- forecasting methodology;
+- equity stratifier execution;
+- quality, revenue, or outcomes scoring;
+- dashboard export or snapshot persistence;
+- improvement workflow launch;
+- RBAC/ABAC enforcement;
+- audit persistence;
+- database reads/writes;
+- API client transport;
+- event emission/consumption;
+- clinical, billing, coding, claim, order, medical-necessity, payer, patient-message, or AI behavior.
+
+M22 may display synthetic labels, local review state, source traceability, disabled action labels, and role scaffolding only.

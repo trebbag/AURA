@@ -683,3 +683,14 @@ Primary CTA: select a synthetic Access card and review schedule/access evidence 
 Secondary actions: filter by lane, filter by owner, sort by risk/owner/time, mark evidence reviewed locally, assign owner locally, move to access-ready locally, and add local schedule/capacity/classification/template/continuity notes.
 
 States: loading, empty, ready, degraded, permission-denied, and error states are documented as PHI-safe display states. Mobile should stack route navigation, cards, drawer, and readiness breakdown in a single-column review flow while keeping disabled visit-classification/capacity-simulation/schedule-risk/slot/booking/template/patient-message actions visible but non-dominant.
+## M22 AURA Intelligence Product UI Addendum
+
+For all five M22 screens, the first viewport should feel like an executive intelligence operating surface rather than a spec viewer. Main sections include the product shell, route navigation, synthetic Intelligence context, readiness summary, synthetic cohort cards, selected-cohort drawer, readiness breakdown, route-specific panel, disabled runtime flags, local action log, and secondary dev trace drawer.
+
+- `/app/m22/executive-intelligence-dashboard`: title `Executive Intelligence Dashboard`; primary CTA is local evidence review; secondary actions assign owner, move lane, add local metric note, and open source trace. Empty, loading, degraded, permission-denied, error, and ready states must be PHI-safe.
+- `/app/m22/quality-revenue-outcomes-cockpit`: title `Quality/Revenue/Outcomes Cockpit`; primary CTA is local review of quality/revenue/outcomes labels; secondary actions add local quality note and review evidence. No computation or revenue decision occurs.
+- `/app/m22/equity-stratification-explorer`: title `Equity Stratification Explorer`; primary CTA is local equity evidence review; secondary actions add local equity note and assign owner. No stratifier, prediction, or publication action occurs.
+- `/app/m22/forecasting-studio`: title `Forecasting Studio`; primary CTA is local forecast-source review; secondary actions add local forecast note and mark evidence reviewed. No forecast run or model execution occurs.
+- `/app/m22/metric-drilldown-workbench`: title `Metric Drilldown Workbench`; primary CTA is local drilldown evidence review; secondary actions add local drilldown note and open source trace. No dashboard export or warehouse query occurs.
+
+Mobile considerations: cohort cards stack into a single-column review list, filters remain reachable above cards, selected detail drawer appears after the card grid, and the dev trace drawer stays collapsed by default.

@@ -4,7 +4,7 @@ Status: Review
 
 ## Active phase
 
-Phase 1 - Product UI Recovery
+Phase 2 - Revenue, quality, and care-management UI
 
 ## Current default build unit
 
@@ -12,77 +12,79 @@ One full module per review cycle.
 
 ## Current module
 
-M06 - AURA Access
+M22 - AURA Intelligence
 
 ## Current objective
 
-Build a high-fidelity synthetic product UI for the full M06 Scheduling, Access, Visit-Type Optimization, and Capacity Design module.
+Build a high-fidelity synthetic product UI for the full M22 Analytics, Outcomes, Revenue, Quality, Equity, and Executive Intelligence module.
 
-## Required M06 routes
+## Required M22 routes
 
-- /app/m06/smart-schedule-board
-- /app/m06/capacity-simulator
-- /app/m06/visit-type-classifier
-- /app/m06/slot-template-studio
-- /app/m06/provider-ma-continuity-map
+- /app/m22/executive-intelligence-dashboard
+- /app/m22/quality-revenue-outcomes-cockpit
+- /app/m22/equity-stratification-explorer
+- /app/m22/forecasting-studio
+- /app/m22/metric-drilldown-workbench
 
-## Required M06 product experience
+## Required M22 product experience
 
 The user must see:
-- synthetic Access review cards;
-- green/yellow/red/black access-readiness status;
-- review lanes for schedule review, capacity review, classification review, template review, continuity review, access-ready, and human-review-needed states;
+- synthetic Intelligence review cards;
+- green/yellow/red/black intelligence-readiness status;
+- review lanes for executive review, metric review, equity review, forecasting review, drilldown review, intelligence-ready, and human-review-needed states;
 - owner assignments;
 - due windows;
-- appointment request labels;
-- schedule board labels;
-- capacity pressure labels;
-- visit type decision labels;
-- slot template labels;
-- provider/MA continuity labels;
-- schedule risk labels;
-- disabled visit-type classification, capacity simulation, schedule-risk scoring, slot reservation, appointment booking, template publishing, patient messaging, scheduling-system, event, audit, workflow, database, writeback, and AI controls;
+- metric snapshot labels;
+- quality, revenue, and outcomes trend labels;
+- equity stratification labels;
+- forecast scenario labels;
+- metric drilldown labels;
+- route-specific product workbenches for executive dashboard, quality/revenue/outcomes cockpit, equity explorer, forecasting studio, and metric drilldown;
+- disabled analytics computation, metric refresh, insight generation, forecasting, dashboard export, improvement workflow, warehouse, predictive model, event, audit, database, workflow, writeback, and AI controls;
 - local synthetic action log;
 - developer traceability as a secondary drawer.
 
 ## Allowed local synthetic actions
 
-- filter Access items;
-- sort Access items;
-- select synthetic access-review item;
-- open Access drawer;
-- mark synthetic access evidence reviewed;
+- filter Intelligence items;
+- sort Intelligence items;
+- select synthetic Intelligence review item;
+- open Intelligence drawer;
+- mark synthetic Intelligence evidence reviewed;
 - assign synthetic owner label;
-- move synthetic Access lane;
-- add synthetic schedule note;
-- add synthetic capacity note;
-- add synthetic classification note;
-- add synthetic template note;
-- add synthetic continuity note.
+- move synthetic Intelligence lane;
+- add synthetic metric note;
+- add synthetic quality note;
+- add synthetic equity note;
+- add synthetic forecast note;
+- add synthetic drilldown note.
 
 ## Forbidden runtime actions
 
 - API calls;
-- visit type classification;
-- capacity simulation;
-- schedule risk scoring;
-- slot reservation;
-- appointment booking;
-- slot template publishing;
-- patient messaging;
-- scheduling system calls;
+- analytics computation;
+- metric refresh;
+- insight generation;
+- forecasting;
+- dashboard export;
+- improvement workflow launch;
+- analytics warehouse calls;
+- metric snapshot publication;
+- predictive model runs;
 - event emission;
 - event consumption;
 - database writes;
 - audit persistence;
 - workflow routing;
 - EHR/PM writeback;
+- payer calls;
+- patient messaging;
 - AI execution;
 - clinical/billing/coding/claim/order finalization;
 - medical necessity decisions.
 
 ## Stop condition
 
-M06 is complete as a synthetic full module and is ready for user review.
+M22 is complete as a synthetic full module and is ready for user review.
 
-Do not proceed to M22, M23, or any other module until the user approves or says "Continue with the plan."
+Do not proceed to M23, M24, or any other module until the user approves or says "Continue with the plan."

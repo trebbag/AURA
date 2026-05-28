@@ -3210,3 +3210,26 @@ Displayed synthetic fields: `patientLabel`, `timeLabel`, `visitTypeLabel`, `podL
 Example values: `Synthetic Patient A`, `AWV access readiness review`, `Scheduler`, `schedule_review`, `readiness_yellow`, `appointment request display label`, `schedule board review label`, `capacity pressure display label`, `visit type classification review label`, `slot template draft label`, `provider MA continuity display label`, `not_persisted`.
 
 Editable fields are local synthetic UI state only: selected item, lane filter, owner filter, sort mode, reviewed evidence labels, owner assignment label, lane override label, and local note labels. Validation requirements: no real PHI, patient identifiers, appointment IDs, scheduling payloads, portal payloads, patient-message content, contact details, payer payloads, source-system secrets, API payloads, risk model output, clinical free text, billing free text, or external identifiers. Backend endpoint/server action used: none.
+## M22 AURA Intelligence Product UI Addendum
+
+Displayed synthetic fields:
+- `cohortLabel`: example `Synthetic Cohort A`; not editable.
+- `timeLabel`: example `08:00`; not editable.
+- `reviewTypeLabel`: example `Executive dashboard readiness review`; not editable.
+- `ownerLabel`: example `Clinic Manager`; editable only as local synthetic owner assignment.
+- `laneLabel`: examples `executive_review`, `metric_review`, `equity_review`, `forecasting_review`, `drilldown_review`, `intelligence_ready`, `human_review_needed`; editable only as local synthetic lane movement.
+- `readinessLabel`: examples `readiness_green`, `readiness_yellow`, `readiness_red`, `readiness_black`; derived from local synthetic lane label.
+- `scoreLabel`: examples `90`, `76`, `43`, `17`; derived display label only, not analytics computation.
+- `metricLabel`: example `metric snapshot display label`; not editable except local metric note.
+- `qualityLabel`: example `quality trend display label`; not editable except local quality note.
+- `revenueLabel`: example `revenue trend display label`; not editable.
+- `outcomesLabel`: example `outcomes trend display label`; not editable.
+- `equityLabel`: example `equity stratification display label`; not editable except local equity note.
+- `forecastLabel`: example `forecast scenario review label`; not editable except local forecast note.
+- `drilldownLabel`: example `metric drilldown display label`; not editable except local drilldown note.
+- `dueWindowLabel`: examples `first wave`, `mid-morning`, `midday`, `afternoon`; not editable.
+- `auditRef`: always `not_persisted`.
+
+Backend endpoint/server action used: none. The M22 product UI uses local in-memory synthetic state only. Do not expose PHI, patient identifiers, member IDs, claim IDs, payload snippets, secrets, tokens, live analytics values, raw metric values, clinical free text, billing free text, AI output, coordinates, or external IDs.
+
+Validation requirements: local owner and lane labels must come from the synthetic option set; evidence review is idempotent; local notes are display labels only and must not be sent to a server.

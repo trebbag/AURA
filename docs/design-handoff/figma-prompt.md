@@ -1032,3 +1032,27 @@ Keep source traceability in a developer drawer. Show all panel risk scoring, out
 Add a full AURA Access module to the ClinicOS design system. Design five screens: Smart Schedule Board, Capacity Simulator, Visit Type Classifier, Slot Template Studio, and Provider/MA Continuity Map. Use synthetic access-review cards for `Synthetic Patient A-D`; show readiness colors, appointment request labels, schedule board labels, capacity pressure labels, visit type decision labels, slot template labels, provider/MA continuity labels, schedule risk labels, owners, due windows, and human-review labels.
 
 Keep source traceability in a developer drawer. Show all visit-type classification, capacity simulation, schedule-risk scoring, slot reservation, appointment booking, template publishing, patient messaging, scheduling-system calls, workflow routing, writeback, AI, clinical, billing, and product-runtime actions as disabled/non-executable. Do not design real appointment IDs, scheduling payloads, patient-message content, contact details, source-system identifiers, AI model output, clinical free text, billing free text, or PHI.
+## M22 AURA Intelligence Product UI Addendum
+
+Design five M22 AURA Intelligence screens as a synthetic executive intelligence operating surface, not a static spec viewer:
+
+Routes:
+- `/app/m22/executive-intelligence-dashboard`
+- `/app/m22/quality-revenue-outcomes-cockpit`
+- `/app/m22/equity-stratification-explorer`
+- `/app/m22/forecasting-studio`
+- `/app/m22/metric-drilldown-workbench`
+
+Required product objects:
+- synthetic cohort cards such as `Synthetic Cohort A` through `Synthetic Cohort D`;
+- readiness colors green/yellow/red/black;
+- owner labels such as `Clinic Manager`, `Quality Analyst`, `Revenue Integrity`, `Compliance Lead`, and `Executive Leader`;
+- lane labels such as `executive_review`, `metric_review`, `equity_review`, `forecasting_review`, `drilldown_review`, `intelligence_ready`, and `human_review_needed`;
+- metric snapshot labels, quality trend labels, revenue trend labels, outcomes labels, equity stratification labels, forecast scenario labels, and metric drilldown labels;
+- selected-cohort drawer with local evidence review;
+- local synthetic action log;
+- collapsed developer trace drawer.
+
+Visual goal: an executive/operational cockpit that helps leaders see which synthetic intelligence surfaces are ready for review, which need source evidence, and which are blocked for human review. Use calm operational density, clear cards/tables, compact badges, and strong hierarchy. Keep all disabled runtime actions visibly non-executable but secondary to the product experience.
+
+Forbidden design implications: do not show live analytics, real metric values, patient cohorts, PHI, warehouse refresh, AI-generated insights, forecast execution, dashboard export, audit persistence, workflow launch, or production-readiness claims.

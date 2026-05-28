@@ -379,3 +379,20 @@ Figma should consider stronger component variants for panel-risk review cards, o
 M06 reuses the product shell, developer trace drawer, readiness badges, status chips, route navigation, workflow rail, card grid, selected-item drawer, readiness breakdown, state coverage panel, disabled action rail, and action log patterns. M06-specific components are currently implemented inside `apps/web/app/m06-access-product-client.js`; future extraction candidates are AccessCard, AccessDrawer, AccessBreakdown, AccessRouteSpecificPanel, and AccessStateCoverage.
 
 Figma should consider stronger component variants for smart schedule cards, capacity pressure tiles, visit-type decision rows, slot-template review cards, provider/MA continuity chips, schedule-risk boundary badges, and disabled action rails that clearly separate local synthetic review from real classification, simulation, booking, messaging, scheduling-system, and writeback behavior.
+## M22 AURA Intelligence Product UI Addendum
+
+Existing reusable pieces used by M22:
+- `AuraProductShell`
+- `DevTraceDrawer`
+- `ReadinessBadge`
+- `StatusChip`
+- `SyntheticClinicWorkflowRail`
+
+M22-specific component candidates to extract if this pattern repeats:
+- `IntelligenceCard` for synthetic cohort cards with metric, quality, revenue, outcomes, equity, and runtime labels.
+- `IntelligenceDrawer` for selected-cohort evidence review and local owner/lane controls.
+- `IntelligenceBreakdown` for metric snapshot, quality, revenue, outcomes, equity, forecast, and drilldown labels.
+- `IntelligenceRouteSpecificPanel` for executive dashboard, quality/revenue/outcomes, equity, forecasting, and drilldown screen intent.
+- `IntelligenceStateCoverage` for loading, empty, ready, degraded, permission-denied, and error states.
+
+Do not create components that imply live metric computation, dashboard export, forecast execution, insight generation, model execution, warehouse refresh, or persisted metric snapshots.

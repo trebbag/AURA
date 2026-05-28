@@ -26,6 +26,63 @@ All real runtime side effects remain disabled.
 
 The default review cadence is now one full module per review cycle.
 
+## M22 Product UI Module Review Checkpoint
+
+Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M22-S01` `/app/m22/executive-intelligence-dashboard`
+- `M22-S02` `/app/m22/quality-revenue-outcomes-cockpit`
+- `M22-S03` `/app/m22/equity-stratification-explorer`
+- `M22-S04` `/app/m22/forecasting-studio`
+- `M22-S05` `/app/m22/metric-drilldown-workbench`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- `docs/design-handoff/data-contracts.md`
+- `docs/design-handoff/component-needs.md`
+- `docs/design-handoff/backend-boundaries.md`
+- `docs/design-handoff/figma-prompt.md`
+- `apps/web/app/m22-shell-view.js`
+- `apps/web/app/m22-intelligence-product-client.js`
+- `apps/web/src/state/useSyntheticIntelligenceStore.js`
+- `apps/web/src/product-ui/m22-product-module-smoke.mjs`
+
+Implementation evidence:
+- M22 now renders a full-module Intelligence product UI across all five source-backed routes.
+- The main M22 route experience is product UI, not a static source-trace shell.
+- The executive dashboard, quality/revenue/outcomes cockpit, equity stratification explorer, forecasting studio, and metric drilldown workbench each have route-specific workbench content.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic Intelligence item selection, evidence review, owner assignment, lane movement, local metric/quality/equity/forecast/drilldown notes, and local action log updates.
+- All behavior is local synthetic UI state only.
+- No API calls, analytics computation, metric refresh, insight generation, forecasting, dashboard export, improvement workflow launch, analytics warehouse calls, metric snapshot publication, predictive model runs, event emission/consumption, database writes, audit persistence, workflow routing, writeback, patient messaging, payer calls, AI execution, clinical finalization, billing/coding/claim/order finalization, medical-necessity decisions, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/m22-product-module-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+
+Browser verification:
+- Captured `M22-S01` through `M22-S05` screenshots under `.codex-session/screenshots/m22-full-product-module/`.
+- The local dev server returned `200` for all five M22 review routes.
+- Screenshot verification confirmed the `data-m22-product-ui-finalized="true"` marker and confirmed source traceability appears after the synthetic cohort product content.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M06 Access` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M22 Intelligence` as `Review`.
+- `M23 Copilot UI` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M23, M24, or any other module.
+
 ## M06 Product UI Module Review Checkpoint
 
 Status: Review.
