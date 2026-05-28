@@ -5,7 +5,7 @@ Generated: 2026-05-21
 
 ## Current Component Reality
 
-The current web app exposes static shell metadata and route wrappers. Component names in the shell catalogs describe the intended reusable UI vocabulary, but many are design targets or shell-level placeholders rather than fully interactive production components. Designers should preserve the existing source-trace vocabulary and disabled-behavior boundaries instead of inventing new workflow actions.
+The current web app exposes a complete 36-module synthetic product UI layer with source traceability preserved in secondary drawers and review panels. Component names in the shell catalogs still describe the intended reusable UI vocabulary, but the active design target is no longer a static shell inventory. Designers should preserve source-trace vocabulary and disabled-behavior boundaries while consolidating the product UI primitives into a coherent AURA ClinicOS design system.
 
 ## Existing Component Registry Items
 
@@ -77,8 +77,8 @@ Registry prop names are intentionally not repeated here because several source c
 
 ## Components That Should Be Created Or Hardened In Design
 
-- A universal `StaticBoundaryBanner` for all disabled shell pages.
-- A `SourceTracePanel` that consistently lists module ID, screen ID, route, operation refs, event refs, RBAC labels, and test refs.
+- A universal `SyntheticModeBoundaryBanner` for all synthetic product UI pages.
+- A `SourceTracePanel` or `DevTraceDrawer` that consistently lists module ID, screen ID, route, operation refs, event refs, RBAC labels, and test refs after primary product content.
 - A `DisabledActionButton` pattern with tooltip/help text explaining future human-review requirements.
 - A `SyntheticDataBadge` and `NoPhiFixtureNotice` for all mock data.
 - A `SafeUnknownRouteState` for missing route/screen IDs.
@@ -86,6 +86,22 @@ Registry prop names are intentionally not repeated here because several source c
 - A `HealthcareSafetyReviewBanner` for clinical, billing, infection-control, payer, AI, and writeback-sensitive surfaces.
 - A `ResponsiveOperationalBoard` pattern for command center, work queue, scheduling, rooming, and capacity pages.
 - A `ReviewEvidencePackPanel` for governance, CI, static QA, contract, and runtime-readiness screens.
+
+## Synthetic Full-Module Design System Consolidation
+
+The design system should now converge the completed 36-module synthetic UI around these canonical primitives:
+
+- `AuraProductShell`: product frame, module context, synthetic-mode status, and navigation container.
+- `DevTraceDrawer`: secondary source traceability, source artifacts, disabled runtime flags, and test references.
+- `StatusChip`: compact operational state, owner, source, mode, disabled-action, and review labels.
+- `ReadinessBadge`: green/yellow/red/black readiness or risk labels.
+- `PatientVisitCard` and module-specific work object cards: selected/unselected object surfaces.
+- `TaskDrawer` and selected-detail drawers: local synthetic review context without persistence.
+- `ReadinessBreakdown`: domain score or risk-dissection presentation.
+- `DisabledActionRail`: visible high-risk actions that remain non-executable.
+- `LocalActionLog`: synthetic local state transition trace, not audit persistence.
+
+The preferred marker convention is documented in `docs/design-handoff/design-system-consolidation.md` and should be preserved in future smoke coverage.
 
 ## Implemented Synthetic Slice Components To Preserve
 

@@ -51,7 +51,7 @@ Stop condition:
 
 ## Cross-Module Synthetic UI Handoff Refresh Checkpoint
 
-Status: Review-only handoff refresh complete.
+Status: Done after user continued the work plan.
 
 Changed files:
 - `docs/design-handoff/product-brief.md`
@@ -77,6 +77,39 @@ Tests run for this checkpoint:
 
 Stop condition:
 - Stop for user review before a next explicit phase decision.
+
+## Synthetic Product UI Design-System Consolidation Checkpoint
+
+Status: Review-only design-system consolidation complete.
+
+Changed files:
+- `docs/design-handoff/design-system-consolidation.md`
+- `docs/design-handoff/component-needs.md`
+- `apps/web/src/product-ui/synthetic-design-system-consolidation-smoke.mjs`
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/generated/build-ledger.md`
+
+Implementation evidence:
+- Added a design-system consolidation guide that documents canonical page anatomy, primitive components, marker conventions, product UI quality checks, runtime boundaries, and safe next review options.
+- Updated component-needs guidance from static-shell framing toward a synthetic full-module product UI design-system model.
+- Added a smoke check proving the primitive files exist, all 36 module product smoke files exist, product clients preserve source traceability, product behavior remains explicitly disabled, deprecated M07-depth markers are absent from the active product UI design-system surface, and runtime markers remain absent.
+
+Safety boundary:
+- This checkpoint is documentation and smoke-test evidence only.
+- It does not restyle the application, call APIs, emit or consume events, write databases, persist audit records, route workflows, write back to EHR/PM systems, call payers, ingest live RTLS, send patient messages, execute AI, finalize clinical/billing/coding/claim/order behavior, determine medical necessity, release infection-control rooms, activate care programs, or enable production behavior.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/synthetic-design-system-consolidation-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `git diff --check`
+
+Stop condition:
+- Stop for user review before accessibility/responsive polish, runtime decision packets, demo database planning, RBAC/audit planning, or pilot-readiness packaging.
 
 ## M34 Product UI Module Review Checkpoint
 

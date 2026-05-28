@@ -523,8 +523,11 @@ export function M07PreVisitProductModuleClient({ shell }) {
       {
         className: 'aura-command-center aura-m07-product-module',
         'data-m07-product-module-ui': 'true',
+        'data-synthetic-full-module-ui': 'true',
+        'data-product-depth-level': 'synthetic_full_module',
         'data-m07-s01-product-ui': String(shell.screenId === 'M07-S01'),
         'data-static-shell-primary': 'false',
+        'data-product-behavior-implemented': 'false',
         'data-api-calls': String(syntheticPreVisitRuntimeSafety.callsApi),
         'data-event-emission': String(syntheticPreVisitRuntimeSafety.emitsEvents),
         'data-database-access': String(syntheticPreVisitRuntimeSafety.performsDatabaseAccess),

@@ -1,10 +1,10 @@
 # Current Active Build
 
-Status: Review for cross-module synthetic UI handoff refresh
+Status: Review for synthetic product UI design-system consolidation
 
 ## Active phase
 
-Phase 5 - Admin, platform, and enterprise UI
+Post-Phase 5 - Product UI design-system consolidation
 
 ## Current default build unit
 
@@ -16,15 +16,21 @@ None. The synthetic full-module product UI queue is complete through M34 Develop
 
 ## Current objective
 
-Complete a review-only cross-module synthetic UI handoff refresh before starting any runtime phase.
+Complete a review-only design-system consolidation checkpoint before starting any runtime phase.
 
 The latest completed module is M34 - AURA Developer Platform.
 
-The current review-only handoff checkpoint refreshed:
+The completed review-only handoff checkpoint refreshed:
 
 - `docs/design-handoff/product-brief.md`
 - `docs/design-handoff/figma-prompt.md`
 - `docs/design-handoff/synthetic-full-module-ui-review-pack.md`
+
+The current design-system consolidation checkpoint adds:
+
+- `docs/design-handoff/design-system-consolidation.md`
+- `apps/web/src/product-ui/synthetic-design-system-consolidation-smoke.mjs`
+- updates to `docs/design-handoff/component-needs.md`
 
 ## Completed product UI queue
 
@@ -46,8 +52,6 @@ A later explicit roadmap update is required before Codex starts any runtime phas
 
 Safe next planning options include:
 
-- a cross-module synthetic UI review and Figma handoff refresh;
-- a design-system consolidation pass;
 - accessibility and responsive polish across the 36 modules;
 - a runtime decision packet for one narrow behavior area;
 - a demo database decision packet;
