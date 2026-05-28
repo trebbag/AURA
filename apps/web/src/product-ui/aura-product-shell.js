@@ -4,9 +4,10 @@ export function AuraProductShell({ title, subtitle, eyebrow = 'M07 AURA PreVisit
   return React.createElement(
     'div',
     { className: 'aura-product-shell', 'data-product-surface': 'aura-clinicos' },
+    React.createElement('a', { className: 'aura-skip-link', href: '#aura-product-main' }, 'Skip to main content'),
     React.createElement(
       'header',
-      { className: 'aura-product-topbar' },
+      { className: 'aura-product-topbar', role: 'banner' },
       React.createElement(
         'div',
         { className: 'aura-product-brand' },
@@ -21,7 +22,7 @@ export function AuraProductShell({ title, subtitle, eyebrow = 'M07 AURA PreVisit
     ),
     React.createElement(
       'main',
-      { className: 'aura-product-main', 'aria-labelledby': 'aura-product-page-title' },
+      { className: 'aura-product-main', id: 'aura-product-main', tabIndex: -1, 'aria-labelledby': 'aura-product-page-title' },
       React.createElement(
         'section',
         { className: 'aura-product-hero' },

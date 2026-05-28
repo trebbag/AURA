@@ -1,10 +1,10 @@
 # Current Active Build
 
-Status: Review for synthetic product UI design-system consolidation
+Status: Review for synthetic product UI accessibility and responsive polish
 
 ## Active phase
 
-Post-Phase 5 - Product UI design-system consolidation
+Post-Phase 5 - Product UI accessibility and responsive polish
 
 ## Current default build unit
 
@@ -16,7 +16,7 @@ None. The synthetic full-module product UI queue is complete through M34 Develop
 
 ## Current objective
 
-Complete a review-only design-system consolidation checkpoint before starting any runtime phase.
+Complete a review-only accessibility and responsive polish checkpoint before starting any runtime phase.
 
 The latest completed module is M34 - AURA Developer Platform.
 
@@ -31,6 +31,13 @@ The current design-system consolidation checkpoint adds:
 - `docs/design-handoff/design-system-consolidation.md`
 - `apps/web/src/product-ui/synthetic-design-system-consolidation-smoke.mjs`
 - updates to `docs/design-handoff/component-needs.md`
+
+The current accessibility/responsive checkpoint adds:
+
+- skip navigation and stable main landmark targeting in `AuraProductShell`;
+- shared focus-visible and mobile route-navigation CSS;
+- `docs/design-handoff/accessibility-responsive-polish.md`;
+- `apps/web/src/product-ui/synthetic-accessibility-responsive-smoke.mjs`.
 
 ## Completed product UI queue
 
@@ -52,7 +59,8 @@ A later explicit roadmap update is required before Codex starts any runtime phas
 
 Safe next planning options include:
 
-- accessibility and responsive polish across the 36 modules;
+- representative screenshot matrix across the 36 modules;
+- cross-module navigation refinement;
 - a runtime decision packet for one narrow behavior area;
 - a demo database decision packet;
 - RBAC/audit runtime planning;

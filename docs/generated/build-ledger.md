@@ -80,7 +80,7 @@ Stop condition:
 
 ## Synthetic Product UI Design-System Consolidation Checkpoint
 
-Status: Review-only design-system consolidation complete.
+Status: Done after user continued the work plan.
 
 Changed files:
 - `docs/design-handoff/design-system-consolidation.md`
@@ -110,6 +110,45 @@ Tests run for this checkpoint:
 
 Stop condition:
 - Stop for user review before accessibility/responsive polish, runtime decision packets, demo database planning, RBAC/audit planning, or pilot-readiness packaging.
+
+## Synthetic Product UI Accessibility And Responsive Polish Checkpoint
+
+Status: Review-only accessibility and responsive polish complete.
+
+Changed files:
+- `apps/web/src/product-ui/aura-product-shell.js`
+- `apps/web/app/globals.css`
+- `apps/web/src/product-ui/synthetic-accessibility-responsive-smoke.mjs`
+- `docs/design-handoff/accessibility-responsive-polish.md`
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/generated/build-ledger.md`
+
+Implementation evidence:
+- Added a skip link to the shared `AuraProductShell`.
+- Added a stable `id="aura-product-main"` target and `tabIndex={-1}` on the shared main landmark.
+- Added explicit banner role on the product shell header.
+- Added visible `:focus-visible` treatment and skip-link focus styling.
+- Added mobile route-tab overflow behavior for narrow screens.
+- Replaced continuous viewport-scaled product hero type with stable desktop and mobile sizes.
+- Added max-width safeguards for chips, buttons, selects, and cards.
+- Added a representative smoke check that renders M03, M04, M08, M11, M16, M17, M23, and M34 product routes and verifies skip navigation, labelled main content, navigation landmarks, product markers, secondary source traceability, and disabled runtime boundaries.
+
+Safety boundary:
+- This checkpoint is shared UI quality, documentation, and smoke-test evidence only.
+- It does not call APIs, emit or consume events, write databases, persist audit records, route workflows, write back to EHR/PM systems, call payers, ingest live RTLS, send patient messages, execute AI, finalize clinical/billing/coding/claim/order behavior, determine medical necessity, release infection-control rooms, activate care programs, or enable production behavior.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/synthetic-accessibility-responsive-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `git diff --check`
+
+Stop condition:
+- Stop for user review before representative screenshot matrices, cross-module navigation refinement, runtime decision packets, demo database planning, RBAC/audit planning, or pilot-readiness packaging.
 
 ## M34 Product UI Module Review Checkpoint
 

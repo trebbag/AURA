@@ -23,6 +23,30 @@ a {
   color: inherit;
 }
 
+.aura-skip-link {
+  position: fixed;
+  left: 16px;
+  top: 12px;
+  z-index: 1000;
+  transform: translateY(-140%);
+  border: 2px solid #17253d;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: #ffffff;
+  background: #17253d;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.aura-skip-link:focus {
+  transform: translateY(0);
+}
+
+:focus-visible {
+  outline: 3px solid #2455a6;
+  outline-offset: 3px;
+}
+
 .shell-page {
   min-height: 100vh;
   background: #eef2f6;
@@ -917,6 +941,7 @@ a {
 
 .aura-product-shell {
   min-height: 100vh;
+  overflow-x: hidden;
   background: #eef2f6;
 }
 
@@ -989,9 +1014,10 @@ a {
 .aura-product-hero h1 {
   margin: 0;
   color: #17253d;
-  font-size: clamp(34px, 5vw, 56px);
+  font-size: 44px;
   line-height: 1;
   letter-spacing: 0;
+  overflow-wrap: anywhere;
 }
 
 .aura-product-hero p,
@@ -1017,6 +1043,9 @@ a {
 }
 
 .aura-module-route-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   border: 1px solid #cad6e5;
   border-radius: 8px;
   color: #17253d;
@@ -1174,6 +1203,17 @@ a {
   background: #ffffff;
   font: inherit;
   font-weight: 800;
+}
+
+.aura-command-filters select,
+.aura-command-filters button,
+.aura-task-item select,
+.aura-task-item button,
+.aura-drawer-actions button,
+.aura-patient-visit-card,
+.aura-status-chip,
+.aura-readiness-badge {
+  max-width: 100%;
 }
 
 .aura-command-layout {
@@ -1832,6 +1872,33 @@ a {
 }
 
 @media (max-width: 680px) {
+  .aura-product-topbar {
+    align-items: flex-start;
+    display: grid;
+  }
+
+  .aura-product-hero h1 {
+    font-size: 30px;
+    line-height: 1.08;
+  }
+
+  .aura-module-route-nav {
+    flex-wrap: nowrap;
+    margin-inline: -2px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+  }
+
+  .aura-module-route-nav a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .aura-command-filters label {
+    min-width: 100%;
+  }
+
   .previsit-context-grid,
   .previsit-visit-strip,
   .previsit-metric-grid,
