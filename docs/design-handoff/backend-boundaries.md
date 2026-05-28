@@ -530,3 +530,32 @@ Figma and frontend design must not decide or imply:
 - clinical, billing, coding, claim, order, medical-necessity, infection-control, final financial, legal, or AI behavior.
 
 M28 may display synthetic labels, local review state, source traceability, disabled action labels, Rules Studio placeholders, event-name trace labels, and role scaffolding only.
+
+## M29 AURA Excellence Product UI Addendum
+
+Figma and frontend design must not decide or imply:
+- defect creation;
+- defect mutation;
+- root-cause assignment;
+- improvement action creation;
+- training assignment;
+- playbook publishing;
+- excellence workflow routing;
+- review meeting scheduling;
+- reliability metric persistence;
+- HR or punitive action;
+- no-blame policy execution;
+- audit event logging or persistence;
+- authentication;
+- authorization;
+- RBAC/ABAC enforcement;
+- database reads/writes;
+- API client transport;
+- event emission/consumption;
+- workflow routing;
+- EHR/PM writeback;
+- external integration calls;
+- patient messaging;
+- clinical, billing, coding, claim, order, medical-necessity, infection-control, final financial, legal, or AI behavior.
+
+M29 may display synthetic labels, local review state, source traceability, disabled action labels, Excellence placeholders, event-name trace labels, and role scaffolding only.

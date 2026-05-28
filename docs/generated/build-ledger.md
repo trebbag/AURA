@@ -26,9 +26,74 @@ All real runtime side effects remain disabled.
 
 The default review cadence is now one full module per review cycle.
 
-## M28 Product UI Module Review Checkpoint
+## M29 Product UI Module Review Checkpoint
 
 Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M29-S01` `/app/m29/excellence-loop-board`
+- `M29-S02` `/app/m29/defect-log`
+- `M29-S03` `/app/m29/training-assignment-tracker`
+- `M29-S04` `/app/m29/root-cause-analysis-canvas`
+- `M29-S05` `/app/m29/improvement-experiment-tracker`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- `docs/design-handoff/data-contracts.md`
+- `docs/design-handoff/component-needs.md`
+- `docs/design-handoff/backend-boundaries.md`
+- `docs/design-handoff/figma-prompt.md`
+- `apps/web/app/m29-shell-view.js`
+- `apps/web/app/m29-excellence-product-client.js`
+- `apps/web/src/state/useSyntheticExcellenceStore.js`
+- `apps/web/src/product-ui/m29-product-module-smoke.mjs`
+
+Implementation evidence:
+- M29 now renders a full-module Excellence product UI across all five source-backed routes.
+- The main M29 route experience is product UI, not a static source-trace shell.
+- The Excellence Loop board, defect log, training assignment tracker, root cause analysis canvas, and improvement experiment tracker each have route-specific workbench content.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic Excellence package selection, evidence review, owner assignment, lane movement, local defect/root-cause/corrective-action/training/playbook/experiment notes, and local action log updates.
+- All behavior is local synthetic UI state only.
+- No API calls, defect creation, root-cause assignment, improvement action creation, training assignment, playbook publishing, excellence workflow routing, authentication, authorization, RBAC/ABAC enforcement, audit event logging, audit persistence, event emission/consumption, database writes, workflow routing, EHR/PM writeback, payer calls, model gateway calls, external integrations, patient messaging, clinical finalization, billing/coding/claim/order finalization, medical-necessity decisions, infection-control overrides, AI behavior, or product runtime behavior were enabled.
+
+Healthcare, privacy, security, and compliance safety review:
+- The module is synthetic Excellence review UI only.
+- It displays defect, root-cause, corrective-action, training, playbook, reliability metric, review meeting, experiment, verification, no-blame, and human-review labels only.
+- It does not create defects, assign root cause, create improvement actions, assign training, publish playbooks, route excellence workflows, persist audit records, emit events, or write back.
+- It does not display PHI, credential values, secrets, payload snippets, clinical free text, billing free text, payer payloads, AI output, external identifiers, or patient communications.
+- It does not diagnose, order, code, bill, determine medical necessity, deny care, override infection-control policy, send patient communications, or make legal/financial conclusions.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/m29-product-module-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `git diff --check`
+
+Browser verification:
+- Captured `M29-S01` through `M29-S05` screenshots under `.codex-session/screenshots/m29-full-product-module/`.
+- The local dev server returned `200` for all five M29 review routes.
+- Screenshot verification confirmed the `data-m29-product-ui-finalized="true"` marker and confirmed source traceability appears after the synthetic Excellence product content.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M28 Rules Studio` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M29 Excellence Loop` as `Review`.
+- `M30 Service Playbooks` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M30, M31, or any other module.
+
+## M28 Product UI Module Review Checkpoint
+
+Status: Done after user continued the build queue.
 
 Routes implemented as product-first synthetic UI:
 - `M28-S01` `/app/m28/rules-studio`
@@ -84,11 +149,11 @@ Browser verification:
 
 Queue status:
 - `docs/roadmap/BUILD_QUEUE.md` marks `M26 Data Cloud` as `Done`.
-- `docs/roadmap/BUILD_QUEUE.md` marks `M28 Rules Studio` as `Review`.
-- `M29 Excellence Loop` remains `Queued`.
+- `docs/roadmap/BUILD_QUEUE.md` now marks `M28 Rules Studio` as `Done`.
+- The next module after this historical checkpoint was M29 Excellence Loop.
 
 Stop condition:
-- Stop for user review before moving to M29, M30, or any other module.
+- Historical checkpoint superseded by the later M29 review checkpoint above.
 
 ## M26 Product UI Module Review Checkpoint
 

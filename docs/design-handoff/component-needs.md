@@ -513,3 +513,20 @@ M28-specific component candidates to extract if this pattern repeats:
 - `RulesStudioStateCoverage` for loading, empty, ready, approval-blocked, simulation-blocked, policy-enforcement-blocked, permission-denied, and error states.
 
 Do not create components that imply rule authoring execution, simulation execution, approval execution, rule activation, rule rollback, policy enforcement, standing-order activation, payer-rule evaluation, medical-necessity decisions, clinical orders, audit persistence, event emission, workflow routing, external integration behavior, or writeback.
+
+## M29 AURA Excellence Product UI Addendum
+
+Existing reusable pieces used by M29:
+- `AuraProductShell`
+- `DevTraceDrawer`
+- `ReadinessBadge`
+- `StatusChip`
+
+M29-specific component candidates to extract if this pattern repeats:
+- `ExcellenceReviewCard` for synthetic defect, root-cause, corrective-action, training, playbook, reliability-metric, review-meeting, experiment, verification, and no-blame labels.
+- `ExcellenceReviewDrawer` for selected-package evidence review and local owner/lane controls.
+- `ExcellenceReadinessBreakdown` for defect, root-cause, corrective-action, training, playbook, reliability metric, review meeting, experiment, verification, and no-blame review labels.
+- `ExcellenceRouteSpecificPanel` for Excellence Loop board, defect log, training assignment tracker, root cause analysis canvas, and improvement experiment tracker screen intent.
+- `ExcellenceStateCoverage` for loading, empty, ready, defect-blocked, training-blocked, workflow-blocked, permission-denied, and error states.
+
+Do not create components that imply defect creation, root-cause assignment, improvement action creation, training assignment, playbook publishing, excellence workflow routing, audit persistence, event emission, workflow routing, external integration behavior, HR action, punitive workflow, or writeback.

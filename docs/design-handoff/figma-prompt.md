@@ -1229,3 +1229,28 @@ Required product objects:
 Visual goal: a high-trust rules governance review console for operations, payer, clinical governance, and safety reviewers. The UI should help reviewers see which synthetic rules packages are ready for human review, which need standing-order, payer-rule, stop-logic, or simulation evidence, which are blocked for safety review, and which actions remain disabled. Use operational density, clear safety hierarchy, compact badges, disabled action rails, and strong traceability without making the main viewport feel like a spec dump.
 
 Forbidden design implications: do not show rule execution, simulation results, approval execution, rule activation, rollback execution, policy enforcement, standing-order activation, payer-rule evaluation, medical-necessity decisions, clinical orders, payer payloads, rule payloads, audit persistence, workflow launch, or production-readiness claims.
+
+## M29 AURA Excellence Product UI Addendum
+
+Design five M29 AURA Excellence screens as a synthetic Excellence Loop operating review workspace, not a defect workflow engine and not a static spec viewer:
+
+Routes:
+- `/app/m29/excellence-loop-board`
+- `/app/m29/defect-log`
+- `/app/m29/training-assignment-tracker`
+- `/app/m29/root-cause-analysis-canvas`
+- `/app/m29/improvement-experiment-tracker`
+
+Required product objects:
+- synthetic Excellence package cards such as `Synthetic Excellence Package A` through `Synthetic Excellence Package F`;
+- readiness colors green/yellow/red/black;
+- owner labels such as `Excellence Lead`, `Defect Reviewer`, `Training Reviewer`, `RCA Reviewer`, `Improvement Reviewer`, and `Excellence Reviewer`;
+- lane labels such as `excellence_loop_review`, `defect_review`, `training_review`, `rca_review`, `experiment_review`, `excellence_ready`, and `human_review_needed`;
+- defect labels, root-cause labels, corrective-action labels, training labels, playbook labels, reliability metric labels, review meeting labels, experiment labels, verification labels, and no-blame review labels;
+- selected-package drawer with local evidence review;
+- local synthetic action log;
+- collapsed developer trace drawer.
+
+Visual goal: a high-trust no-blame improvement review console for Excellence, operations, training, RCA, and medical-director reviewers. The UI should help reviewers see which synthetic Excellence packages are ready for human review, which need defect, training, RCA, or experiment evidence, which are blocked for human safety review, and which actions remain disabled. Use operational density, clear safety hierarchy, compact badges, disabled action rails, and strong traceability without making the main viewport feel like a spec dump.
+
+Forbidden design implications: do not show defect creation, defect mutation, root-cause assignment, improvement action creation, training assignment, playbook publishing, workflow routing, review meeting scheduling, HR or punitive workflow, audit persistence, event emission, EHR/PM writeback, or production-readiness claims.

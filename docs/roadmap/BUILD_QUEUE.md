@@ -54,8 +54,8 @@ Reconciliation note: modules inserted into earlier phases after prior review cyc
 | 28 | M01 Trust | Full synthetic product UI module | Done |
 | 29 | M25 Integration Hub | Full synthetic product UI module | Done |
 | 30 | M26 Data Cloud | Full synthetic product UI module | Done |
-| 31 | M28 Rules Studio | Full synthetic product UI module | Review |
-| 32 | M29 Excellence Loop | Full synthetic product UI module | Queued |
+| 31 | M28 Rules Studio | Full synthetic product UI module | Done |
+| 32 | M29 Excellence Loop | Full synthetic product UI module | Review |
 | 33 | M30 Service Playbooks | Full synthetic product UI module | Queued |
 | 34 | M31 Specialty Packs | Full synthetic product UI module | Queued |
 | 35 | M32 Supervision | Full synthetic product UI module | Queued |

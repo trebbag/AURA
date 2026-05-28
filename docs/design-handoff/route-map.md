@@ -951,3 +951,14 @@ Routes:
 - `/app/m28/simulation-test-harness` - Simulation test-case review without running simulations, generating decision traces, or publishing rule outcomes.
 
 Required user actions are synthetic only: filter, sort, select Rules cards, open the Rules drawer, mark evidence reviewed locally, assign owner labels, move local lane labels, and add rule-set/condition/action/payer-rule/stop-logic/simulation notes. Auth and role requirements are displayed as source-backed role labels only; no RBAC/ABAC enforcement, rule evaluation, simulation, activation, approval execution, rollback, audit persistence, or Rules runtime behavior is implemented.
+
+## M29 AURA Excellence Product UI Addendum
+
+Routes:
+- `/app/m29/excellence-loop-board` - Excellence loop review without defect creation, improvement action routing, playbook publishing, or workflow launch.
+- `/app/m29/defect-log` - Defect evidence review without defect creation, defect mutation, audit persistence, or event emission.
+- `/app/m29/training-assignment-tracker` - Training evidence review without training assignment, learning-system integration, notification, or persistence.
+- `/app/m29/root-cause-analysis-canvas` - Root-cause evidence review without root-cause assignment, corrective-action creation, or workflow routing.
+- `/app/m29/improvement-experiment-tracker` - Experiment evidence review without experiment routing, action creation, playbook publishing, or audit persistence.
+
+Required user actions are synthetic only: filter, sort, select Excellence cards, open the Excellence drawer, mark evidence reviewed locally, assign owner labels, move local lane labels, and add defect/root-cause/action/training/playbook/experiment notes. Auth and role requirements are displayed as source-backed role labels only; no RBAC/ABAC enforcement, defect workflow execution, training assignment, action creation, playbook publishing, audit persistence, or Excellence runtime behavior is implemented.

@@ -776,3 +776,15 @@ For all five M28 screens, the first viewport should feel like a rules governance
 - `/app/m28/simulation-test-harness`: title `Simulation Test Harness`; primary CTA is local simulation evidence review; secondary actions add local simulation note and open source trace. No simulation execution, trace generation, publication, or audit persistence occurs.
 
 Mobile considerations: Rules cards stack into a single-column review list, filters remain reachable above cards, selected detail drawer appears after the card grid, disabled runtime actions remain visible, and the dev trace drawer stays collapsed by default.
+
+## M29 AURA Excellence Product UI Addendum
+
+For all five M29 screens, the first viewport should feel like an Excellence Loop operating review workspace rather than a defect workflow engine or static spec viewer. Main sections include the product shell, route navigation, synthetic Excellence context, readiness summary, synthetic Excellence package cards, selected-package drawer, readiness breakdown, route-specific panel, disabled runtime flags, local action log, and secondary dev trace drawer.
+
+- `/app/m29/excellence-loop-board`: title `Excellence Loop Board`; primary CTA is local defect/root-cause/training/playbook evidence review; secondary actions assign Excellence reviewer, move lane, add local defect/root-cause notes, and open source trace. No defect creation, action routing, or workflow launch occurs.
+- `/app/m29/defect-log`: title `Defect Log`; primary CTA is local defect evidence review; secondary actions add local defect note and mark evidence reviewed. No defect creation, defect mutation, or audit persistence occurs.
+- `/app/m29/training-assignment-tracker`: title `Training Assignment Tracker`; primary CTA is local training evidence review; secondary actions add local training note and assign owner. No training assignment or learning-system integration occurs.
+- `/app/m29/root-cause-analysis-canvas`: title `Root Cause Analysis Canvas`; primary CTA is local root-cause evidence review; secondary actions add local RCA note and mark evidence reviewed. No root-cause assignment or corrective-action creation occurs.
+- `/app/m29/improvement-experiment-tracker`: title `Improvement Experiment Tracker`; primary CTA is local experiment evidence review; secondary actions add local experiment note and open source trace. No experiment routing, action creation, playbook publishing, or workflow execution occurs.
+
+Mobile considerations: Excellence cards stack into a single-column review list, filters remain reachable above cards, selected detail drawer appears after the card grid, disabled runtime actions remain visible, and the dev trace drawer stays collapsed by default.
