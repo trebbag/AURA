@@ -496,3 +496,20 @@ M26-specific component candidates to extract if this pattern repeats:
 - `DataStateCoverage` for loading, empty, ready, lineage-stale, index-blocked, retention-blocked, permission-denied, and error states.
 
 Do not create components that imply database access, warehouse loading or queries, vector-store queries, search-index updates, graph mutation, lineage mutation, retention execution, data-quality job execution, payload display, audit persistence, event emission, workflow routing, external integration behavior, or writeback.
+
+## M28 AURA Rules Studio Product UI Addendum
+
+Existing reusable pieces used by M28:
+- `AuraProductShell`
+- `DevTraceDrawer`
+- `ReadinessBadge`
+- `StatusChip`
+
+M28-specific component candidates to extract if this pattern repeats:
+- `RulesStudioReviewCard` for synthetic rule-set, condition, action, standing-order, payer-rule, stop-logic, simulation, approval, rollback, and decision-trace labels.
+- `RulesStudioReviewDrawer` for selected-package evidence review and local owner/lane controls.
+- `RulesStudioReadinessBreakdown` for rule-set, condition, action, standing-order, payer-rule, stop-logic, simulation, approval, rollback, and decision-trace labels.
+- `RulesStudioRouteSpecificPanel` for rules studio, standing order, payer rule, stop logic, and simulation screen intent.
+- `RulesStudioStateCoverage` for loading, empty, ready, approval-blocked, simulation-blocked, policy-enforcement-blocked, permission-denied, and error states.
+
+Do not create components that imply rule authoring execution, simulation execution, approval execution, rule activation, rule rollback, policy enforcement, standing-order activation, payer-rule evaluation, medical-necessity decisions, clinical orders, audit persistence, event emission, workflow routing, external integration behavior, or writeback.

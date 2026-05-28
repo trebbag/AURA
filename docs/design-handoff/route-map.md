@@ -940,3 +940,14 @@ Routes:
 - `/app/m26/data-quality-monitor` - Data-quality issue review without running jobs, persisting issues, querying warehouses, or writing lineage.
 
 Required user actions are synthetic only: filter, sort, select Data cards, open the Data drawer, mark evidence reviewed locally, assign owner labels, move local lane labels, and add entity/graph/search/retention/lineage/quality notes. Auth and role requirements are displayed as source-backed role labels only; no RBAC/ABAC enforcement, data persistence, graph mutation, indexing, retention execution, warehouse behavior, or Data runtime behavior is implemented.
+
+## M28 AURA Rules Studio Product UI Addendum
+
+Routes:
+- `/app/m28/rules-studio` - Rule-set, condition, action, approval, and rollback review without authoring execution, rule activation, or policy enforcement.
+- `/app/m28/standing-order-builder` - Standing-order rule review without standing-order activation, clinical orders, or medical director signoff behavior.
+- `/app/m28/payer-rule-editor` - Payer-rule review without payer-rule evaluation, payer calls, medical-necessity decisions, or billing behavior.
+- `/app/m28/stop-logic-matrix` - Stop-logic review without policy enforcement, denial-of-care logic, infection-control override, or workflow routing.
+- `/app/m28/simulation-test-harness` - Simulation test-case review without running simulations, generating decision traces, or publishing rule outcomes.
+
+Required user actions are synthetic only: filter, sort, select Rules cards, open the Rules drawer, mark evidence reviewed locally, assign owner labels, move local lane labels, and add rule-set/condition/action/payer-rule/stop-logic/simulation notes. Auth and role requirements are displayed as source-backed role labels only; no RBAC/ABAC enforcement, rule evaluation, simulation, activation, approval execution, rollback, audit persistence, or Rules runtime behavior is implemented.

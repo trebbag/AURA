@@ -1,10 +1,10 @@
 import React from 'react';
 
-import { M28RulesStudioDepthClient } from './remaining-module-m07-depth-client.js';
+import { M28RulesStudioProductClient } from './m28-rules-studio-product-client.js';
 import { rulesStudioRuntimeRoutes } from '../src/rules-studio-shells.mjs';
 
 export function M28ShellView({ shell }) {
-  return React.createElement(M28RulesStudioDepthClient, {
+  return React.createElement(M28RulesStudioProductClient, {
     runtimeRoutes: rulesStudioRuntimeRoutes,
     shell
   });

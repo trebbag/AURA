@@ -1204,3 +1204,28 @@ Required product objects:
 Visual goal: a high-trust Data Cloud review console for data platform, graph, search, retention, and privacy teams. The UI should help reviewers see which synthetic Data packages are ready for human review, which need graph/search/retention evidence, which are blocked for governance review, and which actions remain disabled. Use operational density, clear safety hierarchy, compact badges, disabled action rails, and strong traceability without making the main viewport feel like a spec dump.
 
 Forbidden design implications: do not show database records, warehouse rows, vector payloads, embeddings, source text, graph mutation, search-index updates, retention execution, data-quality job execution, lineage writes, audit persistence, workflow launch, external integration calls, or production-readiness claims.
+
+## M28 AURA Rules Studio Product UI Addendum
+
+Design five M28 AURA Rules Studio screens as a synthetic rules governance and review workspace, not a rule execution engine and not a static spec viewer:
+
+Routes:
+- `/app/m28/rules-studio`
+- `/app/m28/standing-order-builder`
+- `/app/m28/payer-rule-editor`
+- `/app/m28/stop-logic-matrix`
+- `/app/m28/simulation-test-harness`
+
+Required product objects:
+- synthetic Rules package cards such as `Synthetic Rules Package A` through `Synthetic Rules Package F`;
+- readiness colors green/yellow/red/black;
+- owner labels such as `Rules Lead`, `Standing Order Reviewer`, `Payer Rule Reviewer`, `Safety Reviewer`, `Simulation Reviewer`, and `Rules Reviewer`;
+- lane labels such as `rules_review`, `standing_order_review`, `payer_rule_review`, `stop_logic_review`, `simulation_review`, `rules_ready`, and `human_review_needed`;
+- rule-set labels, condition labels, action labels, standing-order labels, payer-rule labels, stop-logic labels, simulation labels, approval labels, rollback labels, and decision-trace labels;
+- selected-package drawer with local evidence review;
+- local synthetic action log;
+- collapsed developer trace drawer.
+
+Visual goal: a high-trust rules governance review console for operations, payer, clinical governance, and safety reviewers. The UI should help reviewers see which synthetic rules packages are ready for human review, which need standing-order, payer-rule, stop-logic, or simulation evidence, which are blocked for safety review, and which actions remain disabled. Use operational density, clear safety hierarchy, compact badges, disabled action rails, and strong traceability without making the main viewport feel like a spec dump.
+
+Forbidden design implications: do not show rule execution, simulation results, approval execution, rule activation, rollback execution, policy enforcement, standing-order activation, payer-rule evaluation, medical-necessity decisions, clinical orders, payer payloads, rule payloads, audit persistence, workflow launch, or production-readiness claims.

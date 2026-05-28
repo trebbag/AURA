@@ -764,3 +764,15 @@ For all five M26 screens, the first viewport should feel like a Data Cloud gover
 - `/app/m26/data-quality-monitor`: title `Data Quality Monitor`; primary CTA is local data-quality evidence review; secondary actions add local quality note and open source trace. No quality job, issue persistence, warehouse query, or lineage write occurs.
 
 Mobile considerations: Data cards stack into a single-column review list, filters remain reachable above cards, selected detail drawer appears after the card grid, disabled runtime actions remain visible, and the dev trace drawer stays collapsed by default.
+
+## M28 AURA Rules Studio Product UI Addendum
+
+For all five M28 screens, the first viewport should feel like a rules governance and review workspace rather than a rules engine or static spec viewer. Main sections include the product shell, route navigation, synthetic Rules context, readiness summary, synthetic Rules package cards, selected-package drawer, readiness breakdown, route-specific panel, disabled runtime flags, local action log, and secondary dev trace drawer.
+
+- `/app/m28/rules-studio`: title `Rules Studio`; primary CTA is local rule-set, condition, action, approval, and rollback evidence review; secondary actions assign Rules reviewer, move lane, add local rule-set/condition notes, and open source trace. No rule authoring execution, activation, or policy enforcement occurs.
+- `/app/m28/standing-order-builder`: title `Standing Order Builder`; primary CTA is local standing-order evidence review; secondary actions add local action note and mark evidence reviewed. No standing-order activation, order creation, or clinical decision occurs.
+- `/app/m28/payer-rule-editor`: title `Payer Rule Editor`; primary CTA is local payer-rule evidence review; secondary actions add local payer-rule note and assign owner. No payer-rule evaluation, payer call, billing action, or medical-necessity decision occurs.
+- `/app/m28/stop-logic-matrix`: title `Stop Logic Matrix`; primary CTA is local stop-logic evidence review; secondary actions add local stop-logic note and mark evidence reviewed. No policy enforcement, denial-of-care logic, infection-control override, or workflow routing occurs.
+- `/app/m28/simulation-test-harness`: title `Simulation Test Harness`; primary CTA is local simulation evidence review; secondary actions add local simulation note and open source trace. No simulation execution, trace generation, publication, or audit persistence occurs.
+
+Mobile considerations: Rules cards stack into a single-column review list, filters remain reachable above cards, selected detail drawer appears after the card grid, disabled runtime actions remain visible, and the dev trace drawer stays collapsed by default.

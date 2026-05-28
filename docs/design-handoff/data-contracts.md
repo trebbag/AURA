@@ -3234,6 +3234,33 @@ Backend endpoint/server action used: none. The M22 product UI uses local in-memo
 
 Validation requirements: local owner and lane labels must come from the synthetic option set; evidence review is idempotent; local notes are display labels only and must not be sent to a server.
 
+## M28 AURA Rules Studio Product UI Addendum
+
+Displayed synthetic fields:
+- `packageLabel`: example `Synthetic Rules Package A`; not editable.
+- `timeLabel`: example `08:00`; not editable.
+- `reviewTypeLabel`: example `Rules Studio review`; not editable.
+- `ownerLabel`: example `Rules Lead`; editable only as local synthetic owner assignment.
+- `laneLabel`: examples `rules_review`, `standing_order_review`, `payer_rule_review`, `stop_logic_review`, `simulation_review`, `rules_ready`, `human_review_needed`; editable only as local synthetic lane movement.
+- `readinessLabel`: examples `readiness_green`, `readiness_yellow`, `readiness_red`, `readiness_black`; derived from local synthetic lane label.
+- `scoreLabel`: examples `90`, `74`, `42`, `16`; derived display label only, not rule evaluation or simulation.
+- `ruleSetLabel`: example `rule set draft display label`; not editable except local rule-set note.
+- `conditionLabel`: example `condition grammar review label`; not editable except local condition note.
+- `actionLabel`: example `action execution blocked label`; not editable except local action note.
+- `standingOrderLabel`: example `standing order activation blocked label`; display-only.
+- `payerRuleLabel`: example `payer rule evaluation blocked label`; not editable except local payer-rule note.
+- `stopLogicLabel`: example `stop logic enforcement blocked label`; not editable except local stop-logic note.
+- `simulationLabel`: example `simulation run blocked label`; not editable except local simulation note.
+- `approvalLabel`: example `rule approval blocked label`; display-only.
+- `rollbackLabel`: example `rollback execution blocked label`; display-only.
+- `decisionTraceLabel`: example `decision trace display-only label`; display-only.
+- `dueWindowLabel`: examples `first wave`, `mid-morning`, `midday`, `afternoon`; not editable.
+- `auditRef`: always `not_persisted`.
+
+Backend endpoint/server action used: none. The M28 product UI uses local in-memory synthetic state only. Do not expose PHI, patient identifiers, rule payloads, condition payloads, action payloads, payer payloads, simulation results, decision traces, approval records, audit payloads, credential values, secrets, tokens, clinical free text, billing free text, AI output, or external IDs.
+
+Validation requirements: local owner and lane labels must come from the synthetic option set; evidence review is idempotent; local notes are display labels only and must not be sent to a server.
+
 ## M26 AURA Data Product UI Addendum
 
 Displayed synthetic fields:

@@ -12,73 +12,71 @@ One full module per review cycle.
 
 ## Current module
 
-M26 - AURA Data Cloud
+M28 - AURA Rules Studio
 
 ## Current objective
 
-Build a high-fidelity synthetic product UI for the full M26 Data module.
+Build a high-fidelity synthetic product UI for the full M28 Rules Studio module.
 
-## Required M26 routes
+## Required M28 routes
 
-- /app/m26/data-cloud-console
-- /app/m26/knowledge-graph-explorer
-- /app/m26/search-vector-admin
-- /app/m26/retention-policy-board
-- /app/m26/data-quality-monitor
+- /app/m28/rules-studio
+- /app/m28/standing-order-builder
+- /app/m28/payer-rule-editor
+- /app/m28/stop-logic-matrix
+- /app/m28/simulation-test-harness
 
-## Required M26 product experience
+## Required M28 product experience
 
 The user must see:
-- synthetic Data package cards;
-- green/yellow/red/black Data-readiness status;
-- review lanes for Data Cloud review, graph review, search/vector review, retention review, quality review, data-ready, and human-review-needed states;
+- synthetic Rules package cards;
+- green/yellow/red/black Rules-readiness status;
+- review lanes for rules review, standing-order review, payer-rule review, stop-logic review, simulation review, rules-ready, and human-review-needed states;
 - owner assignments;
 - due windows;
-- canonical entity labels;
-- graph node labels;
-- graph edge labels;
-- event-envelope labels;
-- lineage labels;
-- retention-policy labels;
-- search-index labels;
-- vector metadata labels;
-- warehouse labels;
-- data-quality labels;
-- route-specific product workbenches for the Data Cloud console, knowledge graph explorer, search/vector admin, retention policy board, and data quality monitor;
-- disabled database access, data-quality jobs, graph mutation, search index updates, vector-store queries, retention execution, warehouse loads, warehouse queries, lineage mutation, API, audit, event, workflow, external-integration, patient-message, clinical, billing, infection-control, and AI controls;
+- rule-set labels;
+- condition labels;
+- action labels;
+- standing-order labels;
+- payer-rule labels;
+- stop-logic labels;
+- simulation labels;
+- approval labels;
+- rollback labels;
+- decision-trace labels;
+- route-specific product workbenches for Rules Studio, standing order builder, payer rule editor, stop logic matrix, and simulation test harness;
+- disabled rule authoring execution, rule simulation, rule approval, rule activation, rule rollback, policy enforcement, standing-order activation, payer-rule evaluation, medical-necessity decisions, API, audit, event, database, workflow, writeback, external-integration, patient-message, clinical, billing, infection-control, and AI controls;
 - local synthetic action log;
 - developer traceability as a secondary drawer.
 
 ## Allowed local synthetic actions
 
-- filter Data review items;
-- sort Data review items;
-- select synthetic Data review item;
-- open Data drawer;
-- mark synthetic Data evidence reviewed;
+- filter Rules review items;
+- sort Rules review items;
+- select synthetic Rules review item;
+- open Rules drawer;
+- mark synthetic Rules evidence reviewed;
 - assign synthetic owner label;
-- move synthetic Data lane;
-- add synthetic entity note;
-- add synthetic graph note;
-- add synthetic search note;
-- add synthetic retention note;
-- add synthetic lineage note;
-- add synthetic quality note.
+- move synthetic Rules lane;
+- add synthetic rule-set note;
+- add synthetic condition note;
+- add synthetic action note;
+- add synthetic payer-rule note;
+- add synthetic stop-logic note;
+- add synthetic simulation note.
 
 ## Forbidden runtime actions
 
 - API calls;
-- database reads or writes;
-- warehouse loads;
-- warehouse queries;
-- vector-store queries;
-- search index updates;
-- graph mutation;
-- lineage mutation;
-- retention execution;
-- data-quality job execution;
-- canonical entity mutation;
-- event-envelope persistence;
+- rule authoring execution;
+- rule simulation execution;
+- rule approval;
+- rule activation;
+- rule rollback;
+- policy enforcement;
+- standing-order activation;
+- payer-rule evaluation;
+- medical necessity decisions;
 - authentication;
 - authorization;
 - RBAC enforcement;
@@ -87,17 +85,19 @@ The user must see:
 - audit persistence;
 - event emission;
 - event consumption;
+- database writes;
 - workflow routing;
 - EHR/PM writeback;
+- payer calls;
+- model gateway calls;
 - external integration calls;
 - patient messaging;
 - clinical/billing/coding/claim/order finalization;
-- medical necessity decisions;
 - infection-control overrides;
 - AI behavior.
 
 ## Stop condition
 
-M26 is complete as a synthetic full module and is ready for user review.
+M28 is complete as a synthetic full module and is ready for user review.
 
-Do not proceed to M28, M29, or any other module until the user approves or says "Continue with the plan."
+Do not proceed to M29, M30, or any other module until the user approves or says "Continue with the plan."

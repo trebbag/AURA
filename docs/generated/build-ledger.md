@@ -26,9 +26,73 @@ All real runtime side effects remain disabled.
 
 The default review cadence is now one full module per review cycle.
 
-## M26 Product UI Module Review Checkpoint
+## M28 Product UI Module Review Checkpoint
 
 Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M28-S01` `/app/m28/rules-studio`
+- `M28-S02` `/app/m28/standing-order-builder`
+- `M28-S03` `/app/m28/payer-rule-editor`
+- `M28-S04` `/app/m28/stop-logic-matrix`
+- `M28-S05` `/app/m28/simulation-test-harness`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- `docs/design-handoff/data-contracts.md`
+- `docs/design-handoff/component-needs.md`
+- `docs/design-handoff/backend-boundaries.md`
+- `docs/design-handoff/figma-prompt.md`
+- `apps/web/app/m28-shell-view.js`
+- `apps/web/app/m28-rules-studio-product-client.js`
+- `apps/web/src/state/useSyntheticRulesStudioStore.js`
+- `apps/web/src/product-ui/m28-product-module-smoke.mjs`
+
+Implementation evidence:
+- M28 now renders a full-module Rules Studio product UI across all five source-backed routes.
+- The main M28 route experience is product UI, not a static source-trace shell.
+- Rules Studio, standing order builder, payer rule editor, stop logic matrix, and simulation test harness each have route-specific workbench content.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic Rules package selection, evidence review, owner assignment, lane movement, local rule-set/condition/action/payer-rule/stop-logic/simulation notes, and local action log updates.
+- All behavior is local synthetic UI state only.
+- No API calls, rule authoring execution, rule simulation execution, rule approval, rule activation, rule rollback, policy enforcement, standing-order activation, payer-rule evaluation, medical-necessity decisions, authentication, authorization, RBAC/ABAC enforcement, audit event logging, audit persistence, event emission/consumption, database writes, workflow routing, EHR/PM writeback, payer calls, model gateway calls, external integrations, patient messaging, clinical finalization, billing/coding/claim/order finalization, infection-control overrides, AI behavior, or product runtime behavior were enabled.
+
+Healthcare, privacy, security, and compliance safety review:
+- The module is synthetic Rules Studio review UI only.
+- It displays rule-set, condition, action, standing-order, payer-rule, stop-logic, simulation, approval, rollback, decision-trace, and human-review labels only.
+- It does not execute authoring, run simulation, approve rules, publish or activate rules, roll back rules, enforce policies, evaluate payer rules, activate standing orders, or generate decision traces.
+- It does not display PHI, credential values, secrets, payload snippets, clinical free text, billing free text, payer payloads, AI output, external identifiers, or patient communications.
+- It does not diagnose, order, code, bill, determine medical necessity, deny care, override infection-control policy, send patient communications, or make legal/financial conclusions.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/m28-product-module-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+
+Browser verification:
+- Captured `M28-S01` through `M28-S05` screenshots under `.codex-session/screenshots/m28-full-product-module/`.
+- The local dev server returned `200` for all five M28 review routes.
+- Screenshot verification confirmed the `data-m28-product-ui-finalized="true"` marker and confirmed source traceability appears after the synthetic Rules Studio product content.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M26 Data Cloud` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M28 Rules Studio` as `Review`.
+- `M29 Excellence Loop` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M29, M30, or any other module.
+
+## M26 Product UI Module Review Checkpoint
+
+Status: Done after user continued the build queue.
 
 Routes implemented as product-first synthetic UI:
 - `M26-S01` `/app/m26/data-cloud-console`
@@ -84,11 +148,11 @@ Browser verification:
 
 Queue status:
 - `docs/roadmap/BUILD_QUEUE.md` marks `M25 Integration Hub` as `Done`.
-- `docs/roadmap/BUILD_QUEUE.md` marks `M26 Data Cloud` as `Review`.
-- `M28 Rules Studio` remains `Queued`.
+- `docs/roadmap/BUILD_QUEUE.md` now marks `M26 Data Cloud` as `Done`.
+- The next module after this historical checkpoint was M28 Rules Studio.
 
 Stop condition:
-- Stop for user review before moving to M28, M29, or any other module.
+- Historical checkpoint superseded by the later M28 review checkpoint above.
 
 ## M25 Product UI Module Review Checkpoint
 

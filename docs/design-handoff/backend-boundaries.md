@@ -495,3 +495,38 @@ Figma and frontend design must not decide or imply:
 - clinical, billing, coding, claim, order, medical-necessity, infection-control, final financial, legal, or AI behavior.
 
 M26 may display synthetic labels, local review state, source traceability, disabled action labels, Data Cloud placeholders, event-name trace labels, and role scaffolding only.
+
+## M28 AURA Rules Studio Product UI Addendum
+
+Figma and frontend design must not decide or imply:
+- rule authoring execution;
+- rule simulation execution;
+- rule approval;
+- rule activation;
+- rule rollback;
+- policy enforcement;
+- standing-order activation;
+- payer-rule evaluation;
+- medical-necessity decisions;
+- clinical order creation;
+- billing rule execution;
+- payer calls;
+- EHR/PM calls;
+- model gateway calls;
+- rule payload display;
+- simulation result generation;
+- decision-trace generation;
+- audit event logging or persistence;
+- authentication;
+- authorization;
+- RBAC/ABAC enforcement;
+- database reads/writes;
+- API client transport;
+- event emission/consumption;
+- workflow routing;
+- EHR/PM writeback;
+- external integration calls;
+- patient messaging;
+- clinical, billing, coding, claim, order, medical-necessity, infection-control, final financial, legal, or AI behavior.
+
+M28 may display synthetic labels, local review state, source traceability, disabled action labels, Rules Studio placeholders, event-name trace labels, and role scaffolding only.
