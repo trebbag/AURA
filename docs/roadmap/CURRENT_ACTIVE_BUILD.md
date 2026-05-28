@@ -1,6 +1,6 @@
 # Current Active Build
 
-Status: Review
+Status: Complete for synthetic full-module product UI queue
 
 ## Active phase
 
@@ -12,96 +12,61 @@ One full module per review cycle.
 
 ## Current module
 
-M34 - AURA Developer Platform
+None. The synthetic full-module product UI queue is complete through M34 Developer Platform.
 
 ## Current objective
 
-Build a high-fidelity synthetic product UI for the full M34 Developer Platform module.
+Stop for human review before starting any runtime phase.
 
-## Required M34 routes
+The latest completed module is M34 - AURA Developer Platform.
 
-- /app/m34/developer-portal-home
-- /app/m34/sdk-explorer
-- /app/m34/api-key-and-environment-console
-- /app/m34/sandbox-data-seeder
-- /app/m34/codex-build-harness-dashboard
+## Completed product UI queue
 
-## Required M34 product experience
+All 36 source-backed AURA ClinicOS modules are marked `Done` in `docs/roadmap/BUILD_QUEUE.md`:
 
-The user must see:
-- synthetic Developer Platform packet cards;
-- green/yellow/red/black Developer-readiness status;
-- review lanes for developer portal review, SDK explorer review, environment console review, sandbox review, build harness review, developer-ready, and human-review-needed states;
-- owner assignments;
-- due windows;
-- developer sandbox labels;
-- synthetic fixture labels;
-- schema registry labels;
-- contract artifact labels;
-- SDK build labels;
-- event replay labels;
-- API key and environment redaction labels;
-- Codex build harness labels;
-- route-specific product workbenches for Developer portal home, SDK explorer, API key and environment console, Sandbox data seeder, and Codex build harness dashboard;
-- disabled API-key creation, secret display/storage, sandbox creation, fixture generation, fixture seeding, SDK generation/build, schema registration, contract publication, event replay, Codex task execution, audit, event, database, workflow, writeback, external-integration, patient-message, clinical, billing, infection-control, and AI controls;
-- local synthetic action log;
-- developer traceability as a secondary drawer.
+- Phase 1 Product UI Recovery and early operations modules.
+- Phase 2 revenue, quality, care-management, charge, value, and intelligence modules.
+- Phase 3 flow, infection, physical operations, and resilience modules.
+- Phase 4 patient, virtual care, Copilot UI, and AI governance modules.
+- Phase 5 admin, trust, integration, data, rules, excellence, playbooks, specialty, supervision, and developer platform modules.
 
-## Allowed local synthetic actions
+## Current review result
 
-- filter Developer Platform review items;
-- sort Developer Platform review items;
-- select synthetic Developer Platform review item;
-- open Developer drawer;
-- mark synthetic Developer evidence reviewed;
-- assign synthetic owner label;
-- move synthetic Developer lane;
-- add synthetic sandbox note;
-- add synthetic fixture note;
-- add synthetic schema note;
-- add synthetic contract note;
-- add synthetic SDK note;
-- add synthetic harness note.
+M34 Developer Platform is complete as a synthetic full-module product UI and was marked `Done` after user approval to continue the work plan.
 
-## Forbidden runtime actions
+## Required next decision
+
+A later explicit roadmap update is required before Codex starts any new build phase.
+
+Safe next planning options include:
+
+- a cross-module synthetic UI review and Figma handoff refresh;
+- a design-system consolidation pass;
+- accessibility and responsive polish across the 36 modules;
+- a runtime decision packet for one narrow behavior area;
+- a demo database decision packet;
+- RBAC/audit runtime planning;
+- pilot-readiness packaging.
+
+## Forbidden runtime actions remain blocked
 
 - API calls;
-- API-key creation;
-- secret storage;
-- secret display;
-- sandbox creation;
-- fixture patient generation;
-- sandbox data seeding;
-- SDK generation;
-- SDK builds;
-- schema registration;
-- contract publication;
-- event replay;
-- event migration;
-- event replay job creation;
-- Codex task execution;
-- Codex run persistence;
-- authentication;
-- authorization;
-- RBAC enforcement;
-- ABAC enforcement;
-- audit event logging;
-- audit persistence;
 - event emission;
 - event consumption;
 - database writes;
+- audit persistence;
 - workflow routing;
 - EHR/PM writeback;
-- model gateway calls;
-- external integration calls;
 - patient messaging;
+- payer calls;
+- live RTLS;
+- AI execution;
 - clinical/billing/coding/claim/order finalization;
 - medical necessity decisions;
-- infection-control overrides;
-- AI behavior.
+- infection-control room release;
+- care-program activation;
+- production behavior.
 
 ## Stop condition
 
-M34 is complete as a synthetic full module and is ready for user review.
-
-The current build queue has no remaining queued full-module synthetic product UI modules after M34.
+Stop for user review. Do not start runtime activation, backend persistence, API wiring, event runtime, database work, AI runtime, or a new product phase until the user gives an explicit next-phase instruction.

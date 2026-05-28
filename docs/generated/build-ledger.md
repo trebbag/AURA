@@ -26,9 +26,32 @@ All real runtime side effects remain disabled.
 
 The default review cadence is now one full module per review cycle.
 
+## Synthetic Full-Module Product UI Queue Completion Checkpoint
+
+Status: Complete for the synthetic full-module product UI queue.
+
+Completion evidence:
+- `docs/roadmap/BUILD_QUEUE.md` now marks all 36 AURA ClinicOS modules as `Done`.
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md` now stops the active build at human review before any runtime phase.
+- M34 Developer Platform was the final queued module and is now marked `Done` after user approval to continue the work plan.
+- The previous M34 review checkpoint captured tests, build, generated-control checks, and browser screenshots for all five M34 routes.
+
+Scope boundary:
+- This checkpoint completes the synthetic browser-visible product UI module queue only.
+- It does not authorize API wiring, runtime activation, persistence, live auth/RBAC enforcement, audit persistence, event runtime, workflow routing, database writes, EHR/PM writeback, payer calls, live RTLS, patient messaging, AI execution, clinical finalization, billing/coding/claim/order finalization, medical-necessity decisions, infection-control room release, care-program activation, or production behavior.
+- A later explicit roadmap or SPEC_GAP decision is required before starting any runtime phase.
+
+Tests run for this checkpoint:
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `git diff --check`
+
+Stop condition:
+- Stop for user review before selecting a next phase such as Figma handoff refresh, design-system consolidation, accessibility/responsive polish, runtime decision packet, demo database planning, RBAC/audit planning, or pilot-readiness packaging.
+
 ## M34 Product UI Module Review Checkpoint
 
-Status: Review.
+Status: Done after user continued the work plan.
 
 Routes implemented as product-first synthetic UI:
 - `M34-S01` `/app/m34/developer-portal-home`
@@ -86,7 +109,7 @@ Browser verification:
 
 Queue status:
 - `docs/roadmap/BUILD_QUEUE.md` marks `M32 Supervision` as `Done`.
-- `docs/roadmap/BUILD_QUEUE.md` marks `M34 Developer Platform` as `Review`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M34 Developer Platform` as `Done`.
 - No remaining module is currently marked `Queued`.
 
 Stop condition:
