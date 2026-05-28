@@ -28,11 +28,11 @@ Reconciliation note: modules inserted into earlier phases after prior review cyc
 | 2 | M08 FrontDesk | Full synthetic product UI module | Done |
 | 3 | M16 Rooming | Full synthetic product UI module | Done |
 | 4 | M09 Records | Full synthetic product UI module | Done |
-| 5 | M10 Medication Sentinel | Full synthetic product UI module | Review |
+| 5 | M10 Medication Sentinel | Full synthetic product UI module | Done |
 | 6 | M17 NP Cockpit | Full synthetic product UI module | Done |
 | 7 | M04 Work Queues | Full synthetic product UI module | Done |
 | 8 | M03 Readiness Graph | Full synthetic product UI module | Done |
-| 9 | M05 Panel | Full synthetic product UI module | Queued |
+| 9 | M05 Panel | Full synthetic product UI module | Review |
 | 10 | M06 Access | Full synthetic product UI module | Queued |
 | 11 | M11 RevCycle | Full synthetic product UI module | Done |
 | 12 | M12 Auth | Full synthetic product UI module | Done |

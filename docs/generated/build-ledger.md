@@ -26,6 +26,63 @@ All real runtime side effects remain disabled.
 
 The default review cadence is now one full module per review cycle.
 
+## M05 Product UI Module Review Checkpoint
+
+Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M05-S01` `/app/m05/panel-risk-registry`
+- `M05-S02` `/app/m05/outreach-campaign-builder`
+- `M05-S03` `/app/m05/recall-gap-board`
+- `M05-S04` `/app/m05/no-show-risk-segmenter`
+- `M05-S05` `/app/m05/value-based-opportunity-explorer`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- `docs/design-handoff/data-contracts.md`
+- `docs/design-handoff/component-needs.md`
+- `docs/design-handoff/backend-boundaries.md`
+- `docs/design-handoff/figma-prompt.md`
+- `apps/web/app/m05-shell-view.js`
+- `apps/web/app/m05-panel-product-client.js`
+- `apps/web/src/state/useSyntheticPanelStore.js`
+- `apps/web/src/product-ui/m05-product-module-smoke.mjs`
+
+Implementation evidence:
+- M05 now renders a full-module Panel product UI across all five source-backed routes.
+- The main M05 route experience is product UI, not a static source-trace shell.
+- The panel risk registry, outreach campaign builder, recall gap board, no-show risk segmenter, and value-based opportunity explorer each have route-specific workbench content.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic panel item selection, evidence review, owner assignment, lane movement, local outreach/recall/no-show/opportunity/scheduling notes, and local action log updates.
+- All behavior is local synthetic UI state only.
+- No API calls, panel risk scoring, outreach candidate creation, campaign launch, recall gap closure, no-show segmentation, patient scheduling, patient messaging, payer calls, event emission/consumption, database writes, audit persistence, workflow routing, writeback, AI execution, clinical finalization, billing/coding/claim/order finalization, medical-necessity decisions, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/m05-product-module-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+
+Browser verification:
+- Captured `M05-S01` through `M05-S05` screenshots under `.codex-session/screenshots/m05-full-product-module/`.
+- The local dev server returned `200` for all five M05 review routes.
+- Screenshot verification confirmed the `data-m05-product-ui-finalized="true"` marker and confirmed source traceability appears after the synthetic patient product content.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M10 Medication Sentinel` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M05 Panel` as `Review`.
+- `M06 Access` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M06 or any other module.
+
 ## Roadmap Reconciliation Checkpoint
 
 Status: Review.

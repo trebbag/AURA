@@ -367,3 +367,9 @@ M09 reuses the product shell, developer trace drawer, readiness badges, status c
 ## M10 Medication Sentinel Component Needs Addendum
 
 M10 reuses the product shell, developer trace drawer, readiness badges, status chips, route navigation, workflow rail, card grid, selected-item drawer, readiness breakdown, state coverage panel, disabled action rail, and action log patterns. M10-specific components are currently implemented inside `apps/web/app/m10-medication-sentinel-product-client.js`; future extraction candidates are MedicationCard, MedicationDrawer, MedicationBreakdown, MedicationRouteSpecificPanel, and MedicationStateCoverage.
+
+## M05 Panel Component Needs Addendum
+
+M05 reuses the product shell, developer trace drawer, readiness badges, status chips, route navigation, workflow rail, card grid, selected-item drawer, readiness breakdown, state coverage panel, disabled action rail, and action log patterns. M05-specific components are currently implemented inside `apps/web/app/m05-panel-product-client.js`; future extraction candidates are PanelCard, PanelDrawer, PanelBreakdown, PanelRouteSpecificPanel, and PanelStateCoverage.
+
+Figma should consider stronger component variants for panel-risk review cards, outreach campaign draft rows, recall gap ownership cards, no-show context chips, value-based opportunity tiles, consent boundary chips, and disabled action rails that clearly separate local synthetic review from real outreach, scheduling, messaging, payer, and writeback behavior.

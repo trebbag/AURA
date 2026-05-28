@@ -1,12 +1,12 @@
 import React from 'react';
 
+import { M05PanelProductClient } from './m05-panel-product-client.js';
 import { panelRuntimeRoutes } from '../src/panel-shells.mjs';
-import { PreVisitSupportVerticalSliceClient } from './previsit-support-vertical-slice-client.js';
 
 export function M05ShellView({ shell, stateKey = 'ready' }) {
-  return React.createElement(PreVisitSupportVerticalSliceClient, {
+  void stateKey;
+  return React.createElement(M05PanelProductClient, {
     runtimeRoutes: panelRuntimeRoutes,
-    shell,
-    stateKey
+    shell
   });
 }

@@ -3194,3 +3194,11 @@ Displayed synthetic fields: `patientLabel`, `timeLabel`, `visitTypeLabel`, `podL
 Example values: `Synthetic Patient A`, `TCM medication readiness review`, `Pharmacy Tech`, `medication_review`, `readiness_yellow`, `medication source freshness label`, `fill history review label`, `formulary barrier review label`, `PDMP workflow boundary label`, `refill synchronization review label`, `not_persisted`.
 
 Editable fields are local synthetic UI state only: selected item, lane filter, owner filter, sort mode, reviewed evidence labels, owner assignment label, lane override label, and local note labels. Validation requirements: no real PHI, patient identifiers, medication names, dose values, sig text, pharmacy identifiers, prescription numbers, PDMP payloads, payer payloads, clinical free text, source-system secrets, API payloads, or external identifiers. Backend endpoint/server action used: none.
+
+## M05 Panel Data Contract Addendum
+
+Displayed synthetic fields: `patientLabel`, `timeLabel`, `visitTypeLabel`, `podLabel`, `ownerLabel`, `laneLabel`, `readinessLabel`, `scoreLabel`, `panelRiskLabel`, `outreachLabel`, `recallLabel`, `noShowLabel`, `opportunityLabel`, `schedulingLabel`, `consentLabel`, `dueWindowLabel`, and `auditRef`.
+
+Example values: `Synthetic Patient A`, `AWV panel readiness review`, `Quality Analyst`, `panel_risk_review`, `readiness_yellow`, `panel risk display label`, `outreach candidate review label`, `recall gap review label`, `no-show risk display label`, `value-based opportunity review label`, `scheduling status display label`, `not_persisted`.
+
+Editable fields are local synthetic UI state only: selected item, lane filter, owner filter, sort mode, reviewed evidence labels, owner assignment label, lane override label, and local note labels. Validation requirements: no real PHI, patient identifiers, outreach content, message text, contact details, payer payloads, campaign payloads, scheduling payloads, source-system secrets, API payloads, risk model output, clinical free text, billing free text, or external identifiers. Backend endpoint/server action used: none.

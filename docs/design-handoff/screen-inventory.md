@@ -663,3 +663,13 @@ Primary CTA: select a synthetic Medication Sentinel card and review source evide
 Secondary actions: filter by lane, filter by owner, sort by risk/owner/time, mark evidence reviewed locally, assign owner locally, move to source-ready locally, and add local medication-review notes.
 
 States: loading, empty, ready, degraded, permission-denied, and error states are documented as PHI-safe display states. Mobile should stack route navigation, cards, drawer, and readiness breakdown in a single-column review flow while keeping disabled medication/pharmacy/order actions visible but non-dominant.
+
+## M05 Panel Screen Inventory Addendum
+
+All five M05 routes use the M05 Panel full product UI pattern: product shell, route navigation, compact clinic workflow rail, product users, readiness domains, green/yellow/red/black panel readiness counts, synthetic panel-review cards, selected Panel drawer, route-specific workbench, panel-readiness breakdown, state coverage, local synthetic action log, disabled runtime action rail, and secondary developer trace drawer.
+
+Primary CTA: select a synthetic Panel card and review source evidence locally.
+
+Secondary actions: filter by lane, filter by owner, sort by risk/owner/time, mark evidence reviewed locally, assign owner locally, move to panel-ready locally, and add local panel-review notes.
+
+States: loading, empty, ready, degraded, permission-denied, and error states are documented as PHI-safe display states. Mobile should stack route navigation, cards, drawer, and readiness breakdown in a single-column review flow while keeping disabled risk-scoring/outreach/campaign/recall/scheduling/message actions visible but non-dominant.

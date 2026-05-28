@@ -12,68 +12,65 @@ One full module per review cycle.
 
 ## Current module
 
-M10 - AURA Medication Sentinel
+M05 - AURA Panel
 
 ## Current objective
 
-Build a high-fidelity synthetic product UI for the full M10 Medication Sentinel and Pharmacy Intelligence module.
+Build a high-fidelity synthetic product UI for the full M05 Panel Intelligence and Proactive Outreach module.
 
-## Required M10 routes
+## Required M05 routes
 
-- /app/m10/medication-review-workbench
-- /app/m10/fill-history-timeline
-- /app/m10/formulary-barrier-queue
-- /app/m10/pdmp-workflow-tracker
-- /app/m10/refill-synchronization-panel
+- /app/m05/panel-risk-registry
+- /app/m05/outreach-campaign-builder
+- /app/m05/recall-gap-board
+- /app/m05/no-show-risk-segmenter
+- /app/m05/value-based-opportunity-explorer
 
-## Required M10 product experience
+## Required M05 product experience
 
 The user must see:
-- synthetic Medication Sentinel review cards;
-- green/yellow/red/black medication-readiness status;
-- review lanes for medication review, fill-history review, formulary-barrier review, refill review, source-ready, and human-review-needed states;
+- synthetic Panel review cards;
+- green/yellow/red/black panel-readiness status;
+- review lanes for panel-risk review, outreach review, recall-gap review, no-show review, opportunity review, panel-ready, and human-review-needed states;
 - owner assignments;
 - due windows;
-- medication source labels;
-- fill history labels;
-- adherence signal labels;
-- formulary barrier labels;
-- PDMP workflow boundary labels;
-- refill synchronization labels;
-- pharmacy task labels;
-- disabled medication reconciliation, discrepancy creation, adherence-risk detection, formulary check, PDMP query, refill synchronization, pharmacy call, pharmacy message, order, event, audit, workflow, database, writeback, and AI controls;
+- panel risk display labels;
+- outreach candidate review labels;
+- recall gap review labels;
+- no-show risk display labels;
+- value-based opportunity labels;
+- scheduling status labels;
+- consent boundary labels;
+- disabled risk scoring, outreach candidate creation, campaign launch, recall closure, no-show segmentation, patient scheduling, patient messaging, payer, event, audit, workflow, database, writeback, and AI controls;
 - local synthetic action log;
 - developer traceability as a secondary drawer.
 
 ## Allowed local synthetic actions
 
-- filter Medication Sentinel items;
-- sort Medication Sentinel items;
-- select synthetic medication-review item;
-- open Medication Sentinel drawer;
-- mark synthetic medication evidence reviewed;
+- filter Panel items;
+- sort Panel items;
+- select synthetic panel-review item;
+- open Panel drawer;
+- mark synthetic panel evidence reviewed;
 - assign synthetic owner label;
-- move synthetic Medication Sentinel lane;
-- add synthetic source note;
-- add synthetic fill note;
-- add synthetic adherence note;
-- add synthetic formulary note;
-- add synthetic PDMP note;
-- add synthetic refill note;
-- add synthetic pharmacy note.
+- move synthetic Panel lane;
+- add synthetic outreach note;
+- add synthetic recall note;
+- add synthetic no-show note;
+- add synthetic opportunity note;
+- add synthetic scheduling note.
 
 ## Forbidden runtime actions
 
 - API calls;
-- medication reconciliation;
-- medication discrepancy creation;
-- adherence-risk detection;
-- formulary barrier checks;
-- PDMP queries;
-- refill synchronization;
-- pharmacy calls;
-- pharmacy messages;
-- order placement;
+- panel risk scoring;
+- outreach candidate creation;
+- campaign launch;
+- recall gap closure;
+- no-show risk segmentation;
+- patient scheduling;
+- patient messaging;
+- payer calls;
 - event emission;
 - event consumption;
 - database writes;
@@ -81,10 +78,11 @@ The user must see:
 - workflow routing;
 - EHR/PM writeback;
 - AI execution;
-- clinical/billing/coding/claim/order finalization.
+- clinical/billing/coding/claim/order finalization;
+- medical necessity decisions.
 
 ## Stop condition
 
-M10 is complete as a synthetic full module and is ready for user review.
+M05 is complete as a synthetic full module and is ready for user review.
 
-Do not proceed to M05 until the user approves or says "Continue with the plan."
+Do not proceed to M06 until the user approves or says "Continue with the plan."

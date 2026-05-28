@@ -840,3 +840,16 @@ Routes:
 - `/app/m10/refill-synchronization-panel` (`M10-S05`): review refill timing and pharmacy task labels without refill synchronization, pharmacy calls, or orders.
 
 Required user actions are local synthetic actions only: filter, sort, select medication-review item, mark evidence reviewed locally, assign owner label, move lane, and add local source/fill/adherence/formulary/PDMP/refill/pharmacy notes. Auth/role requirements remain visible role scaffolding only; no RBAC/ABAC enforcement is implemented.
+
+## M05 Panel Full Product UI Module
+
+Status: Review-ready synthetic full-module UI.
+
+Routes:
+- `/app/m05/panel-risk-registry` (`M05-S01`): review panel-risk display labels, source owner, due window, and human-review blockers without calculating risk tiers.
+- `/app/m05/outreach-campaign-builder` (`M05-S02`): review outreach candidate and campaign draft labels without creating candidates, launching campaigns, or sending messages.
+- `/app/m05/recall-gap-board` (`M05-S03`): review recall gap ownership and source labels without closing gaps, updating panels, or routing work.
+- `/app/m05/no-show-risk-segmenter` (`M05-S04`): review no-show context labels without segmenting no-show risk, scheduling patients, or messaging patients.
+- `/app/m05/value-based-opportunity-explorer` (`M05-S05`): review value-based opportunity labels without calculating opportunity, scheduling outreach, payer calls, or revenue actions.
+
+Required user actions are local synthetic actions only: filter, sort, select panel-review item, mark evidence reviewed locally, assign owner label, move lane, and add local outreach/recall/no-show/opportunity/scheduling notes. Auth/role requirements remain visible role scaffolding only; no RBAC/ABAC enforcement is implemented.

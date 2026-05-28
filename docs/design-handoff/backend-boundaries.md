@@ -303,3 +303,7 @@ Figma and frontend review must not decide source retrieval rules, HIE connectivi
 ## M10 Medication Sentinel Backend Boundary Addendum
 
 Figma and frontend review must not decide medication reconciliation rules, clinical medication safety rules, dose checks, adherence-risk models, formulary evaluation, PDMP querying, pharmacy messaging, refill synchronization, order behavior, audit payloads, RBAC/ABAC enforcement, database schema behavior, EHR/PM writeback, AI/RAG behavior, or pharmacy/payer integrations. The current M10 UI is synthetic, local, and non-executable.
+
+## M05 Panel Backend Boundary Addendum
+
+Figma and frontend review must not decide panel risk scoring rules, care gap calculation, recall closure logic, outreach candidate creation, campaign launch rules, no-show segmentation, patient scheduling, patient communication, consent evaluation, payer integration, audit payloads, RBAC/ABAC enforcement, database schema behavior, workflow routing, EHR/PM writeback, AI model behavior, or population-health automation. The current M05 UI is synthetic, local, and non-executable.
