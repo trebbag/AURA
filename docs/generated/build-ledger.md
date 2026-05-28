@@ -49,6 +49,35 @@ Tests run for this checkpoint:
 Stop condition:
 - Stop for user review before selecting a next phase such as Figma handoff refresh, design-system consolidation, accessibility/responsive polish, runtime decision packet, demo database planning, RBAC/audit planning, or pilot-readiness packaging.
 
+## Cross-Module Synthetic UI Handoff Refresh Checkpoint
+
+Status: Review-only handoff refresh complete.
+
+Changed files:
+- `docs/design-handoff/product-brief.md`
+- `docs/design-handoff/figma-prompt.md`
+- `docs/design-handoff/synthetic-full-module-ui-review-pack.md`
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/generated/build-ledger.md`
+
+Implementation evidence:
+- Updated the design handoff product brief so it no longer describes the current app as only a static shell inventory.
+- Updated the Figma prompt so designers treat the app as a 36-module synthetic product UI prototype with source traceability secondary, not as a static source-trace shell draft.
+- Added a cross-module synthetic full-module UI review pack with review order, design-system priorities, runtime boundaries, safe data boundary, and suggested non-runtime next work.
+- Preserved the queue-complete state: all 36 modules remain `Done` in `docs/roadmap/BUILD_QUEUE.md`.
+
+Safety boundary:
+- This checkpoint is documentation and design-handoff only.
+- It does not enable API calls, event emission, event consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, payer calls, live RTLS, patient messaging, AI execution, clinical/billing/coding/claim/order finalization, medical-necessity decisions, infection-control room release, care-program activation, billing-readiness runtime behavior, or production behavior.
+
+Tests run for this checkpoint:
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `git diff --check`
+
+Stop condition:
+- Stop for user review before a next explicit phase decision.
+
 ## M34 Product UI Module Review Checkpoint
 
 Status: Done after user continued the work plan.

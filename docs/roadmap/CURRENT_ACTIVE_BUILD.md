@@ -1,6 +1,6 @@
 # Current Active Build
 
-Status: Complete for synthetic full-module product UI queue
+Status: Review for cross-module synthetic UI handoff refresh
 
 ## Active phase
 
@@ -16,9 +16,15 @@ None. The synthetic full-module product UI queue is complete through M34 Develop
 
 ## Current objective
 
-Stop for human review before starting any runtime phase.
+Complete a review-only cross-module synthetic UI handoff refresh before starting any runtime phase.
 
 The latest completed module is M34 - AURA Developer Platform.
+
+The current review-only handoff checkpoint refreshed:
+
+- `docs/design-handoff/product-brief.md`
+- `docs/design-handoff/figma-prompt.md`
+- `docs/design-handoff/synthetic-full-module-ui-review-pack.md`
 
 ## Completed product UI queue
 
@@ -36,7 +42,7 @@ M34 Developer Platform is complete as a synthetic full-module product UI and was
 
 ## Required next decision
 
-A later explicit roadmap update is required before Codex starts any new build phase.
+A later explicit roadmap update is required before Codex starts any runtime phase or broad implementation phase.
 
 Safe next planning options include:
 
@@ -69,4 +75,4 @@ Safe next planning options include:
 
 ## Stop condition
 
-Stop for user review. Do not start runtime activation, backend persistence, API wiring, event runtime, database work, AI runtime, or a new product phase until the user gives an explicit next-phase instruction.
+Stop for user review. Do not start runtime activation, backend persistence, API wiring, event runtime, database work, AI runtime, or a new implementation phase until the user gives an explicit next-phase instruction.

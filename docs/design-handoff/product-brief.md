@@ -1,13 +1,13 @@
-<!-- Generated design handoff from current static shell catalogs and source-trace metadata. Do not treat these docs as runtime behavior authority. -->
+<!-- Design handoff for current synthetic product UI. Do not treat these docs as runtime behavior authority. -->
 # AURA ClinicOS Design Handoff Product Brief
 
-Generated: 2026-05-21
+Updated: 2026-05-28
 
 ## What The App Does
 
-AURA ClinicOS is a source-traceable outpatient clinic operating-system scaffold for NP-led and NP-heavy primary-care organizations. The current app presents static module shells for the AURA v6.1 module registry so reviewers can see the intended operational surfaces, route structure, source references, disabled boundaries, and future workflow areas without activating product behavior.
+AURA ClinicOS is a synthetic, product-facing outpatient clinic operating-system prototype for NP-led and NP-heavy primary-care organizations. The current app now presents full-module synthetic product UI surfaces for all 36 source-backed AURA modules and 180 routes, with source traceability preserved in secondary developer drawers and review panels.
 
-Current implemented frontend scope is a static shell inventory: 36 modules, 180 screens, and 180 source-backed routes. The shell surfaces are review scaffolds only. They do not call live APIs, persist data, enforce permissions, run clinical or billing workflows, send patient communications, execute AI behavior, or perform writeback.
+Current implemented frontend scope is a synthetic browser-visible product UI inventory: 36 modules, 180 screens, and 180 source-backed routes. The screens use local synthetic state, product-first layouts, module-specific cards, readiness/status chips, disabled-action rails, and source trace drawers. They do not call live APIs, persist data, enforce permissions, run clinical or billing workflows, send patient communications, execute AI behavior, or perform writeback.
 
 ## Primary Users And Personas
 
@@ -23,9 +23,9 @@ Current implemented frontend scope is a static shell inventory: 36 modules, 180 
 ## Main Jobs To Be Done
 
 - Orient a clinic team around work that must happen before, during, and after outpatient visits.
-- Make every future workflow source-traceable to module IDs, screen IDs, route paths, OpenAPI operations, events, RBAC roles, and test references.
-- Show disabled shell states for high-risk domains before runtime behavior is approved.
-- Help designers understand the complete product surface without asking them to decide backend, permission, clinical, billing, audit, AI, or integration behavior.
+- Make every product UI workflow source-traceable to module IDs, screen IDs, route paths, OpenAPI operations, events, RBAC roles, and test references without letting source metadata dominate the main viewport.
+- Show realistic synthetic operational state for high-risk domains while keeping executable behavior disabled until runtime behavior is explicitly approved.
+- Help designers refine the complete product surface without asking them to decide backend, permission, clinical, billing, audit, AI, or integration behavior.
 - Preserve the Pre-Visit OS operating principle: staff complete all possible preparation before the NP enters, unresolved items have ownership and escalation, and the NP starts at decision-making rather than discovery.
 
 ## Tone / Brand Adjectives
@@ -48,7 +48,7 @@ Current implemented frontend scope is a static shell inventory: 36 modules, 180 
 - Healthcare, billing, payer, AI, privacy, and infection-control surfaces must avoid product-readiness overclaims.
 - All mock content must be synthetic and non-PHI. Use labels, counts, statuses, source IDs, and safe scenario names instead of patient-like records.
 - Future production design must be accessible, keyboard navigable, responsive, role-aware, and clear about unavailable or disabled actions.
-- Figma should refine visual hierarchy and interaction design, but must not decide backend contracts, database schema, permissions, clinical logic, billing logic, audit behavior, integration behavior, or security controls.
+- Figma should refine visual hierarchy, interaction design, responsive behavior, accessibility, density, component variants, and cross-module navigation, but must not decide backend contracts, database schema, permissions, clinical logic, billing logic, audit behavior, integration behavior, AI behavior, or security controls.
 
 ## Source Inventory Used
 

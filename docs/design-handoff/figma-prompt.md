@@ -1,17 +1,17 @@
-<!-- Generated design handoff from current static shell catalogs and source-trace metadata. Do not treat these docs as runtime behavior authority. -->
+<!-- Figma prompt for current synthetic product UI. Do not treat this prompt as runtime behavior authority. -->
 # Figma Make / Designer Prompt
 
-Generated: 2026-05-21
+Updated: 2026-05-28
 
 ## Prompt
 
-You are designing AURA ClinicOS, a commercial-grade outpatient clinic operating-system interface for NP-led and NP-heavy primary-care organizations. Use the current app as a source-traceable static shell draft. Do not invent product behavior. Do not decide backend contracts, database fields, auth logic, RBAC enforcement, audit persistence, clinical decisions, billing decisions, payer actions, event behavior, AI behavior, patient communications, or writeback.
+You are designing AURA ClinicOS, a commercial-grade outpatient clinic operating-system interface for NP-led and NP-heavy primary-care organizations. Use the current app as a synthetic product UI prototype with 36 modules, 180 source-backed screens, and 180 routes. Source traceability is still required, but it belongs in developer drawers, review panels, footers, and engineering handoff notes rather than the first viewport. Do not invent product behavior. Do not decide backend contracts, database fields, auth logic, RBAC enforcement, audit persistence, clinical decisions, billing decisions, payer actions, event behavior, AI behavior, patient communications, or writeback.
 
-Design a refined Figma system and screen set that preserves the existing app structure: 36 modules, 180 source-backed screens, and 180 routes. The app should feel clinical-grade, operationally precise, calm under pressure, trustworthy, source-grounded, human-review-first, modern enterprise healthcare, dense but readable, safety-aware, and commercially credible.
+Design a refined Figma system and screen set that preserves the existing app structure and improves the current synthetic product UI. The app should feel clinical-grade, operationally precise, calm under pressure, trustworthy, source-grounded, human-review-first, modern enterprise healthcare, dense but readable, safety-aware, and commercially credible.
 
-The current app is not a live product UI. It is a static shell with disabled runtime boundaries. Your design should make those boundaries clear while creating a professional interface foundation for future implementation.
+The current app is not live runtime software. It is a synthetic product UI prototype with disabled runtime boundaries. Your design should make those boundaries clear while improving the product experience, information hierarchy, component quality, responsive behavior, and cross-module navigation.
 
-Prioritize the first end-to-end synthetic clinic workflow across M07, M16, and M17 before redesigning the global shell. This workflow spans fifteen existing routes: M07 PreVisit preparation, M16 Rooming review, and M17 NP review. It should feel like one continuous operational experience while making clear that it is synthetic, local, source-linked, and non-executable.
+The full synthetic product UI queue is complete across all 36 modules. Prioritize design review in this order: first the M07/M08/M16/M17/M04/M03 clinic-operations spine, then the revenue/quality/care-management group, then flow/infection/operations, then patient/virtual-care/AI-governance, then admin/platform/enterprise modules. Keep every screen synthetic, local, source-linked, and non-executable.
 
 ## Visual Goals
 
@@ -28,7 +28,7 @@ Design reusable states for: loading, empty, ready/static metadata, needs review,
 
 ## Representative Screens To Design First
 
-First workflow route set:
+Primary workflow route set:
 
 - `/app/m07/pre-visit-command-center`
 - `/app/m07/day-before-scrub-board`
@@ -48,18 +48,18 @@ First workflow route set:
 
 Use synthetic example data only: `Synthetic Visit A`, `Synthetic Visit B`, `Reference Site 01`, `MA Pod 1`, `NP Owner`, `readiness_yellow`, `human_review_required`, `draft_only`, `source_metadata_only`, `metadata_only_not_enforced`, and `auditRef: not_persisted`. Required states are loading, empty, safe error, offline/degraded, permission-denied placeholder, human-review-required, source trace visible, disabled action visible, and local selected-row state.
 
-- M07-S01 Pre-Visit Command Center at /app/m07/pre-visit-command-center: Pre-Visit Command Center is a source-traceable static shell for AURA PreVisit: Pre-Visit OS, Chart Scrub, Readiness Lock, and Huddle Engine. It should orient users to the future workflow surface, show safe source metadata, and keep all product behavior disabled until a future SPEC_GAP authorizes runtime behavior.
-- M16-S01 MA Rooming Cockpit at /app/m16/ma-rooming-cockpit: MA Rooming Cockpit is a source-traceable static shell for AURA Rooming: Rooming, Advanced Intake, Telehealth Pre-Rooming, and Final NP Handoff. It should orient users to the future workflow surface, show safe source metadata, and keep all product behavior disabled until a future SPEC_GAP authorizes runtime behavior.
-- M17-S01 NP Decision Cockpit at /app/m17/np-decision-cockpit: NP Decision Cockpit is a source-traceable static shell for AURA NP Cockpit: NP Decision Cockpit and Encounter Support. It should orient users to the future workflow surface, show safe source metadata, and keep all product behavior disabled until a future SPEC_GAP authorizes runtime behavior.
-- M04-S01 Work queue board at /app/m04/work-queue-board: Work queue board is now a synthetic product-facing AURA Work surface. It should show task ownership, due windows, SLA pressure, escalation labels, workflow trace labels, source status, and disabled runtime controls. Source trace belongs in a secondary developer drawer. Do not design task creation, assignment, completion, workflow execution, event emission, audit persistence, writeback, messaging, or live API behavior as active.
-- M19-S01 Flow Command Center at /app/m19/flow-command-center: Flow Command Center is a source-traceable static shell for AURA Command Center: Flow Command Center, Dynamic Rooming, Staffing, and Capacity Optimizer. It should orient users to the future workflow surface, show safe source metadata, and keep all product behavior disabled until a future SPEC_GAP authorizes runtime behavior.
-- M11-S01 Revenue readiness board at /app/m11/revenue-readiness-board: Revenue readiness board is a source-traceable static shell for AURA RevCycle: Eligibility, Estimates, Payments, Notices, and Financial Experience. It should orient users to the future workflow surface, show safe source metadata, and keep all product behavior disabled until a future SPEC_GAP authorizes runtime behavior.
-- M13-S01 QualityGuard registry at /app/m13/qualityguard-registry: QualityGuard registry is a source-traceable static shell for AURA QualityGuard: Measure Logic, Care Gaps, Outcomes, and Structured Reporting. It should orient users to the future workflow surface, show safe source metadata, and keep all product behavior disabled until a future SPEC_GAP authorizes runtime behavior.
-- M14-S01 InfectionShield room board at /app/m14/infectionshield-room-board: InfectionShield room board is a source-traceable static shell for AURA InfectionShield: Outpatient Infection Control, Room Safety, PPE, Cleaning, and Exposure Tools. It should orient users to the future workflow surface, show safe source metadata, and keep all product behavior disabled until a future SPEC_GAP authorizes runtime behavior.
-- M21-S02 Charge candidate queue at /app/m21/charge-candidate-queue: Charge candidate queue is a source-traceable static shell for AURA Charge Integrity: Claim Readiness, Coding Support, Charge Capture, and Denial Learning. It should orient users to the future workflow surface, show safe source metadata, and keep all product behavior disabled until a future SPEC_GAP authorizes runtime behavior.
-- M01-S03 Access review queue at /app/m01/access-review-queue: Access review queue is a source-traceable static shell for AURA Trust: Identity, Access, RBAC/ABAC, Consent, and Privacy Enforcement. It should orient users to the future workflow surface, show safe source metadata, and keep all product behavior disabled until a future SPEC_GAP authorizes runtime behavior.
-- M23-S01 Copilot panel at /app/m23/copilot-panel: Copilot panel is a source-traceable static shell for AURA Copilot: AI Agent Runtime, Copilots, RAG, Prompt Registry, and Human-in-the-Loop Automation. It should orient users to the future workflow surface, show safe source metadata, and keep all product behavior disabled until a future SPEC_GAP authorizes runtime behavior.
-- M35-S01 Security operations center at /app/m35/security-operations-center: Security operations center is a source-traceable static shell for AURA Security Operations, Incident Response, Business Continuity, and Downtime Mode. It should orient users to the future workflow surface, show safe source metadata, and keep all product behavior disabled until a future SPEC_GAP authorizes runtime behavior.
+- M07-S01 Pre-Visit Command Center at /app/m07/pre-visit-command-center: product-facing PreVisit command surface for tomorrow's clinic readiness, synthetic patient cards, readiness distribution, open blockers, huddle exceptions, and NP handoff preparation. Source trace belongs in a secondary drawer.
+- M16-S01 MA Rooming Cockpit at /app/m16/ma-rooming-cockpit: product-facing MA rooming workbench for synthetic rooming queue context, readiness caveats, telehealth/rooming placeholders, and disabled completion/writeback controls.
+- M17-S01 NP Decision Cockpit at /app/m17/np-decision-cockpit: product-facing NP review surface for synthetic agenda, source-linked handoff context, decisions needed, supervision labels, and disabled chart-review/finalization controls.
+- M04-S01 Work queue board at /app/m04/work-queue-board: product-facing AURA Work surface showing task ownership, due windows, SLA pressure, escalation labels, workflow trace labels, source status, and disabled runtime controls.
+- M19-S01 Flow Command Center at /app/m19/flow-command-center: product-facing flow rollup with synthetic clinic-flow cards, staffing/load labels, bottleneck labels, readiness distribution, disabled intervention/autopilot controls, and secondary source trace.
+- M11-S01 Revenue readiness board at /app/m11/revenue-readiness-board: product-facing revenue readiness surface with synthetic payer/estimate/financial-assistance context and disabled eligibility, payment, claim, and payer actions.
+- M13-S01 QualityGuard registry at /app/m13/qualityguard-registry: product-facing quality readiness surface with synthetic measure context, gap-review labels, exclusion placeholders, outcome trend scaffolding, and disabled quality determination.
+- M14-S01 InfectionShield room board at /app/m14/infectionshield-room-board: product-facing infection-control readiness surface with room/equipment/PPE/cleaning labels and disabled room-release or infection-control override actions.
+- M21-S02 Charge candidate queue at /app/m21/charge-candidate-queue: product-facing charge integrity review surface with synthetic charge-readiness, documentation-gap, denial-risk, and claim-readiness labels while all billing/coding/claim actions remain disabled.
+- M01-S03 Access review queue at /app/m01/access-review-queue: product-facing trust/access governance surface with synthetic access review labels, role mapping, break-glass review, consent/ROI context, and no live auth/RBAC enforcement.
+- M23-S01 Copilot panel at /app/m23/copilot-panel: product-facing draft-only Copilot governance surface with synthetic prompt/run/tool/source review context and no model calls, RAG retrieval, tool execution, or AI output generation.
+- M35-S01 Security operations center at /app/m35/security-operations-center: product-facing resilience/security review surface with synthetic SOC, incident, downtime, continuity, backup/restore, vulnerability, and recovery-drill labels while all security operations remain non-executable.
 
 ## Complete Route And Screen List
 
