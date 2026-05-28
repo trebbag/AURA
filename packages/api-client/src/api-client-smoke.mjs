@@ -3,11 +3,16 @@ import assert from 'node:assert/strict';
 import {
   apiClientGenerationContract,
   apiClientSafety,
+  apiClientTransportPrerequisiteDecisionPack,
+  apiClientTransportPrerequisiteMatrix,
+  apiClientTransportPrerequisiteSafety,
   apiClientTransportPolicy,
   buildApiClientRequestDescriptor,
   buildApiClientGenerationReport,
+  buildApiClientTransportPrerequisiteReport,
   parseApiClientEnvelopePreview,
   readGeneratedOpenApiDeclaration,
+  validateApiClientTransportPrerequisites,
   validateApiClientGeneration
 } from './index.mjs';
 
@@ -61,6 +66,38 @@ assert.equal(apiClientTransportPolicy.retryRuntimeImplemented, false);
 assert.equal(apiClientTransportPolicy.idempotencyRuntimeImplemented, false);
 assert.equal(apiClientTransportPolicy.performsHttpRequests, false);
 assert.equal(apiClientTransportPolicy.productBehaviorImplemented, false);
+
+assert.deepEqual(apiClientTransportPrerequisiteDecisionPack.specGapRange, ['SPEC_GAP-0636', 'SPEC_GAP-0645']);
+assert.equal(apiClientTransportPrerequisiteDecisionPack.status, 'resolved');
+assert.equal(apiClientTransportPrerequisiteDecisionPack.selectedOption, 'option-1');
+assert.equal(apiClientTransportPrerequisiteDecisionPack.currentStatus, 'blocked_until_future_spec_gap');
+assert.equal(apiClientTransportPrerequisiteDecisionPack.transportRuntimeAuthorized, false);
+assert.equal(apiClientTransportPrerequisiteDecisionPack.runtimeClientAuthorized, false);
+assert.equal(apiClientTransportPrerequisiteDecisionPack.authInjectionAuthorized, false);
+assert.equal(apiClientTransportPrerequisiteDecisionPack.retryRuntimeAuthorized, false);
+assert.equal(apiClientTransportPrerequisiteDecisionPack.idempotencyRuntimeAuthorized, false);
+assert.equal(apiClientTransportPrerequisiteDecisionPack.liveEnvelopeParsingAuthorized, false);
+assert.equal(apiClientTransportPrerequisiteDecisionPack.createsRuntimeClient, false);
+assert.equal(apiClientTransportPrerequisiteDecisionPack.performsHttpRequests, false);
+assert.equal(apiClientTransportPrerequisiteDecisionPack.injectsAuthorizationHeaders, false);
+assert.equal(apiClientTransportPrerequisiteDecisionPack.productBehaviorImplemented, false);
+assert.equal(apiClientTransportPrerequisiteMatrix.length, 6);
+assert(apiClientTransportPrerequisiteMatrix.some((prerequisite) => prerequisite.prerequisiteId === 'BASE_URL_ENVIRONMENT'));
+assert(apiClientTransportPrerequisiteMatrix.some((prerequisite) => prerequisite.prerequisiteId === 'AUTH_INJECTION'));
+assert(apiClientTransportPrerequisiteMatrix.some((prerequisite) => prerequisite.prerequisiteId === 'RETRY_TIMEOUT'));
+assert(apiClientTransportPrerequisiteMatrix.some((prerequisite) => prerequisite.prerequisiteId === 'IDEMPOTENCY_KEY'));
+assert(apiClientTransportPrerequisiteMatrix.some((prerequisite) => prerequisite.prerequisiteId === 'ENVELOPE_PARSING_RUNTIME'));
+assert(apiClientTransportPrerequisiteMatrix.some((prerequisite) => prerequisite.prerequisiteId === 'NO_HTTP_TRANSPORT_PROOF'));
+assert(apiClientTransportPrerequisiteMatrix.every((prerequisite) => prerequisite.createsRuntimeClient !== true));
+assert(apiClientTransportPrerequisiteMatrix.every((prerequisite) => prerequisite.performsHttpRequests !== true));
+assert(apiClientTransportPrerequisiteMatrix.every((prerequisite) => prerequisite.injectsAuthorizationHeaders !== true));
+for (const [key, value] of Object.entries(apiClientTransportPrerequisiteSafety)) {
+  if (key === 'syntheticDataOnly' || key === 'metadataOnlyDecisionPack') {
+    assert.equal(value, true);
+  } else {
+    assert.equal(value, false, `${key} must remain false`);
+  }
+}
 
 const requestDescriptor = buildApiClientRequestDescriptor({
   operationId: 'getApiV61M07Health',
@@ -116,7 +153,42 @@ assert.equal(report.generation.operationCount, 1278);
 assert.equal(report.generation.pathCount, 1041);
 assert.equal(report.transportPolicy.specGapId, 'SPEC_GAP-0062');
 assert.equal(report.transportPolicy.performsHttpRequests, false);
+assert.deepEqual(report.transportPrerequisites.decisionPack.specGapRange, ['SPEC_GAP-0636', 'SPEC_GAP-0645']);
+assert.equal(report.transportPrerequisites.decisionPack.transportRuntimeAuthorized, false);
+assert.equal(report.transportPrerequisites.safety.performsHttpRequests, false);
 assert.equal(report.safety.performsHttpRequests, false);
+
+const transportPrerequisiteReport = buildApiClientTransportPrerequisiteReport();
+assert.equal(transportPrerequisiteReport.sourceHealth.generatedSpecGaps, 0);
+assert.equal(transportPrerequisiteReport.sourceHealth.productBehaviorImplemented, false);
+assert.equal(transportPrerequisiteReport.operationCount, 1278);
+assert.equal(transportPrerequisiteReport.generatedTypeDeclarationsOnly, true);
+assert.equal(transportPrerequisiteReport.decisionPack.transportRuntimeAuthorized, false);
+assert.equal(transportPrerequisiteReport.transportPolicy.performsHttpRequests, false);
+assert.equal(transportPrerequisiteReport.safety.createsRuntimeClient, false);
+
+const transportPrerequisiteValidation = validateApiClientTransportPrerequisites({
+  operationId: 'getApiV61M07Health'
+});
+assert.equal(transportPrerequisiteValidation.ok, true);
+assert.deepEqual(transportPrerequisiteValidation.errors, []);
+assert.equal(transportPrerequisiteValidation.inputPreview.operationId, 'getApiV61M07Health');
+assert.equal(transportPrerequisiteValidation.inputPreview.transportStatus, 'not_implemented');
+assert.equal(transportPrerequisiteValidation.inputPreview.rawInputEchoed, false);
+
+const noisyTransportPrerequisiteValidation = validateApiClientTransportPrerequisites({
+  operationId: 'patient Jane Doe MRN 123',
+  token: 'secret token',
+  payload: 'raw clinical text'
+});
+const noisyTransportPrerequisiteJson = JSON.stringify(noisyTransportPrerequisiteValidation.inputPreview);
+assert.equal(noisyTransportPrerequisiteValidation.ok, true);
+assert.equal(noisyTransportPrerequisiteValidation.inputPreview.operationId, 'unknown_operation');
+assert.equal(noisyTransportPrerequisiteValidation.inputPreview.method, 'unknown_method');
+assert.equal(noisyTransportPrerequisiteValidation.inputPreview.rawInputEchoed, false);
+assert.equal(noisyTransportPrerequisiteJson.includes('Jane Doe'), false);
+assert.equal(noisyTransportPrerequisiteJson.includes('secret token'), false);
+assert.equal(noisyTransportPrerequisiteJson.includes('raw clinical text'), false);
 
 const declaration = await readGeneratedOpenApiDeclaration();
 assert.match(declaration, /export interface paths/);
@@ -138,5 +210,6 @@ assert.equal(validation.generatedTypeDeclarationsOnly, true);
 assert.equal(validation.executableClientImplemented, false);
 assert.equal(validation.performsHttpRequests, false);
 assert.equal(validation.transportPolicySpecGapId, 'SPEC_GAP-0062');
+assert.deepEqual(validation.transportPrerequisiteSpecGapRange, ['SPEC_GAP-0636', 'SPEC_GAP-0645']);
 
 console.log('AURA generated API-client type boundary smoke checks passed');

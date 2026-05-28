@@ -4,9 +4,1286 @@ Generated/updated: 2026-05-18
 
 This ledger is an operational build-control artifact for the autonomous orchestrator. It does not authorize product behavior beyond the repository source-of-truth artifacts.
 
+## Current Product UI Direction
+
+Broad static shell expansion is paused.
+
+Static source-trace shells remain available as developer traceability, but they are no longer the primary build target.
+
+The current priority is:
+
+Product UI Recovery Sprint — M07 AURA PreVisit Synthetic Product Vertical Slice
+
+Codex must build high-fidelity synthetic product UI for:
+- M07-S01 Pre-Visit Command Center
+- M07-S02 Day-before Scrub Board
+- M07-S03 Huddle Board
+- M07-S04 Readiness Lock Console
+- M07-S05 NP Handoff Builder
+
+All behavior is local synthetic UI state only.
+All real runtime side effects remain disabled.
+
+The default review cadence is now one full module per review cycle.
+
+## M27 Product UI Module Review Checkpoint
+
+Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M27-S01` `/app/m27/hybrid-care-board`
+- `M27-S02` `/app/m27/telehealth-queue`
+- `M27-S03` `/app/m27/rpm-rtm-signal-monitor`
+- `M27-S04` `/app/m27/remote-escalation-panel`
+- `M27-S05` `/app/m27/device-onboarding-workflow`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `apps/web/app/m27-shell-view.js`
+- `apps/web/app/m27-virtual-care-product-client.js`
+- `apps/web/src/state/useSyntheticVirtualCareStore.js`
+- `apps/web/src/product-ui/m27-product-module-smoke.mjs`
+
+Implementation evidence:
+- M27 now renders a full-module VirtualCare product UI across all five source-backed routes.
+- The main M27 route experience is product UI, not a static source-trace shell.
+- The hybrid care board, telehealth queue, RPM/RTM signal monitor, remote escalation panel, and device onboarding workflow each have route-specific workbench content.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic remote-care item selection, evidence review, owner assignment, lane movement, local telehealth/virtual-rooming/remote-signal/escalation/device/instruction notes, and reviewed-section labels.
+- All behavior is local synthetic UI state only.
+- No API calls, telehealth launch, virtual rooming completion, remote reading ingestion, device assignment, patient message sending, remote escalation routing, video session start, device platform calls, visit modality changes, care-program activation, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, AI execution, clinical finalization, billing/coding/claim/order finalization, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/m27-product-module-smoke.mjs`
+- `node apps/web/src/virtualcare-shells-runtime-smoke.mjs`
+- `node apps/web/src/virtualcare-shells-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Browser verification:
+- Captured `M27-S01` through `M27-S05` screenshots under `.codex-session/screenshots/m27-full-product-module/`.
+- The local dev server returned `200` for all five M27 review routes.
+- Screenshot verification confirmed the `data-m27-product-ui-finalized="true"` marker and confirmed source traceability appears after the synthetic patient product content.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M18 Patient Concierge` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M27 Hybrid Care` as `Review`.
+- `M23 Copilot UI` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M23 or any other module.
+
+## M18 Product UI Module Review Checkpoint
+
+Status: Done.
+
+Routes implemented as product-first synthetic UI:
+- `M18-S01` `/app/m18/patient-concierge-inbox`
+- `M18-S02` `/app/m18/sms-web-campaign-builder`
+- `M18-S03` `/app/m18/digital-forms-portal`
+- `M18-S04` `/app/m18/wayfinding-wait-time-board`
+- `M18-S05` `/app/m18/patient-financial-message-console`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `apps/web/app/m18-shell-view.js`
+- `apps/web/app/m18-patient-concierge-product-client.js`
+- `apps/web/src/state/useSyntheticPatientConciergeStore.js`
+- `apps/web/src/product-ui/m18-product-module-smoke.mjs`
+
+Implementation evidence:
+- M18 now renders a full-module Patient Concierge product UI across all five source-backed routes.
+- The main M18 route experience is product UI, not a static source-trace shell.
+- The patient concierge inbox, SMS/web campaign builder, digital forms portal, wayfinding/wait-time board, and patient financial message console each have route-specific workbench content.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic engagement item selection, evidence review, owner assignment, lane movement, local inbox/campaign/form/wait/financial-message/digital-barrier notes, and reviewed-section labels.
+- All behavior is local synthetic UI state only.
+- No API calls, patient message sending, reply processing, SMS/web campaign launch, digital form completion, wait update sending, financial message sending, patient portal calls, payment system calls, payer calls, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, AI execution, clinical finalization, billing/coding/claim/order finalization, collections pressure, care-program activation, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/m18-product-module-smoke.mjs`
+- `node apps/web/src/patient-concierge-runtime-smoke.mjs`
+- `node apps/web/src/patient-concierge-shells-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Browser verification:
+- Captured `M18-S01` through `M18-S05` screenshots under `.codex-session/screenshots/m18-full-product-module/`.
+- The local dev server returned `200` for all five M18 review routes.
+- Screenshot verification confirmed the `data-m18-product-ui-finalized="true"` marker and confirmed source traceability appears after the synthetic patient product content.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M35 Resilience` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M18 Patient Concierge` as `Done`.
+- `M27 Hybrid Care` is the next review checkpoint.
+
+Stop condition:
+- M18 review was accepted by continuation; proceed to M27 only under the one-module review cadence.
+
+## M35 Product UI Module Review Checkpoint
+
+Status: Done.
+
+Routes implemented as product-first synthetic UI:
+- `M35-S01` `/app/m35/security-operations-center`
+- `M35-S02` `/app/m35/incident-response-console`
+- `M35-S03` `/app/m35/downtime-command-board`
+- `M35-S04` `/app/m35/business-continuity-runbook-viewer`
+- `M35-S05` `/app/m35/recovery-drill-simulator`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `apps/web/app/m35-shell-view.js`
+- `apps/web/app/m35-security-ops-product-client.js`
+- `apps/web/src/state/useSyntheticSecurityOpsStore.js`
+- `apps/web/src/product-ui/m35-product-module-smoke.mjs`
+
+Implementation evidence:
+- M35 now renders a full-module Security Operations and Resilience product UI across all five source-backed routes.
+- The main M35 route experience is product UI, not a static source-trace shell.
+- The security operations center, incident response console, downtime command board, business continuity runbook viewer, and recovery drill simulator each have route-specific workbench content.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic resilience item selection, evidence review, owner assignment, lane movement, local incident/downtime/runbook/recovery/vulnerability/audit notes, and reviewed-section labels.
+- All behavior is local synthetic UI state only.
+- No API calls, SIEM calls, Azure Monitor calls, Key Vault calls, identity system calls, Entra log reads, incident creation/update, downtime activation/end, backup execution, restore execution, recovery drill execution, vulnerability routing, secret rotation, audit export, support ticket creation, security policy mutation, infrastructure deployment, security event publication, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, patient messaging, payer calls, AI execution, clinical finalization, billing/coding/claim/order finalization, downtime safety override, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/m35-product-module-smoke.mjs`
+- `node apps/web/src/security-ops-shells-runtime-smoke.mjs`
+- `node apps/web/src/security-ops-shells-smoke.mjs`
+- `node apps/web/src/remaining-module-vertical-slices-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Browser verification:
+- Captured `M35-S01` through `M35-S05` screenshots under `.codex-session/screenshots/m35-full-product-module/`.
+- The local dev server returned `200` for all five M35 review routes.
+- Screenshot verification confirmed the `data-m35-product-ui-finalized="true"` marker and confirmed source traceability appears after the synthetic patient product content.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M20 AssetOps` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M35 Resilience` as `Done`.
+- `M18 Patient Concierge` is the next review checkpoint.
+
+Stop condition:
+- M35 review was accepted by continuation; proceed to M18 only under the one-module review cadence.
+
+## M20 Product UI Module Review Checkpoint
+
+Status: Done.
+
+Routes implemented as product-first synthetic UI:
+- `M20-S01` `/app/m20/asset-command-board`
+- `M20-S02` `/app/m20/supply-par-level-panel`
+- `M20-S03` `/app/m20/evs-turnover-queue`
+- `M20-S04` `/app/m20/equipment-cleaning-status`
+- `M20-S05` `/app/m20/inventory-event-timeline`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `apps/web/app/m20-shell-view.js`
+- `apps/web/app/m20-assetops-product-client.js`
+- `apps/web/src/state/useSyntheticAssetOpsStore.js`
+- `apps/web/src/product-ui/m20-product-module-smoke.mjs`
+
+Implementation evidence:
+- M20 now renders a full-module AssetOps product UI across all five source-backed routes.
+- The main M20 route experience is product UI, not a static source-trace shell.
+- The asset command board, supply par-level panel, EVS turnover queue, equipment cleaning status, and inventory event timeline each have route-specific workbench content.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic asset item selection, evidence review, owner assignment, lane movement, local room/equipment/supply/cleaning/maintenance/inventory notes, and reviewed-section labels.
+- All behavior is local synthetic UI state only.
+- No API calls, RTLS ingestion, inventory system calls, Azure IoT Hub calls, edge gateway reads, asset assignment, par-level updates, EVS turnover routing, equipment cleaning status changes, maintenance task creation, inventory level updates, room capability updates, room release, cleaning timer behavior, equipment use recording, charge evidence creation, asset event publication, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, patient messaging, payer calls, AI execution, clinical finalization, billing/coding/claim/order finalization, infection-control room release, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/m20-product-module-smoke.mjs`
+- `node apps/web/src/assetops-runtime-smoke.mjs`
+- `node apps/web/src/assetops-shells-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Browser verification:
+- Captured `M20-S01` through `M20-S05` screenshots under `.codex-session/screenshots/m20-full-product-module/`.
+- The local dev server returned `200` for all five M20 review routes.
+- Screenshot verification confirmed the `data-m20-product-ui-finalized="true"` marker and confirmed source traceability appears after the synthetic patient product content.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M02 Flow RTLS` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M20 AssetOps` as `Review`.
+- `M35 Resilience` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M35 or any other module.
+
+## M02 Product UI Module Review Checkpoint
+
+Status: Done.
+
+Routes implemented as product-first synthetic UI:
+- `M02-S01` `/app/m02/live-clinic-map`
+- `M02-S02` `/app/m02/rtls-anchor-health-board`
+- `M02-S03` `/app/m02/location-confidence-timeline`
+- `M02-S04` `/app/m02/asset-proximity-view`
+- `M02-S05` `/app/m02/rtls-simulation-console`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `apps/web/app/m02-shell-view.js`
+- `apps/web/app/m02-flow-rtls-product-client.js`
+- `apps/web/src/state/useSyntheticFlowRtlsStore.js`
+- `apps/web/src/product-ui/m02-product-module-smoke.mjs`
+
+Implementation evidence:
+- M02 now renders a full-module Flow RTLS product UI across all five source-backed routes.
+- The main M02 route experience is product UI, not a static source-trace shell.
+- The live clinic map, anchor health board, confidence timeline, asset proximity view, and simulation console each have route-specific workbench content.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic flow item selection, evidence review, owner assignment, lane movement, local map/anchor/confidence/asset/simulation notes, and reviewed-section labels.
+- All behavior is local synthetic UI state only.
+- No API calls, RTLS ingestion, vendor adapter calls, Azure IoT Hub calls, edge gateway reads, event buffering/replay, location ping normalization, semantic-location computation, room-state computation, asset-state computation, dwell-interval computation, flow-signal computation, location event publication, simulation execution, live device reads, patient tracking, individual staff lookup, staff productivity scoring, room assignment, optimizer room assignment, InfectionShield override, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, patient messaging, payer calls, AI execution, clinical finalization, billing/coding/claim/order finalization, infection-control room release, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/m02-product-module-smoke.mjs`
+- `node apps/web/src/flow-rtls-runtime-smoke.mjs`
+- `node apps/web/src/flow-rtls-shells-smoke.mjs`
+- `node apps/web/src/remaining-module-vertical-slices-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Browser verification:
+- Captured `M02-S01` through `M02-S05` screenshots under `.codex-session/screenshots/m02-full-product-module/`.
+- The local dev server returned `200` for all five M02 review routes.
+- Screenshot verification confirmed the `data-m02-product-ui-finalized="true"` marker and confirmed source traceability appears after the synthetic patient product content.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M14 InfectionShield` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M02 Flow RTLS` as `Review`.
+- `M20 AssetOps` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M20 or any other module.
+
+## M14 Product UI Module Review Checkpoint
+
+Status: Done.
+
+Routes implemented as product-first synthetic UI:
+- `M14-S01` `/app/m14/infectionshield-room-board`
+- `M14-S02` `/app/m14/ppe-readiness-panel`
+- `M14-S03` `/app/m14/cleaning-task-board`
+- `M14-S04` `/app/m14/exposure-reconstruction-graph`
+- `M14-S05` `/app/m14/equipment-contamination-queue`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `apps/web/app/m14-shell-view.js`
+- `apps/web/app/m14-infectionshield-product-client.js`
+- `apps/web/src/state/useSyntheticInfectionShieldStore.js`
+- `apps/web/src/product-ui/m14-product-module-smoke.mjs`
+
+Implementation evidence:
+- M14 now renders a full-module InfectionShield product UI across all five source-backed routes.
+- The main M14 route experience is product UI, not a static source-trace shell.
+- The room board, PPE panel, cleaning board, exposure graph, and equipment queue each have route-specific workbench content.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic safety item selection, evidence review, owner assignment, lane movement, local room/PPE/cleaning/exposure/equipment notes, and reviewed-section labels.
+- All behavior is local synthetic UI state only.
+- No API calls, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, payer calls, patient messages, live RTLS, AI execution, infection-risk screening, direct-rooming decisioning, room assignment, room release, cleaning task creation, clean-state verification, contact-time timer behavior, PPE confirmation, PPE inventory mutation, equipment cleaning record creation, exposure reconstruction, exposure-window calculation, patient arrival instruction, policy override, clinical finalization, billing/coding/claim/order finalization, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/m14-product-module-smoke.mjs`
+- `node apps/web/src/m14-synthetic-infectionshield-slice-smoke.mjs`
+- `node apps/web/src/infectionshield-runtime-smoke.mjs`
+- `node apps/web/src/infectionshield-shells-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Browser verification:
+- Captured `M14-S01` through `M14-S05` screenshots under `.codex-session/screenshots/m14-full-product-module/`.
+- The local dev server returned `200` for all five M14 review routes.
+- Screenshot verification confirmed the `data-m14-product-ui-finalized="true"` marker and confirmed source traceability appears after the synthetic patient product content.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M19 Command Center` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M14 InfectionShield` as `Review`.
+- `M02 Flow RTLS` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M02 or any other module.
+
+## M07 Product UI Module Review Checkpoint
+
+Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M07-S01` `/app/m07/pre-visit-command-center`
+- `M07-S02` `/app/m07/day-before-scrub-board`
+- `M07-S03` `/app/m07/huddle-board`
+- `M07-S04` `/app/m07/readiness-lock-console`
+- `M07-S05` `/app/m07/np-handoff-builder`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/AURA_CLINICOS_MASTER_BUILD_PLAN.md`
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/roadmap/REVIEW_GATE.md`
+- `docs/roadmap/PRODUCT_UI_QUALITY_BAR.md`
+- `docs/decisions/2026-05-18-product-ui-synthetic-runtime-mode.md`
+- `AGENTS.md`
+- `apps/web/app/app/m07/[screenSlug]/page.js`
+- `apps/web/app/m07-previsit-command-center-product-client.js`
+- `apps/web/src/product-ui/*`
+- `apps/web/src/fixtures/previsit-*`
+- `apps/web/src/fixtures/reference-clinic.js`
+- `apps/web/src/state/useSyntheticPreVisitStore.js`
+
+Implementation evidence:
+- M07 now uses one full-module synthetic product UI client for all five source-backed routes.
+- The main M07 route experience is product UI, not a static source-trace shell.
+- Developer traceability remains available through the collapsed dev trace drawer.
+- Synthetic local interactions include filtering, sorting, patient selection, task completion, owner assignment, huddle discussion, same-day plan labels, readiness status changes, synthetic lock/override requests, and handoff verification.
+- All behavior is local synthetic UI state only.
+- No API calls, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, payer calls, patient messages, live RTLS, AI execution, diagnosis/order/coding/charge/claim finalization, medical-necessity decisions, infection-control room release, care-program activation, or billing-readiness runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `git diff --check`
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M07 PreVisit` as `Review`.
+- `M08 FrontDesk` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M08 or any other module.
+
+## M08 Product UI Module Review Checkpoint
+
+Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M08-S01` `/app/m08/front-desk-cockpit`
+- `M08-S02` `/app/m08/identity-verification-panel`
+- `M08-S03` `/app/m08/eligibility-exception-drawer`
+- `M08-S04` `/app/m08/financial-script-assistant`
+- `M08-S05` `/app/m08/check-in-queue`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `apps/web/app/m08-frontdesk-vertical-slice-client.js`
+- `apps/web/src/m08-synthetic-frontdesk-slice.mjs`
+- `apps/web/src/state/useSyntheticFrontDeskStore.js`
+- `apps/web/src/frontdesk-runtime-smoke.mjs`
+- `apps/web/src/product-ui/m08-product-module-smoke.mjs`
+- `apps/web/src/product-ui/aura-product-shell.js`
+- `apps/web/src/product-ui/dev-trace-drawer.js`
+
+Implementation evidence:
+- M08 now renders a full-module FrontDesk product UI across all five source-backed routes.
+- The main M08 route experience is product UI, not a static source-trace shell.
+- The FrontDesk cockpit shows arrivals, readiness distribution, open exceptions, reviewed items, payer/estimate prep, synthetic patient arrival cards, exception handling, and a local action log.
+- The identity, eligibility, financial script, and check-in queue routes have route-specific workbench content rather than a shared generic source shell.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic arrival selection, readiness drawer review, owner assignment, local exception creation/discussion, arrival lane changes, local script notes, and staff-verification labels.
+- All behavior is local synthetic UI state only.
+- No API calls, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, payer calls, identity-system calls, payment behavior, patient messages, live RTLS, AI execution, clinical/billing/coding/claim/order finalization, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Browser verification:
+- Captured `M08-S01` through `M08-S05` screenshots under `.codex-session/screenshots/m08-full-product-module/`.
+- The local dev server returned `200` for all five M08 review routes.
+- Playwright Chromium was installed into the user cache for screenshot capture; no repo dependency change was made.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M07 PreVisit` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M08 FrontDesk` as `Review`.
+- `M16 Rooming` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M16 or any other module.
+
+## M16 Product UI Module Review Checkpoint
+
+Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M16-S01` `/app/m16/ma-rooming-cockpit`
+- `M16-S02` `/app/m16/telehealth-pre-rooming-panel`
+- `M16-S03` `/app/m16/vitals-protocol-assistant`
+- `M16-S04` `/app/m16/standing-order-panel`
+- `M16-S05` `/app/m16/final-handoff-screen`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `apps/web/app/m16-shell-view.js`
+- `apps/web/app/m16-rooming-workbench-client.js`
+- `apps/web/src/state/useSyntheticRoomingStore.js`
+- `apps/web/src/product-ui/m16-product-module-smoke.mjs`
+
+Implementation evidence:
+- M16 now renders a full-module Rooming product UI across all five source-backed routes.
+- The main M16 route experience is product UI, not a static source-trace shell.
+- The MA Rooming Cockpit shows rooming visits, rooming lane distribution, open caveats, reviewed items, telehealth review labels, standing-order disabled labels, synthetic patient cards, rooming caveat handling, and a local action log.
+- The telehealth, vitals protocol, standing-order, and final handoff routes have route-specific workbench content rather than a shared generic source shell.
+- The final handoff screen keeps the M07-to-M16 handoff bridge as draft-only rooming context and separates staff-completed prep from NP decisions needed.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic visit selection, rooming drawer review, owner assignment, local caveat creation/discussion, rooming lane changes, local handoff notes, and staff-verification labels.
+- All behavior is local synthetic UI state only.
+- No API calls, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, payer calls, identity-system calls, payment behavior, patient messages, live RTLS, AI execution, vitals recording, screening completion, standing-order execution, telehealth identity verification, red-flag triage, rooming completion, handoff finalization, clinical finalization, billing/coding/claim/order finalization, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+
+Build cache note:
+- A stalled `next build` was stopped after the smoke phase.
+- `apps/web/.next` was confirmed ignored by `.gitignore`.
+- The stale ignored cache was moved under `.codex-session/quarantine/.next-stale-m16-build`.
+- The focused web build passed after rerunning from a fresh `.next` output.
+- The final full workspace build completed successfully after the fresh build output was established.
+
+Browser verification:
+- Captured `M16-S01` through `M16-S05` screenshots under `.codex-session/screenshots/m16-full-product-module/`.
+- The local dev server returned `200` for all five M16 review routes.
+- The inspected first viewport reads as the AURA Rooming product surface with clinic-day context, route tabs, M16 workflow role, and synthetic review-mode framing rather than a source-trace shell.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M08 FrontDesk` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M16 Rooming` as `Review`.
+- `M17 NP Cockpit` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M17 or any other module.
+
+## M17 Product UI Module Review Checkpoint
+
+Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M17-S01` `/app/m17/np-decision-cockpit`
+- `M17-S02` `/app/m17/clinical-agenda-panel`
+- `M17-S03` `/app/m17/decision-required-list`
+- `M17-S04` `/app/m17/source-linked-handoff-viewer`
+- `M17-S05` `/app/m17/supervision-review-queue`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `apps/web/app/m17-shell-view.js`
+- `apps/web/app/m17-np-cockpit-client.js`
+- `apps/web/src/state/useSyntheticNpCockpitStore.js`
+- `apps/web/src/product-ui/m17-product-module-smoke.mjs`
+
+Implementation evidence:
+- M17 now renders a full-module NP Cockpit product UI across all five source-backed routes.
+- The main M17 route experience is product UI, not a static source-trace shell.
+- The NP Decision Cockpit shows the synthetic NP agenda, decisions-needed labels, hard-stop labels, supervision review labels, reviewed source counts, synthetic patient cards, and a local action log.
+- The clinical agenda, decision-required list, source-linked handoff viewer, and supervision review queue routes have route-specific workbench content rather than a shared generic source shell.
+- The source-linked handoff viewer keeps the M07-to-M16-to-M17 handoff bridge as read-only synthetic context and separates staff-completed prep from NP decisions needed.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, source events, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic visit selection, source drawer review, NP owner assignment, local decision-needed item creation/discussion, agenda lane changes, local handoff notes, and staff-verification labels.
+- All behavior is local synthetic UI state only.
+- No API calls, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, payer calls, identity-system calls, payment behavior, patient messages, live RTLS, AI execution, clinical decision-support execution, prompt acknowledgement, encounter support completion, supervision review routing, chart review completion, medical-director review, diagnosis/order/coding/charge/claim/medical-necessity finalization, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+
+Browser verification:
+- Captured `M17-S01` through `M17-S05` screenshots under `.codex-session/screenshots/m17-full-product-module/`.
+- The local dev server returned `200` for all five M17 review routes.
+- The inspected first viewport reads as the AURA NP Cockpit product surface with clinic-day context, route tabs, M17 workflow role, and synthetic review-mode framing rather than a source-trace shell.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M16 Rooming` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M17 NP Cockpit` as `Review`.
+- `M04 Work Queues` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M04 or any other module.
+
+## M04 Product UI Module Review Checkpoint
+
+Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M04-S01` `/app/m04/work-queue-board`
+- `M04-S02` `/app/m04/task-sla-heatmap`
+- `M04-S03` `/app/m04/workflow-run-inspector`
+- `M04-S04` `/app/m04/escalation-chain-viewer`
+- `M04-S05` `/app/m04/temporal-execution-trace`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `apps/web/app/m04-work-orchestration-client.js`
+- `apps/web/src/state/useSyntheticWorkQueueStore.js`
+- `apps/web/src/m04-synthetic-work-slice-smoke.mjs`
+- `apps/web/src/product-ui/m04-product-module-smoke.mjs`
+
+Implementation evidence:
+- M04 now renders a full-module Work Queues product UI across all five source-backed routes.
+- The main M04 route experience is product UI, not a static source-trace shell.
+- The Work Queue Board shows synthetic task cards, owner labels, due-window labels, readiness/SLA distributions, cross-module dependency labels, blocker labels, selected-task evidence, and a local action log.
+- The SLA heatmap, workflow inspector, escalation-chain viewer, and Temporal execution trace routes have route-specific workbench content rather than a shared generic source shell.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic task selection, evidence review, owner label assignment, SLA lane changes, synthetic blocker creation/discussion, trace notes, and trace review labels.
+- All behavior is local synthetic UI state only.
+- No API calls, event emission/consumption, database writes, audit persistence, workflow routing, task persistence, queue mutation, workflow start/signal/retry/replay/dead-letter/compensation behavior, SLA evaluation, escalation routing, EHR/PM writeback, payer calls, patient messages, live RTLS, AI execution, clinical finalization, billing/coding/claim/order finalization, medical-necessity finalization, infection-control automation, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+
+Browser verification:
+- Captured `M04-S01` through `M04-S05` screenshots under `.codex-session/screenshots/m04-full-product-module/`.
+- The local dev server returned `200` for all five M04 review routes.
+- The inspected first viewport reads as the AURA Work Queues product surface with clinic-day context, route tabs, M04 workflow role, and synthetic review-mode framing rather than a source-trace shell.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M17 NP Cockpit` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M04 Work Queues` as `Review`.
+- `M03 Readiness Graph` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M03 or any other module.
+
+## M03 Product UI Module Review Checkpoint
+
+Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M03-S01` `/app/m03/visit-readiness-graph-canvas`
+- `M03-S02` `/app/m03/score-dissection-drawer`
+- `M03-S03` `/app/m03/patient-state-timeline`
+- `M03-S04` `/app/m03/stop-warning-logic-panel`
+- `M03-S05` `/app/m03/cross-module-dependency-view`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `apps/web/app/m03-readiness-graph-vertical-slice-client.js`
+- `apps/web/src/state/useSyntheticReadinessGraphStore.js`
+- `apps/web/src/product-ui/m03-product-module-smoke.mjs`
+
+Implementation evidence:
+- M03 now renders a full-module Readiness Graph product UI across all five source-backed routes.
+- The main M03 route experience is product UI, not a static source-trace shell.
+- The Visit Readiness Graph Canvas shows synthetic readiness cards, green/yellow/red/black distribution, score labels, owner labels, due-window labels, source confidence labels, cross-module dependencies, unresolved blockers, selected-readiness detail, and a local action log.
+- The score dissection, patient-state timeline, stop/warning logic, and cross-module dependency routes have route-specific workbench content rather than a shared generic source shell.
+- M03 consumes the completed M04 synthetic task context as visibility-only dependency labels for the shared readiness spine.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, visit selection, readiness-domain review, owner label assignment, synthetic readiness-lane changes, blocker creation/discussion, source notes, and source review labels.
+- All behavior is local synthetic UI state only.
+- No API calls, event emission/consumption, database writes, audit persistence, workflow routing, real readiness scoring, stop-rule execution, source validation, graph mutation, readiness locking, task routing, EHR/PM writeback, payer calls, patient messages, live RTLS, AI execution, clinical finalization, billing/coding/claim/order finalization, medical-necessity finalization, infection-control automation, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+
+Browser verification:
+- Captured `M03-S01` through `M03-S05` screenshots under `.codex-session/screenshots/m03-full-product-module/`.
+- The local dev server returned `200` for all five M03 review routes.
+- The inspected first viewport reads as the AURA Readiness Graph product surface with clinic-day context, route tabs, readiness metrics, local controls, and synthetic review-mode framing rather than a source-trace shell.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M04 Work Queues` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M03 Readiness Graph` as `Review`.
+- `M11 RevCycle` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M11 or any other module.
+
+## M11 Product UI Module Review Checkpoint
+
+Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M11-S01` `/app/m11/revenue-readiness-board`
+- `M11-S02` `/app/m11/estimate-gfe-workbench`
+- `M11-S03` `/app/m11/patient-responsibility-panel`
+- `M11-S04` `/app/m11/payment-plan-assistant`
+- `M11-S05` `/app/m11/financial-assistance-router`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- `docs/design-handoff/data-contracts.md`
+- `docs/design-handoff/component-needs.md`
+- `docs/design-handoff/figma-prompt.md`
+- `docs/design-handoff/backend-boundaries.md`
+- `apps/web/app/m11-shell-view.js`
+- `apps/web/app/m11-revcycle-product-client.js`
+- `apps/web/src/m11-synthetic-revcycle-slice.mjs`
+- `apps/web/src/state/useSyntheticRevCycleStore.js`
+- `apps/web/src/product-ui/m11-product-module-smoke.mjs`
+- `apps/web/src/index.mjs`
+- `apps/web/src/index.d.ts`
+
+Implementation evidence:
+- M11 now renders a full-module RevCycle product UI across all five source-backed routes.
+- The main M11 route experience is product UI, not a static source-trace shell.
+- The Revenue Readiness Board shows synthetic visit cards, green/yellow/red/black distribution, revenue readiness lanes, owner labels, due-window labels, eligibility/benefits labels, estimate/GFE labels, patient-responsibility labels, assistance labels, source status, selected revenue detail, and a local action log.
+- The estimate/GFE, patient-responsibility, payment-plan, and financial-assistance routes have route-specific workbench content rather than the shared next-clinic-day renderer.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, revenue item selection, evidence review, owner label assignment, revenue-lane changes, estimate notes, assistance notes, and section review labels.
+- All behavior is local synthetic UI state only.
+- No API calls, payer calls, eligibility checks, benefit verification, estimate generation, GFE generation, payment collection, payment-plan creation, financial-assistance routing, payer notice decisioning, charge finalization, code finalization, claim submission, collections pressure, care denial, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, patient messaging, AI execution, clinical finalization, billing/coding/claim/order finalization, medical-necessity finalization, infection-control automation, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Browser verification:
+- Captured `M11-S01` through `M11-S05` screenshots under `.codex-session/screenshots/m11-full-product-module/`.
+- The local dev server returned `200` for all five M11 review routes.
+- The inspected first viewport reads as the AURA RevCycle product surface with clinic-day context, route tabs, revenue readiness metrics, local controls, and synthetic review-mode framing rather than a source-trace shell.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M03 Readiness Graph` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M11 RevCycle` as `Review`.
+- `M12 Auth` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M12 or any other module.
+
+## M12 Product UI Module Review Checkpoint
+
+Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M12-S01` `/app/m12/payer-rules-library`
+- `M12-S02` `/app/m12/authorization-workbench`
+- `M12-S03` `/app/m12/referral-tracker`
+- `M12-S04` `/app/m12/medical-necessity-checker`
+- `M12-S05` `/app/m12/denial-prevention-queue`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- `docs/design-handoff/data-contracts.md`
+- `docs/design-handoff/component-needs.md`
+- `docs/design-handoff/figma-prompt.md`
+- `docs/design-handoff/backend-boundaries.md`
+- `apps/web/app/m12-shell-view.js`
+- `apps/web/app/m12-auth-product-client.js`
+- `apps/web/src/m12-synthetic-auth-slice.mjs`
+- `apps/web/src/state/useSyntheticAuthStore.js`
+- `apps/web/src/product-ui/m12-product-module-smoke.mjs`
+- `apps/web/src/index.mjs`
+- `apps/web/src/index.d.ts`
+
+Implementation evidence:
+- M12 now renders a full-module Auth product UI across all five source-backed routes.
+- The main M12 route experience is product UI, not a static source-trace shell.
+- The Payer Rules Library shows synthetic visit cards, green/yellow/red/black distribution, Auth readiness lanes, owner labels, due-window labels, payer-rule source labels, authorization readiness labels, referral labels, medical-necessity human-review labels, denial-prevention watch labels, selected Auth detail, and a local action log.
+- The authorization, referral, medical-necessity, and denial-prevention routes have route-specific workbench content rather than the shared PreVisit-support renderer.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, Auth item selection, evidence review, owner label assignment, Auth-lane changes, authorization notes, referral notes, medical-necessity boundary notes, denial-prevention watch notes, and section review labels.
+- All behavior is local synthetic UI state only.
+- No API calls, payer calls, payer-rule evaluation, authorization submission, payer decision ingestion, referral routing, medical-necessity checking, medical-necessity determination, denial rule update, denial decisioning, claim submission, care denial, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, patient messaging, AI execution, clinical finalization, billing/coding/claim/order finalization, infection-control automation, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Browser verification:
+- Captured `M12-S01` through `M12-S05` screenshots under `.codex-session/screenshots/m12-full-product-module/`.
+- The local dev server returned `200` for all five M12 review routes.
+- The inspected first viewport reads as the AURA Auth product surface with clinic-day context, route tabs, Auth readiness metrics, local controls, and synthetic review-mode framing rather than a source-trace shell.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M11 RevCycle` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M12 Auth` as `Review`.
+- `M13 QualityGuard` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M13 or any other module.
+
+## M13 Product UI Module Review Checkpoint
+
+Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M13-S01` `/app/m13/qualityguard-registry`
+- `M13-S02` `/app/m13/care-gap-workbench`
+- `M13-S03` `/app/m13/measure-definition-studio`
+- `M13-S04` `/app/m13/structured-exclusion-panel`
+- `M13-S05` `/app/m13/outcome-trend-explorer`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- `docs/design-handoff/data-contracts.md`
+- `docs/design-handoff/component-needs.md`
+- `docs/design-handoff/figma-prompt.md`
+- `docs/design-handoff/backend-boundaries.md`
+- `apps/web/app/m13-shell-view.js`
+- `apps/web/app/m13-qualityguard-product-client.js`
+- `apps/web/src/m13-synthetic-qualityguard-slice.mjs`
+- `apps/web/src/state/useSyntheticQualityGuardStore.js`
+- `apps/web/src/product-ui/m13-product-module-smoke.mjs`
+- `apps/web/src/index.mjs`
+- `apps/web/src/index.d.ts`
+
+Implementation evidence:
+- M13 now renders a full-module QualityGuard product UI across all five source-backed routes.
+- The main M13 route experience is product UI, not a static source-trace shell.
+- The QualityGuard Registry shows synthetic visit cards, green/yellow/red/black distribution, quality readiness lanes, owner labels, due-window labels, measure context labels, care-gap review labels, exclusion placeholders, outcome trend source labels, selected quality detail, and a local action log.
+- The care-gap, measure definition, structured exclusion, and outcome trend routes have route-specific workbench content rather than the shared clinic-day renderer.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, QualityGuard item selection, evidence review, owner label assignment, quality-lane changes, care-gap notes, measure-boundary notes, exclusion notes, outcome trend notes, and section review labels.
+- All behavior is local synthetic UI state only.
+- No API calls, measure evaluation, care-gap classification, care-gap closure, quality task creation, exclusion recording, declination recording, measure publishing, quality score calculation, registry export, quality report submission, quality outreach, standing-order detection, clinical appropriateness determination, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, patient messaging, AI execution, clinical finalization, billing/coding/claim/order finalization, infection-control automation, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Browser verification:
+- Captured `M13-S01` through `M13-S05` screenshots under `.codex-session/screenshots/m13-full-product-module/`.
+- The local dev server returned `200` for all five M13 review routes.
+- The inspected first viewport reads as the AURA QualityGuard product surface with clinic-day context, route tabs, quality readiness metrics, local controls, and synthetic review-mode framing rather than a source-trace shell.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M12 Auth` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M13 QualityGuard` as `Review`.
+- `M15 CareOps` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M15 or any other module.
+
+## M15 Product UI Module Review Checkpoint
+
+Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M15-S01` `/app/m15/careops-eligibility-registry`
+- `M15-S02` `/app/m15/tcm-command-flow`
+- `M15-S03` `/app/m15/ccm-apcm-enrollment-panel`
+- `M15-S04` `/app/m15/rpm-device-board`
+- `M15-S05` `/app/m15/care-plan-builder`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- `docs/design-handoff/data-contracts.md`
+- `docs/design-handoff/component-needs.md`
+- `docs/design-handoff/figma-prompt.md`
+- `docs/design-handoff/backend-boundaries.md`
+- `apps/web/app/m15-shell-view.js`
+- `apps/web/app/m15-careops-product-client.js`
+- `apps/web/src/m15-synthetic-careops-slice.mjs`
+- `apps/web/src/state/useSyntheticCareOpsStore.js`
+- `apps/web/src/product-ui/m15-product-module-smoke.mjs`
+
+Implementation evidence:
+- M15 now renders a full-module CareOps product UI across all five source-backed routes.
+- The main M15 route experience is product UI, not a static source-trace shell.
+- The CareOps Eligibility Registry shows synthetic patient cards, green/yellow/red/black distribution, CareOps lanes, owner labels, due-window labels, program opportunity labels, consent readiness labels, draft care-plan labels, monthly activity boundaries, duplicate billing review labels, selected CareOps detail, and a local action log.
+- The TCM command flow, CCM/APCM enrollment panel, RPM device board, and care-plan builder routes have route-specific workbench content rather than the lighter continuity renderer.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, CareOps item selection, evidence review, owner label assignment, CareOps-lane changes, opportunity notes, TCM continuity notes, enrollment-boundary notes, RPM device-readiness notes, care-plan draft notes, and section review labels.
+- All behavior is local synthetic UI state only.
+- No API calls, eligibility detection, clinical appropriateness determination, payer coverage determination, care-program activation, care-management enrollment, consent capture, care-plan creation, care-plan approval, monthly service-period opening, monthly activity tracking, time threshold tracking, billing readiness calculation, duplicate billing clearance, TCM workflow start, RPM device assignment, care-management task routing, patient outreach, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, patient messaging, AI execution, clinical finalization, billing/coding/claim/order finalization, infection-control automation, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Browser verification:
+- Captured `M15-S01` through `M15-S05` screenshots under `.codex-session/screenshots/m15-full-product-module/`.
+- The local dev server returned `200` for all five M15 review routes.
+- The inspected first viewport reads as the AURA CareOps product surface with clinic-day context, route tabs, CareOps readiness metrics, local controls, and synthetic review-mode framing rather than a source-trace shell.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M13 QualityGuard` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M15 CareOps` as `Review`.
+- `M21 Charge Integrity` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M21 or any other module.
+
+## M21 Product UI Module Review Checkpoint
+
+Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M21-S01` `/app/m21/claimguard-prebill-board`
+- `M21-S02` `/app/m21/charge-candidate-queue`
+- `M21-S03` `/app/m21/documentation-gap-panel`
+- `M21-S04` `/app/m21/risk-adjustment-evidence-viewer`
+- `M21-S05` `/app/m21/denial-learning-console`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- `docs/design-handoff/data-contracts.md`
+- `docs/design-handoff/component-needs.md`
+- `docs/design-handoff/figma-prompt.md`
+- `docs/design-handoff/backend-boundaries.md`
+- `apps/web/app/m21-shell-view.js`
+- `apps/web/app/m21-charge-integrity-product-client.js`
+- `apps/web/src/state/useSyntheticChargeIntegrityStore.js`
+- `apps/web/src/product-ui/m21-product-module-smoke.mjs`
+
+Implementation evidence:
+- M21 now renders a full-module Charge Integrity product UI across all five source-backed routes.
+- The main M21 route experience is product UI, not a static source-trace shell.
+- The ClaimGuard Prebill Board shows synthetic patient cards, green/yellow/red/black distribution, Charge Integrity lanes, owner labels, due-window labels, charge candidate source labels, documentation support labels, coding review boundary labels, medical-necessity boundary labels, risk-evidence source labels, payer submission boundary labels, and a local action log.
+- The charge candidate queue, documentation gap panel, risk-adjustment evidence viewer, and denial learning console routes have route-specific workbench content rather than the lighter review renderer.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, Charge Integrity item selection, evidence review, owner label assignment, Charge Integrity lane changes, prebill notes, charge candidate notes, documentation notes, risk evidence notes, denial learning notes, and section review labels.
+- All behavior is local synthetic UI state only.
+- No API calls, claim-readiness scoring, charge candidate creation, charge creation, documentation hold creation, coding review completion, medical-necessity finalization, risk-adjustment finalization, denial root-cause logging, claim submission, payer submission, collections pressure, care denial, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, patient messaging, payer calls, AI execution, clinical finalization, billing/coding/claim/order finalization, infection-control automation, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Browser verification:
+- Captured `M21-S01` through `M21-S05` screenshots under `.codex-session/screenshots/m21-full-product-module/`.
+- The local dev server returned `200` for all five M21 review routes.
+- The inspected first viewport reads as the AURA Charge Integrity product surface with clinic-day context, route tabs, Charge Integrity metrics, local controls, and synthetic review-mode framing rather than a source-trace shell.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M15 CareOps` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M21 Charge Integrity` as `Review`.
+- `M33 Value Studio` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M33 or any other module.
+
+## M19 Product UI Module Review Checkpoint
+
+Status: Done.
+
+Routes implemented as product-first synthetic UI:
+- `M19-S01` `/app/m19/flow-command-center`
+- `M19-S02` `/app/m19/dynamic-sequence-optimizer`
+- `M19-S03` `/app/m19/staff-load-map`
+- `M19-S04` `/app/m19/bottleneck-root-cause-card`
+- `M19-S05` `/app/m19/autopilot-recommendation-queue`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- `docs/design-handoff/data-contracts.md`
+- `docs/design-handoff/component-needs.md`
+- `docs/design-handoff/figma-prompt.md`
+- `docs/design-handoff/backend-boundaries.md`
+- `apps/web/app/m19-shell-view.js`
+- `apps/web/app/m19-command-center-product-client.js`
+- `apps/web/src/m19-synthetic-command-center-slice.mjs`
+- `apps/web/src/state/useSyntheticCommandCenterStore.js`
+- `apps/web/src/product-ui/m19-product-module-smoke.mjs`
+- `apps/web/src/index.mjs`
+- `apps/web/src/index.d.ts`
+
+Implementation evidence:
+- M19 now renders a full-module Command Center product UI across all five source-backed routes.
+- The main M19 route experience is product UI, not a static source-trace shell or shared next-clinic-day renderer.
+- The Flow Command Center shows synthetic clinic-day flow cards, green/yellow/red/black distribution, flow lanes, owner labels, due-window labels, NP pod labels, MA pod labels, schedule pressure labels, room-state labels, staff-load labels, bottleneck labels, intervention boundary labels, autopilot governance labels, selected flow detail, and a local action log.
+- The Dynamic Sequence Optimizer, Staff Load Map, Bottleneck Root-Cause Card, and Autopilot Recommendation Queue routes have route-specific workbench content rather than the shared next-clinic-day renderer.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, generated source-detail controls, event labels, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, Command Center item selection, evidence review, owner label assignment, flow lane changes, recovery review notes, staff-load notes, bottleneck notes, autopilot governance notes, and section review labels.
+- All behavior is local synthetic UI state only.
+- No API calls, live RTLS ingestion, delay prediction, wait-time calculation, optimization recommendation, intervention approval, sequence changes, staff load updates, room assignment, staff rebalance, telehealth conversion, wait-time messaging, autopilot execution, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, patient messaging, payer calls, AI execution, clinical finalization, billing/coding/claim/order finalization, infection-control room release, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/m19-product-module-smoke.mjs`
+- `node apps/web/src/command-center-runtime-smoke.mjs`
+- `node apps/web/src/command-center-shells-smoke.mjs`
+- `node apps/web/src/next-clinic-day-vertical-slices-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Browser verification:
+- Captured `M19-S01` through `M19-S05` screenshots under `.codex-session/screenshots/m19-full-product-module/`.
+- The local dev server returned `200` for all five M19 review routes.
+- Browser HTML checks confirmed `data-m19-product-ui-finalized="true"`, `data-static-shell-primary="false"`, synthetic patient labels, and secondary source traceability.
+- Browser HTML checks confirmed the old `Controlled Runtime Shell Routes` and `Static source-trace route shell` primary markers are absent.
+- The inspected first viewport reads as the AURA Command Center product surface with clinic-day flow cards, readiness distribution, route tabs, local controls, and synthetic review-mode framing rather than a source-trace shell.
+
+Security note:
+- M19 remains synthetic review-only. Delay prediction, optimizer recommendations, intervention approval, staff rebalance, live RTLS, wait-time messaging, workflow routing, audit persistence, and autopilot execution remain disabled.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M33 Value Studio` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M19 Command Center` as `Review`.
+- `M14 InfectionShield` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M14 or any other module.
+
+## M33 Product UI Module Review Checkpoint
+
+Status: Done.
+
+Routes implemented as product-first synthetic UI:
+- `M33-S01` `/app/m33/value-based-contract-cockpit`
+- `M33-S02` `/app/m33/stars-and-hedis-performance-studio`
+- `M33-S03` `/app/m33/risk-adjustment-review-board`
+- `M33-S04` `/app/m33/payer-attribution-explorer`
+- `M33-S05` `/app/m33/incentive-opportunity-modeler`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- `docs/design-handoff/data-contracts.md`
+- `docs/design-handoff/component-needs.md`
+- `docs/design-handoff/figma-prompt.md`
+- `docs/design-handoff/backend-boundaries.md`
+- `apps/web/app/m33-shell-view.js`
+- `apps/web/app/m33-value-studio-product-client.js`
+- `apps/web/src/m33-synthetic-value-studio-slice.mjs`
+- `apps/web/src/state/useSyntheticValueStudioStore.js`
+- `apps/web/src/product-ui/m33-product-module-smoke.mjs`
+- `apps/web/src/index.mjs`
+- `apps/web/src/index.d.ts`
+
+Implementation evidence:
+- M33 now renders a full-module Value Studio product UI across all five source-backed routes.
+- The main M33 route experience is product UI, not a static source-trace shell or shared remaining-module renderer.
+- The Value-Based Contract Cockpit shows synthetic patient cards, green/yellow/red/black distribution, Value Studio lanes, owner labels, due-window labels, contract performance labels, Stars/HEDIS labels, quality gap boundary labels, risk-evidence boundary labels, attribution labels, incentive opportunity labels, payer reporting boundary labels, selected Value Studio detail, and a local action log.
+- The Stars/HEDIS performance studio, risk adjustment review board, payer attribution explorer, and incentive opportunity modeler routes have route-specific workbench content rather than the shared remaining-module depth renderer.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, Value Studio item selection, evidence review, owner label assignment, Value Studio lane changes, contract review notes, Stars/HEDIS notes, risk review notes, attribution review notes, incentive review notes, and section review labels.
+- All behavior is local synthetic UI state only.
+- No API calls, contract import, contract performance calculation, Stars/HEDIS publication, quality gap closure, risk adjustment actions, risk adjustment finalization, attribution updates, incentive modeling, incentive determination, payer export, payer submission, analytics computation, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, patient messaging, payer calls, AI execution, clinical finalization, billing/coding/claim/order finalization, infection-control automation, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Browser verification:
+- Captured `M33-S01` through `M33-S05` screenshots under `.codex-session/screenshots/m33-full-product-module/`.
+- The local dev server returned `200` for all five M33 review routes.
+- The inspected first viewport reads as the AURA Value Studio product surface with clinic-day context, route tabs, value-based review metrics, local controls, and synthetic review-mode framing rather than a source-trace shell.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M21 Charge Integrity` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M33 Value Studio` as `Review`.
+- `M19 Command Center` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M19 or any other module.
+
 ## Current Build Phase
 
-Foundation build: source-of-truth traceability, monorepo checks, shared contracts, synthetic fixture metadata, deterministic shell-harness coverage reconciled across all first-build static-shell modules, resolved API response-envelope contract, source-derived API operation-stub registry metadata, resolved disabled API runtime-shell boundary metadata, type-only generated OpenAPI declarations for `@aura/api-client`, static event payload-schema readiness metadata, side-effect-free validation contracts, metadata-only runtime-planning contracts for `@aura/events`, metadata/test-first runtime-governance readiness contracts, metadata-only denied-action audit policy for future RBAC/ABAC enforcement, metadata-only audit storage/envelope policy for future audit persistence, metadata-only audit retention/redaction policy, metadata-only audit tenant-isolation/idempotency policy, metadata-only audit replay/dead-letter policy, metadata-only break-glass audit policy, metadata-only consent decision policy, metadata-only RBAC/audit healthcare-safety test policy, side-effect-free RBAC/ABAC evaluation preview contract, side-effect-free audit-envelope preview contract, metadata-only audit-persistence activation plan, metadata-only API runtime dependency/request boundary policy, controlled runtime-foundation tranches `SPEC_GAP-0055` through `SPEC_GAP-0074`, resolved canonical event vocabularies for M02, M14, M15, and M23, M07 API/event/RBAC/audit scaffold contracts, first static Next.js staff-web runtime shells, resolved M07 build-order route alignment, source-specified static detail blueprints for `M07-S01` through `M07-S05`, first M00 Admin Studio static runtime shell boundary, first M01 Trust static runtime shell boundary, first M03 Readiness Graph static runtime shell boundary, first M04 Work static runtime shell boundary, first M02 Flow RTLS static runtime shell and disabled mock-adapter boundary, first M08 FrontDesk static runtime shell boundary, first M11 RevCycle static runtime shell boundary, first M13 QualityGuard static runtime shell boundary, first M14 InfectionShield static runtime shell boundary, first M15 CareOps static runtime shell boundary, first M16 Rooming static runtime shell boundary, first M23 Copilot draft-only static runtime shell boundary, first M34 Developer Platform static runtime shell boundary, and static source-detail runtime shell boundaries for M17 NP Cockpit, M18 Patient Concierge, M19 Command Center, M20 AssetOps, and M21 Charge Integrity.
+Foundation build: source-of-truth traceability, monorepo checks, shared contracts, synthetic fixture metadata, deterministic shell-harness coverage reconciled across all first-build static-shell modules, resolved API response-envelope contract, source-derived API operation-stub registry metadata, resolved disabled API runtime-shell boundary metadata, type-only generated OpenAPI declarations for `@aura/api-client`, static event payload-schema readiness metadata, side-effect-free validation contracts, metadata-only runtime-planning contracts for `@aura/events`, metadata/test-first runtime-governance readiness contracts, metadata-only denied-action audit policy for future RBAC/ABAC enforcement, metadata-only audit storage/envelope policy for future audit persistence, metadata-only audit retention/redaction policy, metadata-only audit tenant-isolation/idempotency policy, metadata-only audit replay/dead-letter policy, metadata-only break-glass audit policy, metadata-only consent decision policy, metadata-only RBAC/audit healthcare-safety test policy, side-effect-free RBAC/ABAC evaluation preview contract, side-effect-free audit-envelope preview contract, side-effect-free denied-action trace consistency contract, metadata-only audit-persistence activation plan, metadata-only API runtime dependency/request boundary policy, controlled runtime-foundation tranches `SPEC_GAP-0055` through `SPEC_GAP-0074`, resolved canonical event vocabularies for M02, M14, M15, and M23, M07 API/event/RBAC/audit scaffold contracts, first static Next.js staff-web runtime shells, resolved M07 build-order route alignment, source-specified static detail blueprints for `M07-S01` through `M07-S05`, first M00 Admin Studio static runtime shell boundary, first M01 Trust static runtime shell boundary, first M03 Readiness Graph static runtime shell boundary, first M04 Work static runtime shell boundary, first M02 Flow RTLS static runtime shell and disabled mock-adapter boundary, first M08 FrontDesk static runtime shell boundary, first M11 RevCycle static runtime shell boundary, first M13 QualityGuard static runtime shell boundary, first M14 InfectionShield static runtime shell boundary, first M15 CareOps static runtime shell boundary, first M16 Rooming static runtime shell boundary, first M23 Copilot draft-only static runtime shell boundary, first M34 Developer Platform static runtime shell boundary, and static source-detail runtime shell boundaries for M17 NP Cockpit, M18 Patient Concierge, M19 Command Center, M20 AssetOps, and M21 Charge Integrity.
 
 ## Current Branch / Worktree
 
@@ -15,7 +1292,7 @@ Foundation build: source-of-truth traceability, monorepo checks, shared contract
 
 ## Current Sprint / Spree
 
-Spree 106: static source-detail shell expansion for M17, M18, M19, M20, and M21 through release-readiness checkpoint.
+Spree 107: side-effect-free denied-action trace consistency contract for RBAC/audit/static-shell metadata.
 
 ## Completed Build-Order Items
 
@@ -130,15 +1407,16 @@ Spree 106: static source-detail shell expansion for M17, M18, M19, M20, and M21 
 109. `SPEC_GAP-0112` resolved with option 1 by surfacing RBAC rows and test references as static cross-link metadata in the new shells and harness. RBAC enforcement, ABAC evaluation, denied-action creation, break-glass execution, consent evaluation, audit persistence, and product behavior remain disabled.
 110. `SPEC_GAP-0113` resolved with option 1 by adding QA and healthcare-safety evidence for the M17-M21 static-shell tranche through smoke tests, disabled-boundary assertions, and ledger notes.
 111. `SPEC_GAP-0114` resolved with option 1 by marking Spree 106 as a release-readiness checkpoint after the M17-M21 static-shell tranche. The next executable or broader static tranche requires human review and future selection.
+112. `SPEC_GAP-0115` resolved with option 1 by adding `deniedActionTraceConsistencyContract` and `previewDeniedActionTraceConsistency` to `@aura/runtime-governance`. The helper composes static RBAC preview, audit-envelope preview, and generated module/screen/route metadata to return PHI-safe trace consistency labels only. It does not enforce RBAC/ABAC, authorize actions, deny real actions, create denied-action audit records, create audit records, persist audit records, access databases, call identity systems, call APIs, emit events, route workflows, write back, send patient communications, perform clinical/billing/infection-control/AI behavior, or implement product behavior.
 
 ## Current In-Progress Item
 
-Human review of the Spree 106 static-shell expansion checkpoint before the orchestrator selects another static-shell tranche or any executable API runtime behavior, executable API client transport, executable event runtime, audit persistence implementation, generated synthetic fixture records, Azure provisioning, RBAC/ABAC enforcement, workflow routing, writeback, or product behavior. M17, M18, M19, M20, and M21 now have static source-detail shells only; NP decision support, patient communication, command-center optimization, asset/supply mutation, charge integrity scoring, billing/coding behavior, claim submission, clinical behavior, API calls, event emission, audit persistence, database access, workflow routing, external integrations, writeback, AI behavior, and product behavior remain disabled.
+Human review of the Spree 107 runtime-governance checkpoint before the orchestrator selects another static-shell tranche or any executable RBAC/ABAC enforcement, denied-action audit runtime, audit persistence implementation, executable API runtime behavior, executable API client transport, executable event runtime, generated synthetic fixture records, Azure provisioning, workflow routing, writeback, or product behavior. The new denied-action trace consistency helper is side-effect-free and metadata-only; real denial, authorization, audit persistence, patient communication, clinical behavior, billing behavior, API calls, event emission, database access, workflow routing, external integrations, writeback, AI behavior, and product behavior remain disabled.
 
 ## Next 20 Queued Items
 
-1. Human review the completed M17/M18/M19/M20/M21 static-shell tranche `SPEC_GAP-0095` through `SPEC_GAP-0114`.
-2. Choose the next controlled tranche explicitly: implement another selected static route/screen shell batch, deepen disabled API runtime scaffolding, deepen API-client policy, deepen event runtime policy, plan audit persistence implementation, expand fixture metadata, or prepare PR packaging.
+1. Human review the completed denied-action trace consistency tranche `SPEC_GAP-0115`.
+2. Choose the next controlled tranche explicitly: add another RBAC/audit/denial metadata consistency contract, implement another selected static route/screen shell batch, deepen disabled API runtime scaffolding, deepen API-client policy, plan audit persistence implementation, expand fixture metadata, or prepare PR packaging.
 3. RBAC enforcement remains disabled until a dedicated future SPEC_GAP decision selects and scopes executable RBAC/ABAC behavior; `previewRbacAbacEvaluation` is a non-authoritative preview only.
 4. Audit persistence remains disabled until a dedicated future SPEC_GAP decision selects storage technology, envelope implementation, retention/redaction execution, tenant isolation, idempotency, replay/dead-letter handling, and executable healthcare safety tests.
 5. Executable event runtime requires a future SPEC_GAP decision after storage, audit, dead-letter, replay, idempotency, and safety rules are written and approved.
@@ -194,12 +1472,15 @@ Human review of the Spree 106 static-shell expansion checkpoint before the orche
 - Manual gap resolved: `docs/spec-gaps/SPEC_GAP-0074-next-static-shell-expansion-readiness.md` was closed with option 1, selecting M05, M06, M09, M10, and M12 as a future static-shell tranche only. Route implementation, screen implementation, endpoint behavior, RBAC enforcement, audit persistence, workflow routing, writeback, and product behavior remain disabled.
 - Manual gaps resolved: `docs/spec-gaps/SPEC_GAP-0075-m05-panel-static-shell-readiness.md` through `docs/spec-gaps/SPEC_GAP-0094-static-shell-release-readiness-checkpoint.md` were closed with option 1, selecting and implementing static source-detail shells for M05, M06, M09, M10, and M12, deterministic harness reconciliation, static navigation expansion, healthcare-safety boundary metadata, accessibility smoke policy, route idempotence checks, OpenAPI/event/RBAC/test cross-links, QA/healthcare-safety review evidence, and a Spree 86 release-readiness checkpoint. Outreach, scheduling, records retrieval, medication/pharmacy action, payer/auth action, patient communication, clinical behavior, billing behavior, endpoint behavior, event runtime, RBAC enforcement, audit persistence, database access, workflow routing, external integrations, writeback, AI behavior, and product behavior remain disabled.
 - Manual gaps resolved: `docs/spec-gaps/SPEC_GAP-0095-m17-np-cockpit-static-shell-readiness.md` through `docs/spec-gaps/SPEC_GAP-0114-static-shell-release-readiness-checkpoint-m17-m21.md` were closed with option 1, selecting and implementing static source-detail shells for M17, M18, M19, M20, and M21, deterministic harness reconciliation, static navigation expansion, healthcare-safety boundary metadata, accessibility smoke policy, route idempotence checks, OpenAPI/event/RBAC/test cross-links, QA/healthcare-safety review evidence, and a Spree 106 release-readiness checkpoint. NP decision support, patient communication, command-center optimization, asset/supply mutation, charge integrity scoring, billing/coding behavior, endpoint behavior, event runtime, RBAC enforcement, audit persistence, database access, workflow routing, external integrations, writeback, AI behavior, and product behavior remain disabled.
+- Manual gap resolved: `docs/spec-gaps/SPEC_GAP-0115-denied-action-trace-consistency-contract.md` was closed with option 1, selecting a side-effect-free denied-action trace consistency helper for static RBAC, audit-envelope, module, screen, and route metadata. Real authorization, real denial, denied-action audit record creation, audit persistence, database access, API calls, identity calls, event emission, workflow routing, writeback, patient communication, clinical behavior, billing behavior, infection-control behavior, AI behavior, and product behavior remain disabled.
 - Manual gap resolved: `docs/spec-gaps/SPEC_GAP-0038-api-response-envelope-divergence.md` was closed with option 1, aligning OpenAPI `SuccessEnvelope` and `ErrorEnvelope` fields to the higher-priority QA-controlled technical specification response envelope.
 - Manual gap resolved: `docs/spec-gaps/SPEC_GAP-0039-api-runtime-behavior-boundary.md` was closed with option 1, selecting a disabled TypeScript/NestJS-style API runtime-shell boundary, future validation/envelope/authorization/audit/idempotency decisions, and explicit non-executable safety flags. Runtime API behavior remains disabled.
 
 ## Last Passing Test Command
 
 `pnpm spec:index && pnpm contracts:generate && pnpm contracts:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build && git diff --check`
+
+Result: passed for the Spree 107 denied-action trace consistency checkpoint. `SPEC_GAP-0115` is resolved with option 1. Focused `@aura/runtime-governance` lint, typecheck, test, and build passed after adding `deniedActionTraceConsistencyContract` and `previewDeniedActionTraceConsistency`. The helper composes static RBAC decision preview metadata, audit-envelope preview metadata, and generated module/screen/route metadata; it returns PHI-safe trace labels only and never echoes unknown raw input values. Full workspace `pnpm spec:index --check`, `pnpm contracts:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `NEXT_TELEMETRY_DISABLED=1 pnpm build`, and `git diff --check` passed; `generatedSpecGaps` remained `0`; `next build` statically generated 123 pages. RBAC/ABAC enforcement, real authorization, real denial, denied-action audit record creation, audit persistence, audit storage writes, database access, identity calls, API calls, endpoint handlers, event emission, event runtime, workflow routing, external integrations, writeback, patient communication, clinical behavior, billing behavior, infection-control behavior, AI behavior, and product behavior remain disabled.
 
 Result: passed for the Spree 106 static-shell expansion checkpoint. `SPEC_GAP-0095` through `SPEC_GAP-0114` are resolved with option 1. Focused `@aura/web` lint, typecheck, test, and build passed after adding static source-detail route shells for M17, M18, M19, M20, and M21; `next build` statically generated 123 pages. Focused `@aura/test-harness` lint, typecheck, test, and build passed after registering the five new module catalogs and asserting 24 harnessed static-shell modules, 120 shell routes/screens, generated-contract route/screen alignment, RBAC/test counts, disabled action surfaces, disabled runtime routes, disabled boundary flags, and PHI-like key hygiene. Full workspace `pnpm spec:index --check`, `pnpm contracts:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `NEXT_TELEMETRY_DISABLED=1 pnpm build`, and `git diff --check` passed; `generatedSpecGaps` remained `0`. NP decision support, patient communication, command-center optimization, asset/supply mutation, charge integrity scoring, billing/coding behavior, claim submission, clinical behavior, API calls, endpoint handlers, event emission, event runtime, RBAC enforcement, audit persistence, database access, workflow routing, external integrations, writeback, AI behavior, and product behavior remain disabled.
 
@@ -569,6 +1850,8 @@ PR-ready summary prepared in the final orchestrator report. No PR was created be
 
 QA and healthcare-safety review completed for the selected tranche before the final full-gate rerun.
 
+- Spree 107 review result: `SPEC_GAP-0115` is static/runtime-governance metadata only. `previewDeniedActionTraceConsistency` verifies source-backed module, screen, route, role, permission, RBAC decision preview, policy gate, audit event type, action category, and safety-classification labels without enforcing RBAC/ABAC, authorizing actions, denying real actions, creating denied-action audit records, persisting audit records, writing audit storage, accessing databases, calling identity systems, calling APIs, emitting events, routing workflows, writing back, sending patient communications, performing clinical behavior, performing billing/coding/claim behavior, performing infection-control behavior, performing AI behavior, or implementing product behavior. Unknown raw input values are converted to `unknown_*` labels and are not echoed.
+
 - Spree 106 review result: M17 NP Cockpit, M18 Patient Concierge, M19 Command Center, M20 AssetOps, and M21 Charge Integrity shell coverage is static/source-trace metadata only. It renders twenty-five source-cataloged routes, disabled controls, safety flags, state behavior references, source-trace operation/event/database/RBAC/test/backlog metadata, and PHI/secret-hygiene assertions. It does not add NP decision execution, patient messaging, scheduling, command-center optimization, asset/supply mutation, EVS routing, infection-control release, charge candidate creation, coding review, claim-readiness scoring, claim submission, API handlers, database access, audit persistence, event emission, workflow routing, writeback, external integrations, RBAC enforcement, clinical behavior, billing behavior, AI behavior, or product behavior.
 
 - Spree 27 review result: M34 Developer Platform shell coverage is static/source-trace metadata only. It renders five source-cataloged routes, disabled controls, safety flags, state behavior references, source-trace operation/event/database/backlog metadata, and PHI/secret-hygiene assertions. It does not add API handlers, SDK generation, sandbox creation, API-key handling, secret storage/display, fixture seeding, schema mutation, contract publication, event replay, Codex task execution, audit persistence, event emission, workflow routing, writeback, integration calls, RBAC enforcement, clinical behavior, billing behavior, medical-necessity behavior, order behavior, patient communication, or denial behavior.
@@ -597,3 +1880,3593 @@ Parallel file reads and source inspection were used. Implementation was sequenti
 ## Recommended Next Action
 
 Review this checkpoint after tests and QA pass. The next safe build-order action requires a controlled decision because the generated first-build module-order list now has static shell coverage and deterministic harness coverage for all listed modules. Event producers/consumers, event-bus middleware, audit persistence, dead-letter routing, replay execution, workflow routing, Work task/queue/SLA/escalation behavior, Admin Studio mutations, Trust runtime behavior, Readiness Graph runtime behavior, readiness scoring, readiness locking, RBAC/ABAC enforcement, consent evaluation, break-glass execution, executable API clients/runtime handlers, Azure scaffold, fixture expansion, and product actions remain blocked until explicit controlled tasks define those behaviors and tests.
+
+---
+
+# Spree 108-147: Governance-First Static Coverage
+
+## Status
+
+Completed locally on 2026-05-18. Human review checkpoint required before any executable RBAC/ABAC enforcement, denied-action audit runtime, audit persistence, API runtime/client transport, event middleware, replay/dead-letter storage, patient messaging, writeback, workflow routing, generated synthetic records, Azure provisioning, or product behavior.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0116-denied-action-role-screen-coverage-matrix.md`
+- `SPEC_GAP-0117-permission-denied-shell-state-policy.md`
+- `SPEC_GAP-0118-denied-action-reason-code-catalog.md`
+- `SPEC_GAP-0119-high-risk-permission-classification-policy.md`
+- `SPEC_GAP-0120-break-glass-denied-action-review-consistency.md`
+- `SPEC_GAP-0121-consent-denied-action-trace-consistency.md`
+- `SPEC_GAP-0122-audit-evidence-label-coverage-matrix.md`
+- `SPEC_GAP-0123-rbac-test-reference-denied-action-crosslinks.md`
+- `SPEC_GAP-0124-forbidden-runtime-export-audit-hardening.md`
+- `SPEC_GAP-0125-rbac-audit-denial-governance-checkpoint.md`
+- `SPEC_GAP-0126-m22-intelligence-static-shell-readiness.md`
+- `SPEC_GAP-0127-m22-intelligence-static-shell-implementation.md`
+- `SPEC_GAP-0128-m24-govern-static-shell-readiness.md`
+- `SPEC_GAP-0129-m24-govern-static-shell-implementation.md`
+- `SPEC_GAP-0130-m25-integrate-static-shell-readiness.md`
+- `SPEC_GAP-0131-m25-integrate-static-shell-implementation.md`
+- `SPEC_GAP-0132-m26-data-static-shell-readiness.md`
+- `SPEC_GAP-0133-m26-data-static-shell-implementation.md`
+- `SPEC_GAP-0134-m27-virtualcare-static-shell-readiness.md`
+- `SPEC_GAP-0135-m27-virtualcare-static-shell-implementation.md`
+- `SPEC_GAP-0136-m28-rules-studio-static-shell-readiness.md`
+- `SPEC_GAP-0137-m28-rules-studio-static-shell-implementation.md`
+- `SPEC_GAP-0138-m29-excellence-static-shell-readiness.md`
+- `SPEC_GAP-0139-m29-excellence-static-shell-implementation.md`
+- `SPEC_GAP-0140-m30-playbook-static-shell-readiness.md`
+- `SPEC_GAP-0141-m30-playbook-static-shell-implementation.md`
+- `SPEC_GAP-0142-m31-specialty-pack-static-shell-readiness.md`
+- `SPEC_GAP-0143-m31-specialty-pack-static-shell-implementation.md`
+- `SPEC_GAP-0144-m32-supervision-static-shell-readiness.md`
+- `SPEC_GAP-0145-m32-supervision-static-shell-implementation.md`
+- `SPEC_GAP-0146-m33-value-based-static-shell-readiness.md`
+- `SPEC_GAP-0147-m33-value-based-static-shell-implementation.md`
+- `SPEC_GAP-0148-m35-security-ops-static-shell-readiness.md`
+- `SPEC_GAP-0149-m35-security-ops-static-shell-implementation.md`
+- `SPEC_GAP-0150-remaining-static-shell-harness-reconciliation.md`
+- `SPEC_GAP-0151-global-static-navigation-expansion.md`
+- `SPEC_GAP-0152-global-static-shell-safety-boundary-metadata.md`
+- `SPEC_GAP-0153-global-static-shell-crosslink-reconciliation.md`
+- `SPEC_GAP-0154-static-shell-accessibility-idempotence-artifact-consistency.md`
+- `SPEC_GAP-0155-static-coverage-release-readiness-checkpoint.md`
+
+## Implementation Summary
+
+- Added ten RBAC/audit/denial governance metadata policies to `@aura/runtime-governance` and one side-effect-free `previewRbacAuditDenialGovernanceCoverage` helper.
+- Added readiness gates for the new RBAC/audit/denial governance policies. Current runtime-governance gate count is 44: 38 passing metadata gates, 6 passing side-effect-free contract gates, and 0 future-decision gates inside the current metadata contract.
+- Added disabled static shell catalogs, runtime route wrappers, shell smokes, and runtime smokes for M22, M24, M25, M26, M27, M28, M29, M30, M31, M32, M33, and M35.
+- Registered the remaining shell catalogs in `@aura/test-harness`. Harness coverage now spans 36 modules, 180 static source-trace screens, and 180 static source-trace routes.
+- Refreshed generated source-control artifacts with `pnpm spec:index`; `generatedSpecGaps` remained `0`.
+
+## Static Route Coverage Added
+
+- M22: `/app/m22/executive-intelligence-dashboard`, `/app/m22/quality-revenue-outcomes-cockpit`, `/app/m22/equity-stratification-explorer`, `/app/m22/forecasting-studio`, `/app/m22/metric-drilldown-workbench`
+- M24: `/app/m24/ai-governance-console`, `/app/m24/model-registry`, `/app/m24/bias-drift-monitor`, `/app/m24/human-override-audit`, `/app/m24/regulatory-boundary-board`
+- M25: `/app/m25/integration-hub`, `/app/m25/fhir-mapping-viewer`, `/app/m25/hl7-v2-feed-monitor`, `/app/m25/x12-transaction-dashboard`, `/app/m25/rtls-adapter-console`
+- M26: `/app/m26/data-cloud-console`, `/app/m26/knowledge-graph-explorer`, `/app/m26/search-vector-admin`, `/app/m26/retention-policy-board`, `/app/m26/data-quality-monitor`
+- M27: `/app/m27/hybrid-care-board`, `/app/m27/telehealth-queue`, `/app/m27/rpm-rtm-signal-monitor`, `/app/m27/remote-escalation-panel`, `/app/m27/device-onboarding-workflow`
+- M28: `/app/m28/rules-studio`, `/app/m28/standing-order-builder`, `/app/m28/payer-rule-editor`, `/app/m28/stop-logic-matrix`, `/app/m28/simulation-test-harness`
+- M29: `/app/m29/excellence-loop-board`, `/app/m29/defect-log`, `/app/m29/training-assignment-tracker`, `/app/m29/root-cause-analysis-canvas`, `/app/m29/improvement-experiment-tracker`
+- M30: `/app/m30/primary-care-service-playbook-home`, `/app/m30/awv-ippe-playbook-builder`, `/app/m30/tcm-playbook-command-view`, `/app/m30/chronic-disease-follow-up-playbook`, `/app/m30/procedure-vaccine-lab-service-guardrail-board`
+- M31: `/app/m31/specialty-pack-catalog`, `/app/m31/specialty-workflow-composer`, `/app/m31/specialty-ui-pack-previewer`, `/app/m31/specialty-metric-and-rcm-mapper`, `/app/m31/specialty-deployment-simulator`
+- M32: `/app/m32/supervision-assignment-board`, `/app/m32/chart-review-queue`, `/app/m32/medical-director-oversight-console`, `/app/m32/credentialing-and-payer-enrollment-tracker`, `/app/m32/scope-policy-matrix`
+- M33: `/app/m33/value-based-contract-cockpit`, `/app/m33/stars-and-hedis-performance-studio`, `/app/m33/risk-adjustment-review-board`, `/app/m33/payer-attribution-explorer`, `/app/m33/incentive-opportunity-modeler`
+- M35: `/app/m35/security-operations-center`, `/app/m35/incident-response-console`, `/app/m35/downtime-command-board`, `/app/m35/business-continuity-runbook-viewer`, `/app/m35/recovery-drill-simulator`
+
+## Tests Run So Far
+
+- `pnpm --filter @aura/runtime-governance lint`
+- `pnpm --filter @aura/runtime-governance typecheck`
+- `pnpm --filter @aura/runtime-governance test`
+- `pnpm --filter @aura/runtime-governance build`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm --filter @aura/test-harness lint`
+- `pnpm --filter @aura/test-harness typecheck`
+- `pnpm --filter @aura/test-harness test`
+- `pnpm --filter @aura/test-harness build`
+- `pnpm spec:index`
+
+## Focused Failure And Repair
+
+- Initial `pnpm --filter @aura/web test` failed because one new runtime smoke asserted disabled-summary text that the shared React shell does not render. The test was corrected to assert rendered guardrail/data-requirement text instead, and `pnpm --filter @aura/web test` then passed.
+
+## QA / Healthcare-Safety Review
+
+- The new RBAC/audit/denial governance exports are static metadata or side-effect-free previews only. They do not enforce RBAC/ABAC, authorize actions, deny real actions, create denied-action audit records, create audit records, persist audit records, write audit storage, access databases, call identity systems, call APIs, route workflows, emit events, consume events, replay events, create dead letters, write back, send patient communications, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control decisioning, perform AI behavior, or implement product behavior.
+- The new static shells render source-trace metadata, disabled controls, state labels, source IDs, OpenAPI operation references, event references, database object references, RBAC/test references where generated, backlog IDs, and disabled-boundary guardrails only.
+- No PHI-like values, real identifiers, secrets, tokens, payload snippets, clinical free text, billing free text, AI output, coordinates, external IDs, endpoint handlers, event middleware, audit persistence, workflow routing, patient messaging, writeback, clinical behavior, billing behavior, infection-control behavior, AI behavior, or product behavior were added.
+
+## Next Stop Condition
+
+Run the remaining full public gates and stop for human review at Spree 147. After review, the next controlled tranche must still avoid executable RBAC/ABAC enforcement, audit persistence, API runtime/client transport, event runtime, replay/dead-letter storage, workflow routing, writeback, patient messaging, Azure provisioning, generated synthetic records, or product behavior unless a later SPEC_GAP explicitly authorizes that runtime behavior.
+
+---
+
+# Spree 148-197: Governance, CI, Contract Integrity, and Runtime Activation Prerequisites
+
+## Status
+
+Completed locally on 2026-05-18. Human review checkpoint required before executable RBAC/ABAC enforcement, denied-action audit runtime, audit persistence, API endpoint runtime, API client transport, event middleware, replay/dead-letter execution, workflow routing, patient messaging, writeback, Azure provisioning, generated patient-like records, clinical behavior, billing behavior, infection-control action, AI execution, or product behavior.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0156-ci-security-gate-ledger-integration.md`
+- `SPEC_GAP-0157-branch-protection-readiness-policy.md`
+- `SPEC_GAP-0158-generated-artifact-freshness-policy.md`
+- `SPEC_GAP-0159-build-cache-and-idempotence-policy.md`
+- `SPEC_GAP-0160-ci-sensitive-artifact-scan-policy.md`
+- `SPEC_GAP-0161-dependency-advisory-response-policy.md`
+- `SPEC_GAP-0162-pr-readiness-evidence-pack.md`
+- `SPEC_GAP-0163-ci-and-release-security-checkpoint.md`
+- `SPEC_GAP-0164-contract-provenance-manifest.md`
+- `SPEC_GAP-0165-contract-consumer-compatibility-policy.md`
+- `SPEC_GAP-0166-contract-schema-drift-detector.md`
+- `SPEC_GAP-0167-openapi-operation-coverage-matrix.md`
+- `SPEC_GAP-0168-database-object-coverage-matrix.md`
+- `SPEC_GAP-0169-event-contract-coverage-matrix.md`
+- `SPEC_GAP-0170-rbac-contract-coverage-matrix.md`
+- `SPEC_GAP-0171-test-reference-coverage-matrix.md`
+- `SPEC_GAP-0172-backlog-traceability-coverage-matrix.md`
+- `SPEC_GAP-0173-contract-integrity-checkpoint.md`
+- `SPEC_GAP-0174-rbac-preview-input-contract-hardening.md`
+- `SPEC_GAP-0175-rbac-preview-output-contract-hardening.md`
+- `SPEC_GAP-0176-permission-risk-tier-matrix.md`
+- `SPEC_GAP-0177-denied-action-preview-scenario-catalog.md`
+- `SPEC_GAP-0178-break-glass-preview-scenario-catalog.md`
+- `SPEC_GAP-0179-consent-preview-scenario-catalog.md`
+- `SPEC_GAP-0180-audit-evidence-preview-validator.md`
+- `SPEC_GAP-0181-denied-action-audit-preview-composition.md`
+- `SPEC_GAP-0182-governance-preview-fixture-hygiene.md`
+- `SPEC_GAP-0183-forbidden-governance-runtime-export-hardening.md`
+- `SPEC_GAP-0184-rbac-audit-preview-documentation.md`
+- `SPEC_GAP-0185-rbac-audit-governance-checkpoint.md`
+- `SPEC_GAP-0186-api-runtime-handler-activation-blocker-policy.md`
+- `SPEC_GAP-0187-api-disabled-route-registry-hardening.md`
+- `SPEC_GAP-0188-api-request-preview-error-catalog.md`
+- `SPEC_GAP-0189-api-response-envelope-conformance-matrix.md`
+- `SPEC_GAP-0190-api-idempotency-preview-policy.md`
+- `SPEC_GAP-0191-api-auth-audit-preview-crosslinks.md`
+- `SPEC_GAP-0192-api-client-transport-activation-blocker-policy.md`
+- `SPEC_GAP-0193-api-runtime-client-readiness-checkpoint.md`
+- `SPEC_GAP-0194-event-runtime-storage-activation-blocker-policy.md`
+- `SPEC_GAP-0195-event-envelope-preview-error-catalog.md`
+- `SPEC_GAP-0196-event-idempotency-preview-policy.md`
+- `SPEC_GAP-0197-event-dead-letter-review-scenario-catalog.md`
+- `SPEC_GAP-0198-event-replay-review-scenario-catalog.md`
+- `SPEC_GAP-0199-workflow-routing-activation-blocker-policy.md`
+- `SPEC_GAP-0200-cross-runtime-forbidden-export-scan.md`
+- `SPEC_GAP-0201-event-workflow-readiness-checkpoint.md`
+- `SPEC_GAP-0202-synthetic-record-generation-blocker-policy.md`
+- `SPEC_GAP-0203-azure-provisioning-activation-blocker-policy.md`
+- `SPEC_GAP-0204-commercial-release-readiness-evidence-index.md`
+- `SPEC_GAP-0205-runtime-activation-human-review-checkpoint.md`
+
+## Implementation Summary
+
+- Added `packages/runtime-governance/src/runtime-activation-prerequisites.mjs` with 50 resolved option-1 runtime activation prerequisite policies grouped as CI/security, contract integrity, RBAC/audit previews, API/client runtime blockers, event/workflow blockers, and fixture/Azure/release blockers.
+- Extended `@aura/runtime-governance` exports, declarations, readiness gates, report output, and smoke tests. Current runtime-governance gate count is 94: 56 passing metadata gates, 38 passing side-effect-free contract gates, and 0 future-decision gates inside the current metadata contract.
+- Added side-effect-free audit evidence preview validation and denied-action audit preview composition helpers. These return PHI-safe labels only and never echo raw unknown values.
+- Added static coverage matrices for generated contract provenance, OpenAPI operations, database objects, events, RBAC grants, test references, and backlog items.
+- Added static blocker policies for API endpoint/runtime activation, API client transport activation, event storage/replay/dead-letter/workflow activation, synthetic record generation, Azure provisioning, commercial release evidence, and runtime activation human review.
+- Added 50 resolved SPEC_GAP documents and refreshed generated source-control artifacts with `pnpm spec:index`; `generatedSpecGaps` remained `0`.
+
+## Tests Run
+
+- `pnpm --filter @aura/runtime-governance test`
+- `pnpm --filter @aura/runtime-governance lint`
+- `pnpm --filter @aura/runtime-governance typecheck`
+- `pnpm --filter @aura/runtime-governance build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+- `git diff --check`
+
+## Focused Failure And Repair
+
+- The first full `NEXT_TELEMETRY_DISABLED=1 pnpm build` reached the Next.js production build phase and then idled while ignored `.next` cache output contained duplicated suffixed artifacts such as `routes.d 3.ts`, `middleware-manifest 2.json`, and `turbopack 2`. This matched prior ignored Next cache instability in the ledger, not a product-code failure.
+- Stopped the hung build process, moved only ignored generated output at `apps/web/.next` under `.codex-session/next-cache-stash-spree197-*`, and reran `NEXT_TELEMETRY_DISABLED=1 pnpm build` successfully.
+
+## QA / Healthcare-Safety Review
+
+- The new policies and helpers are static metadata or side-effect-free previews only. They do not enforce RBAC/ABAC, authorize actions, deny real actions, create denied-action audit records, create audit records, persist audit records, write audit storage, access databases, call identity systems, call APIs, route workflows, emit events, consume events, replay events, create dead letters, write back, send patient communications, provision Azure resources, create synthetic patient records, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control decisioning, perform AI behavior, or implement product behavior.
+- PHI-safe output is limited to IDs, labels, counts, status values, field/evidence labels, source references, and boolean disabled-boundary flags. Unknown raw input values are converted to `unknown_*` labels and are not echoed.
+
+## Next Stop Condition
+
+Stop for human review at Spree 197. The next controlled tranche must still avoid executable runtime behavior unless a later SPEC_GAP explicitly authorizes it with implementation details and tests.
+
+---
+
+# Spree 198-227: Worktree Cleanup, Review Packaging, and Runtime-Activation Readiness
+
+## Status
+
+Completed locally on 2026-05-18. Human review checkpoint required before destructive cleanup, staging/commit/push/PR creation, executable RBAC/ABAC enforcement, denied-action audit runtime, audit persistence, API endpoint runtime, API client transport, event middleware, replay/dead-letter execution, workflow routing, patient messaging, writeback, Azure provisioning, generated patient-like records, clinical behavior, billing behavior, infection-control action, AI execution, or product behavior.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0206-worktree-inventory-and-cleanup-policy.md`
+- `SPEC_GAP-0207-accepted-artifact-preservation-policy.md`
+- `SPEC_GAP-0208-ignored-build-output-cleanup-policy.md`
+- `SPEC_GAP-0209-generated-control-idempotence-after-cleanup.md`
+- `SPEC_GAP-0210-pr-batch-boundary-policy.md`
+- `SPEC_GAP-0211-worktree-cleanup-review-checkpoint.md`
+- `SPEC_GAP-0212-ci-required-checks-readiness-matrix.md`
+- `SPEC_GAP-0213-dependabot-advisory-triage-runbook.md`
+- `SPEC_GAP-0214-github-actions-permission-hardening-review.md`
+- `SPEC_GAP-0215-security-scan-false-positive-policy.md`
+- `SPEC_GAP-0216-release-evidence-automation-preview.md`
+- `SPEC_GAP-0217-runtime-activation-decision-packet-index.md`
+- `SPEC_GAP-0218-rbac-enforcement-activation-decision-packet.md`
+- `SPEC_GAP-0219-audit-persistence-activation-decision-packet.md`
+- `SPEC_GAP-0220-api-runtime-activation-decision-packet.md`
+- `SPEC_GAP-0221-api-client-transport-activation-decision-packet.md`
+- `SPEC_GAP-0222-event-runtime-activation-decision-packet.md`
+- `SPEC_GAP-0223-workflow-routing-activation-decision-packet.md`
+- `SPEC_GAP-0224-synthetic-record-generation-decision-packet.md`
+- `SPEC_GAP-0225-azure-provisioning-decision-packet.md`
+- `SPEC_GAP-0226-static-shell-accessibility-evidence-index.md`
+- `SPEC_GAP-0227-static-shell-performance-budget-policy.md`
+- `SPEC_GAP-0228-static-shell-observability-placeholder-policy.md`
+- `SPEC_GAP-0229-static-shell-error-boundary-review.md`
+- `SPEC_GAP-0230-static-shell-navigation-review-evidence.md`
+- `SPEC_GAP-0231-static-shell-security-privacy-content-review.md`
+- `SPEC_GAP-0232-commercial-demo-boundary-pack.md`
+- `SPEC_GAP-0233-architecture-decision-record-index.md`
+- `SPEC_GAP-0234-human-review-package-checkpoint.md`
+- `SPEC_GAP-0235-next-runtime-or-static-tranche-selection-checkpoint.md`
+
+## Implementation Summary
+
+- Added `packages/runtime-governance/src/review-readiness.mjs` with 30 resolved option-1 policies for worktree cleanup, accepted artifact preservation, ignored build-output cleanup policy, generated-control idempotence, review batch boundaries, CI/security release evidence, runtime activation decision packets, static shell review evidence, commercial demo boundaries, ADR indexing, and next-tranche selection.
+- Extended `@aura/runtime-governance` exports, declarations, report output, readiness gates, and smoke tests. Current runtime-governance gate count is 124: 86 passing metadata gates, 38 passing side-effect-free contract gates, and 0 future-decision gates inside the current metadata contract.
+- Worktree cleanup was intentionally non-destructive. Accepted source, spec, CI, generated, static-shell, runtime-governance, and SPEC_GAP artifacts were preserved. Ignored build/cache output remains governed by cleanup/quarantine policy only.
+- Added 30 resolved SPEC_GAP documents and refreshed generated source-control artifacts with `pnpm spec:index`; `generatedSpecGaps` remained `0`.
+
+## Worktree Review Groups
+
+- CI/security scaffolding: `.github/`, `tools/ci/`, and `package.json` security scripts.
+- Static shell coverage: M22, M24, M25, M26, M27, M28, M29, M30, M31, M32, M33, and M35 disabled static shell files.
+- Runtime-governance metadata: runtime activation prerequisites and review-readiness metadata.
+- Test harness updates: static shell reconciliation and smoke coverage.
+- Generated control artifacts: `docs/generated/spec-index.md`, `docs/generated/SPEC_GAPS.md`, `docs/generated/build-order.md`, and this ledger.
+- SPEC_GAP documents: accepted resolved gaps through `SPEC_GAP-0235`.
+- Ignored build/cache output: `.next` and `.codex-session` remain ignored-output only; cleanup must not touch tracked or accepted untracked source artifacts.
+
+## Tests Run
+
+- `pnpm --filter @aura/runtime-governance test`
+- `pnpm spec:index`
+- `pnpm --filter @aura/runtime-governance lint`
+- `pnpm --filter @aura/runtime-governance typecheck`
+- `pnpm --filter @aura/runtime-governance build`
+- `pnpm --filter @aura/test-harness lint`
+- `pnpm --filter @aura/test-harness typecheck`
+- `pnpm --filter @aura/test-harness test`
+- `pnpm --filter @aura/test-harness build`
+- `git diff --check`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- final `pnpm spec:index --check`
+- final `pnpm contracts:check`
+- final `git diff --check`
+
+## Focused Cleanup Note
+
+- Verified `.codex-session` and `apps/web/.next` are ignored build/cache paths. Cleanup remains governed as ignored-output-only hygiene.
+- A large ignored `.codex-session` Next cache stash was partially emptied during cleanup, but the path remains ignored and does not appear in `git status`. No tracked or accepted untracked source/spec artifact was deleted or reverted.
+- `pnpm ci:security` passed with one moderate advisory reported by `pnpm audit --audit-level high --prod`; no high or critical advisory blocked the gate.
+
+## QA / Healthcare-Safety Review
+
+- The new review-readiness exports are static metadata only. They do not enforce RBAC/ABAC, authorize actions, deny real actions, create denied-action audit records, create audit records, persist audit records, write audit storage, access databases, call identity systems, call APIs, route workflows, emit events, consume events, replay events, create dead letters, write back, send patient communications, provision Azure resources, create synthetic patient records, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control decisioning, perform AI behavior, or implement product behavior.
+- Worktree cleanup policy explicitly blocks destructive reset/checkout cleanup, accepted artifact deletion, staging, commit, push, PR creation, and GitHub settings mutation without a separate explicit request.
+- PHI-safe output is limited to file category labels, source references, SPEC_GAP IDs, package/script/workflow names, counts, readiness gate IDs, review labels, and disabled behavior flags.
+
+## Next Stop Condition
+
+Stop for human review at Spree 227. The next controlled tranche must choose either more static QA/evidence work or a new explicit SPEC_GAP decision before any runtime activation, destructive cleanup, staging/commit/push/PR creation, or product behavior.
+
+---
+
+# Spree 228-277: Static QA Evidence, Review Packaging, and Runtime Decision Hardening
+
+## Status
+
+Completed locally on 2026-05-18. Human review checkpoint required before executable RBAC/ABAC enforcement, denied-action audit persistence, audit storage, API endpoint runtime, API client transport, event middleware, replay/dead-letter execution, workflow routing, patient messaging, writeback, Azure provisioning, generated patient-like records, clinical behavior, billing behavior, infection-control action, AI execution, product behavior, destructive cleanup, dependency upgrades, GitHub settings mutation, staging, commit, push, or PR creation.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0236-review-batch-file-manifest.md`
+- `SPEC_GAP-0237-pr-description-evidence-template.md`
+- `SPEC_GAP-0238-accepted-untracked-artifact-review-policy.md`
+- `SPEC_GAP-0239-generated-artifact-review-diff-policy.md`
+- `SPEC_GAP-0240-review-package-idempotence-checkpoint.md`
+- `SPEC_GAP-0241-static-shell-route-reachability-matrix.md`
+- `SPEC_GAP-0242-static-shell-source-id-coverage-matrix.md`
+- `SPEC_GAP-0243-static-shell-disabled-control-coverage.md`
+- `SPEC_GAP-0244-static-shell-boundary-banner-consistency.md`
+- `SPEC_GAP-0245-static-shell-crosslink-count-reconciliation.md`
+- `SPEC_GAP-0246-static-shell-accessibility-label-matrix.md`
+- `SPEC_GAP-0247-static-shell-keyboard-navigation-policy.md`
+- `SPEC_GAP-0248-static-shell-responsive-layout-evidence.md`
+- `SPEC_GAP-0249-static-shell-unknown-route-safety.md`
+- `SPEC_GAP-0250-static-shell-qa-checkpoint.md`
+- `SPEC_GAP-0251-generated-contract-consumer-import-matrix.md`
+- `SPEC_GAP-0252-generated-contract-count-lock-policy.md`
+- `SPEC_GAP-0253-openapi-disabled-operation-evidence.md`
+- `SPEC_GAP-0254-database-object-no-migration-evidence.md`
+- `SPEC_GAP-0255-event-catalog-no-runtime-evidence.md`
+- `SPEC_GAP-0256-rbac-contract-no-enforcement-evidence.md`
+- `SPEC_GAP-0257-test-reference-coverage-evidence.md`
+- `SPEC_GAP-0258-contract-integrity-review-checkpoint.md`
+- `SPEC_GAP-0259-governance-preview-output-redaction-hardening.md`
+- `SPEC_GAP-0260-governance-preview-error-code-catalog.md`
+- `SPEC_GAP-0261-denied-action-preview-review-evidence.md`
+- `SPEC_GAP-0262-break-glass-preview-review-evidence.md`
+- `SPEC_GAP-0263-consent-preview-review-evidence.md`
+- `SPEC_GAP-0264-audit-evidence-preview-review-evidence.md`
+- `SPEC_GAP-0265-cross-runtime-forbidden-export-deep-scan.md`
+- `SPEC_GAP-0266-governance-preview-checkpoint.md`
+- `SPEC_GAP-0267-api-runtime-decision-input-checklist.md`
+- `SPEC_GAP-0268-api-client-transport-decision-input-checklist.md`
+- `SPEC_GAP-0269-event-runtime-decision-input-checklist.md`
+- `SPEC_GAP-0270-workflow-routing-decision-input-checklist.md`
+- `SPEC_GAP-0271-audit-persistence-decision-input-checklist.md`
+- `SPEC_GAP-0272-rbac-enforcement-decision-input-checklist.md`
+- `SPEC_GAP-0273-synthetic-record-generation-decision-input-checklist.md`
+- `SPEC_GAP-0274-azure-provisioning-decision-input-checklist.md`
+- `SPEC_GAP-0275-runtime-decision-packet-checkpoint.md`
+- `SPEC_GAP-0276-commercial-demo-script-boundary.md`
+- `SPEC_GAP-0277-commercial-readiness-claim-control.md`
+- `SPEC_GAP-0278-reviewer-hand-off-index.md`
+- `SPEC_GAP-0279-risk-register-static-update.md`
+- `SPEC_GAP-0280-release-notes-static-draft.md`
+- `SPEC_GAP-0281-staged-review-command-pack.md`
+- `SPEC_GAP-0282-moderate-advisory-follow-up-policy.md`
+- `SPEC_GAP-0283-final-static-readiness-evidence-pack.md`
+- `SPEC_GAP-0284-next-tranche-selection-options.md`
+- `SPEC_GAP-0285-static-qa-release-review-checkpoint.md`
+
+## Implementation Summary
+
+- Added `packages/runtime-governance/src/static-qa-release-readiness.mjs` with 50 resolved option-1 policies grouped as review packaging, static shell QA evidence, generated contract integrity, governance preview hardening, runtime decision checklists, and commercial release review.
+- Extended `@aura/runtime-governance` exports, declarations, report output, readiness gates, and smoke tests. Current runtime-governance gate count is 174: 136 passing metadata gates, 38 passing side-effect-free contract gates, and 0 future-decision gates inside the current metadata contract.
+- Added `@aura/test-harness` static shell QA evidence and validation helpers proving the static shell scaffold remains source-backed at 36 modules, 180 screens, and 180 routes with no route handlers, no inferred unknown routes, and non-executable disabled controls.
+- Added generated-contract integrity evidence for 36 modules, 180 screens, 180 routes, 1,278 OpenAPI operation metadata rows, 262 database table metadata rows, 211 event metadata rows, 570 RBAC permission rows, 338 test references, and 180 backlog items.
+- Added governance preview hardening evidence that raw unknown values are not echoed, forbidden runtime exports remain absent, audit/denied-action previews do not create records, and runtime activation remains blocked pending future SPEC_GAP decisions.
+- Added commercial-readiness evidence that demo language must remain scaffold-only, readiness claims must not overstate MVP/pilot/product runtime readiness, the moderate advisory is follow-up-only, and no dependency upgrade or PR creation occurred in this tranche.
+
+## Tests Run
+
+- `pnpm --filter @aura/test-harness test`
+- `pnpm --filter @aura/test-harness lint`
+- `pnpm --filter @aura/test-harness typecheck`
+- `pnpm --filter @aura/test-harness build`
+- `pnpm --filter @aura/runtime-governance test`
+- `pnpm --filter @aura/runtime-governance lint`
+- `pnpm --filter @aura/runtime-governance typecheck`
+- `pnpm --filter @aura/runtime-governance build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- final `pnpm spec:index --check`
+- final `pnpm contracts:check`
+- final `git diff --check`
+
+## QA / Healthcare-Safety Review
+
+- The new exports are static metadata, deterministic QA evidence, or side-effect-free review controls only. They do not enforce RBAC/ABAC, authorize actions, deny real actions, create denied-action audit records, create audit records, persist audit records, write audit storage, access databases, call identity systems, call APIs, route workflows, emit events, consume events, replay events, create dead letters, write back, send patient communications, provision Azure resources, create synthetic patient records, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control decisioning, perform AI behavior, or implement product behavior.
+- PHI-safe output is limited to file category labels, source references, SPEC_GAP IDs, package/script/workflow names, route paths, module IDs, screen IDs, operation IDs, event names, database object names, RBAC labels, test IDs, counts, readiness gate IDs, review labels, command labels, advisory severity labels, and disabled behavior flags.
+- `pnpm ci:security` passed under the repo's high/critical gate policy. It continued to report the known single moderate advisory; this tranche records it as follow-up-only and performs no dependency upgrade.
+
+## Next Stop Condition
+
+Stop for human review at Spree 277. Focused and full gates passed. The next controlled tranche must choose either additional static review evidence, PR/staging work by explicit request, or a new explicit runtime-activation SPEC_GAP decision before any runtime behavior or product behavior.
+
+---
+
+# Spree 278-327: Review Stabilization, Static QA Depth, and Runtime-Activation Decision Hardening
+
+## Status
+
+Completed locally on 2026-05-18. Human review checkpoint required before executable RBAC/ABAC enforcement, denied-action audit persistence, audit storage, API endpoint runtime, API client transport, event middleware, replay/dead-letter execution, workflow routing, patient messaging, writeback, Azure provisioning, generated patient-like records, clinical behavior, billing behavior, infection-control action, AI execution, product behavior, destructive cleanup, dependency upgrades, GitHub settings mutation, staging, commit, push, or PR creation.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0286-worktree-review-batch-index-v2.md`
+- `SPEC_GAP-0287-accepted-untracked-artifact-staging-readiness.md`
+- `SPEC_GAP-0288-review-diff-size-risk-policy.md`
+- `SPEC_GAP-0289-review-order-and-owner-map.md`
+- `SPEC_GAP-0290-generated-doc-review-boundary.md`
+- `SPEC_GAP-0291-pr-summary-traceability-matrix.md`
+- `SPEC_GAP-0292-review-command-idempotence-v2.md`
+- `SPEC_GAP-0293-worktree-review-checkpoint-v2.md`
+- `SPEC_GAP-0294-static-shell-route-url-inventory.md`
+- `SPEC_GAP-0295-static-shell-route-param-policy.md`
+- `SPEC_GAP-0296-static-shell-not-found-evidence.md`
+- `SPEC_GAP-0297-static-shell-source-reference-render-policy.md`
+- `SPEC_GAP-0298-static-shell-disabled-action-taxonomy.md`
+- `SPEC_GAP-0299-static-shell-disabled-action-test-matrix.md`
+- `SPEC_GAP-0300-static-shell-crosslink-render-contract.md`
+- `SPEC_GAP-0301-static-shell-accessibility-regression-pack.md`
+- `SPEC_GAP-0302-static-shell-visual-regression-readiness-policy.md`
+- `SPEC_GAP-0303-static-shell-qa-checkpoint-v2.md`
+- `SPEC_GAP-0304-contract-count-snapshot-v2.md`
+- `SPEC_GAP-0305-contract-source-hash-review-policy.md`
+- `SPEC_GAP-0306-openapi-operation-disabled-route-crosscheck.md`
+- `SPEC_GAP-0307-database-object-static-boundary-v2.md`
+- `SPEC_GAP-0308-event-catalog-static-boundary-v2.md`
+- `SPEC_GAP-0309-rbac-static-boundary-v2.md`
+- `SPEC_GAP-0310-test-reference-static-boundary-v2.md`
+- `SPEC_GAP-0311-backlog-static-boundary-v2.md`
+- `SPEC_GAP-0312-generated-control-integrity-checkpoint-v2.md`
+- `SPEC_GAP-0313-ci-required-checks-finalization-pack.md`
+- `SPEC_GAP-0314-ci-security-advisory-review-pack.md`
+- `SPEC_GAP-0315-sensitive-artifact-scan-evidence-v2.md`
+- `SPEC_GAP-0316-dependabot-review-boundary-v2.md`
+- `SPEC_GAP-0317-github-actions-permissions-evidence-v2.md`
+- `SPEC_GAP-0318-ci-idempotence-checkpoint-v2.md`
+- `SPEC_GAP-0319-governance-preview-redaction-regression-pack.md`
+- `SPEC_GAP-0320-governance-preview-error-shape-stability.md`
+- `SPEC_GAP-0321-denied-action-preview-non-enforcement-proof.md`
+- `SPEC_GAP-0322-break-glass-preview-non-execution-proof.md`
+- `SPEC_GAP-0323-consent-preview-non-evaluation-proof.md`
+- `SPEC_GAP-0324-audit-preview-non-persistence-proof.md`
+- `SPEC_GAP-0325-cross-package-forbidden-export-regression.md`
+- `SPEC_GAP-0326-governance-preview-checkpoint-v2.md`
+- `SPEC_GAP-0327-runtime-activation-prerequisite-scorecard.md`
+- `SPEC_GAP-0328-api-runtime-human-decision-packet-v2.md`
+- `SPEC_GAP-0329-api-client-human-decision-packet-v2.md`
+- `SPEC_GAP-0330-event-runtime-human-decision-packet-v2.md`
+- `SPEC_GAP-0331-audit-persistence-human-decision-packet-v2.md`
+- `SPEC_GAP-0332-rbac-enforcement-human-decision-packet-v2.md`
+- `SPEC_GAP-0333-workflow-routing-human-decision-packet-v2.md`
+- `SPEC_GAP-0334-runtime-activation-review-checkpoint-v2.md`
+- `SPEC_GAP-0335-next-safe-lane-selection-checkpoint.md`
+
+## Implementation Summary
+
+- Added `packages/runtime-governance/src/post-spree277-readiness.mjs` with 50 resolved option-1 policies grouped as review stabilization, static shell QA depth, generated control integrity, CI/security evidence, governance preview proof, and runtime activation decision packets.
+- Extended `@aura/runtime-governance` exports, declarations, report output, readiness gates, and smoke tests. Current runtime-governance gate count is 224: 186 passing metadata gates, 38 passing side-effect-free contract gates, and 0 future-decision gates inside the current metadata contract.
+- Extended `@aura/test-harness` with post-Spree 277 static shell QA reports proving 180 source-backed route URLs, `[screenSlug]` route-param policy, unknown route non-inference, source-reference-only rendering, non-executable disabled actions, crosslink reference-only rendering, accessibility evidence, and no visual baseline generation.
+- Added generated-control integrity v2 evidence for 36 modules, 180 screens, 180 routes, 1,278 OpenAPI operation metadata rows, 262 database table metadata rows, 211 event metadata rows, 570 RBAC permission rows, 338 test references, and 180 backlog items.
+- Added CI/security evidence v2 that GitHub settings were not mutated, dependencies were not upgraded, recommended checks remain static metadata, and the known moderate advisory remains follow-up-only under the high/critical gate policy.
+- Added governance preview proof evidence that raw unknown values are not echoed, forbidden runtime exports remain absent, denied-action previews do not deny real actions or create records, break-glass previews do not execute sessions, consent previews do not evaluate consent, and audit previews do not persist.
+- Added runtime activation decision packet v2 metadata and a runtime activation prerequisite scorecard that keeps executable runtime marked not ready pending future explicit SPEC_GAP decisions.
+
+## Tests Run
+
+- `pnpm --filter @aura/test-harness test`
+- `pnpm --filter @aura/test-harness lint`
+- `pnpm --filter @aura/test-harness typecheck`
+- `pnpm --filter @aura/test-harness build`
+- `pnpm --filter @aura/runtime-governance test`
+- `pnpm --filter @aura/runtime-governance lint`
+- `pnpm --filter @aura/runtime-governance typecheck`
+- `pnpm --filter @aura/runtime-governance build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## Build Hygiene Notes
+
+- The first full `NEXT_TELEMETRY_DISABLED=1 pnpm build` attempt reached `next build` and then stalled with no Next.js output while using an ignored `apps/web/.next` cache containing macOS dataless cache files.
+- No tracked or accepted source artifacts were removed. The ignored stale cache was quarantined under ignored `.codex-session/cache-quarantine/`, and the rerun of `NEXT_TELEMETRY_DISABLED=1 pnpm build` passed.
+- `pnpm ci:security` passed under the repo's high/critical gate policy. It continued to report the known single moderate advisory; this tranche records it as follow-up-only and performs no dependency upgrade.
+
+## QA / Healthcare-Safety Review
+
+- The new exports are static metadata, deterministic QA evidence, or side-effect-free review controls only. They do not enforce RBAC/ABAC, authorize actions, deny real actions, create denied-action audit records, create audit records, persist audit records, write audit storage, access databases, call identity systems, call APIs, route workflows, emit events, consume events, replay events, create dead letters, write back, send patient communications, provision Azure resources, create synthetic patient records, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control decisioning, perform AI behavior, or implement product behavior.
+- PHI-safe output is limited to file category labels, source references, SPEC_GAP IDs, package/script/workflow names, route paths, module IDs, screen IDs, operation IDs, event names, database object names, RBAC labels, test IDs, backlog IDs, counts, readiness gate IDs, review labels, command labels, advisory severity labels, decision packet labels, and disabled behavior flags.
+
+## Next Stop Condition
+
+Stop for human review at Spree 327. Focused and full gates passed. The next controlled tranche must choose either PR/staging work by explicit request, additional static QA/review evidence, or a new explicit runtime-activation SPEC_GAP decision before any runtime behavior or product behavior.
+
+---
+
+# Spree 328-357: Review Packaging Without Staging
+
+## Status
+
+Completed locally on 2026-05-19. Human review checkpoint required before staging, commit, push, PR creation, branch splitting, destructive cleanup, dependency upgrades, GitHub settings mutation, executable RBAC/ABAC enforcement, denied-action audit persistence, audit storage, API endpoint runtime, API client transport, event middleware, replay/dead-letter execution, workflow routing, patient messaging, writeback, Azure provisioning, generated patient-like records, clinical behavior, billing behavior, infection-control action, AI execution, or product behavior.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0336-review-packaging-lane-selection.md`
+- `SPEC_GAP-0337-dirty-worktree-manifest-v3.md`
+- `SPEC_GAP-0338-accepted-untracked-staging-map-v2.md`
+- `SPEC_GAP-0339-review-batch-boundary-v2.md`
+- `SPEC_GAP-0340-large-diff-review-risk-index.md`
+- `SPEC_GAP-0341-review-order-playbook-v2.md`
+- `SPEC_GAP-0342-pr-description-final-template.md`
+- `SPEC_GAP-0343-review-command-pack-v2.md`
+- `SPEC_GAP-0344-generated-doc-review-pack-v2.md`
+- `SPEC_GAP-0345-spec-gap-review-pack-v2.md`
+- `SPEC_GAP-0346-static-shell-review-pack-v2.md`
+- `SPEC_GAP-0347-test-harness-review-pack-v2.md`
+- `SPEC_GAP-0348-runtime-governance-review-pack-v2.md`
+- `SPEC_GAP-0349-api-client-event-review-pack-v2.md`
+- `SPEC_GAP-0350-ci-security-review-pack-v2.md`
+- `SPEC_GAP-0351-contract-integrity-review-pack-v2.md`
+- `SPEC_GAP-0352-no-staging-no-pr-guardrail.md`
+- `SPEC_GAP-0353-no-destructive-cleanup-guardrail.md`
+- `SPEC_GAP-0354-review-package-sensitive-content-scan.md`
+- `SPEC_GAP-0355-review-package-generated-freshness-check.md`
+- `SPEC_GAP-0356-review-package-build-cache-policy.md`
+- `SPEC_GAP-0357-review-package-ci-parity-policy.md`
+- `SPEC_GAP-0358-review-package-qa-healthcare-safety-index.md`
+- `SPEC_GAP-0359-review-package-runtime-blocker-index.md`
+- `SPEC_GAP-0360-review-package-release-note-boundary.md`
+- `SPEC_GAP-0361-review-package-adr-index-v2.md`
+- `SPEC_GAP-0362-review-package-reviewer-checklist.md`
+- `SPEC_GAP-0363-review-package-staging-readiness-checklist.md`
+- `SPEC_GAP-0364-review-package-final-evidence-index.md`
+- `SPEC_GAP-0365-review-packaging-human-checkpoint.md`
+
+## Implementation Summary
+
+- Added `packages/runtime-governance/src/post-spree327-review-packaging.mjs` with 30 resolved option-1 policies grouped as review packaging setup, subsystem review packs, guardrails/freshness, and human-review handoff.
+- Extended `@aura/runtime-governance` exports, declarations, report output, readiness gates, and smoke tests. Current runtime-governance gate count is 254: 216 passing metadata gates, 38 passing side-effect-free contract gates, and 0 future-decision gates inside the current metadata contract.
+- Extended `@aura/test-harness` with review-packaging harness evidence covering seven review batches, no-staging/no-PR guardrails, generated-control freshness expectations, static shell review counts, accepted dirty-worktree preservation, and ignored-cache quarantine boundaries.
+- Added 30 resolved SPEC_GAP documents and refreshed generated source-control artifacts with `pnpm spec:index`; `generatedSpecGaps` remained `0`.
+- Current `git status --short` count is 333 entries. This is preserved accepted review material; no staging, commit, push, PR creation, branch split, destructive reset/checkout cleanup, dependency upgrade, GitHub settings mutation, or accepted-artifact deletion occurred.
+
+## Tests Run
+
+- `pnpm --filter @aura/test-harness lint`
+- `pnpm --filter @aura/test-harness typecheck`
+- `pnpm --filter @aura/test-harness test`
+- `pnpm --filter @aura/test-harness build`
+- `pnpm --filter @aura/runtime-governance lint`
+- `pnpm --filter @aura/runtime-governance typecheck`
+- `pnpm --filter @aura/runtime-governance test`
+- `pnpm --filter @aura/runtime-governance build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## Build Hygiene Notes
+
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build` passed without requiring a new tracked-file cleanup or accepted-artifact deletion.
+- `pnpm ci:security` passed under the repo's high/critical gate policy. It continued to report the known single moderate advisory; this tranche records it as follow-up-only and performs no dependency upgrade.
+
+## QA / Healthcare-Safety Review
+
+- The new exports are static metadata, deterministic review evidence, or side-effect-free guardrail controls only. They do not enforce RBAC/ABAC, authorize actions, deny real actions, create denied-action audit records, create audit records, persist audit records, write audit storage, access databases, call identity systems, call APIs, route workflows, emit events, consume events, replay events, create dead letters, write back, send patient communications, provision Azure resources, create synthetic patient records, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control decisioning, perform AI behavior, or implement product behavior.
+- PHI-safe output is limited to file paths, file category labels, source references, SPEC_GAP IDs, package/script/workflow names, route paths, module IDs, screen IDs, operation IDs, event names, database object names, RBAC labels, test IDs, backlog IDs, counts, readiness gate IDs, review labels, command labels, advisory severity labels, decision packet labels, and disabled behavior flags.
+- Review packaging explicitly remains separate from staging, committing, pushing, PR creation, branch splitting, destructive cleanup, dependency upgrades, GitHub settings mutation, and runtime activation.
+
+## Next Stop Condition
+
+Stop for human review at Spree 357. Focused and full gates passed. The next controlled step must be an explicit request for staging/PR packaging, additional static review evidence, or a new explicit runtime-activation SPEC_GAP decision before any runtime behavior or product behavior.
+
+---
+
+# Spree 358-407: Cross-Runtime Activation Decision Dossier
+
+## Status
+
+Completed locally on 2026-05-19 as a stacked branch from `codex/aura-spree-357-review-packaging`. Human review is required before implementing the recommended future runtime lane. This tranche does not activate executable RBAC/ABAC enforcement, denied-action behavior, audit persistence, API endpoint runtime, API client transport, event middleware, replay/dead-letter execution, workflow routing, patient messaging, writeback, Azure provisioning, generated patient-like records, clinical behavior, billing behavior, infection-control action, AI execution, or product behavior.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0366-cross-runtime-readiness-inventory.md`
+- `SPEC_GAP-0367-source-artifact-lock-for-runtime-decision.md`
+- `SPEC_GAP-0368-runtime-area-readiness-matrix.md`
+- `SPEC_GAP-0369-runtime-activation-dependency-graph.md`
+- `SPEC_GAP-0370-runtime-blocker-register.md`
+- `SPEC_GAP-0371-runtime-risk-tier-model.md`
+- `SPEC_GAP-0372-runtime-decision-evidence-label-policy.md`
+- `SPEC_GAP-0373-cross-runtime-inventory-checkpoint.md`
+- `SPEC_GAP-0374-rbac-enforcement-readiness-depth.md`
+- `SPEC_GAP-0375-rbac-denied-action-boundary-depth.md`
+- `SPEC_GAP-0376-rbac-break-glass-dependency-depth.md`
+- `SPEC_GAP-0377-rbac-consent-dependency-depth.md`
+- `SPEC_GAP-0378-rbac-healthcare-safety-test-depth.md`
+- `SPEC_GAP-0379-rbac-static-preview-to-runtime-blocker.md`
+- `SPEC_GAP-0380-rbac-audit-coupling-sequencing.md`
+- `SPEC_GAP-0381-rbac-enforcement-decision-checkpoint.md`
+- `SPEC_GAP-0382-audit-persistence-readiness-depth.md`
+- `SPEC_GAP-0383-audit-storage-envelope-depth.md`
+- `SPEC_GAP-0384-audit-retention-redaction-depth.md`
+- `SPEC_GAP-0385-audit-tenant-idempotency-depth.md`
+- `SPEC_GAP-0386-audit-evidence-validation-depth.md`
+- `SPEC_GAP-0387-audit-dead-letter-replay-coupling.md`
+- `SPEC_GAP-0388-audit-healthcare-safety-test-depth.md`
+- `SPEC_GAP-0389-audit-persistence-decision-checkpoint.md`
+- `SPEC_GAP-0390-api-runtime-readiness-depth.md`
+- `SPEC_GAP-0391-api-disabled-handler-boundary-depth.md`
+- `SPEC_GAP-0392-api-request-validation-preview-depth.md`
+- `SPEC_GAP-0393-api-response-envelope-preview-depth.md`
+- `SPEC_GAP-0394-api-auth-audit-idempotency-coupling.md`
+- `SPEC_GAP-0395-api-client-transport-readiness-depth.md`
+- `SPEC_GAP-0396-api-client-runtime-decision-checkpoint.md`
+- `SPEC_GAP-0397-event-runtime-readiness-depth.md`
+- `SPEC_GAP-0398-event-envelope-storage-depth.md`
+- `SPEC_GAP-0399-event-dead-letter-depth.md`
+- `SPEC_GAP-0400-event-replay-depth.md`
+- `SPEC_GAP-0401-event-idempotency-depth.md`
+- `SPEC_GAP-0402-workflow-routing-runtime-depth.md`
+- `SPEC_GAP-0403-event-workflow-decision-checkpoint.md`
+- `SPEC_GAP-0404-azure-provisioning-readiness-depth.md`
+- `SPEC_GAP-0405-azure-identity-secret-boundary-depth.md`
+- `SPEC_GAP-0406-synthetic-fixture-generation-readiness-depth.md`
+- `SPEC_GAP-0407-synthetic-fixture-privacy-depth.md`
+- `SPEC_GAP-0408-azure-fixture-decision-checkpoint.md`
+- `SPEC_GAP-0409-cross-runtime-sequencing-recommendation.md`
+- `SPEC_GAP-0410-first-executable-lane-selection.md`
+- `SPEC_GAP-0411-api-disabled-validation-shell-future-spec.md`
+- `SPEC_GAP-0412-cross-runtime-healthcare-safety-review.md`
+- `SPEC_GAP-0413-cross-runtime-pr-evidence-pack.md`
+- `SPEC_GAP-0414-cross-runtime-ci-checkpoint.md`
+- `SPEC_GAP-0415-cross-runtime-human-review-checkpoint.md`
+
+## Implementation Summary
+
+- Added `packages/runtime-governance/src/cross-runtime-decision-dossier.mjs` with 50 resolved option-1 policies grouped as cross-runtime inventory, RBAC/enforcement decision depth, audit persistence decision depth, API/client decision depth, event/workflow decision depth, Azure/fixture decision depth, and sequencing checkpoint evidence.
+- Added read-only runtime-governance exports for `crossRuntimeActivationDecisionDossier`, `runtimeActivationAreaReadinessMatrix`, `runtimeActivationDependencyGraph`, `recommendedFirstExecutableLane`, `runtimeActivationBlockerRegister`, `buildCrossRuntimeDecisionDossierReport()`, and `validateCrossRuntimeDecisionDossier()`.
+- Recommended exactly one future lane: `API_DISABLED_RUNTIME_VALIDATION_SHELL`. The recommendation is metadata only and requires a later explicit SPEC_GAP before implementation.
+- Extended `@aura/runtime-governance` exports, declarations, report output, readiness gates, and smoke tests. Current runtime-governance gate count is 304: 266 passing metadata gates, 38 passing side-effect-free contract gates, and 0 future-decision gates inside the current metadata contract.
+- Added 50 resolved SPEC_GAP documents and refreshed generated source-control artifacts with `pnpm spec:index`; `generatedSpecGaps` remained `0`.
+
+## Tests Run
+
+- `pnpm --filter @aura/runtime-governance lint`
+- `pnpm --filter @aura/runtime-governance typecheck`
+- `pnpm --filter @aura/runtime-governance test`
+- `pnpm --filter @aura/runtime-governance build`
+- `pnpm --filter @aura/test-harness lint`
+- `pnpm --filter @aura/test-harness typecheck`
+- `pnpm --filter @aura/test-harness test`
+- `pnpm --filter @aura/test-harness build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## QA / Healthcare-Safety Review
+
+- The new exports are static metadata, deterministic decision evidence, or side-effect-free validation/report controls only. They do not enforce RBAC/ABAC, authorize actions, deny real actions, create denied-action audit records, create audit records, persist audit records, write audit storage, access databases, call identity systems, call APIs, route workflows, emit events, consume events, replay events, create dead letters, write back, send patient communications, provision Azure resources, create synthetic patient records, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control decisioning, perform AI behavior, or implement product behavior.
+- PHI-safe output is limited to SPEC_GAP IDs, source references, package/module/screen/route/operation/event/database/RBAC/test/backlog identifiers, counts, readiness labels, dependency labels, blocker labels, risk labels, command labels, human-review labels, and disabled behavior flags.
+- The recommended first future lane is `API_DISABLED_RUNTIME_VALIDATION_SHELL` because it can stay request-metadata-only and disabled, and it does not require audit storage, RBAC enforcement, event runtime, workflow routing, Azure provisioning, or generated patient-like records.
+
+## Next Stop Condition
+
+Stop for human review at Spree 407. A future explicit SPEC_GAP is required before implementing the recommended `API_DISABLED_RUNTIME_VALIDATION_SHELL` lane or any other executable runtime behavior.
+
+---
+
+# Spree 408-427: API Disabled Runtime Validation Shell Hardening
+
+## Status
+
+Completed locally on 2026-05-19 as a stacked branch from `codex/aura-runtime-decision-dossier-spree-407`. Human review is required before any live API runtime activation. This tranche hardens only the side-effect-free disabled API validation shell and does not start servers, listen on ports, register endpoint handlers, call handlers, validate live requests, parse runtime payloads, serialize live HTTP responses, perform HTTP requests, enforce authorization or RBAC, create audit records, persist audit records, deduplicate idempotency keys, access databases, emit events, consume events, route workflows, call external systems, perform writeback, send patient communications, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control decisioning, perform AI behavior, or implement product behavior.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0416-api-disabled-validation-shell-lane-authorization.md`
+- `SPEC_GAP-0417-api-validation-shell-source-artifact-lock.md`
+- `SPEC_GAP-0418-api-validation-shell-operation-descriptor-contract.md`
+- `SPEC_GAP-0419-api-validation-shell-method-path-contract.md`
+- `SPEC_GAP-0420-api-validation-shell-unknown-operation-policy.md`
+- `SPEC_GAP-0421-api-validation-shell-missing-metadata-policy.md`
+- `SPEC_GAP-0422-api-validation-shell-payload-boundary-policy.md`
+- `SPEC_GAP-0423-api-validation-shell-error-catalog.md`
+- `SPEC_GAP-0424-api-validation-shell-redaction-proof.md`
+- `SPEC_GAP-0425-api-validation-shell-disabled-handler-proof.md`
+- `SPEC_GAP-0426-api-validation-shell-no-listener-proof.md`
+- `SPEC_GAP-0427-api-validation-shell-no-auth-enforcement-proof.md`
+- `SPEC_GAP-0428-api-validation-shell-no-audit-persistence-proof.md`
+- `SPEC_GAP-0429-api-validation-shell-no-db-event-workflow-proof.md`
+- `SPEC_GAP-0430-api-validation-shell-report-contract.md`
+- `SPEC_GAP-0431-api-validation-shell-runtime-governance-crosslink.md`
+- `SPEC_GAP-0432-api-validation-shell-smoke-gate.md`
+- `SPEC_GAP-0433-api-validation-shell-generated-control-refresh.md`
+- `SPEC_GAP-0434-api-validation-shell-pr-evidence-pack.md`
+- `SPEC_GAP-0435-api-validation-shell-human-review-checkpoint.md`
+
+## Implementation Summary
+
+- Extended `@aura/api` with `apiDisabledValidationShellPolicy`, `apiDisabledValidationShellErrorCatalog`, `apiDisabledValidationShellReadinessMatrix`, `apiDisabledValidationShellSafety`, `previewApiDisabledValidationShell()`, `buildApiDisabledValidationShellReport()`, and `validateApiDisabledValidationShell()`.
+- The disabled validation shell evaluates OpenAPI operation ID, HTTP method, and path labels only. It rejects body/header/query payload values as forbidden in this phase and returns field-path/code/type labels without echoing raw values.
+- Smoke coverage proves a known descriptor passes, unknown or noisy metadata fails safely, patient-like/secret/clinical strings are not echoed, active handler/listener counts remain zero, and all runtime side-effect flags remain false.
+- Added 20 resolved SPEC_GAP documents and refreshed generated source-control artifacts with `pnpm spec:index`; `generatedSpecGaps` remained `0`.
+
+## Tests Run
+
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## QA / Healthcare-Safety Review
+
+- The new API exports are static metadata, deterministic side-effect-free previews, and validation-shell evidence only. They do not enforce RBAC/ABAC, authorize actions, deny real actions, create denied-action audit records, create audit records, persist audit records, write audit storage, access databases, call identity systems, call APIs, route workflows, emit events, consume events, replay events, create dead letters, write back, send patient communications, provision Azure resources, create synthetic patient records, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control decisioning, perform AI behavior, or implement product behavior.
+- PHI-safe output is limited to operation IDs, module IDs, route paths, HTTP method labels, field paths, error codes, expected labels, received JSON type labels, source artifact references, SPEC_GAP IDs, counts, and disabled behavior flags.
+
+## Next Stop Condition
+
+Stop for human review at Spree 427. A future explicit SPEC_GAP is required before implementing endpoint handlers, server listeners, live request validation, live payload parsing, authorization enforcement, audit persistence, idempotency deduplication, database access, network transport, or product behavior.
+
+---
+
+# Spree 428-447: API Handler Activation Decision Pack
+
+## Status
+
+Completed locally on 2026-05-20 as a stacked branch from `codex/aura-api-disabled-validation-shell-spree-427`. Human review is required before any live endpoint handler, listener, authorization enforcement, audit/idempotency persistence, database access, event/workflow side effect, writeback, or product behavior. This tranche is a no-runtime API handler activation decision pack only.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0436-api-handler-activation-inventory.md`
+- `SPEC_GAP-0437-api-handler-source-artifact-lock.md`
+- `SPEC_GAP-0438-api-operation-family-taxonomy.md`
+- `SPEC_GAP-0439-api-handler-forbidden-export-scan.md`
+- `SPEC_GAP-0440-api-request-schema-provenance-matrix.md`
+- `SPEC_GAP-0441-api-response-envelope-binding-matrix.md`
+- `SPEC_GAP-0442-api-auth-rbac-dependency-matrix.md`
+- `SPEC_GAP-0443-api-audit-idempotency-dependency-matrix.md`
+- `SPEC_GAP-0444-api-data-access-dependency-matrix.md`
+- `SPEC_GAP-0445-api-event-workflow-dependency-matrix.md`
+- `SPEC_GAP-0446-api-no-live-listener-bootstrap-guard.md`
+- `SPEC_GAP-0447-api-disabled-handler-factory-contract.md`
+- `SPEC_GAP-0448-api-operation-risk-tier-matrix.md`
+- `SPEC_GAP-0449-api-health-metadata-endpoint-family-candidate.md`
+- `SPEC_GAP-0450-api-first-endpoint-family-selection-recommendation.md`
+- `SPEC_GAP-0451-api-runtime-phi-safe-error-expansion.md`
+- `SPEC_GAP-0452-api-runtime-acceptance-test-pack.md`
+- `SPEC_GAP-0453-api-runtime-ci-local-gate-integration.md`
+- `SPEC_GAP-0454-api-runtime-pr-evidence-pack.md`
+- `SPEC_GAP-0455-api-runtime-human-review-checkpoint.md`
+
+## Implementation Summary
+
+- Extended `@aura/api` with `apiHandlerActivationInventory`, `apiOperationFamilyTaxonomy`, `apiHandlerActivationDependencyMatrix`, `apiOperationRiskTierMatrix`, `recommendedFirstEndpointFamily`, `apiRuntimePhiSafeErrorExpansion`, `buildApiHandlerDecisionPackReport()`, and `validateApiHandlerDecisionPack()`.
+- The decision pack classifies all 1,278 OpenAPI operation descriptors as static labels only: health metadata, read metadata, write candidate, workflow candidate, integration candidate, and high-risk candidate where applicable.
+- Added dependency evidence proving endpoint handlers remain blocked by future RBAC/ABAC enforcement, audit/idempotency persistence, data access, event/workflow side-effect, listener bootstrap, and PHI-safe runtime error decisions.
+- Recommended exactly one future endpoint family: `READ_ONLY_HEALTH_METADATA_ENDPOINTS`. This is a recommendation only; `implementationAuthorized` and `runtimeHandlerImplemented` remain `false`.
+- Added smoke coverage proving forbidden runtime exports such as `startServer`, `listen`, `registerEndpointHandler`, `handleRequest`, `validateLiveRequest`, `enforceRbac`, `persistAuditRecord`, `queryDatabase`, `emitEvent`, and `routeWorkflow` remain absent.
+- Added 20 resolved SPEC_GAP documents and refreshed generated source-control artifacts with `pnpm spec:index`; `generatedSpecGaps` remained `0`.
+
+## Tests Run
+
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## QA / Healthcare-Safety Review
+
+- The new API exports are static metadata, deterministic labels, decision evidence, and side-effect-free report/validation controls only. They do not start servers, listen on ports, register endpoint handlers, call endpoint handlers, validate live requests, parse runtime payloads, serialize live HTTP responses, perform HTTP requests, enforce authorization or RBAC, create audit records, persist audit records, deduplicate idempotency keys, access databases, emit events, consume events, replay events, create dead letters, route workflows, call external systems, perform writeback, send patient communications, provision Azure resources, create synthetic patient records, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control decisioning, perform AI behavior, or implement product behavior.
+- PHI-safe output is limited to operation IDs, route paths, module IDs, HTTP method labels, operation family labels, source artifact references, SPEC_GAP IDs, dependency labels, risk labels, error codes, field paths, counts, and disabled behavior flags. Raw payload values, patient identifiers, clinical text, billing text, AI output, coordinates, secrets, tokens, payload snippets, external IDs, patient-like records, live integration data, and product data remain forbidden.
+- Healthcare safety review confirmed the recommendation is not executable and does not authorize any clinical, billing, infection-control, AI, workflow, writeback, patient communication, integration, or product action.
+
+## Next Stop Condition
+
+Stop for human review at Spree 447. A later explicit SPEC_GAP is required before implementing read-only health/metadata endpoint handlers or any other live API runtime behavior, including listeners, handlers, auth/RBAC enforcement, audit/idempotency persistence, database access, event/workflow side effects, writeback, or product behavior.
+
+---
+
+# Spree 448-487: Read-Only Health/Metadata API Runtime Activation
+
+## Status
+
+Completed locally on 2026-05-20 as a stacked branch from `codex/aura-api-handler-decision-pack-spree-447`. Human review is required before adding any API listener, router registration, non-health endpoint handler, authorization enforcement, audit persistence, idempotency store, database access, event/workflow side effect, API client transport, writeback, or product behavior. This tranche activates only import-only read-only health metadata handler functions for the 36 source-backed `GET /api/v6.1/mXX/health` operations.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0456-readonly-health-api-runtime-activation-authorization.md`
+- `SPEC_GAP-0457-readonly-health-source-artifact-lock.md`
+- `SPEC_GAP-0458-readonly-health-operation-inventory-lock.md`
+- `SPEC_GAP-0459-import-only-health-handler-boundary.md`
+- `SPEC_GAP-0460-readonly-health-response-envelope-scope.md`
+- `SPEC_GAP-0461-readonly-health-request-metadata-label-contract.md`
+- `SPEC_GAP-0462-authorized-roles-metadata-only-policy.md`
+- `SPEC_GAP-0463-readonly-health-runtime-safety-boundary.md`
+- `SPEC_GAP-0464-readonly-health-handler-contract.md`
+- `SPEC_GAP-0465-readonly-health-request-validation-contract.md`
+- `SPEC_GAP-0466-readonly-health-response-envelope-binding.md`
+- `SPEC_GAP-0467-readonly-health-phi-safe-error-catalog.md`
+- `SPEC_GAP-0468-readonly-health-unknown-operation-route-policy.md`
+- `SPEC_GAP-0469-readonly-health-payload-rejection-policy.md`
+- `SPEC_GAP-0470-readonly-health-non-health-operation-block-policy.md`
+- `SPEC_GAP-0471-readonly-health-runtime-report-contract.md`
+- `SPEC_GAP-0472-readonly-health-no-listener-proof.md`
+- `SPEC_GAP-0473-readonly-health-no-router-registration-proof.md`
+- `SPEC_GAP-0474-readonly-health-no-auth-rbac-enforcement-proof.md`
+- `SPEC_GAP-0475-readonly-health-no-audit-persistence-proof.md`
+- `SPEC_GAP-0476-readonly-health-no-idempotency-store-proof.md`
+- `SPEC_GAP-0477-readonly-health-no-database-access-proof.md`
+- `SPEC_GAP-0478-readonly-health-no-event-workflow-writeback-proof.md`
+- `SPEC_GAP-0479-readonly-health-no-product-behavior-proof.md`
+- `SPEC_GAP-0480-readonly-health-all-operation-handler-test-pack.md`
+- `SPEC_GAP-0481-readonly-health-non-health-disabled-operation-test-pack.md`
+- `SPEC_GAP-0482-readonly-health-negative-request-metadata-test-pack.md`
+- `SPEC_GAP-0483-readonly-health-envelope-field-conformance-test.md`
+- `SPEC_GAP-0484-readonly-health-forbidden-export-regression.md`
+- `SPEC_GAP-0485-readonly-health-idempotence-generated-control-freshness.md`
+- `SPEC_GAP-0486-readonly-health-ci-local-gate-integration.md`
+- `SPEC_GAP-0487-readonly-health-openapi-crosslink.md`
+- `SPEC_GAP-0488-readonly-health-healthcare-safety-review.md`
+- `SPEC_GAP-0489-readonly-health-privacy-redaction-review.md`
+- `SPEC_GAP-0490-readonly-health-pr-evidence-pack.md`
+- `SPEC_GAP-0491-readonly-health-release-boundary-language.md`
+- `SPEC_GAP-0492-readonly-health-known-moderate-advisory-followup.md`
+- `SPEC_GAP-0493-readonly-health-stack-branch-pr-packaging.md`
+- `SPEC_GAP-0494-readonly-health-next-runtime-blocker-index.md`
+- `SPEC_GAP-0495-readonly-health-human-review-checkpoint.md`
+
+## Implementation Summary
+
+- Extended `@aura/api` with `apiReadOnlyHealthMetadataRuntimePolicy`, `apiReadOnlyHealthEndpointDescriptors`, `apiReadOnlyHealthEndpointHandlers`, `buildApiHealthMetadataEnvelope()`, `handleApiHealthMetadataRequest()`, `buildApiReadOnlyHealthRuntimeReport()`, and `validateApiReadOnlyHealthRuntime()`.
+- Added exactly 36 import-only read-only handlers, one per source-backed `GET /api/v6.1/mXX/health` operation from M00 through M35. All 1,242 non-health OpenAPI operations remain disabled descriptors only.
+- Health handlers accept only metadata labels: operation ID, method, path, optional request ID label, optional tenant ID label, and optional correlation ID label. Body, headers, query, params, and cookies are rejected with PHI-safe errors.
+- Health handlers return the canonical response envelope fields only: `requestId`, `tenantId`, `data`, `warnings`, `errors`, `auditRef`, and `permissions`.
+- Successful `data` contains only static non-sensitive labels: module ID, operation ID, route path, method, handler status, dependency labels, feature-flag status labels, and disabled behavior flags.
+- Negative paths for unknown operation IDs, wrong methods, wrong paths, non-health operations, and noisy payload fields return PHI-safe metadata only and do not echo raw patient-like, secret-like, clinical-text, or path values.
+
+## Tests Run
+
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## QA / Healthcare-Safety Review
+
+- This tranche does not start servers, listen on ports, register routers, register non-health handlers, validate live requests, parse runtime payloads, serialize live HTTP responses, perform HTTP requests, enforce authorization or RBAC, authorize actions, deny real actions, create audit records, persist audit records, deduplicate idempotency keys, access databases, emit events, consume events, replay events, create dead letters, route workflows, call identity systems, call external systems, provision Azure resources, create synthetic patient records, perform writeback, send patient communications, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control decisioning, perform AI behavior, or implement product behavior.
+- PHI-safe output is limited to source-backed operation IDs, route paths, module IDs, HTTP method labels, handler status labels, dependency labels, feature-flag status labels, response envelope field names, error codes, field paths, expected labels, received JSON type labels, counts, and disabled behavior flags.
+- This is not a deployable API service and does not prove MVP, pilot, production, compliance, or commercial readiness.
+
+## Build Hygiene Notes
+
+- `generatedSpecGaps` remained `0`.
+- `pnpm ci:security` passed under the repo's high/critical gate policy. It continued to report the known single moderate advisory; this tranche records it as follow-up-only and performs no dependency upgrade.
+
+## Next Stop Condition
+
+Stop for human review at Spree 487. A later explicit SPEC_GAP is required before adding a live server/listener, router registration, non-health handlers, auth/RBAC enforcement, audit persistence, idempotency storage, database access, event/workflow side effects, API client transport, writeback, or product behavior.
+
+---
+
+# Spree 488-527: API Listener/Router Activation Decision Pack
+
+## Status
+
+Completed locally on 2026-05-20 as a stacked branch from `codex/aura-readonly-health-metadata-api-spree-487`. Human review is required before adding any live server/listener, router registration, route mounting, non-health endpoint exposure, authorization enforcement, audit persistence, idempotency store, database access, event/workflow side effect, API client transport, Azure exposure, writeback, or product behavior. This tranche is metadata-only listener/router activation decision evidence.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0496-api-listener-router-activation-inventory.md`
+- `SPEC_GAP-0497-api-listener-router-source-artifact-lock.md`
+- `SPEC_GAP-0498-api-server-bootstrap-decision-boundary.md`
+- `SPEC_GAP-0499-api-router-registration-decision-boundary.md`
+- `SPEC_GAP-0500-api-health-route-exposure-candidate.md`
+- `SPEC_GAP-0501-api-dev-only-listener-boundary.md`
+- `SPEC_GAP-0502-api-no-production-deployment-boundary.md`
+- `SPEC_GAP-0503-api-listener-auth-rbac-dependency.md`
+- `SPEC_GAP-0504-api-listener-audit-access-log-dependency.md`
+- `SPEC_GAP-0505-api-listener-security-header-cors-rate-limit-policy.md`
+- `SPEC_GAP-0506-api-listener-observability-phi-safe-logging-boundary.md`
+- `SPEC_GAP-0507-api-listener-error-serialization-boundary.md`
+- `SPEC_GAP-0508-api-listener-request-parsing-boundary.md`
+- `SPEC_GAP-0509-api-listener-response-serialization-boundary.md`
+- `SPEC_GAP-0510-api-non-health-route-exposure-blocker.md`
+- `SPEC_GAP-0511-api-listener-no-live-dependency-probe-policy.md`
+- `SPEC_GAP-0512-api-listener-no-event-workflow-side-effect-policy.md`
+- `SPEC_GAP-0513-api-listener-no-api-client-transport-coupling-policy.md`
+- `SPEC_GAP-0514-api-listener-no-cloud-deployment-exposure-policy.md`
+- `SPEC_GAP-0515-api-listener-forbidden-export-scan.md`
+- `SPEC_GAP-0516-api-router-descriptor-readiness-policy.md`
+- `SPEC_GAP-0517-api-health-handler-router-compatibility-matrix.md`
+- `SPEC_GAP-0518-api-health-listener-acceptance-test-pack.md`
+- `SPEC_GAP-0519-api-health-listener-negative-path-test-requirements.md`
+- `SPEC_GAP-0520-api-listener-ci-local-gate-integration.md`
+- `SPEC_GAP-0521-api-listener-generated-control-freshness.md`
+- `SPEC_GAP-0522-api-listener-security-review.md`
+- `SPEC_GAP-0523-api-listener-healthcare-safety-review.md`
+- `SPEC_GAP-0524-api-listener-privacy-redaction-review.md`
+- `SPEC_GAP-0525-api-listener-pr-evidence-pack.md`
+- `SPEC_GAP-0526-api-listener-release-boundary-language.md`
+- `SPEC_GAP-0527-api-first-live-exposure-lane-recommendation.md`
+- `SPEC_GAP-0528-api-listener-runtime-blocker-register.md`
+- `SPEC_GAP-0529-api-listener-stack-branch-pr-packaging.md`
+- `SPEC_GAP-0530-api-listener-no-readiness-overclaim-policy.md`
+- `SPEC_GAP-0531-api-listener-dependency-advisory-followup.md`
+- `SPEC_GAP-0532-api-listener-human-review-command-pack.md`
+- `SPEC_GAP-0533-api-listener-qa-evidence-index.md`
+- `SPEC_GAP-0534-api-listener-next-runtime-blocker-index.md`
+- `SPEC_GAP-0535-api-listener-human-review-checkpoint.md`
+
+## Implementation Summary
+
+- Extended `@aura/api` with `apiListenerRouterActivationPolicy`, `apiListenerRouterActivationBlockerMatrix`, `apiHealthHandlerRouterCompatibilityMatrix`, `recommendedFirstLiveApiExposureLane`, `apiListenerRouterForbiddenRuntimeExports`, `buildApiListenerRouterDecisionPackReport()`, and `validateApiListenerRouterDecisionPack()`.
+- The new decision pack recommends `DEV_ONLY_HEALTH_METADATA_LISTENER` as the next future explicit SPEC_GAP lane only. It does not authorize implementation.
+- Added compatibility metadata for all 36 import-only read-only health metadata handlers. Each remains `registeredInRouter: false`, `exposesHttpEndpoint: false`, `startsServer: false`, and `productBehaviorImplemented: false`.
+- Added a blocker matrix for server bootstrap/listener, router registration, auth/RBAC exposure policy, audit/access logging, security headers/CORS/rate limits, request/response serialization, deployment/cloud exposure, and health endpoint acceptance tests.
+- Added forbidden-export smoke coverage for listener/router names such as `startServer`, `listen`, `createHttpServer`, `registerRouter`, `registerRoute`, `mountHealthRoute`, `exposeEndpoint`, and `handleHttpRequest`.
+- Refreshed generated source-control artifacts with `pnpm spec:index`; `generatedSpecGaps` remained `0`.
+
+## Tests Run
+
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## QA / Healthcare-Safety Review
+
+- This tranche does not start servers, listen on ports, open network sockets, register routers, register endpoint handlers, mount routes, expose HTTP endpoints, mount middleware, parse live requests, serialize live HTTP responses, perform HTTP requests, enforce authorization or RBAC, authorize actions, deny real actions, create audit records, persist audit records, deduplicate idempotency keys, access databases, emit events, consume events, replay events, create dead letters, route workflows, call identity systems, call external systems, provision Azure resources, create synthetic patient records, perform writeback, send patient communications, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control decisioning, perform AI behavior, or implement product behavior.
+- PHI-safe output is limited to source-backed operation IDs, route paths, module IDs, HTTP method labels, handler status labels, dependency labels, security-control labels, source artifact paths, SPEC_GAP IDs, counts, and disabled behavior flags.
+- This is not a deployable API service and does not prove MVP, pilot, production, compliance, or commercial readiness.
+
+## Build Hygiene Notes
+
+- `generatedSpecGaps` remained `0`.
+- `pnpm ci:security` passed under the repo's high/critical gate policy. It continued to report the known single moderate advisory; this tranche records it as follow-up-only and performs no dependency upgrade.
+
+## Next Stop Condition
+
+Stop for human review at Spree 527. A later explicit SPEC_GAP is required before adding a live server/listener, router registration, route mounting, non-health handlers, auth/RBAC enforcement, audit persistence, idempotency storage, database access, event/workflow side effects, API client transport, Azure provisioning or exposure, writeback, or product behavior.
+
+---
+
+# Spree 528-567: Dev-Only Health Metadata API Listener Activation
+
+## Status
+
+Completed locally on 2026-05-20 as a stacked branch from `codex/aura-api-listener-router-decision-pack-spree-527`. Human review is required before adding non-health endpoint handlers, production/cloud listener exposure, auth/RBAC enforcement, audit persistence, idempotency storage, database access, event/workflow side effects, API client transport, Azure provisioning, writeback, or product behavior. This tranche activates only an explicit-start localhost-only dev listener for the 36 read-only health metadata endpoints.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0536-dev-health-listener-activation-authorization.md`
+- `SPEC_GAP-0537-dev-health-listener-source-artifact-lock.md`
+- `SPEC_GAP-0538-dev-health-listener-localhost-host-policy.md`
+- `SPEC_GAP-0539-dev-health-listener-port-policy.md`
+- `SPEC_GAP-0540-dev-health-listener-no-auto-start-policy.md`
+- `SPEC_GAP-0541-dev-health-listener-lifecycle-contract.md`
+- `SPEC_GAP-0542-dev-health-listener-security-header-policy.md`
+- `SPEC_GAP-0543-dev-health-listener-route-inventory-lock.md`
+- `SPEC_GAP-0544-dev-health-listener-router-registration-contract.md`
+- `SPEC_GAP-0545-dev-health-listener-non-health-route-blocker.md`
+- `SPEC_GAP-0546-dev-health-listener-method-policy.md`
+- `SPEC_GAP-0547-dev-health-listener-query-payload-policy.md`
+- `SPEC_GAP-0548-dev-health-listener-body-payload-policy.md`
+- `SPEC_GAP-0549-dev-health-listener-header-token-policy.md`
+- `SPEC_GAP-0550-dev-health-listener-response-envelope-binding.md`
+- `SPEC_GAP-0551-dev-health-listener-phi-safe-error-policy.md`
+- `SPEC_GAP-0552-dev-health-listener-unknown-route-safety.md`
+- `SPEC_GAP-0553-dev-health-listener-no-auth-rbac-enforcement.md`
+- `SPEC_GAP-0554-dev-health-listener-no-audit-persistence.md`
+- `SPEC_GAP-0555-dev-health-listener-no-database-access.md`
+- `SPEC_GAP-0556-dev-health-listener-no-event-workflow-side-effects.md`
+- `SPEC_GAP-0557-dev-health-listener-no-api-client-transport.md`
+- `SPEC_GAP-0558-dev-health-listener-no-cloud-exposure.md`
+- `SPEC_GAP-0559-dev-health-listener-healthcare-safety-boundary.md`
+- `SPEC_GAP-0560-dev-health-listener-privacy-redaction-boundary.md`
+- `SPEC_GAP-0561-dev-health-listener-all-route-test-pack.md`
+- `SPEC_GAP-0562-dev-health-listener-negative-path-test-pack.md`
+- `SPEC_GAP-0563-dev-health-listener-lifecycle-smoke-test.md`
+- `SPEC_GAP-0564-dev-health-listener-forbidden-export-regression.md`
+- `SPEC_GAP-0565-dev-health-listener-generated-control-freshness.md`
+- `SPEC_GAP-0566-dev-health-listener-ci-local-gate-integration.md`
+- `SPEC_GAP-0567-dev-health-listener-pr-evidence-pack.md`
+- `SPEC_GAP-0568-dev-health-listener-release-boundary.md`
+- `SPEC_GAP-0569-dev-health-listener-known-advisory-followup.md`
+- `SPEC_GAP-0570-dev-health-listener-stack-pr-packaging.md`
+- `SPEC_GAP-0571-dev-health-listener-next-runtime-blockers.md`
+- `SPEC_GAP-0572-dev-health-listener-local-review-command-pack.md`
+- `SPEC_GAP-0573-dev-health-listener-qa-evidence-index.md`
+- `SPEC_GAP-0574-dev-health-listener-security-review-checkpoint.md`
+- `SPEC_GAP-0575-dev-health-listener-human-review-checkpoint.md`
+
+## Implementation Summary
+
+- Extended `@aura/api` with `apiDevHealthMetadataListenerPolicy`, `apiDevHealthMetadataRouteDescriptors`, `apiDevHealthMetadataListenerSafety`, `buildApiDevHealthMetadataHttpResponse()`, `createApiDevHealthMetadataListener()`, `buildApiDevHealthMetadataListenerReport()`, and `validateApiDevHealthMetadataListener()`.
+- Added a local/dev-only listener factory using Node's built-in HTTP module. The API package still does not auto-start a server on import.
+- The listener binds only to allowed localhost labels (`127.0.0.1`, `localhost`, `::1`) and accepts caller-selected or ephemeral ports.
+- The listener exposes exactly the 36 generated `GET /api/v6.1/mXX/health` routes when explicitly started. All 1,242 non-health OpenAPI operations remain unmounted.
+- HTTP responses serialize the existing canonical envelope fields only: `requestId`, `tenantId`, `data`, `warnings`, `errors`, `auditRef`, and `permissions`.
+- Wrong methods, unknown routes, query strings, and request-body indicators return PHI-safe error metadata without echoing raw path/query/body/header values.
+- Smoke coverage starts the listener on an ephemeral localhost port, calls a known health route, wrong method, unknown route, and query-string negative path, then closes the listener deterministically.
+
+## Tests Run
+
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## QA / Healthcare-Safety Review
+
+- This tranche starts a server only when the caller explicitly invokes the dev listener's `start()` helper. It does not auto-start on import and does not expose production or cloud endpoints.
+- It does not expose non-health endpoints, enforce authorization or RBAC, authorize actions, deny real actions, create audit records, persist audit records, deduplicate idempotency keys, access databases, emit events, consume events, replay events, create dead letters, route workflows, call identity systems, call external systems, provision Azure resources, create synthetic patient records, perform writeback, send patient communications, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control decisioning, perform AI behavior, or implement product behavior.
+- PHI-safe output is limited to source-backed operation IDs, route paths, module IDs, HTTP method labels, handler status labels, response envelope field names, error codes, field paths, expected labels, received JSON type labels, status codes, source artifact paths, SPEC_GAP IDs, counts, and disabled behavior flags.
+- This is not a deployable API service and does not prove MVP, pilot, production, compliance, or commercial readiness.
+
+## Build Hygiene Notes
+
+- `generatedSpecGaps` remained `0`.
+- `pnpm ci:security` passed under the repo's high/critical gate policy. It continued to report the known single moderate advisory; this tranche records it as follow-up-only and performs no dependency upgrade.
+
+## Next Stop Condition
+
+Stop for human review at Spree 567. A later explicit SPEC_GAP is required before adding non-health endpoint handlers, production/cloud listener exposure, auth/RBAC enforcement, audit persistence, idempotency storage, database access, event/workflow side effects, API client transport, Azure provisioning, writeback, or product behavior.
+
+---
+
+# Spree 568-607: Dev-Only Health Listener Hardening
+
+## Status
+
+Completed locally on 2026-05-20 as a stacked branch from `codex/aura-dev-health-listener-spree-567`. Human review is required before adding non-health endpoint handlers, production/cloud listener exposure, auth/RBAC enforcement, audit persistence, idempotency storage, database access, event/workflow side effects, API client transport, Azure provisioning, writeback, or product behavior. This tranche hardens the existing dev-only health metadata listener without widening its scope.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0576-dev-health-listener-hardening-authorization.md`
+- `SPEC_GAP-0577-dev-health-listener-hardening-source-lock.md`
+- `SPEC_GAP-0578-dev-health-listener-all-route-live-probe-policy.md`
+- `SPEC_GAP-0579-dev-health-listener-lifecycle-idempotence-policy.md`
+- `SPEC_GAP-0580-dev-health-listener-localhost-fallback-proof.md`
+- `SPEC_GAP-0581-dev-health-listener-security-header-proof.md`
+- `SPEC_GAP-0582-dev-health-listener-route-coverage-report.md`
+- `SPEC_GAP-0583-dev-health-listener-production-exposure-blocker-register.md`
+- `SPEC_GAP-0584-dev-health-listener-non-health-expansion-blocker-register.md`
+- `SPEC_GAP-0585-dev-health-listener-auth-rbac-expansion-blocker.md`
+- `SPEC_GAP-0586-dev-health-listener-audit-expansion-blocker.md`
+- `SPEC_GAP-0587-dev-health-listener-database-expansion-blocker.md`
+- `SPEC_GAP-0588-dev-health-listener-event-workflow-expansion-blocker.md`
+- `SPEC_GAP-0589-dev-health-listener-api-client-expansion-blocker.md`
+- `SPEC_GAP-0590-dev-health-listener-azure-expansion-blocker.md`
+- `SPEC_GAP-0591-dev-health-listener-sensitive-output-regression.md`
+- `SPEC_GAP-0592-dev-health-listener-body-header-regression.md`
+- `SPEC_GAP-0593-dev-health-listener-route-status-code-contract.md`
+- `SPEC_GAP-0594-dev-health-listener-envelope-field-contract.md`
+- `SPEC_GAP-0595-dev-health-listener-permissions-metadata-contract.md`
+- `SPEC_GAP-0596-dev-health-listener-auditref-contract.md`
+- `SPEC_GAP-0597-dev-health-listener-live-probe-ci-policy.md`
+- `SPEC_GAP-0598-dev-health-listener-generated-freshness-policy.md`
+- `SPEC_GAP-0599-dev-health-listener-forbidden-export-hardening.md`
+- `SPEC_GAP-0600-dev-health-listener-qa-evidence-pack.md`
+- `SPEC_GAP-0601-dev-health-listener-security-review-pack.md`
+- `SPEC_GAP-0602-dev-health-listener-healthcare-safety-review-pack.md`
+- `SPEC_GAP-0603-dev-health-listener-release-boundary-v2.md`
+- `SPEC_GAP-0604-dev-health-listener-review-command-pack-v2.md`
+- `SPEC_GAP-0605-dev-health-listener-known-advisory-followup-v2.md`
+- `SPEC_GAP-0606-dev-health-listener-stack-pr-packaging-v2.md`
+- `SPEC_GAP-0607-dev-health-listener-human-review-checkpoint-v2.md`
+- `SPEC_GAP-0608-dev-health-listener-next-decision-options.md`
+- `SPEC_GAP-0609-dev-health-listener-non-product-claim-control.md`
+- `SPEC_GAP-0610-dev-health-listener-route-count-lock.md`
+- `SPEC_GAP-0611-dev-health-listener-non-health-count-lock.md`
+- `SPEC_GAP-0612-dev-health-listener-local-runtime-no-dependency-policy.md`
+- `SPEC_GAP-0613-dev-health-listener-observability-placeholder-policy.md`
+- `SPEC_GAP-0614-dev-health-listener-fixture-privacy-policy.md`
+- `SPEC_GAP-0615-dev-health-listener-final-hardening-checkpoint.md`
+
+## Implementation Summary
+
+- Extended `@aura/api` with `apiDevHealthListenerHardeningPolicy`, `apiDevHealthListenerProductionExposureBlockers`, `buildApiDevHealthListenerRouteCoverageReport()`, `buildApiDevHealthListenerHardeningReport()`, and `validateApiDevHealthListenerHardening()`.
+- Added static hardening evidence for the 36 health-route count, 1,242 unmounted non-health operations, localhost host normalization, security headers, lifecycle idempotence, and production/cloud/non-health/auth/audit/database/event/workflow/client/Azure blockers.
+- Expanded the API smoke test so the ephemeral localhost listener probes all 36 live health routes, checks `cache-control: no-store` and `x-content-type-options: nosniff`, verifies repeated start and close behavior, and proves non-localhost host input normalizes back to `127.0.0.1`.
+- Kept the existing dev-only listener scope unchanged. No non-health endpoints, production/cloud exposure, auth/RBAC enforcement, audit persistence, database access, event/workflow behavior, API client transport, writeback, or product behavior was added.
+
+## Tests Run
+
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## QA / Healthcare-Safety Review
+
+- This tranche hardens only the existing explicit-start localhost dev listener. It does not add non-health endpoints, non-localhost binding, cloud exposure, auth/RBAC enforcement, audit persistence, idempotency storage, database access, event emission, workflow routing, API client transport, writeback, patient communication, clinical decisioning, billing/coding/claim action, infection-control decisioning, AI behavior, or product behavior.
+- PHI-safe output remains limited to source-backed operation IDs, route paths, module IDs, HTTP method labels, response envelope field names, error codes, field paths, expected labels, received JSON type labels, status codes, source artifact paths, SPEC_GAP IDs, counts, and disabled behavior flags.
+- This is not a deployable API service and does not prove MVP, pilot, production, compliance, or commercial readiness.
+
+## Build Hygiene Notes
+
+- `generatedSpecGaps` remained `0`.
+- `pnpm ci:security` passed under the repo's high/critical gate policy. It continued to report the known single moderate advisory; this tranche records it as follow-up-only and performs no dependency upgrade.
+
+## Next Stop Condition
+
+Stop for human review at Spree 607. A later explicit SPEC_GAP is required before adding non-health endpoint handlers, production/cloud listener exposure, auth/RBAC enforcement, audit persistence, idempotency storage, database access, event/workflow side effects, API client transport, Azure provisioning, writeback, or product behavior.
+
+---
+
+# Spree 608-647: API Runtime Next Decision Packets
+
+## Status
+
+Completed locally on 2026-05-20 as a stacked branch from `codex/aura-dev-health-listener-hardening-spree-607`. Human review is required before implementing non-health endpoint handlers, live auth/RBAC enforcement, API client HTTP transport, audit/access-log persistence, database access, event/workflow side effects, Azure provisioning, writeback, or product behavior. This tranche implements the requested next four lanes as metadata-only decision packets.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0616-non-health-readonly-metadata-sequencing-authorization.md`
+- `SPEC_GAP-0617-non-health-readonly-source-artifact-lock.md`
+- `SPEC_GAP-0618-non-health-readonly-operation-family-classification.md`
+- `SPEC_GAP-0619-non-health-readonly-exclusion-policy.md`
+- `SPEC_GAP-0620-non-health-readonly-risk-tier-policy.md`
+- `SPEC_GAP-0621-non-health-readonly-handler-prerequisite-matrix.md`
+- `SPEC_GAP-0622-non-health-readonly-no-handler-implementation-proof.md`
+- `SPEC_GAP-0623-non-health-readonly-acceptance-test-pack.md`
+- `SPEC_GAP-0624-non-health-readonly-pr-evidence-pack.md`
+- `SPEC_GAP-0625-non-health-readonly-human-review-checkpoint.md`
+- `SPEC_GAP-0626-api-auth-rbac-prerequisite-authorization.md`
+- `SPEC_GAP-0627-api-auth-rbac-source-artifact-lock.md`
+- `SPEC_GAP-0628-api-auth-rbac-identity-boundary-policy.md`
+- `SPEC_GAP-0629-api-auth-rbac-permission-enforcement-matrix.md`
+- `SPEC_GAP-0630-api-auth-rbac-denied-action-prerequisite-policy.md`
+- `SPEC_GAP-0631-api-auth-rbac-break-glass-consent-prerequisite-policy.md`
+- `SPEC_GAP-0632-api-auth-rbac-audit-dependency-policy.md`
+- `SPEC_GAP-0633-api-auth-rbac-no-enforcement-proof.md`
+- `SPEC_GAP-0634-api-auth-rbac-acceptance-test-pack.md`
+- `SPEC_GAP-0635-api-auth-rbac-human-review-checkpoint.md`
+- `SPEC_GAP-0636-api-client-transport-prerequisite-authorization.md`
+- `SPEC_GAP-0637-api-client-transport-source-artifact-lock.md`
+- `SPEC_GAP-0638-api-client-base-url-environment-policy.md`
+- `SPEC_GAP-0639-api-client-auth-injection-boundary.md`
+- `SPEC_GAP-0640-api-client-retry-timeout-policy.md`
+- `SPEC_GAP-0641-api-client-idempotency-key-policy.md`
+- `SPEC_GAP-0642-api-client-envelope-parsing-runtime-policy.md`
+- `SPEC_GAP-0643-api-client-no-http-transport-proof.md`
+- `SPEC_GAP-0644-api-client-transport-acceptance-test-pack.md`
+- `SPEC_GAP-0645-api-client-transport-human-review-checkpoint.md`
+- `SPEC_GAP-0646-api-audit-access-log-prerequisite-authorization.md`
+- `SPEC_GAP-0647-api-audit-access-log-source-artifact-lock.md`
+- `SPEC_GAP-0648-api-audit-access-log-evidence-label-policy.md`
+- `SPEC_GAP-0649-api-audit-access-log-redaction-policy.md`
+- `SPEC_GAP-0650-api-audit-access-log-storage-dependency-policy.md`
+- `SPEC_GAP-0651-api-audit-access-log-tenant-idempotency-policy.md`
+- `SPEC_GAP-0652-api-audit-access-log-no-persistence-proof.md`
+- `SPEC_GAP-0653-api-audit-access-log-acceptance-test-pack.md`
+- `SPEC_GAP-0654-api-audit-access-log-pr-evidence-pack.md`
+- `SPEC_GAP-0655-api-audit-access-log-human-review-checkpoint.md`
+
+## Implementation Summary
+
+- Extended `@aura/api` with `apiNonHealthReadOnlyMetadataSequencingDecision`, `apiNonHealthReadOnlyMetadataCandidateMatrix`, `apiAuthRbacRuntimePrerequisiteDecisionPack`, `apiAuthRbacRuntimePrerequisiteMatrix`, `apiAuditAccessLogPrerequisiteDecisionPack`, `apiAuditAccessLogPrerequisiteMatrix`, `buildApiRuntimeNextDecisionPacketsReport()`, and `validateApiRuntimeNextDecisionPackets()`.
+- Extended `@aura/api-client` with `apiClientTransportPrerequisiteDecisionPack`, `apiClientTransportPrerequisiteMatrix`, `apiClientTransportPrerequisiteSafety`, `buildApiClientTransportPrerequisiteReport()`, and `validateApiClientTransportPrerequisites()`.
+- Added deterministic smoke coverage proving these four lanes are decision packets only. The existing dev-only health listener remains unchanged and all non-health operations remain unimplemented.
+
+## Tests Run
+
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm --filter @aura/api-client lint`
+- `pnpm --filter @aura/api-client typecheck`
+- `pnpm --filter @aura/api-client test`
+- `pnpm --filter @aura/api-client build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## QA / Healthcare-Safety Review
+
+- This tranche adds decision evidence only. It does not add non-health endpoint handlers, production/cloud listener exposure, auth/RBAC enforcement, denied-action behavior, audit record creation, access-log persistence, database access, API client HTTP transport, event emission, workflow routing, identity-system calls, external-service calls, Azure provisioning, generated patient-like records, writeback, patient communications, clinical decisioning, billing/coding/claim actions, infection-control decisioning, AI behavior, or product behavior.
+- PHI-safe outputs are limited to source-backed operation IDs, route paths, module IDs, HTTP method labels, risk labels, policy labels, prerequisite labels, source artifact paths, SPEC_GAP IDs, counts, and disabled behavior flags.
+
+## Build Hygiene Notes
+
+- `generatedSpecGaps` is expected to remain `0` after the spec index refresh.
+- The known moderate advisory remains follow-up-only under the repo's high/critical security gate policy; this tranche performs no dependency upgrade.
+
+## Next Stop Condition
+
+Stop for human review at Spree 647. A later explicit SPEC_GAP is required before implementing any one of the four decision lanes as executable runtime behavior.
+
+---
+
+# Spree 648-687: Import-Only Read-Only Dashboard Metadata API Handlers
+
+## Status
+
+Completed locally on 2026-05-20 as a stacked branch from `codex/aura-api-next-decision-packets-spree-647`. Human review is required before exposing dashboard routes through any listener, adding auth/RBAC enforcement, audit/access-log persistence, database access, API client transport, event/workflow behavior, Azure exposure, writeback, or product behavior. This tranche activates only import-only read-only dashboard metadata handler functions for the 36 source-backed `GET /api/v6.1/mXX/dashboard` operations.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0656-readonly-dashboard-activation-authorization.md`
+- `SPEC_GAP-0657-readonly-dashboard-source-artifact-lock.md`
+- `SPEC_GAP-0658-readonly-dashboard-route-inventory.md`
+- `SPEC_GAP-0659-readonly-dashboard-non-product-boundary.md`
+- `SPEC_GAP-0660-readonly-dashboard-health-audit-detail-exclusion.md`
+- `SPEC_GAP-0661-readonly-dashboard-dev-listener-exclusion.md`
+- `SPEC_GAP-0662-readonly-dashboard-remaining-disabled-count-lock.md`
+- `SPEC_GAP-0663-readonly-dashboard-human-review-entry.md`
+- `SPEC_GAP-0664-readonly-dashboard-handler-contract.md`
+- `SPEC_GAP-0665-readonly-dashboard-request-metadata-contract.md`
+- `SPEC_GAP-0666-readonly-dashboard-response-envelope-binding.md`
+- `SPEC_GAP-0667-readonly-dashboard-static-data-policy.md`
+- `SPEC_GAP-0668-readonly-dashboard-phi-safe-error-catalog.md`
+- `SPEC_GAP-0669-readonly-dashboard-unknown-route-behavior.md`
+- `SPEC_GAP-0670-readonly-dashboard-forbidden-payload-fields.md`
+- `SPEC_GAP-0671-readonly-dashboard-permissions-auditref-contract.md`
+- `SPEC_GAP-0672-readonly-dashboard-no-listener-proof.md`
+- `SPEC_GAP-0673-readonly-dashboard-no-router-registration-proof.md`
+- `SPEC_GAP-0674-readonly-dashboard-no-auth-enforcement-proof.md`
+- `SPEC_GAP-0675-readonly-dashboard-no-audit-persistence-proof.md`
+- `SPEC_GAP-0676-readonly-dashboard-no-database-proof.md`
+- `SPEC_GAP-0677-readonly-dashboard-no-event-workflow-proof.md`
+- `SPEC_GAP-0678-readonly-dashboard-no-api-client-transport-proof.md`
+- `SPEC_GAP-0679-readonly-dashboard-no-product-behavior-proof.md`
+- `SPEC_GAP-0680-readonly-dashboard-all-route-handler-test-pack.md`
+- `SPEC_GAP-0681-readonly-dashboard-negative-path-test-pack.md`
+- `SPEC_GAP-0682-readonly-dashboard-forbidden-export-scan.md`
+- `SPEC_GAP-0683-readonly-dashboard-generated-freshness-policy.md`
+- `SPEC_GAP-0684-readonly-dashboard-ci-local-gate-integration.md`
+- `SPEC_GAP-0685-readonly-dashboard-registry-report-update.md`
+- `SPEC_GAP-0686-readonly-dashboard-sensitive-output-regression.md`
+- `SPEC_GAP-0687-readonly-dashboard-handler-idempotence-proof.md`
+- `SPEC_GAP-0688-readonly-dashboard-healthcare-safety-review.md`
+- `SPEC_GAP-0689-readonly-dashboard-security-review-pack.md`
+- `SPEC_GAP-0690-readonly-dashboard-release-boundary.md`
+- `SPEC_GAP-0691-readonly-dashboard-known-advisory-note.md`
+- `SPEC_GAP-0692-readonly-dashboard-pr-evidence-pack.md`
+- `SPEC_GAP-0693-readonly-dashboard-next-blocker-index.md`
+- `SPEC_GAP-0694-readonly-dashboard-stack-pr-packaging.md`
+- `SPEC_GAP-0695-readonly-dashboard-human-review-checkpoint.md`
+
+## Implementation Summary
+
+- Extended `@aura/api` with `apiReadOnlyDashboardMetadataRuntimePolicy`, `apiReadOnlyDashboardEndpointDescriptors`, `apiReadOnlyDashboardEndpointHandlers`, `buildApiDashboardMetadataEnvelope()`, `handleApiDashboardMetadataRequest()`, `buildApiReadOnlyDashboardRuntimeReport()`, and `validateApiReadOnlyDashboardRuntime()`.
+- Added exactly 36 import-only dashboard metadata handlers, one per source-backed `GET /api/v6.1/mXX/dashboard` operation from M00 through M35.
+- Dashboard handlers return the canonical response envelope fields only: `requestId`, `tenantId`, `data`, `warnings`, `errors`, `auditRef`, and `permissions`.
+- Dashboard `data` contains only static service metadata, source artifact labels, and disabled behavior flags. It does not include dashboard metrics, analytics, counts, clinical state, billing state, quality state, patient state, or operational state.
+- The existing dev-only health listener remains unchanged and exposes exactly the 36 health routes and 0 dashboard routes.
+- Updated the Spree 608-647 next-decision packet report so dashboard operations are marked `import_only_dashboard_metadata_handler`; all other non-health read-only operations remain sequencing candidates only.
+
+## Tests Run
+
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## QA / Healthcare-Safety Review
+
+- This tranche activates only import-only read-only static dashboard metadata handlers. It does not expose dashboard routes through a listener, start servers, listen on ports, register routers, register endpoint handlers, enforce auth/RBAC, authorize actions, deny real actions, create audit records, persist audit/access logs, access databases, perform API client HTTP transport, emit events, consume events, route workflows, call identity systems, call external systems, provision Azure resources, create synthetic patient records, perform writeback, send patient communications, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control decisioning, perform AI behavior, or implement product behavior.
+- PHI-safe outputs are limited to source-backed operation IDs, route paths, module IDs, HTTP method labels, handler status labels, dashboard metadata policy labels, source artifact labels, response envelope field names, error codes, field paths, expected labels, received JSON type labels, source artifact paths, SPEC_GAP IDs, counts, and disabled behavior flags.
+- This is not a deployable API service and does not prove MVP, pilot, production, compliance, or commercial readiness.
+
+## Build Hygiene Notes
+
+- `generatedSpecGaps` remained `0`.
+- `pnpm ci:security` passed under the repo's high/critical gate policy. It continued to report the known single moderate advisory; this tranche records it as follow-up-only and performs no dependency upgrade.
+
+## Next Stop Condition
+
+Stop for human review at Spree 687. A later explicit SPEC_GAP is required before exposing dashboard routes through any listener, adding auth/RBAC enforcement, audit/access-log persistence, database access, API client transport, event/workflow behavior, Azure exposure, writeback, or product behavior.
+
+---
+
+# Spree 688-727: Dev-Only Read-Only Dashboard Metadata Listener
+
+## Status
+
+Completed locally on 2026-05-20 as a stacked branch from `codex/aura-readonly-dashboard-metadata-api-spree-687`. Human review is required before production/cloud exposure, auth/RBAC enforcement, audit/access-log persistence, database access, API client transport, event/workflow behavior, Azure exposure, writeback, broader non-dashboard endpoints, or product behavior. This tranche exposes only the 36 source-backed dashboard metadata handlers through a separately named explicit-start localhost dev listener.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0696-dev-dashboard-listener-activation-authorization.md`
+- `SPEC_GAP-0697-dev-dashboard-listener-source-artifact-lock.md`
+- `SPEC_GAP-0698-dev-dashboard-listener-route-inventory.md`
+- `SPEC_GAP-0699-dev-dashboard-listener-localhost-boundary.md`
+- `SPEC_GAP-0700-dev-dashboard-listener-explicit-start-lifecycle.md`
+- `SPEC_GAP-0701-dev-dashboard-listener-no-import-autostart.md`
+- `SPEC_GAP-0702-dev-dashboard-listener-envelope-binding.md`
+- `SPEC_GAP-0703-dev-dashboard-listener-phi-safe-error-catalog.md`
+- `SPEC_GAP-0704-dev-dashboard-listener-route-descriptor-registration.md`
+- `SPEC_GAP-0705-dev-dashboard-listener-unknown-health-route-exclusion.md`
+- `SPEC_GAP-0706-dev-dashboard-listener-forbidden-payload-fields.md`
+- `SPEC_GAP-0707-dev-dashboard-listener-security-headers-policy.md`
+- `SPEC_GAP-0708-dev-dashboard-listener-host-normalization-policy.md`
+- `SPEC_GAP-0709-dev-dashboard-listener-no-production-cloud-exposure.md`
+- `SPEC_GAP-0710-dev-dashboard-listener-no-auth-rbac-enforcement.md`
+- `SPEC_GAP-0711-dev-dashboard-listener-no-audit-access-log-persistence.md`
+- `SPEC_GAP-0712-dev-dashboard-listener-all-route-coverage-test-pack.md`
+- `SPEC_GAP-0713-dev-dashboard-listener-negative-path-test-pack.md`
+- `SPEC_GAP-0714-dev-dashboard-listener-live-smoke-test-pack.md`
+- `SPEC_GAP-0715-dev-dashboard-listener-lifecycle-idempotence.md`
+- `SPEC_GAP-0716-dev-dashboard-listener-no-database-proof.md`
+- `SPEC_GAP-0717-dev-dashboard-listener-no-event-workflow-proof.md`
+- `SPEC_GAP-0718-dev-dashboard-listener-no-api-client-transport-proof.md`
+- `SPEC_GAP-0719-dev-dashboard-listener-no-writeback-patient-communication.md`
+- `SPEC_GAP-0720-dev-dashboard-listener-no-product-behavior.md`
+- `SPEC_GAP-0721-dev-dashboard-listener-static-dashboard-data-policy.md`
+- `SPEC_GAP-0722-dev-dashboard-listener-health-listener-non-regression.md`
+- `SPEC_GAP-0723-dev-dashboard-listener-import-runtime-compatibility.md`
+- `SPEC_GAP-0724-dev-dashboard-listener-registry-report-update.md`
+- `SPEC_GAP-0725-dev-dashboard-listener-forbidden-export-scan.md`
+- `SPEC_GAP-0726-dev-dashboard-listener-generated-freshness-policy.md`
+- `SPEC_GAP-0727-dev-dashboard-listener-ci-local-gate-integration.md`
+- `SPEC_GAP-0728-dev-dashboard-listener-healthcare-safety-review.md`
+- `SPEC_GAP-0729-dev-dashboard-listener-security-review.md`
+- `SPEC_GAP-0730-dev-dashboard-listener-release-boundary.md`
+- `SPEC_GAP-0731-dev-dashboard-listener-known-advisory-note.md`
+- `SPEC_GAP-0732-dev-dashboard-listener-pr-evidence-pack.md`
+- `SPEC_GAP-0733-dev-dashboard-listener-next-blocker-index.md`
+- `SPEC_GAP-0734-dev-dashboard-listener-stack-pr-packaging.md`
+- `SPEC_GAP-0735-dev-dashboard-listener-human-review-checkpoint.md`
+
+## Implementation Summary
+
+- Extended `@aura/api` with `apiDevDashboardMetadataListenerPolicy`, `apiDevDashboardMetadataRouteDescriptors`, `buildApiDevDashboardMetadataHttpResponse()`, `createApiDevDashboardMetadataListener()`, `buildApiDevDashboardMetadataListenerReport()`, `validateApiDevDashboardMetadataListener()`, `apiDevDashboardListenerHardeningPolicy`, `buildApiDevDashboardListenerRouteCoverageReport()`, `buildApiDevDashboardListenerHardeningReport()`, and `validateApiDevDashboardListenerHardening()`.
+- Added exactly 36 dev-only dashboard route descriptors, one per source-backed `GET /api/v6.1/mXX/dashboard` operation from M00 through M35.
+- The dashboard listener is explicit-start only, binds only to localhost, uses caller-selected or ephemeral ports, and does not start on import.
+- Dashboard listener responses use canonical envelopes and static service metadata only. They do not include dashboard metrics, analytics, counts, clinical state, billing state, quality state, patient state, operational state, or live dependency state.
+- The existing health listener remains unchanged and still exposes exactly the 36 health routes through `createApiDevHealthMetadataListener()`.
+
+## Tests Run
+
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## QA / Healthcare-Safety Review
+
+- This tranche exposes only dev-only read-only static dashboard metadata routes through an explicit-start localhost listener. It does not expose production or cloud endpoints, auto-start on import, bind to non-localhost addresses, enforce auth/RBAC, authorize actions, deny real actions, create audit records, persist audit/access logs, access databases, perform API client HTTP transport, emit events, consume events, route workflows, call identity systems, call external systems, provision Azure resources, create synthetic patient records, perform writeback, send patient communications, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control decisioning, perform AI behavior, or implement product behavior.
+- PHI-safe outputs are limited to source-backed operation IDs, route paths, module IDs, HTTP method labels, handler status labels, dashboard metadata policy labels, source artifact labels, response envelope field names, error codes, field paths, expected labels, received JSON type labels, source artifact paths, SPEC_GAP IDs, counts, security header labels, and disabled behavior flags.
+- This is not a deployable API service and does not prove MVP, pilot, production, compliance, or commercial readiness.
+
+## Build Hygiene Notes
+
+- `generatedSpecGaps` remained `0`.
+- `pnpm ci:security` passed under the repo's high/critical gate policy. It continued to report the known single moderate advisory; this tranche records it as follow-up-only and performs no dependency upgrade.
+
+## Next Stop Condition
+
+Stop for human review at Spree 727. A later explicit SPEC_GAP is required before production/cloud listener exposure, auth/RBAC enforcement, audit/access-log persistence, database access, API client transport, event/workflow behavior, Azure exposure, writeback, broader endpoint exposure, or product behavior.
+
+---
+
+# Spree 728-767: Dev-Only Combined Health and Dashboard Metadata Listener
+
+## Status
+
+Completed locally on 2026-05-20 as a stacked branch from `codex/aura-dev-dashboard-listener-spree-727`. Human review is required before production/cloud exposure, auth/RBAC enforcement, audit/access-log persistence, database access, API client transport, event/workflow behavior, Azure exposure, writeback, audit/detail/state-changing endpoint exposure, or product behavior. This tranche exposes only the already approved 36 health metadata routes and 36 dashboard metadata routes through a separately named explicit-start localhost dev listener.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0736-dev-combined-listener-activation-authorization.md`
+- `SPEC_GAP-0737-dev-combined-listener-source-artifact-lock.md`
+- `SPEC_GAP-0738-dev-combined-listener-route-inventory.md`
+- `SPEC_GAP-0739-dev-combined-listener-localhost-boundary.md`
+- `SPEC_GAP-0740-dev-combined-listener-explicit-start-lifecycle.md`
+- `SPEC_GAP-0741-dev-combined-listener-no-import-autostart.md`
+- `SPEC_GAP-0742-dev-combined-listener-envelope-binding.md`
+- `SPEC_GAP-0743-dev-combined-listener-phi-safe-error-catalog.md`
+- `SPEC_GAP-0744-dev-combined-listener-route-descriptor-registration.md`
+- `SPEC_GAP-0745-dev-combined-listener-audit-detail-route-exclusion.md`
+- `SPEC_GAP-0746-dev-combined-listener-forbidden-payload-fields.md`
+- `SPEC_GAP-0747-dev-combined-listener-security-headers-policy.md`
+- `SPEC_GAP-0748-dev-combined-listener-host-normalization-policy.md`
+- `SPEC_GAP-0749-dev-combined-listener-no-production-cloud-exposure.md`
+- `SPEC_GAP-0750-dev-combined-listener-no-auth-rbac-enforcement.md`
+- `SPEC_GAP-0751-dev-combined-listener-no-audit-access-log-persistence.md`
+- `SPEC_GAP-0752-dev-combined-listener-all-route-coverage-test-pack.md`
+- `SPEC_GAP-0753-dev-combined-listener-negative-path-test-pack.md`
+- `SPEC_GAP-0754-dev-combined-listener-live-smoke-test-pack.md`
+- `SPEC_GAP-0755-dev-combined-listener-lifecycle-idempotence.md`
+- `SPEC_GAP-0756-dev-combined-listener-no-database-proof.md`
+- `SPEC_GAP-0757-dev-combined-listener-no-event-workflow-proof.md`
+- `SPEC_GAP-0758-dev-combined-listener-no-api-client-transport-proof.md`
+- `SPEC_GAP-0759-dev-combined-listener-no-writeback-patient-communication.md`
+- `SPEC_GAP-0760-dev-combined-listener-no-product-behavior.md`
+- `SPEC_GAP-0761-dev-combined-listener-static-metadata-data-policy.md`
+- `SPEC_GAP-0762-dev-combined-listener-separate-listener-non-regression.md`
+- `SPEC_GAP-0763-dev-combined-listener-import-runtime-compatibility.md`
+- `SPEC_GAP-0764-dev-combined-listener-registry-report-update.md`
+- `SPEC_GAP-0765-dev-combined-listener-forbidden-export-scan.md`
+- `SPEC_GAP-0766-dev-combined-listener-generated-freshness-policy.md`
+- `SPEC_GAP-0767-dev-combined-listener-ci-local-gate-integration.md`
+- `SPEC_GAP-0768-dev-combined-listener-healthcare-safety-review.md`
+- `SPEC_GAP-0769-dev-combined-listener-security-review.md`
+- `SPEC_GAP-0770-dev-combined-listener-release-boundary.md`
+- `SPEC_GAP-0771-dev-combined-listener-known-advisory-note.md`
+- `SPEC_GAP-0772-dev-combined-listener-pr-evidence-pack.md`
+- `SPEC_GAP-0773-dev-combined-listener-next-blocker-index.md`
+- `SPEC_GAP-0774-dev-combined-listener-stack-pr-packaging.md`
+- `SPEC_GAP-0775-dev-combined-listener-human-review-checkpoint.md`
+
+## Implementation Summary
+
+- Extended `@aura/api` with `apiDevCombinedMetadataListenerPolicy`, `apiDevCombinedMetadataRouteDescriptors`, `buildApiDevCombinedMetadataHttpResponse()`, `createApiDevCombinedMetadataListener()`, `buildApiDevCombinedMetadataListenerReport()`, `validateApiDevCombinedMetadataListener()`, `apiDevCombinedListenerHardeningPolicy`, `buildApiDevCombinedListenerRouteCoverageReport()`, `buildApiDevCombinedListenerHardeningReport()`, and `validateApiDevCombinedListenerHardening()`.
+- Added exactly 72 combined dev-only metadata route descriptors: 36 source-backed `GET /api/v6.1/mXX/health` routes and 36 source-backed `GET /api/v6.1/mXX/dashboard` routes.
+- The combined listener is explicit-start only, binds only to localhost, uses caller-selected or ephemeral ports, and does not start on import.
+- Combined listener responses delegate only to the existing health and dashboard metadata response helpers. They use canonical envelopes and static metadata only.
+- Audit routes, detail routes, state-changing routes, unknown routes, query strings, and request bodies are rejected with PHI-safe metadata and no raw-value echo.
+- The separate health listener and separate dashboard listener remain available and unchanged.
+
+## Tests Run
+
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## QA / Healthcare-Safety Review
+
+- This tranche exposes only dev-only read-only static health and dashboard metadata routes through an explicit-start localhost listener. It does not expose production or cloud endpoints, auto-start on import, bind to non-localhost addresses, enforce auth/RBAC, authorize actions, deny real actions, create audit records, persist audit/access logs, access databases, perform API client HTTP transport, emit events, consume events, route workflows, call identity systems, call external systems, provision Azure resources, create synthetic patient records, perform writeback, send patient communications, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control decisioning, perform AI behavior, or implement product behavior.
+- PHI-safe outputs are limited to source-backed operation IDs, route paths, module IDs, metadata family labels, HTTP method labels, handler status labels, source artifact labels, response envelope field names, error codes, field paths, expected labels, received JSON type labels, source artifact paths, SPEC_GAP IDs, counts, security header labels, and disabled behavior flags.
+- This is not a deployable API service and does not prove MVP, pilot, production, compliance, or commercial readiness.
+
+## Build Hygiene Notes
+
+- `generatedSpecGaps` remained `0`.
+- `pnpm ci:security` passed under the repo's high/critical gate policy. It continued to report the known single moderate advisory; this tranche records it as follow-up-only and performs no dependency upgrade.
+
+## Next Stop Condition
+
+Stop for human review at Spree 767. A later explicit SPEC_GAP is required before production/cloud listener exposure, auth/RBAC enforcement, audit/access-log persistence, database access, API client transport, event/workflow behavior, Azure exposure, writeback, audit/detail/state-changing endpoint exposure, or product behavior.
+
+---
+
+# Spree 768-807: Production Listener Exposure Decision Pack
+
+## Status
+
+Completed locally on 2026-05-20 as a stacked branch from `codex/aura-dev-combined-metadata-listener-spree-767`. Human review is required before any production/cloud listener exposure, non-localhost binding, ingress, TLS termination, secret or credential handling, auth/RBAC enforcement, audit/access-log persistence, rate limiting, observability pipeline, database access, API client transport, event/workflow behavior, Azure exposure, writeback, broader endpoint exposure, or product behavior. This tranche is metadata-only and recommends a future production metadata listener security-boundary SPEC_GAP without implementing it.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0776-production-listener-activation-inventory.md`
+- `SPEC_GAP-0777-production-listener-source-artifact-lock.md`
+- `SPEC_GAP-0778-production-listener-route-scope-matrix.md`
+- `SPEC_GAP-0779-production-listener-non-localhost-binding-blocker.md`
+- `SPEC_GAP-0780-production-listener-environment-configuration-boundary.md`
+- `SPEC_GAP-0781-production-listener-tls-termination-boundary.md`
+- `SPEC_GAP-0782-production-listener-auth-rbac-prerequisite-matrix.md`
+- `SPEC_GAP-0783-production-listener-audit-access-log-prerequisite-matrix.md`
+- `SPEC_GAP-0784-production-listener-rate-limit-abuse-boundary.md`
+- `SPEC_GAP-0785-production-listener-cors-security-header-policy.md`
+- `SPEC_GAP-0786-production-listener-health-dashboard-candidate-pack.md`
+- `SPEC_GAP-0787-production-listener-audit-detail-state-changing-exclusion.md`
+- `SPEC_GAP-0788-production-listener-no-azure-provisioning-proof.md`
+- `SPEC_GAP-0789-production-listener-no-secret-credential-boundary.md`
+- `SPEC_GAP-0790-production-listener-no-database-proof.md`
+- `SPEC_GAP-0791-production-listener-no-api-client-transport-proof.md`
+- `SPEC_GAP-0792-production-listener-no-event-workflow-proof.md`
+- `SPEC_GAP-0793-production-listener-no-writeback-patient-communication-proof.md`
+- `SPEC_GAP-0794-production-listener-no-product-behavior-proof.md`
+- `SPEC_GAP-0795-production-listener-error-redaction-policy.md`
+- `SPEC_GAP-0796-production-listener-observability-placeholder-policy.md`
+- `SPEC_GAP-0797-production-listener-tenant-context-boundary.md`
+- `SPEC_GAP-0798-production-listener-request-correlation-boundary.md`
+- `SPEC_GAP-0799-production-listener-dependency-state-policy.md`
+- `SPEC_GAP-0800-production-listener-acceptance-test-pack.md`
+- `SPEC_GAP-0801-production-listener-local-ci-gate-integration.md`
+- `SPEC_GAP-0802-production-listener-forbidden-export-scan.md`
+- `SPEC_GAP-0803-production-listener-route-count-lock.md`
+- `SPEC_GAP-0804-production-listener-unknown-route-safety.md`
+- `SPEC_GAP-0805-production-listener-healthcare-safety-review.md`
+- `SPEC_GAP-0806-production-listener-security-review-pack.md`
+- `SPEC_GAP-0807-production-listener-release-boundary.md`
+- `SPEC_GAP-0808-production-listener-known-advisory-note.md`
+- `SPEC_GAP-0809-production-listener-pr-evidence-pack.md`
+- `SPEC_GAP-0810-production-listener-human-approval-decision-options.md`
+- `SPEC_GAP-0811-production-listener-rollback-disablement-policy.md`
+- `SPEC_GAP-0812-production-listener-stack-pr-packaging.md`
+- `SPEC_GAP-0813-production-listener-next-blocker-index.md`
+- `SPEC_GAP-0814-production-listener-generated-freshness-policy.md`
+- `SPEC_GAP-0815-production-listener-human-review-checkpoint.md`
+
+## Implementation Summary
+
+- Extended `@aura/api` with `apiProductionListenerExposureDecisionPack`, `apiProductionListenerActivationPrerequisiteMatrix`, `apiProductionListenerRouteExposureMatrix`, `apiProductionListenerExposureBlockerRegister`, `recommendedNextApiProductionListenerLane`, `buildApiProductionListenerDecisionPackReport()`, and `validateApiProductionListenerDecisionPack()`.
+- Locked the future production listener candidate scope to the already source-backed 72 metadata routes: 36 health routes and 36 dashboard routes.
+- Recorded zero production-exposed routes, zero cloud-exposed routes, zero production handlers, and zero production-router registrations.
+- Added prerequisite and blocker metadata for non-localhost binding, environment configuration, TLS/ingress, auth/RBAC, audit/access logs, rate limiting, CORS/security headers, production acceptance tests, Azure/cloud exposure, secrets, database access, API client transport, events/workflows, writeback, patient communication, and product behavior.
+- Updated the API registry report and runtime-next decision packet evidence so the production listener decision state is visible but non-executable.
+
+## Tests Run
+
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## QA / Healthcare-Safety Review
+
+- This tranche adds production-listener decision metadata only. It does not expose production or cloud endpoints, auto-start on import, bind to non-localhost addresses, register production routers, enforce auth/RBAC, authorize actions, deny real actions, create audit records, persist audit/access logs, access databases, perform API client HTTP transport, emit events, consume events, route workflows, call identity systems, call external systems, provision Azure resources, create synthetic patient records, perform writeback, send patient communications, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control decisioning, perform AI behavior, or implement product behavior.
+- PHI-safe outputs are limited to source-backed operation IDs, route paths, module IDs, metadata family labels, HTTP method labels, route family labels, environment labels, host boundary labels, policy gate IDs, source artifact paths, SPEC_GAP IDs, counts, and disabled behavior flags.
+- This is not a deployable API service and does not prove MVP, pilot, production, compliance, or commercial readiness.
+
+## Build Hygiene Notes
+
+- `generatedSpecGaps` remained `0`.
+- `pnpm ci:security` passed under the repo's high/critical gate policy. It continued to report the known single moderate advisory; this tranche records it as follow-up-only and performs no dependency upgrade.
+
+## Next Stop Condition
+
+Stop for human review at Spree 807. A later explicit SPEC_GAP is required before implementing the recommended production metadata listener security-boundary lane or any production/cloud listener exposure, non-localhost binding, auth/RBAC enforcement, audit/access-log persistence, database access, API client transport, event/workflow behavior, Azure provisioning/exposure, writeback, broader endpoint exposure, or product behavior.
+
+---
+
+# Spree 808-847: Production Metadata Listener Security Boundary
+
+## Status
+
+Completed locally on 2026-05-20 as a stacked branch from `codex/aura-production-listener-decision-pack-spree-807`. Human review is required before any production listener implementation, production/cloud exposure, non-localhost binding, TLS termination, certificate or secret handling, live token validation, auth/RBAC enforcement, audit/access-log persistence, rate-limit evaluation, telemetry emission, runtime request logging, database access, API client transport, event/workflow behavior, Azure provisioning/exposure, writeback, broader endpoint exposure, or product behavior. This tranche is metadata-only and defines the security-boundary review packet for a future production metadata listener activation SPEC_GAP.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0816-production-metadata-listener-security-boundary-authorization.md`
+- `SPEC_GAP-0817-production-metadata-listener-source-artifact-lock.md`
+- `SPEC_GAP-0818-production-metadata-listener-host-binding-boundary.md`
+- `SPEC_GAP-0819-production-metadata-listener-ingress-gateway-boundary.md`
+- `SPEC_GAP-0820-production-metadata-listener-tls-certificate-boundary.md`
+- `SPEC_GAP-0821-production-metadata-listener-environment-config-boundary.md`
+- `SPEC_GAP-0822-production-metadata-listener-security-header-boundary.md`
+- `SPEC_GAP-0823-production-metadata-listener-cors-origin-boundary.md`
+- `SPEC_GAP-0824-production-metadata-listener-auth-posture-boundary.md`
+- `SPEC_GAP-0825-production-metadata-listener-rbac-posture-boundary.md`
+- `SPEC_GAP-0826-production-metadata-listener-audit-access-log-boundary.md`
+- `SPEC_GAP-0827-production-metadata-listener-tenant-context-boundary.md`
+- `SPEC_GAP-0828-production-metadata-listener-error-redaction-boundary.md`
+- `SPEC_GAP-0829-production-metadata-listener-rate-limit-boundary.md`
+- `SPEC_GAP-0830-production-metadata-listener-request-size-timeout-boundary.md`
+- `SPEC_GAP-0831-production-metadata-listener-observability-boundary.md`
+- `SPEC_GAP-0832-production-metadata-listener-health-dependency-probe-boundary.md`
+- `SPEC_GAP-0833-production-metadata-listener-abuse-lockout-boundary.md`
+- `SPEC_GAP-0834-production-metadata-listener-feature-flag-disablement-boundary.md`
+- `SPEC_GAP-0835-production-metadata-listener-rollback-command-boundary.md`
+- `SPEC_GAP-0836-production-metadata-listener-incident-handoff-boundary.md`
+- `SPEC_GAP-0837-production-metadata-listener-readiness-claim-boundary.md`
+- `SPEC_GAP-0838-production-metadata-listener-zero-exposure-acceptance.md`
+- `SPEC_GAP-0839-production-metadata-listener-zero-cloud-exposure-acceptance.md`
+- `SPEC_GAP-0840-production-metadata-listener-candidate-route-count-lock.md`
+- `SPEC_GAP-0841-production-metadata-listener-no-runtime-security-controls-proof.md`
+- `SPEC_GAP-0842-production-metadata-listener-no-audit-log-persistence-proof.md`
+- `SPEC_GAP-0843-production-metadata-listener-no-azure-provisioning-proof-v2.md`
+- `SPEC_GAP-0844-production-metadata-listener-no-product-behavior-proof-v2.md`
+- `SPEC_GAP-0845-production-metadata-listener-sensitive-output-regression.md`
+- `SPEC_GAP-0846-production-metadata-listener-forbidden-export-regression.md`
+- `SPEC_GAP-0847-production-metadata-listener-local-ci-gate-pack.md`
+- `SPEC_GAP-0848-production-metadata-listener-healthcare-safety-review.md`
+- `SPEC_GAP-0849-production-metadata-listener-security-review-pack.md`
+- `SPEC_GAP-0850-production-metadata-listener-release-boundary-v2.md`
+- `SPEC_GAP-0851-production-metadata-listener-known-advisory-note-v2.md`
+- `SPEC_GAP-0852-production-metadata-listener-pr-evidence-pack.md`
+- `SPEC_GAP-0853-production-metadata-listener-next-blocker-index.md`
+- `SPEC_GAP-0854-production-metadata-listener-stack-pr-packaging.md`
+- `SPEC_GAP-0855-production-metadata-listener-human-review-checkpoint.md`
+
+## Implementation Summary
+
+- Extended `@aura/api` with `apiProductionMetadataListenerSecurityBoundaryPolicy`, `apiProductionMetadataListenerHostIngressBoundaryMatrix`, `apiProductionMetadataListenerAuthAuditBoundaryMatrix`, `apiProductionMetadataListenerOperationalControlMatrix`, `apiProductionMetadataListenerRollbackDisablementMatrix`, `apiProductionMetadataListenerSecurityAcceptanceMatrix`, `buildApiProductionMetadataListenerSecurityBoundaryReport()`, and `validateApiProductionMetadataListenerSecurityBoundary()`.
+- Defined host/ingress, TLS/certificate, environment configuration, security header, CORS, auth/RBAC, audit/access-log, tenant context, error redaction, rate-limit, timeout, observability, dependency-probe, abuse/lockout, rollback, disablement, and readiness-claim boundaries as metadata only.
+- Preserved zero production-exposed routes, zero cloud-exposed routes, and 72 source-backed future metadata candidates.
+- Updated the API registry report and runtime-next decision packet evidence so the security-boundary status is visible but non-executable.
+
+## Tests Run
+
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## QA / Healthcare-Safety Review
+
+- This tranche adds production metadata listener security-boundary metadata only. It does not expose production or cloud endpoints, auto-start on import, bind to non-localhost addresses, terminate TLS, read secrets or certificates, validate live tokens, register production routers, enforce auth/RBAC, authorize actions, deny real actions, create audit records, persist audit/access logs, evaluate rate limits, emit telemetry, log runtime requests, access databases, perform API client HTTP transport, emit events, consume events, route workflows, call identity systems, call external systems, provision Azure resources, create synthetic patient records, perform writeback, send patient communications, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control decisioning, perform AI behavior, or implement product behavior.
+- PHI-safe outputs are limited to source-backed operation IDs, route paths, module IDs, metadata family labels, HTTP method labels, environment labels, host boundary labels, ingress boundary labels, auth posture labels, audit posture labels, rate-limit posture labels, observability posture labels, rollback posture labels, source artifact paths, SPEC_GAP IDs, counts, and disabled behavior flags.
+- Healthcare-safety review found no autonomous diagnosis, coding, medical necessity, charges/claims, orders, denial of care, coercive collections, unsafe infection-control bypass, unsupported risk-adjustment behavior, real PHI, or secrets.
+- This is not a deployable API service and does not prove MVP, pilot, production, compliance, or commercial readiness.
+
+## Build Hygiene Notes
+
+- `generatedSpecGaps` remained `0`.
+- `pnpm ci:security` passed under the repo's high/critical gate policy. It continued to report the known single moderate advisory; this tranche records it as follow-up-only and performs no dependency upgrade.
+
+## Next Stop Condition
+
+Stop for human review at Spree 847. A later explicit SPEC_GAP is required before implementing production/cloud listener exposure, non-localhost binding, TLS/certificate handling, live auth/RBAC enforcement, audit/access-log persistence, rate-limit evaluation, observability emission, database access, API client transport, event/workflow behavior, Azure provisioning/exposure, writeback, broader endpoint exposure, or product behavior.
+
+---
+
+# Spree 848-887: Production Metadata Listener Activation Readiness Pack
+
+## Status
+
+Completed locally on 2026-05-20 as a stacked branch from `codex/aura-production-security-boundary-spree-847`. Human review is required before any executable production metadata listener activation, production/cloud exposure, non-localhost binding, TLS termination, certificate or secret handling, live token validation, auth/RBAC enforcement, audit/access-log persistence, rate-limit evaluation, telemetry emission, runtime request logging, database access, API client transport, event/workflow behavior, Azure provisioning/exposure, writeback, broader endpoint exposure, or product behavior. This tranche is metadata-only and defines activation-readiness evidence for a future production metadata listener activation SPEC_GAP.
+
+## Completed SPEC_GAPs
+
+- `SPEC_GAP-0856-production-metadata-listener-activation-readiness-authorization.md`
+- `SPEC_GAP-0857-production-metadata-listener-activation-source-lock.md`
+- `SPEC_GAP-0858-production-metadata-listener-activation-route-scope-lock.md`
+- `SPEC_GAP-0859-production-metadata-listener-activation-environment-readiness.md`
+- `SPEC_GAP-0860-production-metadata-listener-activation-security-boundary-readiness.md`
+- `SPEC_GAP-0861-production-metadata-listener-activation-auth-rbac-readiness.md`
+- `SPEC_GAP-0862-production-metadata-listener-activation-audit-access-log-readiness.md`
+- `SPEC_GAP-0863-production-metadata-listener-activation-rate-limit-readiness.md`
+- `SPEC_GAP-0864-production-metadata-listener-activation-observability-readiness.md`
+- `SPEC_GAP-0865-production-metadata-listener-activation-rollback-disablement-readiness.md`
+- `SPEC_GAP-0866-production-metadata-listener-activation-acceptance-criteria.md`
+- `SPEC_GAP-0867-production-metadata-listener-activation-zero-exposure-proof.md`
+- `SPEC_GAP-0868-production-metadata-listener-activation-zero-cloud-exposure-proof.md`
+- `SPEC_GAP-0869-production-metadata-listener-activation-no-secret-read-proof.md`
+- `SPEC_GAP-0870-production-metadata-listener-activation-no-token-validation-proof.md`
+- `SPEC_GAP-0871-production-metadata-listener-activation-no-rbac-enforcement-proof.md`
+- `SPEC_GAP-0872-production-metadata-listener-activation-no-audit-persistence-proof.md`
+- `SPEC_GAP-0873-production-metadata-listener-activation-no-rate-limit-runtime-proof.md`
+- `SPEC_GAP-0874-production-metadata-listener-activation-no-telemetry-proof.md`
+- `SPEC_GAP-0875-production-metadata-listener-activation-no-database-proof.md`
+- `SPEC_GAP-0876-production-metadata-listener-activation-no-api-client-proof.md`
+- `SPEC_GAP-0877-production-metadata-listener-activation-no-event-workflow-proof.md`
+- `SPEC_GAP-0878-production-metadata-listener-activation-no-writeback-communication-proof.md`
+- `SPEC_GAP-0879-production-metadata-listener-activation-no-product-behavior-proof.md`
+- `SPEC_GAP-0880-production-metadata-listener-activation-sensitive-output-regression.md`
+- `SPEC_GAP-0881-production-metadata-listener-activation-forbidden-export-regression.md`
+- `SPEC_GAP-0882-production-metadata-listener-activation-generated-freshness.md`
+- `SPEC_GAP-0883-production-metadata-listener-activation-local-ci-gate-pack.md`
+- `SPEC_GAP-0884-production-metadata-listener-activation-healthcare-safety-review.md`
+- `SPEC_GAP-0885-production-metadata-listener-activation-security-review-pack.md`
+- `SPEC_GAP-0886-production-metadata-listener-activation-release-boundary.md`
+- `SPEC_GAP-0887-production-metadata-listener-activation-known-advisory-note.md`
+- `SPEC_GAP-0888-production-metadata-listener-activation-pr-evidence-pack.md`
+- `SPEC_GAP-0889-production-metadata-listener-activation-human-decision-options.md`
+- `SPEC_GAP-0890-production-metadata-listener-activation-rollout-blocker-index.md`
+- `SPEC_GAP-0891-production-metadata-listener-activation-rollback-command-pack.md`
+- `SPEC_GAP-0892-production-metadata-listener-activation-reviewer-checklist.md`
+- `SPEC_GAP-0893-production-metadata-listener-activation-next-blocker-index.md`
+- `SPEC_GAP-0894-production-metadata-listener-activation-stack-pr-packaging.md`
+- `SPEC_GAP-0895-production-metadata-listener-activation-human-review-checkpoint.md`
+
+## Implementation Summary
+
+- Extended `@aura/api` with `apiProductionMetadataListenerActivationReadinessPolicy`, `apiProductionMetadataListenerActivationChecklist`, `apiProductionMetadataListenerEnvironmentReadinessMatrix`, `apiProductionMetadataListenerSecurityControlReadinessMatrix`, `apiProductionMetadataListenerAcceptanceCriteriaMatrix`, `recommendedProductionMetadataListenerActivationDecision`, `buildApiProductionMetadataListenerActivationReadinessReport()`, and `validateApiProductionMetadataListenerActivationReadiness()`.
+- Locked the readiness pack to the existing 72 source-backed metadata listener candidates: 36 health routes and 36 dashboard routes.
+- Preserved zero production-exposed routes, zero cloud-exposed routes, zero production handlers, and zero production listener activation.
+- Recorded environment, security, audit, auth/RBAC, observability, rollback, and acceptance checklist statuses only as `blocked_until_future_spec_gap` or `metadata_only_defined_for_future_review`.
+- Updated the API registry report and runtime-next decision packet evidence so the activation-readiness state is visible but non-executable.
+
+## Tests Run
+
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## QA / Healthcare-Safety Review
+
+- This tranche adds production metadata listener activation-readiness metadata only. It does not expose production or cloud endpoints, auto-start on import, bind to non-localhost addresses, terminate TLS, read secrets or certificates, validate live tokens, register production routers, enforce auth/RBAC, authorize actions, deny real actions, create audit records, persist audit/access logs, evaluate rate limits, emit telemetry, log runtime requests, access databases, perform API client HTTP transport, emit events, consume events, replay events, create dead letters, route workflows, call identity systems, call external systems, provision Azure resources, create synthetic patient records, perform writeback, send patient communications, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control decisioning, perform AI behavior, or implement product behavior.
+- PHI-safe outputs are limited to source-backed operation IDs, route paths, module IDs, route IDs, HTTP method labels, environment labels, security control IDs, acceptance criterion IDs, source artifact paths, SPEC_GAP IDs, counts, and disabled behavior flags.
+- Healthcare-safety review found no autonomous diagnosis, coding, medical necessity, charges/claims, orders, denial of care, coercive collections, unsafe infection-control bypass, unsupported risk-adjustment behavior, real PHI, or secrets.
+- This is not a deployable API service and does not prove MVP, pilot, production, compliance, or commercial readiness.
+
+## Build Hygiene Notes
+
+- `generatedSpecGaps` remained `0`.
+- `pnpm ci:security` passed under the repo's high/critical gate policy. It continued to report the known single moderate advisory; this tranche records it as follow-up-only and performs no dependency upgrade.
+
+## Next Stop Condition
+
+Stop for human review at Spree 887. A later explicit SPEC_GAP is required before implementing any executable production metadata listener, production/cloud listener exposure, non-localhost binding, TLS/certificate handling, live auth/RBAC enforcement, audit/access-log persistence, rate-limit evaluation, observability emission, database access, API client transport, event/workflow behavior, Azure provisioning/exposure, writeback, broader endpoint exposure, or product behavior.
+
+# Spree 888-896: M07 Synthetic PreVisit Operational Slice
+
+## Status
+
+Implemented locally on 2026-05-21 as the first meaningful browser-visible product slice after the Spree 887 production activation-readiness checkpoint. This tranche moves only M07 PreVisit from generic static shells into a deterministic local synthetic operational workbench. It remains synthetic-only and does not activate PHI, live APIs, databases, RBAC/ABAC enforcement, audit persistence, event emission, workflow routing, patient communication, writeback, clinical decisioning, billing/coding/claim actions, infection-control decisions, AI behavior, or product-readiness claims.
+
+## SPEC_GAP Resolved
+
+- `SPEC_GAP-0896-m07-synthetic-previsit-operational-slice.md`
+
+## Source Artifacts Used
+
+- `AGENTS.md`
+- `docs/design-handoff/product-brief.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- `docs/design-handoff/data-contracts.md`
+- `docs/design-handoff/component-needs.md`
+- `docs/design-handoff/figma-prompt.md`
+- `docs/design-handoff/backend-boundaries.md`
+- `docs/generated/spec-index.md`
+- `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Route_Map_v6_1.json`
+- `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Screen_Catalog_v6_1.json`
+- `apps/web/src/previsit-shells.mjs`
+
+## Implementation Evidence
+
+- Added local synthetic M07 PreVisit scenario metadata and validation helpers for `@aura/web`.
+- Replaced the M07 generic shell renderer with a richer browser-visible synthetic operational workbench across all five existing M07 routes.
+- Added local-only visit selection, task status filtering, selected-visit detail, huddle preview, readiness-lock preview, source trace panel, and disabled action rail.
+- Preserved the existing M07 route contract: `/app/m07/pre-visit-command-center`, `/app/m07/day-before-scrub-board`, `/app/m07/huddle-board`, `/app/m07/readiness-lock-console`, and `/app/m07/np-handoff-builder`.
+- Included the `docs/design-handoff/` pack as the design reference artifact for the slice.
+
+## Safety Boundary
+
+This tranche uses fixture-safe labels only, such as synthetic visit labels, owner role labels, readiness labels, source-reference labels, counts, due-window labels, disabled-action labels, and `auditRef: not_persisted`. It does not use patient names, MRNs, DOBs, addresses, phone/email, payer/member IDs, chart IDs, claim IDs, diagnosis text, medication text, billing text, clinical free text, AI output, secrets, tokens, payload snippets, or live integration data.
+
+## Tests Run
+
+- `pnpm --filter @aura/web lint` - passed.
+- `pnpm --filter @aura/web typecheck` - passed.
+- `pnpm --filter @aura/web test` - passed; 72 web smoke checks ran, including M07 synthetic PreVisit slice assertions.
+- `pnpm spec:index --check` - passed; `generatedSpecGaps` remained `0`.
+- `pnpm contracts:check` - passed; generated contract counts remained source-backed.
+- `pnpm lint` - passed.
+- `pnpm typecheck` - passed.
+- `pnpm test` - passed.
+- `pnpm ci:security` - passed under the repo's high/critical gate policy; the known single moderate advisory remains follow-up-only.
+- `git diff --check` - passed.
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build` - smoke phase passed, but the `next build` subprocess hung without output and was killed; this remains a local build-runner follow-up.
+- Local dev server verification passed for all five M07 routes with HTTP 200 responses and visible synthetic operational slice markers.
+
+## Next Stop Condition
+
+Stop for human review after the M07 synthetic operational slice gates pass. A later explicit SPEC_GAP is required before adding persistence, live API wiring, RBAC/ABAC enforcement, audit persistence, event/workflow behavior, EHR/PM writeback, patient communication, AI handoff generation, clinical decisioning, billing/coding/claim behavior, or extending the workflow into M16 Rooming and M17 NP Cockpit.
+
+# Spree 897-926: M07 Stabilization and Synthetic Handoff Bridge
+
+## Status
+
+Implemented locally on 2026-05-21 as the next meaningful browser-visible slice after Spree 896. This tranche stabilizes the M07 synthetic PreVisit workbench, resolves the ignored Next.js cache build blocker, and adds a read-only synthetic handoff bridge from M07-S05 into M16-S05 and M17-S04. It remains local, synthetic, and non-executable.
+
+## SPEC_GAPs Resolved
+
+- `SPEC_GAP-0897-web-build-runner-stabilization.md`
+- `SPEC_GAP-0898-m07-route-specific-workbench-depth.md`
+- `SPEC_GAP-0899-m07-local-interaction-accessibility.md`
+- `SPEC_GAP-0900-m07-empty-error-degraded-state-pack.md`
+- `SPEC_GAP-0901-m07-disabled-action-regression-pack.md`
+- `SPEC_GAP-0902-m07-synthetic-fixture-hygiene.md`
+- `SPEC_GAP-0903-m07-design-handoff-alignment-update.md`
+- `SPEC_GAP-0904-m07-browser-route-verification.md`
+- `SPEC_GAP-0905-m07-stabilization-checkpoint.md`
+- `SPEC_GAP-0906-m07-m16-m17-handoff-bridge-source-lock.md`
+- `SPEC_GAP-0907-synthetic-handoff-contract.md`
+- `SPEC_GAP-0908-m16-final-handoff-readonly-bridge.md`
+- `SPEC_GAP-0909-m17-source-linked-handoff-readonly-bridge.md`
+- `SPEC_GAP-0910-m16-m17-shell-preservation.md`
+- `SPEC_GAP-0911-handoff-bridge-disabled-actions.md`
+- `SPEC_GAP-0912-handoff-bridge-source-trace-panel.md`
+- `SPEC_GAP-0913-handoff-bridge-state-pack.md`
+- `SPEC_GAP-0914-handoff-bridge-local-navigation.md`
+- `SPEC_GAP-0915-handoff-bridge-healthcare-safety-review.md`
+- `SPEC_GAP-0916-handoff-bridge-fixture-hygiene.md`
+- `SPEC_GAP-0917-handoff-bridge-no-runtime-side-effects.md`
+- `SPEC_GAP-0918-m07-m16-m17-smoke-coverage.md`
+- `SPEC_GAP-0919-design-handoff-bridge-update.md`
+- `SPEC_GAP-0920-build-ledger-bridge-checkpoint.md`
+- `SPEC_GAP-0921-m07-m16-m17-review-summary.md`
+- `SPEC_GAP-0922-next-meaningful-slice-decision-pack.md`
+- `SPEC_GAP-0923-m16-rooming-future-blocker-index.md`
+- `SPEC_GAP-0924-m17-np-cockpit-future-blocker-index.md`
+- `SPEC_GAP-0925-m07-to-m17-qa-checkpoint.md`
+- `SPEC_GAP-0926-human-review-checkpoint.md`
+
+## Source Artifacts Used
+
+- `AGENTS.md`
+- `docs/generated/spec-index.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- `docs/design-handoff/data-contracts.md`
+- `docs/design-handoff/component-needs.md`
+- `docs/design-handoff/figma-prompt.md`
+- `docs/design-handoff/backend-boundaries.md`
+- `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Route_Map_v6_1.json`
+- `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Screen_Catalog_v6_1.json`
+- `apps/web/src/m07-synthetic-previsit-slice.mjs`
+- `apps/web/src/previsit-shells.mjs`
+- `apps/web/src/rooming-shells.mjs`
+- `apps/web/src/np-cockpit-shells.mjs`
+
+## Implementation Evidence
+
+- Cleaned only ignored `apps/web/.next` build output to resolve the local `next build` hang from stale/suffixed generated cache directories; the focused and full builds now pass.
+- Added route-specific M07 panels for command-center priority view, day-before owner/status task board, huddle exceptions, readiness-lock blocker review, draft NP handoff, and static state coverage.
+- Added shared synthetic handoff metadata: `m07SyntheticPreVisitHandoffPreview`, `m07M16M17SyntheticHandoffBridge`, `buildM07M16M17SyntheticHandoffBridgeReport()`, and `validateM07M16M17SyntheticHandoffBridge()`.
+- Replaced only `/app/m16/final-handoff-screen` and `/app/m17/source-linked-handoff-viewer` with read-only synthetic handoff bridge views. All other M16 and M17 routes remain static source-detail shells.
+- Updated web smoke coverage for M07, M16, and M17 to prove bridge screen locks, local non-persistent selection, disabled high-risk actions, fixture hygiene, and no runtime side effects.
+- Updated the design handoff pack so Figma/design work can prioritize the seven built synthetic workflow routes without treating them as live clinical, billing, audit, writeback, or integration behavior.
+
+## Browser Verification
+
+Local browser verification passed on `http://127.0.0.1:3047` for:
+
+- `/app/m07/pre-visit-command-center`
+- `/app/m07/day-before-scrub-board`
+- `/app/m07/huddle-board`
+- `/app/m07/readiness-lock-console`
+- `/app/m07/np-handoff-builder`
+- `/app/m16/final-handoff-screen`
+- `/app/m17/source-linked-handoff-viewer`
+
+Review screenshots were saved under ignored `.codex-session/screenshots/`.
+
+## Safety Boundary
+
+This tranche uses fixture-safe labels only: synthetic visit labels, role labels, readiness labels, status labels, counts, source references, module/screen/route IDs, operation/event/test references, disabled-action labels, and `auditRef: not_persisted`. It does not use patient names, MRNs, DOBs, addresses, phone/email, payer/member IDs, chart IDs, claim IDs, diagnosis text, medication text, billing text, clinical free text, AI output, secrets, tokens, payload snippets, external IDs, or live integration data.
+
+It does not complete rooming, record vitals, perform screening, execute standing orders, perform telehealth pre-rooming, triage red flags, finalize or acknowledge handoffs, provide NP decision support, complete chart review, perform supervision review, call APIs, persist state, enforce RBAC/ABAC, create or persist audit records, emit events, route workflows, send patient communications, write back, make clinical decisions, perform billing/coding/claim actions, determine medical necessity, override infection-control rules, execute AI behavior, or claim product readiness.
+
+## Tests Run
+
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+
+## Build Hygiene Notes
+
+- `generatedSpecGaps` remained `0`.
+- `pnpm ci:security` passed under the repo's high/critical gate policy and continued to report the known single moderate advisory as follow-up-only.
+- The full workspace build generated 183 static pages.
+
+## Next Stop Condition
+
+Stop for human review at Spree 926. A later explicit SPEC_GAP is required before implementing live M16 rooming behavior, M17 NP Cockpit behavior, persistence, live API wiring, RBAC/ABAC enforcement, audit persistence, event/workflow behavior, EHR/PM writeback, patient communication, AI handoff generation, clinical decisioning, billing/coding/claim behavior, infection-control automation, or broader runtime integrations.
+# Spree 927-946: M16 Synthetic Rooming Workbench And M17 Read-Only NP Cockpit
+
+## Status
+
+Implemented locally on 2026-05-21 as the next meaningful browser-visible product slice after the M07-to-M16/M17 handoff bridge. This tranche replaces the remaining generic M16 and M17 static shell pages with synthetic, source-backed workbench views while preserving the existing route contract and all safety boundaries.
+
+## SPEC_GAPs Resolved
+
+- `SPEC_GAP-0927-m16-synthetic-rooming-workbench-activation.md`
+- `SPEC_GAP-0928-m16-rooming-source-lock.md`
+- `SPEC_GAP-0929-m16-local-interaction-accessibility.md`
+- `SPEC_GAP-0930-m16-state-disabled-action-pack.md`
+- `SPEC_GAP-0931-m16-fixture-hygiene.md`
+- `SPEC_GAP-0932-m16-no-runtime-side-effects.md`
+- `SPEC_GAP-0933-m16-healthcare-safety-review.md`
+- `SPEC_GAP-0934-m16-browser-route-verification.md`
+- `SPEC_GAP-0935-m16-smoke-coverage.md`
+- `SPEC_GAP-0936-m16-rooming-checkpoint.md`
+- `SPEC_GAP-0937-m17-readonly-np-cockpit-activation.md`
+- `SPEC_GAP-0938-m17-source-lock.md`
+- `SPEC_GAP-0939-m17-local-interaction-accessibility.md`
+- `SPEC_GAP-0940-m17-state-disabled-action-pack.md`
+- `SPEC_GAP-0941-m17-fixture-hygiene.md`
+- `SPEC_GAP-0942-m17-no-runtime-side-effects.md`
+- `SPEC_GAP-0943-m17-healthcare-safety-review.md`
+- `SPEC_GAP-0944-m17-browser-route-verification.md`
+- `SPEC_GAP-0945-m17-smoke-coverage.md`
+- `SPEC_GAP-0946-m16-m17-human-review-checkpoint.md`
+
+## Source Artifacts Used
+
+- `AGENTS.md`
+- `.agents/skills/implement-screen/SKILL.md`
+- `.agents/skills/healthcare-safety-review/SKILL.md`
+- `docs/generated/spec-index.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- `docs/design-handoff/data-contracts.md`
+- `docs/design-handoff/component-needs.md`
+- `docs/design-handoff/figma-prompt.md`
+- `docs/design-handoff/backend-boundaries.md`
+- `apps/web/src/m07-synthetic-previsit-slice.mjs`
+- `apps/web/src/rooming-shells.mjs`
+- `apps/web/src/np-cockpit-shells.mjs`
+
+## Implementation Evidence
+
+- Added `m16-m17-synthetic-workflows.mjs` and type exports for M16/M17 synthetic workflow reports and validators.
+- Added a synthetic M16 Rooming workbench for M16-S01 through M16-S04 with visit selection, rooming readiness sections, telehealth readiness labels, vitals protocol labels, standing-order safety labels, source trace, static source detail, and disabled action rail.
+- Preserved M16-S05 as the read-only synthetic handoff bridge from the prior M07-to-M16/M17 tranche.
+- Added a read-only M17 NP Cockpit workbench for M17-S01 through M17-S03 and M17-S05 with visit selection, NP readiness context, agenda labels, decision-needed labels, supervision labels, source trace, static source detail, and disabled action rail.
+- Preserved M17-S04 as the read-only source-linked synthetic handoff bridge from the prior tranche.
+- Updated web smoke coverage to assert five M16 workbench screens, five M17 workbench screens, unknown-screen safety, disabled actions, no forbidden PHI-like fixture labels, and no runtime side effects.
+- Updated the design handoff pack so Figma/design review now prioritizes all fifteen built synthetic workflow routes across M07, M16, and M17.
+- Quarantined stale ignored Next build output from `apps/web/.next` into ignored `.codex-session/next-cache-quarantine/` after filesystem traversal caused `rm -rf` and the first `next build` attempt to hang. A clean regenerated Next build passed.
+
+## Browser Verification
+
+Local browser verification passed on `http://localhost:3047` for the ten M16/M17 routes:
+
+- `/app/m16/ma-rooming-cockpit`
+- `/app/m16/telehealth-pre-rooming-panel`
+- `/app/m16/vitals-protocol-assistant`
+- `/app/m16/standing-order-panel`
+- `/app/m16/final-handoff-screen`
+- `/app/m17/np-decision-cockpit`
+- `/app/m17/clinical-agenda-panel`
+- `/app/m17/decision-required-list`
+- `/app/m17/source-linked-handoff-viewer`
+- `/app/m17/supervision-review-queue`
+
+Each route rendered its source-backed `data-module-id`, `data-screen-id`, `data-route`, and `data-product-behavior-implemented="false"` markers. Browser checks also verified expected synthetic workbench or bridge text, disabled buttons, explicit audit boundary text where applicable, and no missing route markers.
+
+Representative screenshots were saved under ignored `.codex-session/screenshots/`:
+
+- `.codex-session/screenshots/m16-rooming-workbench.png`
+- `.codex-session/screenshots/m17-np-cockpit-workbench.png`
+
+## Safety Boundary
+
+This tranche uses fixture-safe labels only: synthetic visit labels, visit type labels, owner role labels, readiness labels, status labels, counts, source references, module/screen/route IDs, operation/event/test references, disabled-action labels, and `auditRef: not_persisted`.
+
+It does not use patient names, MRNs, DOBs, addresses, phone/email, payer/member IDs, chart IDs, claim IDs, diagnosis text, medication text, billing text, clinical free text, AI output, secrets, tokens, payload snippets, external IDs, coordinates, or live integration data.
+
+It does not complete rooming, record vitals, perform screening, execute standing orders, perform telehealth verification, triage red flags, finalize or acknowledge handoffs, provide NP decision support, acknowledge prompts, complete encounter support, complete chart review, route supervision review, perform medical-director review, call APIs, persist state, enforce RBAC/ABAC, create or persist audit records, emit events, route workflows, send patient communications, write back, make clinical decisions, perform billing/coding/claim actions, determine medical necessity, override infection-control rules, execute AI behavior, or claim product readiness.
+
+## Tests Run
+
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## Build Hygiene Notes
+
+- The first focused web build attempt hung in the Next.js build subprocess after all web smokes passed. The stale ignored `.next` cache tree contained suffixed cache output such as `server/app 2` and `static/chunks 2`.
+- The stale ignored cache was quarantined under ignored `.codex-session/next-cache-quarantine/`, then the focused web build passed and regenerated `apps/web/.next`.
+- `generatedSpecGaps` remained `0`.
+- `pnpm ci:security` passed under the repo's high/critical gate policy and continued to report the known single moderate advisory as follow-up-only.
+- The full workspace build generated 183 static pages.
+
+## Next Stop Condition
+
+Stop for human review after full gates and browser verification. A later explicit SPEC_GAP is required before implementing live M16 rooming behavior, M17 NP Cockpit behavior, persistence, live API wiring, RBAC/ABAC enforcement, audit persistence, event/workflow behavior, EHR/PM writeback, patient communication, AI output, clinical decisioning, billing/coding/claim behavior, infection-control automation, or broader runtime integrations.
+
+# Spree 947-956: First End-to-End Synthetic Clinic Workflow Review Pack
+
+## Status
+
+Implemented locally on 2026-05-22 to satisfy the founder goal of completing the first three AURA milestones: stabilize the current M07/M16/M17 baseline, make it design/Figma-ready, and present the first end-to-end synthetic clinic workflow across the existing fifteen M07, M16, and M17 routes.
+
+## SPEC_GAPs Resolved
+
+- `SPEC_GAP-0947-m07-m16-m17-end-to-end-goal-lock.md`
+- `SPEC_GAP-0948-route-to-route-context-continuity.md`
+- `SPEC_GAP-0949-fifteen-route-workflow-rail.md`
+- `SPEC_GAP-0950-design-figma-readiness-refresh.md`
+- `SPEC_GAP-0951-synthetic-data-and-disabled-action-hardening.md`
+- `SPEC_GAP-0952-browser-verification-screenshot-pack.md`
+- `SPEC_GAP-0953-workflow-accessibility-state-coverage.md`
+- `SPEC_GAP-0954-healthcare-safety-review-first-workflow.md`
+- `SPEC_GAP-0955-full-gate-first-workflow-checkpoint.md`
+- `SPEC_GAP-0956-human-review-before-runtime-expansion.md`
+
+## Source Artifacts Used
+
+- `AGENTS.md`
+- `.agents/skills/implement-screen/SKILL.md`
+- `.agents/skills/healthcare-safety-review/SKILL.md`
+- `docs/generated/spec-index.md`
+- `docs/design-handoff/product-brief.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- `docs/design-handoff/data-contracts.md`
+- `docs/design-handoff/component-needs.md`
+- `docs/design-handoff/figma-prompt.md`
+- `docs/design-handoff/backend-boundaries.md`
+- `apps/web/src/m07-synthetic-previsit-slice.mjs`
+- `apps/web/src/m16-m17-synthetic-workflows.mjs`
+
+## Implementation Evidence
+
+- Added `m07-m16-m17-synthetic-clinic-workflow.mjs` and type exports with a fifteen-route workflow map, three milestone labels, route-to-route context metadata, validation helper, and safety report.
+- Added a shared `SyntheticClinicWorkflowRail` browser component and rendered it across M07, M16, M17, and handoff bridge screens.
+- Updated web smoke coverage to assert the workflow covers exactly fifteen routes, five routes per module, three milestones, design/Figma readiness, disabled side effects, local-only selection, fixture hygiene, and no product behavior.
+- Updated the design handoff pack so Figma/design review can prioritize the first workflow without deciding backend, auth, audit, persistence, clinical, billing, AI, writeback, or integration behavior.
+
+## Safety Boundary
+
+This tranche remains synthetic-only and local. It uses source-backed route paths, module IDs, screen IDs, synthetic visit labels, owner role labels, readiness labels, milestone labels, source references, disabled-action labels, and `auditRef: not_persisted`.
+
+It does not persist state, call APIs, enforce RBAC/ABAC, create or persist audit records, access databases, emit or consume events, route workflow, write back, send patient communications, run AI, complete rooming, record vitals, perform screening, execute standing orders, finalize handoff, provide NP decision support, complete chart review, perform diagnosis, place orders, finalize coding, create charges, submit claims, determine medical necessity, deny care, or automate infection-control behavior.
+
+## Browser Verification
+
+Local browser verification passed on `http://127.0.0.1:3047` for all fifteen routes. Each route rendered:
+
+- `data-module-id`
+- `data-screen-id`
+- `data-route`
+- `data-product-behavior-implemented="false"`
+- the shared workflow rail with `data-workflow-route-count="15"`
+- disabled action buttons
+- visible safety text for no persistence/API/writeback/product behavior
+
+Screenshots were captured under ignored `.codex-session/screenshots/`:
+
+- `/app/m07/pre-visit-command-center`
+- `/app/m07/day-before-scrub-board`
+- `/app/m07/huddle-board`
+- `/app/m07/readiness-lock-console`
+- `/app/m07/np-handoff-builder`
+- `/app/m16/ma-rooming-cockpit`
+- `/app/m16/telehealth-pre-rooming-panel`
+- `/app/m16/vitals-protocol-assistant`
+- `/app/m16/standing-order-panel`
+- `/app/m16/final-handoff-screen`
+- `/app/m17/np-decision-cockpit`
+- `/app/m17/clinical-agenda-panel`
+- `/app/m17/decision-required-list`
+- `/app/m17/source-linked-handoff-viewer`
+- `/app/m17/supervision-review-queue`
+
+The screenshot files are named by route slug, for example `m07-pre-visit-command-center.png`, `m16-ma-rooming-cockpit.png`, and `m17-np-decision-cockpit.png`.
+
+## Tests Run
+
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+
+## Build Hygiene Notes
+
+- `generatedSpecGaps` remained `0`.
+- Static shell coverage remains 36 modules, 180 screens, and 180 routes.
+- The first focused `next build` attempt stalled after web smokes; ignored `apps/web/.next` output was verified ignored and quarantined under ignored `.codex-session/next-cache-quarantine/`. The clean-cache focused web build and full workspace build both passed.
+- `pnpm ci:security` passed under the repo's high/critical gate policy and continued to report the known single moderate advisory as follow-up-only.
+- The full workspace build generated 183 static pages.
+
+## Next Stop Condition
+
+Stop for human review after full gates and fifteen-route browser verification. A later explicit SPEC_GAP is required before expanding into persistence, live APIs, RBAC/ABAC enforcement, audit persistence, event/workflow behavior, writeback, patient communication, AI output, clinical decisioning, billing/coding/claim behavior, infection-control automation, or production/product-readiness work.
+
+# Spree 957: Product-Grade Synthetic Workflow UI Correction
+
+## Status
+
+Implemented locally on 2026-05-22 after founder review determined that the first M07/M16/M17 screenshots looked too much like internal source/debug scaffolding and not enough like the clinic workflow AURA should become.
+
+## SPEC_GAP Resolved
+
+- `SPEC_GAP-0957-product-grade-synthetic-workflow-ui-correction.md`
+
+## Source Artifacts Used
+
+- `AGENTS.md`
+- `docs/design-handoff/figma-prompt.md`
+- `docs/design-handoff/screen-inventory.md`
+- `apps/web/app/m07-operational-slice-client.js`
+- `apps/web/app/m16-rooming-workbench-client.js`
+- `apps/web/app/m17-np-cockpit-client.js`
+- `apps/web/app/synthetic-handoff-bridge-client.js`
+- `apps/web/app/synthetic-clinic-workflow-rail.js`
+- `apps/web/app/globals.css`
+
+## Implementation Evidence
+
+- Changed M07/M16/M17 navigation labels from screen-ID-led labels to user-facing screen names.
+- Rewrote the primary hero copy for M07, M16, M17, and the M16/M17 handoff bridge to emphasize clinic operations instead of implementation status.
+- Replaced long first-viewport runtime-boundary paragraphs with compact synthetic-review notices.
+- Collapsed source trace, source blueprint, event/test/RBAC metadata, and implementation-control panels into explicit source-trace drawers so review evidence remains available but secondary.
+- Refined the shared 15-route workflow rail so it reads as a clinic path from PreVisit to Rooming to NP review instead of a generated spec index.
+- Updated design handoff guidance to state that Figma should not copy the early source/debug scaffold as the visual target.
+
+## Safety Boundary
+
+This correction is presentation-only. It does not add persistence, live APIs, auth/RBAC enforcement, audit persistence, event emission, workflow routing, writeback, patient messaging, AI behavior, clinical decisions, orders, billing/coding/claim actions, medical necessity determinations, infection-control automation, or product-readiness claims.
+
+## Browser Verification
+
+Local browser verification passed on `http://127.0.0.1:3048` after the product-grade presentation correction. All fifteen M07/M16/M17 routes rendered:
+
+- `data-product-behavior-implemented="false"`
+- visible `Synthetic review mode` boundary text
+- visible `Clinic workflow path` rail
+- disabled controls
+- source trace and implementation controls in a secondary drawer
+
+Screenshots were captured under ignored `.codex-session/screenshots/product-correction-final/`.
+
+## Tests Run
+
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- Fifteen-route local browser verification with Chrome headless screenshot capture.
+
+## Full Gates Run
+
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## Build Hygiene Notes
+
+- `generatedSpecGaps` remained `0`.
+- Generated contract counts remained source-backed: 36 modules, 180 screens, 180 routes, 1,278 OpenAPI operations, 262 database tables, 211 events, 570 generated RBAC rows, 338 test references, and 180 backlog items.
+- `pnpm ci:security` passed under the repository high/critical gate policy and continued to report the known single moderate advisory as follow-up-only.
+- The full workspace build generated 183 static pages.
+
+# Spree 958: Real UX Product Surface Pass
+
+## Status
+
+Implemented locally on 2026-05-22 to continue the founder-requested product surface correction. This pass reduces remaining route-inventory dominance and moves the first synthetic workflow closer to a clinic-facing UX shape.
+
+## SPEC_GAP Resolved
+
+- `SPEC_GAP-0958-real-ux-product-surface-pass.md`
+
+## Source Artifacts Used
+
+- `AGENTS.md`
+- `docs/design-handoff/figma-prompt.md`
+- `docs/design-handoff/screen-inventory.md`
+- `apps/web/app/synthetic-clinic-workflow-rail.js`
+- `apps/web/app/globals.css`
+
+## Implementation Evidence
+
+- Converted the always-visible fifteen-route workflow card grid into a compact three-phase stepper: M07 prep, M16 rooming, and M17 NP review.
+- Kept current route context visible as `n of 15` with the selected synthetic visit label.
+- Moved the full fifteen-route route inventory into a `View all 15 workflow screens` disclosure control.
+- Preserved route links, route count data attributes, disabled behavior flags, source trace drawers, and all synthetic-only safety text.
+- Updated design handoff guidance so Figma treats the three-phase stepper as the default workflow navigation pattern.
+
+## Safety Boundary
+
+This pass is UX and presentation only. It does not add persistence, live APIs, auth/RBAC enforcement, audit persistence, event emission, workflow routing, writeback, patient messaging, AI behavior, clinical decisions, orders, billing/coding/claim actions, medical necessity determinations, infection-control automation, or product-readiness claims.
+
+## Tests Run
+
+- `node --check apps/web/app/synthetic-clinic-workflow-rail.js`
+- `pnpm --filter @aura/web test`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- Fifteen-route local browser verification on `http://127.0.0.1:3050` with Chrome headless screenshot capture.
+
+## Browser Verification
+
+Local browser verification passed on all fifteen M07/M16/M17 synthetic workflow routes. Each route rendered:
+
+- `data-product-behavior-implemented="false"`
+- visible `Clinic workflow path`
+- visible `View all 15 workflow screens`
+- visible `Source trace and implementation controls`
+- disabled high-risk controls
+
+Screenshots were captured under ignored `.codex-session/screenshots/ux-product-pass/`.
+
+## Full Gates Run
+
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## Build Hygiene Notes
+
+- `generatedSpecGaps` remained `0`.
+- Generated contract counts remained source-backed.
+- `pnpm ci:security` passed under the repository high/critical gate policy and continued to report the known single moderate advisory as follow-up-only.
+- The full workspace build generated 183 static pages.
+
+# Spree 959: Synthetic Clinic-Day Readiness Expansion
+
+## Status
+
+Implemented locally on 2026-05-22 as the next visible product slice after the M07/M16/M17 workflow baseline. This pass expands the synthetic workflow into a 40-route clinic-day readiness loop across M03, M07, M08, M11, M13, M16, M17, and M19 without adding runtime integrations or regulated product behavior.
+
+## SPEC_GAP Resolved
+
+- `SPEC_GAP-0959-synthetic-clinic-day-readiness-expansion.md`
+
+## Source Artifacts Used
+
+- `AGENTS.md`
+- `docs/generated/build-ledger.md`
+- `docs/generated/spec-index.md`
+- `docs/design-handoff/figma-prompt.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- Existing web route catalogs and runtime shell descriptors for M03, M07, M08, M11, M13, M16, M17, and M19.
+
+## Implementation Evidence
+
+- Added `syntheticClinicDayScenario`, `syntheticClinicDayModules`, `syntheticClinicDayWorkflowRoutes`, `buildSyntheticClinicDayReadinessReport()`, and `validateSyntheticClinicDayReadiness()` in `@aura/web`.
+- Replaced generic shells for M03, M08, M11, M13, and M19 with product-facing synthetic clinic-day workbenches while preserving source trace drawers and disabled high-risk controls.
+- Updated the existing M07/M16/M17 workflow rail so all fifteen established workflow routes now show the 40-route clinic-day path.
+- Added a clinic-day navigation rail connecting readiness graph, PreVisit prep, front desk/check-in, revenue readiness, quality readiness, rooming, NP review, and command-center rollup.
+- Updated design handoff docs so Figma sees the next intended experience as a clinic-day operations cockpit rather than a generated shell catalog.
+- Added deterministic smoke coverage for the 40-route workflow, fixture hygiene, disabled action flags, and no-product-behavior assertions.
+
+## Safety Boundary
+
+This pass is synthetic, local, browser-visible UI only. It does not add persistence, live APIs, auth/RBAC enforcement, audit persistence, event emission, workflow routing, writeback, patient messaging, AI behavior, clinical decisions, orders, billing/coding/claim actions, medical necessity determinations, infection-control automation, production exposure, or product-readiness claims.
+
+## Tests Run
+
+- `node --check apps/web/src/synthetic-clinic-day-readiness.mjs`
+- `node --check apps/web/app/synthetic-clinic-day-readiness-client.js`
+- `node --check apps/web/app/synthetic-clinic-workflow-rail.js`
+- `node --check apps/web/app/m03-shell-view.js`
+- `node --check apps/web/app/m08-shell-view.js`
+- `node --check apps/web/app/m11-shell-view.js`
+- `node --check apps/web/app/m13-shell-view.js`
+- `node --check apps/web/app/m19-shell-view.js`
+- `pnpm --filter @aura/web test`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+
+## Browser Verification
+
+Local browser verification passed on all forty connected clinic-day workflow routes at `http://127.0.0.1:3051`. Each route rendered:
+
+- `data-product-behavior-implemented="false"`
+- visible `Clinic-day workflow path`
+- visible `View all 40 clinic-day workflow screens`
+- visible `Source trace and implementation controls`
+- disabled high-risk controls
+
+Representative screenshots were captured under ignored `.codex-session/screenshots/clinic-day-readiness-expansion/` for M03, M07, M08, M11, M13, M16, M17, and M19.
+
+## Full Gates Run
+
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## Build Hygiene Notes
+
+- `generatedSpecGaps` remained `0`.
+- Generated control counts remained source-backed after `pnpm spec:index`: 36 modules, 180 screens, 180 routes, 1,278 OpenAPI operations, 262 database tables, 1,271 database indexes, 261 database triggers, 211 events, 1,800 RBAC permission grants, 338 test references, and 180 backlog items.
+- The web build generated 183 static pages.
+- The next recommended slice is M14 InfectionShield as a dedicated synthetic safety-sensitive slice only after human review of this clinic-day readiness loop.
+
+# Spree 960: M14 Synthetic InfectionShield Safety Slice
+
+## Status
+
+Implemented locally on 2026-05-23 as the dedicated safety-sensitive slice after the 40-route clinic-day readiness expansion. This pass replaces the five M14 generic InfectionShield shell routes with a product-facing synthetic safety workbench while keeping all infection-control actions non-executable.
+
+## SPEC_GAP Resolved
+
+- `SPEC_GAP-0960-m14-synthetic-infectionshield-safety-slice.md`
+
+## Source Artifacts Used
+
+- `AGENTS.md`
+- `.agents/skills/implement-screen/SKILL.md`
+- `.agents/skills/healthcare-safety-review/SKILL.md`
+- `docs/generated/spec-index.md`
+- `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Screen_Catalog_v6_1.json`
+- `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Route_Map_v6_1.json`
+- `apps/web/src/infectionshield-shells.mjs`
+- `apps/web/src/synthetic-clinic-day-readiness.mjs`
+
+## Implementation Evidence
+
+- Added `m14SyntheticInfectionShieldScenario`, `m14SyntheticInfectionShieldScreens`, `buildM14SyntheticInfectionShieldReport()`, and `validateM14SyntheticInfectionShieldSlice()` in `@aura/web`.
+- Replaced the M14 generic shell view with a synthetic InfectionShield safety surface across all five source-backed M14 routes.
+- Added a five-screen InfectionShield safety loop for room safety, PPE readiness, cleaning readiness, exposure-review labels, and equipment readiness.
+- Added synthetic safety-context selection for labels such as `Synthetic Safety Context A`, `Reference Site 01`, `Room Readiness Zone 1`, `EVS / cleaning staff`, `safety_yellow`, and `not_persisted`.
+- Preserved source trace, safe degraded states, and disabled action rails for room release, direct-rooming, cleaning verification, contact-time timers, PPE confirmation, equipment release, exposure reconstruction, patient instructions, and policy overrides.
+- Updated design handoff docs to distinguish M14 safety-review UI from live infection-control automation.
+
+## Safety Boundary
+
+This tranche uses fixture-safe labels only. It does not use patient names, MRNs, DOBs, addresses, phone/email, payer/member IDs, chart IDs, claim IDs, diagnosis text, medication text, billing text, clinical free text, AI output, secrets, tokens, payload snippets, coordinates, external IDs, or live integration data.
+
+It does not perform infection-risk screening, direct-rooming decisions, telehealth conversion, room assignment, room release, cleaning task creation/completion, cleaning verification, contact-time timing, PPE confirmation, PPE inventory updates, equipment-cleaning records, exposure reconstruction, exposure-window calculation, patient instructions, staff-location analytics, infection-control policy overrides, audit persistence, event emission, workflow routing, writeback, API calls, RBAC enforcement, database access, AI behavior, clinical decisioning, billing/coding/claim actions, or product behavior.
+
+## Tests Run
+
+- `node --check apps/web/src/m14-synthetic-infectionshield-slice.mjs`
+- `node --check apps/web/app/m14-infectionshield-slice-client.js`
+- `node --check apps/web/app/m14-shell-view.js`
+- `node --check apps/web/src/m14-synthetic-infectionshield-slice-smoke.mjs`
+- `node --check apps/web/src/infectionshield-runtime-smoke.mjs`
+- `node apps/web/src/m14-synthetic-infectionshield-slice-smoke.mjs`
+- `node apps/web/src/infectionshield-runtime-smoke.mjs`
+- `pnpm --filter @aura/web test`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+
+## Browser Verification
+
+Local browser verification passed on all five M14 synthetic InfectionShield safety routes at `http://127.0.0.1:3052`. Each route rendered:
+
+- `data-product-behavior-implemented="false"`
+- visible `InfectionShield safety loop`
+- visible `Connected to 40-route clinic-day workflow`
+- visible `View all 5 InfectionShield safety screens`
+- visible `Source trace and implementation controls`
+- disabled high-risk controls
+
+Screenshots were captured under ignored `.codex-session/screenshots/m14-infectionshield-safety-slice/`.
+
+## Full Gates Run
+
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## Build Hygiene Notes
+
+- `generatedSpecGaps` remained `0`.
+- Generated control counts remained source-backed after `pnpm spec:index`: 36 modules, 180 screens, 180 routes, 1,278 OpenAPI operations, 262 database tables, 1,271 database indexes, 261 database triggers, 211 events, 1,800 RBAC permission grants, 338 test references, and 180 backlog items.
+- The web build generated 183 static pages.
+- The next recommended slice is M15 CareOps or M21 Charge Integrity as a synthetic, non-executable care/revenue follow-through companion to the clinic-day workflow, with explicit safety review before any care-management, billing, coding, claim, or patient-communication behavior.
+
+# Spree 961: M15 Synthetic CareOps Continuity Slice
+
+## Status
+
+Implemented locally on 2026-05-23 as the care-management continuity companion to the 40-route clinic-day readiness workflow. This pass replaces the five M15 generic CareOps shell routes with a product-facing synthetic CareOps readiness surface while keeping all care-management, consent, outreach, billing, audit, workflow, and runtime behavior non-executable.
+
+## SPEC_GAP Resolved
+
+- `SPEC_GAP-0961-m15-synthetic-careops-continuity-slice.md`
+
+## Source Artifacts Used
+
+- `AGENTS.md`
+- `.agents/skills/implement-screen/SKILL.md`
+- `.agents/skills/healthcare-safety-review/SKILL.md`
+- `docs/generated/spec-index.md`
+- `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Screen_Catalog_v6_1.json`
+- `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Route_Map_v6_1.json`
+- `apps/web/src/careops-shells.mjs`
+- `apps/web/src/synthetic-clinic-day-readiness.mjs`
+
+## Implementation Evidence
+
+- Added `m15SyntheticCareOpsScenario`, `m15SyntheticCareOpsScreens`, `buildM15SyntheticCareOpsReport()`, and `validateM15SyntheticCareOpsSlice()` in `@aura/web`.
+- Replaced the M15 generic shell view with a synthetic CareOps continuity surface across all five source-backed M15 routes.
+- Added a five-screen CareOps continuity loop for opportunity registry, TCM continuity, CCM/APCM enrollment readiness, RPM device readiness, and care-plan draft review.
+- Added synthetic CareOps context selection for labels such as `Synthetic CareOps Context A`, `Reference Site 01`, `RN care manager`, `careops_yellow`, `program review label`, and `not_persisted`.
+- Preserved source trace, safe degraded states, and disabled action rails for eligibility detection, enrollment, consent capture, care-plan approval, monthly activity/time tracking, billing readiness, duplicate-billing clearance, TCM workflow start, RPM device assignment, care-management task routing, patient outreach, audit writes, APIs, events, database access, workflow routing, and writeback.
+- Updated design handoff docs to distinguish M15 CareOps readiness review UI from live care-management, consent, outreach, billing, and clinical runtime behavior.
+
+## Safety Boundary
+
+This tranche uses fixture-safe labels only. It does not use patient names, MRNs, DOBs, addresses, phone/email, payer/member IDs, chart IDs, claim IDs, diagnosis text, medication text, billing text, clinical free text, AI output, secrets, tokens, payload snippets, coordinates, external IDs, or live integration data.
+
+It does not detect care-management eligibility, determine clinical appropriateness, determine payer coverage, activate programs, enroll anyone, capture consent, create or approve care plans, open monthly service periods, track monthly activity/time, calculate billing readiness, clear duplicate-billing risk, start TCM workflows, assign RPM devices, route care-management tasks, send outreach, persist audit, call APIs, access databases, emit events, route workflows, write back, enforce RBAC, run AI, perform clinical decisioning, perform billing/coding/claim actions, or implement product behavior.
+
+## Tests Run
+
+- `node --check apps/web/src/m15-synthetic-careops-slice.mjs`
+- `node --check apps/web/app/m15-careops-slice-client.js`
+- `node --check apps/web/app/m15-shell-view.js`
+- `node --check apps/web/src/m15-synthetic-careops-slice-smoke.mjs`
+- `node apps/web/src/m15-synthetic-careops-slice-smoke.mjs`
+- `node apps/web/src/careops-runtime-smoke.mjs`
+- `node apps/web/src/careops-shells-smoke.mjs`
+- `pnpm --filter @aura/web test`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+
+## Browser Verification
+
+Local browser verification passed on all five M15 synthetic CareOps continuity routes at `http://127.0.0.1:3053`. Each route rendered:
+
+- `data-product-behavior-implemented="false"`
+- visible `CareOps continuity loop`
+- visible `Connected to 40-route clinic-day workflow / 45-route synthetic continuity`
+- visible `View all 5 CareOps continuity screens`
+- visible `Source trace and implementation controls`
+- disabled high-risk controls
+
+Screenshots were captured under ignored `.codex-session/screenshots/m15-careops-continuity-slice/`.
+
+## Full Gates Run
+
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## Build Hygiene Notes
+
+- `generatedSpecGaps` remained `0`.
+- Generated control counts remained source-backed: 36 modules, 180 screens, 180 routes, 1,278 OpenAPI operations, 262 database tables, 1,271 database indexes, 261 database triggers, 211 events, 1,800 RBAC permission grants, 338 test references, and 180 backlog items.
+- The web build generated 183 static pages.
+- The known moderate dependency advisory remains follow-up-only under the current high/critical security gate policy.
+
+## Next Stop Condition
+
+Stop for human review after focused web gates, browser verification across the five M15 routes, full gates, and healthcare-safety review. The next likely slice after review is M21 Charge Integrity as a synthetic revenue-readiness follow-through only, with explicit guardrails against coding, charge, claim, medical-necessity, risk-adjustment, collections-pressure, or denial behavior.
+
+# Spree 962: M21 Synthetic Charge Integrity Review Slice
+
+## Status
+
+Implemented locally on 2026-05-24 as the synthetic revenue-integrity review companion to the clinic-day and CareOps continuity workflow. This pass replaces the five M21 generic Charge Integrity shell routes with a product-facing synthetic review surface while keeping all billing, coding, charge, claim, medical-necessity, risk-adjustment, denial, collections, payer, audit, workflow, and runtime behavior non-executable.
+
+## SPEC_GAP Resolved
+
+- `SPEC_GAP-0962-m21-synthetic-charge-integrity-review-slice.md`
+
+## Source Artifacts Used
+
+- `AGENTS.md`
+- `.agents/skills/implement-screen/SKILL.md`
+- `.agents/skills/healthcare-safety-review/SKILL.md`
+- `docs/generated/spec-index.md`
+- `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Screen_Catalog_v6_1.json`
+- `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Route_Map_v6_1.json`
+- `apps/web/src/charge-integrity-shells.mjs`
+- `apps/web/src/synthetic-clinic-day-readiness.mjs`
+- `apps/web/src/m15-synthetic-careops-slice.mjs`
+
+## Implementation Evidence
+
+- Added `m21SyntheticChargeIntegrityScenario`, `m21SyntheticChargeIntegrityScreens`, `buildM21SyntheticChargeIntegrityReport()`, and `validateM21SyntheticChargeIntegritySlice()` in `@aura/web`.
+- Replaced the M21 generic shell view with a synthetic Charge Integrity review surface across all five source-backed M21 routes.
+- Added a five-screen Charge Integrity review loop for ClaimGuard prebill review, charge candidate review, documentation gap review, risk-adjustment evidence labels, and denial-learning review.
+- Added synthetic charge-review context selection for labels such as `Synthetic Charge Review A`, `Reference Site 01`, `Revenue integrity specialist`, `Billing lead`, `claimguard_yellow`, and `not_persisted`.
+- Preserved source trace, safe degraded states, and disabled action rails for claim scoring, charge creation, documentation holds, coding completion, medical-necessity finalization, risk-adjustment evaluation/finalization, denial root-cause logging, appeal submission, claim submission, payer export, collections pressure, audit writes, APIs, events, database access, workflow routing, and writeback.
+- Updated design handoff docs to distinguish M21 Charge Integrity review UI from live billing, coding, claim, medical-necessity, risk-adjustment, payer, denial, collections, and revenue-cycle runtime behavior.
+
+## Safety Boundary
+
+This tranche uses fixture-safe labels only. It does not use patient names, MRNs, DOBs, addresses, phone/email, payer/member IDs, chart IDs, claim IDs, diagnosis text, medication text, billing text, clinical free text, AI output, secrets, tokens, payload snippets, coordinates, external IDs, or live integration data.
+
+It does not score claim readiness, create charge candidates, create documentation holds, complete coding review, finalize medical necessity, evaluate risk-adjustment evidence, finalize risk adjustment, log denial root cause, create denial fixes, publish coding rules, assign training, submit appeals, submit claims, send payer files, apply collections pressure, deny care, persist audit, call APIs, access databases, emit events, route workflows, write back, enforce RBAC, run AI, perform clinical decisioning, perform billing/coding/claim actions, or implement product behavior.
+
+## Tests Run
+
+- `node --check apps/web/src/m21-synthetic-charge-integrity-slice.mjs`
+- `node --check apps/web/app/m21-charge-integrity-slice-client.js`
+- `node --check apps/web/app/m21-shell-view.js`
+- `node --check apps/web/src/m21-synthetic-charge-integrity-slice-smoke.mjs`
+- `node apps/web/src/m21-synthetic-charge-integrity-slice-smoke.mjs`
+- `node apps/web/src/charge-integrity-runtime-smoke.mjs`
+- `node apps/web/src/charge-integrity-shells-smoke.mjs`
+- `pnpm --filter @aura/web test`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+
+## Browser Verification
+
+Local browser verification passed on all five M21 synthetic Charge Integrity review routes at `http://127.0.0.1:3054`:
+
+- `/app/m21/claimguard-prebill-board`
+- `/app/m21/charge-candidate-queue`
+- `/app/m21/documentation-gap-panel`
+- `/app/m21/risk-adjustment-evidence-viewer`
+- `/app/m21/denial-learning-console`
+
+Each route rendered `data-product-behavior-implemented="false"`, visible `Charge Integrity review loop`, visible `Connected to 45-route synthetic continuity / 50-route revenue review`, visible `View all 5 Charge Integrity review screens`, visible `Source trace and implementation controls`, and disabled high-risk controls.
+
+Screenshots were captured under ignored `.codex-session/screenshots/m21-charge-integrity-review-slice/`.
+
+## Full Gates Run
+
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## Build Hygiene Notes
+
+- `generatedSpecGaps` remained `0`.
+- Generated control counts remained source-backed: 36 modules, 180 screens, 180 routes, 1,278 OpenAPI operations, 262 database tables, 1,271 database indexes, 261 database triggers, 211 events, 1,800 RBAC permission grants, 338 test references, and 180 backlog items.
+- The web build generated 183 static pages.
+- The known moderate dependency advisory remains follow-up-only under the current high/critical security gate policy.
+
+## Next Stop Condition
+
+Stop for human review after focused web gates, browser verification across the five M21 routes, full gates, and healthcare-safety review. The next likely slice after review is a synthetic M12 Auth or M21-to-M11 revenue handoff companion only if it remains synthetic, source-backed, and explicitly guarded against payer submission, medical-necessity finalization, billing/coding/claim execution, collections pressure, denial behavior, audit persistence, writeback, API calls, and product behavior.
+
+# Spree 963: M07 Product UI Recovery Sprint
+
+## Status
+
+Implemented locally on 2026-05-25 as the first high-fidelity product UI recovery pass for AURA PreVisit. This sprint stops expanding generic static source-trace shells and refocuses the five M07 routes on a product-realistic synthetic PreVisit workbench while preserving developer traceability in a secondary drawer.
+
+## SPEC_GAP Resolved
+
+- `SPEC_GAP-0963-m07-product-ui-recovery-sprint.md`
+
+## Source Artifacts Used
+
+- `AGENTS.md`
+- `.agents/skills/implement-screen/SKILL.md`
+- `.agents/skills/healthcare-safety-review/SKILL.md`
+- `docs/generated/spec-index.md`
+- `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Screen_Catalog_v6_1.json`
+- `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Route_Map_v6_1.json`
+- `docs/source/previsit-operating-system/advanced_np_clinic_previsit_operations.docx`
+- `apps/web/src/previsit-shells.mjs`
+- `apps/web/src/m07-synthetic-previsit-slice.mjs`
+
+## Implementation Evidence
+
+- Added a richer M07 synthetic fixture model with four NP/MA pods, synthetic patient cards, Medicare Advantage/value-based service-mix labels, readiness scores, score breakdowns, open tasks, owners, due windows, source status, payer/auth/estimate labels, quality gaps, medication issue labels, records status, care-management opportunities, infection/rooming caveats, huddle exceptions, and draft NP handoff preview text.
+- Rebuilt the M07 browser-visible surface so the first viewport presents product workflow hierarchy instead of source-trace scaffolding.
+- Kept all five source-backed M07 routes unchanged.
+- Moved route/source/spec traceability into `Developer traceability and implementation controls` with `data-traceability-placement="developer-drawer"`.
+- Added `m07-product-ui-recovery-smoke.mjs` to prove the product UI renders realistic synthetic patient data, remains PHI-safe, keeps runtime side effects disabled, preserves traceability in dev mode, and no longer presents primarily as generic static-shell copy.
+- Updated design handoff docs so Figma treats M07 as the first high-fidelity product reference surface.
+
+## Safety Boundary
+
+This sprint uses synthetic fixture labels only: `Synthetic Patient A-D`, role/pod labels, readiness labels, age-band labels, due-window labels, source-status labels, service-mix labels, and disabled-action labels. It does not use MRNs, DOBs, addresses, phone/email, payer/member IDs, chart IDs, claim IDs, diagnosis text, medication text, billing text, clinical free text, AI output, secrets, tokens, payload snippets, coordinates, external IDs, or live integration data.
+
+It does not call APIs, emit events, access databases, persist local state, persist audit records, enforce RBAC/ABAC, route workflow, write back to EHR/PM systems, send patient messages, execute AI, finalize readiness, finalize clinical actions, finalize billing/coding/claim actions, or perform infection-control automation.
+
+## Tests Run
+
+- `node --check apps/web/src/m07-synthetic-previsit-slice.mjs`
+- `node --check apps/web/app/m07-operational-slice-client.js`
+- `node --check apps/web/src/m07-product-ui-recovery-smoke.mjs`
+- `node apps/web/src/m07-product-ui-recovery-smoke.mjs`
+- `node apps/web/src/previsit-shells-smoke.mjs`
+- `pnpm --filter @aura/web test`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+
+## Browser Verification
+
+Local browser verification passed on all five M07 product UI recovery routes at `http://127.0.0.1:3055`:
+
+- `/app/m07/pre-visit-command-center`
+- `/app/m07/day-before-scrub-board`
+- `/app/m07/huddle-board`
+- `/app/m07/readiness-lock-console`
+- `/app/m07/np-handoff-builder`
+
+Each route rendered `data-product-ui-recovery="true"`, `data-source-trace-primary="false"`, visible synthetic patient cards, readiness score breakdown, cross-domain prep fields, final NP handoff preview, disabled action rail, and developer traceability drawer.
+
+Screenshots were captured under ignored `.codex-session/screenshots/m07-product-ui-recovery-sprint/`.
+
+## Full Gates Run
+
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+## Build Hygiene Notes
+
+- `generatedSpecGaps` remained `0`.
+- Generated control counts remained source-backed: 36 modules, 180 screens, 180 routes, 1,278 OpenAPI operations, 262 database tables, 1,271 database indexes, 261 database triggers, 211 events, 1,800 RBAC permission grants, 338 test references, and 180 backlog items.
+- The web test runner now executes 77 web smoke checks, including `m07-product-ui-recovery-smoke.mjs`.
+- The web build generated 183 static pages.
+- The known moderate dependency advisory remains follow-up-only under the current high/critical security gate policy.
+
+## Next Stop Condition
+
+Stop for human review after focused web gates, browser verification across the five M07 routes, full gates, and healthcare-safety review. Do not expand more source-trace shells until the M07 product UI direction is accepted.
+
+## Spree 963 Follow-Up: M07 Product Surface Refinement
+
+### Scope
+
+- Continued the Product UI Recovery Sprint without expanding generic static source-trace shells.
+- Compacted the shared clinic-day workflow rail for M07 so the first viewport prioritizes the PreVisit workbench, synthetic patient cards, readiness scores, open work, and draft NP handoff.
+- Fixed the visible route-count defect where the workflow context rendered `undefined`.
+- Replaced visible sprint/debug copy in the app header with product-facing clinic-day readiness language.
+- Rendered supervised-NP chart-review chips as readable labels while preserving the synthetic fixture source values.
+- Kept developer traceability available in the collapsed developer drawer.
+
+### Safety Boundary
+
+The follow-up changed presentation hierarchy only. It did not add API calls, persistence, audit writes, RBAC enforcement, event emission, workflow routing, writeback, patient communication, AI output, clinical decisioning, billing/coding/claim action, infection-control automation, or product-readiness claims.
+
+### Tests And Verification
+
+- `pnpm --filter @aura/web test`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `git diff --check`
+
+The first web build attempt hung in the Next build phase after smoke checks. `apps/web/.next` was verified as ignored by `.gitignore`, then only that ignored build output was removed and the clean-cache build passed.
+
+Updated screenshots were captured under `.codex-session/screenshots/m07-product-ui-recovery-refinement/` for all five M07 routes.
+
+## Spree 963 Final Verification: M07 Product UI Recovery
+
+### Status
+
+Verified on 2026-05-26 against the approved Product UI Recovery Sprint plan. The existing `SPEC_GAP-0963` M07 product vertical slice remains the active M07 build target, and broad generic static-shell expansion remains paused for this tranche.
+
+### Verification Evidence
+
+- Confirmed all five M07 source-backed routes render the product UI recovery surface with `data-product-ui-recovery="true"`.
+- Confirmed product content renders before developer traceability and source/spec metadata remains collapsed in the developer drawer.
+- Confirmed the synthetic fixture model covers one reference site, four NP/MA pods, one autonomous owner NP, three supervised NPs, mostly 30-minute visits, Medicare Advantage/value-based primary-care context, and the required mixed visit types.
+- Confirmed disabled-action and safety flags remain non-executable: no API calls, events, persistence, audit writes, RBAC enforcement, workflow routing, writeback, patient messaging, AI, clinical decisioning, billing/coding/claim action, or infection-control automation.
+- Captured final M07 route screenshots under `.codex-session/screenshots/m07-product-ui-recovery-final/`.
+
+### Generated Control Note
+
+`pnpm contracts:check` initially reported stale generated contract files because the accepted dirty worktree includes an updated `AGENTS.md` source artifact hash. `pnpm contracts:generate` refreshed only the generated contract provenance hash/metadata, and `pnpm contracts:check` then passed with `generatedSpecGaps: 0`.
+
+### Tests Run
+
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+# Spree 964: Ordered Product UI Finalization
+
+## Status
+
+Implemented locally on 2026-05-26 as a product-surface finalization pass for the ordered module set M07, M08, M16, M17, M04, and M03. M07 remains the product-quality reference. M08, M16, M17, and M03 preserve their existing synthetic product surfaces. M04 now renders a synthetic Work/task orchestration visibility surface instead of presenting primarily as a static source-trace shell.
+
+## Source Artifacts
+
+- `AGENTS.md`
+- `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Screen_Catalog_v6_1.json`
+- `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Route_Map_v6_1.json`
+- `apps/web/src/m07-synthetic-previsit-slice.mjs`
+- `apps/web/src/synthetic-clinic-day-readiness.mjs`
+- `apps/web/src/m16-m17-synthetic-workflows.mjs`
+- `apps/web/src/work-shells.mjs`
+- `docs/spec-gaps/SPEC_GAP-0964-ordered-product-ui-finalization.md`
+
+## Implementation Evidence
+
+- Added `apps/web/src/m04-synthetic-work-slice.mjs` and `.d.ts` with fixture-safe M04 Work scenario metadata, five source-backed M04 screen descriptors, four synthetic task rows, PHI-safe state labels, disabled action labels, side-effect flags, and validation/report helpers.
+- Added `apps/web/app/m04-work-orchestration-client.js` and routed `M04ShellView` through it for the valid M04 route set.
+- Added smoke coverage in `m04-synthetic-work-slice-smoke.mjs` and `ordered-product-ui-finalization-smoke.mjs`.
+- Updated design handoff docs so M04 is represented as a synthetic Work product surface, not a primary source-trace scaffold.
+- Updated M03 readiness context labels to include M04 work dependency visibility while keeping readiness scoring, locking, graph mutation, and routing disabled.
+
+## Safety Boundary
+
+The tranche is synthetic, in-memory, and browser-visible only. It does not call APIs, persist data, enforce RBAC/ABAC, create or persist audit records, create/update/assign/escalate/complete tasks, start or advance workflows, evaluate SLA or escalation rules, emit or consume events, create dead letters, replay events, perform database access, route workflow, write back to EHR/PM, send patient communications, execute AI, diagnose, order, code, charge, submit claims, determine medical necessity, deny care, or automate infection-control behavior.
+
+## Tests And Verification
+
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+
+Focused and workspace web smoke coverage passed with 79 checks, including the M04 synthetic Work product slice smoke check and the ordered product UI finalization smoke check. Generated controls remained fresh with `generatedSpecGaps: 0`; generated counts remained 36 modules, 180 screens, 180 routes, 1,278 OpenAPI operations, 262 database tables, 1,271 database indexes, 261 database triggers, 211 events, 1,800 RBAC permission grants, 338 test references, and 180 backlog items. `pnpm ci:security` passed under the current high/critical gate and continued to report one known moderate advisory as follow-up-only.
+
+The first focused web build attempt hung in the Next build phase after smoke checks. `apps/web/.next` was verified ignored by `.gitignore`, then only that ignored build output was removed. The clean-cache focused web build and final workspace build both passed; the final build statically generated 183 pages.
+
+Browser verification ran against `http://127.0.0.1:3056` and captured all 30 ordered routes under `.codex-session/screenshots/product-ui-finalization/`:
+
+- `m07`: five PreVisit product routes.
+- `m08`: five FrontDesk product routes.
+- `m16`: five Rooming product routes.
+- `m17`: five NP Cockpit product routes.
+- `m04`: five Work/task orchestration product routes.
+- `m03`: five Readiness Graph product routes.
+
+Representative screenshots for M07, M04, and M03 were visually checked. Product content renders in the first viewport and developer traceability remains secondary.
+
+## Next Stop Condition
+
+Stop for human review after the ordered thirty-route product UI finalization set is verified in browser screenshots and full gates pass. A later explicit SPEC_GAP is required before any live M04 task/workflow/event behavior, M03 readiness scoring/locking, M08 check-in behavior, M16 rooming completion, M17 NP decision support, persistence, audit, writeback, messaging, AI, clinical, billing, or infection-control automation.
+
+# Spree 965: Ordered Vertical Slice Continuation
+
+## Status
+
+Implemented locally on 2026-05-26 as the next ordered continuation after the M07 product reference slice. The pass continued in the requested order: M08, then M16, then M17, then M04, and finally M03.
+
+## Source Artifacts
+
+- `AGENTS.md`
+- `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Screen_Catalog_v6_1.json`
+- `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Route_Map_v6_1.json`
+- `apps/web/src/m07-synthetic-previsit-slice.mjs`
+- `apps/web/src/m08-synthetic-frontdesk-slice.mjs`
+- `apps/web/src/m16-m17-synthetic-workflows.mjs`
+- `apps/web/src/m04-synthetic-work-slice.mjs`
+- `apps/web/src/m03-readiness-graph-vertical-slice.mjs`
+- `docs/spec-gaps/SPEC_GAP-0965-ordered-vertical-slice-continuation.md`
+
+## Implementation Evidence
+
+- Added a module-specific M08 FrontDesk vertical slice with synthetic arrival readiness, identity/consent/eligibility/estimate labels, local selection, PHI-safe states, disabled actions, validation helpers, and a product-first client.
+- Preserved the existing M16 Rooming and M17 NP Cockpit product workbenches while validating them in the ordered continuation smoke coverage.
+- Preserved the M04 Work product surface and connected it into the continuation as the dependency/task visibility layer before M03.
+- Added a module-specific M03 Readiness Graph vertical slice that consumes M07, M08, M16, M17, and M04 synthetic dependency context while keeping readiness calculation, locking, graph mutation, and workflow routing disabled.
+- Added ordered continuation smoke coverage in `apps/web/src/ordered-vertical-slices-smoke.mjs`.
+- Updated design handoff docs for M08, M16, M17, M04, and M03 as product vertical slices rather than generic source-trace shells.
+
+## Safety Boundary
+
+This tranche is synthetic, in-memory, and browser-visible only. It does not call APIs, persist data, enforce RBAC/ABAC, create or persist audit records, verify identity, capture consent, check eligibility, collect payment, complete check-in, complete rooming, record vitals, perform screenings, execute standing orders, activate NP decision support, complete chart review, create/update/assign/escalate/complete tasks, start or advance workflows, calculate readiness, lock readiness, mutate graphs, resolve blockers, emit or consume events, replay events, create dead letters, access databases, route workflow, write back, send patient communications, execute AI, diagnose, order, code, charge, submit claims, determine medical necessity, deny care, or automate infection-control behavior.
+
+## Tests Run
+
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+
+Focused web smoke coverage passed with 80 checks after updating older M08 and M03 smoke expectations to the new product-first surfaces. Generated controls remained fresh with `generatedSpecGaps: 0`; generated counts remained 36 modules, 180 screens, 180 routes, 1,278 OpenAPI operations, 262 database tables, 1,271 database indexes, 261 database triggers, 211 events, 1,800 RBAC permission grants, 338 test references, and 180 backlog items.
+
+The focused web build initially hung after smoke checks because ignored Next build output was left in an inconsistent cache state. `apps/web/.next` was verified as ignored, then moved into `.codex-session/cache-quarantine/` without deleting or reverting tracked artifacts. The clean-cache focused web build and final workspace build both passed; the final workspace build statically generated 183 pages.
+
+`pnpm ci:security` passed under the current high/critical gate and continued to report one known moderate advisory as follow-up-only.
+
+Browser verification ran against `http://127.0.0.1:3057` and captured all 25 continuation routes under `.codex-session/screenshots/ordered-vertical-slices-spree-965/`:
+
+- `m08`: five FrontDesk product routes.
+- `m16`: five Rooming product routes.
+- `m17`: five NP Cockpit product routes.
+- `m04`: five Work/task orchestration product routes.
+- `m03`: five Readiness Graph product routes.
+
+Representative screenshots for M08 FrontDesk and M03 Readiness Graph were visually checked. Product content renders in the first viewport and developer traceability remains secondary.
+
+## Next Stop Condition
+
+Stop for human review after completing the requested ordered vertical slice continuation. A later explicit SPEC_GAP is required before any live FrontDesk, Rooming, NP Cockpit, Work, or Readiness Graph runtime behavior.
+
+# Spree 966: Next Clinic-Day Vertical Slices
+
+## Status
+
+Implemented locally on 2026-05-26 as the next product-surface continuation after the ordered M08/M16/M17/M04/M03 pass. The tranche deepens the remaining clinic-day readiness modules that were still using the shared clinic-day client: M11 RevCycle, M13 QualityGuard, and M19 Command Center.
+
+## Source Artifacts
+
+- `AGENTS.md`
+- `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Screen_Catalog_v6_1.json`
+- `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Route_Map_v6_1.json`
+- `apps/web/src/synthetic-clinic-day-readiness.mjs`
+- `apps/web/src/revcycle-shells.mjs`
+- `apps/web/src/qualityguard-shells.mjs`
+- `apps/web/src/command-center-shells.mjs`
+- `docs/spec-gaps/SPEC_GAP-0966-next-clinic-day-vertical-slices.md`
+
+## Implementation Evidence
+
+- Added `apps/web/src/next-clinic-day-vertical-slices.mjs` and `.d.ts` with fixture-safe M11, M13, and M19 product-slice scenario metadata, five source-backed screens per module, four synthetic visit rows, PHI-safe state labels, disabled action labels, side-effect flags, and validation/report helpers.
+- Added `apps/web/app/next-clinic-day-vertical-slice-client.js` as the product-first renderer for the three modules.
+- Routed `M11ShellView`, `M13ShellView`, and `M19ShellView` through the new client while preserving source-backed route contracts and developer traceability drawers.
+- Added `apps/web/src/next-clinic-day-vertical-slices-smoke.mjs` and updated older M11/M13/M19 runtime smoke expectations to the new product-first surfaces.
+- Updated `docs/design-handoff/` so Figma and design review see M11, M13, and M19 as product vertical slices rather than generic clinic-day cards.
+
+## Safety Boundary
+
+This tranche is synthetic, in-memory, and browser-visible only. It does not call APIs, persist data, enforce RBAC/ABAC, create or persist audit records, run eligibility, generate estimates or GFEs, collect payments, create payment plans, route financial assistance, finalize charges, finalize codes, submit claims, apply collections pressure, deny care, evaluate measures, classify or close care gaps, record exclusions or declinations, publish measures, calculate quality scores, export reports, predict delays, optimize flow, approve interventions, change sequences, update staffing, execute autopilot, route workflows, write back, send patient communications, execute AI, diagnose, order, determine medical necessity, perform clinical decisioning, perform billing/coding/claim actions, or automate infection-control behavior.
+
+## Tests And Verification
+
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+
+Focused and workspace web smoke coverage passed with 81 checks, including the new next clinic-day vertical slices smoke check. Generated controls remained fresh with `generatedSpecGaps: 0`; generated counts remained 36 modules, 180 screens, 180 routes, 1,278 OpenAPI operations, 262 database tables, 1,271 database indexes, 261 database triggers, 211 events, 1,800 RBAC permission grants, 338 test references, and 180 backlog items.
+
+`pnpm ci:security` passed under the current high/critical gate and continued to report one known moderate advisory as follow-up-only. The final workspace build statically generated 183 pages.
+
+Browser verification ran against `http://127.0.0.1:3058` and captured all 15 routes under `.codex-session/screenshots/next-clinic-day-vertical-slices-spree-966/`:
+
+- `m11`: five RevCycle product routes.
+- `m13`: five QualityGuard product routes.
+- `m19`: five Command Center product routes.
+
+Representative screenshots for M11, M13, and M19 were visually checked. Product content renders in the first viewport and developer traceability remains secondary.
+
+## Next Stop Condition
+
+Stop for human review after completing the M11/M13/M19 continuation. A later explicit SPEC_GAP is required before any live RevCycle, QualityGuard, Command Center, payer, quality, flow-optimization, persistence, audit, writeback, messaging, AI, clinical, billing, claim, or workflow behavior.
+
+# Spree 967: PreVisit Support Vertical Slices
+
+## Status
+
+Implemented locally on 2026-05-26 as the next product-surface continuation through the PreVisit support modules that remained too source-trace oriented: M05 Panel, M06 Access, M09 Records, M10 Medication Sentinel, and M12 Auth.
+
+## Source Artifacts
+
+- `AGENTS.md`
+- `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Screen_Catalog_v6_1.json`
+- `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Route_Map_v6_1.json`
+- `apps/web/src/m07-synthetic-previsit-slice.mjs`
+- `apps/web/src/synthetic-clinic-day-readiness.mjs`
+- `apps/web/src/previsit-support-vertical-slices.mjs`
+- `docs/spec-gaps/SPEC_GAP-0967-previsit-support-vertical-slices.md`
+
+## Implementation Evidence
+
+- Added `apps/web/src/previsit-support-vertical-slices.mjs` and `.d.ts` with fixture-safe product-slice scenario metadata for M05, M06, M09, M10, and M12.
+- Added `apps/web/app/previsit-support-vertical-slice-client.js` as a product-first renderer with local synthetic visit selection, a clinic-day workflow rail, module-specific workbench cards, state coverage, disabled action rails, and collapsed developer traceability.
+- Routed `M05ShellView`, `M06ShellView`, `M09ShellView`, `M10ShellView`, and `M12ShellView` through the new client while preserving all source-backed route contracts.
+- Added `apps/web/src/previsit-support-vertical-slices-smoke.mjs` to prove the 25 support routes remain synthetic, PHI-safe, product-first, and side-effect free.
+- Updated `docs/design-handoff/` so Figma and product review see M05, M06, M09, M10, and M12 as connected PreVisit support product slices rather than generic source-trace shells.
+
+## Safety Boundary
+
+This tranche is synthetic, in-memory, and browser-visible only. It does not call APIs, persist data, enforce RBAC/ABAC, create or persist audit records, launch outreach, book appointments, reserve slots, classify visit types, request external records, consume ADT feeds, summarize clinical documents, reconcile medications, query PDMP, synchronize refills, place orders, evaluate payer rules, create authorizations, submit payer requests, track referrals as live work, determine medical necessity, prevent denials, route workflows, write back, send patient or pharmacy communications, execute AI, diagnose, order, code, charge, submit claims, deny care, or automate infection-control behavior.
+
+## Tests And Verification
+
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+
+Focused and workspace web smoke coverage passed with 82 checks, including the new PreVisit support vertical slices smoke check. Generated controls remained fresh with `generatedSpecGaps: 0`; generated counts remained 36 modules, 180 screens, 180 routes, 1,278 OpenAPI operations, 262 database tables, 1,271 database indexes, 261 database triggers, 211 events, 1,800 RBAC permission grants, 338 test references, and 180 backlog items.
+
+`pnpm ci:security` passed under the current high/critical gate and continued to report one known moderate advisory as follow-up-only. The final workspace build statically generated 183 pages.
+
+Browser verification ran against `http://127.0.0.1:3059` and captured all 25 routes under `.codex-session/screenshots/previsit-support-vertical-slices-spree-967/`:
+
+- `m05`: five Panel support product routes.
+- `m06`: five Access support product routes.
+- `m09`: five Records support product routes.
+- `m10`: five Medication Sentinel support product routes.
+- `m12`: five Auth support product routes.
+
+Representative screenshots for M05, M06, M09, M10, and M12 were visually checked. Product content renders in the first viewport and developer traceability remains secondary.
+
+## Next Stop Condition
+
+Continue vertical-slice work only through safe synthetic, browser-visible product surfaces. A later explicit SPEC_GAP is required before any live Panel, Access, Records, Medication Sentinel, Auth, outreach, scheduling, records retrieval, medication reconciliation, payer/auth, persistence, audit, writeback, messaging, AI, clinical, billing, claim, infection-control, or workflow behavior.
+
+# Spree 968: Remaining Module Product Vertical Slices
+
+## Status
+
+Implemented locally on 2026-05-26 as the all-remaining-module product-surface pass for M00, M01, M02, M18, M20, and M22-M35. This completes synthetic product-first route coverage for the 19 module groups that were still primarily source-trace shells after the earlier M07, M08, M16, M17, M04, M03, M11, M13, M19, M05, M06, M09, M10, and M12 vertical-slice passes.
+
+## Source Artifacts
+
+- `AGENTS.md`
+- `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Screen_Catalog_v6_1.json`
+- `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Route_Map_v6_1.json`
+- Existing module shell route catalogs for M00, M01, M02, M18, M20, and M22-M35
+- `apps/web/src/remaining-module-vertical-slices.mjs`
+- `docs/spec-gaps/SPEC_GAP-0968-remaining-module-product-vertical-slices.md`
+
+## Implementation Evidence
+
+- Added `apps/web/src/remaining-module-vertical-slices.mjs` and `.d.ts` with fixture-safe product-slice scenario metadata for 19 remaining modules, 95 source-backed routes, synthetic workstreams, state coverage labels, disabled action labels, and side-effect flags.
+- Added `apps/web/app/remaining-module-vertical-slice-client.js` as a product-first renderer with module-specific mission context, local synthetic workstream selection, operating spine cards, state coverage, disabled action rails, and collapsed developer traceability.
+- Routed M00, M01, M02, M18, M20, and M22-M35 shell views through the new product-first client while preserving all source-backed route contracts.
+- Updated `apps/web/app/page.js` so the home route lists all 36 module route groups as synthetic product vertical-slice routes.
+- Added `apps/web/src/remaining-module-vertical-slices-smoke.mjs` to prove all 95 remaining-module routes render product-first synthetic surfaces, keep source traceability secondary, emit no `undefined` text, and retain disabled runtime/product behavior boundaries.
+- Updated `docs/design-handoff/` so Figma and product review see the remaining modules as synthetic product review surfaces rather than a static shell catalog.
+
+## Safety Boundary
+
+This tranche is synthetic, in-memory, and browser-visible only. It does not call APIs, persist data, enforce RBAC/ABAC, create or persist audit records, start listeners, read secrets, provision infrastructure, ingest RTLS signals, validate identity or consent, publish rules, execute automations, route workflows, consume or emit events, query databases, call external systems, write back, send patient communications, execute AI, generate patient-specific analytics, diagnose, order, code, charge, submit claims, determine medical necessity, deny care, perform infection-control automation, or implement production product behavior.
+
+## Tests And Verification
+
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+
+Focused and workspace web smoke coverage passed with 83 checks, including the new remaining-module vertical slices smoke check. Generated controls remained fresh with `generatedSpecGaps: 0`; generated counts remained 36 modules, 180 screens, 180 routes, 1,278 OpenAPI operations, 262 database tables, 1,271 database indexes, 261 database triggers, 211 events, 1,800 RBAC permission grants, 338 test references, and 180 backlog items.
+
+`pnpm ci:security` passed under the current high/critical gate and continued to report one known moderate advisory as follow-up-only. The final workspace build statically generated 183 pages.
+
+Browser verification ran against `http://127.0.0.1:3060` and captured all 95 routes under `.codex-session/screenshots/remaining-module-vertical-slices-spree-968/`:
+
+- `m00`, `m01`, `m02`, `m18`, `m20`, and `m22` through `m35`: five product-first synthetic routes per module.
+
+Representative screenshots for M00, M18, M23, M27, and M35 were visually checked. Product content renders in the first viewport and developer traceability remains secondary.
+
+## Next Stop Condition
+
+Stop for human review after completing synthetic product-first surfaces across all remaining module route groups. A later explicit SPEC_GAP is required before any live identity, RTLS, patient concierge, asset operations, analytics, AI/copilot, governance, integration, data platform, virtual care, rules publishing, excellence loop, service playbook, specialty pack, supervision, value-based contract, developer platform, security operations, persistence, audit, writeback, messaging, clinical, billing, claim, infection-control, workflow, infrastructure, or production behavior.
+
+# Spree 969: Remaining Module Product Depth Pass
+
+## Status
+
+Implemented locally on 2026-05-26 as the next fidelity pass after Spree 968. The tranche keeps the same 19 remaining module groups and 95 source-backed routes, but deepens the shared product surfaces so each module has module-specific product context instead of a broad generic remaining-module pattern.
+
+## Source Artifacts
+
+- `AGENTS.md`
+- `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Screen_Catalog_v6_1.json`
+- `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Route_Map_v6_1.json`
+- `apps/web/src/remaining-module-vertical-slices.mjs`
+- `apps/web/app/remaining-module-vertical-slice-client.js`
+- `docs/spec-gaps/SPEC_GAP-0968-remaining-module-product-vertical-slices.md`
+- `docs/spec-gaps/SPEC_GAP-0969-remaining-module-product-depth-pass.md`
+
+## Implementation Evidence
+
+- Added module-specific product-depth metadata for M00, M01, M02, M18, M20, and M22-M35: product briefs, primary user/persona labels, readiness domains, synthetic workstream labels, and workflow stage labels.
+- Replaced the prior shared remaining-module operating spine with module-specific stage-flow cards and readiness-domain context.
+- Added a product users/readiness domains panel, readiness score breakdown, selected workstream detail, and richer workbench card metadata to `remaining-module-vertical-slice-client.js`.
+- Updated remaining-module smoke coverage to require product-depth markers, persona/domain content, stage-flow content, local-only selection semantics, and side-effect-free boundaries.
+- Updated design handoff docs so Figma review preserves module-specific product depth instead of reverting these modules into a generic source-trace shell.
+
+## Safety Boundary
+
+This tranche is synthetic, in-memory, and browser-visible only. It does not call APIs, persist data, enforce RBAC/ABAC, create or persist audit records, start listeners, read secrets, provision infrastructure, ingest RTLS signals, validate identity or consent, publish rules, execute automations, route workflows, consume or emit events, query databases, call external systems, write back, send patient communications, execute AI, generate patient-specific analytics, diagnose, order, code, charge, submit claims, determine medical necessity, deny care, perform infection-control automation, execute security controls, or implement production product behavior.
+
+## Tests And Verification
+
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Focused and workspace web smoke coverage passed with 83 checks after the product-depth update. The new smoke assertions verify that all 95 remaining-module routes still render product content before source traceability and now include module-specific users, readiness domains, stage-flow labels, local-only selection semantics, disabled actions, PHI-safe state coverage, and no forbidden runtime/product behavior.
+
+Generated controls remained fresh with `generatedSpecGaps: 0`; generated counts remained 36 modules, 180 screens, 180 routes, 1,278 OpenAPI operations, 262 database tables, 1,271 database indexes, 261 database triggers, 211 events, 1,800 RBAC permission grants, 338 test references, and 180 backlog items. `pnpm ci:security` passed under the current high/critical gate and continued to report one known moderate advisory as follow-up-only. The final workspace build statically generated 183 pages.
+
+During focused web-build verification, the prior ignored `apps/web/.next` cache stalled the first Next build attempt. The cache was verified ignored by `.gitignore` and moved under `.codex-session/cache-quarantine/` before rerunning the build; no tracked source, generated, spec, or accepted artifact was removed. The rerun passed.
+
+Browser verification ran against `http://127.0.0.1:3061` and captured representative screenshots for all 19 remaining module groups under `.codex-session/screenshots/remaining-module-product-depth-spree-969/`. M23 was visually checked: the first viewport reads as a product-specific Copilot governance surface with product users, readiness domains, stage-flow cards, synthetic workstreams, and source traceability below the first product viewport.
+
+## Next Stop Condition
+
+Continue only through safe synthetic, browser-visible product-depth work until full gates are rerun. A later explicit SPEC_GAP is required before any live identity, RTLS, patient concierge, asset operations, analytics, AI/copilot, governance, integration, data platform, virtual care, rules publishing, excellence loop, service playbook, specialty pack, supervision, value-based contract, developer platform, security operations, persistence, audit, writeback, messaging, clinical, billing, claim, infection-control, workflow, infrastructure, or production behavior.
+
+# Spree 970-989: Remaining Module M07-Depth Product Slices
+
+## Status
+
+Implemented locally on 2026-05-26 as the M07-depth fidelity pass for the 19 remaining broad product surfaces. This tranche preserves the 95 source-backed routes from Spree 968/969 while replacing the prior shared primary renderer with named module-specific synthetic depth clients for M00, M01, M02, M18, M20, and M22-M35.
+
+## Source Artifacts
+
+- `AGENTS.md`
+- `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Screen_Catalog_v6_1.json`
+- `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Route_Map_v6_1.json`
+- `apps/web/src/remaining-module-vertical-slices.mjs`
+- `apps/web/src/remaining-module-m07-depth-slices.mjs`
+- `apps/web/app/remaining-module-m07-depth-client.js`
+- `docs/spec-gaps/SPEC_GAP-0970-m00-admin-studio-m07-depth-slice.md` through `docs/spec-gaps/SPEC_GAP-0989-remaining-module-m07-depth-checkpoint.md`
+
+## Implementation Evidence
+
+- Added resolved Option 1 SPEC_GAPs `SPEC_GAP-0970` through `SPEC_GAP-0989` for M00, M01, M02, M18, M20, M22-M35, and the all-module checkpoint.
+- Added `remaining-module-m07-depth-slices` metadata/report exports with 19 module scenarios, 95 route-specific sections, five review batches, disabled runtime labels, and validation proving `productBehaviorImplemented: false`.
+- Added `remaining-module-m07-depth-client.js` with named module clients for all 19 modules. Each client renders product content before source traceability, route-specific workbench rows, synthetic packet selection, readiness breakdowns, local filters, PHI-safe state coverage, disabled action rails, and collapsed developer trace drawers.
+- Rewired M00, M01, M02, M18, M20, and M22-M35 shell views to their named M07-depth clients while preserving the existing route contracts and source trace metadata.
+- Extended remaining-module smoke coverage to assert the M07-depth product marker, module-specific client marker, route-specific product cards, local-only interaction semantics, traceability drawer, no undefined text, and no forbidden PHI-like or runtime markers.
+- Updated design handoff docs so Figma/design review treats these 19 modules as M07-depth synthetic product slices rather than generic source-trace shell surfaces.
+
+## Safety Boundary
+
+This tranche is synthetic, in-memory, and browser-visible only. It does not call APIs, persist data, enforce RBAC/ABAC, create or persist audit records, start listeners, read secrets, provision infrastructure, ingest RTLS signals, validate identity or consent, publish rules, execute automations, route workflows, consume or emit events, query databases, call external systems, write back, send patient communications, execute AI, generate patient-specific analytics, diagnose, order, code, charge, submit claims, determine medical necessity, deny care, perform infection-control automation, execute security controls, or implement production product behavior.
+
+## Tests And Verification
+
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Focused and workspace checks passed. Web smoke coverage passed with 83 checks, including the remaining-module vertical slices smoke assertions for M07-depth product markers and disabled runtime boundaries. Generated controls remained fresh with `generatedSpecGaps: 0`; generated counts remained 36 modules, 180 screens, 180 routes, 1,278 OpenAPI operations, 262 database tables, 1,271 database indexes, 261 database triggers, 211 events, 1,800 RBAC permission grants, 338 test references, and 180 backlog items.
+
+`pnpm ci:security` passed under the current high/critical gate and continued to report one known moderate advisory as follow-up-only. The final workspace build statically generated 183 pages.
+
+Browser verification ran against `http://127.0.0.1:3062` and captured all 95 remaining-module M07-depth routes under `.codex-session/screenshots/remaining-module-m07-depth/`. Representative screenshots for M23 Copilot and M35 Security Operations were visually checked. The first viewport reads as product UI with source traceability below the primary product surface.
+
+## Healthcare And Product Safety Review
+
+The tranche stays within synthetic product UI only. High-risk controls remain disabled across identity, authorization, RTLS, patient communication, asset routing, analytics, AI/copilot, governance, integrations, data platform, virtual care, rules publishing, excellence loops, service playbooks, specialty packs, supervision, value-based contracts, developer platform actions, and security operations. No clinical, billing, claim, medical-necessity, infection-control, AI, audit, writeback, patient-message, persistence, integration, workflow, infrastructure, or production behavior was activated.
+
+## Next Stop Condition
+
+Stop for human review after completing the M07-depth product pass for the 19 remaining module groups. A later explicit SPEC_GAP is required before any live identity, RTLS, patient concierge, asset operations, analytics, AI/copilot, governance, integration, data platform, virtual care, rules publishing, excellence loop, service playbook, specialty pack, supervision, value-based contract, developer platform, security operations, persistence, audit, writeback, messaging, clinical, billing, claim, infection-control, workflow, infrastructure, or production behavior.
+
+# Spree 990: M07 Synthetic Task-State Persistence Decision And Runtime Slice
+
+## Status
+
+Implemented locally on 2026-05-26 as the first runtime-adjacent M07 operational task-state slice after the synthetic UI review package. This tranche adds browser-local synthetic task-state persistence only; it does not add backend persistence, API handlers, auth/RBAC enforcement, audit persistence, database access, event emission, workflow routing, EHR/PM writeback, patient messaging, clinical behavior, billing behavior, infection-control behavior, AI behavior, or production behavior.
+
+## Source Artifacts
+
+- `AGENTS.md`
+- `docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1.sql#aura.m07_visit_prep_task`
+- `docs/specs/v6_1/AURA_ClinicOS_Event_Catalog_v6_1.json#task.events`
+- `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Screen_Catalog_v6_1.json#M07`
+- `apps/web/src/m07-synthetic-previsit-slice.mjs`
+- `apps/web/app/m07-operational-slice-client.js`
+- `docs/spec-gaps/SPEC_GAP-0990-m07-synthetic-task-state-persistence.md`
+
+## Implementation Evidence
+
+- Added `apps/web/src/m07-task-state-runtime.mjs` and `.d.ts` with the M07 task-state persistence decision packet, PHI-safe storage policy, initial-state builder, sanitizer, mark-reviewed helper, reset helper, serializer, report, and validator.
+- Added browser-local synthetic task-state controls to the M07 work queue: `Mark reviewed locally` and `Reset local task state`.
+- Persisted only recognized synthetic task keys and state labels under `aura:m07:synthetic-task-state:v1`.
+- Updated M07 smoke coverage to verify `SPEC_GAP-0990`, safe serialization, unknown-task-key handling, local persistence markers, and disabled runtime boundaries.
+- Updated design handoff data contracts and added `docs/review-packages/m07-task-state-persistence-spree-990.md`.
+
+## Safety Boundary
+
+The runtime slice stores only synthetic task-state labels in browser local storage. It stores no PHI, patient-like identifiers, patient labels, MRNs, DOBs, addresses, phone/email, payer IDs, chart IDs, claim IDs, diagnosis text, medication text, billing text, clinical free text, AI output, secrets, tokens, payload snippets, or external IDs. Unknown task keys are ignored safely.
+
+No API request, database persistence, auth/RBAC enforcement, audit persistence, event emission, workflow routing, EHR/PM writeback, patient messaging, clinical decisioning, billing/coding/claim action, medical-necessity decision, infection-control automation, AI execution, infrastructure provisioning, or production behavior is implemented.
+
+## Tests And Verification
+
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web test`
+- `pnpm spec:index`
+
+Focused web lint passed with 231 checked modules. Web smoke coverage passed with 83 checks, including the updated M07 product UI recovery smoke assertions for browser-local synthetic task-state persistence. Generated controls refreshed with `generatedSpecGaps: 0`; generated counts remained 36 modules, 180 screens, 180 routes, 1,278 OpenAPI operations, 262 database tables, 1,271 database indexes, 261 database triggers, 211 events, 1,800 RBAC permission grants, 338 test references, and 180 backlog items.
+
+## Next Stop Condition
+
+Continue only after review of the stacked synthetic UI PR and this M07 runtime-adjacent persistence branch. A later explicit SPEC_GAP is required before backend task persistence, database migration, API handler activation, auth/RBAC enforcement, audit/access-log persistence, event emission, workflow routing, EHR/PM writeback, patient messaging, clinical behavior, billing/coding/claim behavior, infection-control automation, AI behavior, or production use.
+
+# Spree 991-1030: M07 Process-Local Synthetic Task-State Runtime Foundation
+
+## Status
+
+Implemented locally on 2026-05-27 as the next stacked runtime foundation after PR #17. This tranche adds an import-only, process-local synthetic task-state runtime in `@aura/api` and a static runtime-foundation indicator in the M07 product UI. It does not expose HTTP routes, start listeners, persist to a database, enforce auth/RBAC, persist audit/access logs, emit events, route workflows, write back to EHR/PM, send patient messages, or activate clinical, billing, infection-control, AI, or production behavior.
+
+## Source Artifacts
+
+- `AGENTS.md`
+- `docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1.sql#aura.m07_visit_prep_task`
+- `docs/specs/v6_1/AURA_ClinicOS_Event_Catalog_v6_1.json#task.events`
+- `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Screen_Catalog_v6_1.json#M07`
+- `apps/web/src/m07-synthetic-previsit-slice.mjs`
+- `apps/web/src/m07-task-state-runtime.mjs`
+- `apps/api/src/m07-synthetic-task-state-runtime.mjs`
+- `docs/spec-gaps/SPEC_GAP-0991-m07-task-state-runtime-source-lock.md` through `docs/spec-gaps/SPEC_GAP-1030-m07-task-state-human-review-checkpoint.md`
+
+## Implementation Evidence
+
+- Added `apps/api/src/m07-synthetic-task-state-runtime.mjs` with `m07SyntheticTaskStateRuntimePolicy`, process-local store metadata, import-only handler map, canonical envelope builder, request handler, reset helper, report, and validator.
+- Exported the new runtime surface through `@aura/api` and included it in the API registry report and validation smoke gate.
+- Added API smoke assertions proving five recognized synthetic task keys, supported actions, idempotent `mark_reviewed`, safe unknown-key and unsupported-action errors, canonical envelope fields, `auditRef: not_persisted`, and disabled runtime side-effect flags.
+- Added an M07 web review indicator showing that the process-local runtime foundation is available while preserving browser-local task-state persistence as the visible product default and making no browser network call.
+- Added `docs/review-packages/m07-process-local-task-state-runtime-spree-991-1030.md` and updated design handoff data contracts.
+
+## Safety Boundary
+
+The runtime foundation stores only process-local synthetic task-state labels. It emits only recognized synthetic task keys, source visit keys, owner role labels, store labels, state labels, counts, and PHI-safe error codes. It does not store PHI, patient-like identifiers, MRNs, DOBs, addresses, phone/email, payer IDs, chart IDs, claim IDs, diagnosis text, medication text, billing text, clinical free text, AI output, secrets, tokens, payload snippets, or external IDs. Unknown task keys and unsupported actions do not echo raw inputs.
+
+No public route, API listener, database persistence, auth/RBAC enforcement, audit persistence, event emission, workflow routing, EHR/PM writeback, patient messaging, clinical decisioning, billing/coding/claim action, medical-necessity decision, infection-control automation, AI execution, infrastructure provisioning, or production behavior is implemented.
+
+## Tests And Verification
+
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/web test`
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api build`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Focused API smoke coverage passed and the M07 web smoke assertions passed after adding the static runtime-foundation indicator. Full workspace checks passed with 83 web smoke checks and 183 statically generated Next pages. Generated controls remained fresh with `generatedSpecGaps: 0`; generated counts remained 36 modules, 180 screens, 180 routes, 1,278 OpenAPI operations, 262 database tables, 1,271 database indexes, 261 database triggers, 211 events, 1,800 RBAC permission grants, 338 test references, and 180 backlog items.
+
+`pnpm ci:security` passed under the current high/critical gate and continued to report one known moderate advisory as follow-up-only.
+
+## Next Stop Condition
+
+Stop for human review after the stacked draft PR is opened. A later explicit SPEC_GAP is required before database-backed synthetic task persistence, public or dev-only API route exposure, auth/RBAC enforcement, audit/access-log persistence, event emission, workflow routing, EHR/PM writeback, patient messaging, clinical behavior, billing/coding/claim behavior, infection-control behavior, AI behavior, or production use.
+
+# Spree 1031-1070: M07 Dev-Only Synthetic Task-State Listener
+
+## Status
+
+Implemented locally on 2026-05-27 as the next stacked runtime slice after the process-local M07 synthetic task-state foundation. This tranche exposes the existing process-local synthetic task-state handler through one explicitly started localhost-only dev listener route for engineering review:
+
+- `GET /__aura/dev/m07/synthetic-task-state` reads the synthetic snapshot.
+- `POST /__aura/dev/m07/synthetic-task-state` accepts label-only synthetic actions such as `mark_reviewed`.
+- `DELETE /__aura/dev/m07/synthetic-task-state` resets the process-local synthetic state.
+
+The listener does not start on import and is not a production OpenAPI route.
+
+## Source Artifacts
+
+- `AGENTS.md`
+- `apps/api/src/m07-synthetic-task-state-runtime.mjs`
+- `apps/api/src/m07-dev-synthetic-task-state-listener.mjs`
+- `apps/web/src/m07-task-state-runtime.mjs`
+- `apps/web/src/m07-synthetic-previsit-slice.mjs`
+- `docs/spec-gaps/SPEC_GAP-1031-m07-dev-task-state-listener-source-lock.md` through `docs/spec-gaps/SPEC_GAP-1070-m07-dev-task-state-human-review-checkpoint.md`
+- `docs/review-packages/m07-dev-task-state-listener-spree-1031-1070.md`
+
+## Implementation Evidence
+
+- Added `apps/api/src/m07-dev-synthetic-task-state-listener.mjs` with a localhost-only explicit `start()`/`close()` listener lifecycle.
+- Added `buildM07DevSyntheticTaskStateHttpResponse()` for deterministic HTTP-style response checks without starting a listener.
+- Added `m07DevSyntheticTaskStateListenerPolicy`, `m07DevSyntheticTaskStateRouteDescriptor`, report, and validator exports through `@aura/api`.
+- Registered the dev listener report in the API stub registry.
+- Extended API smoke coverage with static response assertions and live ephemeral-port probes for read snapshot, mark reviewed, repeated mark reviewed, reset, unknown route, query rejection, unknown task key, unsupported field, safe redaction, headers, localhost binding, and close idempotence.
+- Updated design handoff data contracts to distinguish the dev listener from the browser product UI and future production runtime.
+
+## Safety Boundary
+
+This tranche remains synthetic and local-only. It exposes only one internal dev route when explicitly started and uses only the process-local synthetic M07 task-state store. It does not persist data, enforce auth/RBAC, create audit/access-log records, emit events, route workflows, write back to EHR/PM, send patient messages, perform clinical decisioning, perform billing/coding/claim actions, perform infection-control automation, execute AI, provision infrastructure, expose cloud routes, or implement production behavior.
+
+Unknown routes, unknown task keys, unsupported actions, unsupported body fields, invalid bodies, oversized bodies, and query strings return PHI-safe errors without raw-value echo.
+
+## Tests And Verification
+
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Focused API syntax and smoke checks passed after adding the dev listener, including live ephemeral-port probes for the new dev route. Web smoke coverage still passed with 83 checks, and Next generated 183 static pages. Generated controls remained fresh with `generatedSpecGaps: 0`; generated counts remained 36 modules, 180 screens, 180 routes, 1,278 OpenAPI operations, 262 database tables, 1,271 database indexes, 261 database triggers, 211 events, 1,800 RBAC permission grants, 338 test references, and 180 backlog items.
+
+`pnpm ci:security` passed the repository's current high/critical gate and continued to report one known moderate advisory as follow-up-only.
+
+## Next Stop Condition
+
+Stop for human review after full gates and a stacked draft PR. A later explicit SPEC_GAP is required before database-backed synthetic task persistence, auth/RBAC enforcement, audit/access-log persistence, production listener exposure, EHR/PM writeback, patient messaging, clinical behavior, billing/coding/claim behavior, infection-control behavior, AI behavior, or production use.
+
+# M07 Product UI Recovery Sprint Refresh
+
+## Status
+
+Implemented locally on 2026-05-27 as the active M07 product UI recovery pass. Broad generic static source-trace shell expansion is paused for this branch. The five M07 PreVisit routes remain the review target until they present product-first, high-fidelity synthetic clinic-operations UI with developer traceability secondary.
+
+This pass does not add persistence, API calls, event emission, database access, workflow routing, EHR/PM writeback, patient messaging, audit persistence, AI execution, RBAC enforcement, clinical finalization, billing/coding/claim behavior, infection-control release, or production behavior.
+
+## Source Artifacts
+
+- `AGENTS.md`
+- `docs/decisions/2026-05-18-product-ui-synthetic-runtime-mode.md`
+- `docs/decisions/2026-05-27-m07-product-ui-recovery-sprint.md`
+- `docs/spec-gaps/SPEC_GAP-0963-m07-product-ui-recovery-sprint.md`
+- `docs/design-handoff/data-contracts.md`
+- `apps/web/src/m07-synthetic-previsit-slice.mjs`
+- `apps/web/src/m07-task-state-runtime.mjs`
+- `apps/web/app/m07-operational-slice-client.js`
+- `apps/web/src/m07-product-ui-recovery-smoke.mjs`
+
+## Implementation Evidence
+
+- Patched the repo operating contract to make the M07 Product UI Recovery Sprint the active product UI priority and pause broad generic static shell expansion.
+- Added a dedicated M07 product UI recovery decision document.
+- Kept the existing five M07 route contracts and product UI surface.
+- Moved visible M07 task-review controls to React in-memory synthetic state only. Mark-reviewed and reset interactions still work for review, but they do not use browser storage and may reset on refresh.
+- Kept the process-local runtime foundation indicator as engineering evidence only; the browser product UI makes no network call.
+- Kept source/spec/route traceability in the developer drawer as a secondary surface.
+- Updated design handoff data contracts to reflect the current in-memory M07 sprint boundary.
+
+## Tests And Verification
+
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Focused web and full workspace gates passed. Web smoke coverage passed with 83 checks, including M07-specific assertions that product content renders before developer traceability, visible task review state is React in-memory only, no browser storage/network markers appear in the visible M07 product UI, and high-risk actions remain disabled. Next generated 183 static pages.
+
+Browser verification opened all five M07 routes locally:
+
+- `/app/m07/pre-visit-command-center`
+- `/app/m07/day-before-scrub-board`
+- `/app/m07/huddle-board`
+- `/app/m07/readiness-lock-console`
+- `/app/m07/np-handoff-builder`
+
+Screenshots were captured under `.codex-session/screenshots/m07-product-ui-recovery-sprint/`. Browser checks confirmed visible synthetic patient cards, readiness score content, in-memory task-state controls, secondary developer traceability, and local mark-reviewed/reset interaction with no `localStorage` text in the rendered UI.
+
+Generated controls remained fresh with `generatedSpecGaps: 0`; generated counts remained 36 modules, 180 screens, 180 routes, 1,278 OpenAPI operations, 262 database tables, 1,271 database indexes, 261 database triggers, 211 events, 1,800 RBAC permission grants, 338 test references, and 180 backlog items. `pnpm ci:security` passed the repository high/critical gate and continued to report one known moderate advisory as follow-up-only.
+
+## Next Stop Condition
+
+Stop after M07 is visually and interactively reviewable as AURA ClinicOS PreVisit product UI. A later explicit SPEC_GAP remains required before durable persistence, production API exposure, auth/RBAC enforcement, audit persistence, EHR/PM writeback, patient messaging, clinical behavior, billing/coding/claim behavior, infection-control behavior, AI behavior, or production use.
+
+# Spree 1111-1130: M07 Database Row Projection Preview
+
+## Status
+
+Implemented locally on 2026-05-27 as the next stacked runtime-readiness tranche after the M07 database persistence readiness package. This tranche adds a non-persistent candidate row projection for the five process-local synthetic M07 task states against the source SQL object `aura.m07_visit_prep_task`.
+
+This is not database persistence. It does not generate SQL, configure a database client, add a repository adapter, add a migration, perform durable database reads or writes, expose routes, change the dev listener, add browser network calls, enforce auth/RBAC, persist audit/access logs, emit events, route workflows, write back to EHR/PM, send patient messages, or activate clinical, billing, infection-control, AI, or production behavior.
+
+## Source Artifacts
+
+- `AGENTS.md`
+- `docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1.sql#aura.m07_visit_prep_task`
+- `apps/api/src/m07-synthetic-task-state-runtime.mjs`
+- `apps/api/src/m07-synthetic-task-state-persistence-readiness.mjs`
+- `docs/spec-gaps/SPEC_GAP-1111-m07-db-row-projection-source-lock.md` through `docs/spec-gaps/SPEC_GAP-1130-m07-db-row-projection-human-checkpoint.md`
+- `docs/review-packages/m07-db-row-projection-spree-1111-1130.md`
+
+## Implementation Evidence
+
+- Added `apps/api/src/m07-synthetic-task-state-db-row-projection.mjs`.
+- Exported `m07SyntheticTaskStateDbRowProjectionPolicy`, `m07SyntheticTaskStateDbRowProjectionSafety`, `buildM07SyntheticTaskStateCandidateRows()`, `previewM07SyntheticTaskStateDbRowProjectionInput()`, `buildM07SyntheticTaskStateDbRowProjectionReport()`, and `validateM07SyntheticTaskStateDbRowProjection()` through `@aura/api`.
+- Registered the row projection report in the API registry validation gate.
+- Added API smoke assertions proving five candidate row previews, required blocked identity columns, no SQL generation, no durable write authorization, safe unknown task redaction, and disabled database/runtime side-effect flags.
+- Added the Spree 1111-1130 SPEC_GAP set and a review package.
+- Updated design handoff data contracts to clarify that row projection is reviewer evidence only and not product UI behavior.
+
+## Safety Boundary
+
+The row projection emits only synthetic task keys, table labels, column labels, blocked-column labels, blocker codes, state labels, and disabled behavior flags. It does not emit PHI, patient-like identifiers, MRNs, DOBs, addresses, phone/email, payer IDs, chart IDs, claim IDs, diagnosis text, medication text, billing text, clinical free text, AI output, secrets, tokens, payload snippets, external IDs, or live integration data.
+
+Unknown task projection inputs return `unknown_task_key` without raw-value echo.
+
+## Tests And Verification
+
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Focused API syntax and smoke checks passed after adding the database row projection preview. Full workspace checks passed with 83 web smoke checks and 183 statically generated Next pages. Generated controls remained fresh with `generatedSpecGaps: 0`; generated counts remained 36 modules, 180 screens, 180 routes, 1,278 OpenAPI operations, 262 database tables, 1,271 database indexes, 261 database triggers, 211 events, 1,800 RBAC permission grants, 338 test references, and 180 backlog items.
+
+`pnpm ci:security` passed the repository's current high/critical gate and continued to report one known moderate advisory as follow-up-only.
+
+## Next Stop Condition
+
+Stop for human review after full gates and a stacked draft PR. A later explicit SPEC_GAP is required before database-backed synthetic task persistence, auth/RBAC enforcement, audit/access-log persistence, production listener exposure, EHR/PM writeback, patient messaging, clinical behavior, billing/coding/claim behavior, infection-control behavior, AI behavior, or production use.
+
+# Spree 1071-1110: M07 Database Persistence Readiness
+
+## Status
+
+Implemented locally on 2026-05-27 as the next stacked runtime-readiness tranche after the dev-only M07 synthetic task-state listener. This tranche maps the existing process-local synthetic M07 task-state runtime to the source SQL object `aura.m07_visit_prep_task` and records the database persistence blockers that must be resolved before any durable persistence can be implemented.
+
+This tranche does not add a database client, SQL migration, repository adapter, durable database read/write, new API route, dev listener change, browser network call, auth/RBAC enforcement, audit/access-log persistence, event emission, workflow routing, EHR/PM writeback, patient messaging, clinical behavior, billing behavior, infection-control behavior, AI behavior, or production behavior.
+
+## Source Artifacts
+
+- `AGENTS.md`
+- `docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1.sql#aura.m07_visit_prep_task`
+- `apps/api/src/m07-synthetic-task-state-runtime.mjs`
+- `apps/api/src/m07-dev-synthetic-task-state-listener.mjs`
+- `docs/spec-gaps/SPEC_GAP-1004-m07-database-persistence-blocker.md`
+- `docs/spec-gaps/SPEC_GAP-1028-m07-database-persistence-next-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1051-m07-dev-task-state-no-database.md`
+- `docs/spec-gaps/SPEC_GAP-1071-m07-db-persistence-readiness-source-lock.md` through `docs/spec-gaps/SPEC_GAP-1110-m07-db-human-review-checkpoint.md`
+- `docs/review-packages/m07-db-persistence-readiness-spree-1071-1110.md`
+
+## Implementation Evidence
+
+- Added `apps/api/src/m07-synthetic-task-state-persistence-readiness.mjs`.
+- Exported `m07SyntheticTaskStatePersistenceReadinessPolicy`, `m07SyntheticTaskStatePersistenceFieldMap`, `m07SyntheticTaskStatePersistenceRepositoryContract`, `m07SyntheticTaskStatePersistenceBlockerRegister`, `m07SyntheticTaskStatePersistenceDecisionRecommendation`, `buildM07SyntheticTaskStatePersistenceReadinessReport()`, `previewM07SyntheticTaskStatePersistenceInput()`, and `validateM07SyntheticTaskStatePersistenceReadiness()` through `@aura/api`.
+- Registered the readiness report in the API registry report and validation gate.
+- Added API smoke assertions proving 30 source SQL columns, five source indexes, zero callable repository methods, safe unknown input redaction, unresolved persistence blockers, and disabled database/runtime side-effect flags.
+- Added the Spree 1071-1110 SPEC_GAP set and a review package.
+- Updated design handoff data contracts to clarify that database persistence is readiness-only and not product UI behavior.
+
+## Safety Boundary
+
+The readiness report emits table names, column names, index names, synthetic task key counts, repository method labels, blocker codes, SPEC_GAP IDs, and disabled behavior flags only. It does not emit PHI, patient-like identifiers, MRNs, DOBs, addresses, phone/email, payer IDs, chart IDs, claim IDs, diagnosis text, medication text, billing text, clinical free text, AI output, secrets, tokens, payload snippets, external IDs, or live integration data.
+
+Unknown persistence inputs return `unknown_source_column` and `unknown_blocker_code` without raw-value echo.
+
+## Tests And Verification
+
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Focused API syntax and smoke checks passed after adding the database persistence readiness module. Full workspace checks passed with 83 web smoke checks and 183 statically generated Next pages. Generated controls remained fresh with `generatedSpecGaps: 0`; generated counts remained 36 modules, 180 screens, 180 routes, 1,278 OpenAPI operations, 262 database tables, 1,271 database indexes, 261 database triggers, 211 events, 1,800 RBAC permission grants, 338 test references, and 180 backlog items.
+
+`pnpm ci:security` passed the repository's current high/critical gate and continued to report one known moderate advisory as follow-up-only.
+
+## Next Stop Condition
+
+Stop for human review after full gates and a stacked draft PR. A later explicit SPEC_GAP is required before database-backed synthetic task persistence, auth/RBAC enforcement, audit/access-log persistence, production listener exposure, EHR/PM writeback, patient messaging, clinical behavior, billing/coding/claim behavior, infection-control behavior, AI behavior, or production use.

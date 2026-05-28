@@ -1,11 +1,17 @@
 import assert from 'node:assert/strict';
 
 import {
+  buildPostSpree277StaticShellQaReport,
+  buildPostSpree327ReviewPackagingHarnessReport,
   buildShellHarnessReport,
+  buildStaticShellQaEvidenceReport,
   getShellHarnessModule,
   shellHarnessModules,
   shellHarnessSafety,
-  validateShellHarnessCoverage
+  validatePostSpree277StaticShellQa,
+  validatePostSpree327ReviewPackagingHarness,
+  validateShellHarnessCoverage,
+  validateStaticShellQaEvidence
 } from './index.mjs';
 
 const expectedModuleIds = [
@@ -32,7 +38,19 @@ const expectedModuleIds = [
   'M14',
   'M15',
   'M02',
-  'M23'
+  'M23',
+  'M22',
+  'M24',
+  'M25',
+  'M26',
+  'M27',
+  'M28',
+  'M29',
+  'M30',
+  'M31',
+  'M32',
+  'M33',
+  'M35'
 ];
 const forbiddenKeys = new Set([
   'address',
@@ -192,6 +210,91 @@ assert(m02Report, 'M02 report should be present');
 assert(m02Report.routes.includes('/app/m02/live-clinic-map'));
 assert(m02Report.routes.includes('/app/m02/rtls-simulation-console'));
 
+
+const m22Report = report.modules.find((moduleReport) => moduleReport.moduleId === 'M22');
+assert(m22Report, 'M22 report should be present');
+assert.equal(m22Report.expectedRbacGrantCount, 19);
+assert.equal(m22Report.expectedTestCount, 10);
+assert(m22Report.routes.includes('/app/m22/executive-intelligence-dashboard'));
+assert(m22Report.routes.includes('/app/m22/metric-drilldown-workbench'));
+
+const m24Report = report.modules.find((moduleReport) => moduleReport.moduleId === 'M24');
+assert(m24Report, 'M24 report should be present');
+assert.equal(m24Report.expectedRbacGrantCount, 19);
+assert.equal(m24Report.expectedTestCount, 10);
+assert(m24Report.routes.includes('/app/m24/ai-governance-console'));
+assert(m24Report.routes.includes('/app/m24/regulatory-boundary-board'));
+
+const m25Report = report.modules.find((moduleReport) => moduleReport.moduleId === 'M25');
+assert(m25Report, 'M25 report should be present');
+assert.equal(m25Report.expectedRbacGrantCount, 19);
+assert.equal(m25Report.expectedTestCount, 10);
+assert(m25Report.routes.includes('/app/m25/integration-hub'));
+assert(m25Report.routes.includes('/app/m25/rtls-adapter-console'));
+
+const m26Report = report.modules.find((moduleReport) => moduleReport.moduleId === 'M26');
+assert(m26Report, 'M26 report should be present');
+assert.equal(m26Report.expectedRbacGrantCount, 19);
+assert.equal(m26Report.expectedTestCount, 10);
+assert(m26Report.routes.includes('/app/m26/data-cloud-console'));
+assert(m26Report.routes.includes('/app/m26/data-quality-monitor'));
+
+const m27Report = report.modules.find((moduleReport) => moduleReport.moduleId === 'M27');
+assert(m27Report, 'M27 report should be present');
+assert.equal(m27Report.expectedRbacGrantCount, 19);
+assert.equal(m27Report.expectedTestCount, 10);
+assert(m27Report.routes.includes('/app/m27/hybrid-care-board'));
+assert(m27Report.routes.includes('/app/m27/device-onboarding-workflow'));
+
+const m28Report = report.modules.find((moduleReport) => moduleReport.moduleId === 'M28');
+assert(m28Report, 'M28 report should be present');
+assert.equal(m28Report.expectedRbacGrantCount, 19);
+assert.equal(m28Report.expectedTestCount, 10);
+assert(m28Report.routes.includes('/app/m28/rules-studio'));
+assert(m28Report.routes.includes('/app/m28/simulation-test-harness'));
+
+const m29Report = report.modules.find((moduleReport) => moduleReport.moduleId === 'M29');
+assert(m29Report, 'M29 report should be present');
+assert.equal(m29Report.expectedRbacGrantCount, 19);
+assert.equal(m29Report.expectedTestCount, 10);
+assert(m29Report.routes.includes('/app/m29/excellence-loop-board'));
+assert(m29Report.routes.includes('/app/m29/improvement-experiment-tracker'));
+
+const m30Report = report.modules.find((moduleReport) => moduleReport.moduleId === 'M30');
+assert(m30Report, 'M30 report should be present');
+assert.equal(m30Report.expectedRbacGrantCount, 0);
+assert.equal(m30Report.expectedTestCount, 0);
+assert(m30Report.routes.includes('/app/m30/primary-care-service-playbook-home'));
+assert(m30Report.routes.includes('/app/m30/procedure-vaccine-lab-service-guardrail-board'));
+
+const m31Report = report.modules.find((moduleReport) => moduleReport.moduleId === 'M31');
+assert(m31Report, 'M31 report should be present');
+assert.equal(m31Report.expectedRbacGrantCount, 0);
+assert.equal(m31Report.expectedTestCount, 0);
+assert(m31Report.routes.includes('/app/m31/specialty-pack-catalog'));
+assert(m31Report.routes.includes('/app/m31/specialty-deployment-simulator'));
+
+const m32Report = report.modules.find((moduleReport) => moduleReport.moduleId === 'M32');
+assert(m32Report, 'M32 report should be present');
+assert.equal(m32Report.expectedRbacGrantCount, 0);
+assert.equal(m32Report.expectedTestCount, 0);
+assert(m32Report.routes.includes('/app/m32/supervision-assignment-board'));
+assert(m32Report.routes.includes('/app/m32/scope-policy-matrix'));
+
+const m33Report = report.modules.find((moduleReport) => moduleReport.moduleId === 'M33');
+assert(m33Report, 'M33 report should be present');
+assert.equal(m33Report.expectedRbacGrantCount, 0);
+assert.equal(m33Report.expectedTestCount, 0);
+assert(m33Report.routes.includes('/app/m33/value-based-contract-cockpit'));
+assert(m33Report.routes.includes('/app/m33/incentive-opportunity-modeler'));
+
+const m35Report = report.modules.find((moduleReport) => moduleReport.moduleId === 'M35');
+assert(m35Report, 'M35 report should be present');
+assert.equal(m35Report.expectedRbacGrantCount, 0);
+assert.equal(m35Report.expectedTestCount, 0);
+assert(m35Report.routes.includes('/app/m35/security-operations-center'));
+assert(m35Report.routes.includes('/app/m35/recovery-drill-simulator'));
+
 const validation = validateShellHarnessCoverage();
 assert.equal(validation.ok, true);
 assert.equal(validation.generatedSpecGaps, 0);
@@ -206,5 +309,88 @@ assert.deepEqual(validation.modulesWithProductBehavior, []);
 
 assertNoForbiddenKeys(report);
 assertNoForbiddenKeys(shellHarnessModules);
+
+const staticQaReport = buildStaticShellQaEvidenceReport();
+assert.equal(staticQaReport.sourceHealth.generatedSpecGaps, 0);
+assert.equal(staticQaReport.sourceHealth.productBehaviorImplemented, false);
+assert.equal(staticQaReport.moduleCount, 36);
+assert.equal(staticQaReport.screenCount, 180);
+assert.equal(staticQaReport.routeCount, 180);
+assert.equal(staticQaReport.routeReachabilityMatrix.routeCount, 180);
+assert.equal(staticQaReport.routeReachabilityMatrix.routeContractMismatchCount, 0);
+assert.equal(staticQaReport.routeReachabilityMatrix.routeHandlersImplemented, false);
+assert.equal(staticQaReport.sourceIdCoverageMatrix.allModulesExposeSourceIds, true);
+assert.equal(staticQaReport.disabledControlCoverage.disabledControlsNonExecutable, true);
+assert.equal(staticQaReport.disabledControlCoverage.modulesWithEnabledActions.length, 0);
+assert.equal(staticQaReport.disabledControlCoverage.modulesWithEnabledRuntimeRoutes.length, 0);
+assert.equal(staticQaReport.crosslinkCountReconciliation.operationReferenceCount > 0, true);
+assert.equal(staticQaReport.crosslinkCountReconciliation.eventReferenceCount > 0, true);
+assert.equal(staticQaReport.crosslinkCountReconciliation.databaseObjectReferenceCount > 0, true);
+assert.equal(staticQaReport.accessibilityLabelMatrix.deterministicSourceIdLabels, true);
+assert.equal(staticQaReport.accessibilityLabelMatrix.playwrightAccessibilityRuntimeImplemented, false);
+assert.equal(staticQaReport.keyboardNavigationPolicy.executesInteractiveWorkflow, false);
+assert.equal(staticQaReport.responsiveLayoutEvidence.viewportRuntimeTelemetryImplemented, false);
+assert.equal(staticQaReport.unknownRouteSafety.infersUnknownScreens, false);
+assert.equal(staticQaReport.unknownRouteSafety.implementsUnknownRouteProductBehavior, false);
+assert.equal(staticQaReport.productBehaviorImplemented, false);
+const staticQaValidation = validateStaticShellQaEvidence();
+assert.equal(staticQaValidation.ok, true);
+assert.deepEqual(staticQaValidation.errors, []);
+
+const postSpree277QaReport = buildPostSpree277StaticShellQaReport();
+assert.equal(postSpree277QaReport.sourceHealth.generatedSpecGaps, 0);
+assert.equal(postSpree277QaReport.sourceHealth.productBehaviorImplemented, false);
+assert.equal(postSpree277QaReport.routeUrlInventory.routeCount, 180);
+assert.equal(postSpree277QaReport.routeUrlInventory.expectedRouteCount, 180);
+assert.equal(postSpree277QaReport.routeParamPolicy.dynamicSegment, '[screenSlug]');
+assert.equal(postSpree277QaReport.routeParamPolicy.infersUnknownScreens, false);
+assert.equal(postSpree277QaReport.routeParamPolicy.routeHandlersImplemented, false);
+assert.equal(postSpree277QaReport.notFoundEvidence.unknownRouteInferenceEnabled, false);
+assert.equal(postSpree277QaReport.notFoundEvidence.safeDegradedModeOnly, true);
+assert.equal(postSpree277QaReport.sourceReferenceRenderPolicy.exposesModuleIds, true);
+assert.equal(postSpree277QaReport.sourceReferenceRenderPolicy.exposesScreenIds, true);
+assert.equal(postSpree277QaReport.sourceReferenceRenderPolicy.exposesPhiOrProductData, false);
+assert.equal(postSpree277QaReport.disabledActionTestMatrix.allDisabledActionsNonExecutable, true);
+assert.equal(postSpree277QaReport.disabledActionTestMatrix.modulesWithEnabledActions.length, 0);
+assert.equal(postSpree277QaReport.crosslinkRenderContract.rendersReferencesOnly, true);
+assert.equal(postSpree277QaReport.crosslinkRenderContract.callsHandlers, false);
+assert.equal(postSpree277QaReport.accessibilityRegressionPack.deterministicSourceIdLabels, true);
+assert.equal(postSpree277QaReport.visualRegressionReadinessPolicy.screenshotBaselinesGenerated, false);
+assert.equal(postSpree277QaReport.staticQaCheckpoint.moduleCount, 36);
+assert.equal(postSpree277QaReport.staticQaCheckpoint.screenCount, 180);
+assert.equal(postSpree277QaReport.staticQaCheckpoint.routeCount, 180);
+assert.equal(postSpree277QaReport.staticQaCheckpoint.validationOk, true);
+assert.equal(postSpree277QaReport.productBehaviorImplemented, false);
+assertNoForbiddenKeys(postSpree277QaReport);
+const postSpree277QaValidation = validatePostSpree277StaticShellQa();
+assert.equal(postSpree277QaValidation.ok, true);
+assert.deepEqual(postSpree277QaValidation.errors, []);
+
+const postSpree327ReviewPackagingReport = buildPostSpree327ReviewPackagingHarnessReport();
+assert.equal(postSpree327ReviewPackagingReport.sourceHealth.generatedSpecGaps, 0);
+assert.equal(postSpree327ReviewPackagingReport.sourceHealth.productBehaviorImplemented, false);
+assert.deepEqual(postSpree327ReviewPackagingReport.specGapRange, ['SPEC_GAP-0336', 'SPEC_GAP-0365']);
+assert.equal(postSpree327ReviewPackagingReport.reviewBatchManifest.length, 7);
+assert.equal(postSpree327ReviewPackagingReport.acceptedUntrackedStagingMap.stagesFilesNow, false);
+assert.equal(postSpree327ReviewPackagingReport.acceptedUntrackedStagingMap.commitsFilesNow, false);
+assert.equal(postSpree327ReviewPackagingReport.acceptedUntrackedStagingMap.pushesFilesNow, false);
+assert.equal(postSpree327ReviewPackagingReport.acceptedUntrackedStagingMap.opensPullRequestsNow, false);
+assert.equal(postSpree327ReviewPackagingReport.staticShellReviewPack.moduleCount, 36);
+assert.equal(postSpree327ReviewPackagingReport.staticShellReviewPack.screenCount, 180);
+assert.equal(postSpree327ReviewPackagingReport.staticShellReviewPack.routeCount, 180);
+assert.equal(postSpree327ReviewPackagingReport.staticShellReviewPack.disabledStaticShellsOnly, true);
+assert.equal(postSpree327ReviewPackagingReport.generatedControlFreshness.generatedDocsAreProductAuthority, false);
+assert.equal(postSpree327ReviewPackagingReport.cachePolicy.trackedCleanupAllowed, false);
+assert.equal(postSpree327ReviewPackagingReport.cachePolicy.destructiveResetAllowed, false);
+assert.equal(postSpree327ReviewPackagingReport.guardrails.stagesCommitsOrPushes, false);
+assert.equal(postSpree327ReviewPackagingReport.guardrails.opensPullRequests, false);
+assert.equal(postSpree327ReviewPackagingReport.guardrails.mutatesGitHubSettings, false);
+assert.equal(postSpree327ReviewPackagingReport.guardrails.upgradesDependencies, false);
+assert.equal(postSpree327ReviewPackagingReport.guardrails.activatesRuntimeBehavior, false);
+assert.equal(postSpree327ReviewPackagingReport.productBehaviorImplemented, false);
+assertNoForbiddenKeys(postSpree327ReviewPackagingReport);
+const postSpree327ReviewPackagingValidation = validatePostSpree327ReviewPackagingHarness();
+assert.equal(postSpree327ReviewPackagingValidation.ok, true);
+assert.deepEqual(postSpree327ReviewPackagingValidation.errors, []);
 
 console.log('AURA deterministic shell harness smoke checks passed');

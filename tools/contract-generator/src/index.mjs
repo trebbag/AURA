@@ -46,12 +46,18 @@ function read(file) {
   return fs.readFileSync(file, 'utf8');
 }
 
+function sourceContent(relPath) {
+  const buffer = fs.readFileSync(abs(relPath));
+  if (relPath.endsWith('.docx')) return buffer;
+  return Buffer.from(buffer.toString('utf8').replace(/\r\n/g, '\n').replace(/\r/g, '\n'), 'utf8');
+}
+
 function readJson(relPath) {
   return JSON.parse(read(abs(relPath)));
 }
 
 function sha256(relPath) {
-  return crypto.createHash('sha256').update(fs.readFileSync(abs(relPath))).digest('hex');
+  return crypto.createHash('sha256').update(sourceContent(relPath)).digest('hex');
 }
 
 function normalizeModuleId(value) {
@@ -230,21 +236,25 @@ function unresolvedGeneratedGapCount() {
 
 function artifactInventory() {
   return Object.entries(sourceFiles).map(([key, relPath]) => {
-    const stat = fs.statSync(abs(relPath));
+    const content = sourceContent(relPath);
     return {
       key,
       path: relPath,
-      bytes: stat.size,
+      bytes: content.byteLength,
       sha256: sha256(relPath),
     };
   });
 }
 
-function sourceTimestamp() {
-  const latest = Object.values(sourceFiles)
-    .map((relPath) => fs.statSync(abs(relPath)).mtimeMs)
-    .reduce((max, current) => Math.max(max, current), 0);
-  return new Date(latest).toISOString();
+function sourceContentFingerprint() {
+  const hash = crypto.createHash('sha256');
+  for (const relPath of Object.values(sourceFiles).sort()) {
+    hash.update(relPath);
+    hash.update('\0');
+    hash.update(sourceContent(relPath));
+    hash.update('\0');
+  }
+  return `source-content-sha256:${hash.digest('hex')}`;
 }
 
 function buildContracts() {
@@ -347,7 +357,7 @@ function buildContracts() {
   return {
     contractName: 'AURA ClinicOS shared source-of-truth contracts',
     contractVersion: '0.1.0',
-    generatedAt: sourceTimestamp(),
+    generatedAt: sourceContentFingerprint(),
     safety: {
       syntheticDataOnly: true,
       productBehaviorImplemented: false,

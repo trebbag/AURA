@@ -12,8 +12,8 @@
     }
   },
   "scripts": {
-    "lint": "node --check src/index.mjs && node --check src/runtime-governance-smoke.mjs",
-    "typecheck": "node --check src/index.mjs && node --check src/runtime-governance-smoke.mjs",
+    "lint": "node --check src/index.mjs && node --check src/runtime-activation-prerequisites.mjs && node --check src/review-readiness.mjs && node --check src/static-qa-release-readiness.mjs && node --check src/post-spree277-readiness.mjs && node --check src/post-spree327-review-packaging.mjs && node --check src/cross-runtime-decision-dossier.mjs && node --check src/runtime-governance-smoke.mjs",
+    "typecheck": "node --check src/index.mjs && node --check src/runtime-activation-prerequisites.mjs && node --check src/review-readiness.mjs && node --check src/static-qa-release-readiness.mjs && node --check src/post-spree277-readiness.mjs && node --check src/post-spree327-review-packaging.mjs && node --check src/cross-runtime-decision-dossier.mjs && node --check src/runtime-governance-smoke.mjs",
     "test": "node src/runtime-governance-smoke.mjs",
     "build": "node src/runtime-governance-smoke.mjs"
   }

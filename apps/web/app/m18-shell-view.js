@@ -1,14 +1,11 @@
 import React from 'react';
 
-import { StaticModuleShellView } from './static-module-shell-view.js';
+import { M18PatientConciergeProductClient } from './m18-patient-concierge-product-client.js';
 import { patientConciergeRuntimeRoutes } from '../src/patient-concierge-shells.mjs';
 
-export function M18ShellView({ shell, stateKey = 'ready' }) {
-  return React.createElement(StaticModuleShellView, {
-    moduleLabel: 'Patient Concierge',
+export function M18ShellView({ shell }) {
+  return React.createElement(M18PatientConciergeProductClient, {
     runtimeRoutes: patientConciergeRuntimeRoutes,
-    shell,
-    stateKey
+    shell
   });
 }
-

@@ -51,16 +51,17 @@ for (const runtimeRoute of qualityGuardRuntimeRoutes) {
   assert(markup.includes(`data-module-id="${shell.moduleId}"`));
   assert(markup.includes(`data-screen-id="${shell.screenId}"`));
   assert(markup.includes('data-product-behavior-implemented="false"'));
+  assert(markup.includes('data-m13-product-ui-finalized="true"'));
+  assert(markup.includes('AURA QualityGuard'));
+  assert(markup.includes('Synthetic review mode'));
   assert(markup.includes('API calls'));
-  assert(markup.includes('measure evaluation'));
-  assert(markup.includes('care-gap classification or closure'));
-  assert(markup.includes('exclusions'));
-  assert(markup.includes('declinations'));
-  assert(markup.includes('quality tasks'));
-  assert(markup.includes('measure publishing'));
-  assert(markup.includes('outcomes calculation'));
-  assert(markup.includes('quality reports'));
-  assert(markup.includes('clinical appropriateness decisions'));
+  assert(markup.includes('evaluate measure disabled'));
+  assert(markup.includes('care-gap'));
+  assert(markup.includes('record exclusion disabled'));
+  assert(markup.includes('classify gap disabled'));
+  assert(markup.includes('close care gap disabled'));
+  assert(markup.includes('publish measure disabled'));
+  assert(markup.includes('export quality report disabled'));
   assert(markup.includes('disabled=""'));
   assert(markup.includes('Required Layout Zones'));
   assert(markup.includes('View Model Fields'));
@@ -69,20 +70,21 @@ for (const runtimeRoute of qualityGuardRuntimeRoutes) {
   assert(markup.includes('permission-denied: Show a non-PHI denial message'));
   assert(markup.includes('Do not evaluate HEDIS/STARS'));
   assert(markup.includes('Do not classify, close, exclude'));
+  assert(!markup.includes('undefined'));
 
   if (shell.screenId === 'M13-S01') {
-    assert(markup.includes('Filter bar'));
-    assert(markup.includes('Queue board or data grid'));
+    assert(markup.includes('measure context registry without determination'));
+    assert(markup.includes('QualityGuard registry'));
   }
 
   if (shell.screenId === 'M13-S03') {
-    assert(markup.includes('Left stepper'));
-    assert(markup.includes('Publish/submit action panel'));
+    assert(markup.includes('measure draft boundary'));
+    assert(markup.includes('publish measure disabled'));
   }
 
   if (shell.screenId === 'M13-S05') {
-    assert(markup.includes('Visualization canvas'));
-    assert(markup.includes('Export/share controls'));
+    assert(markup.includes('trend scaffold without outcome calculation'));
+    assert(markup.includes('export report disabled'));
   }
 }
 

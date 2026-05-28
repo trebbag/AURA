@@ -2,7 +2,7 @@
 export const contracts = {
   "contractName": "AURA ClinicOS shared source-of-truth contracts",
   "contractVersion": "0.1.0",
-  "generatedAt": "2026-05-17T19:07:33.176Z",
+  "generatedAt": "source-content-sha256:e01a2c2f9e98a67c5dc4817b07939d1862afeb136b69a753c00a6ce3b4caf5df",
   "safety": {
     "syntheticDataOnly": true,
     "productBehaviorImplemented": false,
@@ -17,8 +17,8 @@ export const contracts = {
     {
       "key": "agents",
       "path": "AGENTS.md",
-      "bytes": 43660,
-      "sha256": "ecc5ed17ae3aac363560638d7188b7e763e80ba7c60c9c7d51cc88e36c6c434f"
+      "bytes": 46931,
+      "sha256": "233693a7fa1843f976a609107505d9ee1b5818e34873cec2fb5b0331a4cf5cd7"
     },
     {
       "key": "manifest",
@@ -77,8 +77,8 @@ export const contracts = {
     {
       "key": "rbac",
       "path": "docs/specs/v6_1/AURA_ClinicOS_RBAC_Matrix_v6_1.csv",
-      "bytes": 94315,
-      "sha256": "499537225c85f0293400ebc6c9f339baf300a09bb15b7dde14e7c8ff3eab22ee"
+      "bytes": 93744,
+      "sha256": "1d0054d8836a414cae122a32f8843fac33e1b863452780bea7206ed334aeddb6"
     },
     {
       "key": "tests",

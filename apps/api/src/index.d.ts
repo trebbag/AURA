@@ -101,6 +101,25 @@ export interface ApiStubRegistryReport {
   disabledRuntimeShell: ApiDisabledRuntimeShell;
   routeDescriptorCount: number;
   runtimeDisabledShellSmokeGate: typeof apiRuntimeDisabledShellSmokeGate;
+  disabledValidationShell: Readonly<Record<string, unknown>>;
+  handlerDecisionPack: Readonly<Record<string, unknown>>;
+  readOnlyHealthRuntime: Readonly<Record<string, unknown>>;
+  readOnlyDashboardRuntime: Readonly<Record<string, unknown>>;
+  listenerRouterDecisionPack: Readonly<Record<string, unknown>>;
+  devHealthMetadataListener: Readonly<Record<string, unknown>>;
+  devHealthListenerHardening: Readonly<Record<string, unknown>>;
+  devDashboardMetadataListener: Readonly<Record<string, unknown>>;
+  devDashboardListenerHardening: Readonly<Record<string, unknown>>;
+  devCombinedMetadataListener: Readonly<Record<string, unknown>>;
+  devCombinedListenerHardening: Readonly<Record<string, unknown>>;
+  productionListenerDecisionPack: Readonly<Record<string, unknown>>;
+  productionMetadataListenerSecurityBoundary: Readonly<Record<string, unknown>>;
+  productionMetadataListenerActivationReadiness: Readonly<Record<string, unknown>>;
+  runtimeNextDecisionPackets: Readonly<Record<string, unknown>>;
+  m07SyntheticTaskStateRuntime: Readonly<Record<string, unknown>>;
+  m07DevSyntheticTaskStateListener: Readonly<Record<string, unknown>>;
+  m07SyntheticTaskStatePersistenceReadiness: Readonly<Record<string, unknown>>;
+  m07SyntheticTaskStateDbRowProjection: Readonly<Record<string, unknown>>;
   safety: typeof apiStubSafety;
 }
 
@@ -181,6 +200,97 @@ export declare const apiRuntimeBoundaryContract: Readonly<{
 }>;
 export declare const apiDisabledRuntimeShell: Readonly<ApiDisabledRuntimeShell>;
 export declare const apiRuntimeDisabledShellSmokeGate: Readonly<Record<string, unknown>>;
+export declare const apiDisabledValidationShellSafety: Readonly<Record<string, boolean>>;
+export declare const apiDisabledValidationShellPolicy: Readonly<Record<string, unknown>>;
+export declare const apiDisabledValidationShellErrorCatalog: readonly Readonly<Record<string, unknown>>[];
+export declare const apiDisabledValidationShellReadinessMatrix: Readonly<Record<string, unknown>>;
+export declare const apiHandlerDecisionPackForbiddenRuntimeExports: readonly string[];
+export declare const apiHandlerDecisionPackSafety: Readonly<Record<string, boolean>>;
+export declare const apiHandlerActivationInventory: Readonly<Record<string, unknown>>;
+export declare const apiOperationFamilyTaxonomy: readonly Readonly<Record<string, unknown>>[];
+export declare const apiOperationRiskTierMatrix: Readonly<Record<string, unknown>>;
+export declare const apiHandlerActivationDependencyMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare const recommendedFirstEndpointFamily: Readonly<Record<string, unknown>>;
+export declare const apiRuntimePhiSafeErrorExpansion: Readonly<Record<string, unknown>>;
+export declare const apiReadOnlyHealthMetadataRuntimeSafety: Readonly<Record<string, boolean>>;
+export declare const apiReadOnlyHealthMetadataRuntimePolicy: Readonly<Record<string, unknown>>;
+export declare const apiReadOnlyHealthEndpointDescriptors: readonly Readonly<Record<string, unknown>>[];
+export declare const apiReadOnlyHealthEndpointDescriptorsByOperationId: Partial<Record<OperationId, Readonly<Record<string, unknown>>>>;
+export declare const apiReadOnlyHealthEndpointHandlers: Partial<
+  Record<OperationId, (requestMetadata?: Readonly<Record<string, unknown>>) => Readonly<Record<string, unknown>>>
+>;
+export declare const apiReadOnlyDashboardMetadataRuntimeSafety: Readonly<Record<string, boolean>>;
+export declare const apiReadOnlyDashboardMetadataRuntimePolicy: Readonly<Record<string, unknown>>;
+export declare const apiReadOnlyDashboardEndpointDescriptors: readonly Readonly<Record<string, unknown>>[];
+export declare const apiReadOnlyDashboardEndpointDescriptorsByOperationId: Partial<Record<OperationId, Readonly<Record<string, unknown>>>>;
+export declare const apiReadOnlyDashboardEndpointHandlers: Partial<
+  Record<OperationId, (requestMetadata?: Readonly<Record<string, unknown>>) => Readonly<Record<string, unknown>>>
+>;
+export declare const apiListenerRouterDecisionPackSafety: Readonly<Record<string, boolean>>;
+export declare const apiListenerRouterForbiddenRuntimeExports: readonly string[];
+export declare const apiListenerRouterActivationPolicy: Readonly<Record<string, unknown>>;
+export declare const apiListenerRouterActivationBlockerMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare const apiHealthHandlerRouterCompatibilityMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare const recommendedFirstLiveApiExposureLane: Readonly<Record<string, unknown>>;
+export declare const apiDevHealthMetadataListenerSafety: Readonly<Record<string, boolean>>;
+export declare const apiDevHealthMetadataListenerPolicy: Readonly<Record<string, unknown>>;
+export declare const apiDevHealthMetadataRouteDescriptors: readonly Readonly<Record<string, unknown>>[];
+export declare const apiDevHealthListenerHardeningPolicy: Readonly<Record<string, unknown>>;
+export declare const apiDevHealthListenerProductionExposureBlockers: readonly Readonly<Record<string, unknown>>[];
+export declare const apiDevDashboardMetadataListenerSafety: Readonly<Record<string, boolean>>;
+export declare const apiDevDashboardMetadataListenerPolicy: Readonly<Record<string, unknown>>;
+export declare const apiDevDashboardMetadataRouteDescriptors: readonly Readonly<Record<string, unknown>>[];
+export declare const apiDevDashboardListenerHardeningPolicy: Readonly<Record<string, unknown>>;
+export declare const apiDevDashboardListenerProductionExposureBlockers: readonly Readonly<Record<string, unknown>>[];
+export declare const apiDevCombinedMetadataListenerSafety: Readonly<Record<string, boolean>>;
+export declare const apiDevCombinedMetadataListenerPolicy: Readonly<Record<string, unknown>>;
+export declare const apiDevCombinedMetadataRouteDescriptors: readonly Readonly<Record<string, unknown>>[];
+export declare const apiDevCombinedListenerHardeningPolicy: Readonly<Record<string, unknown>>;
+export declare const apiDevCombinedListenerProductionExposureBlockers: readonly Readonly<Record<string, unknown>>[];
+export declare const apiProductionListenerExposureDecisionSafety: Readonly<Record<string, boolean>>;
+export declare const apiProductionListenerExposureDecisionPack: Readonly<Record<string, unknown>>;
+export declare const apiProductionListenerActivationPrerequisiteMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare const apiProductionListenerRouteExposureMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare const apiProductionListenerExposureBlockerRegister: readonly Readonly<Record<string, unknown>>[];
+export declare const recommendedNextApiProductionListenerLane: Readonly<Record<string, unknown>>;
+export declare const apiProductionMetadataListenerSecurityBoundarySafety: Readonly<Record<string, boolean>>;
+export declare const apiProductionMetadataListenerSecurityBoundaryPolicy: Readonly<Record<string, unknown>>;
+export declare const apiProductionMetadataListenerHostIngressBoundaryMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare const apiProductionMetadataListenerAuthAuditBoundaryMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare const apiProductionMetadataListenerOperationalControlMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare const apiProductionMetadataListenerRollbackDisablementMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare const apiProductionMetadataListenerSecurityAcceptanceMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare const apiProductionMetadataListenerActivationReadinessSafety: Readonly<Record<string, boolean>>;
+export declare const apiProductionMetadataListenerActivationReadinessPolicy: Readonly<Record<string, unknown>>;
+export declare const apiProductionMetadataListenerActivationChecklist: readonly Readonly<Record<string, unknown>>[];
+export declare const apiProductionMetadataListenerEnvironmentReadinessMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare const apiProductionMetadataListenerSecurityControlReadinessMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare const apiProductionMetadataListenerAcceptanceCriteriaMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare const recommendedProductionMetadataListenerActivationDecision: Readonly<Record<string, unknown>>;
+export declare const apiRuntimeNextDecisionPacketSafety: Readonly<Record<string, boolean>>;
+export declare const apiNonHealthReadOnlyMetadataSequencingDecision: Readonly<Record<string, unknown>>;
+export declare const apiNonHealthReadOnlyMetadataCandidateMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare const apiAuthRbacRuntimePrerequisiteDecisionPack: Readonly<Record<string, unknown>>;
+export declare const apiAuthRbacRuntimePrerequisiteMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare const apiAuditAccessLogPrerequisiteDecisionPack: Readonly<Record<string, unknown>>;
+export declare const apiAuditAccessLogPrerequisiteMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare const m07SyntheticTaskStateRuntimeSafety: Readonly<Record<string, boolean>>;
+export declare const m07SyntheticTaskStateRuntimePolicy: Readonly<Record<string, unknown>>;
+export declare const m07SyntheticTaskStateStore: Readonly<Record<string, unknown>>;
+export declare const m07SyntheticTaskStateHandlers: Readonly<
+  Record<string, (request?: Readonly<Record<string, unknown>>) => Readonly<Record<string, unknown>>>
+>;
+export declare const m07DevSyntheticTaskStateListenerSafety: Readonly<Record<string, boolean>>;
+export declare const m07DevSyntheticTaskStateListenerPolicy: Readonly<Record<string, unknown>>;
+export declare const m07DevSyntheticTaskStateRouteDescriptor: Readonly<Record<string, unknown>>;
+export declare const m07SyntheticTaskStatePersistenceReadinessSafety: Readonly<Record<string, boolean>>;
+export declare const m07SyntheticTaskStatePersistenceReadinessPolicy: Readonly<Record<string, unknown>>;
+export declare const m07SyntheticTaskStatePersistenceFieldMap: readonly Readonly<Record<string, unknown>>[];
+export declare const m07SyntheticTaskStatePersistenceRepositoryContract: Readonly<Record<string, unknown>>;
+export declare const m07SyntheticTaskStatePersistenceBlockerRegister: readonly Readonly<Record<string, unknown>>[];
+export declare const m07SyntheticTaskStatePersistenceDecisionRecommendation: Readonly<Record<string, unknown>>;
+export declare const m07SyntheticTaskStateDbRowProjectionSafety: Readonly<Record<string, boolean>>;
+export declare const m07SyntheticTaskStateDbRowProjectionPolicy: Readonly<Record<string, unknown>>;
 export declare const apiOperationStubs: readonly ApiOperationStub[];
 export declare const apiOperationStubsById: Partial<Record<OperationId, ApiOperationStub>>;
 export declare const apiOperationStubsByModule: Partial<Record<ModuleId, readonly ApiOperationStub[]>>;
@@ -195,6 +305,102 @@ export declare function createDisabledApiRuntimeShell(): Readonly<Record<string,
 export declare function previewApiRequestValidation(input?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
 export declare function buildApiResponseEnvelopePreview(input?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
 export declare function previewApiGovernanceForOperation(input?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
+export declare function previewApiDisabledValidationShell(input?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
+export declare function buildApiDisabledValidationShellReport(): Readonly<Record<string, unknown>>;
+export declare function validateApiDisabledValidationShell(input?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
+export declare function buildApiHandlerDecisionPackReport(): Readonly<Record<string, unknown>>;
+export declare function validateApiHandlerDecisionPack(input?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
+export declare function handleApiHealthMetadataRequest(input?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
+export declare function buildApiHealthMetadataEnvelope(
+  operationId: OperationId | string,
+  requestMetadata?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
+export declare function buildApiReadOnlyHealthRuntimeReport(): Readonly<Record<string, unknown>>;
+export declare function validateApiReadOnlyHealthRuntime(): Readonly<Record<string, unknown>>;
+export declare function handleApiDashboardMetadataRequest(input?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
+export declare function buildApiDashboardMetadataEnvelope(
+  operationId: OperationId | string,
+  requestMetadata?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
+export declare function buildApiReadOnlyDashboardRuntimeReport(): Readonly<Record<string, unknown>>;
+export declare function validateApiReadOnlyDashboardRuntime(): Readonly<Record<string, unknown>>;
+export declare function buildApiListenerRouterDecisionPackReport(): Readonly<Record<string, unknown>>;
+export declare function validateApiListenerRouterDecisionPack(input?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
+export declare function buildApiDevHealthMetadataHttpResponse(
+  requestMetadata?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
+export declare function createApiDevHealthMetadataListener(options?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
+export declare function buildApiDevHealthMetadataListenerReport(): Readonly<Record<string, unknown>>;
+export declare function validateApiDevHealthMetadataListener(): Readonly<Record<string, unknown>>;
+export declare function buildApiDevHealthListenerRouteCoverageReport(): Readonly<Record<string, unknown>>;
+export declare function buildApiDevHealthListenerHardeningReport(): Readonly<Record<string, unknown>>;
+export declare function validateApiDevHealthListenerHardening(): Readonly<Record<string, unknown>>;
+export declare function buildApiDevDashboardMetadataHttpResponse(
+  requestMetadata?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
+export declare function createApiDevDashboardMetadataListener(
+  options?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
+export declare function buildApiDevDashboardMetadataListenerReport(): Readonly<Record<string, unknown>>;
+export declare function validateApiDevDashboardMetadataListener(): Readonly<Record<string, unknown>>;
+export declare function buildApiDevDashboardListenerRouteCoverageReport(): Readonly<Record<string, unknown>>;
+export declare function buildApiDevDashboardListenerHardeningReport(): Readonly<Record<string, unknown>>;
+export declare function validateApiDevDashboardListenerHardening(): Readonly<Record<string, unknown>>;
+export declare function buildApiDevCombinedMetadataHttpResponse(
+  requestMetadata?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
+export declare function createApiDevCombinedMetadataListener(
+  options?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
+export declare function buildApiDevCombinedMetadataListenerReport(): Readonly<Record<string, unknown>>;
+export declare function validateApiDevCombinedMetadataListener(): Readonly<Record<string, unknown>>;
+export declare function buildApiDevCombinedListenerRouteCoverageReport(): Readonly<Record<string, unknown>>;
+export declare function buildApiDevCombinedListenerHardeningReport(): Readonly<Record<string, unknown>>;
+export declare function validateApiDevCombinedListenerHardening(): Readonly<Record<string, unknown>>;
+export declare function buildApiProductionListenerDecisionPackReport(): Readonly<Record<string, unknown>>;
+export declare function validateApiProductionListenerDecisionPack(
+  input?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
+export declare function buildApiProductionMetadataListenerSecurityBoundaryReport(): Readonly<Record<string, unknown>>;
+export declare function validateApiProductionMetadataListenerSecurityBoundary(
+  input?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
+export declare function buildApiProductionMetadataListenerActivationReadinessReport(): Readonly<Record<string, unknown>>;
+export declare function validateApiProductionMetadataListenerActivationReadiness(
+  input?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
+export declare function buildApiRuntimeNextDecisionPacketsReport(): Readonly<Record<string, unknown>>;
+export declare function validateApiRuntimeNextDecisionPackets(
+  input?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
+export declare function buildM07SyntheticTaskStateEnvelope(
+  request?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
+export declare function handleM07SyntheticTaskStateRequest(
+  request?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
+export declare function resetM07SyntheticTaskStateStore(): Readonly<Record<string, unknown>>;
+export declare function buildM07SyntheticTaskStateRuntimeReport(): Readonly<Record<string, unknown>>;
+export declare function validateM07SyntheticTaskStateRuntime(): Readonly<Record<string, unknown>>;
+export declare function buildM07DevSyntheticTaskStateHttpResponse(
+  requestMetadata?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
+export declare function createM07DevSyntheticTaskStateListener(
+  options?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
+export declare function buildM07DevSyntheticTaskStateListenerReport(): Readonly<Record<string, unknown>>;
+export declare function validateM07DevSyntheticTaskStateListener(): Readonly<Record<string, unknown>>;
+export declare function previewM07SyntheticTaskStatePersistenceInput(
+  input?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
+export declare function buildM07SyntheticTaskStatePersistenceReadinessReport(): Readonly<Record<string, unknown>>;
+export declare function validateM07SyntheticTaskStatePersistenceReadiness(): Readonly<Record<string, unknown>>;
+export declare function previewM07SyntheticTaskStateDbRowProjectionInput(
+  input?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
+export declare function buildM07SyntheticTaskStateCandidateRows(): readonly Readonly<Record<string, unknown>>[];
+export declare function buildM07SyntheticTaskStateDbRowProjectionReport(): Readonly<Record<string, unknown>>;
+export declare function validateM07SyntheticTaskStateDbRowProjection(): Readonly<Record<string, unknown>>;
 export declare function buildApiStubRegistryReport(): ApiStubRegistryReport;
 export declare function validateApiStubRegistry(): Readonly<{
   ok: boolean;
@@ -230,15 +436,149 @@ declare const defaultExport: Readonly<{
   apiRuntimeBoundaryContract: typeof apiRuntimeBoundaryContract;
   apiRuntimeReadinessBlocker: typeof apiRuntimeReadinessBlocker;
   apiStubSafety: typeof apiStubSafety;
+  apiDisabledValidationShellErrorCatalog: typeof apiDisabledValidationShellErrorCatalog;
+  apiDevHealthListenerHardeningPolicy: typeof apiDevHealthListenerHardeningPolicy;
+  apiDevHealthListenerProductionExposureBlockers: typeof apiDevHealthListenerProductionExposureBlockers;
+  apiDevHealthMetadataListenerPolicy: typeof apiDevHealthMetadataListenerPolicy;
+  apiDevHealthMetadataListenerSafety: typeof apiDevHealthMetadataListenerSafety;
+  apiDevHealthMetadataRouteDescriptors: typeof apiDevHealthMetadataRouteDescriptors;
+  apiDevDashboardListenerHardeningPolicy: typeof apiDevDashboardListenerHardeningPolicy;
+  apiDevDashboardListenerProductionExposureBlockers: typeof apiDevDashboardListenerProductionExposureBlockers;
+  apiDevDashboardMetadataListenerPolicy: typeof apiDevDashboardMetadataListenerPolicy;
+  apiDevDashboardMetadataListenerSafety: typeof apiDevDashboardMetadataListenerSafety;
+  apiDevDashboardMetadataRouteDescriptors: typeof apiDevDashboardMetadataRouteDescriptors;
+  apiDevCombinedListenerHardeningPolicy: typeof apiDevCombinedListenerHardeningPolicy;
+  apiDevCombinedListenerProductionExposureBlockers: typeof apiDevCombinedListenerProductionExposureBlockers;
+  apiDevCombinedMetadataListenerPolicy: typeof apiDevCombinedMetadataListenerPolicy;
+  apiDevCombinedMetadataListenerSafety: typeof apiDevCombinedMetadataListenerSafety;
+  apiDevCombinedMetadataRouteDescriptors: typeof apiDevCombinedMetadataRouteDescriptors;
+  apiProductionListenerActivationPrerequisiteMatrix: typeof apiProductionListenerActivationPrerequisiteMatrix;
+  apiProductionListenerExposureBlockerRegister: typeof apiProductionListenerExposureBlockerRegister;
+  apiProductionListenerExposureDecisionPack: typeof apiProductionListenerExposureDecisionPack;
+  apiProductionListenerExposureDecisionSafety: typeof apiProductionListenerExposureDecisionSafety;
+  apiProductionListenerRouteExposureMatrix: typeof apiProductionListenerRouteExposureMatrix;
+  apiProductionMetadataListenerAuthAuditBoundaryMatrix: typeof apiProductionMetadataListenerAuthAuditBoundaryMatrix;
+  apiProductionMetadataListenerHostIngressBoundaryMatrix: typeof apiProductionMetadataListenerHostIngressBoundaryMatrix;
+  apiProductionMetadataListenerOperationalControlMatrix: typeof apiProductionMetadataListenerOperationalControlMatrix;
+  apiProductionMetadataListenerRollbackDisablementMatrix: typeof apiProductionMetadataListenerRollbackDisablementMatrix;
+  apiProductionMetadataListenerSecurityAcceptanceMatrix: typeof apiProductionMetadataListenerSecurityAcceptanceMatrix;
+  apiProductionMetadataListenerSecurityBoundaryPolicy: typeof apiProductionMetadataListenerSecurityBoundaryPolicy;
+  apiProductionMetadataListenerSecurityBoundarySafety: typeof apiProductionMetadataListenerSecurityBoundarySafety;
+  apiProductionMetadataListenerActivationChecklist: typeof apiProductionMetadataListenerActivationChecklist;
+  apiProductionMetadataListenerAcceptanceCriteriaMatrix: typeof apiProductionMetadataListenerAcceptanceCriteriaMatrix;
+  apiProductionMetadataListenerActivationReadinessPolicy: typeof apiProductionMetadataListenerActivationReadinessPolicy;
+  apiProductionMetadataListenerActivationReadinessSafety: typeof apiProductionMetadataListenerActivationReadinessSafety;
+  apiProductionMetadataListenerEnvironmentReadinessMatrix: typeof apiProductionMetadataListenerEnvironmentReadinessMatrix;
+  apiProductionMetadataListenerSecurityControlReadinessMatrix: typeof apiProductionMetadataListenerSecurityControlReadinessMatrix;
+  apiRuntimeNextDecisionPacketSafety: typeof apiRuntimeNextDecisionPacketSafety;
+  m07DevSyntheticTaskStateListenerPolicy: typeof m07DevSyntheticTaskStateListenerPolicy;
+  m07DevSyntheticTaskStateListenerSafety: typeof m07DevSyntheticTaskStateListenerSafety;
+  m07DevSyntheticTaskStateRouteDescriptor: typeof m07DevSyntheticTaskStateRouteDescriptor;
+  m07SyntheticTaskStatePersistenceBlockerRegister: typeof m07SyntheticTaskStatePersistenceBlockerRegister;
+  m07SyntheticTaskStatePersistenceDecisionRecommendation: typeof m07SyntheticTaskStatePersistenceDecisionRecommendation;
+  m07SyntheticTaskStatePersistenceFieldMap: typeof m07SyntheticTaskStatePersistenceFieldMap;
+  m07SyntheticTaskStatePersistenceReadinessPolicy: typeof m07SyntheticTaskStatePersistenceReadinessPolicy;
+  m07SyntheticTaskStatePersistenceReadinessSafety: typeof m07SyntheticTaskStatePersistenceReadinessSafety;
+  m07SyntheticTaskStatePersistenceRepositoryContract: typeof m07SyntheticTaskStatePersistenceRepositoryContract;
+  m07SyntheticTaskStateDbRowProjectionPolicy: typeof m07SyntheticTaskStateDbRowProjectionPolicy;
+  m07SyntheticTaskStateDbRowProjectionSafety: typeof m07SyntheticTaskStateDbRowProjectionSafety;
+  apiNonHealthReadOnlyMetadataSequencingDecision: typeof apiNonHealthReadOnlyMetadataSequencingDecision;
+  apiNonHealthReadOnlyMetadataCandidateMatrix: typeof apiNonHealthReadOnlyMetadataCandidateMatrix;
+  apiAuthRbacRuntimePrerequisiteDecisionPack: typeof apiAuthRbacRuntimePrerequisiteDecisionPack;
+  apiAuthRbacRuntimePrerequisiteMatrix: typeof apiAuthRbacRuntimePrerequisiteMatrix;
+  apiAuditAccessLogPrerequisiteDecisionPack: typeof apiAuditAccessLogPrerequisiteDecisionPack;
+  apiAuditAccessLogPrerequisiteMatrix: typeof apiAuditAccessLogPrerequisiteMatrix;
+  apiHandlerActivationDependencyMatrix: typeof apiHandlerActivationDependencyMatrix;
+  apiHandlerActivationInventory: typeof apiHandlerActivationInventory;
+  apiHandlerDecisionPackForbiddenRuntimeExports: typeof apiHandlerDecisionPackForbiddenRuntimeExports;
+  apiHandlerDecisionPackSafety: typeof apiHandlerDecisionPackSafety;
+  apiHealthHandlerRouterCompatibilityMatrix: typeof apiHealthHandlerRouterCompatibilityMatrix;
+  apiListenerRouterActivationBlockerMatrix: typeof apiListenerRouterActivationBlockerMatrix;
+  apiListenerRouterActivationPolicy: typeof apiListenerRouterActivationPolicy;
+  apiListenerRouterDecisionPackSafety: typeof apiListenerRouterDecisionPackSafety;
+  apiListenerRouterForbiddenRuntimeExports: typeof apiListenerRouterForbiddenRuntimeExports;
+  apiOperationFamilyTaxonomy: typeof apiOperationFamilyTaxonomy;
+  apiOperationRiskTierMatrix: typeof apiOperationRiskTierMatrix;
+  apiReadOnlyHealthEndpointDescriptors: typeof apiReadOnlyHealthEndpointDescriptors;
+  apiReadOnlyHealthEndpointDescriptorsByOperationId: typeof apiReadOnlyHealthEndpointDescriptorsByOperationId;
+  apiReadOnlyHealthEndpointHandlers: typeof apiReadOnlyHealthEndpointHandlers;
+  apiReadOnlyHealthMetadataRuntimePolicy: typeof apiReadOnlyHealthMetadataRuntimePolicy;
+  apiReadOnlyHealthMetadataRuntimeSafety: typeof apiReadOnlyHealthMetadataRuntimeSafety;
+  apiReadOnlyDashboardMetadataRuntimePolicy: typeof apiReadOnlyDashboardMetadataRuntimePolicy;
+  apiReadOnlyDashboardMetadataRuntimeSafety: typeof apiReadOnlyDashboardMetadataRuntimeSafety;
+  apiReadOnlyDashboardEndpointDescriptors: typeof apiReadOnlyDashboardEndpointDescriptors;
+  apiReadOnlyDashboardEndpointDescriptorsByOperationId: typeof apiReadOnlyDashboardEndpointDescriptorsByOperationId;
+  apiReadOnlyDashboardEndpointHandlers: typeof apiReadOnlyDashboardEndpointHandlers;
+  apiDisabledValidationShellPolicy: typeof apiDisabledValidationShellPolicy;
+  apiDisabledValidationShellReadinessMatrix: typeof apiDisabledValidationShellReadinessMatrix;
+  apiDisabledValidationShellSafety: typeof apiDisabledValidationShellSafety;
+  apiRuntimePhiSafeErrorExpansion: typeof apiRuntimePhiSafeErrorExpansion;
+  recommendedNextApiProductionListenerLane: typeof recommendedNextApiProductionListenerLane;
+  recommendedProductionMetadataListenerActivationDecision: typeof recommendedProductionMetadataListenerActivationDecision;
+  recommendedFirstLiveApiExposureLane: typeof recommendedFirstLiveApiExposureLane;
+  recommendedFirstEndpointFamily: typeof recommendedFirstEndpointFamily;
+  buildApiProductionMetadataListenerActivationReadinessReport: typeof buildApiProductionMetadataListenerActivationReadinessReport;
+  buildApiProductionMetadataListenerSecurityBoundaryReport: typeof buildApiProductionMetadataListenerSecurityBoundaryReport;
+  buildApiProductionListenerDecisionPackReport: typeof buildApiProductionListenerDecisionPackReport;
+  buildApiDevDashboardListenerHardeningReport: typeof buildApiDevDashboardListenerHardeningReport;
+  buildApiDevDashboardListenerRouteCoverageReport: typeof buildApiDevDashboardListenerRouteCoverageReport;
+  buildApiDevDashboardMetadataHttpResponse: typeof buildApiDevDashboardMetadataHttpResponse;
+  buildApiDevDashboardMetadataListenerReport: typeof buildApiDevDashboardMetadataListenerReport;
+  buildApiDevCombinedListenerHardeningReport: typeof buildApiDevCombinedListenerHardeningReport;
+  buildApiDevCombinedListenerRouteCoverageReport: typeof buildApiDevCombinedListenerRouteCoverageReport;
+  buildApiDevCombinedMetadataHttpResponse: typeof buildApiDevCombinedMetadataHttpResponse;
+  buildApiDevCombinedMetadataListenerReport: typeof buildApiDevCombinedMetadataListenerReport;
+  buildApiDevHealthListenerHardeningReport: typeof buildApiDevHealthListenerHardeningReport;
+  buildApiDevHealthListenerRouteCoverageReport: typeof buildApiDevHealthListenerRouteCoverageReport;
+  buildApiDevHealthMetadataHttpResponse: typeof buildApiDevHealthMetadataHttpResponse;
+  buildApiDevHealthMetadataListenerReport: typeof buildApiDevHealthMetadataListenerReport;
+  buildApiRuntimeNextDecisionPacketsReport: typeof buildApiRuntimeNextDecisionPacketsReport;
+  buildM07DevSyntheticTaskStateHttpResponse: typeof buildM07DevSyntheticTaskStateHttpResponse;
+  buildM07DevSyntheticTaskStateListenerReport: typeof buildM07DevSyntheticTaskStateListenerReport;
+  buildM07SyntheticTaskStatePersistenceReadinessReport: typeof buildM07SyntheticTaskStatePersistenceReadinessReport;
+  buildM07SyntheticTaskStateCandidateRows: typeof buildM07SyntheticTaskStateCandidateRows;
+  buildM07SyntheticTaskStateDbRowProjectionReport: typeof buildM07SyntheticTaskStateDbRowProjectionReport;
+  buildApiHealthMetadataEnvelope: typeof buildApiHealthMetadataEnvelope;
+  buildApiDashboardMetadataEnvelope: typeof buildApiDashboardMetadataEnvelope;
+  buildApiHandlerDecisionPackReport: typeof buildApiHandlerDecisionPackReport;
+  buildApiListenerRouterDecisionPackReport: typeof buildApiListenerRouterDecisionPackReport;
+  buildApiReadOnlyHealthRuntimeReport: typeof buildApiReadOnlyHealthRuntimeReport;
+  buildApiReadOnlyDashboardRuntimeReport: typeof buildApiReadOnlyDashboardRuntimeReport;
   buildApiResponseEnvelopePreview: typeof buildApiResponseEnvelopePreview;
+  buildApiDisabledValidationShellReport: typeof buildApiDisabledValidationShellReport;
   buildApiStubRegistryReport: typeof buildApiStubRegistryReport;
+  createM07DevSyntheticTaskStateListener: typeof createM07DevSyntheticTaskStateListener;
+  createApiDevDashboardMetadataListener: typeof createApiDevDashboardMetadataListener;
+  createApiDevCombinedMetadataListener: typeof createApiDevCombinedMetadataListener;
+  createApiDevHealthMetadataListener: typeof createApiDevHealthMetadataListener;
   createDisabledApiRuntimeShell: typeof createDisabledApiRuntimeShell;
   getApiOperationStub: typeof getApiOperationStub;
   getApiOperationStubsForModule: typeof getApiOperationStubsForModule;
   getApiRouteDescriptor: typeof getApiRouteDescriptor;
   getApiRouteDescriptorsForPath: typeof getApiRouteDescriptorsForPath;
+  handleApiHealthMetadataRequest: typeof handleApiHealthMetadataRequest;
+  handleApiDashboardMetadataRequest: typeof handleApiDashboardMetadataRequest;
   previewApiGovernanceForOperation: typeof previewApiGovernanceForOperation;
+  previewApiDisabledValidationShell: typeof previewApiDisabledValidationShell;
   previewApiRequestValidation: typeof previewApiRequestValidation;
+  validateApiHandlerDecisionPack: typeof validateApiHandlerDecisionPack;
+  validateApiDevDashboardListenerHardening: typeof validateApiDevDashboardListenerHardening;
+  validateApiDevDashboardMetadataListener: typeof validateApiDevDashboardMetadataListener;
+  validateApiDevCombinedListenerHardening: typeof validateApiDevCombinedListenerHardening;
+  validateApiDevCombinedMetadataListener: typeof validateApiDevCombinedMetadataListener;
+  validateApiProductionListenerDecisionPack: typeof validateApiProductionListenerDecisionPack;
+  validateApiProductionMetadataListenerActivationReadiness: typeof validateApiProductionMetadataListenerActivationReadiness;
+  validateApiProductionMetadataListenerSecurityBoundary: typeof validateApiProductionMetadataListenerSecurityBoundary;
+  validateApiDevHealthListenerHardening: typeof validateApiDevHealthListenerHardening;
+  validateApiRuntimeNextDecisionPackets: typeof validateApiRuntimeNextDecisionPackets;
+  validateM07DevSyntheticTaskStateListener: typeof validateM07DevSyntheticTaskStateListener;
+  validateM07SyntheticTaskStatePersistenceReadiness: typeof validateM07SyntheticTaskStatePersistenceReadiness;
+  validateM07SyntheticTaskStateDbRowProjection: typeof validateM07SyntheticTaskStateDbRowProjection;
+  validateApiDevHealthMetadataListener: typeof validateApiDevHealthMetadataListener;
+  validateApiListenerRouterDecisionPack: typeof validateApiListenerRouterDecisionPack;
+  validateApiReadOnlyHealthRuntime: typeof validateApiReadOnlyHealthRuntime;
+  validateApiReadOnlyDashboardRuntime: typeof validateApiReadOnlyDashboardRuntime;
+  validateApiDisabledValidationShell: typeof validateApiDisabledValidationShell;
   validateApiStubRegistry: typeof validateApiStubRegistry;
 }>;
 export default defaultExport;

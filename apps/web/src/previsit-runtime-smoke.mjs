@@ -37,7 +37,8 @@ for (const runtimeRoute of preVisitRuntimeRoutes) {
   assert(markup.includes(`data-module-id="${shell.moduleId}"`));
   assert(markup.includes(`data-screen-id="${shell.screenId}"`));
   assert(markup.includes('data-product-behavior-implemented="false"'));
-  assert(markup.includes('API calls'));
+  assert(markup.includes('data-m07-runtime-network-calls="false"'));
+  assert(markup.includes('no browser network request'));
   assert(markup.includes('disabled=""'));
   if (shell.screenId === 'M07-S01') {
     assert(markup.includes('Required Layout Zones'));

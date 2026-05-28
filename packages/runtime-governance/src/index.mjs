@@ -13,6 +13,100 @@ import {
   eventRuntimeCurrentPhase,
   eventRuntimePlanningContract
 } from '../../events/src/index.mjs';
+import {
+  auditEvidencePreviewValidatorContract,
+  backlogTraceabilityCoverageMatrix,
+  buildRuntimeActivationPrerequisiteReport,
+  ciSecurityReadinessEvidence,
+  contractProvenanceManifest,
+  crossRuntimeForbiddenExportScan,
+  databaseObjectCoverageMatrix,
+  deniedActionAuditPreviewCompositionContract,
+  eventContractCoverageMatrix,
+  eventWorkflowActivationBlockerPolicy,
+  fixtureAzureReleaseBlockerPolicy,
+  openApiOperationCoverageMatrix,
+  permissionRiskTierMatrix,
+  previewDeniedActionAuditComposition,
+  rbacContractCoverageMatrix,
+  runtimeActivationPrerequisitePolicies,
+  runtimeActivationPrerequisitePoliciesByCategory,
+  runtimeActivationPrerequisitePoliciesBySpecGapId,
+  testReferenceCoverageMatrix,
+  validateAuditEvidencePreview,
+  validateRuntimeActivationPrerequisites,
+  apiRuntimeActivationBlockerPolicy
+} from './runtime-activation-prerequisites.mjs';
+import {
+  buildReviewReadinessReport,
+  ciReleaseSecurityReadinessMatrix,
+  commercialReviewCheckpointPackage,
+  reviewReadinessPolicies,
+  reviewReadinessPoliciesByCategory,
+  reviewReadinessPoliciesBySpecGapId,
+  runtimeActivationDecisionPacketIndex,
+  staticShellReviewEvidenceIndex,
+  validateReviewReadinessPolicies,
+  worktreeCleanupReviewEvidence
+} from './review-readiness.mjs';
+import {
+  buildStaticQaReleaseReadinessReport,
+  commercialStaticReadinessEvidencePack,
+  generatedContractIntegrityReviewEvidence,
+  governancePreviewHardeningEvidence,
+  reviewBatchFileManifest,
+  runtimeDecisionInputChecklistIndex,
+  staticQaReleaseReadinessPolicies,
+  staticQaReleaseReadinessPoliciesByCategory,
+  staticQaReleaseReadinessPoliciesBySpecGapId,
+  staticShellQaEvidence,
+  validateStaticQaReleaseReadiness
+} from './static-qa-release-readiness.mjs';
+import {
+  buildPostSpree277ReadinessReport,
+  ciSecurityEvidencePackV2,
+  ciSecurityEvidencePolicies,
+  generatedControlIntegrityEvidenceV2,
+  generatedControlIntegrityPolicies,
+  governancePreviewProofEvidence,
+  governancePreviewProofPolicies,
+  postSpree277ReadinessPolicies,
+  postSpree277ReadinessPoliciesByCategory,
+  postSpree277ReadinessPoliciesBySpecGapId,
+  reviewStabilizationEvidence,
+  reviewStabilizationPolicies,
+  runtimeActivationDecisionPacketsV2,
+  runtimeActivationPrerequisiteScorecard,
+  staticShellQaDepthEvidence,
+  staticShellQaDepthPolicies,
+  validatePostSpree277Readiness
+} from './post-spree277-readiness.mjs';
+import {
+  buildPostSpree327ReviewPackagingReport,
+  humanReviewHandoffPolicies,
+  postSpree327ReviewPackagingPolicies,
+  postSpree327ReviewPackagingPoliciesByCategory,
+  postSpree327ReviewPackagingPoliciesBySpecGapId,
+  reviewPackagingEvidencePacks,
+  reviewPackagingGuardrails,
+  reviewPackagingHumanHandoff,
+  reviewPackagingGuardrailPolicies,
+  reviewPackagingSetupPolicies,
+  subsystemReviewPackPolicies,
+  validatePostSpree327ReviewPackaging
+} from './post-spree327-review-packaging.mjs';
+import {
+  buildCrossRuntimeDecisionDossierReport,
+  crossRuntimeActivationDecisionDossier,
+  crossRuntimeDecisionDossierPolicies,
+  crossRuntimeDecisionDossierPoliciesByCategory,
+  crossRuntimeDecisionDossierPoliciesBySpecGapId,
+  recommendedFirstExecutableLane,
+  runtimeActivationAreaReadinessMatrix,
+  runtimeActivationBlockerRegister,
+  runtimeActivationDependencyGraph,
+  validateCrossRuntimeDecisionDossier
+} from './cross-runtime-decision-dossier.mjs';
 
 function deepFreeze(value) {
   if (!value || typeof value !== 'object' || Object.isFrozen(value)) {
@@ -806,6 +900,503 @@ export function previewRbacAbacEvaluation(input = {}) {
   });
 }
 
+export const deniedActionTraceConsistencyContract = deepFreeze({
+  specGapId: 'SPEC_GAP-0115',
+  status: 'resolved',
+  selectedOption: 'option-1',
+  implementation: 'side_effect_free_contract_helper',
+  sourceArtifacts: [
+    'AGENTS.md',
+    'docs/generated/build-ledger.md',
+    'docs/specs/v6_1/AURA_ClinicOS_RBAC_Matrix_v6_1.csv',
+    'docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Screen_Catalog_v6_1.json',
+    'docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Route_Map_v6_1.json',
+    'packages/contracts/src/generated/spec-contracts.json',
+    'docs/spec-gaps/SPEC_GAP-0043-denied-action-audit-policy.md',
+    'docs/spec-gaps/SPEC_GAP-0051-rbac-abac-side-effect-free-evaluation-contract.md',
+    'docs/spec-gaps/SPEC_GAP-0052-audit-envelope-side-effect-free-preview-contract.md',
+    'docs/spec-gaps/SPEC_GAP-0115-denied-action-trace-consistency-contract.md'
+  ],
+  governingModules: ['M01', 'M24', 'M26', 'M34'],
+  helperName: 'previewDeniedActionTraceConsistency',
+  staticSources: ['contracts.modules', 'contracts.screens', 'contracts.routes', 'contracts.rbacPermissions'],
+  sideEffectFree: true,
+  nonAuthoritative: true,
+  metadataOnlyOutput: true,
+  allowedConsistencyPreviews: [
+    'trace_consistent',
+    'trace_incomplete',
+    'trace_unknown_reference',
+    'trace_mismatch',
+    'future_policy_required'
+  ],
+  requiredTraceLabels: [
+    'module ID',
+    'screen ID',
+    'route path',
+    'role label',
+    'permission label',
+    'decision preview',
+    'policy gate ID',
+    'audit event type label',
+    'action category label',
+    'safety classification label'
+  ],
+  allowedPhiSafeEvidenceLabels: [
+    'module ID',
+    'screen ID',
+    'route path',
+    'role label',
+    'permission label',
+    'decision preview',
+    'reason code label',
+    'policy gate ID',
+    'audit event type label',
+    'action category label',
+    'safety classification label',
+    'source artifact reference',
+    'RBAC grant count'
+  ],
+  forbiddenSensitiveValues: [
+    'raw PHI',
+    'raw patient identifiers',
+    'clinical text',
+    'billing text',
+    'financial text',
+    'AI output',
+    'RTLS coordinates',
+    'authorization numbers',
+    'external IDs',
+    'secrets',
+    'tokens',
+    'payload snippets',
+    'free-text values'
+  ],
+  activationPrerequisites: [
+    'future RBAC/ABAC enforcement SPEC_GAP decision',
+    'future audit persistence SPEC_GAP decision',
+    'future denied-action audit runtime decision',
+    'future healthcare safety tests',
+    'future human review checkpoint'
+  ],
+  enforcesRbacAbac: false,
+  authorizesActions: false,
+  deniesRealActions: false,
+  createsDeniedActionAuditRecords: false,
+  createsAuditRecords: false,
+  persistsAuditRecords: false,
+  writesAuditStorage: false,
+  performsDatabaseAccess: false,
+  callsIdentitySystems: false,
+  callsApis: false,
+  implementsWorkflowRouting: false,
+  emitsEvents: false,
+  consumesEvents: false,
+  replaysEvents: false,
+  createsDeadLetters: false,
+  performsWriteback: false,
+  sendsPatientCommunications: false,
+  performsClinicalDecisioning: false,
+  performsBillingCodingOrClaimActions: false,
+  performsInfectionControlDecisioning: false,
+  performsAiBehavior: false,
+  productBehaviorImplemented: false
+});
+
+function safeKnownContractLabel(value, knownValues, missingLabel, unknownLabel) {
+  if (typeof value !== 'string') return missingLabel;
+  return knownValues.has(value) ? value : unknownLabel;
+}
+
+export function previewDeniedActionTraceConsistency(input = {}) {
+  const moduleId = typeof input.moduleId === 'string' ? input.moduleId : undefined;
+  const screenId = typeof input.screenId === 'string' ? input.screenId : undefined;
+  const routePath = typeof input.routePath === 'string' ? input.routePath : undefined;
+  const permission = typeof input.permission === 'string' ? input.permission : undefined;
+  const role = typeof input.role === 'string' ? input.role : undefined;
+  const knownScreenIds = new Set(contracts.screens.map((screen) => screen.screenId));
+  const knownRoutePaths = new Set(contracts.routes.map((route) => route.route));
+  const moduleKnown = moduleId ? knownModuleIds.has(moduleId) : false;
+  const screenKnown = screenId ? knownScreenIds.has(screenId) : false;
+  const routeKnown = routePath ? knownRoutePaths.has(routePath) : false;
+  const screen = screenKnown ? contracts.screens.find((candidate) => candidate.screenId === screenId) : undefined;
+  const route = routeKnown ? contracts.routes.find((candidate) => candidate.route === routePath) : undefined;
+  const routeScreenModuleAligned =
+    moduleKnown &&
+    screenKnown &&
+    routeKnown &&
+    screen.moduleId === moduleId &&
+    route.moduleId === moduleId &&
+    route.screenId === screenId;
+  const rbacPreview = previewRbacAbacEvaluation({
+    role,
+    moduleId,
+    permission,
+    contextLabels: input.contextLabels,
+    highRiskAction: input.highRiskAction,
+    breakGlassRequired: input.breakGlassRequired,
+    consentRequired: input.consentRequired
+  });
+  const auditPreview = buildAuditEnvelopePreview({
+    auditEventType: 'denied_action.preview',
+    moduleId,
+    sourceArtifact: 'docs/spec-gaps/SPEC_GAP-0052-audit-envelope-side-effect-free-preview-contract.md',
+    policyGateId: 'DENIED_ACTION_TRACE_CONSISTENCY_CONTRACT',
+    actorRole: role,
+    permissionName: permission,
+    actionCategory: typeof input.actionCategory === 'string' ? input.actionCategory : 'preview_only',
+    decisionCode: rbacPreview.decisionPreview,
+    reasonCode: 'denied_action_trace_consistency_preview',
+    correlationLabel: 'correlation_label',
+    tenantScopeLabel: 'tenant_scope_label',
+    safetyClassification: typeof input.safetyClassification === 'string' ? input.safetyClassification : 'privacy_sensitive'
+  });
+  const missingTraceLabels = [];
+  const reasonCodes = [...rbacPreview.reasonCodes];
+
+  if (!moduleId) missingTraceLabels.push('module_id');
+  if (!screenId) missingTraceLabels.push('screen_id');
+  if (!routePath) missingTraceLabels.push('route_path');
+  if (!role) missingTraceLabels.push('role_label');
+  if (!permission) missingTraceLabels.push('permission_label');
+
+  if (moduleId && !moduleKnown) reasonCodes.push('TRACE_MODULE_UNKNOWN');
+  if (screenId && !screenKnown) reasonCodes.push('TRACE_SCREEN_UNKNOWN');
+  if (routePath && !routeKnown) reasonCodes.push('TRACE_ROUTE_UNKNOWN');
+  if (moduleKnown && screenKnown && routeKnown && !routeScreenModuleAligned) {
+    reasonCodes.push('TRACE_ROUTE_SCREEN_MODULE_MISMATCH');
+  }
+  if (auditPreview.missingRequiredFieldLabels.length > 0) {
+    reasonCodes.push('AUDIT_PREVIEW_REQUIRED_LABELS_MISSING');
+  }
+
+  let consistencyPreview = 'trace_consistent';
+  if (missingTraceLabels.length > 0 || rbacPreview.evidence.missingContextLabels.length > 0) {
+    consistencyPreview = 'trace_incomplete';
+  } else if (!moduleKnown || !screenKnown || !routeKnown) {
+    consistencyPreview = 'trace_unknown_reference';
+  } else if (!routeScreenModuleAligned) {
+    consistencyPreview = 'trace_mismatch';
+  } else if (rbacPreview.decisionPreview === 'future_policy_required') {
+    consistencyPreview = 'future_policy_required';
+  }
+
+  return deepFreeze({
+    specGapId: deniedActionTraceConsistencyContract.specGapId,
+    helperName: deniedActionTraceConsistencyContract.helperName,
+    consistencyPreview,
+    nonAuthoritative: true,
+    sideEffectFree: true,
+    metadataOnlyOutput: true,
+    evidence: {
+      moduleId: safeKnownContractLabel(moduleId, knownModuleIds, 'missing_module_id', 'unknown_module'),
+      screenId: safeKnownContractLabel(screenId, knownScreenIds, 'missing_screen_id', 'unknown_screen'),
+      routePath: safeKnownContractLabel(routePath, knownRoutePaths, 'missing_route_path', 'unknown_route'),
+      routeScreenModuleAlignment: routeScreenModuleAligned ? 'aligned' : 'not_aligned',
+      roleLabel: rbacPreview.evidence.roleLabel,
+      permissionLabel: rbacPreview.evidence.permissionLabel,
+      decisionPreview: rbacPreview.decisionPreview,
+      auditEventTypeLabel: auditPreview.envelopePreview.auditEventType,
+      actionCategoryLabel: auditPreview.envelopePreview.actionCategory,
+      safetyClassificationLabel: auditPreview.envelopePreview.safetyClassification,
+      policyGateId: auditPreview.envelopePreview.policyGateId,
+      requiredContextLabels: rbacPreview.evidence.requiredContextLabels,
+      missingContextLabels: rbacPreview.evidence.missingContextLabels,
+      missingTraceLabels,
+      rbacGrantCountForModule: moduleKnown
+        ? rbacPermissionRows.filter((grant) => grant.moduleId === moduleId).length
+        : 0
+    },
+    auditEnvelopePreview: {
+      sideEffectFree: auditPreview.sideEffectFree,
+      nonPersistent: auditPreview.nonPersistent,
+      missingRequiredFieldLabels: auditPreview.missingRequiredFieldLabels,
+      rejectedInputValuePolicy: auditPreview.rejectedInputValuePolicy
+    },
+    reasonCodes: unique(reasonCodes),
+    sourceArtifacts: deniedActionTraceConsistencyContract.sourceArtifacts,
+    safety: {
+      enforcesRbacAbac: false,
+      authorizesActions: false,
+      deniesRealActions: false,
+      createsDeniedActionAuditRecords: false,
+      createsAuditRecords: false,
+      persistsAuditRecords: false,
+      writesAuditStorage: false,
+      performsDatabaseAccess: false,
+      callsIdentitySystems: false,
+      callsApis: false,
+      implementsWorkflowRouting: false,
+      emitsEvents: false,
+      consumesEvents: false,
+      replaysEvents: false,
+      createsDeadLetters: false,
+      performsWriteback: false,
+      sendsPatientCommunications: false,
+      performsClinicalDecisioning: false,
+      performsBillingCodingOrClaimActions: false,
+      performsInfectionControlDecisioning: false,
+      performsAiBehavior: false,
+      productBehaviorImplemented: false
+    }
+  });
+}
+
+const rbacAuditDenialPolicySafety = Object.freeze({
+  enforcesRbacAbac: false,
+  authorizesActions: false,
+  deniesRealActions: false,
+  createsDeniedActionAuditRecords: false,
+  createsAuditRecords: false,
+  persistsAuditRecords: false,
+  writesAuditStorage: false,
+  performsDatabaseAccess: false,
+  callsIdentitySystems: false,
+  callsApis: false,
+  implementsWorkflowRouting: false,
+  emitsEvents: false,
+  consumesEvents: false,
+  replaysEvents: false,
+  createsDeadLetters: false,
+  performsWriteback: false,
+  sendsPatientCommunications: false,
+  performsClinicalDecisioning: false,
+  performsBillingCodingOrClaimActions: false,
+  performsInfectionControlDecisioning: false,
+  performsAiBehavior: false,
+  productBehaviorImplemented: false
+});
+
+function createRbacAuditDenialPolicy(config) {
+  return deepFreeze({
+    specGapId: config.specGapId,
+    status: 'resolved',
+    selectedOption: 'option-1',
+    implementation: config.implementation ?? 'metadata_only_policy',
+    sourceArtifacts: [
+      'AGENTS.md',
+      'docs/generated/build-ledger.md',
+      'docs/specs/v6_1/AURA_ClinicOS_RBAC_Matrix_v6_1.csv',
+      'docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Screen_Catalog_v6_1.json',
+      'docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Route_Map_v6_1.json',
+      'packages/contracts/src/generated/spec-contracts.json',
+      `docs/spec-gaps/${config.specGapId}-${config.slug}.md`
+    ],
+    governingModules: config.governingModules,
+    policyName: config.policyName,
+    metadataOnly: true,
+    sideEffectFree: config.sideEffectFree === true,
+    nonAuthoritative: true,
+    allowedPhiSafeEvidenceLabels: [
+      'module ID',
+      'screen ID',
+      'route path',
+      'role label',
+      'permission label',
+      'policy gate ID',
+      'reason code label',
+      'safety classification label',
+      'source artifact reference',
+      'coverage count'
+    ],
+    forbiddenSensitiveValues: deniedActionTraceConsistencyContract.forbiddenSensitiveValues,
+    staticEvidenceLabels: config.staticEvidenceLabels,
+    activationPrerequisites: [
+      'future RBAC/ABAC enforcement SPEC_GAP decision',
+      'future denied-action audit runtime SPEC_GAP decision',
+      'future audit persistence SPEC_GAP decision',
+      'future healthcare safety tests',
+      'future human review checkpoint'
+    ],
+    ...rbacAuditDenialPolicySafety
+  });
+}
+
+export const deniedActionRoleScreenCoverageMatrix = createRbacAuditDenialPolicy({
+  specGapId: 'SPEC_GAP-0116',
+  slug: 'denied-action-role-screen-coverage-matrix',
+  policyName: 'denied_action_role_screen_coverage_matrix',
+  governingModules: ['M01', 'M24', 'M26', 'M34'],
+  staticEvidenceLabels: [
+    'role-module grant coverage',
+    'module-screen coverage',
+    'module-route coverage',
+    'permission label coverage'
+  ]
+});
+
+export const permissionDeniedShellStatePolicy = createRbacAuditDenialPolicy({
+  specGapId: 'SPEC_GAP-0117',
+  slug: 'permission-denied-shell-state-policy',
+  policyName: 'permission_denied_shell_state_policy',
+  governingModules: ['M01', 'M34'],
+  staticEvidenceLabels: [
+    'permission-denied state label',
+    'disabled shell control label',
+    'future runtime blocked label',
+    'non-PHI denied state copy label'
+  ]
+});
+
+export const deniedActionReasonCodeCatalog = createRbacAuditDenialPolicy({
+  specGapId: 'SPEC_GAP-0118',
+  slug: 'denied-action-reason-code-catalog',
+  policyName: 'denied_action_reason_code_catalog',
+  governingModules: ['M01', 'M24', 'M26'],
+  staticEvidenceLabels: [
+    'ROLE_LABEL_MISSING',
+    'MODULE_ID_MISSING',
+    'PERMISSION_LABEL_MISSING',
+    'STATIC_PERMISSION_NOT_GRANTED',
+    'REQUIRED_CONTEXT_LABELS_MISSING',
+    'TRACE_ROUTE_SCREEN_MODULE_MISMATCH'
+  ]
+});
+
+export const highRiskPermissionClassificationPolicy = createRbacAuditDenialPolicy({
+  specGapId: 'SPEC_GAP-0119',
+  slug: 'high-risk-permission-classification-policy',
+  policyName: 'high_risk_permission_classification_policy',
+  governingModules: ['M01', 'M11', 'M12', 'M13', 'M14', 'M15', 'M21', 'M23', 'M24', 'M25', 'M27', 'M32', 'M33'],
+  staticEvidenceLabels: [
+    'clinical safety label',
+    'billing safety label',
+    'infection-control safety label',
+    'AI safety label',
+    'privacy label',
+    'writeback label',
+    'integration label'
+  ]
+});
+
+export const breakGlassDeniedActionReviewConsistency = createRbacAuditDenialPolicy({
+  specGapId: 'SPEC_GAP-0120',
+  slug: 'break-glass-denied-action-review-consistency',
+  policyName: 'break_glass_denied_action_review_consistency',
+  governingModules: ['M01', 'M24'],
+  staticEvidenceLabels: [
+    'break-glass reason-code label',
+    'break-glass review requirement label',
+    'closure requirement label',
+    'denied-action reason label'
+  ],
+  sideEffectFree: true
+});
+
+export const consentDeniedActionTraceConsistency = createRbacAuditDenialPolicy({
+  specGapId: 'SPEC_GAP-0121',
+  slug: 'consent-denied-action-trace-consistency',
+  policyName: 'consent_denied_action_trace_consistency',
+  governingModules: ['M01', 'M18'],
+  staticEvidenceLabels: [
+    'consent state label',
+    'consent source label',
+    'consent review requirement label',
+    'privacy workflow label',
+    'denied-action reason label'
+  ],
+  sideEffectFree: true
+});
+
+export const auditEvidenceLabelCoverageMatrix = createRbacAuditDenialPolicy({
+  specGapId: 'SPEC_GAP-0122',
+  slug: 'audit-evidence-label-coverage-matrix',
+  policyName: 'audit_evidence_label_coverage_matrix',
+  governingModules: ['M01', 'M04', 'M24', 'M26'],
+  staticEvidenceLabels: [
+    'permission label',
+    'context label',
+    'reason-code label',
+    'review requirement label',
+    'tenant scope label',
+    'idempotency label'
+  ]
+});
+
+export const rbacTestReferenceDeniedActionCrosslinks = createRbacAuditDenialPolicy({
+  specGapId: 'SPEC_GAP-0123',
+  slug: 'rbac-test-reference-denied-action-crosslinks',
+  policyName: 'rbac_test_reference_denied_action_crosslinks',
+  governingModules: ['M01', 'M34'],
+  staticEvidenceLabels: [
+    'RBAC grant row label',
+    'denied-action test reference label',
+    'module test coverage count',
+    'missing test reference label'
+  ]
+});
+
+export const forbiddenRuntimeExportAuditHardening = createRbacAuditDenialPolicy({
+  specGapId: 'SPEC_GAP-0124',
+  slug: 'forbidden-runtime-export-audit-hardening',
+  policyName: 'forbidden_runtime_export_audit_hardening',
+  governingModules: ['M01', 'M04', 'M24', 'M25', 'M26', 'M34'],
+  staticEvidenceLabels: [
+    'forbidden export name',
+    'package boundary label',
+    'metadata-only export label',
+    'runtime behavior disabled label'
+  ]
+});
+
+export const rbacAuditDenialGovernanceCheckpoint = createRbacAuditDenialPolicy({
+  specGapId: 'SPEC_GAP-0125',
+  slug: 'rbac-audit-denial-governance-checkpoint',
+  policyName: 'rbac_audit_denial_governance_checkpoint',
+  governingModules: ['M01', 'M24', 'M26', 'M34'],
+  staticEvidenceLabels: [
+    'governance checkpoint label',
+    'human review checkpoint label',
+    'runtime enforcement blocked label',
+    'audit persistence blocked label'
+  ]
+});
+
+export const rbacAuditDenialGovernancePolicies = deepFreeze([
+  deniedActionRoleScreenCoverageMatrix,
+  permissionDeniedShellStatePolicy,
+  deniedActionReasonCodeCatalog,
+  highRiskPermissionClassificationPolicy,
+  breakGlassDeniedActionReviewConsistency,
+  consentDeniedActionTraceConsistency,
+  auditEvidenceLabelCoverageMatrix,
+  rbacTestReferenceDeniedActionCrosslinks,
+  forbiddenRuntimeExportAuditHardening,
+  rbacAuditDenialGovernanceCheckpoint
+]);
+
+export function previewRbacAuditDenialGovernanceCoverage(input = {}) {
+  const moduleId = typeof input.moduleId === 'string' && knownModuleIds.has(input.moduleId) ? input.moduleId : 'unknown_module';
+  const moduleScreens = contracts.screens.filter((screen) => screen.moduleId === moduleId);
+  const moduleRoutes = contracts.routes.filter((route) => route.moduleId === moduleId);
+  const moduleRbacRows = rbacPermissionRows.filter((grant) => grant.moduleId === moduleId);
+  const moduleTestRefs = contracts.testReferences.filter((testRef) => testRef.moduleId === moduleId);
+
+  return deepFreeze({
+    specGapIds: rbacAuditDenialGovernancePolicies.map((policy) => policy.specGapId),
+    helperName: 'previewRbacAuditDenialGovernanceCoverage',
+    coveragePreview:
+      moduleId === 'unknown_module'
+        ? 'unknown_module'
+        : moduleScreens.length === 5 && moduleRoutes.length === 5
+          ? 'source_trace_available'
+          : 'source_trace_incomplete',
+    nonAuthoritative: true,
+    sideEffectFree: true,
+    metadataOnlyOutput: true,
+    evidence: {
+      moduleId,
+      screenCount: moduleScreens.length,
+      routeCount: moduleRoutes.length,
+      rbacGrantCount: moduleRbacRows.length,
+      testReferenceCount: moduleTestRefs.length,
+      readinessGateIds: rbacAuditDenialGovernancePolicies.map((policy) => policy.policyName.toUpperCase()),
+      forbiddenRuntimeExportCount: runtimeGovernanceForbiddenExports.length
+    },
+    safety: rbacAuditDenialPolicySafety
+  });
+}
+
 export const auditEnvelopePreviewContract = deepFreeze({
   specGapId: 'SPEC_GAP-0052',
   status: 'resolved',
@@ -1375,6 +1966,20 @@ export const runtimeGovernanceReadinessGates = deepFreeze([
     requiredValue: 'side-effect-free non-persistent audit envelope preview contract'
   },
   {
+    gateId: 'DENIED_ACTION_TRACE_CONSISTENCY_CONTRACT',
+    status: deniedActionTraceConsistencyContract.status === 'resolved' ? 'passing_side_effect_free_contract' : 'blocked',
+    evidence: 'docs/spec-gaps/SPEC_GAP-0115-denied-action-trace-consistency-contract.md',
+    currentValue: deniedActionTraceConsistencyContract.implementation,
+    requiredValue: 'side-effect-free denied-action trace consistency contract across RBAC, audit, screen, and route metadata'
+  },
+  ...rbacAuditDenialGovernancePolicies.map((policy) => ({
+    gateId: policy.policyName.toUpperCase(),
+    status: policy.sideEffectFree ? 'passing_side_effect_free_contract' : 'passing_current_metadata',
+    evidence: policy.sourceArtifacts.at(-1),
+    currentValue: policy.implementation,
+    requiredValue: 'metadata-only RBAC/audit/denial governance policy with runtime behavior disabled'
+  })),
+  {
     gateId: 'AUDIT_PERSISTENCE_ACTIVATION_PLAN',
     status: auditPersistenceActivationPlan.status === 'resolved' ? 'passing_current_metadata' : 'blocked',
     evidence: 'docs/spec-gaps/SPEC_GAP-0053-audit-persistence-activation-plan.md',
@@ -1485,7 +2090,49 @@ export const runtimeGovernanceReadinessGates = deepFreeze([
     evidence: 'docs/spec-gaps/SPEC_GAP-0074-next-static-shell-expansion-readiness.md',
     currentValue: nextStaticShellExpansionReadiness.selectedFutureModuleTranche,
     requiredValue: 'metadata-only next static shell tranche selection'
-  }
+  },
+  ...runtimeActivationPrerequisitePolicies.map((policy) => ({
+    gateId: policy.specGapId,
+    status: policy.sideEffectFree ? 'passing_side_effect_free_contract' : 'passing_current_metadata',
+    evidence: policy.sourceArtifacts.at(-1),
+    currentValue: policy.implementation,
+    requiredValue: 'option-1 metadata-only or side-effect-free runtime activation prerequisite'
+  })),
+  ...reviewReadinessPolicies.map((policy) => ({
+    gateId: policy.specGapId,
+    status: 'passing_current_metadata',
+    evidence: policy.sourceArtifacts.at(-1),
+    currentValue: policy.implementation,
+    requiredValue: 'option-1 metadata-only cleanup, review packaging, or runtime activation readiness policy'
+  })),
+  ...staticQaReleaseReadinessPolicies.map((policy) => ({
+    gateId: policy.specGapId,
+    status: 'passing_current_metadata',
+    evidence: policy.sourceArtifacts.at(-1),
+    currentValue: policy.implementation,
+    requiredValue: 'option-1 metadata-only static QA evidence, release readiness, or runtime decision checklist policy'
+  })),
+  ...postSpree277ReadinessPolicies.map((policy) => ({
+    gateId: policy.specGapId,
+    status: 'passing_current_metadata',
+    evidence: policy.sourceArtifacts.at(-1),
+    currentValue: policy.implementation,
+    requiredValue: 'option-1 metadata-only post-Spree 277 review stabilization, static QA, generated-control, CI/security, governance proof, or runtime decision policy'
+  })),
+  ...postSpree327ReviewPackagingPolicies.map((policy) => ({
+    gateId: policy.specGapId,
+    status: 'passing_current_metadata',
+    evidence: policy.sourceArtifacts.at(-1),
+    currentValue: policy.implementation,
+    requiredValue: 'option-1 metadata-only post-Spree 327 review packaging, guardrail, evidence pack, or human handoff policy'
+  })),
+  ...crossRuntimeDecisionDossierPolicies.map((policy) => ({
+    gateId: policy.specGapId,
+    status: 'passing_current_metadata',
+    evidence: policy.sourceArtifacts.at(-1),
+    currentValue: policy.implementation,
+    requiredValue: 'option-1 metadata-only cross-runtime activation decision dossier policy'
+  }))
 ]);
 
 export const runtimeGovernanceForbiddenExports = Object.freeze([
@@ -1521,6 +2168,9 @@ export const runtimeGovernanceForbiddenExports = Object.freeze([
   'denyAction',
   'persistAuditLog',
   'createAuditRecord',
+  'createDeniedActionAuditRecord',
+  'persistDeniedActionAuditRecord',
+  'enforceDeniedAction',
   'startApiServer',
   'registerEndpointHandler',
   'createApiClient',
@@ -1539,6 +2189,12 @@ export const runtimeGovernanceContract = deepFreeze({
   status: runtimeGovernanceDecision.status,
   selectedTranche: runtimeGovernanceDecision.selectedTranche,
   candidateTrancheCount: runtimeGovernanceCandidateTranches.length,
+  runtimeActivationPrerequisitePolicyCount: runtimeActivationPrerequisitePolicies.length,
+  reviewReadinessPolicyCount: reviewReadinessPolicies.length,
+  staticQaReleaseReadinessPolicyCount: staticQaReleaseReadinessPolicies.length,
+  postSpree277ReadinessPolicyCount: postSpree277ReadinessPolicies.length,
+  postSpree327ReviewPackagingPolicyCount: postSpree327ReviewPackagingPolicies.length,
+  crossRuntimeDecisionDossierPolicyCount: crossRuntimeDecisionDossierPolicies.length,
   readinessGateCount: runtimeGovernanceReadinessGates.length,
   passingMetadataGateCount: runtimeGovernanceReadinessGates.filter((gate) => gate.status === 'passing_current_metadata').length,
   passingSideEffectFreeContractGateCount: runtimeGovernanceReadinessGates.filter((gate) => gate.status === 'passing_side_effect_free_contract').length,
@@ -1553,6 +2209,8 @@ export const runtimeGovernanceContract = deepFreeze({
   consentDecisionPolicy,
   rbacAuditHealthcareSafetyTestPolicy,
   rbacAbacEvaluationContract,
+  deniedActionTraceConsistencyContract,
+  rbacAuditDenialGovernancePolicies,
   auditEnvelopePreviewContract,
   auditPersistenceActivationPlan,
   apiRuntimeBoundaryPolicy,
@@ -1562,6 +2220,12 @@ export const runtimeGovernanceContract = deepFreeze({
   azureDeploymentIdentityBoundaryPolicy,
   azureScaffoldSkeletonValidation,
   nextStaticShellExpansionReadiness,
+  runtimeActivationPrerequisites: buildRuntimeActivationPrerequisiteReport(),
+  reviewReadiness: buildReviewReadinessReport(),
+  staticQaReleaseReadiness: buildStaticQaReleaseReadinessReport(),
+  postSpree277Readiness: buildPostSpree277ReadinessReport(),
+  postSpree327ReviewPackaging: buildPostSpree327ReviewPackagingReport(),
+  crossRuntimeDecisionDossier: buildCrossRuntimeDecisionDossierReport(),
   eventRuntimeCurrentPhase,
   staticMetadataOnly: true,
   productBehaviorImplemented: false,
@@ -1584,6 +2248,8 @@ export function buildRuntimeGovernanceReport() {
     consentDecisionPolicy,
     rbacAuditHealthcareSafetyTestPolicy,
     rbacAbacEvaluationContract,
+    deniedActionTraceConsistencyContract,
+    rbacAuditDenialGovernancePolicies,
     auditEnvelopePreviewContract,
     auditPersistenceActivationPlan,
     apiRuntimeBoundaryPolicy,
@@ -1593,6 +2259,12 @@ export function buildRuntimeGovernanceReport() {
     azureDeploymentIdentityBoundaryPolicy,
     azureScaffoldSkeletonValidation,
     nextStaticShellExpansionReadiness,
+    runtimeActivationPrerequisites: buildRuntimeActivationPrerequisiteReport(),
+    reviewReadiness: buildReviewReadinessReport(),
+    staticQaReleaseReadiness: buildStaticQaReleaseReadinessReport(),
+    postSpree277Readiness: buildPostSpree277ReadinessReport(),
+    postSpree327ReviewPackaging: buildPostSpree327ReviewPackagingReport(),
+    crossRuntimeDecisionDossier: buildCrossRuntimeDecisionDossierReport(),
     contract: runtimeGovernanceContract,
     candidateTranches: runtimeGovernanceCandidateTranches,
     readinessGates: runtimeGovernanceReadinessGates,
@@ -1617,6 +2289,32 @@ export function validateRuntimeGovernanceReadiness() {
 
   if (report.sourceHealth.productBehaviorImplemented !== false) {
     errors.push('contracts must keep product behavior disabled');
+  }
+
+  const runtimeActivationValidation = validateRuntimeActivationPrerequisites();
+  const staticQaReleaseValidation = validateStaticQaReleaseReadiness();
+  const postSpree277Validation = validatePostSpree277Readiness();
+  const postSpree327Validation = validatePostSpree327ReviewPackaging();
+  const crossRuntimeDecisionDossierValidation = validateCrossRuntimeDecisionDossier();
+
+  if (!runtimeActivationValidation.ok) {
+    errors.push(...runtimeActivationValidation.errors);
+  }
+
+  if (!staticQaReleaseValidation.ok) {
+    errors.push(...staticQaReleaseValidation.errors);
+  }
+
+  if (!postSpree277Validation.ok) {
+    errors.push(...postSpree277Validation.errors);
+  }
+
+  if (!postSpree327Validation.ok) {
+    errors.push(...postSpree327Validation.errors);
+  }
+
+  if (!crossRuntimeDecisionDossierValidation.ok) {
+    errors.push(...crossRuntimeDecisionDossierValidation.errors);
   }
 
   if (report.decision.specGapId !== 'SPEC_GAP-0042' || report.decision.status !== 'resolved') {
@@ -1757,6 +2455,50 @@ export function validateRuntimeGovernanceReadiness() {
   }
 
   if (
+    report.deniedActionTraceConsistencyContract.status !== 'resolved' ||
+    report.deniedActionTraceConsistencyContract.sideEffectFree !== true ||
+    report.deniedActionTraceConsistencyContract.nonAuthoritative !== true
+  ) {
+    errors.push('denied-action trace consistency contract must be resolved, side-effect-free, and non-authoritative');
+  }
+
+  if (
+    report.deniedActionTraceConsistencyContract.enforcesRbacAbac !== false ||
+    report.deniedActionTraceConsistencyContract.deniesRealActions !== false ||
+    report.deniedActionTraceConsistencyContract.createsDeniedActionAuditRecords !== false ||
+    report.deniedActionTraceConsistencyContract.persistsAuditRecords !== false ||
+    report.deniedActionTraceConsistencyContract.performsDatabaseAccess !== false ||
+    report.deniedActionTraceConsistencyContract.productBehaviorImplemented !== false
+  ) {
+    errors.push('denied-action trace consistency contract must not enforce, deny actions, create audit records, persist, access databases, or implement product behavior');
+  }
+
+  if (report.rbacAuditDenialGovernancePolicies.length !== 10) {
+    errors.push('RBAC/audit/denial governance policy tranche must expose ten SPEC_GAP policies');
+  }
+
+  for (const policy of report.rbacAuditDenialGovernancePolicies) {
+    if (policy.status !== 'resolved' || policy.selectedOption !== 'option-1' || policy.metadataOnly !== true) {
+      errors.push(`${policy.specGapId} must be resolved as option-1 metadata-only policy`);
+    }
+
+    if (
+      policy.enforcesRbacAbac !== false ||
+      policy.authorizesActions !== false ||
+      policy.deniesRealActions !== false ||
+      policy.createsDeniedActionAuditRecords !== false ||
+      policy.persistsAuditRecords !== false ||
+      policy.performsDatabaseAccess !== false ||
+      policy.callsApis !== false ||
+      policy.implementsWorkflowRouting !== false ||
+      policy.performsWriteback !== false ||
+      policy.productBehaviorImplemented !== false
+    ) {
+      errors.push(`${policy.specGapId} must not enforce, deny real actions, persist audit records, access databases, call APIs, route workflows, write back, or implement product behavior`);
+    }
+  }
+
+  if (
     report.auditEnvelopePreviewContract.status !== 'resolved' ||
     report.auditEnvelopePreviewContract.sideEffectFree !== true ||
     report.auditEnvelopePreviewContract.nonPersistent !== true
@@ -1827,6 +2569,65 @@ export function validateRuntimeGovernanceReadiness() {
     errors.push('static shell expansion readiness must not implement routes, screens, or product behavior');
   }
 
+  if (
+    report.reviewReadiness.policyCount !== 30 ||
+    report.reviewReadiness.worktreeCleanupReviewEvidence.destructiveResetUsed !== false ||
+    report.reviewReadiness.worktreeCleanupReviewEvidence.acceptedArtifactsPreserved !== true ||
+    report.reviewReadiness.ciReleaseSecurityReadinessMatrix.githubSettingsMutated !== false ||
+    report.reviewReadiness.runtimeActivationDecisionPacketIndex.executableRuntimeActivated !== false ||
+    report.reviewReadiness.staticShellReviewEvidenceIndex.telemetryImplemented !== false ||
+    report.reviewReadiness.commercialReviewCheckpointPackage.humanReviewRequiredBeforeNextRuntimeSelection !== true
+  ) {
+    errors.push('review readiness policies must remain metadata-only cleanup, evidence, and human-review controls');
+  }
+
+  if (
+    report.staticQaReleaseReadiness.policyCount !== 50 ||
+    report.staticQaReleaseReadiness.staticShellQaEvidence.validation.ok !== true ||
+    report.staticQaReleaseReadiness.generatedContractIntegrityReviewEvidence.counts.modules !== 36 ||
+    report.staticQaReleaseReadiness.generatedContractIntegrityReviewEvidence.counts.routes !== 180 ||
+    report.staticQaReleaseReadiness.generatedContractIntegrityReviewEvidence.counts.openapiOperations !== 1278 ||
+    report.staticQaReleaseReadiness.governancePreviewHardeningEvidence.rawUnknownValueEchoAllowed !== false ||
+    report.staticQaReleaseReadiness.runtimeDecisionInputChecklistIndex.executableRuntimeActivated !== false ||
+    report.staticQaReleaseReadiness.commercialStaticReadinessEvidencePack.humanReviewRequired !== true
+  ) {
+    errors.push('static QA release readiness policies must remain metadata-only, source-backed, and human-review gated');
+  }
+
+  if (
+    report.postSpree277Readiness.policyCount !== 50 ||
+    report.postSpree277Readiness.staticShellQaDepthEvidence.validation.ok !== true ||
+    report.postSpree277Readiness.generatedControlIntegrityEvidenceV2.counts.modules !== 36 ||
+    report.postSpree277Readiness.generatedControlIntegrityEvidenceV2.counts.routes !== 180 ||
+    report.postSpree277Readiness.generatedControlIntegrityEvidenceV2.counts.openapiOperations !== 1278 ||
+    report.postSpree277Readiness.ciSecurityEvidencePackV2.githubSettingsMutated !== false ||
+    report.postSpree277Readiness.governancePreviewProofEvidence.rawUnknownValueEchoAllowed !== false ||
+    report.postSpree277Readiness.runtimeActivationPrerequisiteScorecard.readyForExecutableRuntime !== false
+  ) {
+    errors.push('post-Spree 277 readiness policies must remain metadata-only, source-backed, and runtime-activation blocked');
+  }
+
+  if (
+    report.postSpree327ReviewPackaging.policyCount !== 30 ||
+    report.postSpree327ReviewPackaging.harnessEvidence.staticShellReviewPack.moduleCount !== 36 ||
+    report.postSpree327ReviewPackaging.harnessEvidence.staticShellReviewPack.routeCount !== 180 ||
+    report.postSpree327ReviewPackaging.reviewPackagingGuardrails.noStagingNoPr !== true ||
+    report.postSpree327ReviewPackaging.reviewPackagingGuardrails.noRuntimeActivation !== true ||
+    report.postSpree327ReviewPackaging.reviewPackagingHumanHandoff.humanReviewRequiredBeforeStaging !== true
+  ) {
+    errors.push('post-Spree 327 review packaging must remain metadata-only, source-backed, unstaged, and runtime-activation blocked');
+  }
+
+  if (
+    report.crossRuntimeDecisionDossier.policyCount !== 50 ||
+    report.crossRuntimeDecisionDossier.recommendedFirstExecutableLane.laneId !== 'API_DISABLED_RUNTIME_VALIDATION_SHELL' ||
+    report.crossRuntimeDecisionDossier.recommendedFirstExecutableLane.executableRuntimeActivated !== false ||
+    report.crossRuntimeDecisionDossier.readinessMatrix.areas.some((area) => area.readyForExecutableRuntime !== false) ||
+    report.crossRuntimeDecisionDossier.forbiddenExportScan.forbiddenExportsDetected.length !== 0
+  ) {
+    errors.push('cross-runtime decision dossier must recommend only the API disabled validation shell while keeping every runtime area blocked');
+  }
+
   if (report.eventRuntimePlanning.currentPhase !== 'PHASE_1_METADATA_ONLY_RUNTIME_PLANNING') {
     errors.push('event runtime must remain in metadata-only planning phase');
   }
@@ -1851,40 +2652,218 @@ export function validateRuntimeGovernanceReadiness() {
 }
 
 export {
+  apiRuntimeActivationBlockerPolicy,
   apiClientTransportPolicy,
+  auditEvidencePreviewValidatorContract,
   azureDeploymentIdentityBoundaryPolicy,
   azureScaffoldSkeletonValidation,
+  backlogTraceabilityCoverageMatrix,
+  buildCrossRuntimeDecisionDossierReport,
+  buildPostSpree277ReadinessReport,
+  buildPostSpree327ReviewPackagingReport,
+  buildReviewReadinessReport,
+  buildRuntimeActivationPrerequisiteReport,
+  buildStaticQaReleaseReadinessReport,
+  ciSecurityEvidencePackV2,
+  ciSecurityEvidencePolicies,
+  ciSecurityReadinessEvidence,
+  ciReleaseSecurityReadinessMatrix,
+  commercialStaticReadinessEvidencePack,
+  commercialReviewCheckpointPackage,
+  contractProvenanceManifest,
+  crossRuntimeActivationDecisionDossier,
+  crossRuntimeDecisionDossierPolicies,
+  crossRuntimeDecisionDossierPoliciesByCategory,
+  crossRuntimeDecisionDossierPoliciesBySpecGapId,
+  crossRuntimeForbiddenExportScan,
+  databaseObjectCoverageMatrix,
+  deniedActionAuditPreviewCompositionContract,
+  eventContractCoverageMatrix,
+  eventWorkflowActivationBlockerPolicy,
+  fixtureAzureReleaseBlockerPolicy,
+  generatedControlIntegrityEvidenceV2,
+  generatedControlIntegrityPolicies,
+  generatedContractIntegrityReviewEvidence,
+  governancePreviewHardeningEvidence,
+  governancePreviewProofEvidence,
+  governancePreviewProofPolicies,
+  humanReviewHandoffPolicies,
+  openApiOperationCoverageMatrix,
+  permissionRiskTierMatrix,
+  recommendedFirstExecutableLane,
+  postSpree327ReviewPackagingPolicies,
+  postSpree327ReviewPackagingPoliciesByCategory,
+  postSpree327ReviewPackagingPoliciesBySpecGapId,
+  postSpree277ReadinessPolicies,
+  postSpree277ReadinessPoliciesByCategory,
+  postSpree277ReadinessPoliciesBySpecGapId,
+  previewDeniedActionAuditComposition,
   referenceClinicFixtureFieldAllowlist,
-  syntheticFixturePrivacyHygieneGate
+  reviewPackagingEvidencePacks,
+  reviewPackagingGuardrails,
+  reviewPackagingGuardrailPolicies,
+  reviewPackagingHumanHandoff,
+  reviewPackagingSetupPolicies,
+  reviewStabilizationEvidence,
+  reviewStabilizationPolicies,
+  reviewReadinessPolicies,
+  reviewReadinessPoliciesByCategory,
+  reviewReadinessPoliciesBySpecGapId,
+  reviewBatchFileManifest,
+  rbacContractCoverageMatrix,
+  runtimeActivationDecisionPacketIndex,
+  runtimeActivationAreaReadinessMatrix,
+  runtimeActivationBlockerRegister,
+  runtimeActivationDependencyGraph,
+  runtimeActivationPrerequisitePolicies,
+  runtimeActivationPrerequisitePoliciesByCategory,
+  runtimeActivationPrerequisitePoliciesBySpecGapId,
+  runtimeActivationDecisionPacketsV2,
+  runtimeActivationPrerequisiteScorecard,
+  runtimeDecisionInputChecklistIndex,
+  staticShellQaDepthEvidence,
+  staticShellQaDepthPolicies,
+  subsystemReviewPackPolicies,
+  staticQaReleaseReadinessPolicies,
+  staticQaReleaseReadinessPoliciesByCategory,
+  staticQaReleaseReadinessPoliciesBySpecGapId,
+  staticShellReviewEvidenceIndex,
+  staticShellQaEvidence,
+  syntheticFixturePrivacyHygieneGate,
+  testReferenceCoverageMatrix,
+  validateAuditEvidencePreview,
+  validateCrossRuntimeDecisionDossier,
+  validateReviewReadinessPolicies,
+  validateRuntimeActivationPrerequisites,
+  validatePostSpree277Readiness,
+  validatePostSpree327ReviewPackaging,
+  validateStaticQaReleaseReadiness,
+  worktreeCleanupReviewEvidence
 };
 
 export default Object.freeze({
+  apiRuntimeActivationBlockerPolicy,
   auditReplayDeadLetterPolicy,
   auditRetentionRedactionPolicy,
   auditStorageEnvelopePolicy,
   auditTenantIsolationIdempotencyPolicy,
   apiRuntimeBoundaryPolicy,
   apiClientTransportPolicy,
+  auditEvidencePreviewValidatorContract,
   auditEnvelopePreviewContract,
   auditPersistenceActivationPlan,
+  backlogTraceabilityCoverageMatrix,
   breakGlassAuditPolicy,
   buildAuditEnvelopePreview,
+  buildCrossRuntimeDecisionDossierReport,
+  buildPostSpree277ReadinessReport,
+  buildPostSpree327ReviewPackagingReport,
+  buildReviewReadinessReport,
+  buildRuntimeActivationPrerequisiteReport,
+  buildStaticQaReleaseReadinessReport,
   buildRuntimeGovernanceReport,
+  ciSecurityEvidencePackV2,
+  ciSecurityEvidencePolicies,
+  ciSecurityReadinessEvidence,
+  ciReleaseSecurityReadinessMatrix,
+  commercialStaticReadinessEvidencePack,
+  commercialReviewCheckpointPackage,
+  contractProvenanceManifest,
   consentDecisionPolicy,
+  crossRuntimeForbiddenExportScan,
+  crossRuntimeActivationDecisionDossier,
+  crossRuntimeDecisionDossierPolicies,
+  crossRuntimeDecisionDossierPoliciesByCategory,
+  crossRuntimeDecisionDossierPoliciesBySpecGapId,
+  databaseObjectCoverageMatrix,
   deniedActionAuditPolicy,
+  deniedActionAuditPreviewCompositionContract,
+  deniedActionTraceConsistencyContract,
+  auditEvidenceLabelCoverageMatrix,
+  breakGlassDeniedActionReviewConsistency,
+  consentDeniedActionTraceConsistency,
+  deniedActionReasonCodeCatalog,
+  deniedActionRoleScreenCoverageMatrix,
+  eventContractCoverageMatrix,
+  eventWorkflowActivationBlockerPolicy,
+  fixtureAzureReleaseBlockerPolicy,
+  generatedControlIntegrityEvidenceV2,
+  generatedControlIntegrityPolicies,
+  generatedContractIntegrityReviewEvidence,
+  governancePreviewProofEvidence,
+  governancePreviewProofPolicies,
+  governancePreviewHardeningEvidence,
+  forbiddenRuntimeExportAuditHardening,
+  highRiskPermissionClassificationPolicy,
+  humanReviewHandoffPolicies,
+  openApiOperationCoverageMatrix,
+  permissionRiskTierMatrix,
+  recommendedFirstExecutableLane,
+  postSpree327ReviewPackagingPolicies,
+  postSpree327ReviewPackagingPoliciesByCategory,
+  postSpree327ReviewPackagingPoliciesBySpecGapId,
+  postSpree277ReadinessPolicies,
+  postSpree277ReadinessPoliciesByCategory,
+  postSpree277ReadinessPoliciesBySpecGapId,
   previewRbacAbacEvaluation,
+  previewDeniedActionTraceConsistency,
+  previewDeniedActionAuditComposition,
+  previewRbacAuditDenialGovernanceCoverage,
+  permissionDeniedShellStatePolicy,
   referenceClinicFixtureFieldAllowlist,
+  reviewPackagingEvidencePacks,
+  reviewPackagingGuardrails,
+  reviewPackagingGuardrailPolicies,
+  reviewPackagingHumanHandoff,
+  reviewPackagingSetupPolicies,
+  reviewBatchFileManifest,
+  reviewStabilizationEvidence,
+  reviewStabilizationPolicies,
+  reviewReadinessPolicies,
+  reviewReadinessPoliciesByCategory,
+  reviewReadinessPoliciesBySpecGapId,
   rbacAbacEvaluationContract,
+  rbacAuditDenialGovernanceCheckpoint,
+  rbacAuditDenialGovernancePolicies,
   rbacAuditHealthcareSafetyTestPolicy,
+  rbacContractCoverageMatrix,
+  rbacTestReferenceDeniedActionCrosslinks,
+  runtimeActivationDecisionPacketIndex,
+  runtimeActivationAreaReadinessMatrix,
+  runtimeActivationBlockerRegister,
+  runtimeActivationDependencyGraph,
+  runtimeActivationPrerequisitePolicies,
+  runtimeActivationPrerequisitePoliciesByCategory,
+  runtimeActivationPrerequisitePoliciesBySpecGapId,
+  runtimeActivationDecisionPacketsV2,
+  runtimeActivationPrerequisiteScorecard,
+  runtimeDecisionInputChecklistIndex,
   runtimeGovernanceCandidateTranches,
   runtimeGovernanceContract,
   runtimeGovernanceDecision,
   runtimeGovernanceForbiddenExports,
   runtimeGovernanceReadinessGates,
   runtimeGovernanceSafety,
+  staticShellQaDepthEvidence,
+  staticShellQaDepthPolicies,
+  subsystemReviewPackPolicies,
+  staticQaReleaseReadinessPolicies,
+  staticQaReleaseReadinessPoliciesByCategory,
+  staticQaReleaseReadinessPoliciesBySpecGapId,
+  staticShellQaEvidence,
+  staticShellReviewEvidenceIndex,
   syntheticFixturePrivacyHygieneGate,
+  testReferenceCoverageMatrix,
+  validateAuditEvidencePreview,
+  validateCrossRuntimeDecisionDossier,
+  validateReviewReadinessPolicies,
+  validateRuntimeActivationPrerequisites,
+  validatePostSpree277Readiness,
+  validatePostSpree327ReviewPackaging,
+  validateStaticQaReleaseReadiness,
   azureDeploymentIdentityBoundaryPolicy,
   azureScaffoldSkeletonValidation,
+  worktreeCleanupReviewEvidence,
   nextStaticShellExpansionReadiness,
   validateRuntimeGovernanceReadiness
 });

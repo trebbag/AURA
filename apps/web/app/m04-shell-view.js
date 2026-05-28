@@ -1,6 +1,7 @@
 import React from 'react';
 
 import { workRuntimeRoutes, workStateKeys } from '../src/work-shells.mjs';
+import { M04WorkOrchestrationClient } from './m04-work-orchestration-client.js';
 
 function listItems(values, keyPrefix) {
   return values.map((value) => React.createElement('li', { key: `${keyPrefix}-${value}` }, value));
@@ -23,6 +24,10 @@ export function M04ShellView({ shell, stateKey = 'ready' }) {
   const actions = shell.actionSurface.primaryActions.length > 0 ? shell.actionSurface.primaryActions : ['Source-backed action pending'];
   const visibleState = workStateKeys.includes(stateKey) ? stateKey : 'error';
   const detailBlueprint = shell.detailBlueprint;
+
+  if (workStateKeys.includes(stateKey)) {
+    return React.createElement(M04WorkOrchestrationClient, { runtimeRoutes: workRuntimeRoutes, shell });
+  }
 
   return React.createElement(
     'div',

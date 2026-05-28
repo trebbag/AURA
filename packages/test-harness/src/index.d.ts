@@ -56,6 +56,92 @@ export interface ShellHarnessValidation {
   readonly modulesWithProductBehavior: readonly string[];
 }
 
+export interface StaticShellQaEvidenceReport {
+  readonly sourceHealth: {
+    readonly generatedSpecGaps: number;
+    readonly productBehaviorImplemented: boolean;
+  };
+  readonly specGapRange: readonly string[];
+  readonly status: string;
+  readonly selectedOption: string;
+  readonly implementation: string;
+  readonly moduleCount: number;
+  readonly screenCount: number;
+  readonly routeCount: number;
+  readonly routeReachabilityMatrix: Readonly<Record<string, unknown>>;
+  readonly sourceIdCoverageMatrix: Readonly<Record<string, unknown>>;
+  readonly disabledControlCoverage: Readonly<Record<string, unknown>>;
+  readonly crosslinkCountReconciliation: Readonly<Record<string, unknown>>;
+  readonly accessibilityLabelMatrix: Readonly<Record<string, unknown>>;
+  readonly keyboardNavigationPolicy: Readonly<Record<string, unknown>>;
+  readonly responsiveLayoutEvidence: Readonly<Record<string, unknown>>;
+  readonly unknownRouteSafety: Readonly<Record<string, unknown>>;
+  readonly productBehaviorImplemented: false;
+  readonly safety: Record<string, boolean>;
+}
+
+export interface StaticShellQaEvidenceValidation {
+  readonly ok: boolean;
+  readonly errors: readonly string[];
+  readonly report: StaticShellQaEvidenceReport;
+}
+
+export interface PostSpree277StaticShellQaReport {
+  readonly sourceHealth: {
+    readonly generatedSpecGaps: number;
+    readonly productBehaviorImplemented: boolean;
+  };
+  readonly specGapRange: readonly string[];
+  readonly status: string;
+  readonly selectedOption: string;
+  readonly implementation: string;
+  readonly routeUrlInventory: Readonly<Record<string, unknown>>;
+  readonly routeParamPolicy: Readonly<Record<string, unknown>>;
+  readonly notFoundEvidence: Readonly<Record<string, unknown>>;
+  readonly sourceReferenceRenderPolicy: Readonly<Record<string, unknown>>;
+  readonly disabledActionTaxonomy: Readonly<Record<string, unknown>>;
+  readonly disabledActionTestMatrix: Readonly<Record<string, unknown>>;
+  readonly crosslinkRenderContract: Readonly<Record<string, unknown>>;
+  readonly accessibilityRegressionPack: Readonly<Record<string, unknown>>;
+  readonly visualRegressionReadinessPolicy: Readonly<Record<string, unknown>>;
+  readonly staticQaCheckpoint: Readonly<Record<string, unknown>>;
+  readonly productBehaviorImplemented: false;
+  readonly safety: Record<string, boolean>;
+}
+
+export interface PostSpree277StaticShellQaValidation {
+  readonly ok: boolean;
+  readonly errors: readonly string[];
+  readonly report: PostSpree277StaticShellQaReport;
+}
+
+export interface PostSpree327ReviewPackagingHarnessReport {
+  readonly sourceHealth: {
+    readonly generatedSpecGaps: number;
+    readonly productBehaviorImplemented: boolean;
+  };
+  readonly specGapRange: readonly string[];
+  readonly status: string;
+  readonly selectedOption: string;
+  readonly implementation: string;
+  readonly dirtyWorktreeSnapshot: Readonly<Record<string, unknown>>;
+  readonly reviewBatchManifest: readonly Readonly<Record<string, unknown>>[];
+  readonly acceptedUntrackedStagingMap: Readonly<Record<string, unknown>>;
+  readonly commandPack: readonly string[];
+  readonly staticShellReviewPack: Readonly<Record<string, unknown>>;
+  readonly generatedControlFreshness: Readonly<Record<string, unknown>>;
+  readonly cachePolicy: Readonly<Record<string, unknown>>;
+  readonly guardrails: Readonly<Record<string, unknown>>;
+  readonly productBehaviorImplemented: false;
+  readonly safety: Record<string, boolean>;
+}
+
+export interface PostSpree327ReviewPackagingHarnessValidation {
+  readonly ok: boolean;
+  readonly errors: readonly string[];
+  readonly report: PostSpree327ReviewPackagingHarnessReport;
+}
+
 export interface ApiEnvelopeAuthority {
   readonly sourceId: string;
   readonly sourcePath: string;
@@ -124,6 +210,12 @@ export const shellHarnessModules: readonly ShellHarnessModule[];
 export function getShellHarnessModule(moduleId: string): ShellHarnessModule | undefined;
 export function buildShellHarnessReport(): ShellHarnessReport;
 export function validateShellHarnessCoverage(): ShellHarnessValidation;
+export function buildStaticShellQaEvidenceReport(): StaticShellQaEvidenceReport;
+export function validateStaticShellQaEvidence(): StaticShellQaEvidenceValidation;
+export function buildPostSpree277StaticShellQaReport(): PostSpree277StaticShellQaReport;
+export function validatePostSpree277StaticShellQa(): PostSpree277StaticShellQaValidation;
+export function buildPostSpree327ReviewPackagingHarnessReport(): PostSpree327ReviewPackagingHarnessReport;
+export function validatePostSpree327ReviewPackagingHarness(): PostSpree327ReviewPackagingHarnessValidation;
 export function buildApiContractReadinessReport(): ApiContractReadinessReport;
 export function validateApiContractReadiness(): ApiContractReadinessValidation;
 
@@ -132,12 +224,18 @@ declare const defaultExport: {
   readonly apiContractReadinessSafety: typeof apiContractReadinessSafety;
   readonly apiEnvelopeAuthorities: typeof apiEnvelopeAuthorities;
   readonly buildApiContractReadinessReport: typeof buildApiContractReadinessReport;
+  readonly buildPostSpree277StaticShellQaReport: typeof buildPostSpree277StaticShellQaReport;
+  readonly buildPostSpree327ReviewPackagingHarnessReport: typeof buildPostSpree327ReviewPackagingHarnessReport;
   readonly buildShellHarnessReport: typeof buildShellHarnessReport;
+  readonly buildStaticShellQaEvidenceReport: typeof buildStaticShellQaEvidenceReport;
   readonly getShellHarnessModule: typeof getShellHarnessModule;
   readonly shellHarnessModules: typeof shellHarnessModules;
   readonly shellHarnessSafety: typeof shellHarnessSafety;
   readonly validateApiContractReadiness: typeof validateApiContractReadiness;
+  readonly validatePostSpree277StaticShellQa: typeof validatePostSpree277StaticShellQa;
+  readonly validatePostSpree327ReviewPackagingHarness: typeof validatePostSpree327ReviewPackagingHarness;
   readonly validateShellHarnessCoverage: typeof validateShellHarnessCoverage;
+  readonly validateStaticShellQaEvidence: typeof validateStaticShellQaEvidence;
 };
 
 export default defaultExport;
