@@ -11,6 +11,36 @@ These instructions are mandatory. They are the repository-level operating contra
 
 ---
 
+## Build plan authority
+
+The active build plan is controlled by:
+
+1. `docs/roadmap/AURA_CLINICOS_MASTER_BUILD_PLAN.md`
+2. `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+3. `docs/roadmap/BUILD_QUEUE.md`
+4. `docs/roadmap/REVIEW_GATE.md`
+5. `AGENTS.md`
+6. SPEC_GAP decisions
+7. generated contracts and specs
+
+Codex must read the roadmap files before starting work.
+
+If there is a conflict between prior static-shell behavior and the roadmap, the roadmap controls.
+
+The current default build unit is one full module per review cycle.
+
+Codex must not continue broad static shell expansion unless the active build file explicitly says to.
+
+Synthetic in-memory product UI interactivity is allowed and expected during the synthetic product UI phases.
+
+Do not create a SPEC_GAP merely because frontend interactivity updates local synthetic state.
+
+A screen that primarily displays source-trace metadata, disabled runtime disclaimers, generated contract dumps, or `productBehaviorImplemented: false` is not complete for the product UI layer.
+
+After completing one full module, Codex must stop for review.
+
+---
+
 ## 0. Highest-priority rule
 
 **Do not invent AURA functionality.**
@@ -337,6 +367,8 @@ Forbidden runtime behavior remains forbidden:
 Static source traceability must move into a developer drawer, footer, or dev-mode panel. It must not dominate the main UI.
 
 A screen that only displays source-trace metadata and disabled buttons is incomplete for the product UI layer.
+
+Current active product UI priority: M07 AURA PreVisit Product UI Recovery Sprint. Broad generic static shell expansion is paused until M07-S01 through M07-S05 present a product-first, reviewable synthetic clinic-operations experience with source traceability secondary.
 
 Do not create a SPEC_GAP merely because an interaction updates synthetic local UI state. Create a SPEC_GAP only if the behavior requires real runtime side effects or ambiguous clinical, billing, compliance, infection-control, AI, or writeback behavior.
 

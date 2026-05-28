@@ -1,8 +1,10 @@
 <!-- Generated design handoff from current static shell catalogs and source-trace metadata. Do not treat these docs as runtime behavior authority. -->
 
-## M07 Synthetic Task-State Runtime Boundary
+## M07 Product UI Recovery Sprint Boundary
 
-The M07 PreVisit product UI still uses browser-local synthetic state for visible task review controls. A dev-only API package listener now exists for engineering review of the same synthetic task-state foundation at `/__aura/dev/m07/synthetic-task-state`, but the browser UI must not call it by default. Designers should treat it as implementation evidence, not a user-facing product route.
+The M07 PreVisit product UI uses React in-memory synthetic state for visible task review controls during the Product UI Recovery Sprint. Mark-reviewed and reset affordances are local to the current browser session and may reset on refresh. They must not be designed as persisted product behavior.
+
+A dev-only API package listener exists for engineering review of the same synthetic task-state foundation at `/__aura/dev/m07/synthetic-task-state`, but the browser UI must not call it by default. Designers should treat it as implementation evidence, not a user-facing product route.
 
 Allowed dev listener labels are `taskKey`, `action`, `requestId`, `tenantLabel`, `actorRoleLabel`, and `clientStateVersion`. Allowed actions are `read_snapshot`, `mark_reviewed`, and `reset_synthetic_state`. Responses use the canonical envelope fields `requestId`, `tenantId`, `data`, `warnings`, `errors`, `auditRef`, and `permissions`; `auditRef` remains `not_persisted`, and `permissions` remains visible role scaffolding only.
 
@@ -313,7 +315,7 @@ These examples are safe labels for the current synthetic M07-to-M17 slice. They 
 
 | Screen | Dynamic fields displayed | Example realistic safe values | Editable fields | Validation requirements | Backend endpoint/server action |
 |---|---|---|---|---|---|
-| M07-S01 through M07-S05 | `visitLabel`, `visitTypeLabel`, `ownerLabel`, `npLabel`, `timeWindowLabel`, `readinessLabel`, `lockStatus`, `taskLabel`, `status`, `priorityLabel`, `dueWindowLabel`, `sourceRef`, `disabledAction` | `Synthetic Visit A`; `AWV/IPPE readiness`; `MA Pod 1`; `NP Owner`; `Morning block`; `readiness_yellow`; `human_review_required`; `Confirm source links for readiness packet`; `needs_review`; `high`; `Before huddle`; `M07_ui_core_behavior`; `Writeback disabled` | Local selection/filter state only; no persisted edits. | No patient names, MRNs, DOBs, addresses, phone/email, payer IDs, chart IDs, claim IDs, diagnosis text, medication text, billing text, clinical free text, AI output, tokens, secrets, payload snippets, or external IDs. | None. Browser-local synthetic state only. |
+| M07-S01 through M07-S05 | `visitLabel`, `visitTypeLabel`, `ownerLabel`, `npLabel`, `timeWindowLabel`, `readinessLabel`, `lockStatus`, `taskLabel`, `status`, `priorityLabel`, `dueWindowLabel`, `sourceRef`, `disabledAction` | `Synthetic Visit A`; `AWV/IPPE readiness`; `MA Pod 1`; `NP Owner`; `Morning block`; `readiness_yellow`; `human_review_required`; `Confirm source links for readiness packet`; `needs_review`; `high`; `Before huddle`; `M07_ui_core_behavior`; `Writeback disabled` | Local selection/filter/task-review state only; React in-memory state resets on refresh. No persisted edits. | No patient names, MRNs, DOBs, addresses, phone/email, payer IDs, chart IDs, claim IDs, diagnosis text, medication text, billing text, clinical free text, AI output, tokens, secrets, payload snippets, or external IDs. | None. React in-memory synthetic state only. |
 | M16-S05 | `bridgeId`, `visitLabel`, `readinessLabel`, `handoffStatus`, `reviewRequirement`, `blockerCount`, `taskCount`, `auditRef`, `sourceScreenId`, `forbiddenRuntimeActions` | `m07-m16-m17-synthetic-handoff-bridge`; `Synthetic Visit B`; `readiness_red`; `draft_only`; `human_review_required`; `2`; `4`; `not_persisted`; `M07-S05`; `finalize handoff disabled` | Local handoff row selection only. | Must not complete rooming, record vitals, perform screening, execute standing orders, finalize handoff, write audit, write back, send message, route workflow, or call API. | None. Read-only synthetic bridge. |
 | M17-S04 | `bridgeId`, `visitLabel`, `readinessLabel`, `handoffStatus`, `reviewRequirement`, `staffCompletedPreparation`, `npDecisionsNeeded`, `sourceArtifacts`, `forbiddenRuntimeActions` | `m07-m16-m17-synthetic-handoff-bridge`; `Synthetic Visit D`; `readiness_black`; `draft_only`; `human_review_required`; `Source-link labels reviewed`; `Review safety-boundary label`; `docs/generated/spec-index.md#M17-S04`; `acknowledge handoff disabled` | Local handoff row selection only. | Must not provide NP decision support, acknowledge prompts, complete chart review, decide clinical plan, place orders, determine medical necessity, code, charge, writeback, or persist audit. | None. Read-only synthetic bridge. |
 
@@ -2538,11 +2540,185 @@ Validation requirements:
 Backend endpoint/server action used:
 - None.
 
+## M14 InfectionShield Synthetic Product UI
+
+Displayed fields:
+- `moduleId`: `M14`
+- `screenId`: `M14-S01` through `M14-S05`
+- `route`: source-backed M14 route path
+- `scenarioId`: `M14_SYNTHETIC_INFECTIONSHIELD_SAFETY_SLICE`
+- `patientLabel`: `Synthetic Patient A` through `Synthetic Patient D`
+- `visitTypeLabel`: `AWV readiness visit`, `TCM readiness visit`, `RPM review visit`, or `Urgent same-day visit`
+- `timeLabel`: synthetic schedule label such as `08:00`
+- `ownerLabel`: `EVS / cleaning staff`, `MA Pod 2`, `MA Pod 3`, `infection-control lead`, or local owner override
+- `siteLabel`: `Reference Site 01`
+- `zoneLabel`: synthetic room, PPE, equipment, or exposure zone label
+- `readinessLabel`: `readiness_green`, `readiness_yellow`, `readiness_red`, or `readiness_black`
+- `laneLabel`: `room_safety_review`, `ppe_review`, `cleaning_review`, `equipment_review`, `ready_for_safety_review`, or `human_decision_needed`
+- `roomLabel`, `ppeLabel`, `cleaningLabel`, `exposureLabel`, `equipmentLabel`, `infectionCaveatLabel`, `sourceStatusLabel`, `blockerLabel`
+- `auditRef`: `not_persisted`
+
+Editable fields:
+- Local synthetic UI state only: selected InfectionShield item, lane filter, owner filter, sort mode, drawer open state, reviewed evidence labels, reviewed section labels, owner label override, safety lane override, local room safety note, local PPE note, local cleaning note, local exposure note, and local equipment note.
+- These fields reset with the browser session and are not persisted.
+
+Validation requirements:
+- No real patient identifiers, member IDs, payer IDs, claim IDs, chart IDs, external IDs, location coordinates, staff tracking data, clinical free text, infection-control conclusion text, billing free text, secrets, tokens, payload snippets, or live integration data.
+- No API calls, live RTLS reads, infection-risk screening, direct-rooming decisions, telehealth conversion, room assignment, room release, cleaning task creation, clean-state verification, contact-time timers, PPE confirmation, PPE inventory mutation, equipment cleaning record creation, exposure reconstruction, exposure-window calculation, exposure finding publication, staff location analytics, patient arrival instruction, infection-control policy override, audit persistence, workflow routing, EHR/PM writeback, patient messaging, AI behavior, or product runtime behavior.
+
+Backend endpoint/server action used:
+- None.
+
+## M02 Flow RTLS Synthetic Product UI
+
+Displayed fields:
+- `moduleId`: `M02`
+- `screenId`: `M02-S01` through `M02-S05`
+- `route`: source-backed M02 route path
+- `patientLabel`: `Synthetic Patient A` through `Synthetic Patient D`
+- `visitTypeLabel`: `AWV readiness visit`, `TCM readiness visit`, `RPM review visit`, or `Urgent same-day visit`
+- `timeLabel`: synthetic schedule label such as `08:00`
+- `ownerLabel`: `Flow Captain`, `MA Lead`, `Operations Manager`, `RTLS Administrator`, or local owner override
+- `podLabel`: `NP Pod 1` through `NP Pod 4`
+- `zoneLabel`: synthetic zone label only
+- `readinessLabel`: `readiness_green`, `readiness_yellow`, `readiness_red`, or `readiness_black`
+- `laneLabel`: `map_review`, `confidence_review`, `anchor_review`, `asset_review`, `ready_for_map_review`, or `human_decision_needed`
+- `mapLabel`, `anchorHealthLabel`, `confidenceLabel`, `assetLabel`, `roomStateLabel`, `dwellLabel`, `flowSignalLabel`, `sourceStatusLabel`, `blockerLabel`
+- `auditRef`: `not_persisted`
+
+Editable fields:
+- Local synthetic UI state only: selected Flow RTLS item, lane filter, owner filter, sort mode, drawer open state, reviewed evidence labels, reviewed section labels, owner label override, flow lane override, local map review note, local anchor health note, local confidence note, local asset proximity note, and local simulation note.
+- These fields reset with the browser session and are not persisted.
+
+Validation requirements:
+- No real patient identifiers, member IDs, payer IDs, claim IDs, chart IDs, external IDs, location coordinates, staff tracking data, device identifiers, clinical free text, billing free text, secrets, tokens, payload snippets, or live integration data.
+- No API calls, RTLS ingestion, vendor RTLS adapter calls, Azure IoT Hub calls, edge gateway reads, event buffering or replay, location ping normalization, semantic-location computation, room-state computation, asset-state computation, dwell-interval computation, flow-signal computation, location event publication, simulation execution, live device reads, patient tracking, individual staff lookup, staff productivity scoring, room assignment, optimizer room assignment, InfectionShield override, audit persistence, workflow routing, EHR/PM writeback, patient messaging, AI behavior, or product runtime behavior.
+
+Backend endpoint/server action used:
+- None.
+
+## M19 Command Center Synthetic Product UI
+
+Displayed fields:
+- `moduleId`: `M19`
+- `screenId`: `M19-S01` through `M19-S05`
+- `route`: source-backed M19 route path
+- `scenarioId`: `M19_SYNTHETIC_COMMAND_CENTER_FULL_PRODUCT_MODULE`
+- `visitLabel`: `Synthetic Patient A`
+- `timeLabel`: synthetic schedule label such as `08:00`
+- `ownerLabel`: `Flow Captain`, `MA Lead`, `Clinic Manager`, or `Operations Executive`
+- `podLabel`: `NP Pod 1` through `NP Pod 4`
+- `maPodLabel`: `MA Pod 1` through `MA Pod 4`
+- `readinessLabel`: `readiness_green`, `readiness_yellow`, `readiness_red`, or `readiness_black`
+- `laneLabel`: `flow_watch`, `sequence_review`, `staff_load_review`, `bottleneck_review`, `ready_for_huddle_review`, or `human_decision_needed`
+- `schedulePressureLabel`, `roomStateLabel`, `staffLoadLabel`, `bottleneckLabel`, `interventionLabel`, `autopilotLabel`
+- `sourceLabel`
+- `auditRef`: `not_persisted`
+
+Editable fields:
+- Local synthetic UI state only: selected Command Center item, lane filter, owner filter, sort mode, drawer open state, reviewed evidence labels, reviewed section labels, owner label override, Command Center lane override, local recovery note, local staff-load note, local bottleneck note, and local autopilot governance note.
+- These fields reset with the browser session and are not persisted.
+
+Validation requirements:
+- No real patient identifiers, member IDs, payer IDs, claim IDs, chart IDs, external IDs, staff-location coordinates, room tracking coordinates, clinical free text, billing free text, RTLS payloads, event payloads, secrets, tokens, or live integration data.
+- No API calls, live RTLS ingestion, delay prediction, wait-time calculation, optimization recommendation, intervention approval, sequence changes, staff load updates, room assignment, staff rebalance, telehealth conversion, wait-time messaging, event emission, audit persistence, workflow routing, EHR/PM writeback, patient messaging, AI behavior, autopilot execution, clinical behavior, billing behavior, infection-control room release, or product runtime behavior.
+
+Backend endpoint/server action used:
+- None.
+
+## M33 Value Studio Synthetic Product UI
+
+Displayed fields:
+- `moduleId`: `M33`
+- `screenId`: `M33-S01` through `M33-S05`
+- `route`: source-backed M33 route path
+- `scenarioId`: `M33_SYNTHETIC_VALUE_STUDIO_FULL_PRODUCT_MODULE`
+- `visitLabel`: `Synthetic Patient A`
+- `reviewTypeLabel`: `Value-based contract cockpit review`, `Stars HEDIS performance review`, `risk adjustment review`, or `attribution and incentive decision review`
+- `timeLabel`: synthetic schedule label such as `08:00`
+- `ownerLabel`: `Value contract lead`, `Quality performance lead`, `Risk review lead`, `Payer attribution lead`, or local owner override
+- `valueOwnerLabel`: `Value contract lead`, `Quality performance lead`, `Risk review lead`, or `Payer attribution lead`
+- `npOwnerLabel`: `NP Owner` or `Supervised NP 1`
+- `readinessLabel`: `readiness_green`, `readiness_yellow`, `readiness_red`, or `readiness_black`
+- `laneLabel`: `contract_review`, `quality_performance_review`, `risk_review`, `attribution_review`, `incentive_review`, `ready_for_staff_review`, or `human_decision_needed`
+- `contractLabel`, `starsHedisLabel`, `riskLabel`, `attributionLabel`, `incentiveLabel`, `payerSubmissionLabel`, `sourceLabel`
+- `auditRef`: `not_persisted`
+
+Editable fields:
+- Local synthetic UI state only: selected Value Studio item, lane filter, owner filter, sort mode, drawer open state, reviewed evidence labels, reviewed section labels, owner label override, Value Studio lane override, local contract note, local Stars/HEDIS note, local risk review note, local attribution note, and local incentive note.
+- These fields reset with the browser session and are not persisted.
+
+Validation requirements:
+- No real patient identifiers, member IDs, payer IDs, claim IDs, chart IDs, external IDs, diagnosis text, medication text, clinical free text, billing free text, contract payloads, payer submission payloads, quality submission payloads, risk adjustment payloads, secrets, tokens, or live integration data.
+- No API calls, contract import, contract performance calculation, Stars/HEDIS publication, quality gap closure, risk adjustment actions, risk adjustment finalization, attribution updates, incentive modeling, incentive determination, payer export, payer submission, analytics computation, payer calls, audit persistence, workflow routing, EHR/PM writeback, patient messaging, AI behavior, clinical behavior, billing/coding/claim behavior, or product runtime behavior.
+
+Backend endpoint/server action used:
+- None.
+
+## M21 Charge Integrity Synthetic Product UI
+
+Displayed fields:
+- `moduleId`: `M21`
+- `screenId`: `M21-S01` through `M21-S05`
+- `route`: source-backed M21 route path
+- `scenarioId`: `M21_SYNTHETIC_CHARGE_INTEGRITY_REVIEW_SLICE`
+- `visitLabel`: `Synthetic Patient A`
+- `reviewTypeLabel`: `ClaimGuard prebill review`, `charge candidate staff review`, `risk evidence review`, or `denial learning human review`
+- `timeLabel`: synthetic schedule label such as `08:00`
+- `ownerLabel`: `Revenue integrity specialist`, `Billing lead`, or local owner override
+- `billingOwnerLabel`: `Revenue integrity specialist` or `Billing lead`
+- `npOwnerLabel`: `NP Owner` or `Supervised NP 1`
+- `readinessLabel`: `readiness_green`, `readiness_yellow`, `readiness_red`, or `readiness_black`
+- `laneLabel`: `prebill_review`, `candidate_review`, `documentation_review`, `risk_evidence_review`, `denial_review`, `ready_for_staff_review`, or `human_decision_needed`
+- `candidateLabel`, `documentationLabel`, `codingLabel`, `medicalNecessityLabel`, `riskEvidenceLabel`, `denialLearningLabel`, `payerSubmissionLabel`, `sourceLabel`
+- `auditRef`: `not_persisted`
+
+Editable fields:
+- Local synthetic UI state only: selected Charge Integrity item, lane filter, owner filter, sort mode, drawer open state, reviewed evidence labels, reviewed section labels, owner label override, Charge Integrity lane override, local prebill note, local charge candidate note, local documentation note, local risk evidence note, and local denial learning note.
+- These fields reset with the browser session and are not persisted.
+
+Validation requirements:
+- No real patient identifiers, member IDs, payer IDs, claim IDs, chart IDs, external IDs, diagnosis text, medication text, clinical free text, billing free text, claim payloads, payer submission payloads, secrets, tokens, or live integration data.
+- No API calls, claim readiness scoring, charge candidate creation, charge creation, documentation hold creation, coding review completion, medical-necessity finalization, risk-adjustment finalization, denial root-cause logging, claim submission, payer submission, collections pressure, care denial, payer calls, audit persistence, workflow routing, EHR/PM writeback, patient messaging, AI behavior, clinical behavior, billing/coding/claim behavior, or product runtime behavior.
+
+Backend endpoint/server action used:
+- None.
+
+## M12 Auth Synthetic Product UI
+
+Displayed fields:
+- `moduleId`: `M12`
+- `screenId`: `M12-S01` through `M12-S05`
+- `route`: source-backed M12 route path
+- `scenarioId`: `m12-synthetic-auth-full-product-module`
+- `visitLabel`: `Synthetic Patient A`
+- `visitTypeLabel`: `AWV plus preventive readiness`, `TCM readiness`, `RPM review and chronic follow-up`, or `Urgent same-day review`
+- `timeLabel`: synthetic schedule label such as `08:00`
+- `ownerLabel`: `Auth Review Lead`, `Referral Coordinator`, `Payer Rules Lead`, or `NP Owner`
+- `maOwnerLabel`: `MA Pod 1` through `MA Pod 4`
+- `npOwnerLabel`: `NP Owner` or supervised NP labels
+- `readinessLabel`: `readiness_green`, `readiness_yellow`, `readiness_red`, or `readiness_black`
+- `laneLabel`: `ready_for_review`, `auth_review`, `referral_watch`, or `human_decision_needed`
+- `ruleStatusLabel`, `authorizationStatusLabel`, `referralStatusLabel`, `medicalNecessityLabel`, `denialPreventionLabel`
+- `evidenceLabel`: `source_metadata_only`
+- `auditRef`: `not_persisted`
+
+Editable fields:
+- Local synthetic UI state only: selected Auth item, lane filter, owner filter, sort mode, drawer open state, reviewed evidence labels, reviewed section labels, owner label override, Auth lane override, local authorization note, local referral note, local medical-necessity boundary note, and local denial-prevention watch note.
+- These fields reset with the browser session and are not persisted.
+
+Validation requirements:
+- No real payer data, patient identifiers, member IDs, payer IDs, claim IDs, chart IDs, external IDs, authorization identifiers, referral identifiers, clinical free text, billing free text, secrets, tokens, or payload snippets.
+- No API calls, payer calls, payer-rule evaluation, authorization submission, payer decision ingestion, referral routing, medical-necessity checking, medical-necessity determination, denial rule updates, denial decisioning, claim submission, care denial, audit persistence, workflow routing, EHR/PM writeback, patient messaging, AI behavior, clinical behavior, billing/coding/claim behavior, or product runtime behavior.
+
+Backend endpoint/server action used:
+- None.
+
 ## M07 Task-State Runtime Foundation
 
 The M07 task-state slice now has two deliberately separate state surfaces:
 
-- Browser-visible state: local `localStorage` demo persistence for synthetic task review labels.
+- Browser-visible state: React in-memory demo state for synthetic task review labels; no persistence.
 - API package foundation: import-only process-local synthetic task-state handlers for review and smoke tests.
 
 Dynamic fields displayed:
@@ -2566,13 +2742,13 @@ Backend endpoint/server action used:
 
 ## M07 Synthetic Task-State Runtime Slice
 
-M07 now includes browser-local synthetic task-state persistence for review demos only.
+M07 Product UI Recovery Sprint now displays in-memory synthetic task-state controls for review demos only. Earlier browser-local persistence artifacts remain historical review evidence, not the active visible product boundary.
 
 - Dynamic fields displayed: synthetic task label, task key, owner role label, due-window label, priority label, source reference label, source status label, local review-state label, and local review marker label.
 - Example values: `synthetic-task-a`, `Confirm source links for readiness packet`, `MA Pod 1`, `Before huddle`, `high`, `M07_ui_core_behavior`, `open`, `locally_reviewed`, `local_demo_review_marker`.
-- Editable fields: only the local synthetic task review state. The user can mark a recognized synthetic task as reviewed locally or reset the local task state.
-- Validation requirements: store recognized synthetic task keys and PHI-safe state labels only; ignore unknown task keys; never store patient labels, MRN, DOB, address, phone/email, payer ID, chart ID, claim ID, diagnosis text, medication text, billing text, clinical free text, AI output, secrets, tokens, payload snippets, or external IDs.
-- Backend endpoint/server action used: none. Storage is browser `localStorage` under `aura:m07:synthetic-task-state:v1`.
+- Editable fields: only the local synthetic task review state. The user can mark a recognized synthetic task as reviewed locally or reset the in-memory task state.
+- Validation requirements: keep recognized synthetic task keys and PHI-safe state labels in React state only; ignore unknown task keys; never store patient labels, MRN, DOB, address, phone/email, payer ID, chart ID, claim ID, diagnosis text, medication text, billing text, clinical free text, AI output, secrets, tokens, payload snippets, or external IDs.
+- Backend endpoint/server action used: none. No browser storage, network call, or server action is used by the visible M07 product UI.
 - Runtime boundaries: no API request, database persistence, auth/RBAC enforcement, audit persistence, event emission, workflow routing, EHR/PM writeback, patient messaging, clinical action, billing/coding/claim action, infection-control automation, AI execution, or production behavior.
 
 ## Current Remaining Module Product Depth Pass
@@ -2731,7 +2907,7 @@ Displayed fields in developer or review evidence:
 - `blockerCodes`: `M07_DB_TENANT_IDENTITY_UNRESOLVED`, `M07_DB_AUDIT_PERSISTENCE_UNRESOLVED`, `M07_DB_IDEMPOTENCY_AND_CONCURRENCY_UNRESOLVED`
 
 Editable fields:
-- None. The current browser product UI remains browser-local for synthetic task review state. The process-local dev listener remains engineering-only when explicitly started. The database persistence readiness package exposes no callable repository methods.
+- None. The current browser product UI remains React in-memory only for synthetic task review state. The process-local dev listener remains engineering-only when explicitly started. The database persistence readiness package exposes no callable repository methods.
 
 Validation requirements:
 - No database client, SQL migration, repository adapter, durable read/write path, browser network call, auth/RBAC enforcement, audit persistence, event emission, workflow routing, EHR/PM writeback, patient messaging, clinical behavior, billing behavior, infection-control behavior, AI behavior, or production behavior.
@@ -2768,3 +2944,237 @@ Validation requirements:
 Backend endpoint/server action used:
 - None for the product UI.
 - Review-only import surface: `@aura/api` exports `buildM07SyntheticTaskStateCandidateRows()`, `buildM07SyntheticTaskStateDbRowProjectionReport()`, and `validateM07SyntheticTaskStateDbRowProjection()`.
+
+## M11 RevCycle Synthetic Product UI
+
+Displayed fields:
+- `moduleId`: `M11`
+- `screenId`: `M11-S01` through `M11-S05`
+- `route`: source-backed M11 route path
+- `scenarioId`: `m11-synthetic-revcycle-full-product-module`
+- `visitLabel`: `Synthetic Patient A`
+- `visitTypeLabel`: `AWV plus preventive readiness`, `TCM readiness`, `RPM review and chronic follow-up`, or `Urgent same-day review`
+- `timeLabel`: synthetic schedule label such as `08:00`
+- `ownerLabel`: `RevCycle Lead`, `FrontDesk Lead`, `Revenue Analyst`, or `NP Owner`
+- `maOwnerLabel`: `MA Pod 1` through `MA Pod 4`
+- `npOwnerLabel`: `NP Owner` or `Supervised NP 1`
+- `readinessLabel`: `readiness_green`, `readiness_yellow`, `readiness_red`, or `readiness_black`
+- `laneLabel`: `ready_for_review`, `estimate_review`, `payer_exception_watch`, or `human_decision_needed`
+- `eligibilityLabel`, `benefitLabel`, `estimateLabel`, `gfeLabel`, `responsibilityLabel`, `assistanceLabel`, `noticeLabel`
+- `sourceStatusLabel`: `source_metadata_only`
+- `auditRef`: `not_persisted`
+
+Editable fields:
+- Local synthetic UI state only: selected revenue item, lane filter, owner filter, sort mode, drawer open state, reviewed evidence labels, reviewed section labels, owner label override, revenue lane override, local estimate note, and local assistance note.
+- These fields reset with the browser session and are not persisted.
+
+Validation requirements:
+- No real payer data, patient identifiers, member IDs, payer IDs, claim IDs, chart IDs, external IDs, payment data, financial account data, clinical free text, billing free text, secrets, tokens, or payload snippets.
+- No API calls, payer calls, eligibility checks, estimate/GFE generation, payment collection, payment-plan creation, financial-assistance routing, payer notice decisioning, charge/code/claim finalization, collections pressure, care denial, audit persistence, workflow routing, EHR/PM writeback, patient messaging, AI behavior, or product runtime behavior.
+
+Backend endpoint/server action used:
+- None.
+
+## M13 QualityGuard Synthetic Product UI
+
+Displayed fields:
+- `moduleId`: `M13`
+- `screenId`: `M13-S01` through `M13-S05`
+- `route`: source-backed M13 route path
+- `scenarioId`: `m13-synthetic-qualityguard-full-product-module`
+- `visitLabel`: `Synthetic Patient A`
+- `visitTypeLabel`: `AWV plus preventive readiness`, `TCM readiness`, `RPM review and chronic follow-up`, or `Urgent same-day review`
+- `timeLabel`: synthetic schedule label such as `08:00`
+- `ownerLabel`: `Quality Lead`, `Quality Analyst`, `Population Health Lead`, or `NP Owner`
+- `maOwnerLabel`: `MA Pod 1` through `MA Pod 4`
+- `npOwnerLabel`: `NP Owner` or `Supervised NP 1`
+- `readinessLabel`: `readiness_green`, `readiness_yellow`, `readiness_red`, or `readiness_black`
+- `laneLabel`: `ready_for_review`, `gap_review`, `source_review`, or `human_decision_needed`
+- `measureContextLabel`, `careGapLabel`, `exclusionLabel`, `trendLabel`, `crossModuleLabel`
+- `sourceStatusLabel`: `source_metadata_only`
+- `auditRef`: `not_persisted`
+
+Editable fields:
+- Local synthetic UI state only: selected QualityGuard item, lane filter, owner filter, sort mode, drawer open state, reviewed evidence labels, reviewed section labels, owner label override, quality lane override, local care-gap note, local measure-boundary note, local exclusion-review note, and local outcome-trend note.
+- These fields reset with the browser session and are not persisted.
+
+Validation requirements:
+- No real patient identifiers, member IDs, payer IDs, claim IDs, chart IDs, external IDs, diagnosis text, medication text, clinical free text, billing free text, quality submission payloads, secrets, tokens, or live integration data.
+- No API calls, measure evaluation, care-gap classification, care-gap closure, exclusion recording, declination recording, measure publishing, quality score calculation, registry export, quality report submission, quality outreach, standing-order detection, clinical appropriateness determination, audit persistence, workflow routing, EHR/PM writeback, patient messaging, AI behavior, or product runtime behavior.
+
+Backend endpoint/server action used:
+- None.
+
+## M15 CareOps Synthetic Product UI
+
+Displayed fields:
+- `moduleId`: `M15`
+- `screenId`: `M15-S01` through `M15-S05`
+- `route`: source-backed M15 route path
+- `scenarioId`: `M15_SYNTHETIC_CAREOPS_CONTINUITY_SLICE`
+- `visitLabel`: `Synthetic Patient A`
+- `serviceMixLabel`: `AWV / APCM / quality-gap support`, `TCM / records / follow-up timing`, `RPM / chronic follow-up support`, or `same-day / care-plan draft review`
+- `timeLabel`: synthetic schedule label such as `08:00`
+- `ownerLabel`: `RN care manager`, `Care manager`, or local owner override
+- `maOwnerLabel`: `MA Pod 1` through `MA Pod 4`
+- `npOwnerLabel`: `NP Owner` or `Supervised NP 1`
+- `readinessLabel`: `readiness_green`, `readiness_yellow`, `readiness_red`, or `readiness_black`
+- `laneLabel`: `program_review`, `transition_review`, `device_review`, `care_plan_review`, `ready_for_review`, or `human_decision_needed`
+- `programLabel`, `consentLabel`, `carePlanLabel`, `monthlyLabel`, `duplicateLabel`, `escalationLabel`, `sourceLabel`
+- `auditRef`: `not_persisted`
+
+Editable fields:
+- Local synthetic UI state only: selected CareOps item, lane filter, owner filter, sort mode, drawer open state, reviewed evidence labels, reviewed section labels, owner label override, CareOps lane override, local opportunity note, local TCM continuity note, local enrollment-boundary note, local RPM device-readiness note, and local care-plan draft note.
+- These fields reset with the browser session and are not persisted.
+
+Validation requirements:
+- No real patient identifiers, member IDs, payer IDs, claim IDs, chart IDs, external IDs, diagnosis text, medication text, clinical free text, billing free text, care-plan payloads, outreach content, secrets, tokens, or live integration data.
+- No API calls, eligibility detection, clinical appropriateness determination, payer coverage determination, program activation, care-management enrollment, consent capture, care-plan creation, care-plan approval, monthly service-period opening, monthly activity tracking, time threshold tracking, billing readiness calculation, duplicate billing clearance, TCM workflow start, RPM device assignment, task routing, patient outreach, audit persistence, workflow routing, EHR/PM writeback, patient messaging, AI behavior, or product runtime behavior.
+
+Backend endpoint/server action used:
+- None.
+## M20 AssetOps Synthetic Product UI Data Contracts
+
+The M20 product module uses synthetic in-memory fixture fields only. No API, inventory system, RTLS feed, EHR/PM, payer, event bus, database, audit store, or writeback target is called.
+
+Displayed fields by screen:
+- `M20-S01` asset command board: synthetic patient label, time label, visit type label, pod label, owner role label, room capability label, equipment availability label, supply readiness label, cleaning label, maintenance label, inventory label, readiness color, readiness score, source status, blocker label, and `auditRef: not_persisted`.
+- `M20-S02` supply par-level panel: supply label, vaccine/supply readiness label, low-stock review label, expiration review label, inventory confidence label, owner role label, due window label, and disabled par-update labels.
+- `M20-S03` EVS turnover queue: turnover label, cleaning status label, room readiness label, owner role label, blocked-state label, due window label, and disabled EVS-routing/room-release labels.
+- `M20-S04` equipment cleaning status: equipment label, cleaning label, maintenance/calibration label, blocked-room label, owner role label, source status label, and disabled cleaning-record/maintenance-task labels.
+- `M20-S05` inventory event timeline: inventory label, source event label, maintenance label, charge-evidence display label, owner role label, and disabled event/database/charge-finalization labels.
+
+Example values:
+- `Synthetic Patient A`
+- `AWV readiness visit`
+- `MA Pod 1`
+- `Inventory Manager`
+- `Room capability review label`
+- `ECG cart availability label`
+- `par level near threshold label`
+- `charge evidence candidate display only`
+- `not_persisted`
+
+Editable fields are local synthetic UI state only:
+- selected synthetic AssetOps item;
+- lane filter;
+- owner filter;
+- sort mode;
+- reviewed evidence labels;
+- synthetic owner assignment label;
+- synthetic lane label;
+- local room, equipment, supply, cleaning, maintenance, and inventory notes.
+
+Validation requirements:
+- no PHI-like identifiers, real patient data, device serials, external IDs, coordinates, secrets, tokens, payload snippets, billing free text, clinical free text, or live integration data;
+- no asset assignment, room release, EVS route, cleaning verification, maintenance task, inventory mutation, par update, event publication, audit persistence, database write, writeback, AI execution, clinical finalization, billing/coding/claim action, or infection-control room release;
+- source traceability must remain available through the developer drawer and must not dominate the first viewport.
+
+## M35 Resilience Synthetic Product UI Data Contracts
+
+The M35 product module uses synthetic in-memory fixture fields only. No API, SIEM, Azure Monitor, Key Vault, identity system, event bus, database, audit store, backup system, restore system, support tool, deployment tool, or writeback target is called.
+
+Displayed fields by screen:
+- `M35-S01` security operations center: synthetic review label, time label, owner role label, system health label, incident label, downtime label, backup label, restore label, vulnerability label, secret rotation label, audit evidence label, readiness color, readiness score, source status, blocker label, and `auditRef: not_persisted`.
+- `M35-S02` incident response console: incident triage label, owner role label, escalation label, evidence label, vulnerability label, audit label, due window label, and disabled incident/action labels.
+- `M35-S03` downtime command board: downtime playbook label, manual-mode label, outage label, reconciliation label, safety-boundary label, owner role label, and disabled downtime/patient-message/writeback labels.
+- `M35-S04` business continuity runbook viewer: runbook label, backup label, restore label, audit evidence label, policy boundary label, owner role label, and disabled policy/export/ticket labels.
+- `M35-S05` recovery drill simulator: recovery drill label, restore test label, RPO/RTO review label, vulnerability label, failover boundary label, owner role label, and disabled drill/deployment labels.
+
+Example values:
+- `Synthetic Patient A`
+- `Clinic-day resilience review`
+- `Security Lead`
+- `Continuity Lead`
+- `system health source label`
+- `downtime playbook ready label`
+- `restore test evidence label`
+- `secret rotation review label`
+- `auditRef: not_persisted`
+
+Editable fields are local synthetic UI state only:
+- selected synthetic resilience item;
+- lane filter;
+- owner filter;
+- sort mode;
+- reviewed evidence labels;
+- synthetic owner assignment label;
+- synthetic lane label;
+- local incident, downtime, runbook, recovery, vulnerability, and audit notes.
+
+Validation requirements:
+- no PHI-like identifiers, real patient data, secret values, tokens, credentials, payload snippets, external IDs, production tenant values, clinical free text, billing free text, or live integration data;
+- no incident creation/update, downtime activation/end, backup, restore, recovery drill, vulnerability routing, secret rotation, audit export, support ticket, security policy mutation, infrastructure deployment, event publication, audit persistence, database write, writeback, AI execution, clinical finalization, billing/coding/claim action, or downtime safety override;
+- source traceability must remain available through the developer drawer and must not dominate the first viewport.
+
+## M18 Patient Concierge Synthetic Product UI Data Contracts
+
+The M18 product module uses synthetic in-memory fixture fields only. No API, patient portal, SMS gateway, payment system, payer system, event bus, database, audit store, AI service, workflow engine, or writeback target is called.
+
+Displayed fields by screen:
+- `M18-S01` patient concierge inbox: synthetic patient label, time label, visit type label, pod label, owner role label, inbox label, preference label, digital access barrier label, readiness color, readiness score, source status, blocker label, and `auditRef: not_persisted`.
+- `M18-S02` SMS/web campaign builder: campaign draft label, channel-fit label, consent-boundary label, owner role label, due window label, and disabled campaign/message labels.
+- `M18-S03` digital forms portal: form readiness label, HRA/source label, digital access support label, owner role label, source status label, and disabled form-completion labels.
+- `M18-S04` wayfinding/wait-time board: arrival label, wayfinding label, wait-board label, owner role label, source status label, and disabled wait-update labels.
+- `M18-S05` patient financial message console: financial-message label, estimate-language review label, counselor handoff label, preference-conflict label, owner role label, and disabled payment/collections/payer labels.
+
+Example values:
+- `Synthetic Patient A`
+- `AWV readiness outreach review`
+- `Front Desk Lead`
+- `Concierge Coordinator`
+- `HRA form review label`
+- `financial message human review required label`
+- `digital access barrier review label`
+- `auditRef: not_persisted`
+
+Editable fields are local synthetic UI state only:
+- selected synthetic Patient Concierge item;
+- lane filter;
+- owner filter;
+- sort mode;
+- reviewed evidence labels;
+- synthetic owner assignment label;
+- synthetic lane label;
+- local inbox, campaign, form, wait, financial-message, and digital-barrier notes.
+
+Validation requirements:
+- no PHI-like identifiers, real patient data, contact details, member IDs, payer IDs, claim IDs, chart IDs, external IDs, secrets, tokens, payload snippets, patient-message content, clinical free text, billing free text, AI output, or live integration data;
+- no message sending, reply processing, campaign launch, form completion, wait update, financial message, patient portal call, payment system call, payer call, event publication, audit persistence, database write, workflow routing, writeback, AI execution, clinical finalization, billing/coding/claim action, collections pressure, or care-program activation;
+- source traceability must remain available through the developer drawer and must not dominate the first viewport.
+
+## M27 Hybrid Care Synthetic Product UI Data Contracts
+
+The M27 product module uses synthetic in-memory fixture fields only. No API, video platform, device platform, remote monitoring feed, message system, event bus, database, audit store, AI service, workflow engine, or writeback target is called.
+
+Displayed fields by screen:
+- `M27-S01` hybrid care board: synthetic patient label, time label, visit type label, pod label, owner role label, modality label, telehealth label, rooming label, signal label, escalation label, device label, readiness color, readiness score, source status, blocker label, and `auditRef: not_persisted`.
+- `M27-S02` telehealth queue: telehealth precheck label, virtual rooming label, owner role label, due window label, and disabled video/patient-instruction labels.
+- `M27-S03` RPM/RTM signal monitor: remote signal label, source freshness label, device evidence label, owner role label, and disabled reading-ingestion/threshold labels.
+- `M27-S04` remote escalation panel: escalation label, human-review label, owner role label, source status label, and disabled escalation-routing/clinical-decision labels.
+- `M27-S05` device onboarding workflow: device onboarding label, support label, evidence label, owner role label, and disabled enrollment/assignment/platform-call labels.
+
+Example values:
+- `Synthetic Patient A`
+- `Telehealth readiness review`
+- `Virtual Care Coordinator`
+- `RPM Coordinator`
+- `virtual visit readiness label`
+- `remote reading source stale label`
+- `remote escalation human review required label`
+- `auditRef: not_persisted`
+
+Editable fields are local synthetic UI state only:
+- selected synthetic VirtualCare item;
+- lane filter;
+- owner filter;
+- sort mode;
+- reviewed evidence labels;
+- synthetic owner assignment label;
+- synthetic lane label;
+- local telehealth, virtual-rooming, remote-signal, escalation, device, and instruction notes.
+
+Validation requirements:
+- no PHI-like identifiers, real patient data, contact details, device serials, external IDs, coordinates, secrets, tokens, payload snippets, remote reading values, patient-message content, clinical free text, billing free text, AI output, or live integration data;
+- no telehealth launch, virtual rooming completion, remote reading ingestion, threshold evaluation, alert creation, device enrollment, device assignment, device platform call, patient instruction, patient messaging, escalation routing, modality change, event publication, audit persistence, database write, workflow routing, writeback, AI execution, clinical finalization, billing/coding/claim action, or care-program activation;
+- source traceability must remain available through the developer drawer and must not dominate the first viewport.

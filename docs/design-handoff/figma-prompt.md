@@ -591,3 +591,424 @@ Design these as high-fidelity synthetic review surfaces, not generic source-trac
 - M35 Security Operations: SOC, incident response, downtime, continuity runbook, recovery drill.
 
 Use only synthetic labels and disabled states. Do not design live execution, persistence, integration, AI output, identity enforcement, security action execution, clinical action, billing action, claim action, medical-necessity decision, infection-control automation, or production readiness.
+
+## M11 RevCycle Full Module Prompt Addendum
+
+Refine M11 RevCycle as a full product UI module connected to the clinic-day workflow. Treat it as a revenue-readiness workbench for staff review before the visit, not as live revenue-cycle execution.
+
+Routes:
+
+- `/app/m11/revenue-readiness-board`
+- `/app/m11/estimate-gfe-workbench`
+- `/app/m11/patient-responsibility-panel`
+- `/app/m11/payment-plan-assistant`
+- `/app/m11/financial-assistance-router`
+
+Use synthetic revenue rows only:
+
+- `Synthetic Patient A`, AWV plus preventive readiness, readiness yellow, estimate review.
+- `Synthetic Patient B`, TCM readiness, readiness red, payer exception watch.
+- `Synthetic Patient C`, RPM review and chronic follow-up, readiness green, ready for review.
+- `Synthetic Patient D`, urgent same-day review, readiness black, human decision needed.
+
+Each route should include an AURA product shell, route tabs, compact clinic-day rail, revenue metrics, green/yellow/red/black readiness distribution, synthetic revenue cards, selected revenue drawer, route-specific workbench content, PHI-safe state pack, disabled action rail, local synthetic action log, and collapsed developer trace drawer.
+
+Visual goals:
+
+- Make it feel like a practical front-office/revenue readiness surface, not a billing system and not a debug shell.
+- Show eligibility, benefits, estimate/GFE, patient responsibility, assistance, notice, owner, due window, source status, and audit reference labels.
+- Keep the patient-responsibility panel calm, respectful, and assistance-forward.
+- Keep all high-risk actions visibly disabled.
+
+Do not design live payer calls, eligibility decisions, benefit verification, estimate generation, GFE generation, payment collection, payment plans, assistance routing, payer notice decisions, charge/code/claim finalization, collections pressure, care denial, persistence, audit writes, workflow routing, EHR/PM writeback, patient messaging, AI, clinical decisions, billing actions, claim actions, or production readiness.
+
+## M12 Auth Full Module Prompt Addendum
+
+Refine M12 Auth as a full product UI module connected to PreVisit and RevCycle. Treat it as a payer/auth-readiness workbench for staff review before the visit, not as live authorization, referral, payer, or medical-necessity execution.
+
+Routes:
+
+- `/app/m12/payer-rules-library`
+- `/app/m12/authorization-workbench`
+- `/app/m12/referral-tracker`
+- `/app/m12/medical-necessity-checker`
+- `/app/m12/denial-prevention-queue`
+
+Use synthetic Auth rows only:
+
+- `Synthetic Patient A`, AWV plus preventive readiness, readiness yellow, auth review.
+- `Synthetic Patient B`, TCM readiness, readiness red, referral watch.
+- `Synthetic Patient C`, RPM review and chronic follow-up, readiness green, ready for review.
+- `Synthetic Patient D`, urgent same-day review, readiness black, human decision needed.
+
+Each route should include an AURA product shell, route tabs, compact clinic-day rail, Auth metrics, green/yellow/red/black readiness distribution, synthetic Auth cards, selected Auth drawer, route-specific workbench content, PHI-safe state pack, disabled action rail, local synthetic action log, and collapsed developer trace drawer.
+
+Visual goals:
+
+- Make it feel like a practical payer/auth readiness surface, not a payer portal, claim engine, or debug shell.
+- Show payer-rule source status, authorization readiness, referral status, medical-necessity human-review boundary, denial-prevention watch label, owner, due window, source status, and audit reference labels.
+- Keep medical-necessity and denial-prevention panels clearly human-review and non-executable.
+- Keep all high-risk actions visibly disabled.
+
+Do not design live payer-rule evaluation, authorization submission, payer decision ingestion, referral routing, medical-necessity checking, medical-necessity determination, denial rule updates, denial decisioning, claim submission, appeal execution, payer calls, care denial, persistence, audit writes, workflow routing, EHR/PM writeback, patient messaging, AI, clinical decisions, billing actions, claim actions, infection-control actions, or production readiness.
+
+## M13 QualityGuard Full Module Prompt Addendum
+
+Refine M13 QualityGuard as a full product UI module connected to PreVisit, RevCycle, Auth, Work, and the Readiness Graph. Treat it as a quality-readiness workbench for staff and NP review before the visit, not as live measure evaluation, gap closure, exclusion recording, outreach, or reporting.
+
+Routes:
+
+- `/app/m13/qualityguard-registry`
+- `/app/m13/care-gap-workbench`
+- `/app/m13/measure-definition-studio`
+- `/app/m13/structured-exclusion-panel`
+- `/app/m13/outcome-trend-explorer`
+
+Use synthetic QualityGuard rows only:
+
+- `Synthetic Patient A`, AWV plus preventive readiness, readiness yellow, gap review.
+- `Synthetic Patient B`, TCM readiness, readiness red, source review.
+- `Synthetic Patient C`, RPM review and chronic follow-up, readiness green, ready for review.
+- `Synthetic Patient D`, urgent same-day review, readiness black, human decision needed.
+
+Each route should include an AURA product shell, route tabs, compact clinic-day rail, QualityGuard metrics, green/yellow/red/black readiness distribution, synthetic quality cards, selected quality drawer, route-specific workbench content, PHI-safe state pack, disabled action rail, local synthetic action log, and collapsed developer trace drawer.
+
+Visual goals:
+
+- Make it feel like a practical quality-readiness surface, not a measure engine, reporting system, or debug shell.
+- Show measure context, care-gap review, exclusion placeholder, outcome trend source, owner, due window, source status, and audit reference labels.
+- Keep care-gap, measure, exclusion, and trend panels clearly human-review and non-executable.
+- Keep all high-risk actions visibly disabled.
+
+Do not design live HEDIS/STARS evaluation, measure execution, care-gap classification, care-gap closure, exclusion recording, declination recording, measure publishing, quality score calculation, registry export, quality report submission, outreach, standing-order detection, clinical appropriateness determination, persistence, audit writes, workflow routing, EHR/PM writeback, patient messaging, AI, clinical decisions, billing actions, claim actions, infection-control actions, or production readiness.
+
+## M15 CareOps Full Module Prompt Addendum
+
+Refine M15 CareOps as a full product UI module connected to PreVisit, RevCycle, Auth, QualityGuard, Work, and the Readiness Graph. Treat it as a care-management readiness workbench for staff and NP review before, during, and after clinic-day preparation, not as live enrollment, outreach, care-plan approval, monthly activity tracking, or billing readiness execution.
+
+Routes:
+
+- `/app/m15/careops-eligibility-registry`
+- `/app/m15/tcm-command-flow`
+- `/app/m15/ccm-apcm-enrollment-panel`
+- `/app/m15/rpm-device-board`
+- `/app/m15/care-plan-builder`
+
+Use synthetic CareOps rows only:
+
+- `Synthetic Patient A`, AWV / APCM / quality-gap support, readiness yellow, program review.
+- `Synthetic Patient B`, TCM / records / follow-up timing, readiness red, transition review.
+- `Synthetic Patient C`, RPM / chronic follow-up support, readiness green, device review.
+- `Synthetic Patient D`, same-day / care-plan draft review, readiness black, human decision needed.
+
+Each route should include an AURA product shell, route tabs, compact clinic-day rail, CareOps metrics, green/yellow/red/black readiness distribution, synthetic CareOps cards, selected CareOps drawer, route-specific workbench content, PHI-safe state pack, disabled action rail, local synthetic action log, and collapsed developer trace drawer.
+
+Visual goals:
+
+- Make it feel like a practical care-management readiness surface, not an enrollment engine, outreach system, billing timer, or debug shell.
+- Show program opportunity, consent readiness, draft care-plan, monthly activity boundary, duplicate billing review, owner, due window, source status, and audit reference labels.
+- Keep opportunity, TCM, enrollment, RPM, and care-plan panels clearly human-review and non-executable.
+- Keep all high-risk actions visibly disabled.
+
+Do not design live eligibility detection, payer coverage determination, program activation, enrollment, consent capture, care-plan creation, care-plan approval, monthly service-period opening, monthly activity tracking, time threshold tracking, billing readiness calculation, duplicate billing clearance, TCM workflow start, RPM device assignment, care-management task routing, patient outreach, persistence, audit writes, workflow routing, EHR/PM writeback, patient messaging, AI, clinical decisions, billing actions, claim actions, infection-control actions, or production readiness.
+
+## M21 Charge Integrity Full Module Prompt Addendum
+
+Refine M21 Charge Integrity as a full product UI module connected to RevCycle, Auth, CareOps, Work, and the Readiness Graph. Treat it as a charge-integrity review workbench for staff and human reviewers, not as live billing, coding, claim, denial, medical-necessity, or risk-adjustment execution.
+
+Routes:
+
+- `/app/m21/claimguard-prebill-board`
+- `/app/m21/charge-candidate-queue`
+- `/app/m21/documentation-gap-panel`
+- `/app/m21/risk-adjustment-evidence-viewer`
+- `/app/m21/denial-learning-console`
+
+Use synthetic Charge Integrity rows only:
+
+- `Synthetic Patient A`, ClaimGuard prebill review, readiness yellow, prebill review.
+- `Synthetic Patient B`, charge candidate staff review, readiness green, candidate review.
+- `Synthetic Patient C`, risk evidence review, readiness red, risk evidence review.
+- `Synthetic Patient D`, denial learning human review, readiness black, human decision needed.
+
+Each route should include an AURA product shell, route tabs, compact clinic-day rail, Charge Integrity metrics, green/yellow/red/black readiness distribution, synthetic Charge Integrity cards, selected review drawer, route-specific workbench content, PHI-safe state pack, disabled action rail, local synthetic action log, and collapsed developer trace drawer.
+
+Visual goals:
+
+- Make it feel like a practical revenue-integrity review surface, not a claim engine, coding engine, payer portal, or debug shell.
+- Show charge candidate source labels, documentation support, coding review boundaries, medical-necessity boundaries, risk-evidence source labels, denial-learning review labels, payer submission boundaries, owner, due window, source status, and audit reference labels.
+- Keep prebill, candidate, documentation, risk evidence, and denial-learning panels clearly human-review and non-executable.
+- Keep all high-risk actions visibly disabled.
+
+Do not design live claim-readiness scoring, charge creation, documentation hold creation, coding review completion, medical-necessity determination, risk adjustment, denial root-cause logging, rule mutation, appeal submission, claim submission, payer submission, payer calls, collections pressure, care denial, persistence, audit writes, workflow routing, EHR/PM writeback, patient messaging, AI, clinical decisions, billing actions, coding actions, claim actions, infection-control actions, or production readiness.
+
+## M33 Value Studio Full Module Prompt Addendum
+
+Refine M33 Value Studio as a full product UI module connected to RevCycle, Auth, QualityGuard, CareOps, Charge Integrity, Work, and the Readiness Graph. Treat it as a value-based contract review workbench for staff and leadership, not as live payer reporting, risk adjustment, quality publication, attribution mutation, or incentive execution.
+
+Routes:
+
+- `/app/m33/value-based-contract-cockpit`
+- `/app/m33/stars-and-hedis-performance-studio`
+- `/app/m33/risk-adjustment-review-board`
+- `/app/m33/payer-attribution-explorer`
+- `/app/m33/incentive-opportunity-modeler`
+
+Use synthetic Value Studio rows only:
+
+- `Synthetic Patient A`, value-based contract cockpit review, readiness yellow, contract review.
+- `Synthetic Patient B`, Stars HEDIS performance review, readiness green, quality performance review.
+- `Synthetic Patient C`, risk adjustment review, readiness red, risk review.
+- `Synthetic Patient D`, attribution and incentive decision review, readiness black, human decision needed.
+
+Each route should include an AURA product shell, route tabs, compact clinic-day rail, product user/readiness-domain chips, Value Studio metrics, green/yellow/red/black readiness distribution, synthetic Value Studio cards, selected review drawer, M07-depth route-to-route review, synthetic readiness dissection, route-specific workbench content, PHI-safe state pack, disabled action rail, local synthetic action log, and collapsed developer trace drawer.
+
+Visual goals:
+
+- Make it feel like a practical value-based operations surface, not a payer reporting engine, risk adjustment engine, analytics warehouse, or debug shell.
+- Show contract performance labels, Stars/HEDIS labels, quality gap boundaries, risk evidence boundaries, attribution source labels, incentive opportunity labels, payer reporting boundaries, owner, due window, source status, and audit reference labels.
+- Keep contract, Stars/HEDIS, risk, attribution, and incentive panels clearly human-review and non-executable.
+- Keep all high-risk actions visibly disabled.
+
+Do not design live contract import, contract performance calculation, payer performance calculation, Stars/HEDIS evaluation, measure publication, quality gap closure, quality score calculation, risk adjustment action, risk adjustment finalization, diagnosis conclusion, attribution update, roster import, payer call, payer export, payer submission, incentive modeling, incentive determination, incentive approval, analytics computation, persistence, audit writes, workflow routing, EHR/PM writeback, patient messaging, AI, clinical decisions, billing actions, coding actions, claim actions, infection-control actions, or production readiness.
+
+## M19 Command Center Full Module Prompt Addendum
+
+Refine M19 Command Center as a full product UI module connected to PreVisit, FrontDesk, Rooming, InfectionShield, Work, and the Readiness Graph. Treat it as a clinic-day operations command surface for flow, rooming pressure, staffing pressure, bottlenecks, and governed autopilot review, not as live optimization, RTLS, workflow routing, messaging, or intervention execution.
+
+Routes:
+
+- `/app/m19/flow-command-center`
+- `/app/m19/dynamic-sequence-optimizer`
+- `/app/m19/staff-load-map`
+- `/app/m19/bottleneck-root-cause-card`
+- `/app/m19/autopilot-recommendation-queue`
+
+Use synthetic Command Center rows only:
+
+- `Synthetic Patient A`, flow command center review, readiness yellow, flow watch.
+- `Synthetic Patient B`, dynamic sequence review, readiness green, sequence review.
+- `Synthetic Patient C`, staff load and bottleneck review, readiness red, bottleneck review.
+- `Synthetic Patient D`, autopilot governance review, readiness black, human decision needed.
+
+Each route should include an AURA product shell, route tabs, compact clinic-day rail, product user/readiness-domain chips, Command Center metrics, green/yellow/red/black readiness distribution, synthetic Command Center cards, selected clinic-flow drawer, M07-depth route-to-route review, synthetic readiness dissection, route-specific workbench content, PHI-safe state pack, disabled action rail, local synthetic action log, and collapsed developer trace drawer.
+
+Visual goals:
+
+- Make it feel like a practical clinic-day operations command surface, not a live optimizer, RTLS viewer, autopilot engine, or debug shell.
+- Show schedule pressure labels, room-state labels, staff-load labels, NP pod labels, MA pod labels, bottleneck labels, intervention boundary labels, autopilot governance labels, owner, due window, source status, and audit reference labels.
+- Keep flow, sequence, staff-load, bottleneck, and autopilot panels clearly human-review and non-executable.
+- Keep all high-risk actions visibly disabled.
+
+Do not design live RTLS ingestion, staff-location tracking, room-location tracking, delay prediction, wait-time calculation, optimization recommendation, intervention approval, sequence change, schedule mutation, staff rebalance, room assignment, telehealth conversion, wait-time messaging, bottleneck root-cause computation, incident opening, defect creation, autopilot execution, rollback activation, telemetry, persistence, audit writes, event emission, workflow routing, EHR/PM writeback, patient messaging, AI, clinical decisions, billing actions, coding actions, claim actions, infection-control room release, or production readiness.
+
+## M14 InfectionShield Full Module Prompt Addendum
+
+Refine M14 InfectionShield as a full product UI module connected to PreVisit, Rooming, Command Center, Work, and the Readiness Graph. Treat it as an infection-control readiness review surface, not as live screening, room release, cleaning verification, RTLS, exposure reconstruction, or workflow execution.
+
+Routes:
+
+- `/app/m14/infectionshield-room-board`
+- `/app/m14/ppe-readiness-panel`
+- `/app/m14/cleaning-task-board`
+- `/app/m14/exposure-reconstruction-graph`
+- `/app/m14/equipment-contamination-queue`
+
+Use synthetic InfectionShield rows only:
+
+- `Synthetic Patient A`, AWV readiness visit, readiness yellow, room safety review.
+- `Synthetic Patient B`, TCM readiness visit, readiness green, ready for safety review.
+- `Synthetic Patient C`, RPM review visit, readiness red, PPE review.
+- `Synthetic Patient D`, urgent same-day visit, readiness black, human decision needed.
+
+Each route should include an AURA product shell, route tabs, compact clinic-day rail, product user/readiness-domain chips, InfectionShield metrics, green/yellow/red/black readiness distribution, synthetic InfectionShield safety cards, selected safety drawer, M07-depth route-to-route review, synthetic readiness dissection, route-specific workbench content, PHI-safe state pack, disabled action rail, local synthetic action log, and collapsed developer trace drawer.
+
+Visual goals:
+
+- Make it feel like a practical infection-control readiness surface, not a live infection-control engine, RTLS viewer, exposure investigation tool, or debug shell.
+- Show room safety labels, PPE readiness labels, cleaning/contact-time labels, equipment clean-state labels, exposure review labels, infection/rooming caveats, owner, due window, source status, and audit reference labels.
+- Keep room, PPE, cleaning, exposure, and equipment panels clearly human-review and non-executable.
+- Keep all high-risk actions visibly disabled.
+
+Do not design live infection-risk screening, direct-rooming decisioning, room assignment, room release, cleaning task creation, clean-state verification, contact-time timers, PPE confirmation, PPE inventory updates, equipment cleaning records, exposure reconstruction, exposure-window calculation, staff-location analytics, patient arrival instructions, infection-control policy override, persistence, audit writes, event emission, workflow routing, RTLS ingestion, EHR/PM writeback, patient messaging, AI, clinical decisions, billing actions, coding actions, claim actions, or production readiness.
+
+## M02 Flow RTLS Full Module Prompt Addendum
+
+Refine M02 Flow RTLS as a full product UI module connected to PreVisit, Rooming, InfectionShield, Command Center, Work, and the Readiness Graph. Treat it as a clinic digital twin and location-confidence review surface, not as live RTLS ingestion, staff tracking, room assignment, optimizer execution, or event replay.
+
+Routes:
+
+- `/app/m02/live-clinic-map`
+- `/app/m02/rtls-anchor-health-board`
+- `/app/m02/location-confidence-timeline`
+- `/app/m02/asset-proximity-view`
+- `/app/m02/rtls-simulation-console`
+
+Use synthetic Flow RTLS rows only:
+
+- `Synthetic Patient A`, AWV readiness visit, readiness yellow, confidence review.
+- `Synthetic Patient B`, TCM readiness visit, readiness green, ready for map review.
+- `Synthetic Patient C`, RPM review visit, readiness red, asset review.
+- `Synthetic Patient D`, urgent same-day visit, readiness black, human decision needed.
+
+Each route should include an AURA product shell, route tabs, compact clinic-day rail, product user/readiness-domain chips, Flow RTLS metrics, green/yellow/red/black readiness distribution, synthetic Flow RTLS cards, selected flow drawer, M07-depth route-to-route review, synthetic readiness dissection, route-specific workbench content, PHI-safe state pack, disabled action rail, local synthetic action log, and collapsed developer trace drawer.
+
+Visual goals:
+
+- Make it feel like a practical clinic digital twin review surface, not a live RTLS monitor, staff tracking tool, optimizer, event replay console, or debug shell.
+- Show zone labels, map source labels, anchor health labels, confidence labels, asset proximity labels, room-state labels, dwell labels, mock-adapter boundary labels, owner, due window, source status, and audit reference labels.
+- Keep map, anchor, confidence, asset, and simulation panels clearly human-review and non-executable.
+- Keep all high-risk actions visibly disabled.
+
+Do not design live RTLS ingestion, vendor RTLS adapter calls, Azure IoT Hub calls, edge gateway reads, event buffering or replay, generated pings, ping normalization, semantic-location computation, room-state computation, asset-state computation, dwell calculation, flow-signal computation, location event publication, live device reads, patient tracking, individual staff lookup, staff productivity scoring, room assignment, optimizer room assignment, InfectionShield override, persistence, audit writes, event emission, workflow routing, EHR/PM writeback, patient messaging, AI, clinical decisions, billing actions, coding actions, claim actions, infection-control room release, or production readiness.
+## M20 AssetOps Figma Addendum
+
+Add M20 AURA AssetOps as a product-first synthetic module in the clinic-day operations cockpit. Design it as a room, equipment, supply, EVS, maintenance, and inventory readiness surface, not as a source-trace shell.
+
+Routes:
+- `/app/m20/asset-command-board`
+- `/app/m20/supply-par-level-panel`
+- `/app/m20/evs-turnover-queue`
+- `/app/m20/equipment-cleaning-status`
+- `/app/m20/inventory-event-timeline`
+
+Required product objects:
+- synthetic patient visit cards;
+- room capability labels;
+- equipment availability labels;
+- supply and vaccine readiness labels;
+- EVS turnover labels;
+- cleaning status labels;
+- maintenance and calibration labels;
+- inventory event timeline labels;
+- charge-evidence review labels as display-only context;
+- green/yellow/red/black readiness badges;
+- owner and due-window labels;
+- disabled AssetOps action rail;
+- collapsed source trace drawer.
+
+Example synthetic values:
+- `Synthetic Patient A`
+- `AWV readiness visit`
+- `MA Pod 1`
+- `Inventory Manager`
+- `ECG cart availability label`
+- `par level near threshold label`
+- `cleaning source linked label`
+- `maintenance block label`
+- `auditRef: not_persisted`
+
+Do not design executable assignment, room release, EVS routing, cleaning verification, maintenance creation, inventory mutation, charge finalization, event publication, audit persistence, writeback, AI, or infection-control release behavior. These may appear only as disabled or review-only labels.
+
+## M35 Resilience Figma Addendum
+
+Add M35 AURA Resilience / Security Operations as a product-first synthetic module in the clinic-day operations cockpit. Design it as a security operations, incident response, downtime, continuity, backup/restore, vulnerability, secret, and audit-evidence review surface, not as a source-trace shell.
+
+Routes:
+- `/app/m35/security-operations-center`
+- `/app/m35/incident-response-console`
+- `/app/m35/downtime-command-board`
+- `/app/m35/business-continuity-runbook-viewer`
+- `/app/m35/recovery-drill-simulator`
+
+Required product objects:
+- synthetic resilience review cards;
+- system health labels;
+- incident triage labels;
+- downtime playbook labels;
+- manual-mode readiness labels;
+- backup and restore-test labels;
+- vulnerability response labels;
+- secret rotation labels;
+- audit evidence labels;
+- recovery drill labels;
+- green/yellow/red/black readiness badges;
+- owner and due-window labels;
+- disabled Security Operations action rail;
+- collapsed source trace drawer.
+
+Example synthetic values:
+- `Synthetic Patient A`
+- `Clinic-day resilience review`
+- `Security Lead`
+- `Continuity Lead`
+- `system health source label`
+- `downtime playbook ready label`
+- `restore test evidence label`
+- `secret rotation review label`
+- `auditRef: not_persisted`
+
+Do not design executable incident creation, downtime activation, backup, restore, recovery drill, vulnerability routing, secret rotation, audit export, support ticket, SIEM call, Azure Monitor call, Key Vault call, event publication, audit persistence, workflow routing, writeback, AI, or downtime safety override behavior. These may appear only as disabled or review-only labels.
+
+## M18 Patient Concierge Figma Addendum
+
+Add M18 AURA Patient Concierge as a product-first synthetic module in the clinic-day operations cockpit. Design it as a patient engagement, SMS/web draft, digital form, wayfinding/wait-time, preference, access-barrier, and financial-message safety review surface, not as a source-trace shell.
+
+Routes:
+- `/app/m18/patient-concierge-inbox`
+- `/app/m18/sms-web-campaign-builder`
+- `/app/m18/digital-forms-portal`
+- `/app/m18/wayfinding-wait-time-board`
+- `/app/m18/patient-financial-message-console`
+
+Required product objects:
+- synthetic patient engagement review cards;
+- inbox and reply-review labels;
+- SMS/web campaign draft labels;
+- digital form readiness labels;
+- wait-board and wayfinding labels;
+- preference and digital access barrier labels;
+- financial-message safety labels;
+- green/yellow/red/black readiness badges;
+- owner and due-window labels;
+- disabled Patient Concierge action rail;
+- collapsed source trace drawer.
+
+Example synthetic values:
+- `Synthetic Patient A`
+- `AWV readiness outreach review`
+- `Front Desk Lead`
+- `Concierge Coordinator`
+- `HRA form review label`
+- `digital access barrier review label`
+- `financial message human review required label`
+- `auditRef: not_persisted`
+
+Do not design executable patient message sending, reply processing, campaign launch, form completion, wait update, financial message, portal call, payment call, payer call, event publication, audit persistence, workflow routing, writeback, AI-generated content, collections pressure, clinical decisions, billing decisions, coding actions, claim actions, or product runtime behavior. These may appear only as disabled or review-only labels.
+
+## M27 Hybrid Care Figma Addendum
+
+Add M27 AURA Hybrid Care / VirtualCare as a product-first synthetic module in the clinic-day operations cockpit. Design it as a hybrid-care, telehealth, RPM/RTM, remote escalation, and device onboarding review surface, not as a source-trace shell.
+
+Routes:
+- `/app/m27/hybrid-care-board`
+- `/app/m27/telehealth-queue`
+- `/app/m27/rpm-rtm-signal-monitor`
+- `/app/m27/remote-escalation-panel`
+- `/app/m27/device-onboarding-workflow`
+
+Required product objects:
+- synthetic VirtualCare review cards;
+- hybrid modality labels;
+- telehealth precheck labels;
+- virtual rooming labels;
+- RPM/RTM signal source labels;
+- remote escalation safety labels;
+- device onboarding evidence labels;
+- patient instruction boundary labels;
+- green/yellow/red/black readiness badges;
+- owner and due-window labels;
+- disabled VirtualCare action rail;
+- collapsed source trace drawer.
+
+Example synthetic values:
+- `Synthetic Patient A`
+- `Telehealth readiness review`
+- `Virtual Care Coordinator`
+- `RPM Coordinator`
+- `virtual visit readiness label`
+- `remote reading source stale label`
+- `remote escalation human review required label`
+- `auditRef: not_persisted`
+
+Do not design executable telehealth launch, video session start, virtual rooming completion, remote reading ingestion, threshold evaluation, alert creation, device enrollment, device assignment, device platform calls, patient instructions, patient messaging, escalation routing, modality changes, care-program activation, event publication, audit persistence, workflow routing, writeback, AI, clinical decisions, billing decisions, coding actions, claim actions, or product runtime behavior. These may appear only as disabled or review-only labels.

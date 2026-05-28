@@ -134,3 +134,228 @@ The M04 product pass adds a synthetic Work orchestration visibility surface that
 - `DisabledWorkActionRail`: disabled claim, assign, complete, escalate, event, dead-letter, replay, audit, message, and writeback controls.
 
 Designers should treat M07, M08, M16, M17, M04, and M03 as a thirty-route ordered product finalization sequence. M04 should feel like operations command visibility, not a developer source-trace shell, while preserving traceability in a secondary drawer.
+
+## M11 RevCycle Product Components
+
+The M11 product pass adds revenue-readiness specific component needs to the existing AURA product UI system:
+
+- `M11RevCycleProductClient`: renderer for M11-S01 through M11-S05 with revenue cards, filters, readiness distribution, selected revenue detail, route-specific workbench panels, disabled RevCycle action rail, local action log, and secondary source trace.
+- `RevenueReadinessCard`: synthetic visit/revenue card showing time, visit type, readiness, revenue lane, owner, NP, eligibility, estimate/GFE, responsibility, assistance, and audit reference labels.
+- `RevenueEvidenceDrawer`: selected revenue detail with eligibility, benefit, estimate, GFE, responsibility, and assistance evidence rows plus local review buttons.
+- `RevenueLaneDistribution`: green/yellow/red/black readiness distribution and revenue lane counts.
+- `EstimateGfeWorkbenchPanel`: draft readiness panel for estimate/GFE labels without calculation or generation.
+- `PatientResponsibilityBoundaryPanel`: respectful financial-experience panel that must not look like collections pressure or denial workflow.
+- `PaymentPlanBoundaryPanel`: draft-only payment-plan review panel with human-approval labels and disabled execution.
+- `AssistanceRoutingContextPanel`: financial-assistance context panel with disabled routing, approval, messaging, and writeback controls.
+
+Designers should keep the RevCycle screen commercial and operational, but not imply live payer calls, payment collection, claim submission, charge/code finalization, collections pressure, denial of care, or persisted financial workflow state.
+
+## M12 Auth Product Components
+
+The M12 product pass adds payer/auth-readiness specific component needs to the existing AURA product UI system:
+
+- `M12AuthProductClient`: renderer for M12-S01 through M12-S05 with Auth cards, filters, readiness distribution, selected Auth detail, route-specific workbench panels, disabled Auth action rail, local action log, and secondary source trace.
+- `AuthReadinessCard`: synthetic visit/Auth card showing time, visit type, readiness, Auth lane, owner, NP, payer-rule source status, authorization readiness, referral status, medical-necessity boundary, denial-prevention watch, and audit reference labels.
+- `AuthEvidenceDrawer`: selected Auth detail with payer rule, authorization, referral, medical-necessity, and denial-prevention evidence rows plus local review buttons.
+- `AuthLaneDistribution`: green/yellow/red/black readiness distribution and Auth lane counts.
+- `PayerRulesLibraryPanel`: source-freshness and visit-type dependency panel without rule evaluation or publishing.
+- `AuthorizationWorkbenchPanel`: packet-readiness panel without submission or payer decision ingestion.
+- `ReferralTrackerPanel`: referral context panel without routing, payer calls, or writeback.
+- `MedicalNecessityBoundaryPanel`: evidence-readiness panel that must not look like a medical-necessity determination engine.
+- `DenialPreventionWatchPanel`: watchlist panel that must not imply denial decisioning, appeal behavior, claim behavior, or denial of care.
+
+Designers should keep the Auth screen commercially useful and operational, but not imply live payer calls, authorization submission, referral routing, medical-necessity determination, denial decisioning, claim execution, care denial, audit persistence, or persisted payer workflow state.
+
+## M13 QualityGuard Product Components
+
+The M13 product pass adds quality-readiness specific component needs to the existing AURA product UI system:
+
+- `M13QualityGuardProductClient`: renderer for M13-S01 through M13-S05 with quality cards, filters, readiness distribution, selected quality detail, route-specific workbench panels, disabled QualityGuard action rail, local action log, and secondary source trace.
+- `QualityReadinessCard`: synthetic visit/quality card showing time, visit type, readiness, quality lane, owner, NP, measure context, care-gap review, exclusion placeholder, trend label, source status, and audit reference labels.
+- `QualityEvidenceDrawer`: selected quality detail with measure, care-gap, exclusion, trend, and source evidence rows plus local review buttons.
+- `QualityLaneDistribution`: green/yellow/red/black readiness distribution and quality lane counts.
+- `QualityRegistryPanel`: measure/care-gap/exclusion/trend registry panel without evaluation, classification, closure, outreach, or reporting.
+- `CareGapReviewPanel`: source-label and dependency panel that must not look like a gap-closing engine.
+- `MeasureDefinitionBoundaryPanel`: draft-boundary panel without simulation, publishing, score calculation, or report generation.
+- `StructuredExclusionBoundaryPanel`: placeholder review panel without exclusion or declination recording.
+- `OutcomeTrendScaffoldPanel`: trend source panel without metric refresh, score calculation, export, or submitted report behavior.
+
+Designers should keep the QualityGuard screen operational and review-oriented, but not imply live measure evaluation, care-gap classification, care-gap closure, exclusion recording, declination recording, quality score calculation, report submission, outreach, clinical appropriateness determination, audit persistence, or persisted quality workflow state.
+
+## M15 CareOps Product Components
+
+The M15 product pass adds care-management readiness specific component needs to the existing AURA product UI system:
+
+- `M15CareOpsProductClient`: renderer for M15-S01 through M15-S05 with CareOps cards, filters, readiness distribution, selected CareOps detail, route-specific workbench panels, disabled CareOps action rail, local action log, and secondary source trace.
+- `CareOpsReadinessCard`: synthetic patient/CareOps card showing time, service mix, readiness, CareOps lane, owner, NP, program opportunity, consent readiness, care-plan draft, monthly activity boundary, duplicate billing review, and audit reference labels.
+- `CareOpsEvidenceDrawer`: selected CareOps detail with program, consent, care-plan, monthly activity, duplicate billing, and source evidence rows plus local review buttons.
+- `CareOpsLaneDistribution`: green/yellow/red/black readiness distribution and CareOps lane counts.
+- `CareOpsOpportunityRegistryPanel`: opportunity review panel without eligibility detection, enrollment activation, consent capture, outreach, or billing readiness.
+- `TcmContinuityPanel`: transition review panel without TCM workflow start, outreach, scheduling, medication review completion, or persistence.
+- `EnrollmentBoundaryPanel`: CCM/APCM enrollment-readiness panel without enrollment, program activation, care-plan approval, consent capture, or messaging.
+- `RpmDeviceReadinessPanel`: device-readiness panel without assignment, monitoring, transmission ingestion, alert routing, or time tracking.
+- `CarePlanDraftBoundaryPanel`: draft care-plan panel without creation, approval, publication, writeback, or monthly service-period opening.
+
+Designers should keep the CareOps screen operational and support-oriented, but not imply live eligibility detection, enrollment activation, consent capture, care-plan creation or approval, monthly activity tracking, billing readiness calculation, TCM workflow start, RPM device assignment, outreach, audit persistence, or persisted care-management workflow state.
+
+## M21 Charge Integrity Product Components
+
+The M21 product pass adds charge-integrity specific component needs to the existing AURA product UI system:
+
+- `M21ChargeIntegrityProductClient`: renderer for M21-S01 through M21-S05 with Charge Integrity cards, filters, readiness distribution, selected review detail, route-specific workbench panels, disabled Charge Integrity action rail, local action log, and secondary source trace.
+- `ChargeIntegrityReviewCard`: synthetic patient/charge review card showing time, review type, readiness, lane, owner, candidate source, documentation support, coding boundary, medical-necessity boundary, risk-evidence boundary, payer submission boundary, and audit reference labels.
+- `ChargeIntegrityEvidenceDrawer`: selected charge review detail with candidate, documentation, coding, medical-necessity, risk-evidence, and denial-learning evidence rows plus local review buttons.
+- `ChargeIntegrityLaneDistribution`: green/yellow/red/black readiness distribution and Charge Integrity lane counts.
+- `ClaimGuardPrebillPanel`: prebill review panel without claim scoring, hold creation, claim release, claim submission, or charge finalization.
+- `ChargeCandidateBoundaryPanel`: candidate review panel without charge creation, approval, coding finalization, writeback, or claim submission.
+- `DocumentationGapBoundaryPanel`: documentation support panel without sufficiency decision, provider query, documentation hold, medical-necessity finalization, or billing action.
+- `RiskEvidenceBoundaryPanel`: source-freshness panel without diagnosis conclusion, risk adjustment, payer export, or claim behavior.
+- `DenialLearningBoundaryPanel`: denial-learning panel without root-cause logging, rule mutation, training assignment, appeal submission, or automation.
+
+Designers should keep the Charge Integrity screen operational and review-oriented, but not imply live claim-readiness scoring, charge creation, coding completion, medical-necessity determination, risk adjustment, denial automation, claim submission, payer submission, collections pressure, care denial, audit persistence, or persisted billing workflow state.
+
+## M33 Value Studio Product Components
+
+The M33 product pass adds value-based contract specific component needs to the existing AURA product UI system:
+
+- `M33ValueStudioProductClient`: renderer for M33-S01 through M33-S05 with Value Studio cards, filters, readiness distribution, selected review detail, M07-depth stage flow, readiness dissection, route-specific workbench panels, disabled Value Studio action rail, local action log, and secondary source trace.
+- `ValueStudioReviewCard`: synthetic patient/value review card showing time, review type, readiness, lane, owner, contract label, Stars/HEDIS label, risk boundary, attribution boundary, incentive boundary, payer submission boundary, and audit reference labels.
+- `ValueStudioEvidenceDrawer`: selected value review detail with contract, Stars/HEDIS, risk, attribution, incentive, and payer-reporting evidence rows plus local review buttons.
+- `ValueStudioLaneDistribution`: green/yellow/red/black readiness distribution and Value Studio lane counts.
+- `ValueContractCockpitPanel`: contract review panel without contract import, performance calculation, payer update, export, or persistence.
+- `StarsHedisBoundaryPanel`: measure review panel without measure evaluation, gap closure, score calculation, publication, or payer reporting.
+- `RiskAdjustmentBoundaryPanel`: risk review panel without diagnosis conclusion, risk adjustment finalization, coding finalization, payer export, or claim behavior.
+- `AttributionBoundaryPanel`: attribution review panel without roster import, payer call, attribution update, contract mutation, or persistence.
+- `IncentiveModelBoundaryPanel`: opportunity review panel without incentive modeling, financial decision, publication, payer export, or payer submission.
+
+Designers should keep the Value Studio screen operational and review-oriented, but not imply live contract import, performance calculation, quality measure publication, gap closure, risk adjustment, attribution update, incentive modeling, payer reporting, payer submission, audit persistence, or persisted value-based workflow state.
+
+## M19 Command Center Product Components
+
+The M19 product pass adds clinic-flow and operations-command specific component needs to the existing AURA product UI system:
+
+- `M19CommandCenterProductClient`: renderer for M19-S01 through M19-S05 with Command Center cards, filters, readiness distribution, selected clinic-flow detail, M07-depth stage flow, readiness dissection, route-specific workbench panels, disabled Command Center action rail, local action log, and secondary source trace.
+- `CommandCenterFlowCard`: synthetic patient/flow card showing time, review type, readiness, lane, owner, NP pod, MA pod, schedule pressure, room state, staff load, bottleneck source, intervention boundary, and audit reference labels.
+- `CommandCenterEvidenceDrawer`: selected clinic-flow detail with schedule, room, staff, bottleneck, intervention, and autopilot evidence rows plus local review buttons.
+- `CommandCenterLaneDistribution`: green/yellow/red/black readiness distribution and Command Center lane counts.
+- `FlowCommandPanel`: flow rollup panel without wait-time prediction, room assignment, intervention approval, patient messaging, or workflow routing.
+- `SequenceOptimizerBoundaryPanel`: sequence review panel without optimizer execution, sequence mutation, rescheduling, telehealth conversion, or workflow routing.
+- `StaffLoadBoundaryPanel`: role pressure panel without staff redeployment, productivity scoring, assignment update, staff-location tracking, or persistence.
+- `BottleneckRootCauseBoundaryPanel`: bottleneck review panel without root-cause calculation, event emission, incident creation, defect creation, or recovery workflow routing.
+- `AutopilotGovernanceBoundaryPanel`: autopilot queue panel without Level 5 autopilot, recommendation approval, rollback activation, telemetry, or workflow execution.
+
+Designers should keep the Command Center screen operational and review-oriented, but not imply live RTLS, delay prediction, wait-time calculation, optimization, intervention approval, room assignment, staff rebalance, patient messaging, autopilot execution, audit persistence, event emission, workflow routing, or persisted flow state.
+
+## M14 InfectionShield Product Components
+
+The M14 product pass adds infection-control readiness specific component needs to the existing AURA product UI system:
+
+- `M14InfectionShieldProductClient`: renderer for M14-S01 through M14-S05 with InfectionShield cards, filters, readiness distribution, selected safety detail, M07-depth stage flow, readiness dissection, route-specific workbench panels, disabled InfectionShield action rail, local action log, and secondary source trace.
+- `InfectionShieldSafetyCard`: synthetic patient/safety card showing time, visit type, readiness, lane, owner, room status, PPE status, cleaning status, exposure review, equipment state, infection/rooming caveat, and audit reference labels.
+- `InfectionShieldEvidenceDrawer`: selected safety detail with room, PPE, cleaning, exposure, equipment, and source evidence rows plus local review buttons.
+- `InfectionShieldLaneDistribution`: green/yellow/red/black readiness distribution and safety lane counts.
+- `RoomSafetyBoundaryPanel`: room review panel without room assignment, direct-rooming decision, clean verification, patient instruction, or room release.
+- `PpeReadinessBoundaryPanel`: PPE review panel without PPE confirmation, inventory mutation, staff instruction, or task routing.
+- `CleaningBoundaryPanel`: contact-time and room-state panel without cleaning task creation, completion, clean-state verification, timer behavior, audit write, or room release.
+- `ExposureReviewBoundaryPanel`: exposure source panel without reconstruction, window calculation, investigation start, staff-location analytics, export, or publication.
+- `EquipmentCleanStateBoundaryPanel`: equipment review panel without cleaning records, equipment release, room block/release, EVS routing, or persistence.
+
+Designers should keep the InfectionShield screen operational and safety-oriented, but not imply live infection-risk screening, RTLS ingestion, direct-rooming decisions, room release, clean verification, PPE confirmation, exposure reconstruction, patient instructions, infection-control overrides, audit persistence, event emission, workflow routing, or persisted infection-control state.
+
+## M02 Flow RTLS Product Components
+
+The M02 product pass adds clinic digital twin and location-confidence specific component needs to the existing AURA product UI system:
+
+- `M02FlowRtlsProductClient`: renderer for M02-S01 through M02-S05 with Flow RTLS cards, filters, readiness distribution, selected flow detail, M07-depth stage flow, readiness dissection, route-specific workbench panels, disabled Flow RTLS action rail, local action log, and secondary source trace.
+- `FlowRtlsReviewCard`: synthetic patient/flow card showing time, visit type, readiness, lane, owner, zone label, map source, anchor health, confidence, asset proximity, room state, and audit reference labels.
+- `FlowRtlsEvidenceDrawer`: selected flow detail with map, anchor, confidence, asset, room, and simulation evidence rows plus local review buttons.
+- `FlowRtlsLaneDistribution`: green/yellow/red/black readiness distribution and flow lane counts.
+- `ClinicMapBoundaryPanel`: map review panel without live RTLS ingestion, live map values, patient tracking, staff tracking, or room assignment.
+- `AnchorHealthBoundaryPanel`: anchor review panel without device reads, vendor adapter calls, Azure IoT Hub calls, or edge gateway reads.
+- `LocationConfidenceBoundaryPanel`: confidence timeline panel without ping normalization, semantic-location computation, dwell calculation, or event publication.
+- `AssetProximityBoundaryPanel`: asset review panel without live equipment search, asset tracking, staff lookup, staff productivity scoring, room assignment, or routing.
+- `RtlsSimulationBoundaryPanel`: simulation console without generated pings, event replay, clinic-day replay, live device reads, or event publication.
+
+Designers should keep the Flow RTLS screen operational and spatially useful, but not imply live location tracking, staff lookup, productivity scoring, patient movement history, RTLS ingestion, room assignment, optimizer behavior, event replay, audit persistence, workflow routing, or persisted location state.
+## M20 AssetOps Product Components
+
+The M20 product module reuses the AURA product shell, route navigation, compact workflow rail, readiness badges, status chips, selected-detail drawer, disabled action rail, readiness dissection, state-coverage cards, local action log, and developer trace drawer.
+
+Components now represented in code:
+- AssetOps product route shell for all five M20 routes.
+- Synthetic AssetOps review card for room/equipment/supply/cleaning/maintenance/inventory context.
+- AssetOps filter bar for lane, owner, and sort controls.
+- Selected AssetOps detail drawer with local reviewed-state controls.
+- Route-specific AssetOps workbench panel for command board, supply panel, EVS queue, equipment cleaning, and inventory timeline.
+- AssetOps state-coverage grid for loading, empty, ready, degraded, permission-denied, and error states.
+
+Components that may need stronger design-system treatment in Figma:
+- asset/equipment/supply readiness card variants;
+- EVS turnover queue row;
+- supply par-level risk tile;
+- room capability and maintenance status chips;
+- inventory event timeline item;
+- disabled AssetOps action rail with clear safety language.
+
+## M35 Resilience Product Components
+
+The M35 product module reuses the AURA product shell, route navigation, compact workflow rail, readiness badges, status chips, selected-detail drawer, disabled action rail, readiness dissection, state-coverage cards, local action log, and developer trace drawer.
+
+Components now represented in code:
+- Security Operations product route shell for all five M35 routes.
+- Synthetic Security Operations review card for system health, incident, downtime, backup, restore, vulnerability, secret, and audit context.
+- Resilience filter bar for lane, owner, and sort controls.
+- Selected Security Operations detail drawer with local reviewed-state controls.
+- Route-specific resilience workbench panel for SOC, incident response, downtime command, runbook viewer, and recovery drill simulator.
+- Security Operations state-coverage grid for loading, empty, ready, degraded, permission-denied, and error states.
+
+Components that may need stronger design-system treatment in Figma:
+- incident severity and owner review card variants;
+- downtime manual-mode checklist tile;
+- backup/restore evidence tile;
+- vulnerability-aging review row;
+- secret-rotation boundary chip;
+- audit-evidence timeline item;
+- disabled Security Operations action rail with clear no-runtime language.
+
+## M18 Patient Concierge Product Components
+
+The M18 product module reuses the AURA product shell, route navigation, compact workflow rail, readiness badges, status chips, selected-detail drawer, disabled action rail, readiness dissection, state-coverage cards, local action log, and developer trace drawer.
+
+Components now represented in code:
+- Patient Concierge product route shell for all five M18 routes.
+- Synthetic Patient Concierge review card for inbox, campaign, digital form, wait-board, preference, access-barrier, and financial-message context.
+- Patient Concierge filter bar for lane, owner, and sort controls.
+- Selected Patient Concierge detail drawer with local reviewed-state controls.
+- Route-specific Patient Concierge workbench panel for inbox, campaign builder, digital forms, wait board, and financial message console.
+- Patient Concierge state-coverage grid for loading, empty, ready, degraded, permission-denied, and error states.
+
+Components that may need stronger design-system treatment in Figma:
+- engagement inbox card variants;
+- campaign draft review tile;
+- digital form readiness row;
+- wayfinding/wait-board status strip;
+- financial-message safety review card;
+- digital access barrier chip;
+- disabled Patient Concierge action rail with clear no-communication language.
+
+## M27 Hybrid Care Product Components
+
+The M27 product module reuses the AURA product shell, route navigation, compact workflow rail, readiness badges, status chips, selected-detail drawer, disabled action rail, readiness dissection, state-coverage cards, local action log, and developer trace drawer.
+
+Components now represented in code:
+- VirtualCare product route shell for all five M27 routes.
+- Synthetic VirtualCare review card for modality, telehealth, virtual rooming, RPM/RTM signal, remote escalation, device, and patient instruction context.
+- Hybrid care filter bar for lane, owner, and sort controls.
+- Selected VirtualCare detail drawer with local reviewed-state controls.
+- Route-specific VirtualCare workbench panel for hybrid care board, telehealth queue, RPM/RTM signal monitor, remote escalation panel, and device onboarding workflow.
+- VirtualCare state-coverage grid for loading, empty, ready, degraded, permission-denied, and error states.
+
+Components that may need stronger design-system treatment in Figma:
+- hybrid modality readiness card variants;
+- telehealth precheck row;
+- virtual rooming checklist preview;
+- RPM/RTM source-freshness tile;
+- remote escalation safety card;
+- device onboarding evidence row;
+- disabled VirtualCare action rail with clear no-remote-runtime language.

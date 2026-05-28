@@ -2,7 +2,7 @@
 export const contracts = {
   "contractName": "AURA ClinicOS shared source-of-truth contracts",
   "contractVersion": "0.1.0",
-  "generatedAt": "source-content-sha256:22984ce7a624298b6fbe38cbb88d26a3104f74ebe59d9e93eee9eef1bc72051a",
+  "generatedAt": "source-content-sha256:e01a2c2f9e98a67c5dc4817b07939d1862afeb136b69a753c00a6ce3b4caf5df",
   "safety": {
     "syntheticDataOnly": true,
     "productBehaviorImplemented": false,
@@ -17,8 +17,8 @@ export const contracts = {
     {
       "key": "agents",
       "path": "AGENTS.md",
-      "bytes": 45567,
-      "sha256": "552f866534f3244621cd5dcd5fa43a78782e343f2eb0cb86b90079da36a834d7"
+      "bytes": 46931,
+      "sha256": "233693a7fa1843f976a609107505d9ee1b5818e34873cec2fb5b0331a4cf5cd7"
     },
     {
       "key": "manifest",

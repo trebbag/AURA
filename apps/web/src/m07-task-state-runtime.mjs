@@ -1,12 +1,12 @@
 import { m07SyntheticPreVisitScenario } from './m07-synthetic-previsit-slice.mjs';
 
-export const M07_SYNTHETIC_TASK_STATE_STORAGE_KEY = 'aura:m07:synthetic-task-state:v1';
+export const M07_SYNTHETIC_TASK_STATE_MEMORY_SCOPE = 'aura:m07:synthetic-task-state:memory:v1';
 
 export const m07SyntheticTaskStateRuntimeSafety = Object.freeze({
   syntheticDataOnly: true,
-  browserLocalPersistenceImplemented: true,
-  persistsSyntheticTaskState: true,
-  storageMedium: 'browser_local_storage',
+  browserLocalPersistenceImplemented: false,
+  persistsSyntheticTaskState: false,
+  storageMedium: 'react_in_memory_state',
   storesPhi: false,
   storesPatientLikeIdentifiers: false,
   storesClinicalText: false,
@@ -33,10 +33,10 @@ export const m07SyntheticTaskStateRuntimeSafety = Object.freeze({
 export const m07TaskStatePersistenceDecisionPacket = Object.freeze({
   specGapId: 'SPEC_GAP-0990',
   moduleId: 'M07',
-  title: 'M07 synthetic operational task-state persistence',
-  selectedOption: 'browser_local_synthetic_task_state_only',
-  persistenceBoundary: 'localStorage stores recognized synthetic task keys and review-state labels only',
-  storageKey: M07_SYNTHETIC_TASK_STATE_STORAGE_KEY,
+  title: 'M07 synthetic operational task-state local interaction',
+  selectedOption: 'react_in_memory_synthetic_task_state_only',
+  persistenceBoundary: 'No persistence; recognized synthetic task keys and review-state labels live only in React memory for the current browser session',
+  stateScope: M07_SYNTHETIC_TASK_STATE_MEMORY_SCOPE,
   allowedStateLabels: Object.freeze(['open', 'locally_reviewed']),
   sourceArtifacts: Object.freeze([
     'AGENTS.md',
@@ -81,7 +81,7 @@ export function buildInitialM07SyntheticTaskState() {
     version: 1,
     moduleId: 'M07',
     scopeLabel: 'synthetic_previsit_task_state',
-    storageMedium: 'browser_local_storage',
+    storageMedium: 'react_in_memory_state',
     auditRef: 'not_persisted',
     taskStates: Object.freeze(m07SyntheticPreVisitScenario.tasks.map((task) => safeTaskState(task)))
   });
@@ -148,7 +148,7 @@ export function buildM07SyntheticTaskStateRuntimeReport() {
   return Object.freeze({
     specGapId: m07TaskStatePersistenceDecisionPacket.specGapId,
     moduleId: 'M07',
-    storageKey: M07_SYNTHETIC_TASK_STATE_STORAGE_KEY,
+    stateScope: M07_SYNTHETIC_TASK_STATE_MEMORY_SCOPE,
     taskCount: initialState.taskStates.length,
     recognizedTaskKeyCount: allowedTaskKeys.size,
     reviewedTaskCountAfterMark: reviewedState.taskStates.filter((taskState) => taskState.reviewed).length,
@@ -170,10 +170,10 @@ export function validateM07SyntheticTaskStateRuntime() {
   if (report.forbiddenMatches.length !== 0) errors.push(`Serialized task state contains forbidden labels: ${report.forbiddenMatches.join(', ')}`);
 
   for (const [key, value] of Object.entries(m07SyntheticTaskStateRuntimeSafety)) {
-    if (key === 'syntheticDataOnly' || key === 'browserLocalPersistenceImplemented' || key === 'persistsSyntheticTaskState') {
+    if (key === 'syntheticDataOnly') {
       if (value !== true) errors.push(`${key} must remain true`);
     } else if (key === 'storageMedium') {
-      if (value !== 'browser_local_storage') errors.push('storageMedium must remain browser_local_storage');
+      if (value !== 'react_in_memory_state') errors.push('storageMedium must remain react_in_memory_state');
     } else if (value !== false) {
       errors.push(`${key} must remain false`);
     }

@@ -3,10 +3,10 @@ import React from 'react';
 import {
   revCycleRuntimeRoutes
 } from '../src/revcycle-shells.mjs';
-import { NextClinicDayVerticalSliceClient } from './next-clinic-day-vertical-slice-client.js';
+import { M11RevCycleProductClient } from './m11-revcycle-product-client.js';
 
 export function M11ShellView({ shell, stateKey = 'ready' }) {
-  return React.createElement(NextClinicDayVerticalSliceClient, {
+  return React.createElement(M11RevCycleProductClient, {
     runtimeRoutes: revCycleRuntimeRoutes,
     shell,
     stateKey

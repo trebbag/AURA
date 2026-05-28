@@ -1,10 +1,10 @@
-export declare const M07_SYNTHETIC_TASK_STATE_STORAGE_KEY: 'aura:m07:synthetic-task-state:v1';
+export declare const M07_SYNTHETIC_TASK_STATE_MEMORY_SCOPE: 'aura:m07:synthetic-task-state:memory:v1';
 
 export declare const m07SyntheticTaskStateRuntimeSafety: Readonly<{
   syntheticDataOnly: true;
-  browserLocalPersistenceImplemented: true;
-  persistsSyntheticTaskState: true;
-  storageMedium: 'browser_local_storage';
+  browserLocalPersistenceImplemented: false;
+  persistsSyntheticTaskState: false;
+  storageMedium: 'react_in_memory_state';
   storesPhi: false;
   storesPatientLikeIdentifiers: false;
   storesClinicalText: false;

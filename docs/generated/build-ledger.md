@@ -4,6 +4,1283 @@ Generated/updated: 2026-05-18
 
 This ledger is an operational build-control artifact for the autonomous orchestrator. It does not authorize product behavior beyond the repository source-of-truth artifacts.
 
+## Current Product UI Direction
+
+Broad static shell expansion is paused.
+
+Static source-trace shells remain available as developer traceability, but they are no longer the primary build target.
+
+The current priority is:
+
+Product UI Recovery Sprint — M07 AURA PreVisit Synthetic Product Vertical Slice
+
+Codex must build high-fidelity synthetic product UI for:
+- M07-S01 Pre-Visit Command Center
+- M07-S02 Day-before Scrub Board
+- M07-S03 Huddle Board
+- M07-S04 Readiness Lock Console
+- M07-S05 NP Handoff Builder
+
+All behavior is local synthetic UI state only.
+All real runtime side effects remain disabled.
+
+The default review cadence is now one full module per review cycle.
+
+## M27 Product UI Module Review Checkpoint
+
+Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M27-S01` `/app/m27/hybrid-care-board`
+- `M27-S02` `/app/m27/telehealth-queue`
+- `M27-S03` `/app/m27/rpm-rtm-signal-monitor`
+- `M27-S04` `/app/m27/remote-escalation-panel`
+- `M27-S05` `/app/m27/device-onboarding-workflow`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `apps/web/app/m27-shell-view.js`
+- `apps/web/app/m27-virtual-care-product-client.js`
+- `apps/web/src/state/useSyntheticVirtualCareStore.js`
+- `apps/web/src/product-ui/m27-product-module-smoke.mjs`
+
+Implementation evidence:
+- M27 now renders a full-module VirtualCare product UI across all five source-backed routes.
+- The main M27 route experience is product UI, not a static source-trace shell.
+- The hybrid care board, telehealth queue, RPM/RTM signal monitor, remote escalation panel, and device onboarding workflow each have route-specific workbench content.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic remote-care item selection, evidence review, owner assignment, lane movement, local telehealth/virtual-rooming/remote-signal/escalation/device/instruction notes, and reviewed-section labels.
+- All behavior is local synthetic UI state only.
+- No API calls, telehealth launch, virtual rooming completion, remote reading ingestion, device assignment, patient message sending, remote escalation routing, video session start, device platform calls, visit modality changes, care-program activation, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, AI execution, clinical finalization, billing/coding/claim/order finalization, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/m27-product-module-smoke.mjs`
+- `node apps/web/src/virtualcare-shells-runtime-smoke.mjs`
+- `node apps/web/src/virtualcare-shells-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Browser verification:
+- Captured `M27-S01` through `M27-S05` screenshots under `.codex-session/screenshots/m27-full-product-module/`.
+- The local dev server returned `200` for all five M27 review routes.
+- Screenshot verification confirmed the `data-m27-product-ui-finalized="true"` marker and confirmed source traceability appears after the synthetic patient product content.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M18 Patient Concierge` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M27 Hybrid Care` as `Review`.
+- `M23 Copilot UI` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M23 or any other module.
+
+## M18 Product UI Module Review Checkpoint
+
+Status: Done.
+
+Routes implemented as product-first synthetic UI:
+- `M18-S01` `/app/m18/patient-concierge-inbox`
+- `M18-S02` `/app/m18/sms-web-campaign-builder`
+- `M18-S03` `/app/m18/digital-forms-portal`
+- `M18-S04` `/app/m18/wayfinding-wait-time-board`
+- `M18-S05` `/app/m18/patient-financial-message-console`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `apps/web/app/m18-shell-view.js`
+- `apps/web/app/m18-patient-concierge-product-client.js`
+- `apps/web/src/state/useSyntheticPatientConciergeStore.js`
+- `apps/web/src/product-ui/m18-product-module-smoke.mjs`
+
+Implementation evidence:
+- M18 now renders a full-module Patient Concierge product UI across all five source-backed routes.
+- The main M18 route experience is product UI, not a static source-trace shell.
+- The patient concierge inbox, SMS/web campaign builder, digital forms portal, wayfinding/wait-time board, and patient financial message console each have route-specific workbench content.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic engagement item selection, evidence review, owner assignment, lane movement, local inbox/campaign/form/wait/financial-message/digital-barrier notes, and reviewed-section labels.
+- All behavior is local synthetic UI state only.
+- No API calls, patient message sending, reply processing, SMS/web campaign launch, digital form completion, wait update sending, financial message sending, patient portal calls, payment system calls, payer calls, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, AI execution, clinical finalization, billing/coding/claim/order finalization, collections pressure, care-program activation, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/m18-product-module-smoke.mjs`
+- `node apps/web/src/patient-concierge-runtime-smoke.mjs`
+- `node apps/web/src/patient-concierge-shells-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Browser verification:
+- Captured `M18-S01` through `M18-S05` screenshots under `.codex-session/screenshots/m18-full-product-module/`.
+- The local dev server returned `200` for all five M18 review routes.
+- Screenshot verification confirmed the `data-m18-product-ui-finalized="true"` marker and confirmed source traceability appears after the synthetic patient product content.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M35 Resilience` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M18 Patient Concierge` as `Done`.
+- `M27 Hybrid Care` is the next review checkpoint.
+
+Stop condition:
+- M18 review was accepted by continuation; proceed to M27 only under the one-module review cadence.
+
+## M35 Product UI Module Review Checkpoint
+
+Status: Done.
+
+Routes implemented as product-first synthetic UI:
+- `M35-S01` `/app/m35/security-operations-center`
+- `M35-S02` `/app/m35/incident-response-console`
+- `M35-S03` `/app/m35/downtime-command-board`
+- `M35-S04` `/app/m35/business-continuity-runbook-viewer`
+- `M35-S05` `/app/m35/recovery-drill-simulator`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `apps/web/app/m35-shell-view.js`
+- `apps/web/app/m35-security-ops-product-client.js`
+- `apps/web/src/state/useSyntheticSecurityOpsStore.js`
+- `apps/web/src/product-ui/m35-product-module-smoke.mjs`
+
+Implementation evidence:
+- M35 now renders a full-module Security Operations and Resilience product UI across all five source-backed routes.
+- The main M35 route experience is product UI, not a static source-trace shell.
+- The security operations center, incident response console, downtime command board, business continuity runbook viewer, and recovery drill simulator each have route-specific workbench content.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic resilience item selection, evidence review, owner assignment, lane movement, local incident/downtime/runbook/recovery/vulnerability/audit notes, and reviewed-section labels.
+- All behavior is local synthetic UI state only.
+- No API calls, SIEM calls, Azure Monitor calls, Key Vault calls, identity system calls, Entra log reads, incident creation/update, downtime activation/end, backup execution, restore execution, recovery drill execution, vulnerability routing, secret rotation, audit export, support ticket creation, security policy mutation, infrastructure deployment, security event publication, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, patient messaging, payer calls, AI execution, clinical finalization, billing/coding/claim/order finalization, downtime safety override, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/m35-product-module-smoke.mjs`
+- `node apps/web/src/security-ops-shells-runtime-smoke.mjs`
+- `node apps/web/src/security-ops-shells-smoke.mjs`
+- `node apps/web/src/remaining-module-vertical-slices-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Browser verification:
+- Captured `M35-S01` through `M35-S05` screenshots under `.codex-session/screenshots/m35-full-product-module/`.
+- The local dev server returned `200` for all five M35 review routes.
+- Screenshot verification confirmed the `data-m35-product-ui-finalized="true"` marker and confirmed source traceability appears after the synthetic patient product content.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M20 AssetOps` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M35 Resilience` as `Done`.
+- `M18 Patient Concierge` is the next review checkpoint.
+
+Stop condition:
+- M35 review was accepted by continuation; proceed to M18 only under the one-module review cadence.
+
+## M20 Product UI Module Review Checkpoint
+
+Status: Done.
+
+Routes implemented as product-first synthetic UI:
+- `M20-S01` `/app/m20/asset-command-board`
+- `M20-S02` `/app/m20/supply-par-level-panel`
+- `M20-S03` `/app/m20/evs-turnover-queue`
+- `M20-S04` `/app/m20/equipment-cleaning-status`
+- `M20-S05` `/app/m20/inventory-event-timeline`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `apps/web/app/m20-shell-view.js`
+- `apps/web/app/m20-assetops-product-client.js`
+- `apps/web/src/state/useSyntheticAssetOpsStore.js`
+- `apps/web/src/product-ui/m20-product-module-smoke.mjs`
+
+Implementation evidence:
+- M20 now renders a full-module AssetOps product UI across all five source-backed routes.
+- The main M20 route experience is product UI, not a static source-trace shell.
+- The asset command board, supply par-level panel, EVS turnover queue, equipment cleaning status, and inventory event timeline each have route-specific workbench content.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic asset item selection, evidence review, owner assignment, lane movement, local room/equipment/supply/cleaning/maintenance/inventory notes, and reviewed-section labels.
+- All behavior is local synthetic UI state only.
+- No API calls, RTLS ingestion, inventory system calls, Azure IoT Hub calls, edge gateway reads, asset assignment, par-level updates, EVS turnover routing, equipment cleaning status changes, maintenance task creation, inventory level updates, room capability updates, room release, cleaning timer behavior, equipment use recording, charge evidence creation, asset event publication, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, patient messaging, payer calls, AI execution, clinical finalization, billing/coding/claim/order finalization, infection-control room release, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/m20-product-module-smoke.mjs`
+- `node apps/web/src/assetops-runtime-smoke.mjs`
+- `node apps/web/src/assetops-shells-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Browser verification:
+- Captured `M20-S01` through `M20-S05` screenshots under `.codex-session/screenshots/m20-full-product-module/`.
+- The local dev server returned `200` for all five M20 review routes.
+- Screenshot verification confirmed the `data-m20-product-ui-finalized="true"` marker and confirmed source traceability appears after the synthetic patient product content.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M02 Flow RTLS` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M20 AssetOps` as `Review`.
+- `M35 Resilience` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M35 or any other module.
+
+## M02 Product UI Module Review Checkpoint
+
+Status: Done.
+
+Routes implemented as product-first synthetic UI:
+- `M02-S01` `/app/m02/live-clinic-map`
+- `M02-S02` `/app/m02/rtls-anchor-health-board`
+- `M02-S03` `/app/m02/location-confidence-timeline`
+- `M02-S04` `/app/m02/asset-proximity-view`
+- `M02-S05` `/app/m02/rtls-simulation-console`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `apps/web/app/m02-shell-view.js`
+- `apps/web/app/m02-flow-rtls-product-client.js`
+- `apps/web/src/state/useSyntheticFlowRtlsStore.js`
+- `apps/web/src/product-ui/m02-product-module-smoke.mjs`
+
+Implementation evidence:
+- M02 now renders a full-module Flow RTLS product UI across all five source-backed routes.
+- The main M02 route experience is product UI, not a static source-trace shell.
+- The live clinic map, anchor health board, confidence timeline, asset proximity view, and simulation console each have route-specific workbench content.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic flow item selection, evidence review, owner assignment, lane movement, local map/anchor/confidence/asset/simulation notes, and reviewed-section labels.
+- All behavior is local synthetic UI state only.
+- No API calls, RTLS ingestion, vendor adapter calls, Azure IoT Hub calls, edge gateway reads, event buffering/replay, location ping normalization, semantic-location computation, room-state computation, asset-state computation, dwell-interval computation, flow-signal computation, location event publication, simulation execution, live device reads, patient tracking, individual staff lookup, staff productivity scoring, room assignment, optimizer room assignment, InfectionShield override, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, patient messaging, payer calls, AI execution, clinical finalization, billing/coding/claim/order finalization, infection-control room release, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/m02-product-module-smoke.mjs`
+- `node apps/web/src/flow-rtls-runtime-smoke.mjs`
+- `node apps/web/src/flow-rtls-shells-smoke.mjs`
+- `node apps/web/src/remaining-module-vertical-slices-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Browser verification:
+- Captured `M02-S01` through `M02-S05` screenshots under `.codex-session/screenshots/m02-full-product-module/`.
+- The local dev server returned `200` for all five M02 review routes.
+- Screenshot verification confirmed the `data-m02-product-ui-finalized="true"` marker and confirmed source traceability appears after the synthetic patient product content.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M14 InfectionShield` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M02 Flow RTLS` as `Review`.
+- `M20 AssetOps` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M20 or any other module.
+
+## M14 Product UI Module Review Checkpoint
+
+Status: Done.
+
+Routes implemented as product-first synthetic UI:
+- `M14-S01` `/app/m14/infectionshield-room-board`
+- `M14-S02` `/app/m14/ppe-readiness-panel`
+- `M14-S03` `/app/m14/cleaning-task-board`
+- `M14-S04` `/app/m14/exposure-reconstruction-graph`
+- `M14-S05` `/app/m14/equipment-contamination-queue`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `apps/web/app/m14-shell-view.js`
+- `apps/web/app/m14-infectionshield-product-client.js`
+- `apps/web/src/state/useSyntheticInfectionShieldStore.js`
+- `apps/web/src/product-ui/m14-product-module-smoke.mjs`
+
+Implementation evidence:
+- M14 now renders a full-module InfectionShield product UI across all five source-backed routes.
+- The main M14 route experience is product UI, not a static source-trace shell.
+- The room board, PPE panel, cleaning board, exposure graph, and equipment queue each have route-specific workbench content.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic safety item selection, evidence review, owner assignment, lane movement, local room/PPE/cleaning/exposure/equipment notes, and reviewed-section labels.
+- All behavior is local synthetic UI state only.
+- No API calls, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, payer calls, patient messages, live RTLS, AI execution, infection-risk screening, direct-rooming decisioning, room assignment, room release, cleaning task creation, clean-state verification, contact-time timer behavior, PPE confirmation, PPE inventory mutation, equipment cleaning record creation, exposure reconstruction, exposure-window calculation, patient arrival instruction, policy override, clinical finalization, billing/coding/claim/order finalization, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/m14-product-module-smoke.mjs`
+- `node apps/web/src/m14-synthetic-infectionshield-slice-smoke.mjs`
+- `node apps/web/src/infectionshield-runtime-smoke.mjs`
+- `node apps/web/src/infectionshield-shells-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Browser verification:
+- Captured `M14-S01` through `M14-S05` screenshots under `.codex-session/screenshots/m14-full-product-module/`.
+- The local dev server returned `200` for all five M14 review routes.
+- Screenshot verification confirmed the `data-m14-product-ui-finalized="true"` marker and confirmed source traceability appears after the synthetic patient product content.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M19 Command Center` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M14 InfectionShield` as `Review`.
+- `M02 Flow RTLS` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M02 or any other module.
+
+## M07 Product UI Module Review Checkpoint
+
+Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M07-S01` `/app/m07/pre-visit-command-center`
+- `M07-S02` `/app/m07/day-before-scrub-board`
+- `M07-S03` `/app/m07/huddle-board`
+- `M07-S04` `/app/m07/readiness-lock-console`
+- `M07-S05` `/app/m07/np-handoff-builder`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/AURA_CLINICOS_MASTER_BUILD_PLAN.md`
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/roadmap/REVIEW_GATE.md`
+- `docs/roadmap/PRODUCT_UI_QUALITY_BAR.md`
+- `docs/decisions/2026-05-18-product-ui-synthetic-runtime-mode.md`
+- `AGENTS.md`
+- `apps/web/app/app/m07/[screenSlug]/page.js`
+- `apps/web/app/m07-previsit-command-center-product-client.js`
+- `apps/web/src/product-ui/*`
+- `apps/web/src/fixtures/previsit-*`
+- `apps/web/src/fixtures/reference-clinic.js`
+- `apps/web/src/state/useSyntheticPreVisitStore.js`
+
+Implementation evidence:
+- M07 now uses one full-module synthetic product UI client for all five source-backed routes.
+- The main M07 route experience is product UI, not a static source-trace shell.
+- Developer traceability remains available through the collapsed dev trace drawer.
+- Synthetic local interactions include filtering, sorting, patient selection, task completion, owner assignment, huddle discussion, same-day plan labels, readiness status changes, synthetic lock/override requests, and handoff verification.
+- All behavior is local synthetic UI state only.
+- No API calls, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, payer calls, patient messages, live RTLS, AI execution, diagnosis/order/coding/charge/claim finalization, medical-necessity decisions, infection-control room release, care-program activation, or billing-readiness runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `git diff --check`
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M07 PreVisit` as `Review`.
+- `M08 FrontDesk` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M08 or any other module.
+
+## M08 Product UI Module Review Checkpoint
+
+Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M08-S01` `/app/m08/front-desk-cockpit`
+- `M08-S02` `/app/m08/identity-verification-panel`
+- `M08-S03` `/app/m08/eligibility-exception-drawer`
+- `M08-S04` `/app/m08/financial-script-assistant`
+- `M08-S05` `/app/m08/check-in-queue`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `apps/web/app/m08-frontdesk-vertical-slice-client.js`
+- `apps/web/src/m08-synthetic-frontdesk-slice.mjs`
+- `apps/web/src/state/useSyntheticFrontDeskStore.js`
+- `apps/web/src/frontdesk-runtime-smoke.mjs`
+- `apps/web/src/product-ui/m08-product-module-smoke.mjs`
+- `apps/web/src/product-ui/aura-product-shell.js`
+- `apps/web/src/product-ui/dev-trace-drawer.js`
+
+Implementation evidence:
+- M08 now renders a full-module FrontDesk product UI across all five source-backed routes.
+- The main M08 route experience is product UI, not a static source-trace shell.
+- The FrontDesk cockpit shows arrivals, readiness distribution, open exceptions, reviewed items, payer/estimate prep, synthetic patient arrival cards, exception handling, and a local action log.
+- The identity, eligibility, financial script, and check-in queue routes have route-specific workbench content rather than a shared generic source shell.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic arrival selection, readiness drawer review, owner assignment, local exception creation/discussion, arrival lane changes, local script notes, and staff-verification labels.
+- All behavior is local synthetic UI state only.
+- No API calls, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, payer calls, identity-system calls, payment behavior, patient messages, live RTLS, AI execution, clinical/billing/coding/claim/order finalization, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Browser verification:
+- Captured `M08-S01` through `M08-S05` screenshots under `.codex-session/screenshots/m08-full-product-module/`.
+- The local dev server returned `200` for all five M08 review routes.
+- Playwright Chromium was installed into the user cache for screenshot capture; no repo dependency change was made.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M07 PreVisit` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M08 FrontDesk` as `Review`.
+- `M16 Rooming` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M16 or any other module.
+
+## M16 Product UI Module Review Checkpoint
+
+Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M16-S01` `/app/m16/ma-rooming-cockpit`
+- `M16-S02` `/app/m16/telehealth-pre-rooming-panel`
+- `M16-S03` `/app/m16/vitals-protocol-assistant`
+- `M16-S04` `/app/m16/standing-order-panel`
+- `M16-S05` `/app/m16/final-handoff-screen`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `apps/web/app/m16-shell-view.js`
+- `apps/web/app/m16-rooming-workbench-client.js`
+- `apps/web/src/state/useSyntheticRoomingStore.js`
+- `apps/web/src/product-ui/m16-product-module-smoke.mjs`
+
+Implementation evidence:
+- M16 now renders a full-module Rooming product UI across all five source-backed routes.
+- The main M16 route experience is product UI, not a static source-trace shell.
+- The MA Rooming Cockpit shows rooming visits, rooming lane distribution, open caveats, reviewed items, telehealth review labels, standing-order disabled labels, synthetic patient cards, rooming caveat handling, and a local action log.
+- The telehealth, vitals protocol, standing-order, and final handoff routes have route-specific workbench content rather than a shared generic source shell.
+- The final handoff screen keeps the M07-to-M16 handoff bridge as draft-only rooming context and separates staff-completed prep from NP decisions needed.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic visit selection, rooming drawer review, owner assignment, local caveat creation/discussion, rooming lane changes, local handoff notes, and staff-verification labels.
+- All behavior is local synthetic UI state only.
+- No API calls, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, payer calls, identity-system calls, payment behavior, patient messages, live RTLS, AI execution, vitals recording, screening completion, standing-order execution, telehealth identity verification, red-flag triage, rooming completion, handoff finalization, clinical finalization, billing/coding/claim/order finalization, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+
+Build cache note:
+- A stalled `next build` was stopped after the smoke phase.
+- `apps/web/.next` was confirmed ignored by `.gitignore`.
+- The stale ignored cache was moved under `.codex-session/quarantine/.next-stale-m16-build`.
+- The focused web build passed after rerunning from a fresh `.next` output.
+- The final full workspace build completed successfully after the fresh build output was established.
+
+Browser verification:
+- Captured `M16-S01` through `M16-S05` screenshots under `.codex-session/screenshots/m16-full-product-module/`.
+- The local dev server returned `200` for all five M16 review routes.
+- The inspected first viewport reads as the AURA Rooming product surface with clinic-day context, route tabs, M16 workflow role, and synthetic review-mode framing rather than a source-trace shell.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M08 FrontDesk` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M16 Rooming` as `Review`.
+- `M17 NP Cockpit` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M17 or any other module.
+
+## M17 Product UI Module Review Checkpoint
+
+Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M17-S01` `/app/m17/np-decision-cockpit`
+- `M17-S02` `/app/m17/clinical-agenda-panel`
+- `M17-S03` `/app/m17/decision-required-list`
+- `M17-S04` `/app/m17/source-linked-handoff-viewer`
+- `M17-S05` `/app/m17/supervision-review-queue`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `apps/web/app/m17-shell-view.js`
+- `apps/web/app/m17-np-cockpit-client.js`
+- `apps/web/src/state/useSyntheticNpCockpitStore.js`
+- `apps/web/src/product-ui/m17-product-module-smoke.mjs`
+
+Implementation evidence:
+- M17 now renders a full-module NP Cockpit product UI across all five source-backed routes.
+- The main M17 route experience is product UI, not a static source-trace shell.
+- The NP Decision Cockpit shows the synthetic NP agenda, decisions-needed labels, hard-stop labels, supervision review labels, reviewed source counts, synthetic patient cards, and a local action log.
+- The clinical agenda, decision-required list, source-linked handoff viewer, and supervision review queue routes have route-specific workbench content rather than a shared generic source shell.
+- The source-linked handoff viewer keeps the M07-to-M16-to-M17 handoff bridge as read-only synthetic context and separates staff-completed prep from NP decisions needed.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, source events, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic visit selection, source drawer review, NP owner assignment, local decision-needed item creation/discussion, agenda lane changes, local handoff notes, and staff-verification labels.
+- All behavior is local synthetic UI state only.
+- No API calls, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, payer calls, identity-system calls, payment behavior, patient messages, live RTLS, AI execution, clinical decision-support execution, prompt acknowledgement, encounter support completion, supervision review routing, chart review completion, medical-director review, diagnosis/order/coding/charge/claim/medical-necessity finalization, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+
+Browser verification:
+- Captured `M17-S01` through `M17-S05` screenshots under `.codex-session/screenshots/m17-full-product-module/`.
+- The local dev server returned `200` for all five M17 review routes.
+- The inspected first viewport reads as the AURA NP Cockpit product surface with clinic-day context, route tabs, M17 workflow role, and synthetic review-mode framing rather than a source-trace shell.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M16 Rooming` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M17 NP Cockpit` as `Review`.
+- `M04 Work Queues` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M04 or any other module.
+
+## M04 Product UI Module Review Checkpoint
+
+Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M04-S01` `/app/m04/work-queue-board`
+- `M04-S02` `/app/m04/task-sla-heatmap`
+- `M04-S03` `/app/m04/workflow-run-inspector`
+- `M04-S04` `/app/m04/escalation-chain-viewer`
+- `M04-S05` `/app/m04/temporal-execution-trace`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `apps/web/app/m04-work-orchestration-client.js`
+- `apps/web/src/state/useSyntheticWorkQueueStore.js`
+- `apps/web/src/m04-synthetic-work-slice-smoke.mjs`
+- `apps/web/src/product-ui/m04-product-module-smoke.mjs`
+
+Implementation evidence:
+- M04 now renders a full-module Work Queues product UI across all five source-backed routes.
+- The main M04 route experience is product UI, not a static source-trace shell.
+- The Work Queue Board shows synthetic task cards, owner labels, due-window labels, readiness/SLA distributions, cross-module dependency labels, blocker labels, selected-task evidence, and a local action log.
+- The SLA heatmap, workflow inspector, escalation-chain viewer, and Temporal execution trace routes have route-specific workbench content rather than a shared generic source shell.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic task selection, evidence review, owner label assignment, SLA lane changes, synthetic blocker creation/discussion, trace notes, and trace review labels.
+- All behavior is local synthetic UI state only.
+- No API calls, event emission/consumption, database writes, audit persistence, workflow routing, task persistence, queue mutation, workflow start/signal/retry/replay/dead-letter/compensation behavior, SLA evaluation, escalation routing, EHR/PM writeback, payer calls, patient messages, live RTLS, AI execution, clinical finalization, billing/coding/claim/order finalization, medical-necessity finalization, infection-control automation, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+
+Browser verification:
+- Captured `M04-S01` through `M04-S05` screenshots under `.codex-session/screenshots/m04-full-product-module/`.
+- The local dev server returned `200` for all five M04 review routes.
+- The inspected first viewport reads as the AURA Work Queues product surface with clinic-day context, route tabs, M04 workflow role, and synthetic review-mode framing rather than a source-trace shell.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M17 NP Cockpit` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M04 Work Queues` as `Review`.
+- `M03 Readiness Graph` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M03 or any other module.
+
+## M03 Product UI Module Review Checkpoint
+
+Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M03-S01` `/app/m03/visit-readiness-graph-canvas`
+- `M03-S02` `/app/m03/score-dissection-drawer`
+- `M03-S03` `/app/m03/patient-state-timeline`
+- `M03-S04` `/app/m03/stop-warning-logic-panel`
+- `M03-S05` `/app/m03/cross-module-dependency-view`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `apps/web/app/m03-readiness-graph-vertical-slice-client.js`
+- `apps/web/src/state/useSyntheticReadinessGraphStore.js`
+- `apps/web/src/product-ui/m03-product-module-smoke.mjs`
+
+Implementation evidence:
+- M03 now renders a full-module Readiness Graph product UI across all five source-backed routes.
+- The main M03 route experience is product UI, not a static source-trace shell.
+- The Visit Readiness Graph Canvas shows synthetic readiness cards, green/yellow/red/black distribution, score labels, owner labels, due-window labels, source confidence labels, cross-module dependencies, unresolved blockers, selected-readiness detail, and a local action log.
+- The score dissection, patient-state timeline, stop/warning logic, and cross-module dependency routes have route-specific workbench content rather than a shared generic source shell.
+- M03 consumes the completed M04 synthetic task context as visibility-only dependency labels for the shared readiness spine.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, visit selection, readiness-domain review, owner label assignment, synthetic readiness-lane changes, blocker creation/discussion, source notes, and source review labels.
+- All behavior is local synthetic UI state only.
+- No API calls, event emission/consumption, database writes, audit persistence, workflow routing, real readiness scoring, stop-rule execution, source validation, graph mutation, readiness locking, task routing, EHR/PM writeback, payer calls, patient messages, live RTLS, AI execution, clinical finalization, billing/coding/claim/order finalization, medical-necessity finalization, infection-control automation, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+
+Browser verification:
+- Captured `M03-S01` through `M03-S05` screenshots under `.codex-session/screenshots/m03-full-product-module/`.
+- The local dev server returned `200` for all five M03 review routes.
+- The inspected first viewport reads as the AURA Readiness Graph product surface with clinic-day context, route tabs, readiness metrics, local controls, and synthetic review-mode framing rather than a source-trace shell.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M04 Work Queues` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M03 Readiness Graph` as `Review`.
+- `M11 RevCycle` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M11 or any other module.
+
+## M11 Product UI Module Review Checkpoint
+
+Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M11-S01` `/app/m11/revenue-readiness-board`
+- `M11-S02` `/app/m11/estimate-gfe-workbench`
+- `M11-S03` `/app/m11/patient-responsibility-panel`
+- `M11-S04` `/app/m11/payment-plan-assistant`
+- `M11-S05` `/app/m11/financial-assistance-router`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- `docs/design-handoff/data-contracts.md`
+- `docs/design-handoff/component-needs.md`
+- `docs/design-handoff/figma-prompt.md`
+- `docs/design-handoff/backend-boundaries.md`
+- `apps/web/app/m11-shell-view.js`
+- `apps/web/app/m11-revcycle-product-client.js`
+- `apps/web/src/m11-synthetic-revcycle-slice.mjs`
+- `apps/web/src/state/useSyntheticRevCycleStore.js`
+- `apps/web/src/product-ui/m11-product-module-smoke.mjs`
+- `apps/web/src/index.mjs`
+- `apps/web/src/index.d.ts`
+
+Implementation evidence:
+- M11 now renders a full-module RevCycle product UI across all five source-backed routes.
+- The main M11 route experience is product UI, not a static source-trace shell.
+- The Revenue Readiness Board shows synthetic visit cards, green/yellow/red/black distribution, revenue readiness lanes, owner labels, due-window labels, eligibility/benefits labels, estimate/GFE labels, patient-responsibility labels, assistance labels, source status, selected revenue detail, and a local action log.
+- The estimate/GFE, patient-responsibility, payment-plan, and financial-assistance routes have route-specific workbench content rather than the shared next-clinic-day renderer.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, revenue item selection, evidence review, owner label assignment, revenue-lane changes, estimate notes, assistance notes, and section review labels.
+- All behavior is local synthetic UI state only.
+- No API calls, payer calls, eligibility checks, benefit verification, estimate generation, GFE generation, payment collection, payment-plan creation, financial-assistance routing, payer notice decisioning, charge finalization, code finalization, claim submission, collections pressure, care denial, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, patient messaging, AI execution, clinical finalization, billing/coding/claim/order finalization, medical-necessity finalization, infection-control automation, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Browser verification:
+- Captured `M11-S01` through `M11-S05` screenshots under `.codex-session/screenshots/m11-full-product-module/`.
+- The local dev server returned `200` for all five M11 review routes.
+- The inspected first viewport reads as the AURA RevCycle product surface with clinic-day context, route tabs, revenue readiness metrics, local controls, and synthetic review-mode framing rather than a source-trace shell.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M03 Readiness Graph` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M11 RevCycle` as `Review`.
+- `M12 Auth` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M12 or any other module.
+
+## M12 Product UI Module Review Checkpoint
+
+Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M12-S01` `/app/m12/payer-rules-library`
+- `M12-S02` `/app/m12/authorization-workbench`
+- `M12-S03` `/app/m12/referral-tracker`
+- `M12-S04` `/app/m12/medical-necessity-checker`
+- `M12-S05` `/app/m12/denial-prevention-queue`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- `docs/design-handoff/data-contracts.md`
+- `docs/design-handoff/component-needs.md`
+- `docs/design-handoff/figma-prompt.md`
+- `docs/design-handoff/backend-boundaries.md`
+- `apps/web/app/m12-shell-view.js`
+- `apps/web/app/m12-auth-product-client.js`
+- `apps/web/src/m12-synthetic-auth-slice.mjs`
+- `apps/web/src/state/useSyntheticAuthStore.js`
+- `apps/web/src/product-ui/m12-product-module-smoke.mjs`
+- `apps/web/src/index.mjs`
+- `apps/web/src/index.d.ts`
+
+Implementation evidence:
+- M12 now renders a full-module Auth product UI across all five source-backed routes.
+- The main M12 route experience is product UI, not a static source-trace shell.
+- The Payer Rules Library shows synthetic visit cards, green/yellow/red/black distribution, Auth readiness lanes, owner labels, due-window labels, payer-rule source labels, authorization readiness labels, referral labels, medical-necessity human-review labels, denial-prevention watch labels, selected Auth detail, and a local action log.
+- The authorization, referral, medical-necessity, and denial-prevention routes have route-specific workbench content rather than the shared PreVisit-support renderer.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, Auth item selection, evidence review, owner label assignment, Auth-lane changes, authorization notes, referral notes, medical-necessity boundary notes, denial-prevention watch notes, and section review labels.
+- All behavior is local synthetic UI state only.
+- No API calls, payer calls, payer-rule evaluation, authorization submission, payer decision ingestion, referral routing, medical-necessity checking, medical-necessity determination, denial rule update, denial decisioning, claim submission, care denial, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, patient messaging, AI execution, clinical finalization, billing/coding/claim/order finalization, infection-control automation, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Browser verification:
+- Captured `M12-S01` through `M12-S05` screenshots under `.codex-session/screenshots/m12-full-product-module/`.
+- The local dev server returned `200` for all five M12 review routes.
+- The inspected first viewport reads as the AURA Auth product surface with clinic-day context, route tabs, Auth readiness metrics, local controls, and synthetic review-mode framing rather than a source-trace shell.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M11 RevCycle` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M12 Auth` as `Review`.
+- `M13 QualityGuard` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M13 or any other module.
+
+## M13 Product UI Module Review Checkpoint
+
+Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M13-S01` `/app/m13/qualityguard-registry`
+- `M13-S02` `/app/m13/care-gap-workbench`
+- `M13-S03` `/app/m13/measure-definition-studio`
+- `M13-S04` `/app/m13/structured-exclusion-panel`
+- `M13-S05` `/app/m13/outcome-trend-explorer`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- `docs/design-handoff/data-contracts.md`
+- `docs/design-handoff/component-needs.md`
+- `docs/design-handoff/figma-prompt.md`
+- `docs/design-handoff/backend-boundaries.md`
+- `apps/web/app/m13-shell-view.js`
+- `apps/web/app/m13-qualityguard-product-client.js`
+- `apps/web/src/m13-synthetic-qualityguard-slice.mjs`
+- `apps/web/src/state/useSyntheticQualityGuardStore.js`
+- `apps/web/src/product-ui/m13-product-module-smoke.mjs`
+- `apps/web/src/index.mjs`
+- `apps/web/src/index.d.ts`
+
+Implementation evidence:
+- M13 now renders a full-module QualityGuard product UI across all five source-backed routes.
+- The main M13 route experience is product UI, not a static source-trace shell.
+- The QualityGuard Registry shows synthetic visit cards, green/yellow/red/black distribution, quality readiness lanes, owner labels, due-window labels, measure context labels, care-gap review labels, exclusion placeholders, outcome trend source labels, selected quality detail, and a local action log.
+- The care-gap, measure definition, structured exclusion, and outcome trend routes have route-specific workbench content rather than the shared clinic-day renderer.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, QualityGuard item selection, evidence review, owner label assignment, quality-lane changes, care-gap notes, measure-boundary notes, exclusion notes, outcome trend notes, and section review labels.
+- All behavior is local synthetic UI state only.
+- No API calls, measure evaluation, care-gap classification, care-gap closure, quality task creation, exclusion recording, declination recording, measure publishing, quality score calculation, registry export, quality report submission, quality outreach, standing-order detection, clinical appropriateness determination, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, patient messaging, AI execution, clinical finalization, billing/coding/claim/order finalization, infection-control automation, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Browser verification:
+- Captured `M13-S01` through `M13-S05` screenshots under `.codex-session/screenshots/m13-full-product-module/`.
+- The local dev server returned `200` for all five M13 review routes.
+- The inspected first viewport reads as the AURA QualityGuard product surface with clinic-day context, route tabs, quality readiness metrics, local controls, and synthetic review-mode framing rather than a source-trace shell.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M12 Auth` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M13 QualityGuard` as `Review`.
+- `M15 CareOps` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M15 or any other module.
+
+## M15 Product UI Module Review Checkpoint
+
+Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M15-S01` `/app/m15/careops-eligibility-registry`
+- `M15-S02` `/app/m15/tcm-command-flow`
+- `M15-S03` `/app/m15/ccm-apcm-enrollment-panel`
+- `M15-S04` `/app/m15/rpm-device-board`
+- `M15-S05` `/app/m15/care-plan-builder`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- `docs/design-handoff/data-contracts.md`
+- `docs/design-handoff/component-needs.md`
+- `docs/design-handoff/figma-prompt.md`
+- `docs/design-handoff/backend-boundaries.md`
+- `apps/web/app/m15-shell-view.js`
+- `apps/web/app/m15-careops-product-client.js`
+- `apps/web/src/m15-synthetic-careops-slice.mjs`
+- `apps/web/src/state/useSyntheticCareOpsStore.js`
+- `apps/web/src/product-ui/m15-product-module-smoke.mjs`
+
+Implementation evidence:
+- M15 now renders a full-module CareOps product UI across all five source-backed routes.
+- The main M15 route experience is product UI, not a static source-trace shell.
+- The CareOps Eligibility Registry shows synthetic patient cards, green/yellow/red/black distribution, CareOps lanes, owner labels, due-window labels, program opportunity labels, consent readiness labels, draft care-plan labels, monthly activity boundaries, duplicate billing review labels, selected CareOps detail, and a local action log.
+- The TCM command flow, CCM/APCM enrollment panel, RPM device board, and care-plan builder routes have route-specific workbench content rather than the lighter continuity renderer.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, CareOps item selection, evidence review, owner label assignment, CareOps-lane changes, opportunity notes, TCM continuity notes, enrollment-boundary notes, RPM device-readiness notes, care-plan draft notes, and section review labels.
+- All behavior is local synthetic UI state only.
+- No API calls, eligibility detection, clinical appropriateness determination, payer coverage determination, care-program activation, care-management enrollment, consent capture, care-plan creation, care-plan approval, monthly service-period opening, monthly activity tracking, time threshold tracking, billing readiness calculation, duplicate billing clearance, TCM workflow start, RPM device assignment, care-management task routing, patient outreach, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, patient messaging, AI execution, clinical finalization, billing/coding/claim/order finalization, infection-control automation, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Browser verification:
+- Captured `M15-S01` through `M15-S05` screenshots under `.codex-session/screenshots/m15-full-product-module/`.
+- The local dev server returned `200` for all five M15 review routes.
+- The inspected first viewport reads as the AURA CareOps product surface with clinic-day context, route tabs, CareOps readiness metrics, local controls, and synthetic review-mode framing rather than a source-trace shell.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M13 QualityGuard` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M15 CareOps` as `Review`.
+- `M21 Charge Integrity` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M21 or any other module.
+
+## M21 Product UI Module Review Checkpoint
+
+Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M21-S01` `/app/m21/claimguard-prebill-board`
+- `M21-S02` `/app/m21/charge-candidate-queue`
+- `M21-S03` `/app/m21/documentation-gap-panel`
+- `M21-S04` `/app/m21/risk-adjustment-evidence-viewer`
+- `M21-S05` `/app/m21/denial-learning-console`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- `docs/design-handoff/data-contracts.md`
+- `docs/design-handoff/component-needs.md`
+- `docs/design-handoff/figma-prompt.md`
+- `docs/design-handoff/backend-boundaries.md`
+- `apps/web/app/m21-shell-view.js`
+- `apps/web/app/m21-charge-integrity-product-client.js`
+- `apps/web/src/state/useSyntheticChargeIntegrityStore.js`
+- `apps/web/src/product-ui/m21-product-module-smoke.mjs`
+
+Implementation evidence:
+- M21 now renders a full-module Charge Integrity product UI across all five source-backed routes.
+- The main M21 route experience is product UI, not a static source-trace shell.
+- The ClaimGuard Prebill Board shows synthetic patient cards, green/yellow/red/black distribution, Charge Integrity lanes, owner labels, due-window labels, charge candidate source labels, documentation support labels, coding review boundary labels, medical-necessity boundary labels, risk-evidence source labels, payer submission boundary labels, and a local action log.
+- The charge candidate queue, documentation gap panel, risk-adjustment evidence viewer, and denial learning console routes have route-specific workbench content rather than the lighter review renderer.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, Charge Integrity item selection, evidence review, owner label assignment, Charge Integrity lane changes, prebill notes, charge candidate notes, documentation notes, risk evidence notes, denial learning notes, and section review labels.
+- All behavior is local synthetic UI state only.
+- No API calls, claim-readiness scoring, charge candidate creation, charge creation, documentation hold creation, coding review completion, medical-necessity finalization, risk-adjustment finalization, denial root-cause logging, claim submission, payer submission, collections pressure, care denial, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, patient messaging, payer calls, AI execution, clinical finalization, billing/coding/claim/order finalization, infection-control automation, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Browser verification:
+- Captured `M21-S01` through `M21-S05` screenshots under `.codex-session/screenshots/m21-full-product-module/`.
+- The local dev server returned `200` for all five M21 review routes.
+- The inspected first viewport reads as the AURA Charge Integrity product surface with clinic-day context, route tabs, Charge Integrity metrics, local controls, and synthetic review-mode framing rather than a source-trace shell.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M15 CareOps` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M21 Charge Integrity` as `Review`.
+- `M33 Value Studio` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M33 or any other module.
+
+## M19 Product UI Module Review Checkpoint
+
+Status: Done.
+
+Routes implemented as product-first synthetic UI:
+- `M19-S01` `/app/m19/flow-command-center`
+- `M19-S02` `/app/m19/dynamic-sequence-optimizer`
+- `M19-S03` `/app/m19/staff-load-map`
+- `M19-S04` `/app/m19/bottleneck-root-cause-card`
+- `M19-S05` `/app/m19/autopilot-recommendation-queue`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- `docs/design-handoff/data-contracts.md`
+- `docs/design-handoff/component-needs.md`
+- `docs/design-handoff/figma-prompt.md`
+- `docs/design-handoff/backend-boundaries.md`
+- `apps/web/app/m19-shell-view.js`
+- `apps/web/app/m19-command-center-product-client.js`
+- `apps/web/src/m19-synthetic-command-center-slice.mjs`
+- `apps/web/src/state/useSyntheticCommandCenterStore.js`
+- `apps/web/src/product-ui/m19-product-module-smoke.mjs`
+- `apps/web/src/index.mjs`
+- `apps/web/src/index.d.ts`
+
+Implementation evidence:
+- M19 now renders a full-module Command Center product UI across all five source-backed routes.
+- The main M19 route experience is product UI, not a static source-trace shell or shared next-clinic-day renderer.
+- The Flow Command Center shows synthetic clinic-day flow cards, green/yellow/red/black distribution, flow lanes, owner labels, due-window labels, NP pod labels, MA pod labels, schedule pressure labels, room-state labels, staff-load labels, bottleneck labels, intervention boundary labels, autopilot governance labels, selected flow detail, and a local action log.
+- The Dynamic Sequence Optimizer, Staff Load Map, Bottleneck Root-Cause Card, and Autopilot Recommendation Queue routes have route-specific workbench content rather than the shared next-clinic-day renderer.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, generated source-detail controls, event labels, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, Command Center item selection, evidence review, owner label assignment, flow lane changes, recovery review notes, staff-load notes, bottleneck notes, autopilot governance notes, and section review labels.
+- All behavior is local synthetic UI state only.
+- No API calls, live RTLS ingestion, delay prediction, wait-time calculation, optimization recommendation, intervention approval, sequence changes, staff load updates, room assignment, staff rebalance, telehealth conversion, wait-time messaging, autopilot execution, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, patient messaging, payer calls, AI execution, clinical finalization, billing/coding/claim/order finalization, infection-control room release, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/m19-product-module-smoke.mjs`
+- `node apps/web/src/command-center-runtime-smoke.mjs`
+- `node apps/web/src/command-center-shells-smoke.mjs`
+- `node apps/web/src/next-clinic-day-vertical-slices-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Browser verification:
+- Captured `M19-S01` through `M19-S05` screenshots under `.codex-session/screenshots/m19-full-product-module/`.
+- The local dev server returned `200` for all five M19 review routes.
+- Browser HTML checks confirmed `data-m19-product-ui-finalized="true"`, `data-static-shell-primary="false"`, synthetic patient labels, and secondary source traceability.
+- Browser HTML checks confirmed the old `Controlled Runtime Shell Routes` and `Static source-trace route shell` primary markers are absent.
+- The inspected first viewport reads as the AURA Command Center product surface with clinic-day flow cards, readiness distribution, route tabs, local controls, and synthetic review-mode framing rather than a source-trace shell.
+
+Security note:
+- M19 remains synthetic review-only. Delay prediction, optimizer recommendations, intervention approval, staff rebalance, live RTLS, wait-time messaging, workflow routing, audit persistence, and autopilot execution remain disabled.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M33 Value Studio` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M19 Command Center` as `Review`.
+- `M14 InfectionShield` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M14 or any other module.
+
+## M33 Product UI Module Review Checkpoint
+
+Status: Done.
+
+Routes implemented as product-first synthetic UI:
+- `M33-S01` `/app/m33/value-based-contract-cockpit`
+- `M33-S02` `/app/m33/stars-and-hedis-performance-studio`
+- `M33-S03` `/app/m33/risk-adjustment-review-board`
+- `M33-S04` `/app/m33/payer-attribution-explorer`
+- `M33-S05` `/app/m33/incentive-opportunity-modeler`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- `docs/design-handoff/data-contracts.md`
+- `docs/design-handoff/component-needs.md`
+- `docs/design-handoff/figma-prompt.md`
+- `docs/design-handoff/backend-boundaries.md`
+- `apps/web/app/m33-shell-view.js`
+- `apps/web/app/m33-value-studio-product-client.js`
+- `apps/web/src/m33-synthetic-value-studio-slice.mjs`
+- `apps/web/src/state/useSyntheticValueStudioStore.js`
+- `apps/web/src/product-ui/m33-product-module-smoke.mjs`
+- `apps/web/src/index.mjs`
+- `apps/web/src/index.d.ts`
+
+Implementation evidence:
+- M33 now renders a full-module Value Studio product UI across all five source-backed routes.
+- The main M33 route experience is product UI, not a static source-trace shell or shared remaining-module renderer.
+- The Value-Based Contract Cockpit shows synthetic patient cards, green/yellow/red/black distribution, Value Studio lanes, owner labels, due-window labels, contract performance labels, Stars/HEDIS labels, quality gap boundary labels, risk-evidence boundary labels, attribution labels, incentive opportunity labels, payer reporting boundary labels, selected Value Studio detail, and a local action log.
+- The Stars/HEDIS performance studio, risk adjustment review board, payer attribution explorer, and incentive opportunity modeler routes have route-specific workbench content rather than the shared remaining-module depth renderer.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, Value Studio item selection, evidence review, owner label assignment, Value Studio lane changes, contract review notes, Stars/HEDIS notes, risk review notes, attribution review notes, incentive review notes, and section review labels.
+- All behavior is local synthetic UI state only.
+- No API calls, contract import, contract performance calculation, Stars/HEDIS publication, quality gap closure, risk adjustment actions, risk adjustment finalization, attribution updates, incentive modeling, incentive determination, payer export, payer submission, analytics computation, event emission/consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, patient messaging, payer calls, AI execution, clinical finalization, billing/coding/claim/order finalization, infection-control automation, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:generate`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Browser verification:
+- Captured `M33-S01` through `M33-S05` screenshots under `.codex-session/screenshots/m33-full-product-module/`.
+- The local dev server returned `200` for all five M33 review routes.
+- The inspected first viewport reads as the AURA Value Studio product surface with clinic-day context, route tabs, value-based review metrics, local controls, and synthetic review-mode framing rather than a source-trace shell.
+
+Security note:
+- `pnpm ci:security` completed successfully under the current high/critical gate and reported the existing moderate advisory as follow-up-only.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M21 Charge Integrity` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M33 Value Studio` as `Review`.
+- `M19 Command Center` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M19 or any other module.
+
 ## Current Build Phase
 
 Foundation build: source-of-truth traceability, monorepo checks, shared contracts, synthetic fixture metadata, deterministic shell-harness coverage reconciled across all first-build static-shell modules, resolved API response-envelope contract, source-derived API operation-stub registry metadata, resolved disabled API runtime-shell boundary metadata, type-only generated OpenAPI declarations for `@aura/api-client`, static event payload-schema readiness metadata, side-effect-free validation contracts, metadata-only runtime-planning contracts for `@aura/events`, metadata/test-first runtime-governance readiness contracts, metadata-only denied-action audit policy for future RBAC/ABAC enforcement, metadata-only audit storage/envelope policy for future audit persistence, metadata-only audit retention/redaction policy, metadata-only audit tenant-isolation/idempotency policy, metadata-only audit replay/dead-letter policy, metadata-only break-glass audit policy, metadata-only consent decision policy, metadata-only RBAC/audit healthcare-safety test policy, side-effect-free RBAC/ABAC evaluation preview contract, side-effect-free audit-envelope preview contract, side-effect-free denied-action trace consistency contract, metadata-only audit-persistence activation plan, metadata-only API runtime dependency/request boundary policy, controlled runtime-foundation tranches `SPEC_GAP-0055` through `SPEC_GAP-0074`, resolved canonical event vocabularies for M02, M14, M15, and M23, M07 API/event/RBAC/audit scaffold contracts, first static Next.js staff-web runtime shells, resolved M07 build-order route alignment, source-specified static detail blueprints for `M07-S01` through `M07-S05`, first M00 Admin Studio static runtime shell boundary, first M01 Trust static runtime shell boundary, first M03 Readiness Graph static runtime shell boundary, first M04 Work static runtime shell boundary, first M02 Flow RTLS static runtime shell and disabled mock-adapter boundary, first M08 FrontDesk static runtime shell boundary, first M11 RevCycle static runtime shell boundary, first M13 QualityGuard static runtime shell boundary, first M14 InfectionShield static runtime shell boundary, first M15 CareOps static runtime shell boundary, first M16 Rooming static runtime shell boundary, first M23 Copilot draft-only static runtime shell boundary, first M34 Developer Platform static runtime shell boundary, and static source-detail runtime shell boundaries for M17 NP Cockpit, M18 Patient Concierge, M19 Command Center, M20 AssetOps, and M21 Charge Integrity.
@@ -4015,6 +5292,69 @@ Focused API syntax and smoke checks passed after adding the dev listener, includ
 ## Next Stop Condition
 
 Stop for human review after full gates and a stacked draft PR. A later explicit SPEC_GAP is required before database-backed synthetic task persistence, auth/RBAC enforcement, audit/access-log persistence, production listener exposure, EHR/PM writeback, patient messaging, clinical behavior, billing/coding/claim behavior, infection-control behavior, AI behavior, or production use.
+
+# M07 Product UI Recovery Sprint Refresh
+
+## Status
+
+Implemented locally on 2026-05-27 as the active M07 product UI recovery pass. Broad generic static source-trace shell expansion is paused for this branch. The five M07 PreVisit routes remain the review target until they present product-first, high-fidelity synthetic clinic-operations UI with developer traceability secondary.
+
+This pass does not add persistence, API calls, event emission, database access, workflow routing, EHR/PM writeback, patient messaging, audit persistence, AI execution, RBAC enforcement, clinical finalization, billing/coding/claim behavior, infection-control release, or production behavior.
+
+## Source Artifacts
+
+- `AGENTS.md`
+- `docs/decisions/2026-05-18-product-ui-synthetic-runtime-mode.md`
+- `docs/decisions/2026-05-27-m07-product-ui-recovery-sprint.md`
+- `docs/spec-gaps/SPEC_GAP-0963-m07-product-ui-recovery-sprint.md`
+- `docs/design-handoff/data-contracts.md`
+- `apps/web/src/m07-synthetic-previsit-slice.mjs`
+- `apps/web/src/m07-task-state-runtime.mjs`
+- `apps/web/app/m07-operational-slice-client.js`
+- `apps/web/src/m07-product-ui-recovery-smoke.mjs`
+
+## Implementation Evidence
+
+- Patched the repo operating contract to make the M07 Product UI Recovery Sprint the active product UI priority and pause broad generic static shell expansion.
+- Added a dedicated M07 product UI recovery decision document.
+- Kept the existing five M07 route contracts and product UI surface.
+- Moved visible M07 task-review controls to React in-memory synthetic state only. Mark-reviewed and reset interactions still work for review, but they do not use browser storage and may reset on refresh.
+- Kept the process-local runtime foundation indicator as engineering evidence only; the browser product UI makes no network call.
+- Kept source/spec/route traceability in the developer drawer as a secondary surface.
+- Updated design handoff data contracts to reflect the current in-memory M07 sprint boundary.
+
+## Tests And Verification
+
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Focused web and full workspace gates passed. Web smoke coverage passed with 83 checks, including M07-specific assertions that product content renders before developer traceability, visible task review state is React in-memory only, no browser storage/network markers appear in the visible M07 product UI, and high-risk actions remain disabled. Next generated 183 static pages.
+
+Browser verification opened all five M07 routes locally:
+
+- `/app/m07/pre-visit-command-center`
+- `/app/m07/day-before-scrub-board`
+- `/app/m07/huddle-board`
+- `/app/m07/readiness-lock-console`
+- `/app/m07/np-handoff-builder`
+
+Screenshots were captured under `.codex-session/screenshots/m07-product-ui-recovery-sprint/`. Browser checks confirmed visible synthetic patient cards, readiness score content, in-memory task-state controls, secondary developer traceability, and local mark-reviewed/reset interaction with no `localStorage` text in the rendered UI.
+
+Generated controls remained fresh with `generatedSpecGaps: 0`; generated counts remained 36 modules, 180 screens, 180 routes, 1,278 OpenAPI operations, 262 database tables, 1,271 database indexes, 261 database triggers, 211 events, 1,800 RBAC permission grants, 338 test references, and 180 backlog items. `pnpm ci:security` passed the repository high/critical gate and continued to report one known moderate advisory as follow-up-only.
+
+## Next Stop Condition
+
+Stop after M07 is visually and interactively reviewable as AURA ClinicOS PreVisit product UI. A later explicit SPEC_GAP remains required before durable persistence, production API exposure, auth/RBAC enforcement, audit persistence, EHR/PM writeback, patient messaging, clinical behavior, billing/coding/claim behavior, infection-control behavior, AI behavior, or production use.
 
 # Spree 1111-1130: M07 Database Row Projection Preview
 
