@@ -12,82 +12,87 @@ One full module per review cycle.
 
 ## Current module
 
-M00 - AURA Admin Studio
+M01 - AURA Trust
 
 ## Current objective
 
-Build a high-fidelity synthetic product UI for the full M00 Admin Studio module.
+Build a high-fidelity synthetic product UI for the full M01 Trust module.
 
-## Required M00 routes
+## Required M01 routes
 
-- /app/m00/tenant-setup-wizard
-- /app/m00/feature-flag-matrix
-- /app/m00/rule-pack-publish-flow
-- /app/m00/configuration-diff-viewer
-- /app/m00/environment-readiness-board
+- /app/m01/role-builder
+- /app/m01/entra-group-mapping
+- /app/m01/access-review-queue
+- /app/m01/break-glass-console
+- /app/m01/consent-roi-viewer
 
-## Required M00 product experience
+## Required M01 product experience
 
 The user must see:
-- synthetic Admin Studio review cards;
-- green/yellow/red/black admin-readiness status;
-- review lanes for tenant setup, feature flags, rule packs, configuration diffs, environment readiness, admin-ready, and human-review-needed states;
+- synthetic Trust review cards;
+- green/yellow/red/black Trust-readiness status;
+- review lanes for role review, Entra mapping review, access review, break-glass review, consent/ROI review, trust-ready, and human-review-needed states;
 - owner assignments;
 - due windows;
-- tenant setup labels;
-- site labels;
-- service-line labels;
-- care-pod labels;
-- feature-flag labels;
-- configuration-profile labels;
-- policy-version labels;
-- role-bundle labels;
-- environment-readiness labels;
-- route-specific product workbenches for the tenant setup wizard, feature flag matrix, rule-pack publish flow, configuration diff viewer, and environment readiness board;
-- disabled tenant/site/service-line/care-pod creation, feature-flag mutation, configuration publishing, policy approval, role-bundle mutation, environment-readiness mutation, audit, event, database, workflow, writeback, external-integration, clinical, billing, infection-control, and AI controls;
+- role labels;
+- permission labels;
+- Entra mapping labels;
+- attribute-policy labels;
+- access-review labels;
+- consent artifact labels;
+- caregiver-access labels;
+- break-glass labels;
+- audit-metadata labels;
+- route-specific product workbenches for the role builder, Entra group mapping, access review queue, break-glass console, and consent/ROI viewer;
+- disabled authentication, authorization, RBAC evaluation, ABAC evaluation, consent evaluation, caregiver-access grants, break-glass opening or closing, audit logging, audit persistence, Entra calls, event, database, workflow, writeback, external-integration, patient-message, clinical, billing, infection-control, and AI controls;
 - local synthetic action log;
 - developer traceability as a secondary drawer.
 
 ## Allowed local synthetic actions
 
-- filter Admin Studio review items;
-- sort Admin Studio review items;
-- select synthetic Admin Studio review item;
-- open Admin Studio drawer;
-- mark synthetic Admin Studio evidence reviewed;
+- filter Trust review items;
+- sort Trust review items;
+- select synthetic Trust review item;
+- open Trust drawer;
+- mark synthetic Trust evidence reviewed;
 - assign synthetic owner label;
-- move synthetic Admin Studio lane;
-- add synthetic tenant note;
-- add synthetic feature-flag note;
-- add synthetic configuration note;
-- add synthetic policy note;
-- add synthetic role-bundle note;
-- add synthetic environment note.
+- move synthetic Trust lane;
+- add synthetic role note;
+- add synthetic Entra mapping note;
+- add synthetic access review note;
+- add synthetic consent note;
+- add synthetic break-glass note;
+- add synthetic privacy note.
 
 ## Forbidden runtime actions
 
 - API calls;
-- tenant creation;
-- site creation;
-- service-line creation;
-- care-pod creation;
-- feature-flag mutation;
-- configuration-profile publishing;
-- policy approval;
-- role-bundle mutation;
-- autopilot feature enablement;
-- environment readiness mutation;
+- Entra calls;
+- identity-provider calls;
+- authentication;
+- authorization;
+- RBAC evaluation;
+- ABAC evaluation;
+- RBAC enforcement;
+- ABAC enforcement;
+- attribute policy evaluation;
+- consent evaluation;
+- caregiver-access grants;
+- break-glass opening or closing;
+- audit event logging;
+- audit persistence;
 - event emission;
 - event consumption;
 - database writes;
-- audit persistence;
 - workflow routing;
 - EHR/PM writeback;
 - payer calls;
 - external integrations;
 - patient messaging;
-- RBAC enforcement;
-- ABAC enforcement;
+- role creation or update;
+- permission creation or update;
+- consent artifact creation or update;
+- break-glass event creation;
 - clinical/billing/coding/claim/order finalization;
 - medical necessity decisions;
 - infection-control overrides;
@@ -95,6 +100,6 @@ The user must see:
 
 ## Stop condition
 
-M00 is complete as a synthetic full module and is ready for user review.
+M01 is complete as a synthetic full module and is ready for user review.
 
-Do not proceed to M01, M25, or any other module until the user approves or says "Continue with the plan."
+Do not proceed to M25, M26, or any other module until the user approves or says "Continue with the plan."

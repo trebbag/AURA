@@ -404,3 +404,30 @@ Figma and frontend design must not decide or imply:
 - clinical, billing, coding, claim, order, medical-necessity, infection-control, final financial, legal, or AI behavior.
 
 M00 may display synthetic labels, local review state, source traceability, disabled action labels, Admin Studio placeholders, and role scaffolding only.
+
+## M01 AURA Trust Product UI Addendum
+
+Figma and frontend design must not decide or imply:
+- authentication;
+- authorization;
+- RBAC evaluation or enforcement;
+- ABAC evaluation or enforcement;
+- attribute policy evaluation;
+- consent evaluation;
+- caregiver-access grants;
+- break-glass opening or closing;
+- denied-action execution;
+- audit event logging or persistence;
+- Entra calls;
+- identity-provider calls;
+- SAML/OIDC behavior;
+- tenant isolation decisions;
+- database reads/writes;
+- API client transport;
+- event emission/consumption;
+- workflow routing;
+- EHR/PM writeback;
+- patient messaging;
+- clinical, billing, coding, claim, order, medical-necessity, infection-control, final financial, legal, or AI behavior.
+
+M01 may display synthetic labels, local review state, source traceability, disabled action labels, Trust placeholders, and role scaffolding only.

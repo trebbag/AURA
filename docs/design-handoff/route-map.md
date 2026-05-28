@@ -907,3 +907,14 @@ Routes:
 - `/app/m00/environment-readiness-board` - Environment readiness review without marking environments ready, persisting audit, or routing workflow.
 
 Required user actions are synthetic only: filter, sort, select Admin Studio cards, open the Admin drawer, mark evidence reviewed locally, assign owner labels, move local lane labels, and add tenant/feature-flag/configuration/policy/role-bundle/environment notes. Auth and role requirements are displayed as source-backed role labels only; no RBAC/ABAC enforcement, tenant isolation decision, configuration mutation, approval execution, audit persistence, cloud call, or admin runtime behavior is implemented.
+
+## M01 AURA Trust Product UI Addendum
+
+Routes:
+- `/app/m01/role-builder` - Role and permission review without role creation, permission updates, RBAC evaluation, or authorization behavior.
+- `/app/m01/entra-group-mapping` - Entra mapping review without Entra calls, authentication, identity-provider calls, or group mapping mutation.
+- `/app/m01/access-review-queue` - Access-review and denied-action metadata review without access decisions, denial execution, audit persistence, or workflow routing.
+- `/app/m01/break-glass-console` - Break-glass context review without opening sessions, closing sessions, creating break-glass events, or logging audit.
+- `/app/m01/consent-roi-viewer` - Consent and release-of-information review without consent evaluation, payload display, caregiver-access grants, or patient communication.
+
+Required user actions are synthetic only: filter, sort, select Trust cards, open the Trust drawer, mark evidence reviewed locally, assign owner labels, move local lane labels, and add role/Entra/access-review/consent/break-glass/privacy notes. Auth and role requirements are displayed as source-backed role labels only; no authentication, authorization, RBAC/ABAC enforcement, consent evaluation, break-glass runtime, audit persistence, identity-provider call, or Trust runtime behavior is implemented.

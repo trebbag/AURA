@@ -3305,3 +3305,29 @@ Displayed synthetic fields:
 Backend endpoint/server action used: none. The M00 product UI uses local in-memory synthetic state only. Do not expose real tenant identifiers, site identifiers, policy payloads, feature flag payloads, identity-provider records, credentials, secrets, tokens, audit payloads, cloud environment identifiers, clinical free text, billing free text, AI output, coordinates, or external IDs.
 
 Validation requirements: local owner and lane labels must come from the synthetic option set; evidence review is idempotent; local notes are display labels only and must not be sent to a server.
+
+## M01 AURA Trust Product UI Addendum
+
+Displayed synthetic fields:
+- `contextLabel`: example `Synthetic Trust Context A`; not editable.
+- `timeLabel`: example `08:00`; not editable.
+- `reviewTypeLabel`: example `Role builder review`; not editable.
+- `ownerLabel`: example `Security Reviewer`; editable only as local synthetic owner assignment.
+- `laneLabel`: examples `role_review`, `entra_mapping_review`, `access_review`, `break_glass_review`, `consent_roi_review`, `trust_ready`, `human_review_needed`; editable only as local synthetic lane movement.
+- `readinessLabel`: examples `readiness_green`, `readiness_yellow`, `readiness_red`, `readiness_black`; derived from local synthetic lane label.
+- `scoreLabel`: examples `90`, `72`, `43`, `17`; derived display label only, not access risk calculation.
+- `roleLabel`: example `role draft display label`; not editable except local role note.
+- `permissionLabel`: example `permission set display label`; display-only.
+- `entraMappingLabel`: example `Entra mapping display-only label`; not editable except local Entra note.
+- `attributePolicyLabel`: example `attribute policy review label`; display-only.
+- `accessReviewLabel`: example `access review queue label`; not editable except local access review note.
+- `consentLabel`: example `consent artifact presence label`; not editable except local consent note.
+- `caregiverAccessLabel`: example `caregiver access grant blocked label`; display-only.
+- `breakGlassLabel`: example `break-glass disabled label`; not editable except local break-glass note.
+- `auditLabel`: example `audit event display-only label`; display-only.
+- `dueWindowLabel`: examples `first wave`, `mid-morning`, `midday`, `afternoon`; not editable.
+- `auditRef`: always `not_persisted`.
+
+Backend endpoint/server action used: none. The M01 product UI uses local in-memory synthetic state only. Do not expose identity payload values, consent payload values, audit payload values, policy payload values, secrets, credentials, PHI, clinical text, financial text, authorization numbers, patient communications, AI output, coordinates, or external IDs.
+
+Validation requirements: local owner and lane labels must come from the synthetic option set; evidence review is idempotent; local notes are display labels only and must not be sent to a server.

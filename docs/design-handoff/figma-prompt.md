@@ -1129,3 +1129,28 @@ Required product objects:
 Visual goal: a commercial Admin Studio review console for implementation and governance teams. The UI should help reviewers see which setup artifacts are ready for human review, which need configuration or policy evidence, which are blocked for compliance review, and which actions remain disabled. Use operational density, compact badges, strong table/card hierarchy, and disabled action rails without making the main viewport feel like a spec dump.
 
 Forbidden design implications: do not show tenant creation, site creation, service-line creation, care-pod creation, feature-flag mutation, configuration publishing, policy approval, role-bundle mutation, environment readiness mutation, identity-provider calls, cloud-service calls, audit persistence, workflow launch, RBAC/ABAC enforcement, or production-readiness claims.
+
+## M01 AURA Trust Product UI Addendum
+
+Design five M01 AURA Trust screens as a synthetic identity, access, consent, privacy, and audit review workspace, not an authentication engine and not a static spec viewer:
+
+Routes:
+- `/app/m01/role-builder`
+- `/app/m01/entra-group-mapping`
+- `/app/m01/access-review-queue`
+- `/app/m01/break-glass-console`
+- `/app/m01/consent-roi-viewer`
+
+Required product objects:
+- synthetic Trust cards such as `Synthetic Trust Context A` through `Synthetic Trust Context F`;
+- readiness colors green/yellow/red/black;
+- owner labels such as `Security Reviewer`, `Identity Admin`, `Privacy Officer`, `Medical Director`, `Compliance Lead`, and `Trust Reviewer`;
+- lane labels such as `role_review`, `entra_mapping_review`, `access_review`, `break_glass_review`, `consent_roi_review`, `trust_ready`, and `human_review_needed`;
+- role labels, permission labels, Entra mapping labels, attribute-policy labels, access-review labels, consent labels, caregiver-access labels, break-glass labels, and audit-metadata labels;
+- selected-context drawer with local evidence review;
+- local synthetic action log;
+- collapsed developer trace drawer.
+
+Visual goal: a high-trust identity and privacy review console. The UI should help reviewers see which synthetic Trust packages are ready for human review, which need identity/access/consent evidence, which are blocked for compliance review, and which actions remain disabled. Use operational density, clear privacy hierarchy, compact badges, disabled action rails, and strong traceability without making the main viewport feel like a spec dump.
+
+Forbidden design implications: do not show real authentication, access approval, access denial execution, RBAC/ABAC evaluation, consent evaluation, caregiver access grants, break-glass session opening, Entra calls, identity-provider payloads, consent payloads, audit payloads, audit persistence, workflow launch, patient messaging, or production-readiness claims.

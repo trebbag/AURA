@@ -728,3 +728,15 @@ For all five M00 screens, the first viewport should feel like an Admin Studio co
 - `/app/m00/environment-readiness-board`: title `Environment Readiness Board`; primary CTA is local environment-readiness review; secondary actions add local environment notes and open source trace. No environment readiness mutation or audit persistence occurs.
 
 Mobile considerations: Admin Studio cards stack into a single-column review list, filters remain reachable above cards, selected detail drawer appears after the card grid, disabled runtime actions remain visible, and the dev trace drawer stays collapsed by default.
+
+## M01 AURA Trust Product UI Addendum
+
+For all five M01 screens, the first viewport should feel like a Trust, identity, access, consent, and privacy review workspace rather than an authentication engine or static spec viewer. Main sections include the product shell, route navigation, synthetic Trust context, readiness summary, synthetic Trust cards, selected-context drawer, readiness breakdown, route-specific panel, disabled runtime flags, local action log, and secondary dev trace drawer.
+
+- `/app/m01/role-builder`: title `Role Builder`; primary CTA is local role/permission evidence review; secondary actions assign Trust reviewer, move lane, add local role note, and open source trace. No role creation, permission update, RBAC evaluation, or authorization behavior occurs.
+- `/app/m01/entra-group-mapping`: title `Entra Group Mapping`; primary CTA is local Entra mapping evidence review; secondary actions add local Entra note and mark evidence reviewed. No Entra call, authentication, identity-provider call, or group mapping mutation occurs.
+- `/app/m01/access-review-queue`: title `Access Review Queue`; primary CTA is local access-review evidence review; secondary actions add local access review or privacy notes. No access decision, denial execution, audit persistence, or workflow routing occurs.
+- `/app/m01/break-glass-console`: title `Break-Glass Console`; primary CTA is local break-glass context review; secondary actions add local break-glass note. No break-glass opening or closing, session behavior, event creation, or audit logging occurs.
+- `/app/m01/consent-roi-viewer`: title `Consent/ROI Viewer`; primary CTA is local consent metadata review; secondary actions add local consent/privacy notes and open source trace. No consent evaluation, payload display, caregiver-access grant, or patient message occurs.
+
+Mobile considerations: Trust cards stack into a single-column review list, filters remain reachable above cards, selected detail drawer appears after the card grid, disabled runtime actions remain visible, and the dev trace drawer stays collapsed by default.

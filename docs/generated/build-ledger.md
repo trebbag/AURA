@@ -26,6 +26,70 @@ All real runtime side effects remain disabled.
 
 The default review cadence is now one full module per review cycle.
 
+## M01 Product UI Module Review Checkpoint
+
+Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M01-S01` `/app/m01/role-builder`
+- `M01-S02` `/app/m01/entra-group-mapping`
+- `M01-S03` `/app/m01/access-review-queue`
+- `M01-S04` `/app/m01/break-glass-console`
+- `M01-S05` `/app/m01/consent-roi-viewer`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- `docs/design-handoff/data-contracts.md`
+- `docs/design-handoff/component-needs.md`
+- `docs/design-handoff/backend-boundaries.md`
+- `docs/design-handoff/figma-prompt.md`
+- `apps/web/app/m01-shell-view.js`
+- `apps/web/app/m01-trust-product-client.js`
+- `apps/web/src/state/useSyntheticTrustStore.js`
+- `apps/web/src/product-ui/m01-product-module-smoke.mjs`
+
+Implementation evidence:
+- M01 now renders a full-module Trust product UI across all five source-backed routes.
+- The main M01 route experience is product UI, not a static source-trace shell.
+- The role builder, Entra group mapping, access review queue, break-glass console, and consent/ROI viewer each have route-specific workbench content.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic Trust item selection, evidence review, owner assignment, lane movement, local role/Entra/access-review/consent/break-glass/privacy notes, and local action log updates.
+- All behavior is local synthetic UI state only.
+- No API calls, Entra calls, identity-provider calls, authentication, authorization, RBAC evaluation, ABAC evaluation, RBAC/ABAC enforcement, attribute-policy evaluation, consent evaluation, caregiver-access grants, break-glass opening or closing, audit event logging, audit persistence, event emission/consumption, database writes, workflow routing, writeback, external integrations, patient messaging, role/permission mutation, consent artifact mutation, break-glass event creation, clinical finalization, billing/coding/claim/order finalization, medical-necessity decisions, infection-control overrides, AI behavior, or product runtime behavior were enabled.
+
+Healthcare, privacy, security, and compliance safety review:
+- The module is synthetic Trust review UI only.
+- It displays role, permission, Entra mapping, attribute-policy, access-review, consent, caregiver-access, break-glass, audit-metadata, and human-review labels only.
+- It does not authenticate users, authorize users, evaluate RBAC/ABAC, evaluate consent, grant caregiver access, open or close break-glass, log or persist audit, call Entra, call identity providers, or persist security state.
+- It does not display identity payload values, consent payload values, audit payload values, policy payload values, secrets, credentials, PHI, clinical text, financial text, authorization numbers, AI output, or patient communications.
+- It does not diagnose, order, code, bill, determine medical necessity, deny care, override infection-control policy, send patient communications, or make legal/financial conclusions.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/m01-product-module-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+
+Browser verification:
+- Captured `M01-S01` through `M01-S05` screenshots under `.codex-session/screenshots/m01-full-product-module/`.
+- The local dev server returned `200` for all five M01 review routes.
+- Screenshot verification confirmed the `data-m01-product-ui-finalized="true"` marker and confirmed source traceability appears after the synthetic Trust product content.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M00 Admin Studio` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M01 Trust` as `Review`.
+- `M25 Integration Hub` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M25, M26, or any other module.
+
 ## M00 Product UI Module Review Checkpoint
 
 Status: Review.

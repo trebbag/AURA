@@ -445,3 +445,20 @@ M00-specific component candidates to extract if this pattern repeats:
 - `AdminStudioStateCoverage` for loading, empty, ready, configuration-drift, policy-approval-required, environment-not-ready, permission-denied, and error states.
 
 Do not create components that imply tenant creation, site creation, service-line creation, care-pod creation, feature-flag mutation, configuration-profile publishing, policy approval, role-bundle mutation, environment readiness mutation, identity-provider calls, cloud-service calls, audit persistence, workflow routing, RBAC/ABAC enforcement, or writeback.
+
+## M01 AURA Trust Product UI Addendum
+
+Existing reusable pieces used by M01:
+- `AuraProductShell`
+- `DevTraceDrawer`
+- `ReadinessBadge`
+- `StatusChip`
+
+M01-specific component candidates to extract if this pattern repeats:
+- `TrustReviewCard` for synthetic role, permission, Entra mapping, attribute-policy, access-review, consent, caregiver-access, break-glass, and audit labels.
+- `TrustReviewDrawer` for selected-context evidence review and local owner/lane controls.
+- `TrustReadinessBreakdown` for role, permission, Entra mapping, attribute policy, access review, consent, caregiver access, break-glass, and audit-metadata labels.
+- `TrustRouteSpecificPanel` for role builder, Entra group mapping, access review queue, break-glass console, and consent/ROI viewer screen intent.
+- `TrustStateCoverage` for loading, empty, ready, consent-redacted, break-glass-disabled, permission-denied, and error states.
+
+Do not create components that imply authentication, authorization, RBAC evaluation, ABAC evaluation, consent evaluation, caregiver-access grants, break-glass opening or closing, Entra calls, identity-provider calls, audit persistence, event emission, workflow routing, database access, or writeback.
