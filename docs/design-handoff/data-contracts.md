@@ -3279,3 +3279,29 @@ Displayed synthetic fields:
 Backend endpoint/server action used: none. The M24 product UI uses local in-memory synthetic state only. Do not expose PHI, patient identifiers, raw model outputs, evaluation datasets, incident payloads, audit payloads, compliance-system records, secrets, tokens, tool payloads, clinical free text, billing free text, AI output, coordinates, or external IDs.
 
 Validation requirements: local owner and lane labels must come from the synthetic option set; evidence review is idempotent; local notes are display labels only and must not be sent to a server.
+
+## M00 AURA Admin Studio Product UI Addendum
+
+Displayed synthetic fields:
+- `artifactLabel`: example `Synthetic Admin Artifact A`; not editable.
+- `timeLabel`: example `08:00`; not editable.
+- `reviewTypeLabel`: example `Tenant setup wizard review`; not editable.
+- `ownerLabel`: example `Implementation Lead`; editable only as local synthetic owner assignment.
+- `laneLabel`: examples `tenant_setup_review`, `feature_flag_review`, `rule_pack_review`, `config_diff_review`, `environment_readiness_review`, `admin_ready`, `human_review_needed`; editable only as local synthetic lane movement.
+- `readinessLabel`: examples `readiness_green`, `readiness_yellow`, `readiness_red`, `readiness_black`; derived from local synthetic lane label.
+- `scoreLabel`: examples `91`, `73`, `44`, `18`; derived display label only, not runtime readiness calculation.
+- `tenantLabel`: example `reference tenant label`; not editable except local tenant note.
+- `siteLabel`: example `Reference Site 01`; display-only.
+- `serviceLineLabel`: example `primary care service-line draft`; display-only.
+- `carePodLabel`: example `four NP pods display label`; display-only.
+- `featureFlagLabel`: example `feature flag mutation blocked label`; not editable except local feature-flag note.
+- `configurationLabel`: example `configuration profile draft label`; not editable except local configuration note.
+- `policyLabel`: example `policy version approval blocked label`; not editable except local policy note.
+- `roleBundleLabel`: example `role bundle review label`; not editable except local role-bundle note.
+- `environmentLabel`: example `environment readiness not mutated`; not editable except local environment note.
+- `dueWindowLabel`: examples `first wave`, `mid-morning`, `midday`, `afternoon`; not editable.
+- `auditRef`: always `not_persisted`.
+
+Backend endpoint/server action used: none. The M00 product UI uses local in-memory synthetic state only. Do not expose real tenant identifiers, site identifiers, policy payloads, feature flag payloads, identity-provider records, credentials, secrets, tokens, audit payloads, cloud environment identifiers, clinical free text, billing free text, AI output, coordinates, or external IDs.
+
+Validation requirements: local owner and lane labels must come from the synthetic option set; evidence review is idempotent; local notes are display labels only and must not be sent to a server.

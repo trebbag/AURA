@@ -1104,3 +1104,28 @@ Required product objects:
 Visual goal: a cautious, high-trust governance review console. The UI should help reviewers see which synthetic model governance packages are ready for human review, which need source evidence, which are blocked for legal/compliance review, and which actions remain disabled. Use operational density, clear safety hierarchy, compact badges, disabled action rails, and strong traceability without making the main viewport feel like a spec dump.
 
 Forbidden design implications: do not show model approvals, live AI outputs, real evaluation metrics, bias/drift calculations, incident records, evidence-pack generation, regulatory conclusions, legal conclusions, audit persistence, workflow launch, or production-readiness claims.
+
+## M00 AURA Admin Studio Product UI Addendum
+
+Design five M00 AURA Admin Studio screens as a synthetic configuration and tenant-readiness review workspace, not a tenant creation engine and not a static spec viewer:
+
+Routes:
+- `/app/m00/tenant-setup-wizard`
+- `/app/m00/feature-flag-matrix`
+- `/app/m00/rule-pack-publish-flow`
+- `/app/m00/configuration-diff-viewer`
+- `/app/m00/environment-readiness-board`
+
+Required product objects:
+- synthetic admin cards such as `Synthetic Admin Artifact A` through `Synthetic Admin Artifact F`;
+- readiness colors green/yellow/red/black;
+- owner labels such as `Platform Admin`, `Implementation Lead`, `Compliance Lead`, `IT Admin`, `Ops Director`, `Admin Reviewer`, and `Governance Chair`;
+- lane labels such as `tenant_setup_review`, `feature_flag_review`, `rule_pack_review`, `config_diff_review`, `environment_readiness_review`, `admin_ready`, and `human_review_needed`;
+- tenant setup labels, site labels, service-line labels, care-pod labels, feature-flag labels, configuration-profile labels, policy-version labels, role-bundle labels, and environment-readiness labels;
+- selected-artifact drawer with local evidence review;
+- local synthetic action log;
+- collapsed developer trace drawer.
+
+Visual goal: a commercial Admin Studio review console for implementation and governance teams. The UI should help reviewers see which setup artifacts are ready for human review, which need configuration or policy evidence, which are blocked for compliance review, and which actions remain disabled. Use operational density, compact badges, strong table/card hierarchy, and disabled action rails without making the main viewport feel like a spec dump.
+
+Forbidden design implications: do not show tenant creation, site creation, service-line creation, care-pod creation, feature-flag mutation, configuration publishing, policy approval, role-bundle mutation, environment readiness mutation, identity-provider calls, cloud-service calls, audit persistence, workflow launch, RBAC/ABAC enforcement, or production-readiness claims.

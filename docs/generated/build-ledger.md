@@ -26,6 +26,69 @@ All real runtime side effects remain disabled.
 
 The default review cadence is now one full module per review cycle.
 
+## M00 Product UI Module Review Checkpoint
+
+Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M00-S01` `/app/m00/tenant-setup-wizard`
+- `M00-S02` `/app/m00/feature-flag-matrix`
+- `M00-S03` `/app/m00/rule-pack-publish-flow`
+- `M00-S04` `/app/m00/configuration-diff-viewer`
+- `M00-S05` `/app/m00/environment-readiness-board`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- `docs/design-handoff/data-contracts.md`
+- `docs/design-handoff/component-needs.md`
+- `docs/design-handoff/backend-boundaries.md`
+- `docs/design-handoff/figma-prompt.md`
+- `apps/web/app/m00-shell-view.js`
+- `apps/web/app/m00-admin-studio-product-client.js`
+- `apps/web/src/state/useSyntheticAdminStudioStore.js`
+- `apps/web/src/product-ui/m00-product-module-smoke.mjs`
+
+Implementation evidence:
+- M00 now renders a full-module Admin Studio product UI across all five source-backed routes.
+- The main M00 route experience is product UI, not a static source-trace shell.
+- The tenant setup wizard, feature flag matrix, rule-pack publish flow, configuration diff viewer, and environment readiness board each have route-specific workbench content.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic Admin Studio item selection, evidence review, owner assignment, lane movement, local tenant/feature-flag/configuration/policy/role-bundle/environment notes, and local action log updates.
+- All behavior is local synthetic UI state only.
+- No API calls, tenant creation, site creation, service-line creation, care-pod creation, feature-flag mutation, configuration-profile publishing, policy approval, role-bundle mutation, autopilot feature enablement, environment-readiness mutation, event emission/consumption, database writes, audit persistence, workflow routing, writeback, external integrations, patient messaging, RBAC/ABAC enforcement, clinical finalization, billing/coding/claim/order finalization, medical-necessity decisions, infection-control overrides, AI behavior, or product runtime behavior were enabled.
+
+Healthcare, security, and compliance safety review:
+- The module is synthetic Admin Studio review UI only.
+- It displays tenant, site, service-line, care-pod, feature-flag, configuration-profile, policy-version, role-bundle, and environment-readiness labels only.
+- It does not create tenants, create sites, mutate feature flags, publish configuration, approve policies, update role bundles, mark environments ready, call identity providers, call cloud services, persist audit, or enforce RBAC/ABAC.
+- It does not diagnose, order, code, bill, determine medical necessity, deny care, override infection-control policy, send patient communications, or make legal/financial conclusions.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/m00-product-module-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+
+Browser verification:
+- Captured `M00-S01` through `M00-S05` screenshots under `.codex-session/screenshots/m00-full-product-module/`.
+- The local dev server returned `200` for all five M00 review routes.
+- Screenshot verification confirmed the `data-m00-product-ui-finalized="true"` marker and confirmed source traceability appears after the synthetic Admin Studio product content.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M24 AI Governance` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M00 Admin Studio` as `Review`.
+- `M01 Trust` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M01, M25, or any other module.
+
 ## M24 Product UI Module Review Checkpoint
 
 Status: Review.

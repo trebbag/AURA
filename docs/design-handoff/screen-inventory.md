@@ -716,3 +716,15 @@ For all five M24 screens, the first viewport should feel like a model governance
 - `/app/m24/regulatory-boundary-board`: title `Regulatory Boundary Board`; primary CTA is local regulatory-boundary review; secondary actions add local boundary note and open source trace. No regulatory conclusion or evidence pack generation occurs.
 
 Mobile considerations: model governance cards stack into a single-column review list, filters remain reachable above cards, selected detail drawer appears after the card grid, disabled runtime actions remain visible, and the dev trace drawer stays collapsed by default.
+
+## M00 AURA Admin Studio Product UI Addendum
+
+For all five M00 screens, the first viewport should feel like an Admin Studio configuration review workspace rather than a setup engine or static spec viewer. Main sections include the product shell, route navigation, synthetic Admin Studio context, readiness summary, synthetic admin artifact cards, selected-artifact drawer, readiness breakdown, route-specific panel, disabled runtime flags, local action log, and secondary dev trace drawer.
+
+- `/app/m00/tenant-setup-wizard`: title `Tenant Setup Wizard`; primary CTA is local setup evidence review; secondary actions assign admin reviewer, move lane, add local tenant/config notes, and open source trace. No tenant, site, service-line, or care-pod creation occurs.
+- `/app/m00/feature-flag-matrix`: title `Feature Flag Matrix`; primary CTA is local feature-flag evidence review; secondary actions add local feature-flag notes and mark evidence reviewed. No feature flag mutation occurs.
+- `/app/m00/rule-pack-publish-flow`: title `Rule-Pack Publish Flow`; primary CTA is local rule-pack/policy review; secondary actions add local policy or configuration notes. No configuration publish or policy approval occurs.
+- `/app/m00/configuration-diff-viewer`: title `Configuration Diff Viewer`; primary CTA is local diff evidence review; secondary actions add local configuration, role-bundle, or environment notes. No diff application or writeback occurs.
+- `/app/m00/environment-readiness-board`: title `Environment Readiness Board`; primary CTA is local environment-readiness review; secondary actions add local environment notes and open source trace. No environment readiness mutation or audit persistence occurs.
+
+Mobile considerations: Admin Studio cards stack into a single-column review list, filters remain reachable above cards, selected detail drawer appears after the card grid, disabled runtime actions remain visible, and the dev trace drawer stays collapsed by default.

@@ -376,3 +376,31 @@ Figma and frontend design must not decide or imply:
 - clinical, billing, coding, claim, order, medical-necessity, infection-control, final financial, or legal behavior.
 
 M24 may display synthetic labels, local review state, source traceability, disabled action labels, model-governance placeholders, and role scaffolding only.
+
+## M00 AURA Admin Studio Product UI Addendum
+
+Figma and frontend design must not decide or imply:
+- tenant creation;
+- site creation;
+- service-line creation;
+- care-pod creation;
+- feature-flag mutation;
+- configuration-profile publishing;
+- policy approval;
+- role-bundle mutation;
+- autopilot feature enablement;
+- environment readiness mutation;
+- tenant isolation decisions;
+- RBAC/ABAC enforcement;
+- identity-provider calls;
+- cloud-service calls;
+- audit persistence;
+- database reads/writes;
+- API client transport;
+- event emission/consumption;
+- workflow routing;
+- EHR/PM writeback;
+- patient messaging;
+- clinical, billing, coding, claim, order, medical-necessity, infection-control, final financial, legal, or AI behavior.
+
+M00 may display synthetic labels, local review state, source traceability, disabled action labels, Admin Studio placeholders, and role scaffolding only.

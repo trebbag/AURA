@@ -896,3 +896,14 @@ Routes:
 - `/app/m24/regulatory-boundary-board` - Regulatory boundary metadata review without regulatory conclusions, evidence-pack publication, or incident opening.
 
 Required user actions are synthetic only: filter, sort, select Govern cards, open the Govern drawer, mark evidence reviewed locally, assign owner labels, move local lane labels, and add model-card/risk/bias-drift/evidence/boundary/incident notes. Auth and role requirements are displayed as source-backed role labels only; no RBAC/ABAC enforcement, governance execution, or compliance runtime behavior is implemented.
+
+## M00 AURA Admin Studio Product UI Addendum
+
+Routes:
+- `/app/m00/tenant-setup-wizard` - Tenant, site, service-line, and care-pod setup review without creating tenants, sites, service lines, or care pods.
+- `/app/m00/feature-flag-matrix` - Feature-flag readiness review without enabling, disabling, or mutating feature flags.
+- `/app/m00/rule-pack-publish-flow` - Rule-pack and configuration publish review without publishing configuration profiles or approving policy versions.
+- `/app/m00/configuration-diff-viewer` - Configuration, policy, role-bundle, and environment diff review without applying diffs or writeback.
+- `/app/m00/environment-readiness-board` - Environment readiness review without marking environments ready, persisting audit, or routing workflow.
+
+Required user actions are synthetic only: filter, sort, select Admin Studio cards, open the Admin drawer, mark evidence reviewed locally, assign owner labels, move local lane labels, and add tenant/feature-flag/configuration/policy/role-bundle/environment notes. Auth and role requirements are displayed as source-backed role labels only; no RBAC/ABAC enforcement, tenant isolation decision, configuration mutation, approval execution, audit persistence, cloud call, or admin runtime behavior is implemented.

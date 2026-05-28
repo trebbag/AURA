@@ -428,3 +428,20 @@ M24-specific component candidates to extract if this pattern repeats:
 - `GovernStateCoverage` for loading, empty, ready, degraded/source-stale/evidence-missing, permission-denied, and error states.
 
 Do not create components that imply governance execution, model registry mutation, bias/drift evaluation, evidence-pack generation, AI incident logging, regulatory conclusions, audit persistence, workflow routing, external compliance-system calls, or writeback.
+
+## M00 AURA Admin Studio Product UI Addendum
+
+Existing reusable pieces used by M00:
+- `AuraProductShell`
+- `DevTraceDrawer`
+- `ReadinessBadge`
+- `StatusChip`
+
+M00-specific component candidates to extract if this pattern repeats:
+- `AdminStudioReviewCard` for synthetic tenant, site, service-line, care-pod, feature-flag, configuration, policy, role-bundle, and environment labels.
+- `AdminStudioReviewDrawer` for selected-artifact evidence review and local owner/lane controls.
+- `AdminStudioReadinessBreakdown` for tenant setup, site, service-line, care-pod, feature-flag, configuration, policy-version, role-bundle, and environment-readiness labels.
+- `AdminStudioRouteSpecificPanel` for tenant setup wizard, feature flag matrix, rule-pack publish flow, configuration diff viewer, and environment readiness board screen intent.
+- `AdminStudioStateCoverage` for loading, empty, ready, configuration-drift, policy-approval-required, environment-not-ready, permission-denied, and error states.
+
+Do not create components that imply tenant creation, site creation, service-line creation, care-pod creation, feature-flag mutation, configuration-profile publishing, policy approval, role-bundle mutation, environment readiness mutation, identity-provider calls, cloud-service calls, audit persistence, workflow routing, RBAC/ABAC enforcement, or writeback.
