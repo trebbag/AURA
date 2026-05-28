@@ -331,3 +331,28 @@ Figma and frontend design must not decide or imply:
 - clinical, billing, coding, claim, order, medical-necessity, payer, patient-message, or AI behavior.
 
 M22 may display synthetic labels, local review state, source traceability, disabled action labels, and role scaffolding only.
+## M23 AURA Copilot Product UI Addendum
+
+Figma and frontend design must not decide or imply:
+- model gateway behavior;
+- Azure OpenAI calls;
+- RAG retrieval;
+- source text display;
+- prompt execution;
+- tool execution;
+- agent runs;
+- generated AI output;
+- confidence calculation;
+- risk classification;
+- source attribution execution;
+- output approval or rejection execution;
+- prompt version publication;
+- model evaluation;
+- hallucination, bias, or drift detection;
+- AI audit persistence;
+- workflow routing;
+- EHR/PM writeback;
+- patient messaging;
+- clinical, billing, coding, claim, order, medical-necessity, infection-control, final financial, or legal behavior.
+
+M23 may display synthetic labels, local review state, source traceability, disabled action labels, draft-only placeholders, and role scaffolding only.

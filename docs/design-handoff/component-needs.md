@@ -396,3 +396,19 @@ M22-specific component candidates to extract if this pattern repeats:
 - `IntelligenceStateCoverage` for loading, empty, ready, degraded, permission-denied, and error states.
 
 Do not create components that imply live metric computation, dashboard export, forecast execution, insight generation, model execution, warehouse refresh, or persisted metric snapshots.
+## M23 AURA Copilot Product UI Addendum
+
+Existing reusable pieces used by M23:
+- `AuraProductShell`
+- `DevTraceDrawer`
+- `ReadinessBadge`
+- `StatusChip`
+
+M23-specific component candidates to extract if this pattern repeats:
+- `CopilotReviewCard` for synthetic draft, prompt, source, model, tool, review, and safety labels.
+- `CopilotReviewDrawer` for selected-case evidence review and local owner/lane controls.
+- `CopilotReadinessBreakdown` for prompt, source, model, tool, human-review, safety, and draft-placeholder labels.
+- `CopilotRouteSpecificPanel` for Copilot panel, agent run inspector, prompt registry, tool approval, and RAG source viewer screen intent.
+- `CopilotStateCoverage` for loading, empty, ready, degraded/model-unavailable/source-missing, permission-denied, and error states.
+
+Do not create components that imply model calls, generated output, RAG retrieval, tool execution, prompt publication, output approval/rejection execution, audit persistence, workflow routing, source text display, or writeback.

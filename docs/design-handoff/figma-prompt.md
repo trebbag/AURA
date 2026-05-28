@@ -1056,3 +1056,27 @@ Required product objects:
 Visual goal: an executive/operational cockpit that helps leaders see which synthetic intelligence surfaces are ready for review, which need source evidence, and which are blocked for human review. Use calm operational density, clear cards/tables, compact badges, and strong hierarchy. Keep all disabled runtime actions visibly non-executable but secondary to the product experience.
 
 Forbidden design implications: do not show live analytics, real metric values, patient cohorts, PHI, warehouse refresh, AI-generated insights, forecast execution, dashboard export, audit persistence, workflow launch, or production-readiness claims.
+## M23 AURA Copilot Product UI Addendum
+
+Design five M23 AURA Copilot screens as a synthetic draft-only AI operations review surface, not a generated-answer product and not a static spec viewer:
+
+Routes:
+- `/app/m23/copilot-panel`
+- `/app/m23/agent-run-inspector`
+- `/app/m23/prompt-registry`
+- `/app/m23/tool-approval-queue`
+- `/app/m23/rag-source-viewer`
+
+Required product objects:
+- synthetic review cards such as `Synthetic Copilot Case A` through `Synthetic Copilot Case E`;
+- readiness colors green/yellow/red/black;
+- owner labels such as `Medical Director`, `Compliance Lead`, `AI Governance Reviewer`, `Security Reviewer`, `Source Librarian`, and `Human Reviewer`;
+- lane labels such as `draft_review`, `run_trace_review`, `source_review`, `tool_review`, `rag_source_review`, `prompt_review`, `copilot_ready`, and `human_review_needed`;
+- prompt template labels, source evidence labels, model policy labels, tool policy labels, human-review labels, safety-gate labels, and draft-placeholder labels;
+- selected-case drawer with local evidence review;
+- local synthetic action log;
+- collapsed developer trace drawer.
+
+Visual goal: a cautious, high-trust Copilot governance and review workspace. The UI should help reviewers see what is draft-only, what needs source or safety review, and which AI/runtime actions remain blocked. Use operational density, clear safety hierarchy, compact badges, disabled action rails, and strong traceability without making the main viewport feel like a spec dump.
+
+Forbidden design implications: do not show generated answers, live prompts, source text chunks, model output, tool payloads, patient records, PHI, model calls, RAG retrieval, tool execution, prompt publication, output approval/rejection execution, audit persistence, workflow launch, or production-readiness claims.

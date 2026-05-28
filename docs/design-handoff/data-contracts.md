@@ -3233,3 +3233,26 @@ Displayed synthetic fields:
 Backend endpoint/server action used: none. The M22 product UI uses local in-memory synthetic state only. Do not expose PHI, patient identifiers, member IDs, claim IDs, payload snippets, secrets, tokens, live analytics values, raw metric values, clinical free text, billing free text, AI output, coordinates, or external IDs.
 
 Validation requirements: local owner and lane labels must come from the synthetic option set; evidence review is idempotent; local notes are display labels only and must not be sent to a server.
+## M23 AURA Copilot Product UI Addendum
+
+Displayed synthetic fields:
+- `caseLabel`: example `Synthetic Copilot Case A`; not editable.
+- `timeLabel`: example `08:00`; not editable.
+- `reviewTypeLabel`: example `Draft-only copilot panel review`; not editable.
+- `ownerLabel`: example `Medical Director`; editable only as local synthetic owner assignment.
+- `laneLabel`: examples `draft_review`, `run_trace_review`, `source_review`, `tool_review`, `rag_source_review`, `prompt_review`, `copilot_ready`, `human_review_needed`; editable only as local synthetic lane movement.
+- `readinessLabel`: examples `readiness_green`, `readiness_yellow`, `readiness_red`, `readiness_black`; derived from local synthetic lane label.
+- `scoreLabel`: examples `88`, `72`, `41`, `15`; derived display label only, not confidence calculation.
+- `promptLabel`: example `prompt template display label`; not editable except local prompt note.
+- `sourceLabel`: example `source evidence placeholder label`; not editable except local source note.
+- `modelLabel`: example `model unavailable display label`; not editable.
+- `toolLabel`: example `tool execution blocked label`; not editable except local tool note.
+- `reviewLabel`: example `human review required label`; not editable except local review note.
+- `safetyLabel`: example `safety gate display label`; not editable except local safety note.
+- `outputLabel`: example `draft placeholder only label`; display placeholder only, never generated output.
+- `dueWindowLabel`: examples `first wave`, `mid-morning`, `midday`, `afternoon`; not editable.
+- `auditRef`: always `not_persisted`.
+
+Backend endpoint/server action used: none. The M23 product UI uses local in-memory synthetic state only. Do not expose PHI, patient identifiers, raw prompts, prompt payloads, source text, retrieved chunks, model outputs, generated answers, secrets, tokens, tool payloads, clinical free text, billing free text, AI output, coordinates, or external IDs.
+
+Validation requirements: local owner and lane labels must come from the synthetic option set; evidence review is idempotent; local notes are display labels only and must not be sent to a server.

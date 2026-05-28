@@ -876,3 +876,13 @@ Routes:
 - `/app/m22/metric-drilldown-workbench` - Metric drilldown evidence review without dashboard export, persisted snapshots, or warehouse queries.
 
 Required user actions are synthetic only: filter, sort, select cohort cards, open the Intelligence drawer, mark evidence reviewed locally, assign owner labels, move local lane labels, and add metric/quality/equity/forecast/drilldown notes. Auth and role requirements are displayed as source-backed role labels only; no RBAC/ABAC enforcement is implemented in this synthetic UI module.
+## M23 AURA Copilot Product UI Addendum
+
+Routes:
+- `/app/m23/copilot-panel` - Draft-only Copilot context review without model calls, prompt execution, or generated output.
+- `/app/m23/agent-run-inspector` - Synthetic run trace review without agent execution, tool execution, event emission, or audit persistence.
+- `/app/m23/prompt-registry` - Prompt version and governance placeholder review without prompt publication, model evaluation, or prompt execution.
+- `/app/m23/tool-approval-queue` - Tool request and human-review gate review without tool approval execution, workflow routing, or writeback.
+- `/app/m23/rag-source-viewer` - Source metadata and retrieval guardrail review without RAG retrieval, source text display, model calls, or source export.
+
+Required user actions are synthetic only: filter, sort, select Copilot cards, open the Copilot drawer, mark evidence reviewed locally, assign owner labels, move local lane labels, and add prompt/source/tool/safety/review notes. Auth and role requirements are displayed as source-backed role labels only; no RBAC/ABAC enforcement or AI runtime behavior is implemented.

@@ -694,3 +694,14 @@ For all five M22 screens, the first viewport should feel like an executive intel
 - `/app/m22/metric-drilldown-workbench`: title `Metric Drilldown Workbench`; primary CTA is local drilldown evidence review; secondary actions add local drilldown note and open source trace. No dashboard export or warehouse query occurs.
 
 Mobile considerations: cohort cards stack into a single-column review list, filters remain reachable above cards, selected detail drawer appears after the card grid, and the dev trace drawer stays collapsed by default.
+## M23 AURA Copilot Product UI Addendum
+
+For all five M23 screens, the first viewport should feel like a draft-only AI operations review surface rather than a generated-output interface. Main sections include the product shell, route navigation, synthetic Copilot context, readiness summary, synthetic Copilot cards, selected-case drawer, readiness breakdown, route-specific panel, disabled runtime flags, local action log, and secondary dev trace drawer.
+
+- `/app/m23/copilot-panel`: title `Copilot Panel`; primary CTA is local evidence review; secondary actions assign human reviewer, move lane, add local prompt/source/safety notes, and open source trace. No model call or generated output occurs.
+- `/app/m23/agent-run-inspector`: title `Agent Run Inspector`; primary CTA is local run-trace evidence review; secondary actions add local safety or tool notes. No agent, prompt, tool, event, or audit runtime occurs.
+- `/app/m23/prompt-registry`: title `Prompt Registry`; primary CTA is local prompt governance review; secondary actions add local prompt note and mark evidence reviewed. No prompt publication or model evaluation occurs.
+- `/app/m23/tool-approval-queue`: title `Tool Approval Queue`; primary CTA is local tool-policy review; secondary actions add local tool note and assign reviewer. No approval execution, rejection execution, workflow routing, or writeback occurs.
+- `/app/m23/rag-source-viewer`: title `RAG Source Viewer`; primary CTA is local source metadata review; secondary actions add local source note and open source trace. No RAG retrieval, source text display, or model call occurs.
+
+Mobile considerations: Copilot cards stack into a single-column safety review list, filters remain reachable above cards, selected detail drawer appears after the card grid, disabled runtime actions remain visible, and the dev trace drawer stays collapsed by default.

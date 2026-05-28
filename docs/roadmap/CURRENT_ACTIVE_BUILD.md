@@ -4,7 +4,7 @@ Status: Review
 
 ## Active phase
 
-Phase 2 - Revenue, quality, and care-management UI
+Phase 4 - Patient, virtual care, and AI UI
 
 ## Current default build unit
 
@@ -12,65 +12,73 @@ One full module per review cycle.
 
 ## Current module
 
-M22 - AURA Intelligence
+M23 - AURA Copilot UI
 
 ## Current objective
 
-Build a high-fidelity synthetic product UI for the full M22 Analytics, Outcomes, Revenue, Quality, Equity, and Executive Intelligence module.
+Build a high-fidelity synthetic product UI for the full M23 AI Agent Runtime, Copilots, RAG, Prompt Registry, and Human-in-the-Loop Automation module.
 
-## Required M22 routes
+## Required M23 routes
 
-- /app/m22/executive-intelligence-dashboard
-- /app/m22/quality-revenue-outcomes-cockpit
-- /app/m22/equity-stratification-explorer
-- /app/m22/forecasting-studio
-- /app/m22/metric-drilldown-workbench
+- /app/m23/copilot-panel
+- /app/m23/agent-run-inspector
+- /app/m23/prompt-registry
+- /app/m23/tool-approval-queue
+- /app/m23/rag-source-viewer
 
-## Required M22 product experience
+## Required M23 product experience
 
 The user must see:
-- synthetic Intelligence review cards;
-- green/yellow/red/black intelligence-readiness status;
-- review lanes for executive review, metric review, equity review, forecasting review, drilldown review, intelligence-ready, and human-review-needed states;
+- synthetic Copilot review cards;
+- green/yellow/red/black Copilot-readiness status;
+- review lanes for draft review, run-trace review, source review, tool review, RAG source review, prompt review, copilot-ready, and human-review-needed states;
 - owner assignments;
 - due windows;
-- metric snapshot labels;
-- quality, revenue, and outcomes trend labels;
-- equity stratification labels;
-- forecast scenario labels;
-- metric drilldown labels;
-- route-specific product workbenches for executive dashboard, quality/revenue/outcomes cockpit, equity explorer, forecasting studio, and metric drilldown;
-- disabled analytics computation, metric refresh, insight generation, forecasting, dashboard export, improvement workflow, warehouse, predictive model, event, audit, database, workflow, writeback, and AI controls;
+- prompt template labels;
+- source evidence labels;
+- model policy labels;
+- tool policy labels;
+- human-review labels;
+- safety-gate labels;
+- draft-placeholder labels;
+- route-specific product workbenches for Copilot panel, agent run inspector, prompt registry, tool approval queue, and RAG source viewer;
+- disabled model gateway, Azure OpenAI, RAG retrieval, prompt execution, tool execution, agent run, AI output generation, approval, rejection, prompt publication, model evaluation, hallucination/bias/drift detection, event, audit, database, workflow, writeback, patient-message, clinical, billing, and legal/financial conclusion controls;
 - local synthetic action log;
 - developer traceability as a secondary drawer.
 
 ## Allowed local synthetic actions
 
-- filter Intelligence items;
-- sort Intelligence items;
-- select synthetic Intelligence review item;
-- open Intelligence drawer;
-- mark synthetic Intelligence evidence reviewed;
+- filter Copilot review items;
+- sort Copilot review items;
+- select synthetic Copilot review item;
+- open Copilot drawer;
+- mark synthetic Copilot evidence reviewed;
 - assign synthetic owner label;
-- move synthetic Intelligence lane;
-- add synthetic metric note;
-- add synthetic quality note;
-- add synthetic equity note;
-- add synthetic forecast note;
-- add synthetic drilldown note.
+- move synthetic Copilot lane;
+- add synthetic prompt note;
+- add synthetic source note;
+- add synthetic tool note;
+- add synthetic safety note;
+- add synthetic human-review note.
 
 ## Forbidden runtime actions
 
 - API calls;
-- analytics computation;
-- metric refresh;
-- insight generation;
-- forecasting;
-- dashboard export;
-- improvement workflow launch;
-- analytics warehouse calls;
-- metric snapshot publication;
-- predictive model runs;
+- model gateway calls;
+- Azure OpenAI calls;
+- RAG retrieval;
+- prompt execution;
+- tool execution;
+- agent runs;
+- AI output generation;
+- risk classification;
+- confidence calculation;
+- source attribution execution;
+- output approval or rejection execution;
+- prompt version publication;
+- model evaluation;
+- hallucination detection;
+- bias or drift detection;
 - event emission;
 - event consumption;
 - database writes;
@@ -79,12 +87,13 @@ The user must see:
 - EHR/PM writeback;
 - payer calls;
 - patient messaging;
-- AI execution;
 - clinical/billing/coding/claim/order finalization;
-- medical necessity decisions.
+- medical necessity decisions;
+- infection-control overrides;
+- final financial or legal conclusions.
 
 ## Stop condition
 
-M22 is complete as a synthetic full module and is ready for user review.
+M23 is complete as a synthetic full module and is ready for user review.
 
-Do not proceed to M23, M24, or any other module until the user approves or says "Continue with the plan."
+Do not proceed to M24, M00, or any other module until the user approves or says "Continue with the plan."

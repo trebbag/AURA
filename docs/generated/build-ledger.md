@@ -26,6 +26,69 @@ All real runtime side effects remain disabled.
 
 The default review cadence is now one full module per review cycle.
 
+## M23 Product UI Module Review Checkpoint
+
+Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M23-S01` `/app/m23/copilot-panel`
+- `M23-S02` `/app/m23/agent-run-inspector`
+- `M23-S03` `/app/m23/prompt-registry`
+- `M23-S04` `/app/m23/tool-approval-queue`
+- `M23-S05` `/app/m23/rag-source-viewer`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- `docs/design-handoff/data-contracts.md`
+- `docs/design-handoff/component-needs.md`
+- `docs/design-handoff/backend-boundaries.md`
+- `docs/design-handoff/figma-prompt.md`
+- `apps/web/app/m23-shell-view.js`
+- `apps/web/app/m23-copilot-product-client.js`
+- `apps/web/src/state/useSyntheticCopilotStore.js`
+- `apps/web/src/product-ui/m23-product-module-smoke.mjs`
+
+Implementation evidence:
+- M23 now renders a full-module Copilot product UI across all five source-backed routes.
+- The main M23 route experience is product UI, not a static source-trace shell.
+- The Copilot panel, agent run inspector, prompt registry, tool approval queue, and RAG source viewer each have route-specific workbench content.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic Copilot item selection, evidence review, owner assignment, lane movement, local prompt/source/tool/safety/review notes, and local action log updates.
+- All behavior is local synthetic UI state only.
+- No API calls, model gateway calls, Azure OpenAI calls, RAG retrieval, prompt execution, tool execution, agent runs, AI output generation, risk classification, confidence calculation, source-attribution execution, output approval/rejection execution, prompt version publication, model evaluation, hallucination/bias/drift detection, event emission/consumption, database writes, audit persistence, workflow routing, writeback, patient messaging, payer calls, clinical finalization, billing/coding/claim/order finalization, medical-necessity decisions, infection-control overrides, final financial/legal conclusions, or product runtime behavior were enabled.
+
+Healthcare and AI safety review:
+- The module is draft-only synthetic UI.
+- It displays source, prompt, model, tool, safety, and human-review labels only.
+- It does not generate AI text, call a model, retrieve source text, execute tools, approve outputs, reject outputs, or publish prompt/model changes.
+- It does not diagnose, order, code, bill, determine medical necessity, deny care, override infection-control policy, send patient communications, or make legal/financial conclusions.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/m23-product-module-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+
+Browser verification:
+- Captured `M23-S01` through `M23-S05` screenshots under `.codex-session/screenshots/m23-full-product-module/`.
+- The local dev server returned `200` for all five M23 review routes.
+- Screenshot verification confirmed the `data-m23-product-ui-finalized="true"` marker and confirmed source traceability appears after the synthetic Copilot product content.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M22 Intelligence` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M23 Copilot UI` as `Review`.
+- `M24 AI Governance` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M24, M00, or any other module.
+
 ## M22 Product UI Module Review Checkpoint
 
 Status: Review.
