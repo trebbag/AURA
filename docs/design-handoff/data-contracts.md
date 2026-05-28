@@ -3234,6 +3234,33 @@ Backend endpoint/server action used: none. The M22 product UI uses local in-memo
 
 Validation requirements: local owner and lane labels must come from the synthetic option set; evidence review is idempotent; local notes are display labels only and must not be sent to a server.
 
+## M26 AURA Data Product UI Addendum
+
+Displayed synthetic fields:
+- `packageLabel`: example `Synthetic Data Package A`; not editable.
+- `timeLabel`: example `08:00`; not editable.
+- `reviewTypeLabel`: example `Data Cloud console review`; not editable.
+- `ownerLabel`: example `Data Platform Lead`; editable only as local synthetic owner assignment.
+- `laneLabel`: examples `data_cloud_review`, `graph_review`, `search_vector_review`, `retention_review`, `quality_review`, `data_ready`, `human_review_needed`; editable only as local synthetic lane movement.
+- `readinessLabel`: examples `readiness_green`, `readiness_yellow`, `readiness_red`, `readiness_black`; derived from local synthetic lane label.
+- `scoreLabel`: examples `90`, `74`, `42`, `16`; derived display label only, not data-quality or retention calculation.
+- `canonicalEntityLabel`: example `canonical entity display label`; not editable except local entity note.
+- `graphNodeLabel`: example `graph node display label`; not editable except local graph note.
+- `graphEdgeLabel`: example `graph edge mutation blocked label`; display-only.
+- `eventEnvelopeLabel`: example `event envelope display-only label`; display-only.
+- `lineageLabel`: example `lineage record display label`; not editable except local lineage note.
+- `retentionPolicyLabel`: example `retention execution blocked label`; not editable except local retention note.
+- `searchIndexLabel`: example `search index update blocked label`; not editable except local search note.
+- `vectorLabel`: example `vector indexing blocked label`; display-only.
+- `warehouseLabel`: example `warehouse load blocked label`; display-only.
+- `qualityIssueLabel`: example `data quality issue review label`; not editable except local quality note.
+- `dueWindowLabel`: examples `first wave`, `mid-morning`, `midday`, `afternoon`; not editable.
+- `auditRef`: always `not_persisted`.
+
+Backend endpoint/server action used: none. The M26 product UI uses local in-memory synthetic state only. Do not expose PHI, patient identifiers, warehouse rows, graph records, vector payloads, source text, embeddings, database records, retention payloads, lineage payloads, credential values, secrets, tokens, payload snippets, coordinates, external IDs, clinical free text, billing free text, or AI output.
+
+Validation requirements: local owner and lane labels must come from the synthetic option set; evidence review is idempotent; local notes are display labels only and must not be sent to a server.
+
 ## M25 AURA Integrate Product UI Addendum
 
 Displayed synthetic fields:

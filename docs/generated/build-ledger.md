@@ -26,9 +26,73 @@ All real runtime side effects remain disabled.
 
 The default review cadence is now one full module per review cycle.
 
-## M25 Product UI Module Review Checkpoint
+## M26 Product UI Module Review Checkpoint
 
 Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M26-S01` `/app/m26/data-cloud-console`
+- `M26-S02` `/app/m26/knowledge-graph-explorer`
+- `M26-S03` `/app/m26/search-vector-admin`
+- `M26-S04` `/app/m26/retention-policy-board`
+- `M26-S05` `/app/m26/data-quality-monitor`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- `docs/design-handoff/data-contracts.md`
+- `docs/design-handoff/component-needs.md`
+- `docs/design-handoff/backend-boundaries.md`
+- `docs/design-handoff/figma-prompt.md`
+- `apps/web/app/m26-shell-view.js`
+- `apps/web/app/m26-data-product-client.js`
+- `apps/web/src/state/useSyntheticDataStore.js`
+- `apps/web/src/product-ui/m26-product-module-smoke.mjs`
+
+Implementation evidence:
+- M26 now renders a full-module Data product UI across all five source-backed routes.
+- The main M26 route experience is product UI, not a static source-trace shell.
+- The Data Cloud console, knowledge graph explorer, search/vector admin, retention policy board, and data quality monitor each have route-specific workbench content.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic Data package selection, evidence review, owner assignment, lane movement, local entity/graph/search/retention/lineage/quality notes, and local action log updates.
+- All behavior is local synthetic UI state only.
+- No API calls, database reads/writes, warehouse loads, warehouse queries, vector-store queries, search index updates, graph mutation, lineage mutation, retention execution, data-quality job execution, canonical entity mutation, event-envelope persistence, authentication, authorization, RBAC/ABAC enforcement, audit event logging, audit persistence, event emission/consumption, workflow routing, writeback, external integrations, patient messaging, clinical finalization, billing/coding/claim/order finalization, medical-necessity decisions, infection-control overrides, AI behavior, or product runtime behavior were enabled.
+
+Healthcare, privacy, security, and compliance safety review:
+- The module is synthetic Data review UI only.
+- It displays canonical entity, graph node, graph edge, event-envelope, lineage, retention-policy, search-index, vector, warehouse, data-quality, and human-review labels only.
+- It does not access databases, query warehouses, update indexes, query vector stores, mutate graph records, execute retention, run data-quality jobs, persist lineage, emit events, or display payload values.
+- It does not display PHI, credential values, secrets, payload snippets, coordinates, external identifiers, warehouse rows, graph records, clinical text, billing text, authorization numbers, AI output, or patient communications.
+- It does not diagnose, order, code, bill, determine medical necessity, deny care, override infection-control policy, send patient communications, or make legal/financial conclusions.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/m26-product-module-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+
+Browser verification:
+- Captured `M26-S01` through `M26-S05` screenshots under `.codex-session/screenshots/m26-full-product-module/`.
+- The local dev server returned `200` for all five M26 review routes.
+- Screenshot verification confirmed the `data-m26-product-ui-finalized="true"` marker and confirmed source traceability appears after the synthetic Data product content.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M25 Integration Hub` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M26 Data Cloud` as `Review`.
+- `M28 Rules Studio` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M28, M29, or any other module.
+
+## M25 Product UI Module Review Checkpoint
+
+Status: Done after user continued the build queue.
 
 Routes implemented as product-first synthetic UI:
 - `M25-S01` `/app/m25/integration-hub`
@@ -84,11 +148,11 @@ Browser verification:
 
 Queue status:
 - `docs/roadmap/BUILD_QUEUE.md` marks `M01 Trust` as `Done`.
-- `docs/roadmap/BUILD_QUEUE.md` marks `M25 Integration Hub` as `Review`.
-- `M26 Data Cloud` remains `Queued`.
+- `docs/roadmap/BUILD_QUEUE.md` now marks `M25 Integration Hub` as `Done`.
+- The next module after this historical checkpoint was M26 Data Cloud.
 
 Stop condition:
-- Stop for user review before moving to M26, M28, or any other module.
+- Historical checkpoint superseded by the later M26 review checkpoint above.
 
 ## M01 Product UI Module Review Checkpoint
 

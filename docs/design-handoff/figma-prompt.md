@@ -1179,3 +1179,28 @@ Required product objects:
 Visual goal: a high-trust integration review console for interface, FHIR, payer, and RTLS teams. The UI should help reviewers see which synthetic integration packages are ready for human review, which need mapping or adapter evidence, which are blocked for credential/runtime review, and which actions remain disabled. Use operational density, clear safety hierarchy, compact badges, disabled action rails, and strong traceability without making the main viewport feel like a spec dump.
 
 Forbidden design implications: do not show FHIR API calls, HL7 message processing, X12 transaction processing, RTLS adapter calls, credentials, payload values, coordinates, external identifiers, dead-letter replay, EHR writeback, webhook mutation, sync execution, audit persistence, workflow launch, payer calls, clearinghouse calls, or production-readiness claims.
+
+## M26 AURA Data Product UI Addendum
+
+Design five M26 AURA Data screens as a synthetic Data Cloud governance and platform review workspace, not a database console and not a static spec viewer:
+
+Routes:
+- `/app/m26/data-cloud-console`
+- `/app/m26/knowledge-graph-explorer`
+- `/app/m26/search-vector-admin`
+- `/app/m26/retention-policy-board`
+- `/app/m26/data-quality-monitor`
+
+Required product objects:
+- synthetic Data package cards such as `Synthetic Data Package A` through `Synthetic Data Package F`;
+- readiness colors green/yellow/red/black;
+- owner labels such as `Data Platform Lead`, `Knowledge Graph Reviewer`, `Search Platform Reviewer`, `Retention Reviewer`, `Data Quality Reviewer`, and `Data Reviewer`;
+- lane labels such as `data_cloud_review`, `graph_review`, `search_vector_review`, `retention_review`, `quality_review`, `data_ready`, and `human_review_needed`;
+- canonical entity labels, graph node labels, graph edge labels, event-envelope labels, lineage labels, retention-policy labels, search-index labels, vector labels, warehouse labels, and data-quality labels;
+- selected-package drawer with local evidence review;
+- local synthetic action log;
+- collapsed developer trace drawer.
+
+Visual goal: a high-trust Data Cloud review console for data platform, graph, search, retention, and privacy teams. The UI should help reviewers see which synthetic Data packages are ready for human review, which need graph/search/retention evidence, which are blocked for governance review, and which actions remain disabled. Use operational density, clear safety hierarchy, compact badges, disabled action rails, and strong traceability without making the main viewport feel like a spec dump.
+
+Forbidden design implications: do not show database records, warehouse rows, vector payloads, embeddings, source text, graph mutation, search-index updates, retention execution, data-quality job execution, lineage writes, audit persistence, workflow launch, external integration calls, or production-readiness claims.

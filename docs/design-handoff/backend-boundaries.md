@@ -464,3 +464,34 @@ Figma and frontend design must not decide or imply:
 - clinical, billing, coding, claim, order, medical-necessity, infection-control, final financial, legal, or AI behavior.
 
 M25 may display synthetic labels, local review state, source traceability, disabled action labels, integration placeholders, event-name trace labels, and role scaffolding only.
+
+## M26 AURA Data Product UI Addendum
+
+Figma and frontend design must not decide or imply:
+- database reads or writes;
+- warehouse loads or queries;
+- vector-store queries;
+- search index updates;
+- graph mutation;
+- graph edge creation;
+- lineage mutation;
+- retention execution;
+- redaction or deletion behavior;
+- data-quality job execution;
+- canonical entity mutation;
+- payload parsing or payload display;
+- audit event logging or persistence;
+- authentication;
+- authorization;
+- RBAC/ABAC enforcement;
+- database job scheduling;
+- storage account calls;
+- API client transport;
+- event emission/consumption;
+- workflow routing;
+- EHR/PM writeback;
+- external integration calls;
+- patient messaging;
+- clinical, billing, coding, claim, order, medical-necessity, infection-control, final financial, legal, or AI behavior.
+
+M26 may display synthetic labels, local review state, source traceability, disabled action labels, Data Cloud placeholders, event-name trace labels, and role scaffolding only.

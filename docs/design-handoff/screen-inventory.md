@@ -752,3 +752,15 @@ For all five M25 screens, the first viewport should feel like an integration ope
 - `/app/m25/rtls-adapter-console`: title `RTLS Adapter Console`; primary CTA is local RTLS adapter evidence review; secondary actions add local RTLS note and open source trace. No RTLS adapter call, live location ingestion, coordinates, or workflow routing occurs.
 
 Mobile considerations: integration cards stack into a single-column review list, filters remain reachable above cards, selected detail drawer appears after the card grid, disabled runtime actions remain visible, and the dev trace drawer stays collapsed by default.
+
+## M26 AURA Data Product UI Addendum
+
+For all five M26 screens, the first viewport should feel like a Data Cloud governance and platform review workspace rather than a database console or static spec viewer. Main sections include the product shell, route navigation, synthetic Data context, readiness summary, synthetic Data package cards, selected-package drawer, readiness breakdown, route-specific panel, disabled runtime flags, local action log, and secondary dev trace drawer.
+
+- `/app/m26/data-cloud-console`: title `Data Cloud Console`; primary CTA is local canonical entity, lineage, warehouse, and retention evidence review; secondary actions assign Data reviewer, move lane, add local entity/lineage notes, and open source trace. No database access, warehouse load, or persistence occurs.
+- `/app/m26/knowledge-graph-explorer`: title `Knowledge Graph Explorer`; primary CTA is local graph evidence review; secondary actions add local graph note and mark evidence reviewed. No graph mutation, edge creation, graph query, or payload display occurs.
+- `/app/m26/search-vector-admin`: title `Search/Vector Admin`; primary CTA is local search/vector evidence review; secondary actions add local search note and assign owner. No index update, vector query, embedding run, or source-text display occurs.
+- `/app/m26/retention-policy-board`: title `Retention Policy Board`; primary CTA is local retention evidence review; secondary actions add local retention note and mark evidence reviewed. No retention execution, redaction, deletion, or audit persistence occurs.
+- `/app/m26/data-quality-monitor`: title `Data Quality Monitor`; primary CTA is local data-quality evidence review; secondary actions add local quality note and open source trace. No quality job, issue persistence, warehouse query, or lineage write occurs.
+
+Mobile considerations: Data cards stack into a single-column review list, filters remain reachable above cards, selected detail drawer appears after the card grid, disabled runtime actions remain visible, and the dev trace drawer stays collapsed by default.

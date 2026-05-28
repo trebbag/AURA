@@ -12,71 +12,73 @@ One full module per review cycle.
 
 ## Current module
 
-M25 - AURA Integration Hub
+M26 - AURA Data Cloud
 
 ## Current objective
 
-Build a high-fidelity synthetic product UI for the full M25 Integrate module.
+Build a high-fidelity synthetic product UI for the full M26 Data module.
 
-## Required M25 routes
+## Required M26 routes
 
-- /app/m25/integration-hub
-- /app/m25/fhir-mapping-viewer
-- /app/m25/hl7-v2-feed-monitor
-- /app/m25/x12-transaction-dashboard
-- /app/m25/rtls-adapter-console
+- /app/m26/data-cloud-console
+- /app/m26/knowledge-graph-explorer
+- /app/m26/search-vector-admin
+- /app/m26/retention-policy-board
+- /app/m26/data-quality-monitor
 
-## Required M25 product experience
+## Required M26 product experience
 
 The user must see:
-- synthetic integration package cards;
-- green/yellow/red/black integration-readiness status;
-- review lanes for integration review, FHIR mapping review, HL7 feed review, X12 review, RTLS adapter review, integration-ready, and human-review-needed states;
+- synthetic Data package cards;
+- green/yellow/red/black Data-readiness status;
+- review lanes for Data Cloud review, graph review, search/vector review, retention review, quality review, data-ready, and human-review-needed states;
 - owner assignments;
 - due windows;
-- connection metadata labels;
-- adapter labels;
-- mapping-profile labels;
-- FHIR labels;
-- HL7 labels;
-- X12 labels;
-- RTLS labels;
-- webhook labels;
-- sync-job labels;
-- dead-letter labels;
-- integration-error labels;
-- route-specific product workbenches for the integration hub, FHIR mapping viewer, HL7 v2 feed monitor, X12 transaction dashboard, and RTLS adapter console;
-- disabled FHIR API calls, HL7 message processing, X12 transaction processing, RTLS adapter calls, dead-letter replay, EHR writeback, credential use, API, audit, event, database, workflow, external-integration, patient-message, clinical, billing, infection-control, and AI controls;
+- canonical entity labels;
+- graph node labels;
+- graph edge labels;
+- event-envelope labels;
+- lineage labels;
+- retention-policy labels;
+- search-index labels;
+- vector metadata labels;
+- warehouse labels;
+- data-quality labels;
+- route-specific product workbenches for the Data Cloud console, knowledge graph explorer, search/vector admin, retention policy board, and data quality monitor;
+- disabled database access, data-quality jobs, graph mutation, search index updates, vector-store queries, retention execution, warehouse loads, warehouse queries, lineage mutation, API, audit, event, workflow, external-integration, patient-message, clinical, billing, infection-control, and AI controls;
 - local synthetic action log;
 - developer traceability as a secondary drawer.
 
 ## Allowed local synthetic actions
 
-- filter integration review items;
-- sort integration review items;
-- select synthetic integration review item;
-- open integration drawer;
-- mark synthetic integration evidence reviewed;
+- filter Data review items;
+- sort Data review items;
+- select synthetic Data review item;
+- open Data drawer;
+- mark synthetic Data evidence reviewed;
 - assign synthetic owner label;
-- move synthetic integration lane;
-- add synthetic connection note;
-- add synthetic mapping note;
-- add synthetic FHIR note;
-- add synthetic HL7 note;
-- add synthetic X12 note;
-- add synthetic RTLS note.
+- move synthetic Data lane;
+- add synthetic entity note;
+- add synthetic graph note;
+- add synthetic search note;
+- add synthetic retention note;
+- add synthetic lineage note;
+- add synthetic quality note.
 
 ## Forbidden runtime actions
 
 - API calls;
-- FHIR API calls;
-- HL7 message processing;
-- X12 transaction processing;
-- RTLS adapter calls;
-- dead-letter replay;
-- EHR/PM writeback;
-- credential use;
-- external integration calls;
+- database reads or writes;
+- warehouse loads;
+- warehouse queries;
+- vector-store queries;
+- search index updates;
+- graph mutation;
+- lineage mutation;
+- retention execution;
+- data-quality job execution;
+- canonical entity mutation;
+- event-envelope persistence;
 - authentication;
 - authorization;
 - RBAC enforcement;
@@ -85,14 +87,10 @@ The user must see:
 - audit persistence;
 - event emission;
 - event consumption;
-- database writes;
 - workflow routing;
+- EHR/PM writeback;
+- external integration calls;
 - patient messaging;
-- connection mutation;
-- adapter execution;
-- mapping profile publication;
-- webhook subscription mutation;
-- sync-job execution;
 - clinical/billing/coding/claim/order finalization;
 - medical necessity decisions;
 - infection-control overrides;
@@ -100,6 +98,6 @@ The user must see:
 
 ## Stop condition
 
-M25 is complete as a synthetic full module and is ready for user review.
+M26 is complete as a synthetic full module and is ready for user review.
 
-Do not proceed to M26, M28, or any other module until the user approves or says "Continue with the plan."
+Do not proceed to M28, M29, or any other module until the user approves or says "Continue with the plan."

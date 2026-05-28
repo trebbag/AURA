@@ -479,3 +479,20 @@ M25-specific component candidates to extract if this pattern repeats:
 - `IntegrateStateCoverage` for loading, empty, ready, mapping-stale, adapter-offline, future-runtime-blocked, permission-denied, and error states.
 
 Do not create components that imply FHIR API calls, HL7 message consumption, X12 transaction processing, RTLS adapter calls, credential use, dead-letter replay, EHR writeback, integration middleware, webhook mutation, sync-job execution, audit persistence, event emission, workflow routing, database access, payer calls, or external integration behavior.
+
+## M26 AURA Data Product UI Addendum
+
+Existing reusable pieces used by M26:
+- `AuraProductShell`
+- `DevTraceDrawer`
+- `ReadinessBadge`
+- `StatusChip`
+
+M26-specific component candidates to extract if this pattern repeats:
+- `DataReviewCard` for synthetic canonical entity, graph, event-envelope, lineage, retention, search, vector, warehouse, and data-quality labels.
+- `DataReviewDrawer` for selected-package evidence review and local owner/lane controls.
+- `DataReadinessBreakdown` for canonical entity, graph node, graph edge, event envelope, lineage, retention, search index, vector metadata, warehouse, and data-quality labels.
+- `DataRouteSpecificPanel` for Data Cloud console, knowledge graph, search/vector, retention, and data-quality screen intent.
+- `DataStateCoverage` for loading, empty, ready, lineage-stale, index-blocked, retention-blocked, permission-denied, and error states.
+
+Do not create components that imply database access, warehouse loading or queries, vector-store queries, search-index updates, graph mutation, lineage mutation, retention execution, data-quality job execution, payload display, audit persistence, event emission, workflow routing, external integration behavior, or writeback.

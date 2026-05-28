@@ -929,3 +929,14 @@ Routes:
 - `/app/m25/rtls-adapter-console` - RTLS adapter review without adapter calls, live RTLS ingestion, coordinates, location updates, or workflow routing.
 
 Required user actions are synthetic only: filter, sort, select integration cards, open the integration drawer, mark evidence reviewed locally, assign owner labels, move local lane labels, and add connection/mapping/FHIR/HL7/X12/RTLS notes. Auth and role requirements are displayed as source-backed role labels only; no RBAC/ABAC enforcement, integration middleware, adapter execution, replay, writeback, credential use, or integration runtime behavior is implemented.
+
+## M26 AURA Data Product UI Addendum
+
+Routes:
+- `/app/m26/data-cloud-console` - Canonical entity, lineage, retention, warehouse, and Data Cloud readiness review without database access, warehouse loads, or persistence.
+- `/app/m26/knowledge-graph-explorer` - Graph node and edge review without graph mutation, graph queries, edge creation, or payload display.
+- `/app/m26/search-vector-admin` - Search and vector metadata review without search index updates, vector-store queries, embeddings, or source text display.
+- `/app/m26/retention-policy-board` - Retention policy review without retention execution, redaction, deletion, or audit persistence.
+- `/app/m26/data-quality-monitor` - Data-quality issue review without running jobs, persisting issues, querying warehouses, or writing lineage.
+
+Required user actions are synthetic only: filter, sort, select Data cards, open the Data drawer, mark evidence reviewed locally, assign owner labels, move local lane labels, and add entity/graph/search/retention/lineage/quality notes. Auth and role requirements are displayed as source-backed role labels only; no RBAC/ABAC enforcement, data persistence, graph mutation, indexing, retention execution, warehouse behavior, or Data runtime behavior is implemented.
