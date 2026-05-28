@@ -3234,6 +3234,34 @@ Backend endpoint/server action used: none. The M22 product UI uses local in-memo
 
 Validation requirements: local owner and lane labels must come from the synthetic option set; evidence review is idempotent; local notes are display labels only and must not be sent to a server.
 
+## M30 AURA Primary Care Service Playbook Product UI Addendum
+
+Displayed synthetic fields:
+- `packageLabel`: example `Synthetic Playbook Package A`; not editable.
+- `timeLabel`: example `08:00`; not editable.
+- `reviewTypeLabel`: example `Primary care service playbook home review`; not editable.
+- `ownerLabel`: example `Service Playbook Lead`; editable only as local synthetic owner assignment.
+- `laneLabel`: examples `service_playbook_review`, `awv_ippe_review`, `tcm_review`, `chronic_followup_review`, `service_guardrail_review`, `playbook_ready`, `human_review_needed`; editable only as local synthetic lane movement.
+- `readinessLabel`: examples `readiness_green`, `readiness_yellow`, `readiness_red`, `readiness_black`; derived from local synthetic lane label.
+- `scoreLabel`: examples `90`, `74`, `42`, `16`; derived display label only, not service readiness calculation.
+- `serviceLineLabel`: example `primary care service-line label`; not editable except local service-line note.
+- `visitTypeLabel`: example `AWV / IPPE / chronic follow-up service mix`; display-only.
+- `checklistLabel`: example `checklist completion blocked label`; not editable except local checklist note.
+- `serviceStateLabel`: example `service state transition blocked label`; display-only.
+- `opportunityLabel`: example `service opportunity creation blocked label`; display-only.
+- `guardrailLabel`: example `service guardrail display label`; not editable except local guardrail note.
+- `billingReadinessLabel`: example `billing readiness calculation blocked label`; not editable except local billing-readiness note.
+- `clinicalReadinessLabel`: example `clinical readiness finalization blocked label`; not editable except local clinical-readiness note.
+- `payerRuleLabel`: example `payer rule display-only label`; display-only.
+- `versionLabel`: example `draft playbook version label`; not editable except local version note.
+- `humanReviewLabel`: example `human review required label`; display-only.
+- `dueWindowLabel`: examples `first wave`, `mid-morning`, `midday`, `afternoon`; not editable.
+- `auditRef`: always `not_persisted`.
+
+Backend endpoint/server action used: none. The M30 product UI uses local in-memory synthetic state only. Do not expose PHI, patient identifiers, payer payloads, billing payloads, clinical free text, diagnosis text, medication text, order details, claim data, audit payloads, secrets, tokens, AI output, coordinates, or external IDs.
+
+Validation requirements: local owner and lane labels must come from the synthetic option set; evidence review is idempotent; local notes are display labels only and must not be sent to a server.
+
 ## M29 AURA Excellence Product UI Addendum
 
 Displayed synthetic fields:

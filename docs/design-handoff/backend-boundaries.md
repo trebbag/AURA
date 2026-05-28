@@ -559,3 +559,35 @@ Figma and frontend design must not decide or imply:
 - clinical, billing, coding, claim, order, medical-necessity, infection-control, final financial, legal, or AI behavior.
 
 M29 may display synthetic labels, local review state, source traceability, disabled action labels, Excellence placeholders, event-name trace labels, and role scaffolding only.
+
+## M30 AURA Primary Care Service Playbook Product UI Addendum
+
+Figma and frontend design must not decide or imply:
+- playbook execution;
+- service readiness marking;
+- service-state transition;
+- checklist completion;
+- billing-readiness calculation;
+- service opportunity creation;
+- service rules execution;
+- payer-rule evaluation;
+- payer calls;
+- clinical readiness finalization;
+- billing, coding, charge, claim, order, or medical-necessity decisions;
+- infection-control guardrail execution;
+- care-program activation;
+- playbook version publishing;
+- audit event logging or persistence;
+- authentication;
+- authorization;
+- RBAC/ABAC enforcement;
+- database reads/writes;
+- API client transport;
+- event emission/consumption;
+- workflow routing;
+- EHR/PM writeback;
+- external integration calls;
+- patient messaging;
+- final financial, legal, or AI behavior.
+
+M30 may display synthetic labels, local review state, source traceability, disabled action labels, Service Playbook placeholders, event-name trace labels, and role scaffolding only.

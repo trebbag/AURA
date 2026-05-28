@@ -788,3 +788,15 @@ For all five M29 screens, the first viewport should feel like an Excellence Loop
 - `/app/m29/improvement-experiment-tracker`: title `Improvement Experiment Tracker`; primary CTA is local experiment evidence review; secondary actions add local experiment note and open source trace. No experiment routing, action creation, playbook publishing, or workflow execution occurs.
 
 Mobile considerations: Excellence cards stack into a single-column review list, filters remain reachable above cards, selected detail drawer appears after the card grid, disabled runtime actions remain visible, and the dev trace drawer stays collapsed by default.
+
+## M30 AURA Primary Care Service Playbook Product UI Addendum
+
+For all five M30 screens, the first viewport should feel like a Primary Care Service Playbook operating review workspace rather than a playbook execution engine or static spec viewer. Main sections include the product shell, route navigation, synthetic Playbook context, readiness summary, synthetic Playbook package cards, selected-package drawer, readiness breakdown, route-specific panel, disabled runtime flags, local action log, and secondary dev trace drawer.
+
+- `/app/m30/primary-care-service-playbook-home`: title `Primary Care Service Playbook Home`; primary CTA is local service-line, checklist, guardrail, and version evidence review; secondary actions assign Playbook reviewer, move lane, add local service-line/checklist notes, and open source trace. No playbook execution, readiness marking, or workflow launch occurs.
+- `/app/m30/awv-ippe-playbook-builder`: title `AWV/IPPE Playbook Builder`; primary CTA is local AWV/IPPE evidence review; secondary actions add local checklist note and mark evidence reviewed. No checklist completion, billing calculation, or service readiness occurs.
+- `/app/m30/tcm-playbook-command-view`: title `TCM Playbook Command View`; primary CTA is local TCM service evidence review; secondary actions add local guardrail or billing-readiness note. No TCM service-state transition, payer call, or medical-necessity decision occurs.
+- `/app/m30/chronic-disease-follow-up-playbook`: title `Chronic Disease Follow-up Playbook`; primary CTA is local chronic follow-up evidence review; secondary actions add local clinical-readiness note and assign owner. No clinical decision, coding, order, or care-program activation occurs.
+- `/app/m30/procedure-vaccine-lab-service-guardrail-board`: title `Procedure Vaccine Lab Service Guardrail Board`; primary CTA is local service guardrail evidence review; secondary actions add local guardrail note and open source trace. No guardrail execution, order creation, infection-control release, or billing behavior occurs.
+
+Mobile considerations: Playbook cards stack into a single-column review list, filters remain reachable above cards, selected detail drawer appears after the card grid, disabled runtime actions remain visible, and the dev trace drawer stays collapsed by default.

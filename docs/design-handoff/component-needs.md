@@ -530,3 +530,20 @@ M29-specific component candidates to extract if this pattern repeats:
 - `ExcellenceStateCoverage` for loading, empty, ready, defect-blocked, training-blocked, workflow-blocked, permission-denied, and error states.
 
 Do not create components that imply defect creation, root-cause assignment, improvement action creation, training assignment, playbook publishing, excellence workflow routing, audit persistence, event emission, workflow routing, external integration behavior, HR action, punitive workflow, or writeback.
+
+## M30 AURA Primary Care Service Playbook Product UI Addendum
+
+Existing reusable pieces used by M30:
+- `AuraProductShell`
+- `DevTraceDrawer`
+- `ReadinessBadge`
+- `StatusChip`
+
+M30-specific component candidates to extract if this pattern repeats:
+- `PlaybookReviewCard` for synthetic service-line, visit-type, checklist, service-state, opportunity, guardrail, billing-readiness, clinical-readiness, payer-rule, version, and human-review labels.
+- `PlaybookReviewDrawer` for selected-package evidence review and local owner/lane controls.
+- `PlaybookReadinessBreakdown` for service-line, visit-type, checklist, service-state, opportunity, guardrail, billing readiness, clinical readiness, payer rule, version, and human-review labels.
+- `PlaybookRouteSpecificPanel` for Primary Care Service Playbook home, AWV/IPPE builder, TCM command view, chronic follow-up, and procedure/vaccine/lab guardrail screen intent.
+- `PlaybookStateCoverage` for loading, empty, ready, checklist-blocked, billing-blocked, guardrail-blocked, permission-denied, and error states.
+
+Do not create components that imply playbook execution, service readiness marking, service-state transition, checklist completion, billing-readiness calculation, service opportunity creation, payer evaluation, clinical readiness finalization, audit persistence, event emission, workflow routing, external integration behavior, orders, coding, claims, or writeback.

@@ -962,3 +962,14 @@ Routes:
 - `/app/m29/improvement-experiment-tracker` - Experiment evidence review without experiment routing, action creation, playbook publishing, or audit persistence.
 
 Required user actions are synthetic only: filter, sort, select Excellence cards, open the Excellence drawer, mark evidence reviewed locally, assign owner labels, move local lane labels, and add defect/root-cause/action/training/playbook/experiment notes. Auth and role requirements are displayed as source-backed role labels only; no RBAC/ABAC enforcement, defect workflow execution, training assignment, action creation, playbook publishing, audit persistence, or Excellence runtime behavior is implemented.
+
+## M30 AURA Primary Care Service Playbook Product UI Addendum
+
+Routes:
+- `/app/m30/primary-care-service-playbook-home` - Service-line and playbook readiness review without playbook execution, service readiness marking, or workflow launch.
+- `/app/m30/awv-ippe-playbook-builder` - AWV/IPPE playbook evidence review without checklist completion, service-state transition, billing readiness calculation, or clinical finalization.
+- `/app/m30/tcm-playbook-command-view` - TCM playbook review without service opportunity creation, payer calls, or medical-necessity decisions.
+- `/app/m30/chronic-disease-follow-up-playbook` - Chronic follow-up and RPM service review without clinical decisioning, coding, orders, or care-program activation.
+- `/app/m30/procedure-vaccine-lab-service-guardrail-board` - Procedure, vaccine, and lab guardrail review without runtime guardrail execution, clinical order behavior, or infection-control release.
+
+Required user actions are synthetic only: filter, sort, select Playbook cards, open the Playbook drawer, mark evidence reviewed locally, assign owner labels, move local lane labels, and add service-line/checklist/guardrail/billing-readiness/clinical-readiness/version notes. Auth and role requirements are displayed as source-backed role labels only; no RBAC/ABAC enforcement, playbook execution, billing-readiness calculation, clinical readiness finalization, audit persistence, or Playbook runtime behavior is implemented.

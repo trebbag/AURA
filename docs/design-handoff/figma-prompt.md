@@ -1254,3 +1254,28 @@ Required product objects:
 Visual goal: a high-trust no-blame improvement review console for Excellence, operations, training, RCA, and medical-director reviewers. The UI should help reviewers see which synthetic Excellence packages are ready for human review, which need defect, training, RCA, or experiment evidence, which are blocked for human safety review, and which actions remain disabled. Use operational density, clear safety hierarchy, compact badges, disabled action rails, and strong traceability without making the main viewport feel like a spec dump.
 
 Forbidden design implications: do not show defect creation, defect mutation, root-cause assignment, improvement action creation, training assignment, playbook publishing, workflow routing, review meeting scheduling, HR or punitive workflow, audit persistence, event emission, EHR/PM writeback, or production-readiness claims.
+
+## M30 AURA Primary Care Service Playbook Product UI Addendum
+
+Design five M30 AURA Primary Care Service Playbook screens as a synthetic service playbook operating review workspace, not a playbook execution engine and not a static spec viewer:
+
+Routes:
+- `/app/m30/primary-care-service-playbook-home`
+- `/app/m30/awv-ippe-playbook-builder`
+- `/app/m30/tcm-playbook-command-view`
+- `/app/m30/chronic-disease-follow-up-playbook`
+- `/app/m30/procedure-vaccine-lab-service-guardrail-board`
+
+Required product objects:
+- synthetic Playbook package cards such as `Synthetic Playbook Package A` through `Synthetic Playbook Package F`;
+- readiness colors green/yellow/red/black;
+- owner labels such as `Service Playbook Lead`, `AWV Reviewer`, `TCM Reviewer`, `Chronic Care Reviewer`, `Guardrail Reviewer`, and `Playbook Reviewer`;
+- lane labels such as `service_playbook_review`, `awv_ippe_review`, `tcm_review`, `chronic_followup_review`, `service_guardrail_review`, `playbook_ready`, and `human_review_needed`;
+- service-line labels, visit-type labels, checklist labels, service-state labels, opportunity labels, guardrail labels, billing-readiness labels, clinical-readiness labels, payer-rule labels, version labels, and human-review labels;
+- selected-package drawer with local evidence review;
+- local synthetic action log;
+- collapsed developer trace drawer.
+
+Visual goal: a high-trust primary-care service playbook review console for AWV/IPPE, TCM, chronic follow-up, RPM, procedure, vaccine, lab, billing-readiness, clinical-readiness, and guardrail reviewers. The UI should help reviewers see which synthetic playbook packages are ready for human review, which need checklist, billing, clinical, payer, or guardrail evidence, which are blocked for human safety review, and which actions remain disabled. Use operational density, clear safety hierarchy, compact badges, disabled action rails, and strong traceability without making the main viewport feel like a spec dump.
+
+Forbidden design implications: do not show playbook execution, checklist completion, service-state transition, billing-readiness calculation, charge/coding/claim behavior, clinical readiness finalization, order creation, payer-rule evaluation, payer calls, infection-control guardrail execution, version publishing, audit persistence, workflow launch, or production-readiness claims.

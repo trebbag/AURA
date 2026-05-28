@@ -26,9 +26,74 @@ All real runtime side effects remain disabled.
 
 The default review cadence is now one full module per review cycle.
 
-## M29 Product UI Module Review Checkpoint
+## M30 Product UI Module Review Checkpoint
 
 Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M30-S01` `/app/m30/primary-care-service-playbook-home`
+- `M30-S02` `/app/m30/awv-ippe-playbook-builder`
+- `M30-S03` `/app/m30/tcm-playbook-command-view`
+- `M30-S04` `/app/m30/chronic-disease-follow-up-playbook`
+- `M30-S05` `/app/m30/procedure-vaccine-lab-service-guardrail-board`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- `docs/design-handoff/data-contracts.md`
+- `docs/design-handoff/component-needs.md`
+- `docs/design-handoff/backend-boundaries.md`
+- `docs/design-handoff/figma-prompt.md`
+- `apps/web/app/m30-shell-view.js`
+- `apps/web/app/m30-playbook-product-client.js`
+- `apps/web/src/state/useSyntheticPlaybookStore.js`
+- `apps/web/src/product-ui/m30-product-module-smoke.mjs`
+
+Implementation evidence:
+- M30 now renders a full-module Primary Care Service Playbook product UI across all five source-backed routes.
+- The main M30 route experience is product UI, not a static source-trace shell.
+- The Primary Care Service Playbook home, AWV/IPPE playbook builder, TCM playbook command view, chronic disease follow-up playbook, and procedure/vaccine/lab service guardrail board each have route-specific workbench content.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic Playbook package selection, evidence review, owner assignment, lane movement, local service-line/checklist/guardrail/billing-readiness/clinical-readiness/version notes, and local action log updates.
+- All behavior is local synthetic UI state only.
+- No API calls, playbook execution, service readiness marking, service-state transition, checklist completion, billing-readiness calculation, service opportunity creation, payer calls, authentication, authorization, RBAC/ABAC enforcement, audit event logging, audit persistence, event emission/consumption, database writes, workflow routing, EHR/PM writeback, model gateway calls, external integrations, patient messaging, clinical finalization, billing/coding/claim/order finalization, medical-necessity decisions, infection-control overrides, AI behavior, or product runtime behavior were enabled.
+
+Healthcare, privacy, security, and compliance safety review:
+- The module is synthetic Service Playbook review UI only.
+- It displays service-line, visit-type, checklist, service-state, opportunity, guardrail, billing-readiness, clinical-readiness, payer-rule, version, and human-review labels only.
+- It does not execute playbooks, mark services ready, advance service state, complete checklists, calculate billing readiness, create service opportunities, publish playbook versions, persist audit records, emit events, or write back.
+- It does not display PHI, credential values, secrets, payload snippets, clinical free text, billing free text, payer payloads, AI output, external identifiers, or patient communications.
+- It does not diagnose, order, code, bill, determine medical necessity, deny care, override infection-control policy, send patient communications, or make legal/financial conclusions.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/m30-product-module-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `git diff --check`
+
+Browser verification:
+- Captured `M30-S01` through `M30-S05` screenshots under `.codex-session/screenshots/m30-full-product-module/`.
+- The local dev server returned `200` for all five M30 review routes.
+- Screenshot verification confirmed the `data-m30-product-ui-finalized="true"` marker and confirmed source traceability appears after the synthetic Service Playbook product content.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M29 Excellence Loop` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M30 Service Playbooks` as `Review`.
+- `M31 Specialty Packs` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M31, M32, or any other module.
+
+## M29 Product UI Module Review Checkpoint
+
+Status: Done after user continued the build queue.
 
 Routes implemented as product-first synthetic UI:
 - `M29-S01` `/app/m29/excellence-loop-board`
@@ -85,11 +150,12 @@ Browser verification:
 
 Queue status:
 - `docs/roadmap/BUILD_QUEUE.md` marks `M28 Rules Studio` as `Done`.
-- `docs/roadmap/BUILD_QUEUE.md` marks `M29 Excellence Loop` as `Review`.
-- `M30 Service Playbooks` remains `Queued`.
+- `docs/roadmap/BUILD_QUEUE.md` now marks `M29 Excellence Loop` as `Done`.
+- The next module after this historical checkpoint was M30 Service Playbooks.
 
 Stop condition:
-- Stop for user review before moving to M30, M31, or any other module.
+- Historical checkpoint superseded by the later M30 review checkpoint above.
+
 
 ## M28 Product UI Module Review Checkpoint
 
