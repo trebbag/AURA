@@ -643,3 +643,13 @@ The M27 screen emphases are:
 - M27-S03: RPM/RTM signal monitor with source freshness and remote signal labels; no reading ingestion, threshold evaluation, alert creation, or clinical escalation.
 - M27-S04: remote escalation panel with human-review safety and owner labels; no escalation routing, clinical determination, event publication, or workflow execution.
 - M27-S05: device onboarding workflow with evidence and support labels; no device enrollment, device assignment, device platform call, patient instruction, or persistence.
+
+## M09 Records Screen Inventory Addendum
+
+All five M09 routes use the M09 Records full product UI pattern: product shell, route navigation, clinic workflow rail, product users, readiness domains, green/yellow/red/black source readiness counts, synthetic record-source cards, selected Records drawer, route-specific workbench, source-readiness breakdown, state coverage, local synthetic action log, disabled runtime action rail, and secondary developer trace drawer.
+
+Primary CTA: select a synthetic Records card and review source evidence locally.
+
+Secondary actions: filter by lane, filter by owner, sort by risk/owner/time, mark evidence reviewed locally, assign owner locally, move to provenance-ready locally, and add local source notes.
+
+States: loading, empty, ready, degraded, permission-denied, and error states are documented as PHI-safe display states. Mobile should stack route navigation, cards, drawer, and readiness breakdown in a single-column review flow while keeping disabled actions visible but non-dominant.

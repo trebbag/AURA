@@ -1,10 +1,10 @@
 import React from 'react';
 
 import { recordsRuntimeRoutes } from '../src/records-shells.mjs';
-import { PreVisitSupportVerticalSliceClient } from './previsit-support-vertical-slice-client.js';
+import { M09RecordsProductClient } from './m09-records-product-client.js';
 
 export function M09ShellView({ shell, stateKey = 'ready' }) {
-  return React.createElement(PreVisitSupportVerticalSliceClient, {
+  return React.createElement(M09RecordsProductClient, {
     runtimeRoutes: recordsRuntimeRoutes,
     shell,
     stateKey

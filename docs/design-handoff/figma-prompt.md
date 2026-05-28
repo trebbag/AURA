@@ -1012,3 +1012,7 @@ Example synthetic values:
 - `auditRef: not_persisted`
 
 Do not design executable telehealth launch, video session start, virtual rooming completion, remote reading ingestion, threshold evaluation, alert creation, device enrollment, device assignment, device platform calls, patient instructions, patient messaging, escalation routing, modality changes, care-program activation, event publication, audit persistence, workflow routing, writeback, AI, clinical decisions, billing decisions, coding actions, claim actions, or product runtime behavior. These may appear only as disabled or review-only labels.
+
+## M09 Records Figma Prompt Addendum
+
+Add a full AURA Records module to the ClinicOS design system. Design five screens: Records Retrieval Workbench, ADT Event Feed, Outside Document Summarizer, Missing Data Queue, and Source Provenance Viewer. Use synthetic source-review cards for `Synthetic Patient A-D`; show readiness colors, source labels, owners, due windows, missing-data labels, ADT freshness labels, document index labels, diagnostic source labels, provenance confidence labels, and NP handoff evidence labels. Keep source traceability in a developer drawer and show all external retrieval, ADT, summary, missing-task, provenance validation, writeback, AI, and workflow actions as disabled/non-executable.

@@ -295,3 +295,7 @@ Out of scope until separately specified:
 - clinical, billing, coding, claim, order, or medical-necessity decisions.
 
 The M27 UI may show synthetic labels for hybrid modality, telehealth precheck, virtual rooming, remote signal freshness, escalation safety, device onboarding, and patient instruction boundaries only. These labels are local in-memory display context and are not authoritative remote-care, monitoring, device, communication, clinical, or billing state.
+
+## M09 Records Backend Boundary Addendum
+
+Figma and frontend review must not decide source retrieval rules, HIE connectivity, ADT feed consumption, diagnostic interface ingestion, AI/RAG summarization, source provenance validation, missing-data task creation, audit payloads, RBAC/ABAC enforcement, database schema behavior, EHR/PM writeback, or clinical interpretation. The current M09 UI is synthetic, local, and non-executable.

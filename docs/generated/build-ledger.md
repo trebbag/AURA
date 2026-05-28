@@ -58,6 +58,58 @@ Checks run:
 - `pnpm spec:index --check`
 - `git diff --check`
 
+## M09 Product UI Module Review Checkpoint
+
+Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M09-S01` `/app/m09/records-retrieval-workbench`
+- `M09-S02` `/app/m09/adt-event-feed`
+- `M09-S03` `/app/m09/outside-document-summarizer`
+- `M09-S04` `/app/m09/missing-data-queue`
+- `M09-S05` `/app/m09/source-provenance-viewer`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `apps/web/app/m09-shell-view.js`
+- `apps/web/app/m09-records-product-client.js`
+- `apps/web/src/state/useSyntheticRecordsStore.js`
+- `apps/web/src/product-ui/m09-product-module-smoke.mjs`
+
+Implementation evidence:
+- M09 now renders a full-module Records product UI across all five source-backed routes.
+- The main M09 route experience is product UI, not a static source-trace shell.
+- The records retrieval workbench, ADT event feed, outside document summarizer, missing data queue, and source provenance viewer each have route-specific workbench content.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic record-source item selection, evidence review, owner assignment, lane movement, local retrieval/ADT/document/diagnostic/missing-data/provenance notes, and local action log updates.
+- All behavior is local synthetic UI state only.
+- No API calls, external record requests, record receiving, ADT feed consumption, document summarization, missing-data task creation, source provenance validation, HIE network calls, EHR/PM calls, diagnostic interface calls, event emission/consumption, database writes, audit persistence, workflow routing, writeback, AI execution, clinical finalization, billing/coding/claim/order finalization, or product runtime behavior were enabled.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/m09-product-module-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `git diff --check`
+
+Browser verification:
+- Captured `M09-S01` through `M09-S05` screenshots under `.codex-session/screenshots/m09-full-product-module/`.
+- The local dev server returned `200` for all five M09 review routes.
+- Screenshot verification confirmed the `data-m09-product-ui-finalized="true"` marker and confirmed source traceability appears after the synthetic patient product content.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M27 Hybrid Care` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M09 Records` as `Review`.
+- `M10 Medication Sentinel` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M10 or any other module.
+
 ## M27 Product UI Module Review Checkpoint
 
 Status: Review.

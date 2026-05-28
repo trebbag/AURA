@@ -814,3 +814,16 @@ M27 Hybrid Care is now a full-module synthetic product UI review surface. Its fi
 | `/app/m27/rpm-rtm-signal-monitor` | Synthetic RPM/RTM signal monitor with source freshness and remote signal review labels. | Add local signal note; review signal labels; no reading ingestion, threshold evaluation, alert creation, device call, or clinical escalation. | Role labels are metadata only. |
 | `/app/m27/remote-escalation-panel` | Synthetic remote escalation panel with human-review safety and owner labels. | Add local escalation note; review escalation labels; no escalation routing, clinical determination, patient messaging, event publication, or workflow execution. | Role labels are metadata only. |
 | `/app/m27/device-onboarding-workflow` | Synthetic device onboarding workflow with evidence, support, and assignment-boundary labels. | Add local device note; review device labels; no device enrollment, device assignment, platform call, patient instruction, or persistence. | Role labels are metadata only. |
+
+## M09 Records Full Product UI Module
+
+Status: Review-ready synthetic full-module UI.
+
+Routes:
+- `/app/m09/records-retrieval-workbench` (`M09-S01`): review outside-record request readiness, source owner, due window, and retrieval blockers without requesting records.
+- `/app/m09/adt-event-feed` (`M09-S02`): review ADT source freshness and event labels without consuming live ADT feeds.
+- `/app/m09/outside-document-summarizer` (`M09-S03`): review outside document index and human-review labels without AI summarization or RAG retrieval.
+- `/app/m09/missing-data-queue` (`M09-S04`): review missing source labels, owners, due windows, and handoff blockers without creating tasks or workflow routes.
+- `/app/m09/source-provenance-viewer` (`M09-S05`): review source-system, freshness, confidence, conflict, and provenance labels without validation runtime or writeback.
+
+Required user actions are local synthetic actions only: filter, sort, select source item, mark evidence reviewed locally, assign owner label, move lane, and add local retrieval/ADT/document/diagnostic/missing-data/provenance notes. Auth/role requirements remain visible role scaffolding only; no RBAC/ABAC enforcement is implemented.

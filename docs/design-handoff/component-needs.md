@@ -359,3 +359,7 @@ Components that may need stronger design-system treatment in Figma:
 - remote escalation safety card;
 - device onboarding evidence row;
 - disabled VirtualCare action rail with clear no-remote-runtime language.
+
+## M09 Records Component Needs Addendum
+
+M09 reuses the product shell, developer trace drawer, readiness badges, status chips, route navigation, workflow rail, card grid, selected-item drawer, readiness breakdown, state coverage panel, disabled action rail, and action log patterns. M09-specific components are currently implemented inside `apps/web/app/m09-records-product-client.js`; future extraction candidates are RecordsCard, RecordsDrawer, RecordsBreakdown, RecordsRouteSpecificPanel, and RecordsStateCoverage.

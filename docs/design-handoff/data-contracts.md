@@ -3178,3 +3178,11 @@ Validation requirements:
 - no PHI-like identifiers, real patient data, contact details, device serials, external IDs, coordinates, secrets, tokens, payload snippets, remote reading values, patient-message content, clinical free text, billing free text, AI output, or live integration data;
 - no telehealth launch, virtual rooming completion, remote reading ingestion, threshold evaluation, alert creation, device enrollment, device assignment, device platform call, patient instruction, patient messaging, escalation routing, modality change, event publication, audit persistence, database write, workflow routing, writeback, AI execution, clinical finalization, billing/coding/claim action, or care-program activation;
 - source traceability must remain available through the developer drawer and must not dominate the first viewport.
+
+## M09 Records Data Contract Addendum
+
+Displayed synthetic fields: `patientLabel`, `timeLabel`, `visitTypeLabel`, `podLabel`, `ownerLabel`, `laneLabel`, `readinessLabel`, `scoreLabel`, `requestLabel`, `adtLabel`, `documentLabel`, `diagnosticLabel`, `missingDataLabel`, `provenanceLabel`, `handoffLabel`, `dueWindowLabel`, and `auditRef`.
+
+Example values: `Synthetic Patient A`, `TCM record readiness review`, `Records Coordinator`, `retrieval_readiness`, `readiness_yellow`, `outside record request draft label`, `ADT source status display label`, `diagnostic result source label`, `source provenance linked label`, `not_persisted`.
+
+Editable fields are local synthetic UI state only: selected item, lane filter, owner filter, sort mode, reviewed evidence labels, owner assignment label, lane override label, and local note labels. Validation requirements: no real PHI, patient identifiers, clinical result values, document payload snippets, diagnostic values, source-system secrets, API payloads, or external identifiers. Backend endpoint/server action used: none.

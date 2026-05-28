@@ -27,7 +27,7 @@ Reconciliation note: modules inserted into earlier phases after prior review cyc
 | 1 | M07 PreVisit | Full synthetic product UI module | Done |
 | 2 | M08 FrontDesk | Full synthetic product UI module | Done |
 | 3 | M16 Rooming | Full synthetic product UI module | Done |
-| 4 | M09 Records | Full synthetic product UI module | Queued |
+| 4 | M09 Records | Full synthetic product UI module | Review |
 | 5 | M10 Medication Sentinel | Full synthetic product UI module | Queued |
 | 6 | M17 NP Cockpit | Full synthetic product UI module | Done |
 | 7 | M04 Work Queues | Full synthetic product UI module | Done |
@@ -47,7 +47,7 @@ Reconciliation note: modules inserted into earlier phases after prior review cyc
 | 21 | M20 AssetOps | Full synthetic product UI module | Done |
 | 22 | M35 Resilience | Full synthetic product UI module | Done |
 | 23 | M18 Patient Concierge | Full synthetic product UI module | Done |
-| 24 | M27 Hybrid Care | Full synthetic product UI module | Review |
+| 24 | M27 Hybrid Care | Full synthetic product UI module | Done |
 | 25 | M23 Copilot UI | Full synthetic product UI module | Queued |
 | 26 | M24 AI Governance | Full synthetic product UI module | Queued |
 | 27 | M00 Admin Studio | Full synthetic product UI module | Queued |
