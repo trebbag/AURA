@@ -462,3 +462,20 @@ M01-specific component candidates to extract if this pattern repeats:
 - `TrustStateCoverage` for loading, empty, ready, consent-redacted, break-glass-disabled, permission-denied, and error states.
 
 Do not create components that imply authentication, authorization, RBAC evaluation, ABAC evaluation, consent evaluation, caregiver-access grants, break-glass opening or closing, Entra calls, identity-provider calls, audit persistence, event emission, workflow routing, database access, or writeback.
+
+## M25 AURA Integrate Product UI Addendum
+
+Existing reusable pieces used by M25:
+- `AuraProductShell`
+- `DevTraceDrawer`
+- `ReadinessBadge`
+- `StatusChip`
+
+M25-specific component candidates to extract if this pattern repeats:
+- `IntegrateReviewCard` for synthetic connection, adapter, mapping, FHIR, HL7, X12, RTLS, webhook, sync-job, dead-letter, and error labels.
+- `IntegrateReviewDrawer` for selected-package evidence review and local owner/lane controls.
+- `IntegrateReadinessBreakdown` for connection, adapter, mapping-profile, FHIR, HL7, X12, RTLS, webhook, sync-job, dead-letter, and integration-error labels.
+- `IntegrateRouteSpecificPanel` for integration hub, FHIR mapping, HL7 feed, X12 transaction, and RTLS adapter screen intent.
+- `IntegrateStateCoverage` for loading, empty, ready, mapping-stale, adapter-offline, future-runtime-blocked, permission-denied, and error states.
+
+Do not create components that imply FHIR API calls, HL7 message consumption, X12 transaction processing, RTLS adapter calls, credential use, dead-letter replay, EHR writeback, integration middleware, webhook mutation, sync-job execution, audit persistence, event emission, workflow routing, database access, payer calls, or external integration behavior.

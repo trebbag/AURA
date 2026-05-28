@@ -12,87 +12,87 @@ One full module per review cycle.
 
 ## Current module
 
-M01 - AURA Trust
+M25 - AURA Integration Hub
 
 ## Current objective
 
-Build a high-fidelity synthetic product UI for the full M01 Trust module.
+Build a high-fidelity synthetic product UI for the full M25 Integrate module.
 
-## Required M01 routes
+## Required M25 routes
 
-- /app/m01/role-builder
-- /app/m01/entra-group-mapping
-- /app/m01/access-review-queue
-- /app/m01/break-glass-console
-- /app/m01/consent-roi-viewer
+- /app/m25/integration-hub
+- /app/m25/fhir-mapping-viewer
+- /app/m25/hl7-v2-feed-monitor
+- /app/m25/x12-transaction-dashboard
+- /app/m25/rtls-adapter-console
 
-## Required M01 product experience
+## Required M25 product experience
 
 The user must see:
-- synthetic Trust review cards;
-- green/yellow/red/black Trust-readiness status;
-- review lanes for role review, Entra mapping review, access review, break-glass review, consent/ROI review, trust-ready, and human-review-needed states;
+- synthetic integration package cards;
+- green/yellow/red/black integration-readiness status;
+- review lanes for integration review, FHIR mapping review, HL7 feed review, X12 review, RTLS adapter review, integration-ready, and human-review-needed states;
 - owner assignments;
 - due windows;
-- role labels;
-- permission labels;
-- Entra mapping labels;
-- attribute-policy labels;
-- access-review labels;
-- consent artifact labels;
-- caregiver-access labels;
-- break-glass labels;
-- audit-metadata labels;
-- route-specific product workbenches for the role builder, Entra group mapping, access review queue, break-glass console, and consent/ROI viewer;
-- disabled authentication, authorization, RBAC evaluation, ABAC evaluation, consent evaluation, caregiver-access grants, break-glass opening or closing, audit logging, audit persistence, Entra calls, event, database, workflow, writeback, external-integration, patient-message, clinical, billing, infection-control, and AI controls;
+- connection metadata labels;
+- adapter labels;
+- mapping-profile labels;
+- FHIR labels;
+- HL7 labels;
+- X12 labels;
+- RTLS labels;
+- webhook labels;
+- sync-job labels;
+- dead-letter labels;
+- integration-error labels;
+- route-specific product workbenches for the integration hub, FHIR mapping viewer, HL7 v2 feed monitor, X12 transaction dashboard, and RTLS adapter console;
+- disabled FHIR API calls, HL7 message processing, X12 transaction processing, RTLS adapter calls, dead-letter replay, EHR writeback, credential use, API, audit, event, database, workflow, external-integration, patient-message, clinical, billing, infection-control, and AI controls;
 - local synthetic action log;
 - developer traceability as a secondary drawer.
 
 ## Allowed local synthetic actions
 
-- filter Trust review items;
-- sort Trust review items;
-- select synthetic Trust review item;
-- open Trust drawer;
-- mark synthetic Trust evidence reviewed;
+- filter integration review items;
+- sort integration review items;
+- select synthetic integration review item;
+- open integration drawer;
+- mark synthetic integration evidence reviewed;
 - assign synthetic owner label;
-- move synthetic Trust lane;
-- add synthetic role note;
-- add synthetic Entra mapping note;
-- add synthetic access review note;
-- add synthetic consent note;
-- add synthetic break-glass note;
-- add synthetic privacy note.
+- move synthetic integration lane;
+- add synthetic connection note;
+- add synthetic mapping note;
+- add synthetic FHIR note;
+- add synthetic HL7 note;
+- add synthetic X12 note;
+- add synthetic RTLS note.
 
 ## Forbidden runtime actions
 
 - API calls;
-- Entra calls;
-- identity-provider calls;
+- FHIR API calls;
+- HL7 message processing;
+- X12 transaction processing;
+- RTLS adapter calls;
+- dead-letter replay;
+- EHR/PM writeback;
+- credential use;
+- external integration calls;
 - authentication;
 - authorization;
-- RBAC evaluation;
-- ABAC evaluation;
 - RBAC enforcement;
 - ABAC enforcement;
-- attribute policy evaluation;
-- consent evaluation;
-- caregiver-access grants;
-- break-glass opening or closing;
 - audit event logging;
 - audit persistence;
 - event emission;
 - event consumption;
 - database writes;
 - workflow routing;
-- EHR/PM writeback;
-- payer calls;
-- external integrations;
 - patient messaging;
-- role creation or update;
-- permission creation or update;
-- consent artifact creation or update;
-- break-glass event creation;
+- connection mutation;
+- adapter execution;
+- mapping profile publication;
+- webhook subscription mutation;
+- sync-job execution;
 - clinical/billing/coding/claim/order finalization;
 - medical necessity decisions;
 - infection-control overrides;
@@ -100,6 +100,6 @@ The user must see:
 
 ## Stop condition
 
-M01 is complete as a synthetic full module and is ready for user review.
+M25 is complete as a synthetic full module and is ready for user review.
 
-Do not proceed to M25, M26, or any other module until the user approves or says "Continue with the plan."
+Do not proceed to M26, M28, or any other module until the user approves or says "Continue with the plan."

@@ -26,9 +26,73 @@ All real runtime side effects remain disabled.
 
 The default review cadence is now one full module per review cycle.
 
-## M01 Product UI Module Review Checkpoint
+## M25 Product UI Module Review Checkpoint
 
 Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M25-S01` `/app/m25/integration-hub`
+- `M25-S02` `/app/m25/fhir-mapping-viewer`
+- `M25-S03` `/app/m25/hl7-v2-feed-monitor`
+- `M25-S04` `/app/m25/x12-transaction-dashboard`
+- `M25-S05` `/app/m25/rtls-adapter-console`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- `docs/design-handoff/data-contracts.md`
+- `docs/design-handoff/component-needs.md`
+- `docs/design-handoff/backend-boundaries.md`
+- `docs/design-handoff/figma-prompt.md`
+- `apps/web/app/m25-shell-view.js`
+- `apps/web/app/m25-integrate-product-client.js`
+- `apps/web/src/state/useSyntheticIntegrateStore.js`
+- `apps/web/src/product-ui/m25-product-module-smoke.mjs`
+
+Implementation evidence:
+- M25 now renders a full-module Integrate product UI across all five source-backed routes.
+- The main M25 route experience is product UI, not a static source-trace shell.
+- The integration hub, FHIR mapping viewer, HL7 v2 feed monitor, X12 transaction dashboard, and RTLS adapter console each have route-specific workbench content.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic integration package selection, evidence review, owner assignment, lane movement, local connection/mapping/FHIR/HL7/X12/RTLS notes, and local action log updates.
+- All behavior is local synthetic UI state only.
+- No API calls, FHIR API calls, HL7 message processing, X12 transaction processing, RTLS adapter calls, dead-letter replay, EHR/PM writeback, credential use, authentication, authorization, RBAC/ABAC enforcement, audit event logging, audit persistence, event emission/consumption, database writes, workflow routing, external integrations, patient messaging, connection mutation, adapter execution, mapping publication, webhook mutation, sync-job execution, clinical finalization, billing/coding/claim/order finalization, medical-necessity decisions, infection-control overrides, AI behavior, or product runtime behavior were enabled.
+
+Healthcare, privacy, security, and compliance safety review:
+- The module is synthetic integration review UI only.
+- It displays connection metadata, adapter, mapping-profile, FHIR, HL7, X12, RTLS, webhook, sync-job, dead-letter, integration-error, and human-review labels only.
+- It does not call FHIR APIs, process HL7 messages, process X12 transactions, call RTLS adapters, replay dead letters, perform EHR writeback, use credentials, or display integration payload values.
+- It does not display PHI, credential values, secrets, payload snippets, coordinates, external identifiers, clinical text, billing text, authorization numbers, AI output, or patient communications.
+- It does not diagnose, order, code, bill, determine medical necessity, deny care, override infection-control policy, send patient communications, or make legal/financial conclusions.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/m25-product-module-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+
+Browser verification:
+- Captured `M25-S01` through `M25-S05` screenshots under `.codex-session/screenshots/m25-full-product-module/`.
+- The local dev server returned `200` for all five M25 review routes.
+- Screenshot verification confirmed the `data-m25-product-ui-finalized="true"` marker and confirmed source traceability appears after the synthetic Integrate product content.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M01 Trust` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M25 Integration Hub` as `Review`.
+- `M26 Data Cloud` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M26, M28, or any other module.
+
+## M01 Product UI Module Review Checkpoint
+
+Status: Done after user continued the build queue.
 
 Routes implemented as product-first synthetic UI:
 - `M01-S01` `/app/m01/role-builder`
@@ -84,11 +148,11 @@ Browser verification:
 
 Queue status:
 - `docs/roadmap/BUILD_QUEUE.md` marks `M00 Admin Studio` as `Done`.
-- `docs/roadmap/BUILD_QUEUE.md` marks `M01 Trust` as `Review`.
-- `M25 Integration Hub` remains `Queued`.
+- `docs/roadmap/BUILD_QUEUE.md` now marks `M01 Trust` as `Done`.
+- The next module after this historical checkpoint was M25 Integration Hub.
 
 Stop condition:
-- Stop for user review before moving to M25, M26, or any other module.
+- Historical checkpoint superseded by the later M25 review checkpoint above.
 
 ## M00 Product UI Module Review Checkpoint
 

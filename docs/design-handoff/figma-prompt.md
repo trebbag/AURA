@@ -1154,3 +1154,28 @@ Required product objects:
 Visual goal: a high-trust identity and privacy review console. The UI should help reviewers see which synthetic Trust packages are ready for human review, which need identity/access/consent evidence, which are blocked for compliance review, and which actions remain disabled. Use operational density, clear privacy hierarchy, compact badges, disabled action rails, and strong traceability without making the main viewport feel like a spec dump.
 
 Forbidden design implications: do not show real authentication, access approval, access denial execution, RBAC/ABAC evaluation, consent evaluation, caregiver access grants, break-glass session opening, Entra calls, identity-provider payloads, consent payloads, audit payloads, audit persistence, workflow launch, patient messaging, or production-readiness claims.
+
+## M25 AURA Integrate Product UI Addendum
+
+Design five M25 AURA Integrate screens as a synthetic integration operations review workspace, not integration middleware and not a static spec viewer:
+
+Routes:
+- `/app/m25/integration-hub`
+- `/app/m25/fhir-mapping-viewer`
+- `/app/m25/hl7-v2-feed-monitor`
+- `/app/m25/x12-transaction-dashboard`
+- `/app/m25/rtls-adapter-console`
+
+Required product objects:
+- synthetic integration package cards such as `Synthetic Integration Package A` through `Synthetic Integration Package F`;
+- readiness colors green/yellow/red/black;
+- owner labels such as `Integration Lead`, `FHIR Mapper`, `Interface Analyst`, `Payer Integration Analyst`, `RTLS Integration Reviewer`, and `Integration Reviewer`;
+- lane labels such as `integration_review`, `fhir_mapping_review`, `hl7_feed_review`, `x12_review`, `rtls_adapter_review`, `integrate_ready`, and `human_review_needed`;
+- connection metadata labels, adapter labels, mapping-profile labels, FHIR labels, HL7 labels, X12 labels, RTLS labels, webhook labels, sync-job labels, dead-letter labels, and integration-error labels;
+- selected-package drawer with local evidence review;
+- local synthetic action log;
+- collapsed developer trace drawer.
+
+Visual goal: a high-trust integration review console for interface, FHIR, payer, and RTLS teams. The UI should help reviewers see which synthetic integration packages are ready for human review, which need mapping or adapter evidence, which are blocked for credential/runtime review, and which actions remain disabled. Use operational density, clear safety hierarchy, compact badges, disabled action rails, and strong traceability without making the main viewport feel like a spec dump.
+
+Forbidden design implications: do not show FHIR API calls, HL7 message processing, X12 transaction processing, RTLS adapter calls, credentials, payload values, coordinates, external identifiers, dead-letter replay, EHR writeback, webhook mutation, sync execution, audit persistence, workflow launch, payer calls, clearinghouse calls, or production-readiness claims.

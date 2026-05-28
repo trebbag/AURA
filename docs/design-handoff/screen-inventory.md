@@ -740,3 +740,15 @@ For all five M01 screens, the first viewport should feel like a Trust, identity,
 - `/app/m01/consent-roi-viewer`: title `Consent/ROI Viewer`; primary CTA is local consent metadata review; secondary actions add local consent/privacy notes and open source trace. No consent evaluation, payload display, caregiver-access grant, or patient message occurs.
 
 Mobile considerations: Trust cards stack into a single-column review list, filters remain reachable above cards, selected detail drawer appears after the card grid, disabled runtime actions remain visible, and the dev trace drawer stays collapsed by default.
+
+## M25 AURA Integrate Product UI Addendum
+
+For all five M25 screens, the first viewport should feel like an integration operations review workspace rather than integration middleware or a static spec viewer. Main sections include the product shell, route navigation, synthetic integration context, readiness summary, synthetic integration package cards, selected-package drawer, readiness breakdown, route-specific panel, disabled runtime flags, local action log, and secondary dev trace drawer.
+
+- `/app/m25/integration-hub`: title `Integration Hub`; primary CTA is local connection, adapter, sync, and error evidence review; secondary actions assign integration reviewer, move lane, add local connection/mapping notes, and open source trace. No external call, credential use, or integration mutation occurs.
+- `/app/m25/fhir-mapping-viewer`: title `FHIR Mapping Viewer`; primary CTA is local FHIR mapping evidence review; secondary actions add local FHIR note and mark evidence reviewed. No FHIR API call, map publishing, payload display, or writeback occurs.
+- `/app/m25/hl7-v2-feed-monitor`: title `HL7 v2 Feed Monitor`; primary CTA is local HL7 feed evidence review; secondary actions add local HL7 note and assign owner. No HL7 message processing, parsing, middleware, or event emission occurs.
+- `/app/m25/x12-transaction-dashboard`: title `X12 Transaction Dashboard`; primary CTA is local X12 evidence review; secondary actions add local X12 note and mark evidence reviewed. No payer, clearinghouse, billing, claim, or transaction runtime occurs.
+- `/app/m25/rtls-adapter-console`: title `RTLS Adapter Console`; primary CTA is local RTLS adapter evidence review; secondary actions add local RTLS note and open source trace. No RTLS adapter call, live location ingestion, coordinates, or workflow routing occurs.
+
+Mobile considerations: integration cards stack into a single-column review list, filters remain reachable above cards, selected detail drawer appears after the card grid, disabled runtime actions remain visible, and the dev trace drawer stays collapsed by default.

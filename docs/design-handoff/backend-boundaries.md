@@ -431,3 +431,36 @@ Figma and frontend design must not decide or imply:
 - clinical, billing, coding, claim, order, medical-necessity, infection-control, final financial, legal, or AI behavior.
 
 M01 may display synthetic labels, local review state, source traceability, disabled action labels, Trust placeholders, and role scaffolding only.
+
+## M25 AURA Integrate Product UI Addendum
+
+Figma and frontend design must not decide or imply:
+- FHIR API calls;
+- HL7 message processing;
+- X12 transaction processing;
+- RTLS adapter calls;
+- credential use;
+- EHR/PM writeback;
+- dead-letter replay;
+- integration connection mutation;
+- adapter execution;
+- mapping profile publication;
+- webhook subscription mutation;
+- sync-job execution;
+- payer calls;
+- clearinghouse calls;
+- external integration calls;
+- live RTLS ingestion;
+- payload parsing;
+- audit event logging or persistence;
+- authentication;
+- authorization;
+- RBAC/ABAC enforcement;
+- database reads/writes;
+- API client transport;
+- event emission/consumption;
+- workflow routing;
+- patient messaging;
+- clinical, billing, coding, claim, order, medical-necessity, infection-control, final financial, legal, or AI behavior.
+
+M25 may display synthetic labels, local review state, source traceability, disabled action labels, integration placeholders, event-name trace labels, and role scaffolding only.

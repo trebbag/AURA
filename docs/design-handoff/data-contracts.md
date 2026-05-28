@@ -3233,6 +3233,34 @@ Displayed synthetic fields:
 Backend endpoint/server action used: none. The M22 product UI uses local in-memory synthetic state only. Do not expose PHI, patient identifiers, member IDs, claim IDs, payload snippets, secrets, tokens, live analytics values, raw metric values, clinical free text, billing free text, AI output, coordinates, or external IDs.
 
 Validation requirements: local owner and lane labels must come from the synthetic option set; evidence review is idempotent; local notes are display labels only and must not be sent to a server.
+
+## M25 AURA Integrate Product UI Addendum
+
+Displayed synthetic fields:
+- `packageLabel`: example `Synthetic Integration Package A`; not editable.
+- `timeLabel`: example `08:00`; not editable.
+- `reviewTypeLabel`: example `Integration hub review`; not editable.
+- `ownerLabel`: example `Integration Lead`; editable only as local synthetic owner assignment.
+- `laneLabel`: examples `integration_review`, `fhir_mapping_review`, `hl7_feed_review`, `x12_review`, `rtls_adapter_review`, `integrate_ready`, `human_review_needed`; editable only as local synthetic lane movement.
+- `readinessLabel`: examples `readiness_green`, `readiness_yellow`, `readiness_red`, `readiness_black`; derived from local synthetic lane label.
+- `scoreLabel`: examples `90`, `74`, `42`, `16`; derived display label only, not integration runtime calculation.
+- `connectionLabel`: example `connection metadata display label`; not editable except local connection note.
+- `adapterLabel`: example `adapter readiness display label`; display-only.
+- `mappingProfileLabel`: example `mapping profile review label`; not editable except local mapping note.
+- `fhirLabel`: example `FHIR API calls blocked label`; not editable except local FHIR note.
+- `hl7Label`: example `HL7 message processing blocked label`; not editable except local HL7 note.
+- `x12Label`: example `X12 transaction processing blocked label`; not editable except local X12 note.
+- `rtlsLabel`: example `RTLS adapter calls blocked label`; not editable except local RTLS note.
+- `webhookLabel`: example `webhook subscription display label`; display-only.
+- `syncJobLabel`: example `sync job display-only label`; display-only.
+- `deadLetterLabel`: example `dead-letter replay blocked label`; display-only.
+- `errorLabel`: example `integration error review label`; display-only.
+- `dueWindowLabel`: examples `first wave`, `mid-morning`, `midday`, `afternoon`; not editable.
+- `auditRef`: always `not_persisted`.
+
+Backend endpoint/server action used: none. The M25 product UI uses local in-memory synthetic state only. Do not expose PHI, patient identifiers, credential values, secrets, tokens, payload snippets, FHIR resources, HL7 payloads, X12 payloads, RTLS coordinates, device identifiers, payer identifiers, EHR identifiers, clinical free text, billing free text, AI output, or external IDs.
+
+Validation requirements: local owner and lane labels must come from the synthetic option set; evidence review is idempotent; local notes are display labels only and must not be sent to a server.
 ## M23 AURA Copilot Product UI Addendum
 
 Displayed synthetic fields:

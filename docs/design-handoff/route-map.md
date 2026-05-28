@@ -918,3 +918,14 @@ Routes:
 - `/app/m01/consent-roi-viewer` - Consent and release-of-information review without consent evaluation, payload display, caregiver-access grants, or patient communication.
 
 Required user actions are synthetic only: filter, sort, select Trust cards, open the Trust drawer, mark evidence reviewed locally, assign owner labels, move local lane labels, and add role/Entra/access-review/consent/break-glass/privacy notes. Auth and role requirements are displayed as source-backed role labels only; no authentication, authorization, RBAC/ABAC enforcement, consent evaluation, break-glass runtime, audit persistence, identity-provider call, or Trust runtime behavior is implemented.
+
+## M25 AURA Integrate Product UI Addendum
+
+Routes:
+- `/app/m25/integration-hub` - Integration package, connection, adapter, sync, and error readiness review without external calls, credential use, or integration mutation.
+- `/app/m25/fhir-mapping-viewer` - FHIR mapping and profile review without FHIR API calls, map publishing, payload display, or EHR writeback.
+- `/app/m25/hl7-v2-feed-monitor` - HL7 feed review without message consumption, payload parsing, interface middleware, or event emission.
+- `/app/m25/x12-transaction-dashboard` - X12 transaction readiness review without payer calls, clearinghouse calls, transaction processing, or billing behavior.
+- `/app/m25/rtls-adapter-console` - RTLS adapter review without adapter calls, live RTLS ingestion, coordinates, location updates, or workflow routing.
+
+Required user actions are synthetic only: filter, sort, select integration cards, open the integration drawer, mark evidence reviewed locally, assign owner labels, move local lane labels, and add connection/mapping/FHIR/HL7/X12/RTLS notes. Auth and role requirements are displayed as source-backed role labels only; no RBAC/ABAC enforcement, integration middleware, adapter execution, replay, writeback, credential use, or integration runtime behavior is implemented.

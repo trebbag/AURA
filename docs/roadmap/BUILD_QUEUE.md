@@ -51,8 +51,8 @@ Reconciliation note: modules inserted into earlier phases after prior review cyc
 | 25 | M23 Copilot UI | Full synthetic product UI module | Done |
 | 26 | M24 AI Governance | Full synthetic product UI module | Done |
 | 27 | M00 Admin Studio | Full synthetic product UI module | Done |
-| 28 | M01 Trust | Full synthetic product UI module | Review |
-| 29 | M25 Integration Hub | Full synthetic product UI module | Queued |
+| 28 | M01 Trust | Full synthetic product UI module | Done |
+| 29 | M25 Integration Hub | Full synthetic product UI module | Review |
 | 30 | M26 Data Cloud | Full synthetic product UI module | Queued |
 | 31 | M28 Rules Studio | Full synthetic product UI module | Queued |
 | 32 | M29 Excellence Loop | Full synthetic product UI module | Queued |
