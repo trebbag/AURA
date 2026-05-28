@@ -12,69 +12,69 @@ One full module per review cycle.
 
 ## Current module
 
-M30 - AURA Primary Care Service Playbook
+M31 - AURA Specialty Pack
 
 ## Current objective
 
-Build a high-fidelity synthetic product UI for the full M30 Primary Care Service Playbook module.
+Build a high-fidelity synthetic product UI for the full M31 Specialty Pack module.
 
-## Required M30 routes
+## Required M31 routes
 
-- /app/m30/primary-care-service-playbook-home
-- /app/m30/awv-ippe-playbook-builder
-- /app/m30/tcm-playbook-command-view
-- /app/m30/chronic-disease-follow-up-playbook
-- /app/m30/procedure-vaccine-lab-service-guardrail-board
+- /app/m31/specialty-pack-catalog
+- /app/m31/specialty-workflow-composer
+- /app/m31/specialty-ui-pack-previewer
+- /app/m31/specialty-metric-and-rcm-mapper
+- /app/m31/specialty-deployment-simulator
 
-## Required M30 product experience
+## Required M31 product experience
 
 The user must see:
-- synthetic Service Playbook package cards;
-- green/yellow/red/black Playbook-readiness status;
-- review lanes for service playbook review, AWV/IPPE review, TCM review, chronic follow-up review, service guardrail review, playbook-ready, and human-review-needed states;
+- synthetic Specialty Pack package cards;
+- green/yellow/red/black Specialty-readiness status;
+- review lanes for specialty catalog review, workflow composer review, UI pack review, metric and RCM review, deployment simulation review, specialty-ready, and human-review-needed states;
 - owner assignments;
 - due windows;
-- service-line labels;
-- visit-type labels;
-- checklist labels;
-- service-state labels;
-- opportunity labels;
-- guardrail labels;
-- billing-readiness labels;
-- clinical-readiness labels;
-- payer-rule labels;
+- specialty pack labels;
+- workflow labels;
+- UI pack labels;
+- metric labels;
+- RCM mapping labels;
+- rule-bundle labels;
+- fixture labels;
+- configuration labels;
+- deployment labels;
 - version labels;
-- human-review labels;
-- route-specific product workbenches for Primary Care Service Playbook home, AWV/IPPE playbook builder, TCM playbook command view, chronic disease follow-up playbook, and procedure/vaccine/lab service guardrail board;
-- disabled playbook execution, service readiness marking, service-state transition, checklist completion, billing-readiness calculation, service opportunity creation, API, audit, event, database, workflow, writeback, external-integration, patient-message, clinical, billing, infection-control, and AI controls;
+- SME review labels;
+- route-specific product workbenches for Specialty Pack catalog, Specialty Workflow Composer, Specialty UI Pack Previewer, Specialty Metric and RCM Mapper, and Specialty Deployment Simulator;
+- disabled specialty pack install, specialty pack enablement, specialty workflow creation, fixture execution, rule bundle activation, deployment, API, audit, event, database, workflow, writeback, external-integration, patient-message, clinical, billing, infection-control, and AI controls;
 - local synthetic action log;
 - developer traceability as a secondary drawer.
 
 ## Allowed local synthetic actions
 
-- filter Service Playbook review items;
-- sort Service Playbook review items;
-- select synthetic Service Playbook review item;
-- open Playbook drawer;
-- mark synthetic Playbook evidence reviewed;
+- filter Specialty Pack review items;
+- sort Specialty Pack review items;
+- select synthetic Specialty Pack review item;
+- open Specialty drawer;
+- mark synthetic Specialty evidence reviewed;
 - assign synthetic owner label;
-- move synthetic Playbook lane;
-- add synthetic service-line note;
-- add synthetic checklist note;
-- add synthetic guardrail note;
-- add synthetic billing-readiness note;
-- add synthetic clinical-readiness note;
-- add synthetic version note.
+- move synthetic Specialty lane;
+- add synthetic pack note;
+- add synthetic workflow note;
+- add synthetic UI pack note;
+- add synthetic metric note;
+- add synthetic RCM note;
+- add synthetic deployment note.
 
 ## Forbidden runtime actions
 
 - API calls;
-- playbook execution;
-- service readiness marking;
-- service-state transition;
-- checklist completion;
-- billing-readiness calculation;
-- service opportunity creation;
+- specialty pack installation;
+- specialty pack enablement;
+- specialty workflow creation;
+- specialty fixture execution;
+- rule bundle activation;
+- specialty pack deployment;
 - payer calls;
 - authentication;
 - authorization;
@@ -97,6 +97,6 @@ The user must see:
 
 ## Stop condition
 
-M30 is complete as a synthetic full module and is ready for user review.
+M31 is complete as a synthetic full module and is ready for user review.
 
-Do not proceed to M31, M32, or any other module until the user approves or says "Continue with the plan."
+Do not proceed to M32, M34, or any other module until the user approves or says "Continue with the plan."

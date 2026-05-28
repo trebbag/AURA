@@ -1279,3 +1279,28 @@ Required product objects:
 Visual goal: a high-trust primary-care service playbook review console for AWV/IPPE, TCM, chronic follow-up, RPM, procedure, vaccine, lab, billing-readiness, clinical-readiness, and guardrail reviewers. The UI should help reviewers see which synthetic playbook packages are ready for human review, which need checklist, billing, clinical, payer, or guardrail evidence, which are blocked for human safety review, and which actions remain disabled. Use operational density, clear safety hierarchy, compact badges, disabled action rails, and strong traceability without making the main viewport feel like a spec dump.
 
 Forbidden design implications: do not show playbook execution, checklist completion, service-state transition, billing-readiness calculation, charge/coding/claim behavior, clinical readiness finalization, order creation, payer-rule evaluation, payer calls, infection-control guardrail execution, version publishing, audit persistence, workflow launch, or production-readiness claims.
+
+## M31 AURA Specialty Pack Product UI Addendum
+
+Design five M31 AURA Specialty Pack screens as a synthetic enterprise expansion review workspace, not a deployment engine and not a static spec viewer:
+
+Routes:
+- `/app/m31/specialty-pack-catalog`
+- `/app/m31/specialty-workflow-composer`
+- `/app/m31/specialty-ui-pack-previewer`
+- `/app/m31/specialty-metric-and-rcm-mapper`
+- `/app/m31/specialty-deployment-simulator`
+
+Required product objects:
+- synthetic Specialty package cards such as `Synthetic Specialty Package A` through `Synthetic Specialty Package F`;
+- readiness colors green/yellow/red/black;
+- owner labels such as `Specialty Lead`, `Workflow Reviewer`, `UI Pack Reviewer`, `RCM Mapper`, `Deployment Reviewer`, and `Specialty Reviewer`;
+- lane labels such as `specialty_catalog_review`, `workflow_composer_review`, `ui_pack_review`, `metric_rcm_review`, `deployment_simulation_review`, `specialty_ready`, and `human_review_needed`;
+- specialty pack labels, workflow labels, UI pack labels, metric labels, RCM mapping labels, rule-bundle labels, fixture labels, configuration labels, deployment labels, version labels, and SME review labels;
+- selected-package drawer with local evidence review;
+- local synthetic action log;
+- collapsed developer trace drawer.
+
+Visual goal: a high-trust specialty expansion review console for specialty SMEs, workflow designers, UI reviewers, metric and RCM mappers, deployment reviewers, and compliance reviewers. The UI should help reviewers see which synthetic specialty packages are ready for human review, which need workflow, UI, metric, RCM, fixture, or deployment evidence, which are blocked for SME or safety review, and which actions remain disabled. Use operational density, clear safety hierarchy, compact badges, disabled action rails, and strong traceability without making the main viewport feel like a spec dump.
+
+Forbidden design implications: do not show specialty pack installation, enablement, workflow creation, fixture execution, rule-bundle activation, specialty deployment, UI pack publishing, metric persistence, RCM execution, payer calls, clinical decisions, billing/coding/claim behavior, audit persistence, workflow launch, or production-readiness claims.

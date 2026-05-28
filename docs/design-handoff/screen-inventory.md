@@ -800,3 +800,15 @@ For all five M30 screens, the first viewport should feel like a Primary Care Ser
 - `/app/m30/procedure-vaccine-lab-service-guardrail-board`: title `Procedure Vaccine Lab Service Guardrail Board`; primary CTA is local service guardrail evidence review; secondary actions add local guardrail note and open source trace. No guardrail execution, order creation, infection-control release, or billing behavior occurs.
 
 Mobile considerations: Playbook cards stack into a single-column review list, filters remain reachable above cards, selected detail drawer appears after the card grid, disabled runtime actions remain visible, and the dev trace drawer stays collapsed by default.
+
+## M31 AURA Specialty Pack Product UI Addendum
+
+For all five M31 screens, the first viewport should feel like a Specialty Pack expansion review workspace rather than a deployment engine or static spec viewer. Main sections include the product shell, route navigation, synthetic Specialty context, readiness summary, synthetic Specialty package cards, selected-package drawer, readiness breakdown, route-specific panel, disabled runtime flags, local action log, and secondary dev trace drawer.
+
+- `/app/m31/specialty-pack-catalog`: title `Specialty Pack Catalog`; primary CTA is local specialty-pack, workflow, UI-pack, metric, and SME evidence review; secondary actions assign Specialty reviewer, move lane, add local pack/workflow notes, and open source trace. No pack install, enablement, or configuration mutation occurs.
+- `/app/m31/specialty-workflow-composer`: title `Specialty Workflow Composer`; primary CTA is local workflow evidence review; secondary actions add local workflow note and mark evidence reviewed. No workflow creation, execution, or routing occurs.
+- `/app/m31/specialty-ui-pack-previewer`: title `Specialty UI Pack Previewer`; primary CTA is local UI pack evidence review; secondary actions add local UI-pack note and assign owner. No UI pack publishing, deployment, or product runtime behavior occurs.
+- `/app/m31/specialty-metric-and-rcm-mapper`: title `Specialty Metric and RCM Mapper`; primary CTA is local metric and RCM evidence review; secondary actions add local metric or RCM notes. No billing, claim, payer, metric persistence, or RCM runtime occurs.
+- `/app/m31/specialty-deployment-simulator`: title `Specialty Deployment Simulator`; primary CTA is local deployment evidence review; secondary actions add local deployment note and open source trace. No deployment, fixture execution, rule-bundle activation, or external integration call occurs.
+
+Mobile considerations: Specialty cards stack into a single-column review list, filters remain reachable above cards, selected detail drawer appears after the card grid, disabled runtime actions remain visible, and the dev trace drawer stays collapsed by default.

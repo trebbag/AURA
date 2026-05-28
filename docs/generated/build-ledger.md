@@ -26,9 +26,74 @@ All real runtime side effects remain disabled.
 
 The default review cadence is now one full module per review cycle.
 
-## M30 Product UI Module Review Checkpoint
+## M31 Product UI Module Review Checkpoint
 
 Status: Review.
+
+Routes implemented as product-first synthetic UI:
+- `M31-S01` `/app/m31/specialty-pack-catalog`
+- `M31-S02` `/app/m31/specialty-workflow-composer`
+- `M31-S03` `/app/m31/specialty-ui-pack-previewer`
+- `M31-S04` `/app/m31/specialty-metric-and-rcm-mapper`
+- `M31-S05` `/app/m31/specialty-deployment-simulator`
+
+Primary files changed for this checkpoint:
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/generated/build-ledger.md`
+- `docs/design-handoff/route-map.md`
+- `docs/design-handoff/screen-inventory.md`
+- `docs/design-handoff/data-contracts.md`
+- `docs/design-handoff/component-needs.md`
+- `docs/design-handoff/backend-boundaries.md`
+- `docs/design-handoff/figma-prompt.md`
+- `apps/web/app/m31-shell-view.js`
+- `apps/web/app/m31-specialty-pack-product-client.js`
+- `apps/web/src/state/useSyntheticSpecialtyPackStore.js`
+- `apps/web/src/product-ui/m31-product-module-smoke.mjs`
+
+Implementation evidence:
+- M31 now renders a full-module Specialty Pack product UI across all five source-backed routes.
+- The main M31 route experience is product UI, not a static source-trace shell.
+- The Specialty Pack catalog, Specialty Workflow Composer, Specialty UI Pack Previewer, Specialty Metric and RCM Mapper, and Specialty Deployment Simulator each have route-specific workbench content.
+- Developer traceability remains available through the collapsed source trace drawer and includes module ID, screen ID, route, source artifacts, test refs, generated source-detail controls, and disabled-runtime flags.
+- Synthetic local interactions include filtering, sorting, synthetic Specialty package selection, evidence review, owner assignment, lane movement, local pack/workflow/UI-pack/metric/RCM/deployment notes, and local action log updates.
+- All behavior is local synthetic UI state only.
+- No API calls, specialty pack installation, specialty pack enablement, specialty workflow creation, specialty fixture execution, rule bundle activation, specialty pack deployment, payer calls, authentication, authorization, RBAC/ABAC enforcement, audit event logging, audit persistence, event emission/consumption, database writes, workflow routing, EHR/PM writeback, model gateway calls, external integrations, patient messaging, clinical finalization, billing/coding/claim/order finalization, medical-necessity decisions, infection-control overrides, AI behavior, or product runtime behavior were enabled.
+
+Healthcare, privacy, security, and compliance safety review:
+- The module is synthetic Specialty Pack review UI only.
+- It displays specialty pack, workflow, UI pack, metric, RCM mapping, rule bundle, fixture, configuration, deployment, version, and SME review labels only.
+- It does not install or enable specialty packs, create specialty workflows, execute fixtures, activate rule bundles, deploy specialty packs, persist audit records, emit events, or write back.
+- It does not display PHI, credential values, secrets, payload snippets, clinical free text, billing free text, payer payloads, AI output, external identifiers, or patient communications.
+- It does not diagnose, order, code, bill, determine medical necessity, deny care, override infection-control policy, send patient communications, or make legal/financial conclusions.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/m31-product-module-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `git diff --check`
+
+Browser verification:
+- Captured `M31-S01` through `M31-S05` screenshots under `.codex-session/screenshots/m31-full-product-module/`.
+- The local dev server returned `200` for all five M31 review routes.
+- Screenshot verification confirmed the `data-m31-product-ui-finalized="true"` marker and source traceability after product content.
+
+Queue status:
+- `docs/roadmap/BUILD_QUEUE.md` marks `M30 Service Playbooks` as `Done`.
+- `docs/roadmap/BUILD_QUEUE.md` marks `M31 Specialty Packs` as `Review`.
+- `M32 Supervision` remains `Queued`.
+
+Stop condition:
+- Stop for user review before moving to M32, M34, or any other module.
+
+## M30 Product UI Module Review Checkpoint
+
+Status: Done after user continued the build queue.
 
 Routes implemented as product-first synthetic UI:
 - `M30-S01` `/app/m30/primary-care-service-playbook-home`
@@ -85,11 +150,12 @@ Browser verification:
 
 Queue status:
 - `docs/roadmap/BUILD_QUEUE.md` marks `M29 Excellence Loop` as `Done`.
-- `docs/roadmap/BUILD_QUEUE.md` marks `M30 Service Playbooks` as `Review`.
-- `M31 Specialty Packs` remains `Queued`.
+- `docs/roadmap/BUILD_QUEUE.md` now marks `M30 Service Playbooks` as `Done`.
+- The next module after this historical checkpoint was M31 Specialty Packs.
 
 Stop condition:
-- Stop for user review before moving to M31, M32, or any other module.
+- Historical checkpoint superseded by the later M31 review checkpoint above.
+
 
 ## M29 Product UI Module Review Checkpoint
 

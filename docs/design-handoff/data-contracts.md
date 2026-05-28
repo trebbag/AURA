@@ -3234,6 +3234,34 @@ Backend endpoint/server action used: none. The M22 product UI uses local in-memo
 
 Validation requirements: local owner and lane labels must come from the synthetic option set; evidence review is idempotent; local notes are display labels only and must not be sent to a server.
 
+## M31 AURA Specialty Pack Product UI Addendum
+
+Displayed synthetic fields:
+- `packageLabel`: example `Synthetic Specialty Package A`; not editable.
+- `timeLabel`: example `08:00`; not editable.
+- `reviewTypeLabel`: example `Specialty pack catalog review`; not editable.
+- `ownerLabel`: example `Specialty Lead`; editable only as local synthetic owner assignment.
+- `laneLabel`: examples `specialty_catalog_review`, `workflow_composer_review`, `ui_pack_review`, `metric_rcm_review`, `deployment_simulation_review`, `specialty_ready`, `human_review_needed`; editable only as local synthetic lane movement.
+- `readinessLabel`: examples `readiness_green`, `readiness_yellow`, `readiness_red`, `readiness_black`; derived from local synthetic lane label.
+- `scoreLabel`: examples `90`, `74`, `42`, `16`; derived display label only, not specialty readiness calculation.
+- `specialtyPackLabel`: example `specialty pack catalog display label`; not editable except local pack note.
+- `workflowLabel`: example `specialty workflow creation blocked label`; not editable except local workflow note.
+- `uiPackLabel`: example `UI pack preview display label`; not editable except local UI-pack note.
+- `metricLabel`: example `specialty metric mapping display label`; not editable except local metric note.
+- `rcmMappingLabel`: example `RCM mapping blocked label`; not editable except local RCM note.
+- `ruleBundleLabel`: example `rule bundle activation blocked label`; display-only.
+- `fixtureLabel`: example `fixture execution blocked label`; display-only.
+- `configurationLabel`: example `specialty configuration display label`; display-only.
+- `deploymentLabel`: example `deployment simulation blocked label`; not editable except local deployment note.
+- `versionLabel`: example `specialty pack version display label`; display-only.
+- `smeReviewLabel`: example `SME review required label`; display-only.
+- `dueWindowLabel`: examples `first wave`, `mid-morning`, `midday`, `afternoon`; not editable.
+- `auditRef`: always `not_persisted`.
+
+Backend endpoint/server action used: none. The M31 product UI uses local in-memory synthetic state only. Do not expose PHI, patient identifiers, specialty payloads, billing payloads, clinical free text, diagnosis text, procedure text, order details, claim data, audit payloads, secrets, tokens, AI output, coordinates, or external IDs.
+
+Validation requirements: local owner and lane labels must come from the synthetic option set; evidence review is idempotent; local notes are display labels only and must not be sent to a server.
+
 ## M30 AURA Primary Care Service Playbook Product UI Addendum
 
 Displayed synthetic fields:

@@ -591,3 +591,36 @@ Figma and frontend design must not decide or imply:
 - final financial, legal, or AI behavior.
 
 M30 may display synthetic labels, local review state, source traceability, disabled action labels, Service Playbook placeholders, event-name trace labels, and role scaffolding only.
+
+## M31 AURA Specialty Pack Product UI Addendum
+
+Figma and frontend design must not decide or imply:
+- specialty pack installation;
+- specialty pack enablement;
+- specialty workflow creation;
+- specialty workflow execution;
+- specialty fixture execution;
+- rule-bundle activation;
+- specialty pack deployment;
+- UI pack publishing;
+- specialty configuration mutation;
+- metric persistence;
+- RCM mapping execution;
+- payer calls;
+- billing, coding, charge, claim, order, or medical-necessity decisions;
+- clinical readiness finalization;
+- infection-control guardrail execution;
+- audit event logging or persistence;
+- authentication;
+- authorization;
+- RBAC/ABAC enforcement;
+- database reads/writes;
+- API client transport;
+- event emission/consumption;
+- workflow routing;
+- EHR/PM writeback;
+- external integration calls;
+- patient messaging;
+- final financial, legal, or AI behavior.
+
+M31 may display synthetic labels, local review state, source traceability, disabled action labels, Specialty Pack placeholders, event-name trace labels, and role scaffolding only.

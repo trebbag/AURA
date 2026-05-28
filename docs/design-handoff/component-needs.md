@@ -547,3 +547,20 @@ M30-specific component candidates to extract if this pattern repeats:
 - `PlaybookStateCoverage` for loading, empty, ready, checklist-blocked, billing-blocked, guardrail-blocked, permission-denied, and error states.
 
 Do not create components that imply playbook execution, service readiness marking, service-state transition, checklist completion, billing-readiness calculation, service opportunity creation, payer evaluation, clinical readiness finalization, audit persistence, event emission, workflow routing, external integration behavior, orders, coding, claims, or writeback.
+
+## M31 AURA Specialty Pack Product UI Addendum
+
+Existing reusable pieces used by M31:
+- `AuraProductShell`
+- `DevTraceDrawer`
+- `ReadinessBadge`
+- `StatusChip`
+
+M31-specific component candidates to extract if this pattern repeats:
+- `SpecialtyPackReviewCard` for synthetic specialty pack, workflow, UI pack, metric, RCM mapping, rule bundle, fixture, configuration, deployment, version, and SME review labels.
+- `SpecialtyPackReviewDrawer` for selected-package evidence review and local owner/lane controls.
+- `SpecialtyPackReadinessBreakdown` for specialty pack, workflow, UI pack, metric, RCM mapping, rule bundle, fixture, configuration, deployment, version, and SME review labels.
+- `SpecialtyPackRouteSpecificPanel` for Specialty Pack catalog, workflow composer, UI pack previewer, metric and RCM mapper, and deployment simulator screen intent.
+- `SpecialtyPackStateCoverage` for loading, empty, ready, workflow-blocked, fixture-blocked, deployment-blocked, permission-denied, and error states.
+
+Do not create components that imply specialty pack install, specialty pack enablement, specialty workflow creation, fixture execution, rule-bundle activation, deployment, specialty automation, audit persistence, event emission, workflow routing, external integration behavior, orders, billing actions, claims, or writeback.

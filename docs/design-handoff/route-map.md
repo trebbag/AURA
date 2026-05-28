@@ -973,3 +973,14 @@ Routes:
 - `/app/m30/procedure-vaccine-lab-service-guardrail-board` - Procedure, vaccine, and lab guardrail review without runtime guardrail execution, clinical order behavior, or infection-control release.
 
 Required user actions are synthetic only: filter, sort, select Playbook cards, open the Playbook drawer, mark evidence reviewed locally, assign owner labels, move local lane labels, and add service-line/checklist/guardrail/billing-readiness/clinical-readiness/version notes. Auth and role requirements are displayed as source-backed role labels only; no RBAC/ABAC enforcement, playbook execution, billing-readiness calculation, clinical readiness finalization, audit persistence, or Playbook runtime behavior is implemented.
+
+## M31 AURA Specialty Pack Product UI Addendum
+
+Routes:
+- `/app/m31/specialty-pack-catalog` - Specialty pack catalog review without pack installation, enablement, or configuration mutation.
+- `/app/m31/specialty-workflow-composer` - Specialty workflow review without workflow creation, execution, event emission, or workflow routing.
+- `/app/m31/specialty-ui-pack-previewer` - Specialty UI pack review without UI pack publishing, deployment, or product runtime behavior.
+- `/app/m31/specialty-metric-and-rcm-mapper` - Specialty metric and RCM mapping review without billing behavior, claim behavior, payer calls, or metric persistence.
+- `/app/m31/specialty-deployment-simulator` - Specialty deployment simulation review without deployment execution, fixture execution, rule-bundle activation, or external integration calls.
+
+Required user actions are synthetic only: filter, sort, select Specialty cards, open the Specialty drawer, mark evidence reviewed locally, assign owner labels, move local lane labels, and add pack/workflow/UI-pack/metric/RCM/deployment notes. Auth and role requirements are displayed as source-backed role labels only; no RBAC/ABAC enforcement, specialty pack install, workflow creation, fixture execution, rule-bundle activation, deployment, audit persistence, or Specialty Pack runtime behavior is implemented.
