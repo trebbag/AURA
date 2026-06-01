@@ -1,7 +1,7 @@
 # SPEC_GAP-0973: M18 Patient Concierge M07-Depth Product Slice
 
 ## Title
-M18 Patient Concierge synthetic M07-depth product slice.
+M18 Patient Concierge synthetic synthetic full-module product slice.
 
 ## Area / Module
 M18 Patient Concierge.

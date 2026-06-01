@@ -1,7 +1,7 @@
 # SPEC_GAP-0986: M33 Value-Based Contract M07-Depth Product Slice
 
 ## Title
-M33 Value-Based Contract synthetic M07-depth product slice.
+M33 Value-Based Contract synthetic synthetic full-module product slice.
 
 ## Area / Module
 M33 Value-Based Contract.

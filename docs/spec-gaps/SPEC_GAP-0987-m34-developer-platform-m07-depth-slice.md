@@ -1,7 +1,7 @@
 # SPEC_GAP-0987: M34 Developer Platform M07-Depth Product Slice
 
 ## Title
-M34 Developer Platform synthetic M07-depth product slice.
+M34 Developer Platform synthetic synthetic full-module product slice.
 
 ## Area / Module
 M34 Developer Platform.

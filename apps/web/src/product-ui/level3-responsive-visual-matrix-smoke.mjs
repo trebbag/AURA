@@ -1,0 +1,124 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const repoRoot = new URL('../../../../', import.meta.url);
+
+function readRepo(path) {
+  return readFileSync(new URL(path, repoRoot), 'utf8');
+}
+
+function parseCsvRows(csvText) {
+  const [headerLine, ...lines] = csvText.trim().split('\n');
+  const headers = headerLine.split(',');
+
+  return lines.map((line) => {
+    const values = [];
+    let current = '';
+    let quoted = false;
+
+    for (const char of line) {
+      if (char === '"') {
+        quoted = !quoted;
+        continue;
+      }
+      if (char === ',' && !quoted) {
+        values.push(current);
+        current = '';
+        continue;
+      }
+      current += char;
+    }
+    values.push(current);
+
+    return Object.fromEntries(headers.map((header, index) => [header, values[index] ?? '']));
+  });
+}
+
+const routeMap = JSON.parse(readRepo('docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Route_Map_v6_1.json'));
+const sourceRoutesByModule = new Map(routeMap.routes.map((route) => [`${route.moduleId}:${route.screenId}:${route.route}`, route]));
+const matrixRows = parseCsvRows(readRepo('docs/design/figma/FIGMA_RESPONSIVE_ROUTE_MATRIX.csv'));
+const expectedModules = Array.from({ length: 36 }, (_, index) => `M${String(index).padStart(2, '0')}`);
+
+assert.equal(matrixRows.length, 36, 'Responsive visual matrix must include one row per module');
+assert.deepEqual(
+  matrixRows.map((row) => row.module_id),
+  expectedModules,
+  'Responsive visual matrix must preserve M00-M35 order'
+);
+
+for (const row of matrixRows) {
+  assert(sourceRoutesByModule.has(`${row.module_id}:${row.screen_id}:${row.route}`), `Matrix route is not source-backed: ${row.route}`);
+  assert.equal(row.desktop_target, '1440x1000', `${row.module_id} missing desktop target`);
+  assert.equal(row.tablet_target, '1024x900', `${row.module_id} missing tablet target`);
+  assert.equal(row.mobile_target, '390x844', `${row.module_id} missing mobile target`);
+  assert(row.review_focus.length > 24, `${row.module_id} review focus is too thin`);
+  assert(row.runtime_boundary.includes('No runtime behavior'), `${row.module_id} missing runtime boundary`);
+}
+
+const checkpointDoc = readRepo('docs/design/LEVEL_3_RESPONSIVE_SCREENSHOT_MATRIX.md');
+for (const requiredText of [
+  '1440 x 1000',
+  '1024 x 900',
+  '390 x 844',
+  'one source-backed route per module',
+  '.codex-session/screenshots/level3-responsive-matrix/{moduleId}/{viewport}.png',
+  'This checkpoint does not enable:'
+]) {
+  assert(checkpointDoc.includes(requiredText), `Responsive checkpoint doc missing ${requiredText}`);
+}
+
+const queue = readRepo('docs/roadmap/BUILD_QUEUE.md');
+assert(queue.includes('| 38 | Level 3 design system and frontend hardening | Non-runtime frontend hardening checkpoint | Design System / Frontend Hardening | Done |'));
+assert(queue.includes('| 39 | Level 3 responsive visual matrix | Representative route and viewport review matrix | Design System / Frontend Hardening | Done |'));
+assert(queue.includes('| 40 | Level 3 responsive screenshot review | Screenshot capture, visual defect fix, and Figma responsive notes | Design System / Frontend Hardening | Review |'));
+
+const activeBuild = readRepo('docs/roadmap/CURRENT_ACTIVE_BUILD.md');
+assert(
+  activeBuild.includes('Review / Level 3 Responsive Visual Matrix') ||
+    activeBuild.includes('Review / Level 3 Responsive Screenshot Review')
+);
+assert(activeBuild.includes('No runtime lane is active.'));
+assert(activeBuild.includes('Forbidden runtime actions remain blocked'));
+
+const visualReviewDoc = readRepo('docs/design/LEVEL_3_RESPONSIVE_VISUAL_REVIEW.md');
+for (const requiredText of [
+  '108 total screenshot files',
+  'Narrow mobile captures could expose horizontal overflow',
+  'The fix was applied at the shared shell/CSS layer',
+  'node tools/visual-review/level3-responsive-screenshot-audit.mjs'
+]) {
+  assert(visualReviewDoc.includes(requiredText), `Responsive visual review doc missing ${requiredText}`);
+}
+
+const figmaReviewNotes = readRepo('docs/design/figma/FIGMA_RESPONSIVE_REVIEW_NOTES.md');
+for (const requiredText of [
+  '390 x 844',
+  'ModuleRouteNav',
+  'data-design-component="TaskDrawer"',
+  'Figma must not decide:'
+]) {
+  assert(figmaReviewNotes.includes(requiredText), `Figma responsive review notes missing ${requiredText}`);
+}
+
+const forbiddenRuntimeParts = [
+  ['fetch', '('],
+  ['XML', 'HttpRequest'],
+  ['Web', 'Socket'],
+  ['Event', 'Source'],
+  ['send', 'Beacon'],
+  ['indexed', 'DB']
+];
+const scannedSurface = [
+  checkpointDoc,
+  visualReviewDoc,
+  figmaReviewNotes,
+  readRepo('docs/design/figma/FIGMA_RESPONSIVE_ROUTE_MATRIX.csv'),
+  activeBuild
+].join('\n');
+
+for (const parts of forbiddenRuntimeParts) {
+  const marker = parts.join('');
+  assert(!scannedSurface.includes(marker), `Responsive matrix surface includes forbidden runtime marker ${marker}`);
+}
+
+console.log('AURA Level 3 responsive visual matrix smoke checks passed');

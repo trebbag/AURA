@@ -1,0 +1,110 @@
+{
+  "status": "draft_semantic_tokens_not_final_brand_approval",
+  "color": {
+    "canvas": {
+      "value": "#eef2f6",
+      "role": "app background"
+    },
+    "surface": {
+      "value": "#ffffff",
+      "role": "cards and panels"
+    },
+    "textPrimary": {
+      "value": "#17253d",
+      "role": "primary text"
+    },
+    "textMuted": {
+      "value": "#5c6b80",
+      "role": "secondary text"
+    },
+    "border": {
+      "value": "#cad6e5",
+      "role": "panel and control border"
+    },
+    "focusRing": {
+      "value": "#2455a6",
+      "role": "keyboard focus ring",
+      "accessibleContrastNote": "Use 3px outline and offset for visibility."
+    }
+  },
+  "readinessStatusColors": {
+    "green": {
+      "value": "#13795b",
+      "role": "ready / safe to proceed with review"
+    },
+    "yellow": {
+      "value": "#a16207",
+      "role": "watch / rooming-completable"
+    },
+    "red": {
+      "value": "#b42318",
+      "role": "needs pre-visit action"
+    },
+    "black": {
+      "value": "#17253d",
+      "role": "hard stop / decision needed"
+    }
+  },
+  "moduleAccentColors": {
+    "clinicOperations": "#2455a6",
+    "revenueRisk": "#8a4b00",
+    "quality": "#256f4c",
+    "infectionControl": "#8b1e3f",
+    "aiDraft": "#6d3fb3",
+    "humanReview": "#0f766e",
+    "disabledRuntime": "#64748b"
+  },
+  "typography": {
+    "fontFamily": "system-ui, -apple-system, Segoe UI, sans-serif",
+    "h1": {
+      "size": "44px desktop / 30px mobile",
+      "lineHeight": "1.08",
+      "letterSpacing": "0"
+    },
+    "h2": {
+      "size": "22px",
+      "lineHeight": "1.2",
+      "letterSpacing": "0"
+    },
+    "body": {
+      "size": "15px",
+      "lineHeight": "1.5",
+      "letterSpacing": "0"
+    },
+    "label": {
+      "size": "12px",
+      "lineHeight": "1.2",
+      "weight": "800"
+    }
+  },
+  "spacing": {
+    "xs": "4px",
+    "sm": "8px",
+    "md": "12px",
+    "lg": "16px",
+    "xl": "24px",
+    "xxl": "32px"
+  },
+  "borderRadius": {
+    "control": "8px",
+    "card": "8px",
+    "panel": "8px",
+    "pill": "999px"
+  },
+  "elevation": {
+    "flat": "none",
+    "panel": "0 10px 30px rgba(23, 37, 61, 0.08)",
+    "overlay": "0 18px 45px rgba(23, 37, 61, 0.16)"
+  },
+  "density": {
+    "compact": "high density but readable",
+    "default": "operational dashboard density",
+    "spacious": "review or executive surfaces"
+  },
+  "accessibleContrastNotes": [
+    "Do not rely on color alone for readiness or risk.",
+    "Use text labels for green/yellow/red/black states.",
+    "All interactive controls need visible focus state.",
+    "Disabled runtime controls must include a reason label."
+  ]
+}

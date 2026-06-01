@@ -10,6 +10,7 @@ coverage/
 .DS_Store
 *.log
 .codex-session/
+docs/roadmap/CURRENT_ACTIVE_BUILD [0-9]*.md
 secrets/
 *.pem
 *.key

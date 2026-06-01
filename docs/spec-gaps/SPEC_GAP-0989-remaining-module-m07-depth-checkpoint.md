@@ -1,7 +1,7 @@
 # SPEC_GAP-0989: Remaining Module M07-Depth Checkpoint
 
 ## Title
-All remaining modules M07-depth synthetic product checkpoint.
+All remaining modules synthetic full-module product checkpoint.
 
 ## Area / Module
 M00, M01, M02, M18, M20, and M22-M35.

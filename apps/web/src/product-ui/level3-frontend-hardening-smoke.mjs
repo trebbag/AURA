@@ -1,0 +1,146 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+
+import { DesignUiKitClient } from '../../app/design-ui-kit-client.js';
+
+const repoRoot = new URL('../../../../', import.meta.url);
+const appRoot = new URL('../../', import.meta.url);
+
+function readRepo(path) {
+  return readFileSync(new URL(path, repoRoot), 'utf8');
+}
+
+function readApp(path) {
+  return readFileSync(new URL(path, appRoot), 'utf8');
+}
+
+const queue = readRepo('docs/roadmap/BUILD_QUEUE.md');
+assert(queue.includes('| 37 | Synthetic product UI queue closure | Roadmap and evidence reconciliation checkpoint | Synthetic UI / Figma Baseline | Done |'));
+assert(queue.includes('| 38 | Level 3 design system and frontend hardening | Non-runtime frontend hardening checkpoint | Design System / Frontend Hardening | Done |'));
+assert(queue.includes('| 39 | Level 3 responsive visual matrix | Representative route and viewport review matrix | Design System / Frontend Hardening | Done |'));
+assert(queue.includes('| 40 | Level 3 responsive screenshot review | Screenshot capture, visual defect fix, and Figma responsive notes | Design System / Frontend Hardening | Review |'));
+
+const activeBuild = readRepo('docs/roadmap/CURRENT_ACTIVE_BUILD.md');
+assert(
+  activeBuild.includes('Review / Level 3 Design System And Frontend Hardening') ||
+    activeBuild.includes('Review / Level 3 Responsive Visual Matrix') ||
+    activeBuild.includes('Review / Level 3 Responsive Screenshot Review')
+);
+assert(activeBuild.includes('No runtime lane is active.'));
+assert(activeBuild.includes('Forbidden runtime actions remain blocked'));
+
+const hardeningDoc = readRepo('docs/design/LEVEL_3_FRONTEND_HARDENING_CHECKPOINT.md');
+for (const requiredText of [
+  'Shared Components Hardened',
+  'Token Mapping',
+  'Runtime Boundary',
+  'data-design-component="AuraProductShell"',
+  '--aura-color-focus-ring',
+  'This checkpoint does not enable:'
+]) {
+  assert(hardeningDoc.includes(requiredText), `Level 3 checkpoint doc missing ${requiredText}`);
+}
+
+const figmaMapping = readRepo('docs/design/figma/FIGMA_CODE_COMPONENT_MAPPING.md');
+for (const requiredText of [
+  'AuraAppShell',
+  'StatusChip',
+  'ReadinessBadge',
+  'PatientVisitCard',
+  'SourceTraceDrawer',
+  'data-design-component="DevTraceDrawer"'
+]) {
+  assert(figmaMapping.includes(requiredText), `Figma code mapping missing ${requiredText}`);
+}
+
+const css = readApp('app/globals.css');
+for (const token of [
+  '--aura-color-canvas',
+  '--aura-color-surface',
+  '--aura-color-text-primary',
+  '--aura-color-focus-ring',
+  '--aura-readiness-green',
+  '--aura-readiness-yellow',
+  '--aura-readiness-red',
+  '--aura-readiness-black',
+  '--aura-radius-card',
+  '--aura-shadow-panel'
+]) {
+  assert(css.includes(token), `globals.css missing token ${token}`);
+}
+for (const responsiveRule of [
+  'overflow-x: hidden',
+  'overflow-x: clip',
+  'overscroll-behavior-inline: contain',
+  'max-width: min(72vw, 280px)'
+]) {
+  assert(css.includes(responsiveRule), `globals.css missing responsive containment rule ${responsiveRule}`);
+}
+assert(!css.includes('letter-spacing: 0.08em'), 'Level 3 typography must not use viewport or decorative tracking in product labels');
+assert(css.includes(':focus-visible'));
+assert(css.includes('outline: 3px solid var(--aura-color-focus-ring)'));
+
+const primitiveFiles = {
+  AuraProductShell: 'src/product-ui/aura-product-shell.js',
+  StatusChip: 'src/product-ui/status-chip.js',
+  ReadinessBadge: 'src/product-ui/readiness-badge.js',
+  PatientVisitCard: 'src/product-ui/patient-visit-card.js',
+  DevTraceDrawer: 'src/product-ui/dev-trace-drawer.js',
+  TaskDrawer: 'src/product-ui/task-drawer.js',
+  ReadinessBreakdown: 'src/product-ui/readiness-breakdown.js',
+  HuddleIssueCard: 'src/product-ui/huddle-issue-card.js',
+  HandoffPreviewPanel: 'src/product-ui/handoff-preview.js'
+};
+
+for (const [componentName, path] of Object.entries(primitiveFiles)) {
+  const source = readApp(path);
+  assert(source.includes(`data-design-component': '${componentName}`) || source.includes(`data-design-component": "${componentName}`), `${componentName} missing design-component marker`);
+}
+
+const uiKitMarkup = renderToStaticMarkup(React.createElement(DesignUiKitClient));
+for (const marker of [
+  'data-level3-hardening="true"',
+  'data-design-component="AuraProductShell"',
+  'data-design-component="TopContextBar"',
+  'data-design-component="StatusChip"',
+  'data-design-component="ReadinessBadge"',
+  'data-design-component="PatientVisitCard"',
+  'data-design-component="TaskDrawer"',
+  'data-design-component="ReadinessBreakdown"',
+  'data-design-component="HuddleIssueCard"',
+  'data-design-component="HandoffPreviewPanel"',
+  'data-design-component="DevTraceDrawer"',
+  'data-responsive-review-surface="true"',
+  'data-source-trace-primary="false"',
+  'data-product-behavior-implemented="false"'
+]) {
+  assert(uiKitMarkup.includes(marker), `UI kit markup missing marker ${marker}`);
+}
+
+const forbiddenRuntimeParts = [
+  ['fetch', '('],
+  ['XML', 'HttpRequest'],
+  ['Web', 'Socket'],
+  ['Event', 'Source'],
+  ['send', 'Beacon'],
+  ['indexed', 'DB']
+];
+const scannedSurface = [
+  readApp('src/product-ui/aura-product-shell.js'),
+  readApp('src/product-ui/status-chip.js'),
+  readApp('src/product-ui/readiness-badge.js'),
+  readApp('src/product-ui/patient-visit-card.js'),
+  readApp('src/product-ui/dev-trace-drawer.js'),
+  hardeningDoc,
+  figmaMapping
+].join('\n');
+
+for (const parts of forbiddenRuntimeParts) {
+  const marker = parts.join('');
+  assert(!scannedSurface.includes(marker), `Level 3 hardening surface includes forbidden runtime marker ${marker}`);
+}
+
+console.log('AURA Level 3 frontend hardening smoke checks passed');

@@ -51,7 +51,7 @@ for (const requiredCss of [
   '.aura-skip-link',
   '.aura-skip-link:focus',
   ':focus-visible',
-  'outline: 3px solid #2455a6',
+  'outline: 3px solid var(--aura-color-focus-ring)',
   'overflow-x: hidden',
   'overflow-wrap: anywhere',
   '.aura-module-route-nav',
@@ -125,7 +125,7 @@ const representativeRoutes = [
     runtimeRoutes: copilotRuntimeRoutes,
     shell: getCopilotRouteShellBySlug('copilot-panel'),
     productMarker: 'data-m23-product-ui-finalized="true"',
-    contentMarker: 'Synthetic Copilot Case A'
+    contentMarker: 'Demo Copilot Work Item A'
   },
   {
     label: 'M34',
@@ -169,4 +169,3 @@ for (const forbiddenRuntime of ['fetch(', 'XMLHttpRequest', 'WebSocket', 'EventS
 }
 
 console.log('AURA synthetic accessibility and responsive polish smoke checks passed');
-

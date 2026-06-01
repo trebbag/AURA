@@ -1,7 +1,7 @@
 # SPEC_GAP-0984: M31 Specialty Pack M07-Depth Product Slice
 
 ## Title
-M31 Specialty Pack synthetic M07-depth product slice.
+M31 Specialty Pack synthetic synthetic full-module product slice.
 
 ## Area / Module
 M31 Specialty Pack.

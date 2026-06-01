@@ -170,23 +170,25 @@ function CopilotCard({ row, selected, onSelect }) {
       React.createElement(ReadinessBadge, { color: tone, label: readinessLabel(row.effectiveReadinessLabel) })
     ),
     React.createElement('h2', null, row.caseLabel),
-    React.createElement('p', null, `${row.reviewTypeLabel} / ${row.effectiveLaneLabel}`),
+    React.createElement('p', null, `${row.moduleContextLabel} / ${row.agentLabel}`),
     React.createElement(
       'div',
       { className: 'aura-card-chip-row' },
+      React.createElement(StatusChip, null, row.riskTierLabel),
       React.createElement(StatusChip, null, row.effectiveOwnerLabel),
+      React.createElement(StatusChip, null, row.reviewerRoleLabel),
       React.createElement(StatusChip, null, row.auditRef),
-      React.createElement(StatusChip, null, 'draft-only synthetic UI')
+      React.createElement(StatusChip, null, row.effectiveLaneLabel)
     ),
     React.createElement(
       'dl',
       { className: 'aura-visit-status-list' },
-      React.createElement('div', null, React.createElement('dt', null, 'Prompt'), React.createElement('dd', null, row.promptLabel)),
-      React.createElement('div', null, React.createElement('dt', null, 'Source'), React.createElement('dd', null, row.sourceLabel)),
-      React.createElement('div', null, React.createElement('dt', null, 'Model'), React.createElement('dd', null, row.modelLabel)),
-      React.createElement('div', null, React.createElement('dt', null, 'Tool'), React.createElement('dd', null, row.toolLabel)),
-      React.createElement('div', null, React.createElement('dt', null, 'Review'), React.createElement('dd', null, row.reviewLabel)),
-      React.createElement('div', null, React.createElement('dt', null, 'Runtime'), React.createElement('dd', null, 'no AI execution'))
+      React.createElement('div', null, React.createElement('dt', null, 'Prompt'), React.createElement('dd', null, `${row.promptLabel} / ${row.promptVersionLabel}`)),
+      React.createElement('div', null, React.createElement('dt', null, 'Source'), React.createElement('dd', null, `${row.sourceLabel} / ${row.sourceFreshnessLabel}`)),
+      React.createElement('div', null, React.createElement('dt', null, 'Model'), React.createElement('dd', null, `${row.modelLabel} / ${row.modelCardLabel}`)),
+      React.createElement('div', null, React.createElement('dt', null, 'Tool'), React.createElement('dd', null, `${row.toolLabel} / ${row.toolPolicyLabel}`)),
+      React.createElement('div', null, React.createElement('dt', null, 'Review'), React.createElement('dd', null, `${row.reviewLabel} / ${row.uncertaintyLabel}`)),
+      React.createElement('div', null, React.createElement('dt', null, 'Blocked reason'), React.createElement('dd', null, row.blockedReasonLabel))
     )
   );
 }
@@ -212,7 +214,15 @@ function CopilotDrawer({ view, dispatch }) {
     { className: 'aura-task-drawer', 'aria-labelledby': 'm23-copilot-drawer-heading' },
     React.createElement('p', { className: 'aura-product-eyebrow' }, 'Selected Copilot review detail'),
     React.createElement('h2', { id: 'm23-copilot-drawer-heading' }, view.selectedRow.caseLabel),
-    React.createElement('p', null, `${view.selectedRow.effectiveLaneLabel} / score label ${view.selectedRow.effectiveScoreLabel}`),
+    React.createElement('p', null, `${view.selectedRow.moduleContextLabel} / ${view.selectedRow.effectiveLaneLabel} / score label ${view.selectedRow.effectiveScoreLabel}`),
+    React.createElement(
+      'dl',
+      { className: 'aura-visit-status-list' },
+      React.createElement('div', null, React.createElement('dt', null, 'Reviewer'), React.createElement('dd', null, view.selectedRow.reviewerRoleLabel)),
+      React.createElement('div', null, React.createElement('dt', null, 'Risk tier'), React.createElement('dd', null, view.selectedRow.riskTierLabel)),
+      React.createElement('div', null, React.createElement('dt', null, 'Source coverage'), React.createElement('dd', null, view.selectedRow.sourceCoverageLabel)),
+      React.createElement('div', null, React.createElement('dt', null, 'Allowed writeback'), React.createElement('dd', null, view.selectedRow.allowedWritebackLabel))
+    ),
     React.createElement(
       'div',
       { className: 'aura-task-list', role: 'list', 'aria-label': 'Synthetic Copilot evidence rows' },
@@ -258,13 +268,13 @@ function CopilotDrawer({ view, dispatch }) {
 
 function CopilotBreakdown({ view }) {
   const domains = [
-    ['prompt template', view.selectedRow.promptLabel, 62],
-    ['source evidence', view.selectedRow.sourceLabel, 54],
-    ['model policy', view.selectedRow.modelLabel, 38],
-    ['tool policy', view.selectedRow.toolLabel, 44],
-    ['human review', view.selectedRow.reviewLabel, 69],
-    ['safety gate', view.selectedRow.safetyLabel, 58],
-    ['draft placeholder', view.selectedRow.outputLabel, 50]
+    ['prompt template', `${view.selectedRow.promptLabel} / ${view.selectedRow.promptStatusLabel}`, 62],
+    ['source evidence', `${view.selectedRow.sourceLabel} / ${view.selectedRow.sourceCoverageLabel}`, 54],
+    ['model policy', `${view.selectedRow.modelLabel} / ${view.selectedRow.modelCardLabel}`, 38],
+    ['tool policy', `${view.selectedRow.toolLabel} / ${view.selectedRow.toolPolicyLabel}`, 44],
+    ['human review', `${view.selectedRow.reviewLabel} / ${view.selectedRow.reviewerRoleLabel}`, 69],
+    ['safety gate', `${view.selectedRow.safetyLabel} / ${view.selectedRow.blockedReasonLabel}`, 58],
+    ['draft placeholder', `${view.selectedRow.outputLabel} / ${view.selectedRow.allowedWritebackLabel}`, 50]
   ];
 
   return React.createElement(
@@ -283,7 +293,148 @@ function CopilotBreakdown({ view }) {
   );
 }
 
-function RouteSpecificPanel({ copy, view }) {
+function ProductLaneCards({ view }) {
+  return React.createElement(
+    'section',
+    { className: 'aura-product-context-grid', 'aria-label': 'M23 Copilot product lanes' },
+    view.laneCards.map((card) =>
+      React.createElement(
+        'article',
+        { key: card.laneKey },
+        React.createElement('p', { className: 'aura-product-eyebrow' }, card.countLabel),
+        React.createElement('h2', null, card.title),
+        React.createElement('p', null, card.descriptionLabel)
+      )
+    )
+  );
+}
+
+function DraftCopilotPanel({ view }) {
+  return React.createElement(
+    'section',
+    { className: 'aura-route-specific-panel', 'aria-label': 'Draft Copilot workbench' },
+    React.createElement('p', { className: 'aura-product-eyebrow' }, 'Draft-only sidecar workbench'),
+    React.createElement('h2', null, 'Copilot panel workbench'),
+    React.createElement('p', null, 'Review draft support requests by module context, source coverage, reviewer requirement, and blocked writeback state. No generated content is shown.'),
+    React.createElement(
+      'div',
+      { className: 'aura-product-context-grid' },
+      view.rows.map((row) =>
+        React.createElement(
+          'article',
+          { key: row.copilotKey },
+          React.createElement('strong', null, row.moduleContextLabel),
+          React.createElement('p', null, `${row.agentLabel} / ${row.riskTierLabel}`),
+          React.createElement('p', null, `${row.sourceCoverageLabel} / ${row.allowedWritebackLabel}`)
+        )
+      )
+    )
+  );
+}
+
+function RunInspectorPanel({ view }) {
+  return React.createElement(
+    'section',
+    { className: 'aura-route-specific-panel', 'aria-label': 'Agent run inspector timeline' },
+    React.createElement('p', { className: 'aura-product-eyebrow' }, 'Synthetic run trace'),
+    React.createElement('h2', null, 'Agent run inspector'),
+    React.createElement('p', null, 'Trace labels show where a future agent run would be inspected. The UI does not start runs, emit events, or persist audit records.'),
+    React.createElement(
+      'ol',
+      null,
+      view.runTimeline.map((item) =>
+        React.createElement(
+          'li',
+          { key: item.eventLabel },
+          React.createElement('strong', null, `${item.timeLabel} ${item.eventLabel}`),
+          React.createElement('p', null, `${item.statusLabel}: ${item.detailLabel}`)
+        )
+      )
+    )
+  );
+}
+
+function PromptRegistryPanel({ view }) {
+  return React.createElement(
+    'section',
+    { className: 'aura-route-specific-panel', 'aria-label': 'Prompt registry table' },
+    React.createElement('p', { className: 'aura-product-eyebrow' }, 'Prompt registry'),
+    React.createElement('h2', null, 'Prompt ownership and review state'),
+    React.createElement('p', null, 'Prompt rows are display-only synthetic metadata. Publishing, execution, evaluation, and model calls are disabled.'),
+    React.createElement(
+      'div',
+      { className: 'aura-task-list', role: 'list' },
+      view.promptRegistryRows.map((prompt) =>
+        React.createElement(
+          'article',
+          { className: 'aura-task-item', key: prompt.promptKey, role: 'listitem' },
+          React.createElement('div', null, React.createElement('strong', null, prompt.label), React.createElement('span', null, `${prompt.promptKey} / ${prompt.sourceRequirementLabel}`)),
+          React.createElement('span', null, prompt.ownerLabel),
+          React.createElement('span', null, `${prompt.riskLabel} / ${prompt.statusLabel}`)
+        )
+      )
+    )
+  );
+}
+
+function ToolApprovalPanel({ view }) {
+  return React.createElement(
+    'section',
+    { className: 'aura-route-specific-panel', 'aria-label': 'Tool approval queue' },
+    React.createElement('p', { className: 'aura-product-eyebrow' }, 'Tool approval queue'),
+    React.createElement('h2', null, 'Blocked tool requests'),
+    React.createElement('p', null, 'Tool cards make approval requirements reviewable without executing tools, routing workflows, or approving outputs.'),
+    React.createElement(
+      'div',
+      { className: 'aura-task-list', role: 'list' },
+      view.toolApprovalRows.map((tool) =>
+        React.createElement(
+          'article',
+          { className: 'aura-task-item', key: tool.toolKey, role: 'listitem' },
+          React.createElement('div', null, React.createElement('strong', null, tool.label), React.createElement('span', null, tool.policyLabel)),
+          React.createElement('span', null, tool.ownerLabel),
+          React.createElement('span', null, `${tool.riskLabel} / ${tool.decisionLabel}`)
+        )
+      )
+    )
+  );
+}
+
+function RagSourcePanel({ view }) {
+  return React.createElement(
+    'section',
+    { className: 'aura-route-specific-panel', 'aria-label': 'RAG source viewer' },
+    React.createElement('p', { className: 'aura-product-eyebrow' }, 'RAG source viewer'),
+    React.createElement('h2', null, 'Source metadata guardrails'),
+    React.createElement('p', null, 'The source viewer shows only labels for source scope, freshness, purpose, and consent. It does not retrieve source text.'),
+    React.createElement(
+      'div',
+      { className: 'aura-product-context-grid' },
+      view.ragSourceRows.map((source) =>
+        React.createElement(
+          'article',
+          { key: source.sourceKey },
+          React.createElement('h3', null, source.label),
+          React.createElement('p', null, `${source.scopeLabel} / ${source.freshnessLabel}`),
+          React.createElement('p', null, `${source.consentLabel} / ${source.displayLabel}`)
+        )
+      )
+    )
+  );
+}
+
+function RouteSpecificPanel({ screenId, copy, view }) {
+  const routePanel =
+    screenId === 'M23-S02'
+      ? React.createElement(RunInspectorPanel, { view })
+      : screenId === 'M23-S03'
+        ? React.createElement(PromptRegistryPanel, { view })
+        : screenId === 'M23-S04'
+          ? React.createElement(ToolApprovalPanel, { view })
+          : screenId === 'M23-S05'
+            ? React.createElement(RagSourcePanel, { view })
+            : React.createElement(DraftCopilotPanel, { view });
+
   const stages = [
     'Stage 1: Review prompt, source, model, tool, human-review, safety, and draft-placeholder labels without AI execution.',
     'Stage 2: Keep model calls, prompt execution, RAG retrieval, tool execution, approvals, and output publication disabled.',
@@ -292,15 +443,20 @@ function RouteSpecificPanel({ copy, view }) {
   ];
 
   return React.createElement(
-    'section',
-    { className: 'aura-route-specific-panel', 'aria-label': copy.routeSpecific },
-    React.createElement('p', { className: 'aura-product-eyebrow' }, copy.marker),
-    React.createElement('h2', null, copy.routeSpecific),
-    React.createElement('p', null, `route-specific product cards focus on ${view.selectedRow.reviewTypeLabel}.`),
+    React.Fragment,
+    null,
+    routePanel,
     React.createElement(
-      'ol',
-      null,
-      stages.map((stage) => React.createElement('li', { key: stage }, stage))
+      'section',
+      { className: 'aura-route-specific-panel', 'aria-label': copy.routeSpecific },
+      React.createElement('p', { className: 'aura-product-eyebrow' }, copy.marker),
+      React.createElement('h2', null, copy.routeSpecific),
+      React.createElement('p', null, `route-specific product cards focus on ${view.selectedRow.reviewTypeLabel}.`),
+      React.createElement(
+        'ol',
+        null,
+        stages.map((stage) => React.createElement('li', { key: stage }, stage))
+      )
     )
   );
 }
@@ -359,15 +515,15 @@ function HiddenCompatibilityMarkers({ shell }) {
   const detail = shell.detailBlueprint ?? {};
   const stateBehavior = detail.stateBehavior ?? {};
   return React.createElement(
-    'div',
-    { className: 'aura-sr-only', 'aria-hidden': 'true' },
-    [
-      'AURA Copilot',
-      'Synthetic review mode',
-      'Product behavior is not implemented',
-      'Synthetic Copilot Case A',
-      'Synthetic Copilot Case D',
-      'synthetic full-module operating flow',
+      'div',
+      { className: 'aura-sr-only', 'aria-hidden': 'true' },
+      [
+        'AURA Copilot',
+        'Synthetic review mode',
+        'Product behavior is not implemented',
+        'Demo Copilot Work Item A',
+        'Demo Copilot Work Item D',
+        'synthetic full-module operating flow',
       'ai.task.requested / ai.invocation.started / ai.context.built / ai.output.generated / ai.review.required / ai.output.approved / ai.output.rejected / ai.action.approval.required / ai.tool.call.requested / ai.tool.call.completed / prompt.version.changed / model.drift.detected / model.evaluation.failed / ai.safety.blocked / ai.state.changed',
       'Do not call models, execute prompts, retrieve RAG sources, execute tools, approve outputs, reject outputs, publish prompts, generate AI output, send messages, or write back.',
       `Required Layout Zones: ${(shell.requiredLayoutZones ?? detail.requiredLayoutZones ?? []).join(', ')}`,
@@ -481,11 +637,12 @@ export function M23CopilotProductClient({ runtimeRoutes, shell }) {
         )
       ),
       React.createElement(SummaryMetrics, { view }),
+      React.createElement(ProductLaneCards, { view }),
       React.createElement(FilterBar, { state, view, dispatch }),
       React.createElement(CopilotGrid, { view, dispatch }),
       state.drawerOpen ? React.createElement(CopilotDrawer, { view, dispatch }) : null,
       React.createElement(CopilotBreakdown, { view }),
-      React.createElement(RouteSpecificPanel, { copy, view }),
+      React.createElement(RouteSpecificPanel, { screenId: shell.screenId, copy, view }),
       React.createElement(StateCoverage),
       React.createElement(DisabledFlagsPanel),
       React.createElement(LocalActionLog, { view }),

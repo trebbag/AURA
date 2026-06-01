@@ -5,7 +5,10 @@ import { StatusChip } from './status-chip.js';
 export function HuddleIssueCard({ item, visit, planLabel, onDiscuss, onPlan, onAddToHandoff }) {
   return React.createElement(
     'article',
-    { className: item.discussed ? 'aura-huddle-issue-card is-discussed' : 'aura-huddle-issue-card' },
+    {
+      className: item.discussed ? 'aura-huddle-issue-card is-discussed' : 'aura-huddle-issue-card',
+      'data-design-component': 'HuddleIssueCard'
+    },
     React.createElement(
       'div',
       { className: 'aura-card-topline' },

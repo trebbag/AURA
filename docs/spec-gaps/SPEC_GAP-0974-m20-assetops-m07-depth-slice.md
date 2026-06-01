@@ -1,7 +1,7 @@
 # SPEC_GAP-0974: M20 AssetOps M07-Depth Product Slice
 
 ## Title
-M20 AssetOps synthetic M07-depth product slice.
+M20 AssetOps synthetic synthetic full-module product slice.
 
 ## Area / Module
 M20 AssetOps.

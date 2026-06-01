@@ -1,7 +1,7 @@
 # SPEC_GAP-0977: M24 Govern M07-Depth Product Slice
 
 ## Title
-M24 Govern synthetic M07-depth product slice.
+M24 Govern synthetic synthetic full-module product slice.
 
 ## Area / Module
 M24 Govern.

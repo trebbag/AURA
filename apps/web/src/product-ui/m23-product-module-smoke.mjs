@@ -41,8 +41,19 @@ for (const route of copilotRuntimeRoutes) {
   assert(markup.includes('<header'), `${shell.screenId} missing header landmark`);
   assert(markup.includes('<nav'), `${shell.screenId} missing navigation landmark`);
   assert(markup.includes('<main'), `${shell.screenId} missing main landmark`);
-  assert(markup.includes('Synthetic Copilot Case A'), `${shell.screenId} missing synthetic Copilot card`);
-  assert(markup.includes('Synthetic Copilot Case D'), `${shell.screenId} missing human-review synthetic Copilot card`);
+  assert(markup.includes('Demo Copilot Work Item A'), `${shell.screenId} missing synthetic Copilot card`);
+  assert(markup.includes('Demo Copilot Work Item D'), `${shell.screenId} missing human-review synthetic Copilot card`);
+  assert(markup.includes('M07 PreVisit handoff support'), `${shell.screenId} missing cross-module Copilot context`);
+  assert(markup.includes('Handoff Composer agent disabled'), `${shell.screenId} missing disabled agent label`);
+  assert(markup.includes('Risk tier'), `${shell.screenId} missing risk-tier detail`);
+  assert(markup.includes('Source coverage'), `${shell.screenId} missing source coverage detail`);
+  assert(markup.includes('Allowed writeback'), `${shell.screenId} missing writeback boundary detail`);
+  assert(markup.includes('Draft Copilot workbench'), `${shell.screenId} missing lane card`);
+  assert(markup.includes('Run trace inspector'), `${shell.screenId} missing run inspector lane`);
+  if (shell.screenId === 'M23-S02') assert(markup.includes('Agent run inspector'), `${shell.screenId} missing run inspector panel`);
+  if (shell.screenId === 'M23-S03') assert(markup.includes('Prompt ownership and review state'), `${shell.screenId} missing prompt registry panel`);
+  if (shell.screenId === 'M23-S04') assert(markup.includes('Blocked tool requests'), `${shell.screenId} missing tool approval panel`);
+  if (shell.screenId === 'M23-S05') assert(markup.includes('Source metadata guardrails'), `${shell.screenId} missing RAG source panel`);
   assert(markup.includes('Product users'), `${shell.screenId} missing product users`);
   assert(markup.includes('Readiness domains'), `${shell.screenId} missing readiness domains`);
   assert(markup.includes('synthetic full-module operating flow'), `${shell.screenId} missing full-module flow marker`);
@@ -115,6 +126,11 @@ const serializedView = JSON.stringify(deriveSyntheticCopilotView(buildSyntheticC
 for (const forbiddenPhi of ['MRN', 'DOB', 'SSN', 'phone', 'email', 'address', 'member ID', 'claim ID', 'payer ID', 'chart ID', 'patient name', 'secret value', 'token', 'payload snippet']) {
   assert(!serializedView.includes(forbiddenPhi), `Copilot view contains PHI/security-sensitive marker ${forbiddenPhi}`);
 }
+assert(serializedView.includes('promptRegistryRows'), 'Copilot view missing prompt registry rows');
+assert(serializedView.includes('toolApprovalRows'), 'Copilot view missing tool approval rows');
+assert(serializedView.includes('ragSourceRows'), 'Copilot view missing RAG source rows');
+assert(serializedView.includes('runTimeline'), 'Copilot view missing run timeline');
+assert(serializedView.includes('no writeback allowed'), 'Copilot view missing writeback boundary labels');
 
 const initial = buildSyntheticCopilotInitialState();
 const selected = syntheticCopilotReducer(initial, { type: 'select_copilot', copilotKey: 'copilot-context-d' });

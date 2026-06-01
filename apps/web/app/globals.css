@@ -1,7 +1,27 @@
 :root {
   color-scheme: light;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: #f6f7f9;
+  --aura-color-canvas: #eef2f6;
+  --aura-color-canvas-subtle: #f6f7f9;
+  --aura-color-surface: #ffffff;
+  --aura-color-surface-muted: #f8fafc;
+  --aura-color-text-primary: #17253d;
+  --aura-color-text-secondary: #475569;
+  --aura-color-text-muted: #64748b;
+  --aura-color-border: #cad6e5;
+  --aura-color-border-subtle: #d8e0ea;
+  --aura-color-focus-ring: #2455a6;
+  --aura-readiness-green: #13795b;
+  --aura-readiness-yellow: #a16207;
+  --aura-readiness-red: #b42318;
+  --aura-readiness-black: #17253d;
+  --aura-radius-control: 8px;
+  --aura-radius-card: 8px;
+  --aura-radius-panel: 8px;
+  --aura-radius-pill: 999px;
+  --aura-shadow-panel: 0 10px 30px rgba(23, 37, 61, 0.08);
+  --aura-shadow-selected: 0 0 0 3px rgba(36, 85, 166, 0.14), 0 14px 30px rgba(15, 23, 42, 0.08);
+  background: var(--aura-color-canvas-subtle);
   color: #18212f;
 }
 
@@ -12,11 +32,23 @@
 html,
 body {
   margin: 0;
+  width: 100%;
   min-height: 100%;
+  overflow-x: hidden;
 }
 
 body {
   background: #f6f7f9;
+}
+
+main,
+header,
+nav,
+section,
+article,
+aside,
+div {
+  min-width: 0;
 }
 
 a {
@@ -43,7 +75,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid #2455a6;
+  outline: 3px solid var(--aura-color-focus-ring);
   outline-offset: 3px;
 }
 
@@ -304,7 +336,7 @@ a {
   color: #25635b;
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
@@ -940,9 +972,11 @@ a {
 }
 
 .aura-product-shell {
+  width: 100%;
+  max-width: 100%;
   min-height: 100vh;
-  overflow-x: hidden;
-  background: #eef2f6;
+  overflow-x: clip;
+  background: var(--aura-color-canvas);
 }
 
 .aura-product-topbar {
@@ -950,9 +984,11 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  border-bottom: 1px solid #d8e0ea;
+  border-bottom: 1px solid var(--aura-color-border-subtle);
   padding: 14px clamp(16px, 3vw, 34px);
-  background: #ffffff;
+  background: var(--aura-color-surface);
+  max-width: 100%;
+  min-width: 0;
 }
 
 .aura-product-brand,
@@ -965,24 +1001,35 @@ a {
   gap: 8px;
 }
 
+.aura-product-topbar > *,
+.aura-product-brand,
+.aura-product-context,
+.aura-command-center > *,
+.aura-product-main > * {
+  min-width: 0;
+}
+
 .aura-product-brand strong {
-  color: #17253d;
+  color: var(--aura-color-text-primary);
   font-size: 18px;
 }
 
 .aura-product-brand span,
 .aura-product-context span {
-  color: #64748b;
+  color: var(--aura-color-text-muted);
   font-size: 13px;
   font-weight: 800;
+  overflow-wrap: anywhere;
 }
 
 .aura-product-main {
   display: grid;
   gap: 18px;
+  width: 100%;
   max-width: 1540px;
   margin: 0 auto;
   padding: clamp(16px, 3vw, 32px);
+  overflow-x: clip;
 }
 
 .aura-product-hero,
@@ -991,10 +1038,10 @@ a {
 .aura-task-drawer,
 .aura-readiness-breakdown,
 .aura-command-side-panel article {
-  border: 1px solid #d8e0ea;
-  border-radius: 8px;
-  background: #ffffff;
-  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.06);
+  border: 1px solid var(--aura-color-border-subtle);
+  border-radius: var(--aura-radius-panel);
+  background: var(--aura-color-surface);
+  box-shadow: var(--aura-shadow-panel);
 }
 
 .aura-product-hero {
@@ -1005,7 +1052,7 @@ a {
 
 .aura-product-eyebrow {
   margin: 0;
-  color: #2455a6;
+  color: var(--aura-color-focus-ring);
   font-size: 12px;
   font-weight: 900;
   text-transform: uppercase;
@@ -1013,7 +1060,7 @@ a {
 
 .aura-product-hero h1 {
   margin: 0;
-  color: #17253d;
+  color: var(--aura-color-text-primary);
   font-size: 44px;
   line-height: 1;
   letter-spacing: 0;
@@ -1026,7 +1073,7 @@ a {
 .aura-task-drawer p,
 .aura-mini-row span {
   margin: 0;
-  color: #475569;
+  color: var(--aura-color-text-secondary);
   line-height: 1.45;
 }
 
@@ -1040,24 +1087,30 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
 }
 
 .aura-module-route-nav a {
   display: inline-flex;
   align-items: center;
+  max-width: 100%;
   min-height: 44px;
-  border: 1px solid #cad6e5;
-  border-radius: 8px;
-  color: #17253d;
+  border: 1px solid var(--aura-color-border);
+  border-radius: var(--aura-radius-control);
+  color: var(--aura-color-text-primary);
   font-size: 13px;
   font-weight: 900;
   padding: 10px 12px;
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
 .aura-module-route-nav a[aria-current='page'] {
-  background: #17253d;
-  border-color: #17253d;
+  background: var(--aura-color-text-primary);
+  border-color: var(--aura-color-text-primary);
   color: #ffffff;
 }
 
@@ -1085,15 +1138,15 @@ a {
 }
 
 .aura-command-metric-green {
-  border-left-color: #1f7a4f;
+  border-left-color: var(--aura-readiness-green);
 }
 
 .aura-command-metric-yellow {
-  border-left-color: #c17a00;
+  border-left-color: var(--aura-readiness-yellow);
 }
 
 .aura-command-metric-red {
-  border-left-color: #b42318;
+  border-left-color: var(--aura-readiness-red);
 }
 
 .aura-command-metric span,
@@ -1103,14 +1156,14 @@ a {
 .aura-readiness-breakdown h2,
 .aura-command-side-panel h2,
 .aura-dev-trace-drawer h2 {
-  color: #64748b;
+  color: var(--aura-color-text-muted);
   font-size: 12px;
   font-weight: 900;
   text-transform: uppercase;
 }
 
 .aura-command-metric strong {
-  color: #17253d;
+  color: var(--aura-color-text-primary);
   font-size: 30px;
 }
 
@@ -1126,9 +1179,9 @@ a {
   display: grid;
   gap: 8px;
   border: 1px solid #dfe7ef;
-  border-radius: 8px;
+  border-radius: var(--aura-radius-card);
   padding: 14px;
-  background: #f8fafc;
+  background: var(--aura-color-surface-muted);
 }
 
 .aura-readiness-distribution strong,
@@ -1137,41 +1190,68 @@ a {
 .aura-task-drawer h2,
 .aura-task-item strong,
 .aura-mini-row strong {
-  color: #17253d;
+  color: var(--aura-color-text-primary);
 }
 
 .aura-status-chip,
 .aura-readiness-badge {
   display: inline-flex;
   align-items: center;
+  max-width: 100%;
   min-height: 28px;
   border: 1px solid #cfd8e3;
-  border-radius: 999px;
+  border-radius: var(--aura-radius-pill);
   padding: 4px 10px;
-  color: #17253d;
-  background: #f8fafc;
+  color: var(--aura-color-text-primary);
+  background: var(--aura-color-surface-muted);
   font-size: 12px;
   font-weight: 850;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 
 .aura-readiness-green,
 .aura-readiness-border-green {
-  border-color: #1f7a4f;
+  border-color: var(--aura-readiness-green);
 }
 
 .aura-readiness-yellow,
 .aura-readiness-border-yellow {
-  border-color: #c17a00;
+  border-color: var(--aura-readiness-yellow);
 }
 
 .aura-readiness-red,
 .aura-readiness-border-red {
-  border-color: #b42318;
+  border-color: var(--aura-readiness-red);
 }
 
 .aura-readiness-black,
 .aura-readiness-border-black {
-  border-color: #111827;
+  border-color: var(--aura-readiness-black);
+}
+
+.aura-status-chip-green {
+  border-color: var(--aura-readiness-green);
+  color: #0f5138;
+  background: #edf8f2;
+}
+
+.aura-status-chip-yellow {
+  border-color: var(--aura-readiness-yellow);
+  color: #744700;
+  background: #fff7e6;
+}
+
+.aura-status-chip-red {
+  border-color: var(--aura-readiness-red);
+  color: #842029;
+  background: #fff1f0;
+}
+
+.aura-status-chip-blue {
+  border-color: var(--aura-color-focus-ring);
+  color: #1e3f78;
+  background: #eff6ff;
 }
 
 .aura-command-filters {
@@ -1197,10 +1277,10 @@ a {
 .aura-drawer-actions button {
   min-height: 40px;
   border: 1px solid #cfd8e3;
-  border-radius: 8px;
+  border-radius: var(--aura-radius-control);
   padding: 8px 10px;
-  color: #17253d;
-  background: #ffffff;
+  color: var(--aura-color-text-primary);
+  background: var(--aura-color-surface);
   font: inherit;
   font-weight: 800;
 }
@@ -1233,21 +1313,21 @@ a {
   gap: 12px;
   min-width: 0;
   min-height: 300px;
-  border: 1px solid #d8e0ea;
+  border: 1px solid var(--aura-color-border-subtle);
   border-top-width: 5px;
-  border-radius: 8px;
+  border-radius: var(--aura-radius-card);
   padding: 16px;
-  color: #17253d;
-  background: #ffffff;
-  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.06);
+  color: var(--aura-color-text-primary);
+  background: var(--aura-color-surface);
+  box-shadow: var(--aura-shadow-panel);
   cursor: pointer;
   font: inherit;
   text-align: left;
 }
 
 .aura-patient-visit-card.is-selected {
-  border-color: #2455a6;
-  box-shadow: 0 0 0 3px rgba(36, 85, 166, 0.14), 0 14px 30px rgba(15, 23, 42, 0.08);
+  border-color: var(--aura-color-focus-ring);
+  box-shadow: var(--aura-shadow-selected);
 }
 
 .aura-card-topline,
@@ -1885,14 +1965,17 @@ a {
   .aura-module-route-nav {
     flex-wrap: nowrap;
     margin-inline: -2px;
+    max-width: 100%;
     overflow-x: auto;
     padding-bottom: 4px;
     scrollbar-width: thin;
+    width: 100%;
   }
 
   .aura-module-route-nav a {
     flex: 0 0 auto;
-    white-space: nowrap;
+    max-width: min(72vw, 280px);
+    white-space: normal;
   }
 
   .aura-command-filters label {

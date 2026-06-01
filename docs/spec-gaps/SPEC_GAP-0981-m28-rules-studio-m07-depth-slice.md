@@ -1,7 +1,7 @@
 # SPEC_GAP-0981: M28 Rules Studio M07-Depth Product Slice
 
 ## Title
-M28 Rules Studio synthetic M07-depth product slice.
+M28 Rules Studio synthetic synthetic full-module product slice.
 
 ## Area / Module
 M28 Rules Studio.

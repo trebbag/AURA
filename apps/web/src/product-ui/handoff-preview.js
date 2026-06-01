@@ -5,7 +5,11 @@ import { StatusChip } from './status-chip.js';
 export function HandoffPreview({ visit, handoffs, verifiedKeys = [], compact = false, onVerify, onFlagDecision, onToggleCompact }) {
   return React.createElement(
     'section',
-    { className: compact ? 'aura-handoff-preview is-compact' : 'aura-handoff-preview', 'aria-labelledby': 'np-handoff-preview-heading' },
+    {
+      className: compact ? 'aura-handoff-preview is-compact' : 'aura-handoff-preview',
+      'aria-labelledby': 'np-handoff-preview-heading',
+      'data-design-component': 'HandoffPreviewPanel'
+    },
     React.createElement(
       'div',
       { className: 'aura-section-heading-row' },

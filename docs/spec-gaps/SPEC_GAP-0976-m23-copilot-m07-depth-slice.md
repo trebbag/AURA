@@ -1,7 +1,7 @@
 # SPEC_GAP-0976: M23 Copilot M07-Depth Product Slice
 
 ## Title
-M23 Copilot synthetic M07-depth product slice.
+M23 Copilot synthetic synthetic full-module product slice.
 
 ## Area / Module
 M23 Copilot.

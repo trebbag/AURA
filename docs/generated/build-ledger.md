@@ -6,25 +6,296 @@ This ledger is an operational build-control artifact for the autonomous orchestr
 
 ## Current Product UI Direction
 
-Broad static shell expansion is paused.
+The active module and review status are controlled by:
+- docs/roadmap/CURRENT_ACTIVE_BUILD.md
+- docs/roadmap/BUILD_QUEUE.md
+- docs/roadmap/REVIEW_GATE.md
+
+Broad static shell expansion remains paused.
 
 Static source-trace shells remain available as developer traceability, but they are no longer the primary build target.
 
-The current priority is:
+The default review cadence is one full synthetic product UI module per review cycle.
 
-Product UI Recovery Sprint — M07 AURA PreVisit Synthetic Product Vertical Slice
+All real runtime side effects remain disabled until later approved runtime phases.
 
-Codex must build high-fidelity synthetic product UI for:
-- M07-S01 Pre-Visit Command Center
-- M07-S02 Day-before Scrub Board
-- M07-S03 Huddle Board
-- M07-S04 Readiness Lock Console
-- M07-S05 NP Handoff Builder
+The build ledger records checkpoints, but it does not override the active roadmap files.
 
-All behavior is local synthetic UI state only.
-All real runtime side effects remain disabled.
+## Level 3 Responsive Screenshot Review Checkpoint
 
-The default review cadence is now one full module per review cycle.
+Status: Review.
+
+Changed files:
+- `.gitignore`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/AURA_CLINICOS_MASTER_BUILD_PLAN.md`
+- `docs/roadmap/COMMERCIAL_READINESS_CHECKLIST.md`
+- `docs/design/LEVEL_3_RESPONSIVE_VISUAL_REVIEW.md`
+- `docs/design/figma/FIGMA_RESPONSIVE_REVIEW_NOTES.md`
+- `docs/design/figma/FIGMA_CODE_COMPONENT_MAPPING.md`
+- `docs/design/figma/FIGMA_DESIGN_BRIEF.md`
+- `apps/web/app/globals.css`
+- `apps/web/src/product-ui/aura-product-shell.js`
+- `apps/web/src/product-ui/task-drawer.js`
+- `apps/web/src/product-ui/readiness-breakdown.js`
+- `apps/web/src/product-ui/huddle-issue-card.js`
+- `apps/web/src/product-ui/handoff-preview.js`
+- `apps/web/src/product-ui/level3-responsive-visual-matrix-smoke.mjs`
+- `apps/web/src/product-ui/level3-frontend-hardening-smoke.mjs`
+- `apps/web/src/product-ui/commercial-readiness-rebaseline-smoke.mjs`
+- `apps/web/src/product-ui/synthetic-design-system-consolidation-smoke.mjs`
+- `tools/visual-review/level3-responsive-screenshot-audit.mjs`
+- `docs/generated/build-ledger.md`
+
+Implementation evidence:
+- Marked the Level 3 responsive visual matrix checkpoint as `Done`.
+- Marked the Level 3 responsive screenshot review checkpoint as `Review`.
+- Captured 108 ignored local screenshots under `.codex-session/screenshots/level3-responsive-matrix/`: 36 representative source-backed routes across desktop, tablet, and mobile.
+- Ran the local screenshot artifact audit to verify screenshot count, PNG validity, dimensions, and target alignment.
+- Identified a shared mobile responsive defect where topbar context strings and route tabs could create narrow-viewport horizontal overflow.
+- Fixed the defect at the shared shell/CSS layer by adding horizontal overflow containment, min-width guards, bounded mobile route-tab scrolling, and wrapping status chip/readiness badge text.
+- Added stable `data-design-component` markers to `TaskDrawer`, `ReadinessBreakdown`, `HuddleIssueCard`, and `HandoffPreviewPanel`.
+- Updated Figma handoff notes with responsive frame targets, component markers, and runtime-boundary guidance.
+
+Safety boundary:
+- This checkpoint is screenshot capture, visual review, CSS hardening, and Figma handoff refinement only.
+- It does not call APIs, call model gateways, call Azure OpenAI, retrieve RAG sources, execute prompts, execute tools, run agents, generate AI output, emit or consume events, write databases, persist audit records, route workflows, write back to EHR/PM systems, call payers, ingest live RTLS, send patient messages, finalize clinical/billing/coding/claim/order behavior, determine medical necessity, release infection-control rooms, activate care programs, or enable production behavior.
+
+Tests run for this checkpoint:
+- `node tools/visual-review/level3-responsive-screenshot-audit.mjs`
+- `node apps/web/src/product-ui/level3-responsive-visual-matrix-smoke.mjs`
+- `node apps/web/src/product-ui/level3-frontend-hardening-smoke.mjs`
+- `node apps/web/src/product-ui/commercial-readiness-rebaseline-smoke.mjs`
+- `node apps/web/src/product-ui/synthetic-design-system-consolidation-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+QA / healthcare-safety review:
+- Screenshot capture covered all 108 matrix targets.
+- Manual sample review included M00 mobile, M07 desktop/mobile, M23 mobile, and M35 desktop.
+- The observed mobile horizontal overflow issue was fixed through shared responsive containment.
+- The web package smoke suite passed with 125 smoke checks.
+- The web production build passed and prerendered 184 routes.
+- Full workspace lint, typecheck, test, security, and build gates passed.
+- `pnpm ci:security` passed the high/critical security gate and reported the known moderate advisory only.
+- `contracts:check` reported `generatedSpecGaps: 0`.
+- The checkpoint remains non-runtime, synthetic, and review-evidence-only.
+
+Stop condition:
+- Stop for user review before focused module-family visual QA, further component extraction, PR publication, demo backend readiness, or any runtime phase.
+
+## Level 3 Responsive Visual Matrix Checkpoint
+
+Status: Done after user continued the plan.
+
+Changed files:
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/AURA_CLINICOS_MASTER_BUILD_PLAN.md`
+- `docs/roadmap/COMMERCIAL_READINESS_CHECKLIST.md`
+- `docs/design/LEVEL_3_RESPONSIVE_SCREENSHOT_MATRIX.md`
+- `docs/design/figma/FIGMA_RESPONSIVE_ROUTE_MATRIX.csv`
+- `apps/web/src/product-ui/level3-responsive-visual-matrix-smoke.mjs`
+- `apps/web/src/product-ui/level3-frontend-hardening-smoke.mjs`
+- `apps/web/src/product-ui/commercial-readiness-rebaseline-smoke.mjs`
+- `apps/web/src/product-ui/synthetic-design-system-consolidation-smoke.mjs`
+- `docs/generated/build-ledger.md`
+
+Implementation evidence:
+- Marked the Level 3 design-system/frontend hardening checkpoint as `Done`.
+- Marked the Level 3 responsive visual matrix checkpoint as `Review`.
+- Added one representative source-backed route per M00-M35 module for desktop, tablet, and mobile visual review.
+- Added target viewport definitions for `1440x1000`, `1024x900`, and `390x844`.
+- Added ignored screenshot target-path guidance for later local capture under `.codex-session/screenshots/level3-responsive-matrix/`.
+- Added focused smoke coverage proving 36-module matrix coverage, source-backed route alignment, viewport targets, active roadmap status, and runtime-disabled language.
+
+Safety boundary:
+- This checkpoint is responsive visual-review planning and smoke-test evidence only.
+- It does not capture or commit screenshots, call APIs, call model gateways, call Azure OpenAI, retrieve RAG sources, execute prompts, execute tools, run agents, generate AI output, emit or consume events, write databases, persist audit records, route workflows, write back to EHR/PM systems, call payers, ingest live RTLS, send patient messages, finalize clinical/billing/coding/claim/order behavior, determine medical necessity, release infection-control rooms, activate care programs, or enable production behavior.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/level3-responsive-visual-matrix-smoke.mjs`
+- `node apps/web/src/product-ui/level3-frontend-hardening-smoke.mjs`
+- `node apps/web/src/product-ui/commercial-readiness-rebaseline-smoke.mjs`
+- `node apps/web/src/product-ui/synthetic-design-system-consolidation-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `git diff --check`
+
+QA / healthcare-safety review:
+- Focused responsive-matrix, roadmap, Figma-handoff, and generated-control checks passed.
+- The web package smoke suite passed with 125 smoke checks.
+- The web production build passed and prerendered 184 routes.
+- `contracts:check` reported `generatedSpecGaps: 0`.
+- The checkpoint remains non-runtime, synthetic, and review-evidence-only.
+
+Stop condition:
+- Stop for user review before actual screenshot capture, deeper responsive visual inspection, component extraction, demo backend readiness, or any runtime phase.
+
+## Level 3 Design System And Frontend Hardening Checkpoint
+
+Status: Done after user continued the plan.
+
+Changed files:
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/AURA_CLINICOS_MASTER_BUILD_PLAN.md`
+- `docs/roadmap/COMMERCIAL_READINESS_CHECKLIST.md`
+- `docs/design/LEVEL_3_FRONTEND_HARDENING_CHECKPOINT.md`
+- `docs/design/figma/FIGMA_CODE_COMPONENT_MAPPING.md`
+- `apps/web/app/globals.css`
+- `apps/web/src/product-ui/aura-product-shell.js`
+- `apps/web/src/product-ui/status-chip.js`
+- `apps/web/src/product-ui/readiness-badge.js`
+- `apps/web/src/product-ui/patient-visit-card.js`
+- `apps/web/src/product-ui/dev-trace-drawer.js`
+- `apps/web/src/product-ui/level3-frontend-hardening-smoke.mjs`
+- `apps/web/src/product-ui/commercial-readiness-rebaseline-smoke.mjs`
+- `apps/web/src/product-ui/synthetic-design-system-consolidation-smoke.mjs`
+- `docs/generated/build-ledger.md`
+
+Implementation evidence:
+- Marked the synthetic product UI queue closure checkpoint as `Done`.
+- Marked the Level 3 design-system/frontend hardening checkpoint as `Review`.
+- Updated the active build file so no runtime lane is active.
+- Added semantic AURA CSS variables for product colors, readiness states, radius, shadows, and focus treatment.
+- Added stable `data-design-component` markers to shared primitives: `AuraProductShell`, `TopContextBar`, `StatusChip`, `ReadinessBadge`, `PatientVisitCard`, and `DevTraceDrawer`.
+- Added a Level 3 hardening checkpoint document and Figma code-component mapping draft.
+- Added focused smoke coverage for roadmap status, token mapping, component markers, Figma mapping, secondary source traceability, and forbidden runtime markers.
+
+Safety boundary:
+- This checkpoint is design-system/frontend hardening only.
+- It does not enable API calls, model gateway calls, Azure OpenAI calls, RAG retrieval, prompt execution, tool execution, agent runs, AI output generation, event emission, event consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, payer calls, live RTLS, patient messaging, clinical/billing/coding/claim/order finalization, medical-necessity decisions, infection-control room release, care-program activation, or production behavior.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/level3-frontend-hardening-smoke.mjs`
+- `node apps/web/src/product-ui/commercial-readiness-rebaseline-smoke.mjs`
+- `node apps/web/src/product-ui/synthetic-design-system-consolidation-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `git diff --check`
+
+Build-runner note:
+- The first package build attempt exposed a stale ignored `.next` cache/lock issue after the smoke prelude. The stale cache was isolated from the active `.next` directory, and the standard focused web build command then passed with 124 web smoke checks and 184 prerendered routes.
+
+Stop condition:
+- This Level 3 hardening checkpoint was closed by the later responsive visual matrix checkpoint. Runtime phases remain blocked until explicit user approval.
+
+## Synthetic Product UI Queue Closure And Level 3 Readiness Checkpoint
+
+Status: Done after user continued the plan.
+
+Changed files:
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/roadmap/MODULE_COMPLETION_MATRIX.md`
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/AURA_CLINICOS_MASTER_BUILD_PLAN.md`
+- `docs/roadmap/COMMERCIAL_READINESS_CHECKLIST.md`
+- `apps/web/src/product-ui/commercial-readiness-rebaseline-smoke.mjs`
+- `docs/generated/build-ledger.md`
+
+Implementation evidence:
+- Marked `M23 Copilot` as `Done` after the user continued the plan from the M23 review checkpoint.
+- Reconciled `docs/roadmap/BUILD_QUEUE.md` so all M00-M35 modules are `Done` for synthetic product UI / Figma baseline evidence.
+- Reconciled `docs/roadmap/MODULE_COMPLETION_MATRIX.md` so M23 now has the same completed synthetic product UI evidence status as the other modules.
+- Added non-module commercial-readiness checkpoint rows: synthetic product UI queue closure is in `Review`, and Level 3 design system/frontend hardening remains `Queued`.
+- Updated `docs/roadmap/CURRENT_ACTIVE_BUILD.md` so the active state is a queue-closure review checkpoint, not an M23 runtime or AI execution phase.
+- Updated the commercial readiness checklist with a conservative evidence snapshot while leaving human visual/design review and all backend/runtime readiness as separate future review needs.
+- Updated the commercial readiness smoke guard so future non-module checkpoint rows do not break module evidence checks.
+
+Safety boundary:
+- This checkpoint is roadmap, evidence reconciliation, and smoke-test hardening only.
+- It does not enable API calls, model gateway calls, Azure OpenAI calls, RAG retrieval, prompt execution, tool execution, agent runs, AI output generation, event emission, event consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, payer calls, live RTLS, patient messaging, clinical/billing/coding/claim/order finalization, medical-necessity decisions, infection-control room release, care-program activation, or production behavior.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/commercial-readiness-rebaseline-smoke.mjs`
+- `node apps/web/src/product-ui/synthetic-design-system-consolidation-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `git diff --check`
+
+Build-runner note:
+- The first focused web build retry stalled after smoke checks with `next build` sleeping against stale ignored `.next` output. The stale `.next/lock` was cleared while preserving tracked files, and the focused web build then passed with 184 prerendered routes.
+
+Stop condition:
+- This queue-closure checkpoint was closed by the later Level 3 design-system/frontend hardening checkpoint. Runtime phases remain blocked until explicit user approval.
+
+## M23 Copilot UI Synthetic Product Module Review Checkpoint
+
+Status: Done after user continued the plan.
+
+Changed files:
+- `apps/web/app/m23-copilot-product-client.js`
+- `apps/web/src/state/useSyntheticCopilotStore.js`
+- `apps/web/src/product-ui/m23-product-module-smoke.mjs`
+- `apps/web/src/product-ui/synthetic-accessibility-responsive-smoke.mjs`
+- `apps/web/src/product-ui/synthetic-design-system-consolidation-smoke.mjs`
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/roadmap/MODULE_COMPLETION_MATRIX.md`
+- `docs/generated/build-ledger.md`
+
+Implementation evidence:
+- Deepened M23 from a shared Copilot review shell into route-specific synthetic product UI for M23-S01 through M23-S05.
+- Added synthetic Copilot work items with module context, disabled agent labels, reviewer roles, risk tiers, prompt versions, source freshness, source coverage, model-card labels, tool-policy labels, uncertainty labels, blocked reasons, and no-writeback labels.
+- Added route-specific product panels for the Copilot panel, agent run inspector, prompt registry, tool approval queue, and RAG source viewer.
+- Added synthetic prompt registry rows, tool approval rows, RAG source metadata rows, and run-timeline labels while keeping them display-only.
+- Preserved secondary source/developer traceability through the developer trace drawer.
+- Initially marked `M23 Copilot` as `Review` in `docs/roadmap/BUILD_QUEUE.md` and `docs/roadmap/MODULE_COMPLETION_MATRIX.md`; the later synthetic product UI queue closure checkpoint marks M23 as `Done`.
+
+Safety boundary:
+- This checkpoint is synthetic UI only.
+- It does not call APIs, call model gateways, call Azure OpenAI, retrieve RAG sources, execute prompts, execute tools, run agents, generate AI output, emit or consume events, write databases, persist audit records, route workflows, write back to EHR/PM systems, call payers, ingest live RTLS, send patient messages, finalize clinical/billing/coding/claim/order behavior, determine medical necessity, release infection-control rooms, activate care programs, or enable production behavior.
+
+Tests run for this checkpoint:
+- `node apps/web/src/product-ui/m23-product-module-smoke.mjs`
+- `node apps/web/src/product-ui/commercial-readiness-rebaseline-smoke.mjs`
+- `node apps/web/src/product-ui/synthetic-accessibility-responsive-smoke.mjs`
+- `node apps/web/src/product-ui/synthetic-design-system-consolidation-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+- Local HTTP route probe against `/app/m23/copilot-panel`, `/app/m23/agent-run-inspector`, `/app/m23/prompt-registry`, `/app/m23/tool-approval-queue`, and `/app/m23/rag-source-viewer` confirmed product markers, synthetic work-item content, secondary developer traceability, runtime-disabled markers, and HTTP 200 responses.
+
+QA / healthcare-safety review:
+- Product UI is synthetic and fixture-safe.
+- M23 remains draft-only and human-review-oriented.
+- High-risk AI, clinical, billing, patient-facing, writeback, tool execution, and runtime actions remain disabled.
+
+Stop condition:
+- This M23 review checkpoint was closed by the later synthetic product UI queue closure checkpoint. M23 AI runtime, model integration, RAG retrieval, prompt execution, tool execution, audit persistence, backend persistence, API wiring, event runtime, database work, and new implementation phases remain blocked until explicit user approval.
 
 ## Synthetic Full-Module Product UI Queue Completion Checkpoint
 
@@ -6673,3 +6944,43 @@ Focused API syntax and smoke checks passed after adding the database persistence
 ## Next Stop Condition
 
 Stop for human review after full gates and a stacked draft PR. A later explicit SPEC_GAP is required before database-backed synthetic task persistence, auth/RBAC enforcement, audit/access-log persistence, production listener exposure, EHR/PM writeback, patient messaging, clinical behavior, billing/coding/claim behavior, infection-control behavior, AI behavior, or production use.
+
+
+## Commercial Readiness Rebaseline And Figma UI Baseline Checkpoint
+
+Status: Review.
+
+Changed files include roadmap authority, build queue reconciliation, module completion matrix, commercial readiness planning, Figma design handoff artifacts, a static UI kit route, and smoke coverage.
+
+Implementation evidence:
+- AGENTS.md source-of-truth order now includes roadmap files near the top.
+- BUILD_QUEUE.md includes all M00-M35 modules in the commercial readiness sequence with a commercial-readiness lane.
+- MODULE_COMPLETION_MATRIX.md records product client, synthetic store/fixture, and smoke-test evidence for every module.
+- Commercial readiness master plan and checklist define levels 0-11 without authorizing runtime behavior.
+- docs/design/figma contains the Figma brief, screen inventory, component inventory, workflow map, tokens, component props, route frame map, state catalog, data display patterns, and frontend gap list.
+- The ledger top now points to CURRENT_ACTIVE_BUILD.md, BUILD_QUEUE.md, and REVIEW_GATE.md instead of hard-coding a stale module priority.
+
+Safety boundary:
+- This checkpoint is roadmap, design handoff, static UI kit, and smoke-test evidence only.
+- It does not enable API calls, event emission, event consumption, database writes, audit persistence, workflow routing, EHR/PM writeback, payer calls, live RTLS, patient messaging, AI execution, clinical/billing/coding/claim/order finalization, medical-necessity decisions, infection-control room release, care-program activation, billing-readiness runtime behavior, or production behavior.
+
+Tests run for this checkpoint:
+- node apps/web/src/product-ui/commercial-readiness-rebaseline-smoke.mjs
+- node apps/web/src/product-ui/synthetic-design-system-consolidation-smoke.mjs
+- pnpm --filter @aura/web lint
+- pnpm --filter @aura/web typecheck
+- pnpm --filter @aura/web test
+- NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build
+- pnpm spec:index --check
+- pnpm contracts:check
+- pnpm lint
+- pnpm typecheck
+- pnpm test
+- pnpm ci:security
+- NEXT_TELEMETRY_DISABLED=1 pnpm build
+- git diff --check
+
+`pnpm ci:security` passed the repository's current high/critical gate and continued to report one known moderate advisory as follow-up-only.
+
+Stop condition:
+- Stop for user review. Do not start M23 Copilot UI revisions, M23 AI runtime, backend persistence, API wiring, event runtime, database work, AI runtime, or a new implementation phase until user review.

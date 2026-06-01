@@ -1,7 +1,7 @@
 # SPEC_GAP-0971: M01 Trust M07-Depth Product Slice
 
 ## Title
-M01 Trust synthetic M07-depth product slice.
+M01 Trust synthetic synthetic full-module product slice.
 
 ## Area / Module
 M01 Trust.

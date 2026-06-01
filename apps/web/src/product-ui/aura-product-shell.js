@@ -3,11 +3,23 @@ import React from 'react';
 export function AuraProductShell({ title, subtitle, eyebrow = 'M07 AURA PreVisit', contextItems = [], children, trace }) {
   return React.createElement(
     'div',
-    { className: 'aura-product-shell', 'data-product-surface': 'aura-clinicos' },
+    {
+      className: 'aura-product-shell',
+      'data-product-surface': 'aura-clinicos',
+      'data-design-component': 'AuraProductShell',
+      'data-level3-hardening': 'true',
+      'data-responsive-review-surface': 'true',
+      'data-static-shell-primary': 'false'
+    },
     React.createElement('a', { className: 'aura-skip-link', href: '#aura-product-main' }, 'Skip to main content'),
     React.createElement(
       'header',
-      { className: 'aura-product-topbar', role: 'banner' },
+      {
+        className: 'aura-product-topbar',
+        role: 'banner',
+        'data-design-component': 'TopContextBar',
+        'data-responsive-container': 'true'
+      },
       React.createElement(
         'div',
         { className: 'aura-product-brand' },

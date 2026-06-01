@@ -3,7 +3,7 @@ import React from 'react';
 export function ReadinessBreakdown({ score }) {
   return React.createElement(
     'section',
-    { className: 'aura-readiness-breakdown', 'aria-labelledby': 'readiness-breakdown-heading' },
+    { className: 'aura-readiness-breakdown', 'aria-labelledby': 'readiness-breakdown-heading', 'data-design-component': 'ReadinessBreakdown' },
     React.createElement('h2', { id: 'readiness-breakdown-heading' }, 'Readiness score breakdown'),
     React.createElement(
       'div',
