@@ -210,13 +210,15 @@ assert(
     currentActive.includes('Review / Synthetic Product UI Queue Closure') ||
     currentActive.includes('Review / Level 3 Design System And Frontend Hardening') ||
     currentActive.includes('Review / Level 3 Responsive Visual Matrix') ||
-    currentActive.includes('Review / Level 3 Responsive Screenshot Review')
+    currentActive.includes('Review / Level 3 Responsive Screenshot Review') ||
+    currentActive.includes('Review / Level 3 Module-Family Visual QA')
 );
 assert(
   currentActive.includes('Synthetic product UI queue closure and Level 3 non-runtime frontend hardening readiness') ||
     currentActive.includes('Level 3 non-runtime frontend hardening checkpoint') ||
     currentActive.includes('Level 3 representative responsive visual matrix checkpoint') ||
-    currentActive.includes('Level 3 responsive screenshot review and Figma handoff refinement checkpoint')
+    currentActive.includes('Level 3 responsive screenshot review and Figma handoff refinement checkpoint') ||
+    currentActive.includes('Level 3 module-family visual QA and route-navigation primitive extraction checkpoint')
 );
 assert(currentActive.includes('Forbidden runtime actions remain blocked'));
 

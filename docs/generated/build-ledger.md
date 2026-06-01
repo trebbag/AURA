@@ -21,9 +21,74 @@ All real runtime side effects remain disabled until later approved runtime phase
 
 The build ledger records checkpoints, but it does not override the active roadmap files.
 
-## Level 3 Responsive Screenshot Review Checkpoint
+## Level 3 Module-Family Visual QA Checkpoint
 
 Status: Review.
+
+Changed files:
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/AURA_CLINICOS_MASTER_BUILD_PLAN.md`
+- `docs/roadmap/COMMERCIAL_READINESS_CHECKLIST.md`
+- `docs/design/LEVEL_3_MODULE_FAMILY_VISUAL_QA.md`
+- `docs/design/figma/FIGMA_MODULE_FAMILY_REVIEW_NOTES.md`
+- `docs/design/figma/FIGMA_CODE_COMPONENT_MAPPING.md`
+- `docs/design-handoff/design-system-consolidation.md`
+- `docs/design-handoff/component-needs.md`
+- `apps/web/src/product-ui/module-route-nav.js`
+- `apps/web/app/design-ui-kit-client.js`
+- `apps/web/src/product-ui/level3-frontend-hardening-smoke.mjs`
+- `apps/web/src/product-ui/level3-responsive-visual-matrix-smoke.mjs`
+- `apps/web/src/product-ui/commercial-readiness-rebaseline-smoke.mjs`
+- `apps/web/src/product-ui/synthetic-design-system-consolidation-smoke.mjs`
+- `tools/visual-review/level3-module-family-visual-qa-audit.mjs`
+- `docs/generated/build-ledger.md`
+
+Implementation evidence:
+- Marked the Level 3 responsive screenshot review checkpoint as `Done`.
+- Marked the Level 3 module-family visual QA checkpoint as `Review`.
+- Reviewed representative screenshots across clinic backbone, revenue/quality/care/safety, patient/operations, platform/governance, and data/integration/intelligence/AI module families.
+- Added `docs/design/LEVEL_3_MODULE_FAMILY_VISUAL_QA.md` to capture module-family visual findings and non-runtime follow-up items.
+- Added `docs/design/figma/FIGMA_MODULE_FAMILY_REVIEW_NOTES.md` to guide Figma review by module family.
+- Extracted the repeated route-tab pattern into `apps/web/src/product-ui/module-route-nav.js` with design-system and responsive-container markers.
+- Updated the design UI kit route and design handoff docs so `ModuleRouteNav` is available for Figma/code mapping.
+
+Safety boundary:
+- This checkpoint is visual QA, design-system primitive extraction, and Figma handoff guidance only.
+- It does not call APIs, call model gateways, call Azure OpenAI, retrieve RAG sources, execute prompts, execute tools, run agents, generate AI output, emit or consume events, write databases, persist audit records, route workflows, write back to EHR/PM systems, call payers, ingest live RTLS, send patient messages, finalize clinical/billing/coding/claim/order behavior, determine medical necessity, release infection-control rooms, activate care programs, or enable production behavior.
+
+Tests run for this checkpoint:
+- `node tools/visual-review/level3-module-family-visual-qa-audit.mjs`
+- `node tools/visual-review/level3-responsive-screenshot-audit.mjs`
+- `node apps/web/src/product-ui/level3-responsive-visual-matrix-smoke.mjs`
+- `node apps/web/src/product-ui/level3-frontend-hardening-smoke.mjs`
+- `node apps/web/src/product-ui/commercial-readiness-rebaseline-smoke.mjs`
+- `node apps/web/src/product-ui/synthetic-design-system-consolidation-smoke.mjs`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+QA / healthcare-safety review:
+- Manual screenshot spot-checks covered M03 desktop, M11 mobile, M14 mobile, M18 mobile, M25 desktop, plus prior M00/M07/M23/M35 samples from the responsive checkpoint.
+- The module-family review found no evidence that the sampled screens reverted to source-trace-first shells.
+- The new `ModuleRouteNav` primitive contains no network, persistence, event, workflow, AI, clinical, billing, writeback, or patient-message behavior.
+- Follow-up visual QA items remain non-runtime: route-label length, evidence-panel extraction, metric-stack consolidation, and tone review before any runtime-facing implementation.
+
+Stop condition:
+- Stop for user review before deeper component extraction, focused family polish, demo backend readiness, or any runtime phase.
+
+## Level 3 Responsive Screenshot Review Checkpoint
+
+Status: Done after user continued the plan.
 
 Changed files:
 - `.gitignore`

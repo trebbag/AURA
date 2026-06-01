@@ -70,12 +70,19 @@ for (const requiredText of [
 const queue = readRepo('docs/roadmap/BUILD_QUEUE.md');
 assert(queue.includes('| 38 | Level 3 design system and frontend hardening | Non-runtime frontend hardening checkpoint | Design System / Frontend Hardening | Done |'));
 assert(queue.includes('| 39 | Level 3 responsive visual matrix | Representative route and viewport review matrix | Design System / Frontend Hardening | Done |'));
-assert(queue.includes('| 40 | Level 3 responsive screenshot review | Screenshot capture, visual defect fix, and Figma responsive notes | Design System / Frontend Hardening | Review |'));
+assert(
+  queue.includes('| 40 | Level 3 responsive screenshot review | Screenshot capture, visual defect fix, and Figma responsive notes | Design System / Frontend Hardening | Review |') ||
+    queue.includes('| 40 | Level 3 responsive screenshot review | Screenshot capture, visual defect fix, and Figma responsive notes | Design System / Frontend Hardening | Done |')
+);
+if (queue.includes('| 41 | Level 3 module-family visual QA |')) {
+  assert(queue.includes('| 41 | Level 3 module-family visual QA | Focused module-family screenshot review and route-nav primitive extraction | Design System / Frontend Hardening | Review |'));
+}
 
 const activeBuild = readRepo('docs/roadmap/CURRENT_ACTIVE_BUILD.md');
 assert(
   activeBuild.includes('Review / Level 3 Responsive Visual Matrix') ||
-    activeBuild.includes('Review / Level 3 Responsive Screenshot Review')
+    activeBuild.includes('Review / Level 3 Responsive Screenshot Review') ||
+    activeBuild.includes('Review / Level 3 Module-Family Visual QA')
 );
 assert(activeBuild.includes('No runtime lane is active.'));
 assert(activeBuild.includes('Forbidden runtime actions remain blocked'));

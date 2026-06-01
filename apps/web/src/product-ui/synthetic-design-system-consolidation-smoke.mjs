@@ -24,6 +24,7 @@ function existsRepo(path) {
 const expectedModules = Array.from({ length: 36 }, (_, index) => `M${String(index).padStart(2, '0')}`);
 const productPrimitiveFiles = [
   'src/product-ui/aura-product-shell.js',
+  'src/product-ui/module-route-nav.js',
   'src/product-ui/dev-trace-drawer.js',
   'src/product-ui/status-chip.js',
   'src/product-ui/readiness-badge.js',
@@ -98,6 +99,7 @@ for (const requiredText of [
   'Canonical Primitive Components',
   'Marker Conventions',
   'Runtime Boundary',
+  'ModuleRouteNav',
   'data-synthetic-full-module-ui="true"',
   'data-product-depth-level="synthetic_full_module"',
   'data-static-shell-primary="false"',
@@ -120,7 +122,8 @@ assert(
     currentActiveBuild.includes('Synthetic product UI queue closure') ||
     currentActiveBuild.includes('Level 3 non-runtime frontend hardening checkpoint') ||
     currentActiveBuild.includes('Level 3 representative responsive visual matrix checkpoint') ||
-    currentActiveBuild.includes('Level 3 responsive screenshot review and Figma handoff refinement checkpoint')
+    currentActiveBuild.includes('Level 3 responsive screenshot review and Figma handoff refinement checkpoint') ||
+    currentActiveBuild.includes('Level 3 module-family visual QA and route-navigation primitive extraction checkpoint')
 );
 assert(currentActiveBuild.includes('Forbidden runtime actions remain blocked'));
 

@@ -21,7 +21,7 @@ Figma/design baseline evidence:
 Remaining conservative review needs:
 - Human visual review of the 36-module synthetic product UI baseline remains separate from test evidence.
 - Human design review of the Figma baseline remains separate from repository artifact presence.
-- Level 3 design-system and frontend hardening has review checkpoints with token, component-marker, Figma mapping, responsive visual matrix, local screenshot artifact audit, and smoke-test evidence; human design review remains separate.
+- Level 3 design-system and frontend hardening has review checkpoints with token, component-marker, Figma mapping, responsive visual matrix, local screenshot artifact audit, module-family visual QA, route-navigation primitive extraction, and smoke-test evidence; human design review remains separate.
 - Backend/runtime levels remain unstarted and unauthorized.
 
 ## Product/UI completeness

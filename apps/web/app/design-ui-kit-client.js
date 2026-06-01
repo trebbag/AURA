@@ -11,6 +11,7 @@ import { AuraProductShell } from '../src/product-ui/aura-product-shell.js';
 import { DevTraceDrawer } from '../src/product-ui/dev-trace-drawer.js';
 import { HandoffPreview } from '../src/product-ui/handoff-preview.js';
 import { HuddleIssueCard } from '../src/product-ui/huddle-issue-card.js';
+import { ModuleRouteNav } from '../src/product-ui/module-route-nav.js';
 import { PatientVisitCard } from '../src/product-ui/patient-visit-card.js';
 import { ReadinessBadge } from '../src/product-ui/readiness-badge.js';
 import { ReadinessBreakdown } from '../src/product-ui/readiness-breakdown.js';
@@ -29,6 +30,14 @@ const disabledRuntimeFlags = [
 ];
 
 const noop = () => {};
+
+const sampleRoutes = [
+  { screenId: 'M07-S01', screenName: 'Pre-Visit Command Center', route: '/app/m07/pre-visit-command-center' },
+  { screenId: 'M07-S02', screenName: 'Day-Before Scrub Board', route: '/app/m07/day-before-scrub-board' },
+  { screenId: 'M07-S03', screenName: 'Huddle Board', route: '/app/m07/huddle-board' },
+  { screenId: 'M07-S04', screenName: 'Readiness Lock Console', route: '/app/m07/readiness-lock-console' },
+  { screenId: 'M07-S05', screenName: 'NP Handoff Builder', route: '/app/m07/np-handoff-builder' }
+];
 
 function StateExample({ label, detail }) {
   return React.createElement(
@@ -87,6 +96,11 @@ export function DesignUiKitClient() {
       },
       React.createElement('p', { className: 'aura-product-eyebrow' }, 'Component inventory'),
       React.createElement('h2', { id: 'ui-kit-components-title' }, 'Core product UI components'),
+      React.createElement(ModuleRouteNav, {
+        currentScreenId: 'M07-S01',
+        runtimeRoutes: sampleRoutes,
+        label: 'Design-system module route navigation sample'
+      }),
       React.createElement(
         'div',
         { className: 'aura-card-chip-row' },

@@ -196,7 +196,7 @@ Future runtime phases require separate decisions:
 Codex may not begin a later phase until the current phase gate is satisfied.
 
 Current phase gate:
-The M00-M35 synthetic product UI queue and Figma UI baseline are closed, and Commercial Readiness Level 3: Responsive Screenshot Review is the active review checkpoint.
+The M00-M35 synthetic product UI queue and Figma UI baseline are closed, and Commercial Readiness Level 3: Module-Family Visual QA is the active review checkpoint.
 
 Do not continue into demo backend readiness, M23 AI runtime, backend persistence, API wiring, event runtime, database work, model integration, RAG retrieval, tool execution, audit persistence, or any runtime phase without a later explicit decision.
 

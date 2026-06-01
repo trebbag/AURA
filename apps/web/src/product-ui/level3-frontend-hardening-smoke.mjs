@@ -21,13 +21,20 @@ const queue = readRepo('docs/roadmap/BUILD_QUEUE.md');
 assert(queue.includes('| 37 | Synthetic product UI queue closure | Roadmap and evidence reconciliation checkpoint | Synthetic UI / Figma Baseline | Done |'));
 assert(queue.includes('| 38 | Level 3 design system and frontend hardening | Non-runtime frontend hardening checkpoint | Design System / Frontend Hardening | Done |'));
 assert(queue.includes('| 39 | Level 3 responsive visual matrix | Representative route and viewport review matrix | Design System / Frontend Hardening | Done |'));
-assert(queue.includes('| 40 | Level 3 responsive screenshot review | Screenshot capture, visual defect fix, and Figma responsive notes | Design System / Frontend Hardening | Review |'));
+assert(
+  queue.includes('| 40 | Level 3 responsive screenshot review | Screenshot capture, visual defect fix, and Figma responsive notes | Design System / Frontend Hardening | Review |') ||
+    queue.includes('| 40 | Level 3 responsive screenshot review | Screenshot capture, visual defect fix, and Figma responsive notes | Design System / Frontend Hardening | Done |')
+);
+if (queue.includes('| 41 | Level 3 module-family visual QA |')) {
+  assert(queue.includes('| 41 | Level 3 module-family visual QA | Focused module-family screenshot review and route-nav primitive extraction | Design System / Frontend Hardening | Review |'));
+}
 
 const activeBuild = readRepo('docs/roadmap/CURRENT_ACTIVE_BUILD.md');
 assert(
   activeBuild.includes('Review / Level 3 Design System And Frontend Hardening') ||
     activeBuild.includes('Review / Level 3 Responsive Visual Matrix') ||
-    activeBuild.includes('Review / Level 3 Responsive Screenshot Review')
+    activeBuild.includes('Review / Level 3 Responsive Screenshot Review') ||
+    activeBuild.includes('Review / Level 3 Module-Family Visual QA')
 );
 assert(activeBuild.includes('No runtime lane is active.'));
 assert(activeBuild.includes('Forbidden runtime actions remain blocked'));
@@ -85,6 +92,7 @@ assert(css.includes('outline: 3px solid var(--aura-color-focus-ring)'));
 
 const primitiveFiles = {
   AuraProductShell: 'src/product-ui/aura-product-shell.js',
+  ModuleRouteNav: 'src/product-ui/module-route-nav.js',
   StatusChip: 'src/product-ui/status-chip.js',
   ReadinessBadge: 'src/product-ui/readiness-badge.js',
   PatientVisitCard: 'src/product-ui/patient-visit-card.js',
@@ -105,6 +113,7 @@ for (const marker of [
   'data-level3-hardening="true"',
   'data-design-component="AuraProductShell"',
   'data-design-component="TopContextBar"',
+  'data-design-component="ModuleRouteNav"',
   'data-design-component="StatusChip"',
   'data-design-component="ReadinessBadge"',
   'data-design-component="PatientVisitCard"',
@@ -130,6 +139,7 @@ const forbiddenRuntimeParts = [
 ];
 const scannedSurface = [
   readApp('src/product-ui/aura-product-shell.js'),
+  readApp('src/product-ui/module-route-nav.js'),
   readApp('src/product-ui/status-chip.js'),
   readApp('src/product-ui/readiness-badge.js'),
   readApp('src/product-ui/patient-visit-card.js'),

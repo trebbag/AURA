@@ -8,6 +8,7 @@ This file maps AURA ClinicOS Figma baseline components to current source files a
 |---|---|---|---|---|
 | AuraAppShell | `apps/web/src/product-ui/aura-product-shell.js` | `data-design-component="AuraProductShell"` | Level 3 marker added | Shared shell for product-first synthetic surfaces. |
 | TopContextBar | `apps/web/src/product-ui/aura-product-shell.js` | `data-design-component="TopContextBar"` | Level 3 marker added | Header/context area inside the product shell. |
+| ModuleRouteNav | `apps/web/src/product-ui/module-route-nav.js` | `data-design-component="ModuleRouteNav"` | Level 3 primitive extracted | Cross-module route tabs with current-route state and mobile horizontal scrolling. |
 | StatusChip | `apps/web/src/product-ui/status-chip.js` | `data-design-component="StatusChip"` | Level 3 marker added | Uses `data-tone` for neutral, green, yellow, red, and blue variants. |
 | ReadinessBadge | `apps/web/src/product-ui/readiness-badge.js` | `data-design-component="ReadinessBadge"` | Level 3 marker added | Always includes a text label and accessible readiness label. |
 | PatientVisitCard | `apps/web/src/product-ui/patient-visit-card.js` | `data-design-component="PatientVisitCard"` | Level 3 marker added | Synthetic visit selection card; no real PHI or patient-like identifiers. |
@@ -23,7 +24,7 @@ The Level 3 responsive screenshot review hardened the shared product shell and r
 
 - `AuraAppShell` uses `data-responsive-review-surface="true"`.
 - `TopContextBar` uses `data-responsive-container="true"`.
-- `ModuleRouteNav` behavior is currently implemented through the shared `.aura-module-route-nav` class with mobile horizontal scrolling, 44px minimum targets, wrapped tab text, and body-level horizontal overflow containment.
+- `ModuleRouteNav` behavior is implemented through `apps/web/src/product-ui/module-route-nav.js` and the shared `.aura-module-route-nav` class with mobile horizontal scrolling, 44px minimum targets, wrapped tab text, and body-level horizontal overflow containment.
 - Shared chips and readiness badges wrap text instead of forcing page-level horizontal overflow.
 
 ## Token Source

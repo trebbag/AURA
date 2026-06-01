@@ -47,6 +47,7 @@ Every full-module product screen should converge toward this anatomy:
 The current implemented primitive layer is:
 
 - `AuraProductShell`
+- `ModuleRouteNav`
 - `DevTraceDrawer`
 - `StatusChip`
 - `ReadinessBadge`
@@ -134,4 +135,3 @@ After this checkpoint, safe non-runtime next steps are:
 - create a visual screenshot matrix for one route per module;
 - build a Figma component inventory from the primitive layer;
 - plan a narrow runtime decision packet with explicit authorization before implementation.
-

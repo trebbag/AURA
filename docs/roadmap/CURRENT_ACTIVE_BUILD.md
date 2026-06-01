@@ -1,6 +1,6 @@
 # Current Active Build
 
-Status: Review / Level 3 Responsive Screenshot Review
+Status: Review / Level 3 Module-Family Visual QA
 
 ## Active phase
 
@@ -12,11 +12,11 @@ One full module or one explicit rebaseline checkpoint per review cycle.
 
 ## Current active task
 
-Level 3 responsive screenshot review and Figma handoff refinement checkpoint.
+Level 3 module-family visual QA and route-navigation primitive extraction checkpoint.
 
 ## Current objective
 
-Capture the representative responsive screenshot matrix for the completed M00-M35 synthetic product UI baseline, fix concrete shared responsive defects found during review, and update the Figma/design handoff notes without enabling runtime behavior.
+Review representative responsive screenshots by module family, capture concrete visual QA findings, extract the repeated route-tab pattern into a shared design-system primitive, and update Figma/module-family review guidance without enabling runtime behavior.
 
 ## Completed synthetic module baseline
 
@@ -26,20 +26,18 @@ The completed baseline means each module has source-backed routes, a product-fir
 
 This does not mean backend runtime, AI runtime, clinical workflow execution, billing workflow execution, integration runtime, production readiness, or pilot readiness is complete.
 
-## Responsive screenshot review outputs
+## Module-family visual QA outputs
 
-- `.codex-session/screenshots/level3-responsive-matrix/` contains the ignored local screenshot evidence: 36 representative module routes across desktop, tablet, and mobile targets.
-- `docs/design/LEVEL_3_RESPONSIVE_SCREENSHOT_MATRIX.md` records the representative route, viewport, review criteria, and safety boundary.
-- `docs/design/LEVEL_3_RESPONSIVE_VISUAL_REVIEW.md` records the screenshot capture evidence, responsive defect found, shared fix, artifact audit, and safety boundary.
-- `docs/design/figma/FIGMA_RESPONSIVE_ROUTE_MATRIX.csv` lists one representative route per module for desktop, tablet, and mobile visual review.
-- `docs/design/figma/FIGMA_RESPONSIVE_REVIEW_NOTES.md` gives Figma responsive frame, component, and safety-boundary guidance.
-- `tools/visual-review/level3-responsive-screenshot-audit.mjs` verifies local screenshot count, PNG validity, dimensions, and target alignment.
+- `docs/design/LEVEL_3_MODULE_FAMILY_VISUAL_QA.md` records representative family findings across clinic backbone, revenue/quality/care/safety, patient/operations, platform/governance, and data/integration/intelligence/AI surfaces.
+- `docs/design/figma/FIGMA_MODULE_FAMILY_REVIEW_NOTES.md` gives Figma family-grouping guidance and visual risks to inspect.
+- `apps/web/src/product-ui/module-route-nav.js` extracts the shared route-tab pattern into a `ModuleRouteNav` primitive.
+- `tools/visual-review/level3-module-family-visual-qa-audit.mjs` verifies the family QA docs, primitive marker, queue state, and runtime-disabled language.
 
 ## Next queued lane
 
 No runtime lane is active.
 
-After review, the next safe non-runtime Level 3 work is focused module-family visual QA against the screenshot set, deeper component extraction where repeated layout patterns remain, or PR packaging. Demo backend readiness remains a later explicit decision.
+After review, the next safe non-runtime Level 3 work is either deeper extraction of repeated evidence/metric panels, focused module-family visual polish based on human screenshot review, or PR merge/package cleanup. Demo backend readiness remains a later explicit decision.
 
 ## Forbidden runtime actions remain blocked
 
@@ -68,4 +66,4 @@ After review, the next safe non-runtime Level 3 work is focused module-family vi
 
 ## Stop condition
 
-Stop for user review after the Level 3 responsive screenshot review checkpoint. Do not start demo backend readiness, M23 AI runtime, backend persistence, API wiring, event runtime, database work, model integration, RAG retrieval, tool execution, audit persistence, or any runtime phase until the user reviews this checkpoint and explicitly continues.
+Stop for user review after the Level 3 module-family visual QA checkpoint. Do not start demo backend readiness, M23 AI runtime, backend persistence, API wiring, event runtime, database work, model integration, RAG retrieval, tool execution, audit persistence, or any runtime phase until the user reviews this checkpoint and explicitly continues.
