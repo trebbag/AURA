@@ -123,9 +123,10 @@ assert(
     currentActiveBuild.includes('Level 3 non-runtime frontend hardening checkpoint') ||
     currentActiveBuild.includes('Level 3 representative responsive visual matrix checkpoint') ||
     currentActiveBuild.includes('Level 3 responsive screenshot review and Figma handoff refinement checkpoint') ||
-    currentActiveBuild.includes('Level 3 module-family visual QA and route-navigation primitive extraction checkpoint')
+    currentActiveBuild.includes('Level 3 module-family visual QA and route-navigation primitive extraction checkpoint') ||
+    currentActiveBuild.includes('Import-only synthetic event foundation followed by import-only synthetic M04 workflow foundation')
 );
-assert(currentActiveBuild.includes('Forbidden runtime actions remain blocked'));
+assert(currentActiveBuild.includes('Forbidden runtime actions remain blocked') || currentActiveBuild.includes('Explicitly not active'));
 
 const buildQueue = readRepo('docs/roadmap/BUILD_QUEUE.md');
 for (const moduleId of expectedModules) {

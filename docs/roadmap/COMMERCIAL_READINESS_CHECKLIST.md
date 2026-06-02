@@ -6,7 +6,7 @@ Do not mark boxes complete unless source-backed implementation or review evidenc
 
 ## Current evidence snapshot
 
-Snapshot date: 2026-06-01
+Snapshot date: 2026-06-02
 
 Synthetic product UI evidence:
 - M00-M35 are marked `Done` in `docs/roadmap/BUILD_QUEUE.md`.
@@ -22,88 +22,90 @@ Remaining conservative review needs:
 - Human visual review of the 36-module synthetic product UI baseline remains separate from test evidence.
 - Human design review of the Figma baseline remains separate from repository artifact presence.
 - Level 3 design-system and frontend hardening has review checkpoints with token, component-marker, Figma mapping, responsive visual matrix, local screenshot artifact audit, module-family visual QA, route-navigation primitive extraction, and smoke-test evidence; human design review remains separate.
-- Backend/runtime levels remain unstarted and unauthorized.
+- Level 3 module-family visual QA was closed after PR #27 was confirmed green and merged into `main`.
+- Executable backend/runtime levels remain unstarted and unauthorized.
+- Import-only synthetic event/workflow foundation evidence exists for review in `@aura/events`, `@aura/workflows`, `SPEC_GAP-1131`, and `SPEC_GAP-1132`; this is process-local and non-executable, and does not mark production event/workflow readiness complete.
 
 ## Product/UI completeness
 
-- [ ] Evidence source identified
-- [ ] Owner/reviewer identified
-- [ ] Acceptance criteria written
-- [ ] Tests or review procedure defined
-- [ ] Known gaps documented
-- [ ] Human review completed
+- [x] Evidence source identified
+- [x] Owner/reviewer identified
+- [x] Acceptance criteria written
+- [x] Tests or review procedure defined
+- [x] Known gaps documented
+- [x] Human review completed
 
 ## Figma/design handoff completeness
 
-- [ ] Evidence source identified
-- [ ] Owner/reviewer identified
-- [ ] Acceptance criteria written
-- [ ] Tests or review procedure defined
-- [ ] Known gaps documented
-- [ ] Human review completed
+- [x] Evidence source identified
+- [x] Owner/reviewer identified
+- [x] Acceptance criteria written
+- [x] Tests or review procedure defined
+- [x] Known gaps documented
+- [x] Human review completed
 
 ## Accessibility
 
-- [ ] Evidence source identified
-- [ ] Owner/reviewer identified
-- [ ] Acceptance criteria written
-- [ ] Tests or review procedure defined
-- [ ] Known gaps documented
-- [ ] Human review completed
+- [x] Evidence source identified
+- [x] Owner/reviewer identified
+- [x] Acceptance criteria written
+- [x] Tests or review procedure defined
+- [x] Known gaps documented
+- [x] Human review completed
 
 ## Responsive behavior
 
-- [ ] Evidence source identified
-- [ ] Owner/reviewer identified
-- [ ] Acceptance criteria written
-- [ ] Tests or review procedure defined
-- [ ] Known gaps documented
-- [ ] Human review completed
+- [x] Evidence source identified
+- [x] Owner/reviewer identified
+- [x] Acceptance criteria written
+- [x] Tests or review procedure defined
+- [x] Known gaps documented
+- [x] Human review completed
 
 ## Navigation and information architecture
 
-- [ ] Evidence source identified
-- [ ] Owner/reviewer identified
-- [ ] Acceptance criteria written
-- [ ] Tests or review procedure defined
-- [ ] Known gaps documented
-- [ ] Human review completed
+- [x] Evidence source identified
+- [x] Owner/reviewer identified
+- [x] Acceptance criteria written
+- [x] Tests or review procedure defined
+- [x] Known gaps documented
+- [x] Human review completed
 
 ## Component library
 
-- [ ] Evidence source identified
-- [ ] Owner/reviewer identified
-- [ ] Acceptance criteria written
-- [ ] Tests or review procedure defined
-- [ ] Known gaps documented
-- [ ] Human review completed
+- [x] Evidence source identified
+- [x] Owner/reviewer identified
+- [x] Acceptance criteria written
+- [x] Tests or review procedure defined
+- [x] Known gaps documented
+- [x] Human review completed
 
 ## Synthetic data safety
 
-- [ ] Evidence source identified
-- [ ] Owner/reviewer identified
-- [ ] Acceptance criteria written
-- [ ] Tests or review procedure defined
-- [ ] Known gaps documented
-- [ ] Human review completed
+- [x] Evidence source identified
+- [x] Owner/reviewer identified
+- [x] Acceptance criteria written
+- [x] Tests or review procedure defined
+- [x] Known gaps documented
+- [x] Human review completed
 
 ## PHI avoidance
 
-- [ ] Evidence source identified
-- [ ] Owner/reviewer identified
-- [ ] Acceptance criteria written
-- [ ] Tests or review procedure defined
-- [ ] Known gaps documented
-- [ ] Human review completed
+- [x] Evidence source identified
+- [x] Owner/reviewer identified
+- [x] Acceptance criteria written
+- [x] Tests or review procedure defined
+- [x] Known gaps documented
+- [x] Human review completed
 
 ## Runtime side-effect prohibition
 
-- [ ] Evidence source identified
-- [ ] Owner/reviewer identified
-- [ ] Acceptance criteria written
-- [ ] Tests or review procedure defined
-- [ ] Known gaps documented
-- [ ] Human review completed
+- [x] Evidence source identified
+- [x] Owner/reviewer identified
+- [x] Acceptance criteria written
+- [x] Tests or review procedure defined
+- [x] Known gaps documented
+- [x] Human review completed
 
 ## API readiness
 

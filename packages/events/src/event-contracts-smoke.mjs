@@ -22,8 +22,14 @@ import {
   getEventSchemasForModule,
   legacyEventAliasPolicy,
   planEventDeadLetterReplayPreview,
+  buildSyntheticEventRuntimeReport,
+  handleSyntheticEventRuntimeRequest,
+  resetSyntheticEventRuntimeStore,
+  syntheticEventRuntimePolicy,
+  syntheticEventRuntimeStore,
   validateEventEnvelope,
-  validateEventContractReadiness
+  validateEventContractReadiness,
+  validateSyntheticEventRuntime
 } from './index.mjs';
 
 assert.equal(eventContractSafety.syntheticDataOnly, true);
@@ -152,6 +158,124 @@ assert.equal(eventRuntimeActivationPrerequisitePolicy.persistsEventEnvelopes, fa
 assert.equal(eventRuntimeActivationPrerequisitePolicy.createsDeadLetters, false);
 assert.equal(eventRuntimeActivationPrerequisitePolicy.replaysEvents, false);
 assert.equal(eventRuntimeActivationPrerequisitePolicy.productBehaviorImplemented, false);
+
+assert.equal(syntheticEventRuntimePolicy.specGapId, 'SPEC_GAP-1131');
+assert.equal(syntheticEventRuntimePolicy.status, 'resolved');
+assert.equal(syntheticEventRuntimePolicy.selectedOption, 'option-1');
+assert.equal(syntheticEventRuntimePolicy.catalogEventCount, 211);
+assert.equal(syntheticEventRuntimePolicy.importOnlyRuntimeImplemented, true);
+assert.equal(syntheticEventRuntimePolicy.processLocalSyntheticStoreImplemented, true);
+assert.equal(syntheticEventRuntimePolicy.startsServer, false);
+assert.equal(syntheticEventRuntimePolicy.listensOnPort, false);
+assert.equal(syntheticEventRuntimePolicy.registersProducers, false);
+assert.equal(syntheticEventRuntimePolicy.registersConsumers, false);
+assert.equal(syntheticEventRuntimePolicy.emitsEvents, false);
+assert.equal(syntheticEventRuntimePolicy.publishesEvents, false);
+assert.equal(syntheticEventRuntimePolicy.consumesEvents, false);
+assert.equal(syntheticEventRuntimePolicy.subscribesToEvents, false);
+assert.equal(syntheticEventRuntimePolicy.persistsEventEnvelopes, false);
+assert.equal(syntheticEventRuntimePolicy.createsDeadLetters, false);
+assert.equal(syntheticEventRuntimePolicy.persistsAuditRecords, false);
+assert.equal(syntheticEventRuntimePolicy.createsAuditProjection, false);
+assert.equal(syntheticEventRuntimePolicy.replaysEvents, false);
+assert.equal(syntheticEventRuntimePolicy.performsWorkflowRouting, false);
+assert.equal(syntheticEventRuntimePolicy.performsDatabaseAccess, false);
+assert.equal(syntheticEventRuntimePolicy.callsExternalSystems, false);
+assert.equal(syntheticEventRuntimePolicy.sendsPatientCommunications, false);
+assert.equal(syntheticEventRuntimePolicy.performsWriteback, false);
+assert.equal(syntheticEventRuntimePolicy.performsClinicalDecisioning, false);
+assert.equal(syntheticEventRuntimePolicy.performsBillingCodingOrClaimActions, false);
+assert.equal(syntheticEventRuntimePolicy.performsInfectionControlDecisioning, false);
+assert.equal(syntheticEventRuntimePolicy.performsAiBehavior, false);
+assert.equal(syntheticEventRuntimePolicy.productBehaviorImplemented, false);
+assert.equal(syntheticEventRuntimePolicy.productionBehaviorImplemented, false);
+
+const resetEventSnapshot = resetSyntheticEventRuntimeStore();
+assert.equal(resetEventSnapshot.catalogEventCount, 211);
+assert.equal(resetEventSnapshot.eventRecords.length, 0);
+assert.equal(syntheticEventRuntimeStore.readSnapshot().eventRecords.length, 0);
+
+const eventSnapshotResponse = handleSyntheticEventRuntimeRequest({ action: 'read_event_snapshot' });
+assert.equal(eventSnapshotResponse.auditRef, 'not_persisted');
+assert.equal(eventSnapshotResponse.permissions.enforcesRbac, false);
+assert.equal(eventSnapshotResponse.data.recordedEventCount, 0);
+assert.equal(eventSnapshotResponse.data.disabledBehaviorFlags.emitsEvents, false);
+assert.equal(eventSnapshotResponse.data.disabledBehaviorFlags.consumesEvents, false);
+assert.equal(eventSnapshotResponse.data.disabledBehaviorFlags.persistsEventEnvelopes, false);
+assert.equal(eventSnapshotResponse.data.disabledBehaviorFlags.performsWorkflowRouting, false);
+assert.equal(eventSnapshotResponse.data.disabledBehaviorFlags.performsDatabaseAccess, false);
+assert.equal(eventSnapshotResponse.data.disabledBehaviorFlags.callsExternalSystems, false);
+
+const firstSyntheticRecord = handleSyntheticEventRuntimeRequest({
+  action: 'record_synthetic_event',
+  eventName: 'task.created',
+  syntheticEventKey: 'synthetic-task-created-event',
+  tenantLabel: 'synthetic_tenant_reference_site',
+  actorRoleLabel: 'M04 workflow reviewer',
+  correlationLabel: 'synthetic-workflow-correlation'
+});
+assert.equal(firstSyntheticRecord.errors.length, 0);
+assert.equal(firstSyntheticRecord.data.recordedEventCount, 1);
+assert.equal(firstSyntheticRecord.data.eventRecords[0].eventName, 'task.created');
+assert.equal(firstSyntheticRecord.data.eventRecords[0].moduleId, 'M04');
+assert.equal(firstSyntheticRecord.data.eventRecords[0].validationStatus, 'valid_catalog_event');
+assert.equal(firstSyntheticRecord.data.eventRecords[0].emitted, false);
+assert.equal(firstSyntheticRecord.data.eventRecords[0].consumed, false);
+assert.equal(firstSyntheticRecord.data.eventRecords[0].persisted, false);
+assert.equal(firstSyntheticRecord.data.eventRecords[0].routesWorkflow, false);
+
+const repeatedSyntheticRecord = handleSyntheticEventRuntimeRequest({
+  action: 'record_synthetic_event',
+  eventName: 'task.created',
+  syntheticEventKey: 'synthetic-task-created-event'
+});
+assert.equal(repeatedSyntheticRecord.errors.length, 0);
+assert.equal(repeatedSyntheticRecord.data.recordedEventCount, 1);
+
+const unknownSyntheticEvent = handleSyntheticEventRuntimeRequest({
+  action: 'record_synthetic_event',
+  eventName: 'patient Jane Doe MRN 123',
+  syntheticEventKey: 'synthetic-unknown-event'
+});
+assert.equal(unknownSyntheticEvent.data, null);
+assert.equal(unknownSyntheticEvent.errors[0].code, 'SYNTHETIC_EVENT_UNKNOWN_EVENT_NAME');
+assert.equal(JSON.stringify(unknownSyntheticEvent).includes('Jane Doe'), false);
+assert.equal(JSON.stringify(unknownSyntheticEvent).includes('MRN'), false);
+
+const legacySyntheticEvent = handleSyntheticEventRuntimeRequest({
+  action: 'record_synthetic_event',
+  eventName: 'room.occupied',
+  syntheticEventKey: 'synthetic-legacy-event'
+});
+assert.equal(legacySyntheticEvent.data, null);
+assert.equal(legacySyntheticEvent.errors[0].code, 'SYNTHETIC_EVENT_LEGACY_ALIAS_NOT_RUNTIME');
+assert.equal(JSON.stringify(legacySyntheticEvent).includes('room.occupied'), false);
+
+const unsupportedSyntheticAction = handleSyntheticEventRuntimeRequest({
+  action: 'emit_event',
+  eventName: 'task.created',
+  syntheticEventKey: 'synthetic-task-created-event'
+});
+assert.equal(unsupportedSyntheticAction.data, null);
+assert.equal(unsupportedSyntheticAction.errors[0].code, 'SYNTHETIC_EVENT_UNSUPPORTED_ACTION');
+assert.equal(JSON.stringify(unsupportedSyntheticAction).includes('emit_event'), false);
+
+const eventRuntimeReportBeforeReset = buildSyntheticEventRuntimeReport();
+assert.equal(eventRuntimeReportBeforeReset.validation.ok, true);
+assert.equal(eventRuntimeReportBeforeReset.knownEventNameResponse.errors.length, 0);
+assert.equal(eventRuntimeReportBeforeReset.unknownEventNameResponse.errors[0].code, 'SYNTHETIC_EVENT_UNKNOWN_EVENT_NAME');
+assert.equal(syntheticEventRuntimeStore.readSnapshot().eventRecords.length, 1);
+
+const syntheticRuntimeValidation = validateSyntheticEventRuntime();
+assert.equal(syntheticRuntimeValidation.ok, true);
+assert.equal(syntheticRuntimeValidation.catalogEventCount, 211);
+assert.equal(syntheticRuntimeValidation.forbiddenExportNamesPresent.length, 0);
+assert.equal(syntheticRuntimeValidation.eventBehaviorImplemented, false);
+assert.equal(syntheticRuntimeValidation.productBehaviorImplemented, false);
+
+const resetEventSnapshotAfterRuntime = handleSyntheticEventRuntimeRequest({ action: 'reset_synthetic_events' });
+assert.equal(resetEventSnapshotAfterRuntime.data.recordedEventCount, 0);
+assert.equal(syntheticEventRuntimeStore.readSnapshot().eventRecords.length, 0);
 
 const envelopePreview = buildEventEnvelopePreview({
   eventName: 'rtls.ping.received',

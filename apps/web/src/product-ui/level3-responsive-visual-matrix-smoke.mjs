@@ -75,17 +75,21 @@ assert(
     queue.includes('| 40 | Level 3 responsive screenshot review | Screenshot capture, visual defect fix, and Figma responsive notes | Design System / Frontend Hardening | Done |')
 );
 if (queue.includes('| 41 | Level 3 module-family visual QA |')) {
-  assert(queue.includes('| 41 | Level 3 module-family visual QA | Focused module-family screenshot review and route-nav primitive extraction | Design System / Frontend Hardening | Review |'));
+  assert(
+    queue.includes('| 41 | Level 3 module-family visual QA | Focused module-family screenshot review and route-nav primitive extraction | Design System / Frontend Hardening | Review |') ||
+      queue.includes('| 41 | Level 3 module-family visual QA | Focused module-family screenshot review and route-nav primitive extraction | Design System / Frontend Hardening | Done |')
+  );
 }
 
 const activeBuild = readRepo('docs/roadmap/CURRENT_ACTIVE_BUILD.md');
 assert(
   activeBuild.includes('Review / Level 3 Responsive Visual Matrix') ||
     activeBuild.includes('Review / Level 3 Responsive Screenshot Review') ||
-    activeBuild.includes('Review / Level 3 Module-Family Visual QA')
+    activeBuild.includes('Review / Level 3 Module-Family Visual QA') ||
+    activeBuild.includes('Review / Import-Only Synthetic Event + Workflow Runtime Foundation')
 );
-assert(activeBuild.includes('No runtime lane is active.'));
-assert(activeBuild.includes('Forbidden runtime actions remain blocked'));
+assert(activeBuild.includes('No runtime lane is active.') || activeBuild.includes('Import-only synthetic event foundation'));
+assert(activeBuild.includes('Forbidden runtime actions remain blocked') || activeBuild.includes('Explicitly not active'));
 
 const visualReviewDoc = readRepo('docs/design/LEVEL_3_RESPONSIVE_VISUAL_REVIEW.md');
 for (const requiredText of [

@@ -1,47 +1,58 @@
 # Current Active Build
 
-Status: Review / Level 3 Module-Family Visual QA
+Status: Review / Import-Only Synthetic Event + Workflow Runtime Foundation
 
 ## Active phase
 
-Commercial Readiness Level 3 - Design System and Frontend Hardening.
+Runtime Transition - Import-Only Synthetic Foundations.
 
 ## Current default build unit
 
-One full module or one explicit rebaseline checkpoint per review cycle.
+One explicit runtime-foundation checkpoint per review cycle.
 
 ## Current active task
 
-Level 3 module-family visual QA and route-navigation primitive extraction checkpoint.
+Import-only synthetic event foundation followed by import-only synthetic M04 workflow foundation.
 
 ## Current objective
 
-Review representative responsive screenshots by module family, capture concrete visual QA findings, extract the repeated route-tab pattern into a shared design-system primitive, and update Figma/module-family review guidance without enabling runtime behavior.
+Close the Level 3 frontend review checkpoint, preserve the synthetic UI/Figma baseline, and add the first runtime-adjacent packages without enabling executable runtime behavior.
 
-## Completed synthetic module baseline
+## Completed frontend checkpoint
 
-All 36 AURA ClinicOS modules are marked `Done` in `docs/roadmap/BUILD_QUEUE.md` and `docs/roadmap/MODULE_COMPLETION_MATRIX.md` for synthetic product UI / Figma baseline evidence.
-
-The completed baseline means each module has source-backed routes, a product-first client surface, synthetic state or fixtures where useful, secondary developer traceability, disabled runtime boundaries, smoke coverage, and ledger evidence.
+Level 3 module-family visual QA is closed and marked `Done` in `docs/roadmap/BUILD_QUEUE.md` after PR #27 was confirmed green and merged.
 
 This does not mean backend runtime, AI runtime, clinical workflow execution, billing workflow execution, integration runtime, production readiness, or pilot readiness is complete.
 
-## Module-family visual QA outputs
+## Runtime foundation outputs
 
-- `docs/design/LEVEL_3_MODULE_FAMILY_VISUAL_QA.md` records representative family findings across clinic backbone, revenue/quality/care/safety, patient/operations, platform/governance, and data/integration/intelligence/AI surfaces.
-- `docs/design/figma/FIGMA_MODULE_FAMILY_REVIEW_NOTES.md` gives Figma family-grouping guidance and visual risks to inspect.
-- `apps/web/src/product-ui/module-route-nav.js` extracts the shared route-tab pattern into a `ModuleRouteNav` primitive.
-- `tools/visual-review/level3-module-family-visual-qa-audit.mjs` verifies the family QA docs, primitive marker, queue state, and runtime-disabled language.
+- `@aura/events` now includes an import-only synthetic event runtime foundation with a process-local in-memory store, deterministic reset/snapshot behavior, catalog-backed event-name validation, PHI-safe error labels, and canonical response envelopes.
+- `@aura/workflows` is a new package for import-only synthetic M04 workflow/task state with process-local runs, tasks, owner labels, due-window labels, queue labels, event correlation labels, PHI-safe error labels, and canonical response envelopes.
+- `docs/spec-gaps/SPEC_GAP-1131-import-only-synthetic-event-runtime-foundation.md` authorizes Option 1 for import-only synthetic event state only.
+- `docs/spec-gaps/SPEC_GAP-1132-import-only-m04-synthetic-workflow-foundation.md` authorizes Option 1 for import-only synthetic M04 workflow state only.
 
-## Next queued lane
+## Explicitly not active
 
-No runtime lane is active.
-
-After review, the next safe non-runtime Level 3 work is either deeper extraction of repeated evidence/metric panels, focused module-family visual polish based on human screenshot review, or PR merge/package cleanup. Demo backend readiness remains a later explicit decision.
-
-## Forbidden runtime actions remain blocked
-
-- API calls;
+- HTTP listeners;
+- public API routes;
+- API client transport;
+- database writes;
+- durable event storage;
+- event bus middleware;
+- event producers;
+- event consumers;
+- dead-letter persistence;
+- replay execution;
+- workflow workers;
+- queue runners;
+- schedulers;
+- workflow routing;
+- audit persistence;
+- RBAC/ABAC enforcement;
+- EHR/PM writeback;
+- payer calls;
+- external system calls;
+- patient messaging;
 - model gateway calls;
 - Azure OpenAI calls;
 - RAG retrieval;
@@ -49,15 +60,6 @@ After review, the next safe non-runtime Level 3 work is either deeper extraction
 - tool execution;
 - agent runs;
 - AI output generation;
-- event emission;
-- event consumption;
-- database writes;
-- audit persistence;
-- workflow routing;
-- EHR/PM writeback;
-- patient messaging;
-- payer calls;
-- live RTLS;
 - clinical/billing/coding/claim/order finalization;
 - medical necessity decisions;
 - infection-control room release;
@@ -66,4 +68,6 @@ After review, the next safe non-runtime Level 3 work is either deeper extraction
 
 ## Stop condition
 
-Stop for user review after the Level 3 module-family visual QA checkpoint. Do not start demo backend readiness, M23 AI runtime, backend persistence, API wiring, event runtime, database work, model integration, RAG retrieval, tool execution, audit persistence, or any runtime phase until the user reviews this checkpoint and explicitly continues.
+Stop for user review after the import-only event/workflow foundation reaches green local gates and the build ledger/checklist evidence is updated.
+
+Do not start database-backed synthetic task persistence, dev-only API route exposure, event bus middleware, workflow workers, RBAC/audit enforcement, integration runtime, AI runtime, or production hardening until the user reviews this checkpoint and explicitly continues.

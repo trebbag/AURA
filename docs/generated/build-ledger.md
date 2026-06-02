@@ -21,9 +21,85 @@ All real runtime side effects remain disabled until later approved runtime phase
 
 The build ledger records checkpoints, but it does not override the active roadmap files.
 
-## Level 3 Module-Family Visual QA Checkpoint
+## Import-Only Synthetic Event + Workflow Runtime Foundation
 
 Status: Review.
+
+Branch / PR stack:
+- Base: `main` after PR #27 merge commit `f8b846a`.
+- Current branch: `codex/aura-import-only-event-workflow-runtime`.
+
+Changed files:
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/COMMERCIAL_READINESS_CHECKLIST.md`
+- `docs/spec-gaps/SPEC_GAP-1131-import-only-synthetic-event-runtime-foundation.md`
+- `docs/spec-gaps/SPEC_GAP-1132-import-only-m04-synthetic-workflow-foundation.md`
+- `packages/events/src/index.mjs`
+- `packages/events/src/index.d.ts`
+- `packages/events/src/event-contracts-smoke.mjs`
+- `apps/web/src/product-ui/commercial-readiness-rebaseline-smoke.mjs`
+- `apps/web/src/product-ui/level3-frontend-hardening-smoke.mjs`
+- `apps/web/src/product-ui/level3-responsive-visual-matrix-smoke.mjs`
+- `apps/web/src/product-ui/synthetic-design-system-consolidation-smoke.mjs`
+- `packages/workflows/package.json`
+- `packages/workflows/README.md`
+- `packages/workflows/src/index.mjs`
+- `packages/workflows/src/index.d.ts`
+- `packages/workflows/src/workflow-runtime-smoke.mjs`
+- `docs/generated/build-ledger.md`
+
+Implementation evidence:
+- Closed Level 3 module-family visual QA by marking checkpoint 41 `Done` after PR #27 was green, merge-clean, and merged into `main`.
+- Marked checkpoint 42 `Review` for the import-only synthetic event/workflow runtime foundation.
+- Added `SPEC_GAP-1131` with Option 1 authorization for process-local synthetic event state only.
+- Added `SPEC_GAP-1132` with Option 1 authorization for process-local synthetic M04 workflow/task state only.
+- Extended `@aura/events` with `syntheticEventRuntimePolicy`, `syntheticEventRuntimeStore`, `handleSyntheticEventRuntimeRequest`, `resetSyntheticEventRuntimeStore`, `buildSyntheticEventRuntimeReport`, and `validateSyntheticEventRuntime`.
+- Added process-local synthetic event snapshot/reset behavior, source-backed event-name validation, idempotent synthetic event keys, PHI-safe unknown/legacy event errors, canonical envelopes, `auditRef: not_persisted`, and visible role scaffolding only.
+- Added `@aura/workflows` with `syntheticWorkflowRuntimePolicy`, `syntheticWorkflowRuntimeStore`, `handleSyntheticWorkflowRuntimeRequest`, `resetSyntheticWorkflowRuntimeStore`, `buildSyntheticWorkflowRuntimeReport`, and `validateSyntheticWorkflowRuntime`.
+- Added process-local synthetic M04 workflow/task snapshot/reset behavior, workflow preview starts, local assignment/completion state, M04 event names as correlation labels only, PHI-safe unknown workflow/task errors, canonical envelopes, `auditRef: not_persisted`, and visible role scaffolding only.
+
+Safety boundary:
+- This checkpoint is import-only and synthetic-only.
+- `@aura/events` does not start a server, listen on a port, register producers/consumers, emit events, publish events, consume events, subscribe to events, persist event envelopes, create dead letters, replay events, create audit projections, route workflows, call external systems, access databases, send patient communications, perform writeback, execute AI, perform clinical/billing/infection-control behavior, or enable production behavior.
+- `@aura/workflows` does not start workers, register queue runners, schedule jobs, emit events, consume events, advance workflows from events, route real workflows, persist workflow/task records, persist audit records, call APIs, call external systems, access databases, send patient communications, perform writeback, execute AI, perform clinical/billing/infection-control behavior, or enable production behavior.
+- The commercial readiness checklist marks only evidence-backed frontend/design/synthetic-safety review items as complete; executable backend/runtime, API, RBAC, audit, workflow, event, integration, AI, and production readiness remain unchecked.
+
+Tests run for this checkpoint:
+- `pnpm --filter @aura/events lint`
+- `pnpm --filter @aura/events typecheck`
+- `pnpm --filter @aura/events test`
+- `pnpm --filter @aura/events build`
+- `pnpm --filter @aura/workflows lint`
+- `pnpm --filter @aura/workflows typecheck`
+- `pnpm --filter @aura/workflows test`
+- `pnpm --filter @aura/workflows build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm --filter @aura/web test`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Test repair note:
+- Initial `pnpm test` failed because Level 3 roadmap smoke tests still expected checkpoint 41 to remain `Review`. The smoke tests were updated to accept checkpoint 41 as `Done` and checkpoint 42 as the current `Review` state while still requiring explicit runtime-disabled language. The focused web suite and full `pnpm test` passed after that repair.
+- `pnpm ci:security` passed the high/critical security gate and reported the known moderate advisory only.
+
+QA / healthcare-safety review:
+- Event smoke coverage proves the 211-event catalog count remains stable, canonical event names can be recorded into a process-local synthetic store, repeated synthetic event keys are idempotent, legacy aliases and unknown event names fail with PHI-safe labels, and forbidden event-bus/export behavior remains absent.
+- Workflow smoke coverage proves M04 synthetic workflow snapshots, local preview starts, local task assignment, local task completion, reset behavior, PHI-safe unknown workflow/task errors, and event-correlation-label-only behavior.
+- Healthcare-safety review confirms no autonomous diagnosis, orders, coding, charges, claims, medical necessity, denial of care, patient messaging, EHR/PM writeback, payer calls, infection-control release, care-program activation, AI execution, or production behavior was introduced.
+
+Stop condition:
+- Stop for user review before database-backed persistence, dev-only API route exposure, event bus middleware, workflow workers, RBAC/audit enforcement, integration runtime, AI runtime, or production hardening.
+
+## Level 3 Module-Family Visual QA Checkpoint
+
+Status: Done after PR #27 was confirmed green and merged into `main`.
 
 Changed files:
 - `docs/roadmap/BUILD_QUEUE.md`

@@ -42,6 +42,75 @@ export interface LegacyEventAliasPolicy {
   legacyAliasesByModule: Readonly<Record<'M02' | 'M14' | 'M15' | 'M23', readonly string[]>>;
 }
 
+export type SyntheticEventRuntimeAction = 'read_event_snapshot' | 'record_synthetic_event' | 'reset_synthetic_events';
+
+export interface SyntheticEventRuntimeRequest {
+  action?: SyntheticEventRuntimeAction | string;
+  eventName?: EventName | string;
+  syntheticEventKey?: string;
+  requestId?: string;
+  tenantLabel?: string;
+  actorRoleLabel?: string;
+  correlationLabel?: string;
+}
+
+export interface SyntheticEventRuntimeRecord {
+  syntheticEventKey: string;
+  eventName: EventName;
+  moduleId: ModuleId;
+  schemaVersion: string;
+  validationStatus: 'valid_catalog_event' | 'invalid_catalog_event';
+  sourceLabels: readonly string[];
+  emitted: false;
+  consumed: false;
+  persisted: false;
+  createsDeadLetter: false;
+  replaysEvent: false;
+  routesWorkflow: false;
+  productBehaviorImplemented: false;
+}
+
+export interface SyntheticEventRuntimeSnapshot {
+  version: number;
+  storeScope: 'import_only_synthetic_event_runtime';
+  storeType: 'process_local_in_memory_synthetic_event_store';
+  catalogEventCount: number;
+  eventRecords: readonly SyntheticEventRuntimeRecord[];
+}
+
+export interface SyntheticRuntimeError {
+  code: string;
+  fieldPath: string;
+  message: string;
+  moduleId?: ModuleId | string;
+  rawValueEchoed: false;
+}
+
+export interface SyntheticEventRuntimeEnvelope {
+  requestId: string;
+  tenantId: string;
+  data: null | Readonly<{
+    moduleId: 'M25';
+    runtimeName: string;
+    actionLabel: string;
+    storeScope: SyntheticEventRuntimeSnapshot['storeScope'];
+    storeType: SyntheticEventRuntimeSnapshot['storeType'];
+    catalogEventCount: number;
+    recordedEventCount: number;
+    eventRecords: readonly SyntheticEventRuntimeRecord[];
+    sourceLabels: readonly string[];
+    disabledBehaviorFlags: Readonly<Record<string, false>>;
+  }>;
+  warnings: readonly Readonly<{ code: string; message: string }>[];
+  errors: readonly SyntheticRuntimeError[];
+  auditRef: 'not_persisted';
+  permissions: Readonly<{
+    mode: 'visible_role_scaffolding_only';
+    enforcesRbac: false;
+    actorRoleLabel: string;
+  }>;
+}
+
 export interface EventContractReadinessReport {
   sourceHealth: {
     generatedSpecGaps: number;
@@ -62,6 +131,7 @@ export interface EventContractReadinessReport {
   consumerRegistry: typeof eventConsumerRegistry;
   runtimeOwnership: typeof eventRuntimeOwnership;
   legacyEventAliasPolicy: LegacyEventAliasPolicy;
+  syntheticEventRuntime: ReturnType<typeof buildSyntheticEventRuntimeReport>;
   safety: typeof eventContractSafety;
 }
 
@@ -199,6 +269,13 @@ export declare const eventContractSafety: Readonly<Record<string, boolean>>;
 export declare const canonicalEventNameResolutions: readonly CanonicalEventNameResolution[];
 export declare const eventRuntimeCurrentPhase: 'PHASE_1_METADATA_ONLY_RUNTIME_PLANNING';
 export declare const eventRuntimeActivationPrerequisitePolicy: Readonly<Record<string, unknown>>;
+export declare const syntheticEventRuntimePolicy: Readonly<Record<string, unknown>>;
+export declare const syntheticEventRuntimeStore: Readonly<{
+  storeScope: 'import_only_synthetic_event_runtime';
+  storeType: 'process_local_in_memory_synthetic_event_store';
+  readSnapshot: () => SyntheticEventRuntimeSnapshot;
+  reset: typeof resetSyntheticEventRuntimeStore;
+}>;
 export declare const eventRuntimePhases: readonly EventRuntimePhase[];
 export declare const eventSideEffectClasses: readonly EventSideEffectClass[];
 export declare const eventRuntimeOwnership: readonly EventRuntimeOwnership[];
@@ -300,6 +377,26 @@ export declare function getEventSchema(eventName: EventName | string): EventSche
 export declare function getEventSchemasForModule(moduleId: ModuleId | string): readonly EventSchemaSummary[];
 export declare function buildEventEnvelopePreview(input?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
 export declare function planEventDeadLetterReplayPreview(input?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
+export declare function handleSyntheticEventRuntimeRequest(request?: SyntheticEventRuntimeRequest): SyntheticEventRuntimeEnvelope;
+export declare function resetSyntheticEventRuntimeStore(): SyntheticEventRuntimeSnapshot;
+export declare function buildSyntheticEventRuntimeReport(): Readonly<{
+  policy: typeof syntheticEventRuntimePolicy;
+  snapshot: SyntheticEventRuntimeSnapshot;
+  validation: ReturnType<typeof validateSyntheticEventRuntime>;
+  knownEventNameResponse: SyntheticEventRuntimeEnvelope;
+  unknownEventNameResponse: SyntheticEventRuntimeEnvelope;
+}>;
+export declare function validateSyntheticEventRuntime(): Readonly<{
+  ok: boolean;
+  errors: readonly string[];
+  specGapId: unknown;
+  catalogEventCount: number;
+  recordedEventCount: number;
+  importOnlyRuntimeImplemented: unknown;
+  forbiddenExportNamesPresent: readonly string[];
+  eventBehaviorImplemented: false;
+  productBehaviorImplemented: false;
+}>;
 export declare function validateEventEnvelope(envelope: unknown): EventValidationResult;
 export declare function buildEventContractReadinessReport(): EventContractReadinessReport;
 export declare function validateEventContractReadiness(): Readonly<{
@@ -346,6 +443,12 @@ declare const defaultExport: Readonly<{
   buildEventEnvelopePreview: typeof buildEventEnvelopePreview;
   legacyEventAliasPolicy: typeof legacyEventAliasPolicy;
   planEventDeadLetterReplayPreview: typeof planEventDeadLetterReplayPreview;
+  syntheticEventRuntimePolicy: typeof syntheticEventRuntimePolicy;
+  syntheticEventRuntimeStore: typeof syntheticEventRuntimeStore;
+  handleSyntheticEventRuntimeRequest: typeof handleSyntheticEventRuntimeRequest;
+  resetSyntheticEventRuntimeStore: typeof resetSyntheticEventRuntimeStore;
+  buildSyntheticEventRuntimeReport: typeof buildSyntheticEventRuntimeReport;
+  validateSyntheticEventRuntime: typeof validateSyntheticEventRuntime;
   validateEventEnvelope: typeof validateEventEnvelope;
   validateEventContractReadiness: typeof validateEventContractReadiness;
 }>;

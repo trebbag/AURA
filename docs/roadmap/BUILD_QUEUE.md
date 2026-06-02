@@ -25,8 +25,9 @@ A module may be marked `Done` only when full synthetic product UI evidence exist
 Current work remains in these lanes only:
 - Synthetic UI
 - Figma Baseline
+- Import-only Synthetic Runtime
 
-Do not move any module into Demo Backend, RBAC/Audit, Workflow Runtime, Event Runtime, Integration Runtime, AI Runtime, or Production Hardening without a later explicit decision.
+Do not move any module into Demo Backend, RBAC/Audit enforcement, executable Workflow Runtime, executable Event Runtime, Integration Runtime, AI Runtime, or Production Hardening without a later explicit decision.
 
 ## Queue
 
@@ -79,4 +80,5 @@ These checkpoints are not module builds and do not authorize runtime behavior.
 | 38 | Level 3 design system and frontend hardening | Non-runtime frontend hardening checkpoint | Design System / Frontend Hardening | Done |
 | 39 | Level 3 responsive visual matrix | Representative route and viewport review matrix | Design System / Frontend Hardening | Done |
 | 40 | Level 3 responsive screenshot review | Screenshot capture, visual defect fix, and Figma responsive notes | Design System / Frontend Hardening | Done |
-| 41 | Level 3 module-family visual QA | Focused module-family screenshot review and route-nav primitive extraction | Design System / Frontend Hardening | Review |
+| 41 | Level 3 module-family visual QA | Focused module-family screenshot review and route-nav primitive extraction | Design System / Frontend Hardening | Done |
+| 42 | Import-only synthetic event and workflow runtime foundation | Process-local event/workflow foundation with no listeners, persistence, workers, buses, external calls, or product behavior | Import-only Synthetic Runtime | Review |

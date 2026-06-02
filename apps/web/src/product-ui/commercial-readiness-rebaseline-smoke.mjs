@@ -211,16 +211,18 @@ assert(
     currentActive.includes('Review / Level 3 Design System And Frontend Hardening') ||
     currentActive.includes('Review / Level 3 Responsive Visual Matrix') ||
     currentActive.includes('Review / Level 3 Responsive Screenshot Review') ||
-    currentActive.includes('Review / Level 3 Module-Family Visual QA')
+    currentActive.includes('Review / Level 3 Module-Family Visual QA') ||
+    currentActive.includes('Review / Import-Only Synthetic Event + Workflow Runtime Foundation')
 );
 assert(
   currentActive.includes('Synthetic product UI queue closure and Level 3 non-runtime frontend hardening readiness') ||
     currentActive.includes('Level 3 non-runtime frontend hardening checkpoint') ||
     currentActive.includes('Level 3 representative responsive visual matrix checkpoint') ||
     currentActive.includes('Level 3 responsive screenshot review and Figma handoff refinement checkpoint') ||
-    currentActive.includes('Level 3 module-family visual QA and route-navigation primitive extraction checkpoint')
+    currentActive.includes('Level 3 module-family visual QA and route-navigation primitive extraction checkpoint') ||
+    currentActive.includes('Import-only synthetic event foundation followed by import-only synthetic M04 workflow foundation')
 );
-assert(currentActive.includes('Forbidden runtime actions remain blocked'));
+assert(currentActive.includes('Forbidden runtime actions remain blocked') || currentActive.includes('Explicitly not active'));
 
 const safetySurface = [
   readApp('app/design-ui-kit-client.js'),

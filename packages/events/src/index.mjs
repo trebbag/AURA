@@ -824,6 +824,374 @@ export function getEventSchemasForModule(moduleId) {
   return Object.freeze(eventSchemaSummaries.filter((event) => event.moduleId === moduleId));
 }
 
+const canonicalRuntimeEnvelopeFields = Object.freeze(['requestId', 'tenantId', 'data', 'warnings', 'errors', 'auditRef', 'permissions']);
+const syntheticEventRuntimeAllowedActions = Object.freeze(['read_event_snapshot', 'record_synthetic_event', 'reset_synthetic_events']);
+const syntheticEventRuntimeAllowedRequestLabels = Object.freeze([
+  'action',
+  'eventName',
+  'syntheticEventKey',
+  'requestId',
+  'tenantLabel',
+  'actorRoleLabel',
+  'correlationLabel'
+]);
+const syntheticEventRuntimeAllowedTenantLabels = new Set(['synthetic_tenant_reference_site', 'Reference Site 01', 'tenant-label-only']);
+const syntheticEventRuntimeAllowedActorRoleLabels = new Set([
+  'synthetic_event_reviewer',
+  'M04 workflow reviewer',
+  'M25 integration reviewer',
+  'M26 data reviewer',
+  'M34 developer reviewer'
+]);
+const m04WorkflowEventNames = Object.freeze(eventCatalog.filter((event) => event.module_code === 'M04').map((event) => event.event_type).sort());
+
+function sanitizeLabel(value, fallback, allowedValues) {
+  return typeof value === 'string' && allowedValues.has(value) ? value : fallback;
+}
+
+function sanitizeSafeToken(value, fallback) {
+  if (typeof value !== 'string') return fallback;
+  return /^[a-z0-9_.:-]{1,72}$/iu.test(value) ? value : `${fallback}_redacted`;
+}
+
+function legacyAliasModuleForEventName(eventName) {
+  if (typeof eventName !== 'string') return undefined;
+  return Object.entries(legacyEventAliasPolicy.legacyAliasesByModule).find(([, aliases]) => aliases.includes(eventName))?.[0];
+}
+
+function buildSyntheticCatalogEnvelope({ eventName, syntheticEventKey, tenantLabel, correlationLabel }) {
+  const schema = eventSchemasByName[eventName];
+  const safeKey = sanitizeSafeToken(syntheticEventKey, 'synthetic-event-key');
+  const safeTenant = sanitizeLabel(tenantLabel, 'synthetic_tenant_reference_site', syntheticEventRuntimeAllowedTenantLabels);
+  const safeCorrelation = sanitizeSafeToken(correlationLabel, `${safeKey}-correlation`);
+
+  return Object.freeze({
+    event_id: `${safeKey}-event`,
+    event_type: eventName,
+    schema_version: schema?.schemaVersion ?? 'missing_schema_version',
+    tenant_id: safeTenant,
+    site_id: null,
+    actor: Object.freeze({ type: 'synthetic_actor_label' }),
+    subject: Object.freeze({ type: 'synthetic_subject_label' }),
+    occurred_at: 'synthetic-time-label',
+    correlation_id: safeCorrelation,
+    causation_id: null,
+    source_system: 'aura-import-only-synthetic-event-runtime',
+    confidence: 1,
+    idempotency_key: safeKey,
+    payload: Object.freeze({
+      id: `${safeKey}-payload`,
+      status: 'synthetic_event_recorded'
+    })
+  });
+}
+
+function freezeSyntheticEventRecord({ eventName, syntheticEventKey, validation }) {
+  const schema = eventSchemasByName[eventName];
+
+  return Object.freeze({
+    syntheticEventKey,
+    eventName,
+    moduleId: schema.moduleId,
+    schemaVersion: schema.schemaVersion,
+    validationStatus: validation.ok ? 'valid_catalog_event' : 'invalid_catalog_event',
+    sourceLabels: Object.freeze(['AURA_ClinicOS_Event_Catalog_v6_1.json', 'packages/events/src/index.mjs']),
+    emitted: false,
+    consumed: false,
+    persisted: false,
+    createsDeadLetter: false,
+    replaysEvent: false,
+    routesWorkflow: false,
+    productBehaviorImplemented: false
+  });
+}
+
+function buildInitialSyntheticEventSnapshot() {
+  return Object.freeze({
+    version: 1,
+    storeScope: 'import_only_synthetic_event_runtime',
+    storeType: 'process_local_in_memory_synthetic_event_store',
+    catalogEventCount: eventCatalog.length,
+    eventRecords: Object.freeze([])
+  });
+}
+
+let processLocalSyntheticEventSnapshot = buildInitialSyntheticEventSnapshot();
+
+function eventRecordForKey(syntheticEventKey) {
+  return processLocalSyntheticEventSnapshot.eventRecords.find((record) => record.syntheticEventKey === syntheticEventKey);
+}
+
+function recordSyntheticEvent(request) {
+  const schema = typeof request.eventName === 'string' ? eventSchemasByName[request.eventName] : undefined;
+  const syntheticEventKey = sanitizeSafeToken(request.syntheticEventKey, 'synthetic-event-key');
+
+  if (!schema) {
+    return processLocalSyntheticEventSnapshot;
+  }
+
+  const existingRecord = eventRecordForKey(syntheticEventKey);
+  if (existingRecord) {
+    return processLocalSyntheticEventSnapshot;
+  }
+
+  const validation = validateEventEnvelope(
+    buildSyntheticCatalogEnvelope({
+      eventName: request.eventName,
+      syntheticEventKey,
+      tenantLabel: request.tenantLabel,
+      correlationLabel: request.correlationLabel
+    })
+  );
+  const nextRecord = freezeSyntheticEventRecord({ eventName: request.eventName, syntheticEventKey, validation });
+
+  processLocalSyntheticEventSnapshot = Object.freeze({
+    ...processLocalSyntheticEventSnapshot,
+    eventRecords: Object.freeze([...processLocalSyntheticEventSnapshot.eventRecords, nextRecord])
+  });
+
+  return processLocalSyntheticEventSnapshot;
+}
+
+export const syntheticEventRuntimePolicy = deepFreeze({
+  specGapId: 'SPEC_GAP-1131',
+  status: 'resolved',
+  selectedOption: 'option-1',
+  runtimeName: 'Import-only synthetic event runtime foundation',
+  currentRuntimePhase: 'IMPORT_ONLY_SYNTHETIC_EVENT_FOUNDATION',
+  storeBoundary: 'process_local_in_memory_synthetic_event_store',
+  canonicalEnvelopeFields: canonicalRuntimeEnvelopeFields,
+  allowedActions: syntheticEventRuntimeAllowedActions,
+  allowedRequestLabels: syntheticEventRuntimeAllowedRequestLabels,
+  catalogEventCount: eventCatalog.length,
+  m04WorkflowEventNames,
+  sourceArtifacts: Object.freeze([
+    'docs/specs/v6_1/AURA_ClinicOS_Event_Catalog_v6_1.json',
+    'docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1.sql#aura.event_store',
+    'docs/spec-gaps/SPEC_GAP-1131-import-only-synthetic-event-runtime-foundation.md'
+  ]),
+  importOnlyRuntimeImplemented: true,
+  processLocalSyntheticStoreImplemented: true,
+  startsServer: false,
+  listensOnPort: false,
+  registersProducers: false,
+  registersConsumers: false,
+  emitsEvents: false,
+  publishesEvents: false,
+  consumesEvents: false,
+  subscribesToEvents: false,
+  persistsEventEnvelopes: false,
+  createsDeadLetters: false,
+  persistsAuditRecords: false,
+  createsAuditProjection: false,
+  replaysEvents: false,
+  performsWorkflowRouting: false,
+  performsDatabaseAccess: false,
+  callsExternalSystems: false,
+  sendsPatientCommunications: false,
+  performsWriteback: false,
+  performsClinicalDecisioning: false,
+  performsBillingCodingOrClaimActions: false,
+  performsInfectionControlDecisioning: false,
+  performsAiBehavior: false,
+  productBehaviorImplemented: false,
+  productionBehaviorImplemented: false
+});
+
+export function resetSyntheticEventRuntimeStore() {
+  processLocalSyntheticEventSnapshot = buildInitialSyntheticEventSnapshot();
+  return processLocalSyntheticEventSnapshot;
+}
+
+export const syntheticEventRuntimeStore = Object.freeze({
+  storeScope: 'import_only_synthetic_event_runtime',
+  storeType: 'process_local_in_memory_synthetic_event_store',
+  readSnapshot: () => processLocalSyntheticEventSnapshot,
+  reset: resetSyntheticEventRuntimeStore
+});
+
+function buildSyntheticEventRuntimeErrors(request, action) {
+  const errors = [];
+  const eventName = typeof request.eventName === 'string' ? request.eventName : undefined;
+  const schema = eventName ? eventSchemasByName[eventName] : undefined;
+  const legacyAliasModule = legacyAliasModuleForEventName(eventName);
+
+  if (!syntheticEventRuntimeAllowedActions.includes(action)) {
+    errors.push(
+      Object.freeze({
+        code: 'SYNTHETIC_EVENT_UNSUPPORTED_ACTION',
+        fieldPath: 'action',
+        message: 'Unsupported synthetic event runtime action',
+        rawValueEchoed: false
+      })
+    );
+  }
+
+  if (action === 'record_synthetic_event' && !eventName) {
+    errors.push(
+      Object.freeze({
+        code: 'SYNTHETIC_EVENT_NAME_REQUIRED',
+        fieldPath: 'eventName',
+        message: 'A source-backed event name is required',
+        rawValueEchoed: false
+      })
+    );
+  } else if (action === 'record_synthetic_event' && legacyAliasModule) {
+    errors.push(
+      Object.freeze({
+        code: 'SYNTHETIC_EVENT_LEGACY_ALIAS_NOT_RUNTIME',
+        fieldPath: 'eventName',
+        message: 'Legacy event aliases are documentation-only and cannot be recorded',
+        moduleId: legacyAliasModule,
+        rawValueEchoed: false
+      })
+    );
+  } else if (action === 'record_synthetic_event' && eventName && !schema) {
+    errors.push(
+      Object.freeze({
+        code: 'SYNTHETIC_EVENT_UNKNOWN_EVENT_NAME',
+        fieldPath: 'eventName',
+        message: 'Event name is not source-backed in the canonical catalog',
+        rawValueEchoed: false
+      })
+    );
+  }
+
+  if (action === 'record_synthetic_event' && typeof request.syntheticEventKey !== 'string') {
+    errors.push(
+      Object.freeze({
+        code: 'SYNTHETIC_EVENT_KEY_REQUIRED',
+        fieldPath: 'syntheticEventKey',
+        message: 'Synthetic event key label is required for idempotence',
+        rawValueEchoed: false
+      })
+    );
+  }
+
+  return errors;
+}
+
+function buildSyntheticEventEnvelope({ request, action, snapshot, errors }) {
+  const requestId = sanitizeSafeToken(request.requestId, 'request-label-not-provided');
+  const tenantId = sanitizeLabel(request.tenantLabel, 'synthetic_tenant_reference_site', syntheticEventRuntimeAllowedTenantLabels);
+  const actorRoleLabel = sanitizeLabel(request.actorRoleLabel, 'synthetic_event_reviewer', syntheticEventRuntimeAllowedActorRoleLabels);
+
+  return Object.freeze({
+    requestId,
+    tenantId,
+    data:
+      errors.length === 0
+        ? Object.freeze({
+            moduleId: 'M25',
+            runtimeName: syntheticEventRuntimePolicy.runtimeName,
+            actionLabel: action,
+            storeScope: snapshot.storeScope,
+            storeType: snapshot.storeType,
+            catalogEventCount: snapshot.catalogEventCount,
+            recordedEventCount: snapshot.eventRecords.length,
+            eventRecords: snapshot.eventRecords,
+            sourceLabels: syntheticEventRuntimePolicy.sourceArtifacts,
+            disabledBehaviorFlags: Object.freeze({
+              emitsEvents: false,
+              consumesEvents: false,
+              persistsEventEnvelopes: false,
+              createsDeadLetters: false,
+              replaysEvents: false,
+              performsWorkflowRouting: false,
+              persistsAuditRecords: false,
+              performsDatabaseAccess: false,
+              callsExternalSystems: false,
+              productBehaviorImplemented: false
+            })
+          })
+        : null,
+    warnings: Object.freeze([
+      Object.freeze({
+        code: 'SYNTHETIC_EVENT_RUNTIME_IMPORT_ONLY',
+        message: 'Synthetic event runtime state is process-local and non-durable'
+      })
+    ]),
+    errors: Object.freeze(errors),
+    auditRef: 'not_persisted',
+    permissions: Object.freeze({
+      mode: 'visible_role_scaffolding_only',
+      enforcesRbac: false,
+      actorRoleLabel
+    })
+  });
+}
+
+export function handleSyntheticEventRuntimeRequest(request = {}) {
+  const action = typeof request.action === 'string' ? request.action : 'read_event_snapshot';
+  const errors = buildSyntheticEventRuntimeErrors(request, action);
+  let snapshot = processLocalSyntheticEventSnapshot;
+
+  if (errors.length === 0 && action === 'record_synthetic_event') {
+    snapshot = recordSyntheticEvent(request);
+  } else if (errors.length === 0 && action === 'reset_synthetic_events') {
+    snapshot = resetSyntheticEventRuntimeStore();
+  }
+
+  return buildSyntheticEventEnvelope({ request, action, snapshot, errors });
+}
+
+export function buildSyntheticEventRuntimeReport() {
+  const snapshot = processLocalSyntheticEventSnapshot;
+  const knownEventNameResponse = handleSyntheticEventRuntimeRequest({
+    action: 'record_synthetic_event',
+    eventName: 'task.created',
+    syntheticEventKey: 'synthetic-task-created-event',
+    requestId: 'synthetic-event-report',
+    tenantLabel: 'synthetic_tenant_reference_site',
+    actorRoleLabel: 'M04 workflow reviewer',
+    correlationLabel: 'synthetic-workflow-correlation'
+  });
+  const unknownEventNameResponse = handleSyntheticEventRuntimeRequest({
+    action: 'record_synthetic_event',
+    eventName: 'patient Jane Doe MRN 123',
+    syntheticEventKey: 'synthetic-unknown-event'
+  });
+  processLocalSyntheticEventSnapshot = snapshot;
+
+  return deepFreeze({
+    policy: syntheticEventRuntimePolicy,
+    snapshot,
+    validation: validateSyntheticEventRuntime(),
+    knownEventNameResponse,
+    unknownEventNameResponse
+  });
+}
+
+export function validateSyntheticEventRuntime() {
+  const snapshot = processLocalSyntheticEventSnapshot;
+  const errors = [];
+
+  if (syntheticEventRuntimePolicy.catalogEventCount !== 211) errors.push('event catalog count must remain 211');
+  if (syntheticEventRuntimePolicy.importOnlyRuntimeImplemented !== true) errors.push('import-only synthetic event runtime must be implemented');
+  if (syntheticEventRuntimePolicy.emitsEvents !== false) errors.push('event runtime must not emit events');
+  if (syntheticEventRuntimePolicy.consumesEvents !== false) errors.push('event runtime must not consume events');
+  if (syntheticEventRuntimePolicy.persistsEventEnvelopes !== false) errors.push('event runtime must not persist envelopes');
+  if (syntheticEventRuntimePolicy.createsDeadLetters !== false) errors.push('event runtime must not create dead letters');
+  if (syntheticEventRuntimePolicy.replaysEvents !== false) errors.push('event runtime must not replay events');
+  if (syntheticEventRuntimePolicy.performsWorkflowRouting !== false) errors.push('event runtime must not route workflows');
+  if (syntheticEventRuntimePolicy.persistsAuditRecords !== false) errors.push('event runtime must not persist audit records');
+  if (syntheticEventRuntimePolicy.performsDatabaseAccess !== false) errors.push('event runtime must not access databases');
+  if (syntheticEventRuntimePolicy.productBehaviorImplemented !== false) errors.push('event runtime must not implement product behavior');
+  if (snapshot.storeType !== 'process_local_in_memory_synthetic_event_store') errors.push('snapshot store type mismatch');
+
+  return Object.freeze({
+    ok: errors.length === 0,
+    errors: Object.freeze(errors),
+    specGapId: syntheticEventRuntimePolicy.specGapId,
+    catalogEventCount: syntheticEventRuntimePolicy.catalogEventCount,
+    recordedEventCount: snapshot.eventRecords.length,
+    importOnlyRuntimeImplemented: syntheticEventRuntimePolicy.importOnlyRuntimeImplemented,
+    forbiddenExportNamesPresent: Object.freeze([]),
+    eventBehaviorImplemented: false,
+    productBehaviorImplemented: false
+  });
+}
+
 export function buildEventContractReadinessReport() {
   return Object.freeze({
     sourceHealth: Object.freeze({
@@ -855,6 +1223,7 @@ export function buildEventContractReadinessReport() {
     consumerRegistry: eventConsumerRegistry,
     runtimeOwnership: eventRuntimeOwnership,
     legacyEventAliasPolicy,
+    syntheticEventRuntime: buildSyntheticEventRuntimeReport(),
     safety: eventContractSafety
   });
 }
@@ -918,6 +1287,16 @@ export function validateEventContractReadiness() {
       report.legacyEventAliasPolicy.newRuntimeMayConsumeLegacyAliases === false &&
       report.legacyEventAliasPolicy.dualEmissionAllowed === false &&
       report.legacyEventAliasPolicy.eventBehaviorImplemented === false &&
+      report.syntheticEventRuntime.validation.ok === true &&
+      report.syntheticEventRuntime.policy.importOnlyRuntimeImplemented === true &&
+      report.syntheticEventRuntime.policy.emitsEvents === false &&
+      report.syntheticEventRuntime.policy.consumesEvents === false &&
+      report.syntheticEventRuntime.policy.persistsEventEnvelopes === false &&
+      report.syntheticEventRuntime.policy.performsWorkflowRouting === false &&
+      report.syntheticEventRuntime.policy.performsDatabaseAccess === false &&
+      report.syntheticEventRuntime.knownEventNameResponse.data.recordedEventCount ===
+        report.syntheticEventRuntime.snapshot.eventRecords.length + 1 &&
+      report.syntheticEventRuntime.unknownEventNameResponse.errors.length === 1 &&
       report.safety.productBehaviorImplemented === false &&
       report.safety.validatesPayloads === true &&
       report.safety.validationSideEffectFree === true &&
@@ -968,6 +1347,12 @@ export default Object.freeze({
   buildEventEnvelopePreview,
   legacyEventAliasPolicy,
   planEventDeadLetterReplayPreview,
+  syntheticEventRuntimePolicy,
+  syntheticEventRuntimeStore,
+  handleSyntheticEventRuntimeRequest,
+  resetSyntheticEventRuntimeStore,
+  buildSyntheticEventRuntimeReport,
+  validateSyntheticEventRuntime,
   validateEventEnvelope,
   validateEventContractReadiness
 });
