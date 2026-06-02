@@ -10,6 +10,9 @@ export function PatientVisitCard({ visit, score, selected, onSelect }) {
       type: 'button',
       className: `aura-patient-visit-card aura-readiness-border-${score.color}${selected ? ' is-selected' : ''}`,
       'aria-pressed': selected,
+      'aria-label': `Select ${visit.patientDisplayName} ${visit.visitType} visit at ${visit.timeLabel}. Readiness ${score.label}.`,
+      'data-design-component': 'PatientVisitCard',
+      'data-selected': selected ? 'true' : 'false',
       onClick: () => onSelect(visit.visitKey)
     },
     React.createElement(

@@ -1,0 +1,37 @@
+module_id,screen_id,route,desktop_target,tablet_target,mobile_target,review_focus,runtime_boundary
+M00,M00-S01,/app/m00/tenant-setup-wizard,1440x1000,1024x900,390x844,Admin Studio setup workflow density and disabled tenant mutation controls,No runtime behavior; synthetic UI only
+M01,M01-S01,/app/m01/role-builder,1440x1000,1024x900,390x844,Trust role-builder readability and disabled RBAC enforcement controls,No runtime behavior; synthetic UI only
+M02,M02-S01,/app/m02/live-clinic-map,1440x1000,1024x900,390x844,Flow RTLS simulated map layout and no live location ingestion,No runtime behavior; synthetic UI only
+M03,M03-S01,/app/m03/visit-readiness-graph-canvas,1440x1000,1024x900,390x844,Readiness graph density and cross-module dependency visibility,No runtime behavior; synthetic UI only
+M04,M04-S01,/app/m04/work-queue-board,1440x1000,1024x900,390x844,Work queue lanes and disabled workflow execution controls,No runtime behavior; synthetic UI only
+M05,M05-S01,/app/m05/panel-risk-registry,1440x1000,1024x900,390x844,Panel risk registry cards and disabled outreach action clarity,No runtime behavior; synthetic UI only
+M06,M06-S01,/app/m06/smart-schedule-board,1440x1000,1024x900,390x844,Access scheduling board density and disabled schedule mutation controls,No runtime behavior; synthetic UI only
+M07,M07-S01,/app/m07/pre-visit-command-center,1440x1000,1024x900,390x844,PreVisit command center product-first layout and readiness distribution,No runtime behavior; synthetic UI only
+M08,M08-S01,/app/m08/front-desk-cockpit,1440x1000,1024x900,390x844,FrontDesk check-in queue and disabled identity/eligibility actions,No runtime behavior; synthetic UI only
+M09,M09-S01,/app/m09/records-retrieval-workbench,1440x1000,1024x900,390x844,Records retrieval workbench and source status readability,No runtime behavior; synthetic UI only
+M10,M10-S01,/app/m10/medication-review-workbench,1440x1000,1024x900,390x844,Medication review workbench and no clinical medication action controls,No runtime behavior; synthetic UI only
+M11,M11-S01,/app/m11/revenue-readiness-board,1440x1000,1024x900,390x844,Revenue readiness board and disabled financial action controls,No runtime behavior; synthetic UI only
+M12,M12-S01,/app/m12/payer-rules-library,1440x1000,1024x900,390x844,Payer rules library and disabled payer-rule evaluation controls,No runtime behavior; synthetic UI only
+M13,M13-S01,/app/m13/qualityguard-registry,1440x1000,1024x900,390x844,Quality registry and no autonomous quality determination language,No runtime behavior; synthetic UI only
+M14,M14-S01,/app/m14/infectionshield-room-board,1440x1000,1024x900,390x844,InfectionShield room board and no infection-control release behavior,No runtime behavior; synthetic UI only
+M15,M15-S01,/app/m15/careops-eligibility-registry,1440x1000,1024x900,390x844,CareOps registry and disabled care-program activation controls,No runtime behavior; synthetic UI only
+M16,M16-S01,/app/m16/ma-rooming-cockpit,1440x1000,1024x900,390x844,Rooming cockpit and disabled completion/writeback controls,No runtime behavior; synthetic UI only
+M17,M17-S01,/app/m17/np-decision-cockpit,1440x1000,1024x900,390x844,NP cockpit and disabled chart/finalization controls,No runtime behavior; synthetic UI only
+M18,M18-S01,/app/m18/patient-concierge-inbox,1440x1000,1024x900,390x844,Patient Concierge inbox and disabled patient messaging controls,No runtime behavior; synthetic UI only
+M19,M19-S01,/app/m19/flow-command-center,1440x1000,1024x900,390x844,Command Center flow rollup and disabled intervention controls,No runtime behavior; synthetic UI only
+M20,M20-S01,/app/m20/asset-command-board,1440x1000,1024x900,390x844,AssetOps command board and disabled asset/EVS mutations,No runtime behavior; synthetic UI only
+M21,M21-S01,/app/m21/claimguard-prebill-board,1440x1000,1024x900,390x844,Charge Integrity prebill board and no coding/claim finalization,No runtime behavior; synthetic UI only
+M22,M22-S01,/app/m22/executive-intelligence-dashboard,1440x1000,1024x900,390x844,Intelligence dashboard and synthetic analytics caveats,No runtime behavior; synthetic UI only
+M23,M23-S01,/app/m23/copilot-panel,1440x1000,1024x900,390x844,Copilot panel and disabled AI/model/tool execution controls,No runtime behavior; synthetic UI only
+M24,M24-S01,/app/m24/ai-governance-console,1440x1000,1024x900,390x844,Govern console and no model approval/runtime evaluation,No runtime behavior; synthetic UI only
+M25,M25-S01,/app/m25/integration-hub,1440x1000,1024x900,390x844,Integrate hub and disabled adapter/integration calls,No runtime behavior; synthetic UI only
+M26,M26-S01,/app/m26/data-cloud-console,1440x1000,1024x900,390x844,Data cloud console and disabled data job/query behavior,No runtime behavior; synthetic UI only
+M27,M27-S01,/app/m27/hybrid-care-board,1440x1000,1024x900,390x844,VirtualCare hybrid board and disabled telehealth/device behavior,No runtime behavior; synthetic UI only
+M28,M28-S01,/app/m28/rules-studio,1440x1000,1024x900,390x844,Rules Studio and disabled publishing/evaluation controls,No runtime behavior; synthetic UI only
+M29,M29-S01,/app/m29/excellence-loop-board,1440x1000,1024x900,390x844,Excellence loop and disabled defect/training mutation controls,No runtime behavior; synthetic UI only
+M30,M30-S01,/app/m30/primary-care-service-playbook-home,1440x1000,1024x900,390x844,Service playbook home and disabled protocol activation controls,No runtime behavior; synthetic UI only
+M31,M31-S01,/app/m31/specialty-pack-catalog,1440x1000,1024x900,390x844,Specialty pack catalog and disabled deployment controls,No runtime behavior; synthetic UI only
+M32,M32-S01,/app/m32/supervision-assignment-board,1440x1000,1024x900,390x844,Supervision board and disabled assignment/signoff controls,No runtime behavior; synthetic UI only
+M33,M33-S01,/app/m33/value-based-contract-cockpit,1440x1000,1024x900,390x844,Value contract cockpit and disabled payer/reporting decisions,No runtime behavior; synthetic UI only
+M34,M34-S01,/app/m34/developer-portal-home,1440x1000,1024x900,390x844,Developer portal and disabled key/sandbox/Codex execution controls,No runtime behavior; synthetic UI only
+M35,M35-S01,/app/m35/security-operations-center,1440x1000,1024x900,390x844,Security operations center and disabled incident execution controls,No runtime behavior; synthetic UI only

@@ -92,6 +92,7 @@ Registry prop names are intentionally not repeated here because several source c
 The design system should now converge the completed 36-module synthetic UI around these canonical primitives:
 
 - `AuraProductShell`: product frame, module context, synthetic-mode status, and navigation container.
+- `ModuleRouteNav`: cross-module route tabs with current-route state, 44px targets, mobile horizontal scrolling, and wrapped tab labels.
 - `DevTraceDrawer`: secondary source traceability, source artifacts, disabled runtime flags, and test references.
 - `StatusChip`: compact operational state, owner, source, mode, disabled-action, and review labels.
 - `ReadinessBadge`: green/yellow/red/black readiness or risk labels.

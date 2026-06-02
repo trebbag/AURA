@@ -1,7 +1,7 @@
 # SPEC_GAP-0985: M32 Supervision M07-Depth Product Slice
 
 ## Title
-M32 Supervision synthetic M07-depth product slice.
+M32 Supervision synthetic synthetic full-module product slice.
 
 ## Area / Module
 M32 Supervision.

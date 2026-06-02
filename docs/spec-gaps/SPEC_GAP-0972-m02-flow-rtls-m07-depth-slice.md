@@ -1,7 +1,7 @@
 # SPEC_GAP-0972: M02 Flow RTLS M07-Depth Product Slice
 
 ## Title
-M02 Flow RTLS synthetic M07-depth product slice.
+M02 Flow RTLS synthetic synthetic full-module product slice.
 
 ## Area / Module
 M02 Flow RTLS.

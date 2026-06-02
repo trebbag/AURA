@@ -10,7 +10,7 @@ Codex must follow this plan unless a newer approved roadmap file supersedes it.
 
 AURA ClinicOS has completed enough static scaffold work. Static source-trace shells, generated contracts, event metadata, side-effect-free validation, and disabled runtime boundaries remain useful, but they are not the final product UI.
 
-The build must now prioritize full product UI modules using synthetic in-memory data.
+The build must now prioritize full product UI modules using synthetic in-memory data, followed by a Figma baseline, frontend hardening, and later explicitly approved runtime phases.
 
 ## Product north star
 
@@ -31,7 +31,7 @@ The Pre-Visit Operating System is the backbone. Staff prepare the patient before
 
 The project has completed enough static scaffold work.
 
-The build must now prioritize product-realistic synthetic UI modules.
+The build must now prioritize product-realistic synthetic UI modules and Figma/design readiness before starting runtime phases.
 
 Static source-trace shells are developer scaffolding. They are not the product.
 
@@ -96,7 +96,7 @@ Forbidden:
 
 ## Review cadence
 
-Codex should complete one full module, then stop.
+Codex should complete one full module or one explicit rebaseline checkpoint, then stop.
 
 After review, if the user says:
 
@@ -105,9 +105,9 @@ After review, if the user says:
 Codex should:
 1. read CURRENT_ACTIVE_BUILD.md;
 2. read BUILD_QUEUE.md;
-3. mark the reviewed module Done if appropriate;
-4. mark the next queued module Next;
-5. implement that full module;
+3. mark the reviewed module/checkpoint Done if appropriate;
+4. mark the next queued module or checkpoint Next;
+5. implement that full module/checkpoint;
 6. update BUILD_QUEUE.md;
 7. update docs/generated/build-ledger.md;
 8. run tests;
@@ -115,7 +115,7 @@ Codex should:
 
 ## Build phase sequence
 
-### Phase 1 — Product UI Recovery
+### Phase 1 — Core clinic day and pre-visit operations
 
 Build full synthetic product UI modules.
 
@@ -123,17 +123,17 @@ Order:
 1. M07 PreVisit
 2. M08 FrontDesk
 3. M16 Rooming
-4. M09 Records
-5. M10 Medication Sentinel
-6. M17 NP Cockpit
-7. M04 Work Queues
-8. M03 Readiness Graph
-9. M05 Panel
-10. M06 Access
+4. M17 NP Cockpit
+5. M04 Work Queues
+6. M03 Readiness Graph
+7. M05 Panel
+8. M06 Access
+9. M09 Records
+10. M10 Medication Sentinel
 
-M09 and M10 are early support modules for M08/M16/M17 clinical operations context. M05 and M06 follow M03 so panel risk, recall, outreach, scheduling, access, and capacity context can reuse the shared readiness spine.
+M05 and M06 follow M03 so panel risk, recall, outreach, scheduling, access, and capacity context can reuse the shared readiness spine. M09 and M10 are early support modules for M08/M16/M17 clinical operations context.
 
-### Phase 2 — Revenue, quality, and care-management UI
+### Phase 2 — Revenue, quality, care-management, and value
 
 Order:
 1. M11 RevCycle
@@ -146,14 +146,14 @@ Order:
 
 M22 follows M33 so executive, quality, revenue, outcomes, equity, forecasting, and metric drilldown surfaces can depend on the completed revenue, quality, charge integrity, and value-contract dashboard context.
 
-### Phase 3 — Flow, infection, and operations UI
+### Phase 3 — Flow, infection, assets, and resilience
 
 Order:
 1. M19 Command Center
 2. M14 InfectionShield
 3. M02 Flow RTLS
 4. M20 AssetOps
-5. M35 Resilience
+5. M35 Resilience / Security Operations
 
 ### Phase 4 — Patient, virtual care, and AI UI
 
@@ -163,7 +163,7 @@ Order:
 3. M23 Copilot UI
 4. M24 AI Governance
 
-### Phase 5 — Admin, platform, and enterprise UI
+### Phase 5 — Admin, platform, rules, data, integrations, and enterprise
 
 Order:
 1. M00 Admin Studio
@@ -179,7 +179,7 @@ Order:
 
 ## Runtime phases
 
-No real runtime behavior may begin until synthetic UI phases are reviewed and approved.
+No real runtime behavior may begin until synthetic UI phases and the Figma/design baseline are reviewed and approved.
 
 Future runtime phases require separate decisions:
 - RBAC/audit runtime;
@@ -196,8 +196,10 @@ Future runtime phases require separate decisions:
 Codex may not begin a later phase until the current phase gate is satisfied.
 
 Current phase gate:
-M07 Product UI Recovery must be completed and visually reviewed before continuing to broad Phase 2 module UI expansion.
+The M00-M35 synthetic product UI queue and Figma UI baseline are closed, and Commercial Readiness Level 3: Module-Family Visual QA is the active review checkpoint.
 
-If Codex completes tests but the UI still looks like a static shell, the phase is not complete.
+Do not continue into demo backend readiness, M23 AI runtime, backend persistence, API wiring, event runtime, database work, model integration, RAG retrieval, tool execution, audit persistence, or any runtime phase without a later explicit decision.
+
+If Codex completes tests but the Level 3 work still lacks component markers, token mapping, responsive matrix evidence, screenshot artifact evidence, accessibility evidence, visual regression evidence, Figma mapping notes, or source-backed queue status, the phase is not complete.
 
 Passing lint/typecheck/test/build is necessary but not sufficient.

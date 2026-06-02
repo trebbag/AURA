@@ -56,7 +56,7 @@ Review focus:
 
 ### Batch 5: Remaining Module M07-Depth Pass
 
-- Named M07-depth clients for M00, M01, M02, M18, M20, and M22-M35.
+- Named synthetic full-module clients for M00, M01, M02, M18, M20, and M22-M35.
 - M07-style route-specific workbench sections, local filters, readiness breakdowns, state coverage, disabled action rails, and collapsed traceability drawers.
 - SPEC_GAP range: `SPEC_GAP-0970` through `SPEC_GAP-0989`.
 

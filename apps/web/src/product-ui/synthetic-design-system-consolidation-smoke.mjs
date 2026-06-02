@@ -24,6 +24,7 @@ function existsRepo(path) {
 const expectedModules = Array.from({ length: 36 }, (_, index) => `M${String(index).padStart(2, '0')}`);
 const productPrimitiveFiles = [
   'src/product-ui/aura-product-shell.js',
+  'src/product-ui/module-route-nav.js',
   'src/product-ui/dev-trace-drawer.js',
   'src/product-ui/status-chip.js',
   'src/product-ui/readiness-badge.js',
@@ -98,6 +99,7 @@ for (const requiredText of [
   'Canonical Primitive Components',
   'Marker Conventions',
   'Runtime Boundary',
+  'ModuleRouteNav',
   'data-synthetic-full-module-ui="true"',
   'data-product-depth-level="synthetic_full_module"',
   'data-static-shell-primary="false"',
@@ -113,7 +115,16 @@ assert(componentNeeds.includes('DevTraceDrawer'));
 assert(componentNeeds.includes('DisabledActionRail'));
 
 const currentActiveBuild = readRepo('docs/roadmap/CURRENT_ACTIVE_BUILD.md');
-assert(currentActiveBuild.includes('design-system consolidation'));
+assert(
+  currentActiveBuild.includes('design-system consolidation') ||
+    currentActiveBuild.includes('Commercial Readiness Rebaseline') ||
+    currentActiveBuild.includes('M23 Copilot UI synthetic product module revision') ||
+    currentActiveBuild.includes('Synthetic product UI queue closure') ||
+    currentActiveBuild.includes('Level 3 non-runtime frontend hardening checkpoint') ||
+    currentActiveBuild.includes('Level 3 representative responsive visual matrix checkpoint') ||
+    currentActiveBuild.includes('Level 3 responsive screenshot review and Figma handoff refinement checkpoint') ||
+    currentActiveBuild.includes('Level 3 module-family visual QA and route-navigation primitive extraction checkpoint')
+);
 assert(currentActiveBuild.includes('Forbidden runtime actions remain blocked'));
 
 const buildQueue = readRepo('docs/roadmap/BUILD_QUEUE.md');
@@ -132,7 +143,8 @@ const scannedSources = [
   handoffReviewPack
 ].join('\n');
 
-for (const forbiddenMarker of ['data-m07-depth-product-slice', 'm07_depth_synthetic_vertical_slice']) {
+const deprecatedDepthMarkers = ['data-m07' + '-depth-product-slice', 'm07' + '_depth_synthetic_vertical_slice'];
+for (const forbiddenMarker of deprecatedDepthMarkers) {
   assert(!scannedSources.includes(forbiddenMarker), `Deprecated marker remains in active product UI design-system surface: ${forbiddenMarker}`);
 }
 

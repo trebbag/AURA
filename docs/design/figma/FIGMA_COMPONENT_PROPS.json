@@ -1,0 +1,981 @@
+{
+  "AuraAppShell": {
+    "purpose": "Global structure pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "title",
+      "subtitle",
+      "contextItems",
+      "children"
+    ],
+    "variants": [
+      "default",
+      "module",
+      "design-kit"
+    ],
+    "accessibilityNotes": [
+      "Use one main landmark, skip link, labelled page title."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "TopContextBar": {
+    "purpose": "Global structure pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "siteLabel",
+      "dateLabel",
+      "modeLabel",
+      "roleLabel"
+    ],
+    "variants": [
+      "desktop",
+      "mobile",
+      "compact"
+    ],
+    "accessibilityNotes": [
+      "Expose context without crowding the task surface."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "LeftNavigation": {
+    "purpose": "Global structure pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "modules",
+      "currentModule",
+      "collapsed"
+    ],
+    "variants": [
+      "expanded",
+      "collapsed",
+      "mobile drawer"
+    ],
+    "accessibilityNotes": [
+      "Keyboard reachable and aria-current on selected route."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "ModuleRouteNav": {
+    "purpose": "Global structure pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "routes",
+      "currentRoute"
+    ],
+    "variants": [
+      "tabs",
+      "horizontal scroll",
+      "stacked mobile"
+    ],
+    "accessibilityNotes": [
+      "Keep 44px target height and visible current state."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "CommandHero": {
+    "purpose": "Global structure pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "eyebrow",
+      "title",
+      "subtitle",
+      "metrics"
+    ],
+    "variants": [
+      "dense",
+      "standard",
+      "alert"
+    ],
+    "accessibilityNotes": [
+      "Heading must be stable and readable across viewports."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "ContextChipRow": {
+    "purpose": "Global structure pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "chips",
+      "tone"
+    ],
+    "variants": [
+      "neutral",
+      "warning",
+      "review"
+    ],
+    "accessibilityNotes": [
+      "Chips cannot be the only status indicator; include text labels."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "DevTraceDrawer": {
+    "purpose": "Global structure pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "moduleId",
+      "screenId",
+      "route",
+      "sourceArtifacts",
+      "disabledRuntimeFlags"
+    ],
+    "variants": [
+      "collapsed",
+      "expanded"
+    ],
+    "accessibilityNotes": [
+      "Must remain secondary, not first viewport."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "RuntimeBoundaryFooter": {
+    "purpose": "Global structure pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "disabledFlags"
+    ],
+    "variants": [
+      "compact",
+      "expanded"
+    ],
+    "accessibilityNotes": [
+      "Communicates synthetic/no-runtime status."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "PatientVisitCard": {
+    "purpose": "Cards pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "patientLabel",
+      "visitType",
+      "time",
+      "readiness",
+      "owners",
+      "statusChips"
+    ],
+    "variants": [
+      "green",
+      "yellow",
+      "red",
+      "black",
+      "selected"
+    ],
+    "accessibilityNotes": [
+      "Do not show real PHI or patient-like identifiers."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "TaskCard": {
+    "purpose": "Cards pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "taskLabel",
+      "owner",
+      "dueWindow",
+      "status",
+      "source"
+    ],
+    "variants": [
+      "open",
+      "complete",
+      "overdue",
+      "disabled"
+    ],
+    "accessibilityNotes": [
+      "Buttons must make local/demo status explicit."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "HuddleIssueCard": {
+    "purpose": "Cards pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "issue",
+      "owner",
+      "impact",
+      "plan"
+    ],
+    "variants": [
+      "needs-discussion",
+      "discussed",
+      "blocked"
+    ],
+    "accessibilityNotes": [
+      "Should support keyboard operation and non-color status."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "ReadinessMetricCard": {
+    "purpose": "Cards pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "label",
+      "score",
+      "trend",
+      "domain"
+    ],
+    "variants": [
+      "green",
+      "yellow",
+      "red",
+      "black"
+    ],
+    "accessibilityNotes": [
+      "Include score text and domain label."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "QualityGapCard": {
+    "purpose": "Cards pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "measure",
+      "status",
+      "owner",
+      "source"
+    ],
+    "variants": [
+      "ready",
+      "needs-review",
+      "excluded-placeholder"
+    ],
+    "accessibilityNotes": [
+      "Do not imply quality determination without source approval."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "RevenueRiskCard": {
+    "purpose": "Cards pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "payerStatus",
+      "authStatus",
+      "estimateStatus",
+      "risk"
+    ],
+    "variants": [
+      "low",
+      "medium",
+      "high",
+      "blocked"
+    ],
+    "accessibilityNotes": [
+      "Revenue integrity first, no coercive copy."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "CareProgramOpportunityCard": {
+    "purpose": "Cards pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "program",
+      "eligibilityLabel",
+      "owner",
+      "reviewState"
+    ],
+    "variants": [
+      "candidate",
+      "review",
+      "blocked"
+    ],
+    "accessibilityNotes": [
+      "Must avoid activation language until runtime approved."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "InfectionRoomCard": {
+    "purpose": "Cards pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "room",
+      "cleaning",
+      "ppe",
+      "caveat"
+    ],
+    "variants": [
+      "ready",
+      "warning",
+      "hold"
+    ],
+    "accessibilityNotes": [
+      "No room release behavior in synthetic UI."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "AssetCard": {
+    "purpose": "Cards pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "asset",
+      "locationLabel",
+      "status",
+      "owner"
+    ],
+    "variants": [
+      "available",
+      "watch",
+      "blocked"
+    ],
+    "accessibilityNotes": [
+      "No live RTLS coordinates."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "RemoteCareCard": {
+    "purpose": "Cards pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "signalLabel",
+      "deviceLabel",
+      "owner",
+      "status"
+    ],
+    "variants": [
+      "normal",
+      "watch",
+      "review"
+    ],
+    "accessibilityNotes": [
+      "No device reads or patient instructions."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "CopilotOutputCard": {
+    "purpose": "Cards pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "draftLabel",
+      "sources",
+      "confidence",
+      "reviewState"
+    ],
+    "variants": [
+      "draft",
+      "blocked",
+      "human-review"
+    ],
+    "accessibilityNotes": [
+      "Must visually mark AI draft and require human review."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "FilterBar": {
+    "purpose": "Controls pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "filters",
+      "activeFilters",
+      "onChange"
+    ],
+    "variants": [
+      "desktop",
+      "mobile"
+    ],
+    "accessibilityNotes": [
+      "Labels required for every control."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "SortControl": {
+    "purpose": "Controls pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "sortOptions",
+      "value"
+    ],
+    "variants": [
+      "select",
+      "segmented"
+    ],
+    "accessibilityNotes": [
+      "Do not reorder without announcing current sort."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "OwnerSelect": {
+    "purpose": "Controls pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "owners",
+      "value"
+    ],
+    "variants": [
+      "default",
+      "disabled",
+      "changed"
+    ],
+    "accessibilityNotes": [
+      "Local synthetic assignment only until runtime approved."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "ReadinessSelect": {
+    "purpose": "Controls pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "states",
+      "value"
+    ],
+    "variants": [
+      "green",
+      "yellow",
+      "red",
+      "black"
+    ],
+    "accessibilityNotes": [
+      "Color and text required."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "StatusChip": {
+    "purpose": "Controls pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "label",
+      "tone"
+    ],
+    "variants": [
+      "neutral",
+      "green",
+      "yellow",
+      "red",
+      "blue"
+    ],
+    "accessibilityNotes": [
+      "Chip text must fit at mobile widths."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "ReadinessBadge": {
+    "purpose": "Controls pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "color",
+      "label"
+    ],
+    "variants": [
+      "green",
+      "yellow",
+      "red",
+      "black"
+    ],
+    "accessibilityNotes": [
+      "Never rely on color only."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "ActionButton": {
+    "purpose": "Controls pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "label",
+      "icon",
+      "disabled",
+      "tone"
+    ],
+    "variants": [
+      "primary",
+      "secondary",
+      "danger",
+      "disabled"
+    ],
+    "accessibilityNotes": [
+      "High-risk actions require review state."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "DisabledRuntimeButton": {
+    "purpose": "Controls pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "label",
+      "reason"
+    ],
+    "variants": [
+      "disabled",
+      "tooltip",
+      "with-reason"
+    ],
+    "accessibilityNotes": [
+      "Must explain why action is not executable."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "HumanReviewButton": {
+    "purpose": "Controls pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "label",
+      "reviewRole",
+      "status"
+    ],
+    "variants": [
+      "request",
+      "pending",
+      "complete"
+    ],
+    "accessibilityNotes": [
+      "Must not imply finalization until approved."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "SearchInput": {
+    "purpose": "Controls pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "label",
+      "value",
+      "placeholder"
+    ],
+    "variants": [
+      "default",
+      "empty",
+      "filtered-empty"
+    ],
+    "accessibilityNotes": [
+      "No payload snippets in placeholder copy."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "DateToggle": {
+    "purpose": "Controls pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "dateOptions",
+      "value"
+    ],
+    "variants": [
+      "today",
+      "tomorrow",
+      "custom-disabled"
+    ],
+    "accessibilityNotes": [
+      "State must be explicit and keyboard reachable."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "TaskDrawer": {
+    "purpose": "Drawers/panels pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "visit",
+      "tasks",
+      "owners"
+    ],
+    "variants": [
+      "open",
+      "empty",
+      "loading",
+      "permission"
+    ],
+    "accessibilityNotes": [
+      "Focus should move into drawer when opened."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "EvidenceDrawer": {
+    "purpose": "Drawers/panels pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "sourceRefs",
+      "freshness",
+      "confidence"
+    ],
+    "variants": [
+      "source-ready",
+      "stale",
+      "conflict"
+    ],
+    "accessibilityNotes": [
+      "Show source labels, not raw payloads."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "DetailDrawer": {
+    "purpose": "Drawers/panels pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "record",
+      "sections",
+      "actions"
+    ],
+    "variants": [
+      "default",
+      "readonly",
+      "disabled-actions"
+    ],
+    "accessibilityNotes": [
+      "Keep action state clear."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "SourceTraceDrawer": {
+    "purpose": "Drawers/panels pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "moduleId",
+      "screenId",
+      "route",
+      "sources"
+    ],
+    "variants": [
+      "collapsed",
+      "expanded"
+    ],
+    "accessibilityNotes": [
+      "Secondary developer traceability only."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "HandoffPreviewPanel": {
+    "purpose": "Drawers/panels pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "sections",
+      "verifiedState",
+      "decisionsNeeded"
+    ],
+    "variants": [
+      "draft",
+      "compact",
+      "verified"
+    ],
+    "accessibilityNotes": [
+      "Must separate staff-prep from NP decisions."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "CopilotSidecar": {
+    "purpose": "Drawers/panels pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "drafts",
+      "sources",
+      "guardrails"
+    ],
+    "variants": [
+      "closed",
+      "draft",
+      "blocked"
+    ],
+    "accessibilityNotes": [
+      "No AI execution in synthetic UI."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "PatientMessagePreviewPanel": {
+    "purpose": "Drawers/panels pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "messageDraft",
+      "channel",
+      "reviewState"
+    ],
+    "variants": [
+      "draft",
+      "blocked",
+      "review"
+    ],
+    "accessibilityNotes": [
+      "No sending in synthetic UI."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "OverrideRequestPanel": {
+    "purpose": "Drawers/panels pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "reason",
+      "reviewer",
+      "status"
+    ],
+    "variants": [
+      "draft",
+      "requested",
+      "blocked"
+    ],
+    "accessibilityNotes": [
+      "Must require human review."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "ReadinessBoard": {
+    "purpose": "Boards pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "columns",
+      "cards"
+    ],
+    "variants": [
+      "green",
+      "yellow",
+      "red",
+      "black"
+    ],
+    "accessibilityNotes": [
+      "Columns require labels and counts."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "WorkQueueBoard": {
+    "purpose": "Boards pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "tasks",
+      "lanes",
+      "owners"
+    ],
+    "variants": [
+      "open",
+      "blocked",
+      "review"
+    ],
+    "accessibilityNotes": [
+      "No workflow routing until runtime approved."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "HuddleBoard": {
+    "purpose": "Boards pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "issues",
+      "owners",
+      "plans"
+    ],
+    "variants": [
+      "exception-only",
+      "all",
+      "discussed"
+    ],
+    "accessibilityNotes": [
+      "Must show owner and same-day plan."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "ScrubBoard": {
+    "purpose": "Boards pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "visits",
+      "readiness",
+      "tasks"
+    ],
+    "variants": [
+      "day-before",
+      "filtered",
+      "empty"
+    ],
+    "accessibilityNotes": [
+      "Supports dense previsit review."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "RoomStateBoard": {
+    "purpose": "Boards pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "rooms",
+      "cleaning",
+      "flow"
+    ],
+    "variants": [
+      "ready",
+      "turnover",
+      "hold"
+    ],
+    "accessibilityNotes": [
+      "No infection-control release."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "RevenueReadinessBoard": {
+    "purpose": "Boards pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "risks",
+      "estimates",
+      "auth"
+    ],
+    "variants": [
+      "ready",
+      "watch",
+      "blocked"
+    ],
+    "accessibilityNotes": [
+      "No billing finalization."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "CareGapBoard": {
+    "purpose": "Boards pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "gaps",
+      "measures",
+      "owners"
+    ],
+    "variants": [
+      "ready",
+      "review",
+      "blocked"
+    ],
+    "accessibilityNotes": [
+      "No autonomous quality determination."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "CareManagementBoard": {
+    "purpose": "Boards pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "opportunities",
+      "owners",
+      "status"
+    ],
+    "variants": [
+      "candidate",
+      "review",
+      "blocked"
+    ],
+    "accessibilityNotes": [
+      "No program activation."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "DataGrid": {
+    "purpose": "Data display pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "columns",
+      "rows",
+      "sort",
+      "filters"
+    ],
+    "variants": [
+      "dense",
+      "empty",
+      "error"
+    ],
+    "accessibilityNotes": [
+      "Keyboard and screen-reader support required."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "Timeline": {
+    "purpose": "Data display pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "events",
+      "current"
+    ],
+    "variants": [
+      "compact",
+      "expanded"
+    ],
+    "accessibilityNotes": [
+      "No raw payloads."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "EventLog": {
+    "purpose": "Data display pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "events",
+      "status"
+    ],
+    "variants": [
+      "synthetic",
+      "runtime-disabled"
+    ],
+    "accessibilityNotes": [
+      "Display event names only unless runtime approved."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "AuditPreview": {
+    "purpose": "Data display pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "auditRef",
+      "status"
+    ],
+    "variants": [
+      "not-persisted",
+      "pending",
+      "persisted-future"
+    ],
+    "accessibilityNotes": [
+      "Synthetic UI uses not_persisted."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "ScoreBreakdown": {
+    "purpose": "Data display pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "domains",
+      "scores"
+    ],
+    "variants": [
+      "compact",
+      "expanded"
+    ],
+    "accessibilityNotes": [
+      "Explain domains and weights."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "TrendChart": {
+    "purpose": "Data display pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "series",
+      "period"
+    ],
+    "variants": [
+      "synthetic",
+      "empty",
+      "error"
+    ],
+    "accessibilityNotes": [
+      "No computed clinical claims without source."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "KPIGrid": {
+    "purpose": "Data display pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "metrics",
+      "period"
+    ],
+    "variants": [
+      "executive",
+      "module",
+      "compact"
+    ],
+    "accessibilityNotes": [
+      "Use readable density."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  },
+  "ControlLimitChart": {
+    "purpose": "Data display pattern for AURA ClinicOS product surfaces",
+    "props": [
+      "limits",
+      "series"
+    ],
+    "variants": [
+      "quality",
+      "operations",
+      "degraded"
+    ],
+    "accessibilityNotes": [
+      "Avoid false precision in synthetic mode."
+    ],
+    "modulesUsingIt": "Cross-module",
+    "figmaDesignNotes": "Bind to semantic design tokens and include disabled-runtime and synthetic-demo states where relevant."
+  }
+}

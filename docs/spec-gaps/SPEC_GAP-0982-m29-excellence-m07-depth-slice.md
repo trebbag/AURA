@@ -1,7 +1,7 @@
 # SPEC_GAP-0982: M29 Excellence M07-Depth Product Slice
 
 ## Title
-M29 Excellence synthetic M07-depth product slice.
+M29 Excellence synthetic synthetic full-module product slice.
 
 ## Area / Module
 M29 Excellence.

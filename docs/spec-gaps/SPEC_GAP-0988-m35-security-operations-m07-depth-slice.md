@@ -1,7 +1,7 @@
 # SPEC_GAP-0988: M35 Security Operations M07-Depth Product Slice
 
 ## Title
-M35 Security Operations synthetic M07-depth product slice.
+M35 Security Operations synthetic synthetic full-module product slice.
 
 ## Area / Module
 M35 Security Operations.

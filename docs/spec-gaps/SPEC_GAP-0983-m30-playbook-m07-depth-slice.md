@@ -1,7 +1,7 @@
 # SPEC_GAP-0983: M30 Primary Care Service Playbook M07-Depth Product Slice
 
 ## Title
-M30 Primary Care Service Playbook synthetic M07-depth product slice.
+M30 Primary Care Service Playbook synthetic synthetic full-module product slice.
 
 ## Area / Module
 M30 Primary Care Service Playbook.

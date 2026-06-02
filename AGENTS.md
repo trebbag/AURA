@@ -56,25 +56,30 @@ Never fill in gaps with assumptions just to keep coding.
 When instructions conflict, use this precedence order:
 
 1. `AGENTS.md` in the current working tree and any nearer nested `AGENTS.md` files.
-2. `docs/specs/v6_1/AURA_ClinicOS_v6_1_manifest.json`
-3. `docs/specs/v6_1/AURA_ClinicOS_v6_1_QA_Controlled_Full_Functional_Technical_Codex_Specification.md`
-4. `docs/specs/frontend_v6_1/AURA_ClinicOS_Front_End_Elements_Extreme_Detail_Specification_v6_1.md`
-5. `docs/specs/v6_1/AURA_ClinicOS_Module_Registry_v6_1.json`
-6. `docs/specs/v6_1/AURA_ClinicOS_OpenAPI_Expanded_v6_1.yaml`
-7. `docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1.sql`
-8. `docs/specs/v6_1/AURA_ClinicOS_Event_Catalog_v6_1.json`
-9. `docs/specs/v6_1/AURA_ClinicOS_AI_Agent_Registry_v6_1.json`
-10. `docs/specs/v6_1/AURA_ClinicOS_Codex_Backlog_v6_1.json`
-11. `docs/specs/v6_1/AURA_ClinicOS_RBAC_Matrix_v6_1.csv`
-12. `docs/specs/v6_1/AURA_ClinicOS_Test_Plan_v6_1.json`
-13. `docs/specs/v6_1/AURA_ClinicOS_FHIR_Mapping_v6_1.json`
-14. `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Screen_Catalog_v6_1.json`
-15. `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Component_Registry_v6_1.json`
-16. `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Route_Map_v6_1.json`
-17. `docs/source/previsit-operating-system/advanced_np_clinic_previsit_operations.docx`
-18. `docs/decisions/*.md`
-19. `docs/generated/*.md`
-20. Implementation code.
+2. `docs/roadmap/AURA_CLINICOS_MASTER_BUILD_PLAN.md`
+3. `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+4. `docs/roadmap/BUILD_QUEUE.md`
+5. `docs/roadmap/REVIEW_GATE.md`
+6. `docs/roadmap/PRODUCT_UI_QUALITY_BAR.md`
+7. `docs/specs/v6_1/AURA_ClinicOS_v6_1_manifest.json`
+8. `docs/specs/v6_1/AURA_ClinicOS_v6_1_QA_Controlled_Full_Functional_Technical_Codex_Specification.md`
+9. `docs/specs/frontend_v6_1/AURA_ClinicOS_Front_End_Elements_Extreme_Detail_Specification_v6_1.md`
+10. `docs/specs/v6_1/AURA_ClinicOS_Module_Registry_v6_1.json`
+11. `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Screen_Catalog_v6_1.json`
+12. `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Component_Registry_v6_1.json`
+13. `docs/specs/frontend_v6_1/AURA_ClinicOS_Frontend_Route_Map_v6_1.json`
+14. `docs/specs/v6_1/AURA_ClinicOS_OpenAPI_Expanded_v6_1.yaml`
+15. `docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1.sql`
+16. `docs/specs/v6_1/AURA_ClinicOS_Event_Catalog_v6_1.json`
+17. `docs/specs/v6_1/AURA_ClinicOS_AI_Agent_Registry_v6_1.json`
+18. `docs/specs/v6_1/AURA_ClinicOS_Codex_Backlog_v6_1.json`
+19. `docs/specs/v6_1/AURA_ClinicOS_RBAC_Matrix_v6_1.csv`
+20. `docs/specs/v6_1/AURA_ClinicOS_Test_Plan_v6_1.json`
+21. `docs/specs/v6_1/AURA_ClinicOS_FHIR_Mapping_v6_1.json`
+22. `docs/source/previsit-operating-system/advanced_np_clinic_previsit_operations.docx`
+23. `docs/decisions/*.md`
+24. `docs/generated/*.md`
+25. Implementation code.
 
 If a lower-priority source conflicts with a higher-priority source, follow the higher-priority source and record the conflict in `docs/spec-gaps/`.
 

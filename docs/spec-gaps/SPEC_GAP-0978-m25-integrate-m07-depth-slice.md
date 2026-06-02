@@ -1,7 +1,7 @@
 # SPEC_GAP-0978: M25 Integrate M07-Depth Product Slice
 
 ## Title
-M25 Integrate synthetic M07-depth product slice.
+M25 Integrate synthetic synthetic full-module product slice.
 
 ## Area / Module
 M25 Integrate.

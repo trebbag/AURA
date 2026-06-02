@@ -1,7 +1,7 @@
 # SPEC_GAP-0980: M27 VirtualCare M07-Depth Product Slice
 
 ## Title
-M27 VirtualCare synthetic M07-depth product slice.
+M27 VirtualCare synthetic synthetic full-module product slice.
 
 ## Area / Module
 M27 VirtualCare.

@@ -1,7 +1,7 @@
 # SPEC_GAP-0979: M26 Data M07-Depth Product Slice
 
 ## Title
-M26 Data synthetic M07-depth product slice.
+M26 Data synthetic synthetic full-module product slice.
 
 ## Area / Module
 M26 Data.

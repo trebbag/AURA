@@ -5,7 +5,7 @@ import { StatusChip } from './status-chip.js';
 export function TaskDrawer({ visit, tasks, owners, onCompleteTask, onAssignOwner, onAddHuddleItem, onAddHandoffItem }) {
   return React.createElement(
     'aside',
-    { className: 'aura-task-drawer', 'aria-labelledby': 'task-drawer-heading' },
+    { className: 'aura-task-drawer', 'aria-labelledby': 'task-drawer-heading', 'data-design-component': 'TaskDrawer' },
     React.createElement('p', { className: 'aura-product-eyebrow' }, 'Selected patient detail'),
     React.createElement('h2', { id: 'task-drawer-heading' }, visit.patientDisplayName),
     React.createElement('p', null, `${visit.visitType} starts with staff-prepared context, not NP discovery.`),

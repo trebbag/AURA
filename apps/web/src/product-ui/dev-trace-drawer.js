@@ -5,6 +5,7 @@ export function DevTraceDrawer({ moduleId, screenId, route, sourceArtifacts = []
     'details',
     {
       className: 'aura-dev-trace-drawer',
+      'data-design-component': 'DevTraceDrawer',
       'data-dev-trace-drawer': 'true',
       'data-source-trace-primary': 'false'
     },

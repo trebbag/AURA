@@ -1,7 +1,7 @@
 # SPEC_GAP-0975: M22 Intelligence M07-Depth Product Slice
 
 ## Title
-M22 Intelligence synthetic M07-depth product slice.
+M22 Intelligence synthetic synthetic full-module product slice.
 
 ## Area / Module
 M22 Intelligence.

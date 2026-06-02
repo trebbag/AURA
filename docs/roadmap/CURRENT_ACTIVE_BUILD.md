@@ -1,74 +1,54 @@
 # Current Active Build
 
-Status: Review for synthetic product UI accessibility and responsive polish
+Status: Review / Level 3 Module-Family Visual QA
 
 ## Active phase
 
-Post-Phase 5 - Product UI accessibility and responsive polish
+Commercial Readiness Level 3 - Design System and Frontend Hardening.
 
 ## Current default build unit
 
-One full module per review cycle.
+One full module or one explicit rebaseline checkpoint per review cycle.
 
-## Current module
+## Current active task
 
-None. The synthetic full-module product UI queue is complete through M34 Developer Platform.
+Level 3 module-family visual QA and route-navigation primitive extraction checkpoint.
 
 ## Current objective
 
-Complete a review-only accessibility and responsive polish checkpoint before starting any runtime phase.
+Review representative responsive screenshots by module family, capture concrete visual QA findings, extract the repeated route-tab pattern into a shared design-system primitive, and update Figma/module-family review guidance without enabling runtime behavior.
 
-The latest completed module is M34 - AURA Developer Platform.
+## Completed synthetic module baseline
 
-The completed review-only handoff checkpoint refreshed:
+All 36 AURA ClinicOS modules are marked `Done` in `docs/roadmap/BUILD_QUEUE.md` and `docs/roadmap/MODULE_COMPLETION_MATRIX.md` for synthetic product UI / Figma baseline evidence.
 
-- `docs/design-handoff/product-brief.md`
-- `docs/design-handoff/figma-prompt.md`
-- `docs/design-handoff/synthetic-full-module-ui-review-pack.md`
+The completed baseline means each module has source-backed routes, a product-first client surface, synthetic state or fixtures where useful, secondary developer traceability, disabled runtime boundaries, smoke coverage, and ledger evidence.
 
-The current design-system consolidation checkpoint adds:
+This does not mean backend runtime, AI runtime, clinical workflow execution, billing workflow execution, integration runtime, production readiness, or pilot readiness is complete.
 
-- `docs/design-handoff/design-system-consolidation.md`
-- `apps/web/src/product-ui/synthetic-design-system-consolidation-smoke.mjs`
-- updates to `docs/design-handoff/component-needs.md`
+## Module-family visual QA outputs
 
-The current accessibility/responsive checkpoint adds:
+- `docs/design/LEVEL_3_MODULE_FAMILY_VISUAL_QA.md` records representative family findings across clinic backbone, revenue/quality/care/safety, patient/operations, platform/governance, and data/integration/intelligence/AI surfaces.
+- `docs/design/figma/FIGMA_MODULE_FAMILY_REVIEW_NOTES.md` gives Figma family-grouping guidance and visual risks to inspect.
+- `apps/web/src/product-ui/module-route-nav.js` extracts the shared route-tab pattern into a `ModuleRouteNav` primitive.
+- `tools/visual-review/level3-module-family-visual-qa-audit.mjs` verifies the family QA docs, primitive marker, queue state, and runtime-disabled language.
 
-- skip navigation and stable main landmark targeting in `AuraProductShell`;
-- shared focus-visible and mobile route-navigation CSS;
-- `docs/design-handoff/accessibility-responsive-polish.md`;
-- `apps/web/src/product-ui/synthetic-accessibility-responsive-smoke.mjs`.
+## Next queued lane
 
-## Completed product UI queue
+No runtime lane is active.
 
-All 36 source-backed AURA ClinicOS modules are marked `Done` in `docs/roadmap/BUILD_QUEUE.md`:
-
-- Phase 1 Product UI Recovery and early operations modules.
-- Phase 2 revenue, quality, care-management, charge, value, and intelligence modules.
-- Phase 3 flow, infection, physical operations, and resilience modules.
-- Phase 4 patient, virtual care, Copilot UI, and AI governance modules.
-- Phase 5 admin, trust, integration, data, rules, excellence, playbooks, specialty, supervision, and developer platform modules.
-
-## Current review result
-
-M34 Developer Platform is complete as a synthetic full-module product UI and was marked `Done` after user approval to continue the work plan.
-
-## Required next decision
-
-A later explicit roadmap update is required before Codex starts any runtime phase or broad implementation phase.
-
-Safe next planning options include:
-
-- representative screenshot matrix across the 36 modules;
-- cross-module navigation refinement;
-- a runtime decision packet for one narrow behavior area;
-- a demo database decision packet;
-- RBAC/audit runtime planning;
-- pilot-readiness packaging.
+After review, the next safe non-runtime Level 3 work is either deeper extraction of repeated evidence/metric panels, focused module-family visual polish based on human screenshot review, or PR merge/package cleanup. Demo backend readiness remains a later explicit decision.
 
 ## Forbidden runtime actions remain blocked
 
 - API calls;
+- model gateway calls;
+- Azure OpenAI calls;
+- RAG retrieval;
+- prompt execution;
+- tool execution;
+- agent runs;
+- AI output generation;
 - event emission;
 - event consumption;
 - database writes;
@@ -78,7 +58,6 @@ Safe next planning options include:
 - patient messaging;
 - payer calls;
 - live RTLS;
-- AI execution;
 - clinical/billing/coding/claim/order finalization;
 - medical necessity decisions;
 - infection-control room release;
@@ -87,4 +66,4 @@ Safe next planning options include:
 
 ## Stop condition
 
-Stop for user review. Do not start runtime activation, backend persistence, API wiring, event runtime, database work, AI runtime, or a new implementation phase until the user gives an explicit next-phase instruction.
+Stop for user review after the Level 3 module-family visual QA checkpoint. Do not start demo backend readiness, M23 AI runtime, backend persistence, API wiring, event runtime, database work, model integration, RAG retrieval, tool execution, audit persistence, or any runtime phase until the user reviews this checkpoint and explicitly continues.

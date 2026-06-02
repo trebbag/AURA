@@ -1,7 +1,7 @@
 # SPEC_GAP-0970: M00 Admin Studio M07-Depth Product Slice
 
 ## Title
-M00 Admin Studio synthetic M07-depth product slice.
+M00 Admin Studio synthetic synthetic full-module product slice.
 
 ## Area / Module
 M00 Admin Studio.
