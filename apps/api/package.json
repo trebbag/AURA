@@ -12,8 +12,8 @@
     }
   },
   "scripts": {
-    "lint": "node --check src/index.mjs && node --check src/m07-synthetic-task-state-runtime.mjs && node --check src/m07-dev-synthetic-task-state-listener.mjs && node --check src/m07-synthetic-task-state-persistence-readiness.mjs && node --check src/m07-synthetic-task-state-db-row-projection.mjs && node --check src/api-stubs-smoke.mjs",
-    "typecheck": "node --check src/index.mjs && node --check src/m07-synthetic-task-state-runtime.mjs && node --check src/m07-dev-synthetic-task-state-listener.mjs && node --check src/m07-synthetic-task-state-persistence-readiness.mjs && node --check src/m07-synthetic-task-state-db-row-projection.mjs && node --check src/api-stubs-smoke.mjs",
+    "lint": "node --check src/index.mjs && node --check src/m07-synthetic-task-state-runtime.mjs && node --check src/m07-dev-synthetic-task-state-listener.mjs && node --check src/m07-synthetic-task-state-persistence-readiness.mjs && node --check src/m07-synthetic-task-state-db-row-projection.mjs && node --check src/m07-synthetic-task-state-db-persistence-decision.mjs && node --check src/m04-dev-synthetic-workflow-state-listener.mjs && node --check src/api-stubs-smoke.mjs",
+    "typecheck": "node --check src/index.mjs && node --check src/m07-synthetic-task-state-runtime.mjs && node --check src/m07-dev-synthetic-task-state-listener.mjs && node --check src/m07-synthetic-task-state-persistence-readiness.mjs && node --check src/m07-synthetic-task-state-db-row-projection.mjs && node --check src/m07-synthetic-task-state-db-persistence-decision.mjs && node --check src/m04-dev-synthetic-workflow-state-listener.mjs && node --check src/api-stubs-smoke.mjs",
     "test": "node src/api-stubs-smoke.mjs",
     "build": "node src/api-stubs-smoke.mjs"
   }

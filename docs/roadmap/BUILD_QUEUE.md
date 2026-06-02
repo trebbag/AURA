@@ -81,4 +81,5 @@ These checkpoints are not module builds and do not authorize runtime behavior.
 | 39 | Level 3 responsive visual matrix | Representative route and viewport review matrix | Design System / Frontend Hardening | Done |
 | 40 | Level 3 responsive screenshot review | Screenshot capture, visual defect fix, and Figma responsive notes | Design System / Frontend Hardening | Done |
 | 41 | Level 3 module-family visual QA | Focused module-family screenshot review and route-nav primitive extraction | Design System / Frontend Hardening | Done |
-| 42 | Import-only synthetic event and workflow runtime foundation | Process-local event/workflow foundation with no listeners, persistence, workers, buses, external calls, or product behavior | Import-only Synthetic Runtime | Review |
+| 42 | Import-only synthetic event and workflow runtime foundation | Process-local event/workflow foundation with no listeners, persistence, workers, buses, external calls, or product behavior | Import-only Synthetic Runtime | Done |
+| 43 | M07 DB persistence decision and M04 dev workflow route | Decision-only M07 database-backed synthetic task-state persistence packet plus explicit-start localhost-only M04 synthetic workflow-state route | Import-only Synthetic Runtime / Dev-Only Synthetic API | Review |

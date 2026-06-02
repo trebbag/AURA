@@ -19,6 +19,15 @@ import {
   validateM07DevSyntheticTaskStateListener
 } from './m07-dev-synthetic-task-state-listener.mjs';
 import {
+  buildM04DevSyntheticWorkflowStateHttpResponse,
+  buildM04DevSyntheticWorkflowStateListenerReport,
+  createM04DevSyntheticWorkflowStateListener,
+  m04DevSyntheticWorkflowStateListenerPolicy,
+  m04DevSyntheticWorkflowStateListenerSafety,
+  m04DevSyntheticWorkflowStateRouteDescriptor,
+  validateM04DevSyntheticWorkflowStateListener
+} from './m04-dev-synthetic-workflow-state-listener.mjs';
+import {
   buildM07SyntheticTaskStatePersistenceReadinessReport,
   m07SyntheticTaskStatePersistenceBlockerRegister,
   m07SyntheticTaskStatePersistenceDecisionRecommendation,
@@ -36,6 +45,14 @@ import {
   previewM07SyntheticTaskStateDbRowProjectionInput,
   validateM07SyntheticTaskStateDbRowProjection
 } from './m07-synthetic-task-state-db-row-projection.mjs';
+import {
+  buildM07SyntheticTaskStateDatabasePersistenceDecisionReport,
+  m07SyntheticTaskStateDatabasePersistenceAcceptanceCriteria,
+  m07SyntheticTaskStateDatabasePersistenceDecisionMatrix,
+  m07SyntheticTaskStateDatabasePersistenceDecisionPolicy,
+  m07SyntheticTaskStateDatabasePersistenceDecisionSafety,
+  validateM07SyntheticTaskStateDatabasePersistenceDecision
+} from './m07-synthetic-task-state-db-persistence-decision.mjs';
 
 export {
   buildM07DevSyntheticTaskStateHttpResponse,
@@ -46,6 +63,16 @@ export {
   m07DevSyntheticTaskStateRouteDescriptor,
   validateM07DevSyntheticTaskStateListener
 } from './m07-dev-synthetic-task-state-listener.mjs';
+
+export {
+  buildM04DevSyntheticWorkflowStateHttpResponse,
+  buildM04DevSyntheticWorkflowStateListenerReport,
+  createM04DevSyntheticWorkflowStateListener,
+  m04DevSyntheticWorkflowStateListenerPolicy,
+  m04DevSyntheticWorkflowStateListenerSafety,
+  m04DevSyntheticWorkflowStateRouteDescriptor,
+  validateM04DevSyntheticWorkflowStateListener
+} from './m04-dev-synthetic-workflow-state-listener.mjs';
 
 export {
   buildM07SyntheticTaskStateEnvelope,
@@ -79,6 +106,15 @@ export {
   previewM07SyntheticTaskStateDbRowProjectionInput,
   validateM07SyntheticTaskStateDbRowProjection
 } from './m07-synthetic-task-state-db-row-projection.mjs';
+
+export {
+  buildM07SyntheticTaskStateDatabasePersistenceDecisionReport,
+  m07SyntheticTaskStateDatabasePersistenceAcceptanceCriteria,
+  m07SyntheticTaskStateDatabasePersistenceDecisionMatrix,
+  m07SyntheticTaskStateDatabasePersistenceDecisionPolicy,
+  m07SyntheticTaskStateDatabasePersistenceDecisionSafety,
+  validateM07SyntheticTaskStateDatabasePersistenceDecision
+} from './m07-synthetic-task-state-db-persistence-decision.mjs';
 
 export const apiStubSafety = Object.freeze({
   syntheticDataOnly: true,
@@ -5931,6 +5967,8 @@ export function buildApiStubRegistryReport() {
     m07DevSyntheticTaskStateListener: buildM07DevSyntheticTaskStateListenerReport(),
     m07SyntheticTaskStatePersistenceReadiness: buildM07SyntheticTaskStatePersistenceReadinessReport(),
     m07SyntheticTaskStateDbRowProjection: buildM07SyntheticTaskStateDbRowProjectionReport(),
+    m07SyntheticTaskStateDatabasePersistenceDecision: buildM07SyntheticTaskStateDatabasePersistenceDecisionReport(),
+    m04DevSyntheticWorkflowStateListener: buildM04DevSyntheticWorkflowStateListenerReport(),
     safety: apiStubSafety
   });
 }
@@ -6219,6 +6257,54 @@ export function validateApiStubRegistry() {
       report.m07SyntheticTaskStateDbRowProjection.safety.emitsEvents === false &&
       report.m07SyntheticTaskStateDbRowProjection.safety.productBehaviorImplemented === false &&
       validateM07SyntheticTaskStateDbRowProjection().ok === true &&
+      report.m07SyntheticTaskStateDatabasePersistenceDecision.policy.status === 'resolved' &&
+      report.m07SyntheticTaskStateDatabasePersistenceDecision.policy.specGapId === 'SPEC_GAP-1133' &&
+      report.m07SyntheticTaskStateDatabasePersistenceDecision.selectedTarget === 'm07_synthetic_task_state' &&
+      report.m07SyntheticTaskStateDatabasePersistenceDecision.selectedSourceSqlObject === 'aura.m07_visit_prep_task' &&
+      report.m07SyntheticTaskStateDatabasePersistenceDecision.recognizedTaskKeyCount === 5 &&
+      report.m07SyntheticTaskStateDatabasePersistenceDecision.decisionMatrix.length === 6 &&
+      report.m07SyntheticTaskStateDatabasePersistenceDecision.acceptanceCriteria.every(
+        (criterion) => criterion.actualValue === criterion.expectedValue
+      ) &&
+      report.m07SyntheticTaskStateDatabasePersistenceDecision.predecessorReadiness.validationOk === true &&
+      report.m07SyntheticTaskStateDatabasePersistenceDecision.predecessorRowProjection.validationOk === true &&
+      report.m07SyntheticTaskStateDatabasePersistenceDecision.policy.databasePersistencePilotAuthorized === false &&
+      report.m07SyntheticTaskStateDatabasePersistenceDecision.policy.implementationAuthorized === false &&
+      report.m07SyntheticTaskStateDatabasePersistenceDecision.auditRef === 'not_persisted' &&
+      report.m07SyntheticTaskStateDatabasePersistenceDecision.permissions.enforcesRbac === false &&
+      report.m07SyntheticTaskStateDatabasePersistenceDecision.forbiddenMatches.length === 0 &&
+      report.m07SyntheticTaskStateDatabasePersistenceDecision.safety.databasePersistenceImplemented === false &&
+      report.m07SyntheticTaskStateDatabasePersistenceDecision.safety.performsDatabaseAccess === false &&
+      report.m07SyntheticTaskStateDatabasePersistenceDecision.safety.performsDatabaseWrites === false &&
+      report.m07SyntheticTaskStateDatabasePersistenceDecision.safety.persistsAuditRecords === false &&
+      report.m07SyntheticTaskStateDatabasePersistenceDecision.safety.emitsEvents === false &&
+      report.m07SyntheticTaskStateDatabasePersistenceDecision.safety.productBehaviorImplemented === false &&
+      validateM07SyntheticTaskStateDatabasePersistenceDecision().ok === true &&
+      report.m04DevSyntheticWorkflowStateListener.policy.status === 'resolved' &&
+      report.m04DevSyntheticWorkflowStateListener.policy.specGapId === 'SPEC_GAP-1134' &&
+      report.m04DevSyntheticWorkflowStateListener.routeCount === 1 &&
+      report.m04DevSyntheticWorkflowStateListener.readResponse.statusCode === 200 &&
+      report.m04DevSyntheticWorkflowStateListener.startResponse.statusCode === 200 &&
+      report.m04DevSyntheticWorkflowStateListener.assignResponse.statusCode === 200 &&
+      report.m04DevSyntheticWorkflowStateListener.completeResponse.statusCode === 200 &&
+      report.m04DevSyntheticWorkflowStateListener.resetResponse.statusCode === 200 &&
+      report.m04DevSyntheticWorkflowStateListener.unknownTaskResponse.statusCode === 400 &&
+      report.m04DevSyntheticWorkflowStateListener.unsupportedActionResponse.statusCode === 400 &&
+      report.m04DevSyntheticWorkflowStateListener.unknownRouteResponse.statusCode === 404 &&
+      report.m04DevSyntheticWorkflowStateListener.unsupportedFieldResponse.statusCode === 400 &&
+      report.m04DevSyntheticWorkflowStateListener.forbiddenMatches.length === 0 &&
+      report.m04DevSyntheticWorkflowStateListener.startsServerOnImport === false &&
+      report.m04DevSyntheticWorkflowStateListener.activeRouteCountOnImport === 0 &&
+      report.m04DevSyntheticWorkflowStateListener.productionExposedRouteCount === 0 &&
+      report.m04DevSyntheticWorkflowStateListener.safety.canStartDevOnlyServerWhenExplicitlyCalled === true &&
+      report.m04DevSyntheticWorkflowStateListener.safety.performsDatabaseAccess === false &&
+      report.m04DevSyntheticWorkflowStateListener.safety.persistsAuditRecords === false &&
+      report.m04DevSyntheticWorkflowStateListener.safety.emitsEvents === false &&
+      report.m04DevSyntheticWorkflowStateListener.safety.consumesEvents === false &&
+      report.m04DevSyntheticWorkflowStateListener.safety.performsWorkflowRouting === false &&
+      report.m04DevSyntheticWorkflowStateListener.safety.sendsPatientCommunications === false &&
+      report.m04DevSyntheticWorkflowStateListener.safety.productBehaviorImplemented === false &&
+      validateM04DevSyntheticWorkflowStateListener().ok === true &&
       apiStubSafety.productBehaviorImplemented === false &&
       apiStubSafety.implementsRuntimeEndpointHandlers === false,
     generatedSpecGaps: report.sourceHealth.generatedSpecGaps,
@@ -6305,6 +6391,11 @@ export default Object.freeze({
   m07SyntheticTaskStatePersistenceRepositoryContract,
   m07SyntheticTaskStateDbRowProjectionPolicy,
   m07SyntheticTaskStateDbRowProjectionSafety,
+  m07SyntheticTaskStateDatabasePersistenceDecisionPolicy,
+  m07SyntheticTaskStateDatabasePersistenceDecisionSafety,
+  m04DevSyntheticWorkflowStateListenerPolicy,
+  m04DevSyntheticWorkflowStateListenerSafety,
+  m04DevSyntheticWorkflowStateRouteDescriptor,
   apiNonHealthReadOnlyMetadataSequencingDecision,
   apiNonHealthReadOnlyMetadataCandidateMatrix,
   apiAuthRbacRuntimePrerequisiteDecisionPack,
@@ -6361,6 +6452,9 @@ export default Object.freeze({
   buildM07SyntheticTaskStatePersistenceReadinessReport,
   buildM07SyntheticTaskStateCandidateRows,
   buildM07SyntheticTaskStateDbRowProjectionReport,
+  buildM07SyntheticTaskStateDatabasePersistenceDecisionReport,
+  buildM04DevSyntheticWorkflowStateHttpResponse,
+  buildM04DevSyntheticWorkflowStateListenerReport,
   buildM07SyntheticTaskStateRuntimeReport,
   buildApiHealthMetadataEnvelope,
   buildApiDashboardMetadataEnvelope,
@@ -6373,6 +6467,7 @@ export default Object.freeze({
   buildApiStubRegistryReport,
   createDisabledApiRuntimeShell,
   createM07DevSyntheticTaskStateListener,
+  createM04DevSyntheticWorkflowStateListener,
   createApiDevDashboardMetadataListener,
   createApiDevCombinedMetadataListener,
   createApiDevHealthMetadataListener,
@@ -6398,6 +6493,8 @@ export default Object.freeze({
   validateM07DevSyntheticTaskStateListener,
   validateM07SyntheticTaskStatePersistenceReadiness,
   validateM07SyntheticTaskStateDbRowProjection,
+  validateM07SyntheticTaskStateDatabasePersistenceDecision,
+  validateM04DevSyntheticWorkflowStateListener,
   validateM07SyntheticTaskStateRuntime,
   validateApiDevHealthMetadataListener,
   validateApiListenerRouterDecisionPack,

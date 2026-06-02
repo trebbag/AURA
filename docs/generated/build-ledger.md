@@ -21,9 +21,78 @@ All real runtime side effects remain disabled until later approved runtime phase
 
 The build ledger records checkpoints, but it does not override the active roadmap files.
 
-## Import-Only Synthetic Event + Workflow Runtime Foundation
+## M07 DB Persistence Decision + M04 Dev Workflow Route
 
 Status: Review.
+
+Branch / PR stack:
+- Base: `main` after PR #27 merge commit `f8b846a`.
+- Current branch: `codex/aura-import-only-event-workflow-runtime`.
+- Draft PR: #28, stacked directly on `main`.
+
+Changed files:
+- `apps/api/package.json`
+- `apps/api/src/index.mjs`
+- `apps/api/src/index.d.ts`
+- `apps/api/src/api-stubs-smoke.mjs`
+- `apps/api/src/m07-synthetic-task-state-db-persistence-decision.mjs`
+- `apps/api/src/m04-dev-synthetic-workflow-state-listener.mjs`
+- `apps/web/src/product-ui/level3-frontend-hardening-smoke.mjs`
+- `apps/web/src/product-ui/level3-responsive-visual-matrix-smoke.mjs`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/COMMERCIAL_READINESS_CHECKLIST.md`
+- `docs/spec-gaps/SPEC_GAP-1133-m07-database-backed-synthetic-task-state-persistence-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1134-m04-dev-only-synthetic-workflow-state-route-exposure.md`
+- `pnpm-lock.yaml`
+
+Implementation evidence:
+- Repaired the PR #28 lockfile drift by refreshing `pnpm-lock.yaml` for the new `@aura/workflows` workspace package, addressing the frozen-lockfile CI install failure.
+- Marked checkpoint 42 `Done` after the import-only event/workflow foundation reached local gates and was opened for PR review.
+- Marked checkpoint 43 `Review` for the M07 database persistence decision plus M04 dev workflow-state route.
+- Added `SPEC_GAP-1133`, selecting M07 synthetic task state as the first database-backed synthetic persistence candidate while keeping actual persistence blocked.
+- Added `apps/api/src/m07-synthetic-task-state-db-persistence-decision.mjs` with the schema-usage, tenant-label, idempotency, reset/seed, audit-boundary, and rollback decision matrix; acceptance criteria; report builder; and validator.
+- Added `SPEC_GAP-1134`, authorizing a narrow explicit-start, localhost-only dev route for M04 synthetic workflow-state review.
+- Added `apps/api/src/m04-dev-synthetic-workflow-state-listener.mjs` with one dev route descriptor for `/__aura/dev/m04/synthetic-workflow-state`, HTTP response builder, explicit-start listener factory, report builder, and validator.
+- Extended `apps/api/src/api-stubs-smoke.mjs` with live localhost smoke checks for the M04 dev route and static checks for the M07 DB decision packet.
+- Updated web roadmap smoke expectations so Level 3 frontend evidence remains stable after the active runtime checkpoint moved from 42 to 43.
+
+Safety boundary:
+- The M07 database persistence work is decision-only. No SQL migration, database client, repository adapter, database read, database write, audit record, auth/RBAC enforcement, event emission, workflow routing, EHR/PM writeback, payer call, patient message, AI execution, clinical behavior, billing behavior, infection-control behavior, or production behavior was added.
+- The M04 workflow-state route is dev-only and explicit-start only. It does not start on import, binds only to localhost when explicitly started, uses process-local synthetic workflow state only, returns canonical envelopes, rejects unknown or noisy inputs without raw-value echo, and does not expose a production/cloud route.
+- `auditRef` remains `not_persisted`.
+- Permissions remain visible role scaffolding only.
+- The commercial readiness checklist still leaves production API, data model, RBAC, audit, workflow, event runtime, integration, AI, revenue-cycle, quality, infection-control, care-management, patient communication, and launch readiness unchecked.
+
+Tests run for this checkpoint:
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm --filter @aura/web test`
+- `pnpm --filter @aura/workflows test`
+- `pnpm install --frozen-lockfile`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+QA / healthcare-safety review:
+- API smoke coverage proves the M07 database persistence decision selects `aura.m07_visit_prep_task` as the first DB candidate and keeps database access, DB writes, SQL generation, audit persistence, event emission, workflow routing, writeback, patient communication, AI, clinical, billing, infection-control, product, and production behavior disabled.
+- API smoke coverage proves the M04 dev-only workflow route supports synthetic read/start/assign/complete/reset requests only when explicitly started on localhost and rejects unsupported fields, unsupported actions, unknown routes, query misuse, and unsafe task labels without raw-value echo.
+- Healthcare-safety review confirms no PHI, autonomous diagnosis, orders, coding, charges, claims, medical necessity, denial of care, patient messaging, EHR/PM writeback, payer calls, infection-control release, care-program activation, AI execution, or production behavior was introduced.
+
+Stop condition:
+- Stop for user review before actual database-backed synthetic persistence, production API exposure, RBAC/audit enforcement, event bus middleware, workflow workers, integration runtime, AI runtime, or production hardening.
+
+## Import-Only Synthetic Event + Workflow Runtime Foundation
+
+Status: Done after checkpoint 43 was selected for review.
 
 Branch / PR stack:
 - Base: `main` after PR #27 merge commit `f8b846a`.

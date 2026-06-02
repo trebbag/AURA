@@ -212,7 +212,8 @@ assert(
     currentActive.includes('Review / Level 3 Responsive Visual Matrix') ||
     currentActive.includes('Review / Level 3 Responsive Screenshot Review') ||
     currentActive.includes('Review / Level 3 Module-Family Visual QA') ||
-    currentActive.includes('Review / Import-Only Synthetic Event + Workflow Runtime Foundation')
+    currentActive.includes('Review / Import-Only Synthetic Event + Workflow Runtime Foundation') ||
+    currentActive.includes('Review / M07 DB Persistence Decision + M04 Dev Workflow Route')
 );
 assert(
   currentActive.includes('Synthetic product UI queue closure and Level 3 non-runtime frontend hardening readiness') ||
@@ -220,7 +221,8 @@ assert(
     currentActive.includes('Level 3 representative responsive visual matrix checkpoint') ||
     currentActive.includes('Level 3 responsive screenshot review and Figma handoff refinement checkpoint') ||
     currentActive.includes('Level 3 module-family visual QA and route-navigation primitive extraction checkpoint') ||
-    currentActive.includes('Import-only synthetic event foundation followed by import-only synthetic M04 workflow foundation')
+    currentActive.includes('Import-only synthetic event foundation followed by import-only synthetic M04 workflow foundation') ||
+    currentActive.includes('M07 database-backed synthetic task-state persistence decision packet and M04 dev-only synthetic workflow-state route exposure')
 );
 assert(currentActive.includes('Forbidden runtime actions remain blocked') || currentActive.includes('Explicitly not active'));
 

@@ -38,9 +38,14 @@ assert(
     activeBuild.includes('Review / Level 3 Responsive Visual Matrix') ||
     activeBuild.includes('Review / Level 3 Responsive Screenshot Review') ||
     activeBuild.includes('Review / Level 3 Module-Family Visual QA') ||
-    activeBuild.includes('Review / Import-Only Synthetic Event + Workflow Runtime Foundation')
+    activeBuild.includes('Review / Import-Only Synthetic Event + Workflow Runtime Foundation') ||
+    activeBuild.includes('Review / M07 DB Persistence Decision + M04 Dev Workflow Route')
 );
-assert(activeBuild.includes('No runtime lane is active.') || activeBuild.includes('Import-only synthetic event foundation'));
+assert(
+  activeBuild.includes('No runtime lane is active.') ||
+    activeBuild.includes('Import-only synthetic event foundation') ||
+    activeBuild.includes('M07 database-backed synthetic task-state persistence decision packet')
+);
 assert(activeBuild.includes('Forbidden runtime actions remain blocked') || activeBuild.includes('Explicitly not active'));
 
 const hardeningDoc = readRepo('docs/design/LEVEL_3_FRONTEND_HARDENING_CHECKPOINT.md');

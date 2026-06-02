@@ -124,7 +124,8 @@ assert(
     currentActiveBuild.includes('Level 3 representative responsive visual matrix checkpoint') ||
     currentActiveBuild.includes('Level 3 responsive screenshot review and Figma handoff refinement checkpoint') ||
     currentActiveBuild.includes('Level 3 module-family visual QA and route-navigation primitive extraction checkpoint') ||
-    currentActiveBuild.includes('Import-only synthetic event foundation followed by import-only synthetic M04 workflow foundation')
+    currentActiveBuild.includes('Import-only synthetic event foundation followed by import-only synthetic M04 workflow foundation') ||
+    currentActiveBuild.includes('M07 database-backed synthetic task-state persistence decision packet and M04 dev-only synthetic workflow-state route exposure')
 );
 assert(currentActiveBuild.includes('Forbidden runtime actions remain blocked') || currentActiveBuild.includes('Explicitly not active'));
 

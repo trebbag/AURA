@@ -34,6 +34,8 @@ importers:
         specifier: 7.13.0
         version: 7.13.0(typescript@5.9.3)
 
+  packages/azure-scaffold: {}
+
   packages/contracts: {}
 
   packages/events: {}
@@ -53,6 +55,12 @@ importers:
         version: link:../contracts
 
   packages/test-harness: {}
+
+  packages/workflows:
+    dependencies:
+      '@aura/events':
+        specifier: workspace:*
+        version: link:../events
 
   tools/contract-generator: {}
 

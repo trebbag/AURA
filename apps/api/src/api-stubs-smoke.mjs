@@ -50,6 +50,13 @@ import {
   m07SyntheticTaskStatePersistenceRepositoryContract,
   m07SyntheticTaskStateDbRowProjectionPolicy,
   m07SyntheticTaskStateDbRowProjectionSafety,
+  m07SyntheticTaskStateDatabasePersistenceDecisionPolicy,
+  m07SyntheticTaskStateDatabasePersistenceDecisionSafety,
+  m07SyntheticTaskStateDatabasePersistenceDecisionMatrix,
+  m07SyntheticTaskStateDatabasePersistenceAcceptanceCriteria,
+  m04DevSyntheticWorkflowStateListenerPolicy,
+  m04DevSyntheticWorkflowStateListenerSafety,
+  m04DevSyntheticWorkflowStateRouteDescriptor,
   apiAuditAccessLogPrerequisiteDecisionPack,
   apiAuditAccessLogPrerequisiteMatrix,
   apiAuthRbacRuntimePrerequisiteDecisionPack,
@@ -113,6 +120,9 @@ import {
   buildM07DevSyntheticTaskStateListenerReport,
   buildM07SyntheticTaskStateCandidateRows,
   buildM07SyntheticTaskStateDbRowProjectionReport,
+  buildM07SyntheticTaskStateDatabasePersistenceDecisionReport,
+  buildM04DevSyntheticWorkflowStateHttpResponse,
+  buildM04DevSyntheticWorkflowStateListenerReport,
   buildM07SyntheticTaskStatePersistenceReadinessReport,
   buildM07SyntheticTaskStateEnvelope,
   buildM07SyntheticTaskStateRuntimeReport,
@@ -131,6 +141,7 @@ import {
   createApiDevDashboardMetadataListener,
   createApiDevCombinedMetadataListener,
   createM07DevSyntheticTaskStateListener,
+  createM04DevSyntheticWorkflowStateListener,
   createDisabledApiRuntimeShell,
   getApiOperationStub,
   getApiOperationStubsForModule,
@@ -156,6 +167,8 @@ import {
   validateApiRuntimeNextDecisionPackets,
   validateM07DevSyntheticTaskStateListener,
   validateM07SyntheticTaskStateDbRowProjection,
+  validateM07SyntheticTaskStateDatabasePersistenceDecision,
+  validateM04DevSyntheticWorkflowStateListener,
   validateM07SyntheticTaskStatePersistenceReadiness,
   validateM07SyntheticTaskStateRuntime,
   validateApiDevHealthMetadataListener,
@@ -2243,6 +2256,144 @@ try {
   assert.equal(closeAgainResult.alreadyClosed, true);
 }
 
+const fallbackM04WorkflowStateListener = createM04DevSyntheticWorkflowStateListener({ port: 0, host: '0.0.0.0' });
+assert.equal(fallbackM04WorkflowStateListener.host, '127.0.0.1');
+assert.equal(fallbackM04WorkflowStateListener.bindsOnlyLocalhost, true);
+assert.equal(fallbackM04WorkflowStateListener.url, null);
+
+const devM04WorkflowStateListener = createM04DevSyntheticWorkflowStateListener({ port: 0, host: '127.0.0.1' });
+assert.equal(devM04WorkflowStateListener.startsServerOnImport, false);
+assert.equal(devM04WorkflowStateListener.url, null);
+const startedDevM04WorkflowStateListener = await devM04WorkflowStateListener.start();
+assert.equal(startedDevM04WorkflowStateListener.ok, true);
+assert.equal(startedDevM04WorkflowStateListener.host, '127.0.0.1');
+assert.equal(startedDevM04WorkflowStateListener.routeCount, 1);
+assert.equal(startedDevM04WorkflowStateListener.productBehaviorImplemented, false);
+assert.equal(startedDevM04WorkflowStateListener.performsWorkflowRouting, false);
+const startedDevM04WorkflowStateListenerAgain = await devM04WorkflowStateListener.start();
+assert.equal(startedDevM04WorkflowStateListenerAgain.ok, true);
+assert.equal(startedDevM04WorkflowStateListenerAgain.alreadyStarted, true);
+assert.equal(startedDevM04WorkflowStateListenerAgain.url, startedDevM04WorkflowStateListener.url);
+
+try {
+  const liveWorkflowReadResponse = await fetch(`${startedDevM04WorkflowStateListener.url}/__aura/dev/m04/synthetic-workflow-state`);
+  const liveWorkflowReadEnvelope = await liveWorkflowReadResponse.json();
+  assert.equal(liveWorkflowReadResponse.status, 200);
+  assert.equal(liveWorkflowReadResponse.headers.get('cache-control'), 'no-store');
+  assert.equal(liveWorkflowReadResponse.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(liveWorkflowReadEnvelope.data.workflowDefinitionCount, 2);
+  assert.equal(liveWorkflowReadEnvelope.data.taskCount, 3);
+  assert.equal(liveWorkflowReadEnvelope.auditRef, 'not_persisted');
+  assert.equal(liveWorkflowReadEnvelope.permissions.enforcesRbac, false);
+  assert.equal(liveWorkflowReadEnvelope.data.disabledBehaviorFlags.emitsEvents, false);
+  assert.equal(liveWorkflowReadEnvelope.data.disabledBehaviorFlags.routesRealWorkflows, false);
+
+  const liveWorkflowStartResponse = await fetch(`${startedDevM04WorkflowStateListener.url}/__aura/dev/m04/synthetic-workflow-state`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      action: 'start_synthetic_workflow_preview',
+      workflowKey: 'm04.previsit-readiness-preview',
+      actorRoleLabel: 'M04 workflow reviewer',
+      tenantLabel: 'synthetic_tenant_reference_site',
+      requestId: 'live-workflow-state-start'
+    })
+  });
+  const liveWorkflowStartEnvelope = await liveWorkflowStartResponse.json();
+  assert.equal(liveWorkflowStartResponse.status, 200);
+  assert.equal(liveWorkflowStartEnvelope.data.workflowRunCount, 1);
+  assert.equal(liveWorkflowStartEnvelope.auditRef, 'not_persisted');
+
+  const liveWorkflowAssignResponse = await fetch(`${startedDevM04WorkflowStateListener.url}/__aura/dev/m04/synthetic-workflow-state`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      action: 'assign_synthetic_task',
+      taskKey: 'm04-task-previsit-records-ready',
+      ownerRoleLabel: 'MA Pod 2',
+      requestId: 'live-workflow-state-assign'
+    })
+  });
+  const liveWorkflowAssignEnvelope = await liveWorkflowAssignResponse.json();
+  assert.equal(liveWorkflowAssignResponse.status, 200);
+  assert(
+    liveWorkflowAssignEnvelope.data.tasks.some(
+      (task) => task.taskKey === 'm04-task-previsit-records-ready' && task.ownerRoleLabel === 'MA Pod 2'
+    )
+  );
+
+  const liveWorkflowCompleteResponse = await fetch(`${startedDevM04WorkflowStateListener.url}/__aura/dev/m04/synthetic-workflow-state`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      action: 'complete_synthetic_task',
+      taskKey: 'm04-task-previsit-records-ready',
+      outcomeLabel: 'staff_ready_for_human_review',
+      requestId: 'live-workflow-state-complete'
+    })
+  });
+  const liveWorkflowCompleteEnvelope = await liveWorkflowCompleteResponse.json();
+  assert.equal(liveWorkflowCompleteResponse.status, 200);
+  assert.equal(liveWorkflowCompleteEnvelope.data.completedTaskCount, 1);
+  assert.equal(liveWorkflowCompleteEnvelope.data.disabledBehaviorFlags.emitsEvents, false);
+  assert.equal(liveWorkflowCompleteEnvelope.data.disabledBehaviorFlags.persistsWorkflowRecords, false);
+
+  const liveWorkflowUnknownResponse = await fetch(`${startedDevM04WorkflowStateListener.url}/__aura/dev/m04/synthetic-workflow-state`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      action: 'complete_synthetic_task',
+      taskKey: 'Patient Jane Doe MRN 123'
+    })
+  });
+  const liveWorkflowUnknownEnvelope = await liveWorkflowUnknownResponse.json();
+  const liveWorkflowUnknownJson = JSON.stringify(liveWorkflowUnknownEnvelope);
+  assert.equal(liveWorkflowUnknownResponse.status, 400);
+  assert(liveWorkflowUnknownEnvelope.errors.some((error) => error.code === 'SYNTHETIC_WORKFLOW_UNKNOWN_TASK_KEY'));
+  assert.equal(liveWorkflowUnknownJson.includes('Jane Doe'), false);
+  assert.equal(liveWorkflowUnknownJson.includes('MRN 123'), false);
+
+  const liveWorkflowUnsupportedFieldResponse = await fetch(`${startedDevM04WorkflowStateListener.url}/__aura/dev/m04/synthetic-workflow-state`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ action: 'read_workflow_snapshot', patientName: 'Jane Doe' })
+  });
+  const liveWorkflowUnsupportedFieldEnvelope = await liveWorkflowUnsupportedFieldResponse.json();
+  const liveWorkflowUnsupportedFieldJson = JSON.stringify(liveWorkflowUnsupportedFieldEnvelope);
+  assert.equal(liveWorkflowUnsupportedFieldResponse.status, 400);
+  assert(liveWorkflowUnsupportedFieldEnvelope.errors.some((error) => error.code === 'M04_DEV_WORKFLOW_STATE_UNSUPPORTED_FIELD'));
+  assert.equal(liveWorkflowUnsupportedFieldJson.includes('Jane Doe'), false);
+  assert.equal(liveWorkflowUnsupportedFieldJson.includes('patientName'), false);
+
+  const liveWorkflowQueryResponse = await fetch(`${startedDevM04WorkflowStateListener.url}/__aura/dev/m04/synthetic-workflow-state?patient=Jane-Doe`);
+  const liveWorkflowQueryEnvelope = await liveWorkflowQueryResponse.json();
+  const liveWorkflowQueryJson = JSON.stringify(liveWorkflowQueryEnvelope);
+  assert.equal(liveWorkflowQueryResponse.status, 400);
+  assert(liveWorkflowQueryEnvelope.errors.some((error) => error.code === 'M04_DEV_WORKFLOW_STATE_QUERY_NOT_ACCEPTED'));
+  assert.equal(liveWorkflowQueryJson.includes('Jane-Doe'), false);
+
+  const liveWorkflowUnknownRouteResponse = await fetch(`${startedDevM04WorkflowStateListener.url}/patient/Jane-Doe/MRN-123`);
+  const liveWorkflowUnknownRouteEnvelope = await liveWorkflowUnknownRouteResponse.json();
+  const liveWorkflowUnknownRouteJson = JSON.stringify(liveWorkflowUnknownRouteEnvelope);
+  assert.equal(liveWorkflowUnknownRouteResponse.status, 404);
+  assert.equal(liveWorkflowUnknownRouteJson.includes('Jane-Doe'), false);
+  assert.equal(liveWorkflowUnknownRouteJson.includes('MRN-123'), false);
+
+  const liveWorkflowResetResponse = await fetch(`${startedDevM04WorkflowStateListener.url}/__aura/dev/m04/synthetic-workflow-state`, {
+    method: 'DELETE'
+  });
+  const liveWorkflowResetEnvelope = await liveWorkflowResetResponse.json();
+  assert.equal(liveWorkflowResetResponse.status, 200);
+  assert.equal(liveWorkflowResetEnvelope.data.workflowRunCount, 0);
+  assert.equal(liveWorkflowResetEnvelope.data.completedTaskCount, 0);
+} finally {
+  const closeResult = await devM04WorkflowStateListener.close();
+  assert.equal(closeResult.ok, true);
+  const closeAgainResult = await devM04WorkflowStateListener.close();
+  assert.equal(closeAgainResult.ok, true);
+  assert.equal(closeAgainResult.alreadyClosed, true);
+}
+
 const report = buildApiStubRegistryReport();
 assert.equal(report.sourceHealth.generatedSpecGaps, 0);
 assert.equal(report.sourceHealth.productBehaviorImplemented, false);
@@ -2706,6 +2857,127 @@ assert.equal(m07DbProjectionUnknownPreview.taskKey, 'unknown_task_key');
 assert.equal(m07DbProjectionUnknownPreview.rawInputEchoed, false);
 assert(!m07DbProjectionUnknownJson.includes('Synthetic Patient Jane'));
 assert(!m07DbProjectionUnknownJson.includes('MRN 123'));
+
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionPolicy.status, 'resolved');
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionPolicy.specGapId, 'SPEC_GAP-1133');
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionPolicy.selectedTarget, 'm07_synthetic_task_state');
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionPolicy.selectedSourceSqlObject, 'aura.m07_visit_prep_task');
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionPolicy.databasePersistencePilotAuthorized, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionPolicy.implementationAuthorized, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionPolicy.auditRefPolicy, 'not_persisted');
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.syntheticDataOnly, true);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.decisionPacketImplemented, true);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.databasePersistenceImplemented, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.repositoryAdapterConfigured, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.databaseClientConfigured, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.sqlMigrationAdded, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.performsDatabaseAccess, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.performsDatabaseReads, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.performsDatabaseWrites, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.enforcesRbac, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.persistsAuditRecords, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.emitsEvents, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.performsWorkflowRouting, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.performsWriteback, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.sendsPatientCommunications, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.performsClinicalDecisioning, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.performsBillingCodingOrClaimActions, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.performsInfectionControlDecisioning, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.performsAiBehavior, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.productBehaviorImplemented, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionMatrix.length, 6);
+assert(m07SyntheticTaskStateDatabasePersistenceDecisionMatrix.some((decision) => decision.category === 'schema_usage'));
+assert(m07SyntheticTaskStateDatabasePersistenceDecisionMatrix.some((decision) => decision.category === 'tenant_labels'));
+assert(m07SyntheticTaskStateDatabasePersistenceDecisionMatrix.some((decision) => decision.category === 'idempotency'));
+assert(m07SyntheticTaskStateDatabasePersistenceDecisionMatrix.some((decision) => decision.category === 'reset_seed_policy'));
+assert(m07SyntheticTaskStateDatabasePersistenceDecisionMatrix.some((decision) => decision.category === 'audit_boundaries'));
+assert(m07SyntheticTaskStateDatabasePersistenceDecisionMatrix.some((decision) => decision.category === 'rollback_policy'));
+assert(m07SyntheticTaskStateDatabasePersistenceDecisionMatrix.every((decision) => decision.blocksCurrentDurableWrite === true));
+assert(m07SyntheticTaskStateDatabasePersistenceAcceptanceCriteria.every((criterion) => criterion.actualValue === criterion.expectedValue));
+
+const m07DatabasePersistenceDecisionReport = buildM07SyntheticTaskStateDatabasePersistenceDecisionReport();
+assert.equal(validateM07SyntheticTaskStateDatabasePersistenceDecision().ok, true);
+assert.equal(report.m07SyntheticTaskStateDatabasePersistenceDecision.policy.status, 'resolved');
+assert.equal(m07DatabasePersistenceDecisionReport.selectedTarget, 'm07_synthetic_task_state');
+assert.equal(m07DatabasePersistenceDecisionReport.selectedSourceSqlObject, 'aura.m07_visit_prep_task');
+assert.equal(m07DatabasePersistenceDecisionReport.recognizedTaskKeyCount, 5);
+assert.equal(m07DatabasePersistenceDecisionReport.predecessorReadiness.validationOk, true);
+assert.equal(m07DatabasePersistenceDecisionReport.predecessorRowProjection.validationOk, true);
+assert.equal(m07DatabasePersistenceDecisionReport.policy.implementationAuthorized, false);
+assert.equal(m07DatabasePersistenceDecisionReport.policy.databasePersistencePilotAuthorized, false);
+assert.deepEqual(m07DatabasePersistenceDecisionReport.forbiddenMatches, []);
+
+assert.equal(m04DevSyntheticWorkflowStateListenerPolicy.status, 'resolved');
+assert.equal(m04DevSyntheticWorkflowStateListenerPolicy.specGapId, 'SPEC_GAP-1134');
+assert.equal(m04DevSyntheticWorkflowStateListenerPolicy.productionExposureAuthorized, false);
+assert.equal(m04DevSyntheticWorkflowStateListenerPolicy.cloudExposureAuthorized, false);
+assert.equal(m04DevSyntheticWorkflowStateListenerPolicy.auditRefPolicy, 'not_persisted');
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.syntheticDataOnly, true);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.devOnlyWorkflowStateListenerImplemented, true);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.startsServerOnImport, false);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.canStartDevOnlyServerWhenExplicitlyCalled, true);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.bindsOnlyLocalhost, true);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.productionExposureAuthorized, false);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.enforcesRbac, false);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.persistsAuditRecords, false);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.performsDatabaseAccess, false);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.emitsEvents, false);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.consumesEvents, false);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.performsWorkflowRouting, false);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.sendsPatientCommunications, false);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.performsClinicalDecisioning, false);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.performsBillingCodingOrClaimActions, false);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.performsInfectionControlDecisioning, false);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.performsAiBehavior, false);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.productBehaviorImplemented, false);
+assert.equal(m04DevSyntheticWorkflowStateRouteDescriptor.path, '/__aura/dev/m04/synthetic-workflow-state');
+assert.deepEqual(m04DevSyntheticWorkflowStateRouteDescriptor.methods, ['GET', 'POST', 'DELETE']);
+assert.equal(m04DevSyntheticWorkflowStateRouteDescriptor.registeredOnImport, false);
+assert.equal(m04DevSyntheticWorkflowStateRouteDescriptor.registeredWhenDevListenerExplicitlyStarted, true);
+
+const m04DevWorkflowStateReport = buildM04DevSyntheticWorkflowStateListenerReport();
+assert.equal(validateM04DevSyntheticWorkflowStateListener().ok, true);
+assert.equal(report.m04DevSyntheticWorkflowStateListener.policy.status, 'resolved');
+assert.equal(m04DevWorkflowStateReport.routeCount, 1);
+assert.equal(m04DevWorkflowStateReport.readResponse.statusCode, 200);
+assert.equal(m04DevWorkflowStateReport.startResponse.statusCode, 200);
+assert.equal(m04DevWorkflowStateReport.assignResponse.statusCode, 200);
+assert.equal(m04DevWorkflowStateReport.completeResponse.statusCode, 200);
+assert.equal(m04DevWorkflowStateReport.resetResponse.statusCode, 200);
+assert.equal(m04DevWorkflowStateReport.unknownTaskResponse.statusCode, 400);
+assert.equal(m04DevWorkflowStateReport.unsupportedActionResponse.statusCode, 400);
+assert.equal(m04DevWorkflowStateReport.unknownRouteResponse.statusCode, 404);
+assert.equal(m04DevWorkflowStateReport.unsupportedFieldResponse.statusCode, 400);
+assert.deepEqual(m04DevWorkflowStateReport.forbiddenMatches, []);
+assert.equal(m04DevWorkflowStateReport.completeResponse.envelope.auditRef, 'not_persisted');
+assert.equal(m04DevWorkflowStateReport.completeResponse.envelope.permissions.enforcesRbac, false);
+
+const m04DevReadResponse = buildM04DevSyntheticWorkflowStateHttpResponse({
+  method: 'GET',
+  path: '/__aura/dev/m04/synthetic-workflow-state'
+});
+assert.equal(m04DevReadResponse.statusCode, 200);
+assert.equal(m04DevReadResponse.envelope.data.taskCount, 3);
+
+const m04DevUnsupportedFieldResponse = buildM04DevSyntheticWorkflowStateHttpResponse({
+  method: 'POST',
+  path: '/__aura/dev/m04/synthetic-workflow-state',
+  hasBody: true,
+  body: { action: 'read_workflow_snapshot', patientName: 'Jane Doe' }
+});
+const m04DevUnsupportedFieldJson = JSON.stringify(m04DevUnsupportedFieldResponse);
+assert.equal(m04DevUnsupportedFieldResponse.statusCode, 400);
+assert(!m04DevUnsupportedFieldJson.includes('Jane Doe'));
+assert(!m04DevUnsupportedFieldJson.includes('patientName'));
+
+const m04DevNoisyRouteResponse = buildM04DevSyntheticWorkflowStateHttpResponse({
+  method: 'GET',
+  path: '/patient/Jane-Doe/MRN-123'
+});
+const m04DevNoisyRouteJson = JSON.stringify(m04DevNoisyRouteResponse);
+assert.equal(m04DevNoisyRouteResponse.statusCode, 404);
+assert(!m04DevNoisyRouteJson.includes('Jane-Doe'));
+assert(!m04DevNoisyRouteJson.includes('MRN-123'));
 
 const healthStub = getApiOperationStub('getApiV61M07Health');
 assert.equal(healthStub?.operationId, 'getApiV61M07Health');
