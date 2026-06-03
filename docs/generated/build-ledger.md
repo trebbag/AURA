@@ -21,9 +21,85 @@ All real runtime side effects remain disabled until later approved runtime phase
 
 The build ledger records checkpoints, but it does not override the active roadmap files.
 
-## Runtime Transition Checkpoint 64: Correlation Preview, RBAC/Audit Predecision, and Next-20 Pack
+## Runtime Transition Checkpoint 69: M07 Synthetic Task DB-Backed Review Segment
 
 Status: Review.
+
+Branch / PR stack:
+- Current branch: `codex/aura-import-only-event-workflow-runtime`.
+- Existing draft PR: #28, stacked directly on `main`.
+
+Build queue evidence:
+- Checkpoint 64 is marked `Done`.
+- Checkpoints 65-68 are marked `Done`.
+- Checkpoint 69 is marked `Review`.
+- Checkpoints 70-84 remain `Queued`.
+
+Changed files for this checkpoint:
+- `apps/api/src/m07-runtime-transition-checkpoints-65-69.mjs`
+- `apps/api/src/index.mjs`
+- `apps/api/src/index.d.ts`
+- `apps/api/src/api-stubs-smoke.mjs`
+- `apps/web/src/m07-dev-runtime-bridge.mjs`
+- `apps/web/src/product-ui/m07-s01-product-ui-foundation-smoke.mjs`
+- `apps/web/src/product-ui/commercial-readiness-rebaseline-smoke.mjs`
+- `apps/web/src/product-ui/level3-frontend-hardening-smoke.mjs`
+- `apps/web/src/product-ui/level3-responsive-visual-matrix-smoke.mjs`
+- `apps/web/src/product-ui/synthetic-design-system-consolidation-smoke.mjs`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/COMMERCIAL_READINESS_CHECKLIST.md`
+- `docs/spec-gaps/SPEC_GAP-1156-m07-synthetic-task-db-schema-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1157-m07-synthetic-task-sql-migration-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1158-m07-db-adapter-integration-preview.md`
+- `docs/spec-gaps/SPEC_GAP-1159-m07-dev-route-db-backed-synthetic-persistence-pilot.md`
+- `docs/spec-gaps/SPEC_GAP-1160-m07-browser-dev-runtime-db-backed-review-path.md`
+- `docs/generated/build-ledger.md`
+
+Implementation evidence:
+- Added `SPEC_GAP-1156`, selecting Option 1 for using `aura.m07_visit_prep_task` as the source-backed M07 synthetic task-state schema label only.
+- Added `SPEC_GAP-1157`, selecting Option 1 for no SQL migration file, no migration scaffold, no SQL generation, and no SQL execution in this tranche.
+- Added `SPEC_GAP-1158`, selecting Option 1 for import-only adapter integration preview evidence over the process-local synthetic database harness.
+- Added `SPEC_GAP-1159`, selecting Option 1 for the existing explicit-start localhost-only M07 synthetic task-state DB route as the dev pilot.
+- Added `SPEC_GAP-1160`, selecting Option 1 for browser-visible review metadata and request previews only, with local synthetic UI state remaining the default.
+- Added `apps/api/src/m07-runtime-transition-checkpoints-65-69.mjs` with `buildM07RuntimeTransitionCheckpoints65to69Report()` and `validateM07RuntimeTransitionCheckpoints65to69()`.
+- Extended `apps/web/src/m07-dev-runtime-bridge.mjs` with `buildM07BrowserDbBackedReviewPathReport()` and `validateM07BrowserDbBackedReviewPath()`.
+- Updated API and web smoke coverage for schema/migration decision evidence, adapter preview, dev-route pilot evidence, browser fallback/no-transport evidence, PHI-safe output, and disabled runtime flags.
+
+Safety boundary:
+- The only stateful behavior remains process-local synthetic harness state and local browser synthetic UI state.
+- No live database connection, external database access, database client configuration, SQL migration, SQL generation, SQL execution, durable database persistence, production route, cloud route, production browser client transport, browser network call, audit persistence, RBAC enforcement, event emission, event consumption, workflow routing, writeback, patient messaging, payer call, AI execution, clinical behavior, billing behavior, infection-control behavior, or production behavior was added.
+- `auditRef` remains `not_persisted`.
+- Permissions remain visible role scaffolding only.
+
+Focused tests run for this checkpoint:
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm --filter @aura/web test`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+QA / healthcare-safety review:
+- API smoke coverage proves checkpoints 65-69 preserve the selected `aura.m07_visit_prep_task` source object, 30-column/5-index schema evidence, no SQL migration, no SQL generation/execution, blocked adapter execution, process-local repository evidence, explicit-start localhost-only route evidence, and browser review-path metadata with no browser transport.
+- Web smoke coverage proves the M07 browser review path remains visible as metadata/request-preview only, local fallback remains default, no browser network call is configured, no API call is made from the browser UI, no database access occurs from the browser, `auditRef` remains `not_persisted`, and RBAC remains unenforced scaffolding.
+- Healthcare-safety review confirms no PHI, autonomous diagnosis, orders, coding, charges, claims, medical necessity, denial of care, patient messaging, EHR/PM writeback, payer calls, infection-control release, care-program activation, AI execution, audit persistence, RBAC enforcement, workflow routing, event bus behavior, live database access, durable persistence, SQL execution, or production behavior was introduced.
+- `pnpm ci:security` passed the sensitive artifact scan across 1,754 files and reported only the known moderate production-dependency advisory under the high/critical security gate.
+
+Stop condition:
+- Stop for user review at checkpoint 69 before checkpoint 70, M04 workflow DB schema decisions, live database access, production API exposure, real event bus middleware, event producer/consumer wiring, durable event storage, dead-letter persistence, replay execution, workflow workers, RBAC/audit enforcement, integration runtime, AI runtime, or production hardening.
+
+## Runtime Transition Checkpoint 64: Correlation Preview, RBAC/Audit Predecision, and Next-20 Pack
+
+Status: Done.
 
 Branch / PR stack:
 - Current branch: `codex/aura-import-only-event-workflow-runtime`.

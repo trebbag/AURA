@@ -144,6 +144,17 @@ import {
   validateM07DevSyntheticTaskStateDatabaseListener
 } from './m07-dev-synthetic-task-state-db-listener.mjs';
 import {
+  buildM07RuntimeTransitionCheckpoints65to69Report,
+  m07RuntimeTransitionCheckpoints65to69Policy,
+  m07RuntimeTransitionCheckpoints65to69Safety,
+  m07SyntheticTaskBrowserDbBackedReviewPath,
+  m07SyntheticTaskDbAdapterIntegrationPreview,
+  m07SyntheticTaskDbBackedDevRoutePilot,
+  m07SyntheticTaskDbSchemaDecision,
+  m07SyntheticTaskSqlMigrationDecision,
+  validateM07RuntimeTransitionCheckpoints65to69
+} from './m07-runtime-transition-checkpoints-65-69.mjs';
+import {
   buildDevSyntheticEventRuntimeHttpResponse,
   buildDevSyntheticEventRuntimeListenerReport,
   createDevSyntheticEventRuntimeListener,
@@ -254,6 +265,18 @@ export {
   m07DevSyntheticTaskStateDatabaseRouteDescriptor,
   validateM07DevSyntheticTaskStateDatabaseListener
 } from './m07-dev-synthetic-task-state-db-listener.mjs';
+
+export {
+  buildM07RuntimeTransitionCheckpoints65to69Report,
+  m07RuntimeTransitionCheckpoints65to69Policy,
+  m07RuntimeTransitionCheckpoints65to69Safety,
+  m07SyntheticTaskBrowserDbBackedReviewPath,
+  m07SyntheticTaskDbAdapterIntegrationPreview,
+  m07SyntheticTaskDbBackedDevRoutePilot,
+  m07SyntheticTaskDbSchemaDecision,
+  m07SyntheticTaskSqlMigrationDecision,
+  validateM07RuntimeTransitionCheckpoints65to69
+} from './m07-runtime-transition-checkpoints-65-69.mjs';
 
 export {
   buildDevSyntheticEventRuntimeHttpResponse,
@@ -6620,6 +6643,7 @@ export function buildApiStubRegistryReport() {
     m07SyntheticTaskStateDbSeedResetPolicy: buildM07SyntheticTaskStateDbSeedResetReport(),
     m07SyntheticTaskStateDatabaseAdapter: buildM07SyntheticTaskStateDatabaseAdapterReport(),
     m07DevSyntheticTaskStateDatabaseListener: buildM07DevSyntheticTaskStateDatabaseListenerReport(),
+    m07RuntimeTransitionCheckpoints65to69: buildM07RuntimeTransitionCheckpoints65to69Report(),
     m04SyntheticWorkflowPersistenceDecision: buildM04SyntheticWorkflowPersistenceDecisionReport(),
     m04SyntheticWorkflowDatabaseRepository: buildM04SyntheticWorkflowDatabaseRepositoryReport(),
     m04DevSyntheticWorkflowStateListener: buildM04DevSyntheticWorkflowStateListenerReport(),
@@ -7023,6 +7047,48 @@ export function validateApiStubRegistry() {
       report.m07DevSyntheticTaskStateDatabaseListener.safety.performsWorkflowRouting === false &&
       report.m07DevSyntheticTaskStateDatabaseListener.safety.productBehaviorImplemented === false &&
       validateM07DevSyntheticTaskStateDatabaseListener().ok === true &&
+      report.m07RuntimeTransitionCheckpoints65to69.policy.status === 'resolved' &&
+      report.m07RuntimeTransitionCheckpoints65to69.policy.specGapIds.length === 5 &&
+      report.m07RuntimeTransitionCheckpoints65to69.checkpointCount === 5 &&
+      report.m07RuntimeTransitionCheckpoints65to69.checkpoints.map((checkpoint) => checkpoint.checkpoint).join('|') ===
+        '65|66|67|68|69' &&
+      report.m07RuntimeTransitionCheckpoints65to69.sourceSqlObject === 'aura.m07_visit_prep_task' &&
+      report.m07RuntimeTransitionCheckpoints65to69.recognizedTaskKeyCount === 5 &&
+      report.m07RuntimeTransitionCheckpoints65to69.schemaEvidence.sourceColumnCount === 30 &&
+      report.m07RuntimeTransitionCheckpoints65to69.schemaEvidence.sourceIndexCount === 5 &&
+      report.m07RuntimeTransitionCheckpoints65to69.migrationEvidence.migrationFileAdded === false &&
+      report.m07RuntimeTransitionCheckpoints65to69.migrationEvidence.sqlStatementGenerated === false &&
+      report.m07RuntimeTransitionCheckpoints65to69.migrationEvidence.sqlStatementExecuted === false &&
+      report.m07RuntimeTransitionCheckpoints65to69.adapterIntegrationEvidence.adapterValidationOk === true &&
+      report.m07RuntimeTransitionCheckpoints65to69.adapterIntegrationEvidence.blockedPreview.ok === false &&
+      report.m07RuntimeTransitionCheckpoints65to69.processLocalRepositoryEvidence.repositoryValidationOk === true &&
+      report.m07RuntimeTransitionCheckpoints65to69.processLocalRepositoryEvidence.rowCount === 5 &&
+      report.m07RuntimeTransitionCheckpoints65to69.processLocalRepositoryEvidence.rollbackProbeOk === true &&
+      report.m07RuntimeTransitionCheckpoints65to69.devRoutePilotEvidence.listenerValidationOk === true &&
+      report.m07RuntimeTransitionCheckpoints65to69.devRoutePilotEvidence.routeCount === 1 &&
+      report.m07RuntimeTransitionCheckpoints65to69.devRoutePilotEvidence.readStatusCode === 200 &&
+      report.m07RuntimeTransitionCheckpoints65to69.devRoutePilotEvidence.markStatusCode === 200 &&
+      report.m07RuntimeTransitionCheckpoints65to69.devRoutePilotEvidence.auditRef === 'not_persisted' &&
+      report.m07RuntimeTransitionCheckpoints65to69.devRoutePilotEvidence.enforcesRbac === false &&
+      report.m07RuntimeTransitionCheckpoints65to69.devRoutePilotEvidence.startsServerOnImport === false &&
+      report.m07RuntimeTransitionCheckpoints65to69.devRoutePilotEvidence.productionExposedRouteCount === 0 &&
+      report.m07RuntimeTransitionCheckpoints65to69.browserReviewPathEvidence.browserTransportConfigured === false &&
+      report.m07RuntimeTransitionCheckpoints65to69.browserReviewPathEvidence.performsNetworkCalls === false &&
+      report.m07RuntimeTransitionCheckpoints65to69.browserReviewPathEvidence.requestPreview.previewOnly === true &&
+      report.m07RuntimeTransitionCheckpoints65to69.forbiddenMatches.length === 0 &&
+      report.m07RuntimeTransitionCheckpoints65to69.auditRef === 'not_persisted' &&
+      report.m07RuntimeTransitionCheckpoints65to69.permissions.enforcesRbac === false &&
+      report.m07RuntimeTransitionCheckpoints65to69.safety.processLocalSyntheticDatabaseHarnessUsed === true &&
+      report.m07RuntimeTransitionCheckpoints65to69.safety.liveDatabaseConnectionConfigured === false &&
+      report.m07RuntimeTransitionCheckpoints65to69.safety.sqlMigrationAdded === false &&
+      report.m07RuntimeTransitionCheckpoints65to69.safety.sqlStatementExecuted === false &&
+      report.m07RuntimeTransitionCheckpoints65to69.safety.browserNetworkCallsConfigured === false &&
+      report.m07RuntimeTransitionCheckpoints65to69.safety.persistsAuditRecords === false &&
+      report.m07RuntimeTransitionCheckpoints65to69.safety.enforcesRbac === false &&
+      report.m07RuntimeTransitionCheckpoints65to69.safety.emitsEvents === false &&
+      report.m07RuntimeTransitionCheckpoints65to69.safety.performsWorkflowRouting === false &&
+      report.m07RuntimeTransitionCheckpoints65to69.safety.productBehaviorImplemented === false &&
+      validateM07RuntimeTransitionCheckpoints65to69().ok === true &&
       report.m04SyntheticWorkflowPersistenceDecision.policy.status === 'resolved' &&
       report.m04SyntheticWorkflowPersistenceDecision.policy.specGapId === 'SPEC_GAP-1143' &&
       report.m04SyntheticWorkflowPersistenceDecision.sourceSqlObjects.length === 5 &&

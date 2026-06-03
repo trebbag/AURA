@@ -64,6 +64,13 @@ import {
   m07DevSyntheticTaskStateDatabaseListenerPolicy,
   m07DevSyntheticTaskStateDatabaseListenerSafety,
   m07DevSyntheticTaskStateDatabaseRouteDescriptor,
+  m07RuntimeTransitionCheckpoints65to69Policy,
+  m07RuntimeTransitionCheckpoints65to69Safety,
+  m07SyntheticTaskBrowserDbBackedReviewPath,
+  m07SyntheticTaskDbAdapterIntegrationPreview,
+  m07SyntheticTaskDbBackedDevRoutePilot,
+  m07SyntheticTaskDbSchemaDecision,
+  m07SyntheticTaskSqlMigrationDecision,
   m04SyntheticWorkflowPersistenceDecisionPolicy,
   m04SyntheticWorkflowPersistenceDecisionSafety,
   m04SyntheticWorkflowDatabaseRepositoryPolicy,
@@ -166,6 +173,7 @@ import {
   buildM07SyntheticTaskStateDatabaseAdapterReport,
   buildM07DevSyntheticTaskStateDatabaseHttpResponse,
   buildM07DevSyntheticTaskStateDatabaseListenerReport,
+  buildM07RuntimeTransitionCheckpoints65to69Report,
   buildM04SyntheticWorkflowPersistenceDecisionReport,
   buildM04SyntheticWorkflowDatabaseRepositoryReport,
   buildM04SyntheticEventWorkflowCorrelationDecisionReport,
@@ -241,6 +249,7 @@ import {
   validateM07SyntheticTaskStateDbSeedResetPolicy,
   validateM07SyntheticTaskStateDatabaseAdapter,
   validateM07DevSyntheticTaskStateDatabaseListener,
+  validateM07RuntimeTransitionCheckpoints65to69,
   validateM04SyntheticWorkflowPersistenceDecision,
   validateM04SyntheticWorkflowDatabaseRepository,
   validateM04SyntheticEventWorkflowCorrelationDecision,
@@ -3459,6 +3468,84 @@ assert.equal(m07DevDbListenerReport.routeCount, 1);
 assert.equal(m07DevDbListenerReport.reviewedRowCountAfterRepeat, 1);
 assert.equal(m07DevDbListenerReport.idempotencyRecordCountAfterRepeat, 1);
 assert.deepEqual(m07DevDbListenerReport.forbiddenMatches, []);
+
+assert.equal(m07RuntimeTransitionCheckpoints65to69Policy.status, 'resolved');
+assert.deepEqual(m07RuntimeTransitionCheckpoints65to69Policy.specGapIds, [
+  'SPEC_GAP-1156',
+  'SPEC_GAP-1157',
+  'SPEC_GAP-1158',
+  'SPEC_GAP-1159',
+  'SPEC_GAP-1160'
+]);
+assert.equal(m07RuntimeTransitionCheckpoints65to69Policy.sourceSqlObject, 'aura.m07_visit_prep_task');
+assert.equal(m07RuntimeTransitionCheckpoints65to69Policy.routePath, '/__aura/dev/m07/synthetic-task-state-db');
+assert.equal(m07RuntimeTransitionCheckpoints65to69Safety.syntheticDataOnly, true);
+assert.equal(m07RuntimeTransitionCheckpoints65to69Safety.checkpointPackImplemented, true);
+assert.equal(m07RuntimeTransitionCheckpoints65to69Safety.processLocalSyntheticDatabaseHarnessUsed, true);
+assert.equal(m07RuntimeTransitionCheckpoints65to69Safety.liveDatabaseConnectionConfigured, false);
+assert.equal(m07RuntimeTransitionCheckpoints65to69Safety.sqlMigrationAdded, false);
+assert.equal(m07RuntimeTransitionCheckpoints65to69Safety.sqlStatementExecuted, false);
+assert.equal(m07RuntimeTransitionCheckpoints65to69Safety.durableDatabasePersistenceImplemented, false);
+assert.equal(m07RuntimeTransitionCheckpoints65to69Safety.browserNetworkCallsConfigured, false);
+assert.equal(m07RuntimeTransitionCheckpoints65to69Safety.persistsAuditRecords, false);
+assert.equal(m07RuntimeTransitionCheckpoints65to69Safety.enforcesRbac, false);
+assert.equal(m07RuntimeTransitionCheckpoints65to69Safety.emitsEvents, false);
+assert.equal(m07RuntimeTransitionCheckpoints65to69Safety.performsWorkflowRouting, false);
+assert.equal(m07RuntimeTransitionCheckpoints65to69Safety.productBehaviorImplemented, false);
+
+assert.equal(m07SyntheticTaskDbSchemaDecision.specGapId, 'SPEC_GAP-1156');
+assert.equal(m07SyntheticTaskDbSchemaDecision.sourceSqlObject, 'aura.m07_visit_prep_task');
+assert.equal(m07SyntheticTaskDbSchemaDecision.sourceColumnCountExpected, 30);
+assert.equal(m07SyntheticTaskDbSchemaDecision.sourceIndexCountExpected, 5);
+assert.equal(m07SyntheticTaskDbSchemaDecision.durablePersistenceAuthorized, false);
+assert.equal(m07SyntheticTaskSqlMigrationDecision.specGapId, 'SPEC_GAP-1157');
+assert.equal(m07SyntheticTaskSqlMigrationDecision.migrationFileAdded, false);
+assert.equal(m07SyntheticTaskSqlMigrationDecision.sqlStatementGenerated, false);
+assert.equal(m07SyntheticTaskSqlMigrationDecision.sqlStatementExecuted, false);
+assert.equal(m07SyntheticTaskDbAdapterIntegrationPreview.specGapId, 'SPEC_GAP-1158');
+assert.equal(m07SyntheticTaskDbAdapterIntegrationPreview.previewDoesNotExecuteSql, true);
+assert.equal(m07SyntheticTaskDbAdapterIntegrationPreview.previewDoesNotOpenConnection, true);
+assert.equal(m07SyntheticTaskDbBackedDevRoutePilot.specGapId, 'SPEC_GAP-1159');
+assert.equal(m07SyntheticTaskDbBackedDevRoutePilot.routePath, '/__aura/dev/m07/synthetic-task-state-db');
+assert.equal(m07SyntheticTaskDbBackedDevRoutePilot.startsServerOnImport, false);
+assert.equal(m07SyntheticTaskDbBackedDevRoutePilot.liveDatabaseConnectionConfigured, false);
+assert.equal(m07SyntheticTaskBrowserDbBackedReviewPath.specGapId, 'SPEC_GAP-1160');
+assert.equal(m07SyntheticTaskBrowserDbBackedReviewPath.browserTransportConfigured, false);
+assert.equal(m07SyntheticTaskBrowserDbBackedReviewPath.performsNetworkCalls, false);
+assert.equal(m07SyntheticTaskBrowserDbBackedReviewPath.localFallbackRemainsDefault, true);
+
+const m07RuntimeCheckpoint69Report = buildM07RuntimeTransitionCheckpoints65to69Report();
+assert.equal(validateM07RuntimeTransitionCheckpoints65to69().ok, true);
+assert.equal(report.m07RuntimeTransitionCheckpoints65to69.policy.status, 'resolved');
+assert.equal(m07RuntimeCheckpoint69Report.checkpointCount, 5);
+assert.equal(m07RuntimeCheckpoint69Report.checkpoints.map((checkpoint) => checkpoint.checkpoint).join('|'), '65|66|67|68|69');
+assert.equal(m07RuntimeCheckpoint69Report.recognizedTaskKeyCount, 5);
+assert.equal(m07RuntimeCheckpoint69Report.schemaEvidence.sourceColumnCount, 30);
+assert.equal(m07RuntimeCheckpoint69Report.schemaEvidence.sourceIndexCount, 5);
+assert.equal(m07RuntimeCheckpoint69Report.schemaEvidence.candidateRowCount, 5);
+assert.equal(m07RuntimeCheckpoint69Report.migrationEvidence.migrationFileAdded, false);
+assert.equal(m07RuntimeCheckpoint69Report.migrationEvidence.sqlStatementGenerated, false);
+assert.equal(m07RuntimeCheckpoint69Report.migrationEvidence.sqlStatementExecuted, false);
+assert.equal(m07RuntimeCheckpoint69Report.adapterIntegrationEvidence.adapterValidationOk, true);
+assert.equal(m07RuntimeCheckpoint69Report.adapterIntegrationEvidence.blockedPreview.ok, false);
+assert.equal(m07RuntimeCheckpoint69Report.adapterIntegrationEvidence.blockedPreview.performsDatabaseAccess, false);
+assert.equal(m07RuntimeCheckpoint69Report.processLocalRepositoryEvidence.repositoryValidationOk, true);
+assert.equal(m07RuntimeCheckpoint69Report.processLocalRepositoryEvidence.rowCount, 5);
+assert.equal(m07RuntimeCheckpoint69Report.processLocalRepositoryEvidence.rollbackProbeOk, true);
+assert.equal(m07RuntimeCheckpoint69Report.devRoutePilotEvidence.listenerValidationOk, true);
+assert.equal(m07RuntimeCheckpoint69Report.devRoutePilotEvidence.routeCount, 1);
+assert.equal(m07RuntimeCheckpoint69Report.devRoutePilotEvidence.readStatusCode, 200);
+assert.equal(m07RuntimeCheckpoint69Report.devRoutePilotEvidence.markStatusCode, 200);
+assert.equal(m07RuntimeCheckpoint69Report.devRoutePilotEvidence.auditRef, 'not_persisted');
+assert.equal(m07RuntimeCheckpoint69Report.devRoutePilotEvidence.enforcesRbac, false);
+assert.equal(m07RuntimeCheckpoint69Report.devRoutePilotEvidence.startsServerOnImport, false);
+assert.equal(m07RuntimeCheckpoint69Report.devRoutePilotEvidence.productionExposedRouteCount, 0);
+assert.equal(m07RuntimeCheckpoint69Report.browserReviewPathEvidence.browserTransportConfigured, false);
+assert.equal(m07RuntimeCheckpoint69Report.browserReviewPathEvidence.performsNetworkCalls, false);
+assert.equal(m07RuntimeCheckpoint69Report.browserReviewPathEvidence.requestPreview.previewOnly, true);
+assert.deepEqual(m07RuntimeCheckpoint69Report.forbiddenMatches, []);
+assert.equal(m07RuntimeCheckpoint69Report.auditRef, 'not_persisted');
+assert.equal(m07RuntimeCheckpoint69Report.permissions.enforcesRbac, false);
 
 assert.equal(m04SyntheticWorkflowPersistenceDecisionPolicy.status, 'resolved');
 assert.equal(m04SyntheticWorkflowPersistenceDecisionPolicy.specGapId, 'SPEC_GAP-1143');

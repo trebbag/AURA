@@ -43,6 +43,9 @@ Remaining conservative review needs:
 - RBAC/audit runtime predecision evidence exists in `SPEC_GAP-1153` and `apps/api/src/index.mjs`; enforceable RBAC, token validation, denied-action audit writes, audit/access-log persistence, identity calls, database access, and production behavior remain blocked.
 - Dev-route RBAC/audit metadata hardening evidence exists in `SPEC_GAP-1154` and `apps/api/src/index.mjs`; the current synthetic dev routes preserve `auditRef: not_persisted`, visible permission scaffolding only, safe unsupported-action responses, no active routes on import, and zero production route exposure.
 - Runtime transition next-20 decision-pack evidence exists in `SPEC_GAP-1155` and `apps/api/src/index.mjs`; checkpoints 65-84 are recommendation-only and do not authorize database migrations, live DB access, event bus behavior, replay execution, workflow workers, RBAC enforcement, audit persistence, or production behavior.
+- M07 synthetic task DB schema and migration decision evidence exists in `SPEC_GAP-1156`, `SPEC_GAP-1157`, and `apps/api/src/m07-runtime-transition-checkpoints-65-69.mjs`; `aura.m07_visit_prep_task` is used as a source-backed label only, no SQL migration scaffold is added, and no SQL is generated or executed.
+- M07 DB adapter integration preview and dev-route pilot evidence exists in `SPEC_GAP-1158`, `SPEC_GAP-1159`, `apps/api/src/m07-runtime-transition-checkpoints-65-69.mjs`, and `apps/api/src/m07-dev-synthetic-task-state-db-listener.mjs`; the route remains explicit-start, localhost-only, process-local, synthetic-only, and not a public API route, live DB route, or production listener.
+- M07 browser DB-backed review path evidence exists in `SPEC_GAP-1160` and `apps/web/src/m07-dev-runtime-bridge.mjs`; the browser review path is metadata/request-preview only, keeps local fallback as the default, and has no browser network transport configured.
 
 ## Product/UI completeness
 

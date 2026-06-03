@@ -10,7 +10,7 @@ import { preVisitHuddleItems } from '../fixtures/previsit-huddle-items.js';
 import { preVisitReadinessScores } from '../fixtures/previsit-readiness-scores.js';
 import { preVisitSyntheticTasks } from '../fixtures/previsit-synthetic-tasks.js';
 import { preVisitSyntheticVisits } from '../fixtures/previsit-synthetic-visits.js';
-import { validateM07DevRuntimeBridge } from '../m07-dev-runtime-bridge.mjs';
+import { buildM07BrowserDbBackedReviewPathReport, validateM07BrowserDbBackedReviewPath, validateM07DevRuntimeBridge } from '../m07-dev-runtime-bridge.mjs';
 import { getPreVisitRouteShellBySlug } from '../previsit-shells.mjs';
 import {
   buildSyntheticPreVisitInitialState,
@@ -87,6 +87,17 @@ for (const forbiddenPhi of ['MRN', 'DOB', 'SSN', 'phone', 'email', 'address', 'm
 
 const initialState = buildSyntheticPreVisitInitialState();
 assert.equal(validateM07DevRuntimeBridge().ok, true);
+const dbBackedReviewPathReport = buildM07BrowserDbBackedReviewPathReport();
+assert.equal(validateM07BrowserDbBackedReviewPath().ok, true);
+assert.equal(dbBackedReviewPathReport.policy.specGapId, 'SPEC_GAP-1160');
+assert.equal(dbBackedReviewPathReport.routePath, '/__aura/dev/m07/synthetic-task-state-db');
+assert.equal(dbBackedReviewPathReport.requestPreview.previewOnly, true);
+assert.equal(dbBackedReviewPathReport.disabledBehaviorFlags.browserTransportConfigured, false);
+assert.equal(dbBackedReviewPathReport.disabledBehaviorFlags.performsNetworkCalls, false);
+assert.equal(dbBackedReviewPathReport.disabledBehaviorFlags.callsApi, false);
+assert.equal(dbBackedReviewPathReport.disabledBehaviorFlags.performsDatabaseAccess, false);
+assert.equal(dbBackedReviewPathReport.auditRef, 'not_persisted');
+assert.equal(dbBackedReviewPathReport.permissions.enforcesRbac, false);
 assert.equal(initialState.devRuntimeBridge.routePath, '/__aura/dev/m07/synthetic-task-state-db');
 assert.equal(initialState.devRuntimeBridge.disabledBehaviorFlags.performsNetworkCalls, false);
 assert.equal(initialState.devRuntimeBridge.disabledBehaviorFlags.performsDatabaseAccess, false);

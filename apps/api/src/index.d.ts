@@ -125,6 +125,7 @@ export interface ApiStubRegistryReport {
   m07SyntheticTaskStateDbSeedResetPolicy: Readonly<Record<string, unknown>>;
   m07SyntheticTaskStateDatabaseAdapter: Readonly<Record<string, unknown>>;
   m07DevSyntheticTaskStateDatabaseListener: Readonly<Record<string, unknown>>;
+  m07RuntimeTransitionCheckpoints65to69: Readonly<Record<string, unknown>>;
   m04SyntheticWorkflowPersistenceDecision: Readonly<Record<string, unknown>>;
   m04SyntheticWorkflowDatabaseRepository: Readonly<Record<string, unknown>>;
   m04DevSyntheticWorkflowStateListener: Readonly<Record<string, unknown>>;
@@ -325,6 +326,13 @@ export declare const m07SyntheticTaskStateDatabaseAdapterPolicy: Readonly<Record
 export declare const m07DevSyntheticTaskStateDatabaseListenerSafety: Readonly<Record<string, boolean>>;
 export declare const m07DevSyntheticTaskStateDatabaseListenerPolicy: Readonly<Record<string, unknown>>;
 export declare const m07DevSyntheticTaskStateDatabaseRouteDescriptor: Readonly<Record<string, unknown>>;
+export declare const m07RuntimeTransitionCheckpoints65to69Safety: Readonly<Record<string, boolean>>;
+export declare const m07RuntimeTransitionCheckpoints65to69Policy: Readonly<Record<string, unknown>>;
+export declare const m07SyntheticTaskDbSchemaDecision: Readonly<Record<string, unknown>>;
+export declare const m07SyntheticTaskSqlMigrationDecision: Readonly<Record<string, unknown>>;
+export declare const m07SyntheticTaskDbAdapterIntegrationPreview: Readonly<Record<string, unknown>>;
+export declare const m07SyntheticTaskDbBackedDevRoutePilot: Readonly<Record<string, unknown>>;
+export declare const m07SyntheticTaskBrowserDbBackedReviewPath: Readonly<Record<string, unknown>>;
 export declare const m04SyntheticWorkflowPersistenceDecisionSafety: Readonly<Record<string, boolean>>;
 export declare const m04SyntheticWorkflowPersistenceDecisionPolicy: Readonly<Record<string, unknown>>;
 export declare const m04SyntheticWorkflowPersistenceDecisionMatrix: readonly Readonly<Record<string, unknown>>[];
@@ -499,6 +507,8 @@ export declare function createM07DevSyntheticTaskStateDatabaseListener(
 ): Readonly<Record<string, unknown>>;
 export declare function buildM07DevSyntheticTaskStateDatabaseListenerReport(): Readonly<Record<string, unknown>>;
 export declare function validateM07DevSyntheticTaskStateDatabaseListener(): Readonly<Record<string, unknown>>;
+export declare function buildM07RuntimeTransitionCheckpoints65to69Report(): Readonly<Record<string, unknown>>;
+export declare function validateM07RuntimeTransitionCheckpoints65to69(): Readonly<Record<string, unknown>>;
 export declare function buildM04SyntheticWorkflowPersistenceDecisionReport(): Readonly<Record<string, unknown>>;
 export declare function validateM04SyntheticWorkflowPersistenceDecision(): Readonly<Record<string, unknown>>;
 export declare function handleM04SyntheticWorkflowDatabaseRequest(
@@ -650,6 +660,13 @@ declare const defaultExport: Readonly<{
   m07DevSyntheticTaskStateDatabaseListenerPolicy: typeof m07DevSyntheticTaskStateDatabaseListenerPolicy;
   m07DevSyntheticTaskStateDatabaseListenerSafety: typeof m07DevSyntheticTaskStateDatabaseListenerSafety;
   m07DevSyntheticTaskStateDatabaseRouteDescriptor: typeof m07DevSyntheticTaskStateDatabaseRouteDescriptor;
+  m07RuntimeTransitionCheckpoints65to69Policy: typeof m07RuntimeTransitionCheckpoints65to69Policy;
+  m07RuntimeTransitionCheckpoints65to69Safety: typeof m07RuntimeTransitionCheckpoints65to69Safety;
+  m07SyntheticTaskBrowserDbBackedReviewPath: typeof m07SyntheticTaskBrowserDbBackedReviewPath;
+  m07SyntheticTaskDbAdapterIntegrationPreview: typeof m07SyntheticTaskDbAdapterIntegrationPreview;
+  m07SyntheticTaskDbBackedDevRoutePilot: typeof m07SyntheticTaskDbBackedDevRoutePilot;
+  m07SyntheticTaskDbSchemaDecision: typeof m07SyntheticTaskDbSchemaDecision;
+  m07SyntheticTaskSqlMigrationDecision: typeof m07SyntheticTaskSqlMigrationDecision;
   m04SyntheticWorkflowPersistenceDecisionPolicy: typeof m04SyntheticWorkflowPersistenceDecisionPolicy;
   m04SyntheticWorkflowPersistenceDecisionSafety: typeof m04SyntheticWorkflowPersistenceDecisionSafety;
   m04SyntheticWorkflowPersistenceDecisionMatrix: typeof m04SyntheticWorkflowPersistenceDecisionMatrix;
@@ -752,6 +769,7 @@ declare const defaultExport: Readonly<{
   buildM07SyntheticTaskStateDatabaseAdapterReport: typeof buildM07SyntheticTaskStateDatabaseAdapterReport;
   buildM07DevSyntheticTaskStateDatabaseHttpResponse: typeof buildM07DevSyntheticTaskStateDatabaseHttpResponse;
   buildM07DevSyntheticTaskStateDatabaseListenerReport: typeof buildM07DevSyntheticTaskStateDatabaseListenerReport;
+  buildM07RuntimeTransitionCheckpoints65to69Report: typeof buildM07RuntimeTransitionCheckpoints65to69Report;
   buildM04SyntheticWorkflowPersistenceDecisionReport: typeof buildM04SyntheticWorkflowPersistenceDecisionReport;
   buildM04SyntheticWorkflowDatabaseRepositoryReport: typeof buildM04SyntheticWorkflowDatabaseRepositoryReport;
   resetM04SyntheticWorkflowDatabaseRepository: typeof resetM04SyntheticWorkflowDatabaseRepository;
@@ -821,6 +839,7 @@ declare const defaultExport: Readonly<{
   validateM07SyntheticTaskStateDbSeedResetPolicy: typeof validateM07SyntheticTaskStateDbSeedResetPolicy;
   validateM07SyntheticTaskStateDatabaseAdapter: typeof validateM07SyntheticTaskStateDatabaseAdapter;
   validateM07DevSyntheticTaskStateDatabaseListener: typeof validateM07DevSyntheticTaskStateDatabaseListener;
+  validateM07RuntimeTransitionCheckpoints65to69: typeof validateM07RuntimeTransitionCheckpoints65to69;
   validateM04SyntheticWorkflowPersistenceDecision: typeof validateM04SyntheticWorkflowPersistenceDecision;
   validateM04SyntheticWorkflowDatabaseRepository: typeof validateM04SyntheticWorkflowDatabaseRepository;
   validateM04DevSyntheticWorkflowStateHardening: typeof validateM04DevSyntheticWorkflowStateHardening;
