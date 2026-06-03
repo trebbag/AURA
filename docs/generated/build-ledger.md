@@ -21,7 +21,7 @@ All real runtime side effects remain disabled until later approved runtime phase
 
 The build ledger records checkpoints, but it does not override the active roadmap files.
 
-## M04 Workflow DB Harness + Synthetic Event Persistence / Replay / Correlation Decisions
+## Runtime Transition Checkpoint 64: Correlation Preview, RBAC/Audit Predecision, and Next-20 Pack
 
 Status: Review.
 
@@ -30,9 +30,88 @@ Branch / PR stack:
 - Existing draft PR: #28, stacked directly on `main`.
 
 Build queue evidence:
+- Checkpoints 45-60 are marked `Done`.
+- Checkpoints 61-63 are marked `Done`.
+- Checkpoint 64 is marked `Review`.
+- Checkpoints 65-84 are listed as `Queued` recommendation-only items.
+
+Changed files for this checkpoint:
+- `apps/api/src/index.mjs`
+- `apps/api/src/index.d.ts`
+- `apps/api/src/api-stubs-smoke.mjs`
+- `apps/web/src/product-ui/commercial-readiness-rebaseline-smoke.mjs`
+- `apps/web/src/product-ui/level3-frontend-hardening-smoke.mjs`
+- `apps/web/src/product-ui/level3-responsive-visual-matrix-smoke.mjs`
+- `apps/web/src/product-ui/synthetic-design-system-consolidation-smoke.mjs`
+- `packages/workflows/src/index.mjs`
+- `packages/workflows/src/index.d.ts`
+- `packages/workflows/src/workflow-runtime-smoke.mjs`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/COMMERCIAL_READINESS_CHECKLIST.md`
+- `docs/spec-gaps/SPEC_GAP-1152-event-to-workflow-correlation-preview.md`
+- `docs/spec-gaps/SPEC_GAP-1153-rbac-audit-runtime-predecision.md`
+- `docs/spec-gaps/SPEC_GAP-1154-dev-route-rbac-audit-metadata-hardening.md`
+- `docs/spec-gaps/SPEC_GAP-1155-runtime-transition-review-next-20-decision-pack.md`
+- `docs/generated/build-ledger.md`
+
+Implementation evidence:
+- Added `SPEC_GAP-1152`, selecting Option 1 for import-only event-to-workflow correlation preview labels. `packages/workflows/src/index.mjs` exposes `previewM04SyntheticEventWorkflowCorrelation()`, `buildM04SyntheticEventWorkflowCorrelationPreviewReport()`, and `validateM04SyntheticEventWorkflowCorrelationPreview()`.
+- Added `SPEC_GAP-1153`, selecting Option 1 for a metadata-only RBAC/audit runtime predecision. `apps/api/src/index.mjs` exposes `buildApiSyntheticRuntimeRbacAuditPredecisionReport()` and `validateApiSyntheticRuntimeRbacAuditPredecision()`.
+- Added `SPEC_GAP-1154`, selecting Option 1 for cross-route dev runtime RBAC/audit metadata hardening. The API aggregate report proves the M07 synthetic task-state DB route, M04 synthetic workflow-state route, and synthetic event runtime route keep `auditRef: not_persisted`, permission scaffolding only, safe unsupported-action responses, no active routes on import, and zero production route exposure.
+- Added `SPEC_GAP-1155`, selecting Option 1 for a review package and next-20 decision pack. The API package exposes `apiRuntimeTransitionNext20DecisionQueue`, `buildApiRuntimeTransitionNext20DecisionPackReport()`, and `validateApiRuntimeTransitionNext20DecisionPack()`.
+- Updated `BUILD_QUEUE.md` so checkpoints 60-63 are `Done`, checkpoint 64 is `Review`, and checkpoints 65-84 are queued recommendations.
+- Updated `CURRENT_ACTIVE_BUILD.md` to stop at checkpoint 64 before database migrations, live database access, production API exposure, event bus behavior, replay execution, workflow workers, RBAC enforcement, audit persistence, integration runtime, AI runtime, or production hardening.
+- Updated `COMMERCIAL_READINESS_CHECKLIST.md` with conservative evidence for checkpoints 61-64 while keeping backend/runtime/API/RBAC/audit/workflow/event production readiness unchecked.
+
+Safety boundary:
+- Event-to-workflow correlation preview is metadata only. It links source-backed event names, workflow labels, task labels, source references, and disabled behavior flags only.
+- RBAC/audit work is predecision and metadata hardening only. It does not validate tokens, call identity systems, enforce RBAC/ABAC, create denied-action audit records, persist audit/access logs, access databases, or authorize/deny real actions.
+- The next-20 decision pack is recommendation-only. It does not authorize actual database migrations, live DB access, SQL execution, event bus middleware, event producer/consumer wiring, replay execution, workflow workers, RBAC enforcement, audit persistence, or production behavior.
+- `auditRef` remains `not_persisted`.
+- Permissions remain visible role scaffolding only.
+
+Focused tests run for this checkpoint:
+- `pnpm --filter @aura/workflows test`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/workflows lint`
+- `pnpm --filter @aura/workflows typecheck`
+- `pnpm --filter @aura/workflows build`
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api build`
+- `pnpm --filter @aura/web test`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+QA / healthcare-safety review:
+- Workflow smoke coverage proves known correlation previews return labels only, unknown/noisy event names fail safely without raw-value echo, and no event emission, event consumption, workflow advancement, persistence, worker activation, RBAC enforcement, audit persistence, or product behavior is introduced.
+- API smoke coverage proves RBAC/audit predecision evidence stays metadata-only and dev-route hardening preserves `auditRef: not_persisted`, permission scaffolding only, safe unsupported-action responses, no active routes on import, and zero production exposure.
+- Healthcare-safety review confirms no PHI, autonomous diagnosis, orders, coding, charges, claims, medical necessity, denial of care, patient messaging, EHR/PM writeback, payer calls, infection-control release, care-program activation, AI execution, audit persistence, RBAC enforcement, workflow routing, event bus behavior, durable persistence, or production behavior was introduced.
+- The web smoke allowlists were updated so product/frontend review smokes recognize the checkpoint 64 active-build label while preserving their runtime-boundary checks.
+- `pnpm ci:security` passed the sensitive artifact scan across 1,748 files and reported only the known moderate production-dependency advisory under the high/critical security gate.
+
+Stop condition:
+- Stop for user review at checkpoint 64 before checkpoint 65, database migration decisions, live database access, production API exposure, real event bus middleware, event producer/consumer wiring, durable event storage, dead-letter persistence, replay execution, workflow workers, RBAC/audit enforcement, integration runtime, AI runtime, or production hardening.
+
+## M04 Workflow DB Harness + Synthetic Event Persistence / Replay / Correlation Decisions
+
+Status: Done.
+
+Branch / PR stack:
+- Current branch: `codex/aura-import-only-event-workflow-runtime`.
+- Existing draft PR: #28, stacked directly on `main`.
+
+Build queue evidence:
 - Checkpoints 45-51 are marked `Done`.
-- Checkpoints 52-59 are marked `Done`.
-- Checkpoint 60 is marked `Review`.
+- Checkpoints 52-60 are marked `Done`.
 
 Changed files for this checkpoint:
 - `.gitignore`
@@ -113,7 +192,7 @@ QA / healthcare-safety review:
 - `pnpm ci:security` passed the sensitive artifact scan across 1,744 files and reported only the known moderate production-dependency advisory under the high/critical security gate.
 
 Stop condition:
-- Stop for user review at checkpoint 60 before checkpoint 61, event-to-workflow correlation preview implementation, production database persistence, production API exposure, real event bus middleware, event producer/consumer wiring, durable event storage, dead-letter persistence, replay execution, workflow workers, RBAC/audit enforcement, integration runtime, AI runtime, or production hardening.
+- This checkpoint was preserved as a completed review boundary before checkpoint 61 began. It did not authorize production database persistence, production API exposure, real event bus middleware, event producer/consumer wiring, durable event storage, dead-letter persistence, replay execution, workflow workers, RBAC/audit enforcement, integration runtime, AI runtime, or production hardening.
 
 ## M07 Dev Task-State Route + Browser Bridge + Adapter Skeleton
 

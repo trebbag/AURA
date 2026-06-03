@@ -39,6 +39,10 @@ Remaining conservative review needs:
 - Synthetic event-envelope persistence decision and process-local harness evidence exists in `SPEC_GAP-1147`, `SPEC_GAP-1148`, and `packages/events/src/index.mjs`; this is synthetic, idempotent, resettable, rollback-probed, and does not create durable event storage, event bus middleware, dead-letter persistence, replay execution, audit persistence, or live database access.
 - Event dead-letter/replay decision and preview evidence exists in `SPEC_GAP-1149`, `SPEC_GAP-1150`, and `packages/events/src/index.mjs`; the preview is import-only and does not create dead-letter records, create replay jobs, replay events, or advance workflows.
 - Event-to-workflow correlation decision evidence exists in `SPEC_GAP-1151` and `packages/workflows/src/index.mjs`; correlation labels are metadata only and do not emit events, consume events, or advance M04 workflows.
+- Event-to-workflow correlation preview evidence exists in `SPEC_GAP-1152` and `packages/workflows/src/index.mjs`; the preview links source-backed event names, workflow labels, task labels, source references, and disabled behavior flags only.
+- RBAC/audit runtime predecision evidence exists in `SPEC_GAP-1153` and `apps/api/src/index.mjs`; enforceable RBAC, token validation, denied-action audit writes, audit/access-log persistence, identity calls, database access, and production behavior remain blocked.
+- Dev-route RBAC/audit metadata hardening evidence exists in `SPEC_GAP-1154` and `apps/api/src/index.mjs`; the current synthetic dev routes preserve `auditRef: not_persisted`, visible permission scaffolding only, safe unsupported-action responses, no active routes on import, and zero production route exposure.
+- Runtime transition next-20 decision-pack evidence exists in `SPEC_GAP-1155` and `apps/api/src/index.mjs`; checkpoints 65-84 are recommendation-only and do not authorize database migrations, live DB access, event bus behavior, replay execution, workflow workers, RBAC enforcement, audit persistence, or production behavior.
 
 ## Product/UI completeness
 

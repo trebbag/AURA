@@ -30,15 +30,20 @@ import {
 } from '../../../packages/events/src/index.mjs';
 import {
   buildM04SyntheticEventWorkflowCorrelationDecisionReport,
+  buildM04SyntheticEventWorkflowCorrelationPreviewReport,
   buildM04SyntheticWorkflowDatabaseRepositoryReport,
   buildM04SyntheticWorkflowPersistenceDecisionReport,
   handleM04SyntheticWorkflowDatabaseRequest,
   m04SyntheticEventWorkflowCorrelationDecisionPolicy,
   m04SyntheticEventWorkflowCorrelationDecisionSafety,
   m04SyntheticEventWorkflowCorrelationMatrix,
+  m04SyntheticEventWorkflowCorrelationPreviewPolicy,
+  m04SyntheticEventWorkflowCorrelationPreviewRows,
+  m04SyntheticEventWorkflowCorrelationPreviewSafety,
   m04SyntheticWorkflowDatabaseRepository,
   m04SyntheticWorkflowDatabaseRepositoryPolicy,
   m04SyntheticWorkflowDatabaseRepositorySafety,
+  previewM04SyntheticEventWorkflowCorrelation,
   m04SyntheticWorkflowPersistenceAcceptanceCriteria,
   m04SyntheticWorkflowPersistenceDecisionMatrix,
   m04SyntheticWorkflowPersistenceDecisionPolicy,
@@ -46,6 +51,7 @@ import {
   resetM04SyntheticWorkflowDatabaseRepository,
   runM04SyntheticWorkflowDatabaseRollbackProbe,
   validateM04SyntheticEventWorkflowCorrelationDecision,
+  validateM04SyntheticEventWorkflowCorrelationPreview,
   validateM04SyntheticWorkflowDatabaseRepository,
   validateM04SyntheticWorkflowPersistenceDecision
 } from '../../../packages/workflows/src/index.mjs';
@@ -261,15 +267,20 @@ export {
 
 export {
   buildM04SyntheticEventWorkflowCorrelationDecisionReport,
+  buildM04SyntheticEventWorkflowCorrelationPreviewReport,
   buildM04SyntheticWorkflowDatabaseRepositoryReport,
   buildM04SyntheticWorkflowPersistenceDecisionReport,
   handleM04SyntheticWorkflowDatabaseRequest,
   m04SyntheticEventWorkflowCorrelationDecisionPolicy,
   m04SyntheticEventWorkflowCorrelationDecisionSafety,
   m04SyntheticEventWorkflowCorrelationMatrix,
+  m04SyntheticEventWorkflowCorrelationPreviewPolicy,
+  m04SyntheticEventWorkflowCorrelationPreviewRows,
+  m04SyntheticEventWorkflowCorrelationPreviewSafety,
   m04SyntheticWorkflowDatabaseRepository,
   m04SyntheticWorkflowDatabaseRepositoryPolicy,
   m04SyntheticWorkflowDatabaseRepositorySafety,
+  previewM04SyntheticEventWorkflowCorrelation,
   m04SyntheticWorkflowPersistenceAcceptanceCriteria,
   m04SyntheticWorkflowPersistenceDecisionMatrix,
   m04SyntheticWorkflowPersistenceDecisionPolicy,
@@ -277,6 +288,7 @@ export {
   resetM04SyntheticWorkflowDatabaseRepository,
   runM04SyntheticWorkflowDatabaseRollbackProbe,
   validateM04SyntheticEventWorkflowCorrelationDecision,
+  validateM04SyntheticEventWorkflowCorrelationPreview,
   validateM04SyntheticWorkflowDatabaseRepository,
   validateM04SyntheticWorkflowPersistenceDecision
 } from '../../../packages/workflows/src/index.mjs';
@@ -6094,6 +6106,449 @@ export function validateApiRuntimeNextDecisionPackets(input = {}) {
   });
 }
 
+export const apiSyntheticRuntimeRbacAuditPredecisionSafety = Object.freeze({
+  syntheticDataOnly: true,
+  decisionPacketImplemented: true,
+  metadataOnly: true,
+  enforcesAuthorization: false,
+  enforcesRbac: false,
+  enforcesRbacAbac: false,
+  authorizesActions: false,
+  deniesRealActions: false,
+  createsAuditRecords: false,
+  persistsAuditRecords: false,
+  persistsAccessLogs: false,
+  writesDeniedActionAudit: false,
+  validatesTokens: false,
+  callsIdentitySystems: false,
+  callsExternalSystems: false,
+  performsDatabaseAccess: false,
+  performsDatabaseReads: false,
+  performsDatabaseWrites: false,
+  emitsEvents: false,
+  consumesEvents: false,
+  performsWorkflowRouting: false,
+  sendsPatientCommunications: false,
+  performsWriteback: false,
+  performsClinicalDecisioning: false,
+  performsBillingCodingOrClaimActions: false,
+  performsInfectionControlDecisioning: false,
+  performsAiBehavior: false,
+  productBehaviorImplemented: false,
+  productionBehaviorImplemented: false
+});
+
+export const apiSyntheticRuntimeRbacAuditPredecisionPolicy = Object.freeze({
+  specGapId: 'SPEC_GAP-1153',
+  status: 'resolved',
+  selectedOption: 'option-1',
+  implementation: 'metadata_only_rbac_audit_runtime_predecision',
+  sourceArtifacts: Object.freeze([
+    'docs/spec-gaps/SPEC_GAP-1153-rbac-audit-runtime-predecision.md',
+    'docs/specs/v6_1/AURA_ClinicOS_RBAC_Matrix_v6_1.csv',
+    'docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1.sql#aura.audit_log',
+    'apps/api/src/index.mjs'
+  ]),
+  existingAuthRbacPrerequisiteSpecGapRange: apiAuthRbacRuntimePrerequisiteDecisionPack.specGapRange,
+  existingAuditPrerequisiteSpecGapRange: apiAuditAccessLogPrerequisiteDecisionPack.specGapRange,
+  enforcementAuthorized: false,
+  auditPersistenceAuthorized: false,
+  deniedActionAuditAuthorized: false,
+  implementationAuthorized: false,
+  auditRefPolicy: 'not_persisted',
+  permissionsPolicy: 'visible_role_scaffolding_only_no_enforcement',
+  safety: apiSyntheticRuntimeRbacAuditPredecisionSafety
+});
+
+export const apiSyntheticRuntimeRbacAuditPredecisionMatrix = Object.freeze([
+  Object.freeze({
+    prerequisiteId: 'IDENTITY_TOKEN_VALIDATION',
+    status: 'blocked_until_future_spec_gap',
+    requiredDecision: 'Select identity provider integration, issuer/audience validation, token claims, and failure envelopes.',
+    enforcesRbac: false,
+    validatesTokens: false,
+    callsIdentitySystems: false
+  }),
+  Object.freeze({
+    prerequisiteId: 'ROLE_PERMISSION_BINDING',
+    status: 'blocked_until_future_spec_gap',
+    requiredDecision: 'Bind dev route labels to generated RBAC permission labels and explicit allow/deny behavior.',
+    enforcesRbac: false,
+    authorizesActions: false,
+    deniesRealActions: false
+  }),
+  Object.freeze({
+    prerequisiteId: 'DENIED_ACTION_AUDIT_BOUNDARY',
+    status: 'blocked_until_future_spec_gap',
+    requiredDecision: 'Define denied-action audit fields, storage, idempotency, redaction, and retention.',
+    createsAuditRecords: false,
+    persistsAuditRecords: false
+  }),
+  Object.freeze({
+    prerequisiteId: 'AUDIT_ACCESS_LOG_STORAGE',
+    status: 'blocked_until_future_spec_gap',
+    requiredDecision: 'Select storage objects, migrations, tenant isolation, write failure modes, and rollback.',
+    performsDatabaseAccess: false,
+    persistsAuditRecords: false,
+    persistsAccessLogs: false
+  }),
+  Object.freeze({
+    prerequisiteId: 'TENANT_ACTOR_LABEL_POLICY',
+    status: 'metadata_only_defined_for_future_review',
+    requiredDecision: 'Current dev routes accept safe tenant and actor role labels only; future enforcement needs canonical identity mapping.',
+    enforcesRbac: false,
+    persistsAuditRecords: false
+  })
+]);
+
+export function buildApiSyntheticRuntimeRbacAuditPredecisionReport() {
+  return Object.freeze({
+    sourceHealth: Object.freeze({
+      generatedSpecGaps: contracts.sourceHealth.generatedSpecGaps,
+      productBehaviorImplemented: contracts.safety.productBehaviorImplemented
+    }),
+    policy: apiSyntheticRuntimeRbacAuditPredecisionPolicy,
+    prerequisiteMatrix: apiSyntheticRuntimeRbacAuditPredecisionMatrix,
+    existingAuthRbacPrerequisites: apiAuthRbacRuntimePrerequisiteDecisionPack,
+    existingAuditAccessLogPrerequisites: apiAuditAccessLogPrerequisiteDecisionPack,
+    devRouteCountInScope: 3,
+    auditRef: 'not_persisted',
+    permissions: Object.freeze({
+      mode: 'visible_role_scaffolding_only',
+      enforcesRbac: false
+    }),
+    safety: apiSyntheticRuntimeRbacAuditPredecisionSafety
+  });
+}
+
+export function validateApiSyntheticRuntimeRbacAuditPredecision() {
+  const report = buildApiSyntheticRuntimeRbacAuditPredecisionReport();
+  const errors = [];
+
+  if (report.policy.status !== 'resolved') errors.push('RBAC/audit predecision policy must be resolved');
+  if (report.policy.specGapId !== 'SPEC_GAP-1153') errors.push('RBAC/audit predecision must cite SPEC_GAP-1153');
+  if (report.policy.enforcementAuthorized !== false) errors.push('RBAC enforcement must remain unauthorized');
+  if (report.policy.auditPersistenceAuthorized !== false) errors.push('audit persistence must remain unauthorized');
+  if (report.policy.implementationAuthorized !== false) errors.push('RBAC/audit implementation must remain unauthorized');
+  if (report.existingAuthRbacPrerequisites.enforcementAuthorized !== false) errors.push('existing RBAC prerequisites must remain blocked');
+  if (report.existingAuditAccessLogPrerequisites.auditPersistenceAuthorized !== false) errors.push('existing audit prerequisites must remain blocked');
+  if (report.devRouteCountInScope !== 3) errors.push('predecision must cover three current synthetic dev routes');
+  if (report.auditRef !== 'not_persisted') errors.push('auditRef must remain not_persisted');
+  if (report.permissions.enforcesRbac !== false) errors.push('permissions must remain visible scaffolding only');
+
+  for (const prerequisite of report.prerequisiteMatrix) {
+    if (prerequisite.enforcesRbac === true) errors.push(`${prerequisite.prerequisiteId} must not enforce RBAC`);
+    if (prerequisite.createsAuditRecords === true) errors.push(`${prerequisite.prerequisiteId} must not create audit records`);
+    if (prerequisite.persistsAuditRecords === true) errors.push(`${prerequisite.prerequisiteId} must not persist audit records`);
+    if (prerequisite.persistsAccessLogs === true) errors.push(`${prerequisite.prerequisiteId} must not persist access logs`);
+    if (prerequisite.performsDatabaseAccess === true) errors.push(`${prerequisite.prerequisiteId} must not access databases`);
+  }
+
+  for (const [key, value] of Object.entries(apiSyntheticRuntimeRbacAuditPredecisionSafety)) {
+    if (key === 'syntheticDataOnly' || key === 'decisionPacketImplemented' || key === 'metadataOnly') {
+      if (value !== true) errors.push(`${key} must remain true`);
+    } else if (value !== false) {
+      errors.push(`${key} must remain false`);
+    }
+  }
+
+  return Object.freeze({
+    ok: errors.length === 0,
+    errors: Object.freeze(errors),
+    report
+  });
+}
+
+export const apiDevRouteRbacAuditMetadataHardeningSafety = Object.freeze({
+  syntheticDataOnly: true,
+  metadataHardeningImplemented: true,
+  crossRouteCoverageImplemented: true,
+  canonicalEnvelopeAuditPermissionCoverage: true,
+  enforcesAuthorization: false,
+  enforcesRbac: false,
+  createsAuditRecords: false,
+  persistsAuditRecords: false,
+  persistsAccessLogs: false,
+  performsDatabaseAccess: false,
+  performsDatabaseReads: false,
+  performsDatabaseWrites: false,
+  startsProductionListener: false,
+  exposesProductionRoutes: false,
+  emitsEvents: false,
+  consumesEvents: false,
+  performsWorkflowRouting: false,
+  sendsPatientCommunications: false,
+  performsWriteback: false,
+  performsClinicalDecisioning: false,
+  performsBillingCodingOrClaimActions: false,
+  performsInfectionControlDecisioning: false,
+  performsAiBehavior: false,
+  productBehaviorImplemented: false,
+  productionBehaviorImplemented: false
+});
+
+export const apiDevRouteRbacAuditMetadataHardeningPolicy = Object.freeze({
+  specGapId: 'SPEC_GAP-1154',
+  status: 'resolved',
+  selectedOption: 'option-1',
+  implementation: 'cross_route_dev_runtime_rbac_audit_metadata_hardening',
+  routeScope: Object.freeze(['M07 synthetic task-state DB route', 'M04 synthetic workflow-state route', 'synthetic event runtime route']),
+  sourceArtifacts: Object.freeze([
+    'docs/spec-gaps/SPEC_GAP-1154-dev-route-rbac-audit-metadata-hardening.md',
+    'apps/api/src/m07-dev-synthetic-task-state-db-listener.mjs',
+    'apps/api/src/m04-dev-synthetic-workflow-state-listener.mjs',
+    'apps/api/src/dev-synthetic-event-runtime-listener.mjs',
+    'apps/api/src/index.mjs'
+  ]),
+  auditRefPolicy: 'not_persisted',
+  permissionsPolicy: 'visible_role_scaffolding_only_no_enforcement',
+  implementationAuthorized: false,
+  safety: apiDevRouteRbacAuditMetadataHardeningSafety
+});
+
+function buildDevRouteRbacAuditMetadataRows() {
+  const m07Report = buildM07DevSyntheticTaskStateDatabaseListenerReport();
+  const m04Report = buildM04DevSyntheticWorkflowStateListenerReport();
+  const eventReport = buildDevSyntheticEventRuntimeListenerReport();
+
+  return Object.freeze([
+    Object.freeze({
+      routeId: m07DevSyntheticTaskStateDatabaseRouteDescriptor.routeId,
+      moduleId: 'M07',
+      routePath: m07DevSyntheticTaskStateDatabaseRouteDescriptor.path,
+      positiveStatusCode: m07Report.markResponse.statusCode,
+      deniedActionStatusCode: m07Report.unsupportedActionResponse.statusCode,
+      auditRef: m07Report.markResponse.envelope.auditRef,
+      permissionMode: m07Report.markResponse.envelope.permissions.mode,
+      enforcesRbac: m07Report.markResponse.envelope.permissions.enforcesRbac,
+      startsServerOnImport: m07Report.startsServerOnImport,
+      activeRouteCountOnImport: m07Report.activeRouteCountOnImport,
+      productionExposedRouteCount: m07Report.productionExposedRouteCount,
+      forbiddenMatches: m07Report.forbiddenMatches
+    }),
+    Object.freeze({
+      routeId: m04DevSyntheticWorkflowStateRouteDescriptor.routeId,
+      moduleId: 'M04',
+      routePath: m04DevSyntheticWorkflowStateRouteDescriptor.path,
+      positiveStatusCode: m04Report.completeResponse.statusCode,
+      deniedActionStatusCode: m04Report.unsupportedActionResponse.statusCode,
+      auditRef: m04Report.completeResponse.envelope.auditRef,
+      permissionMode: m04Report.completeResponse.envelope.permissions.mode,
+      enforcesRbac: m04Report.completeResponse.envelope.permissions.enforcesRbac,
+      startsServerOnImport: m04Report.startsServerOnImport,
+      activeRouteCountOnImport: m04Report.activeRouteCountOnImport,
+      productionExposedRouteCount: m04Report.productionExposedRouteCount,
+      forbiddenMatches: m04Report.forbiddenMatches
+    }),
+    Object.freeze({
+      routeId: devSyntheticEventRuntimeRouteDescriptor.routeId,
+      moduleId: 'M04',
+      routePath: devSyntheticEventRuntimeRouteDescriptor.path,
+      positiveStatusCode: eventReport.recordResponse.statusCode,
+      deniedActionStatusCode: eventReport.unsupportedActionResponse.statusCode,
+      auditRef: eventReport.recordResponse.envelope.auditRef,
+      permissionMode: eventReport.recordResponse.envelope.permissions.mode,
+      enforcesRbac: eventReport.recordResponse.envelope.permissions.enforcesRbac,
+      startsServerOnImport: eventReport.startsServerOnImport,
+      activeRouteCountOnImport: eventReport.activeRouteCountOnImport,
+      productionExposedRouteCount: eventReport.productionExposedRouteCount,
+      forbiddenMatches: eventReport.forbiddenMatches
+    })
+  ]);
+}
+
+export function buildApiDevRouteRbacAuditMetadataHardeningReport() {
+  const routeRows = buildDevRouteRbacAuditMetadataRows();
+  return Object.freeze({
+    sourceHealth: Object.freeze({
+      generatedSpecGaps: contracts.sourceHealth.generatedSpecGaps,
+      productBehaviorImplemented: contracts.safety.productBehaviorImplemented
+    }),
+    policy: apiDevRouteRbacAuditMetadataHardeningPolicy,
+    routeRows,
+    routeCount: routeRows.length,
+    allAuditRefsNotPersisted: routeRows.every((row) => row.auditRef === 'not_persisted'),
+    allPermissionsScaffoldingOnly: routeRows.every((row) => row.enforcesRbac === false),
+    allDeniedActionsSafe: routeRows.every((row) => row.deniedActionStatusCode === 400),
+    productionExposedRouteCount: routeRows.reduce((sum, row) => sum + row.productionExposedRouteCount, 0),
+    activeRouteCountOnImport: routeRows.reduce((sum, row) => sum + row.activeRouteCountOnImport, 0),
+    forbiddenMatches: Object.freeze(routeRows.flatMap((row) => row.forbiddenMatches)),
+    auditRef: 'not_persisted',
+    permissions: Object.freeze({
+      mode: 'visible_role_scaffolding_only',
+      enforcesRbac: false
+    }),
+    safety: apiDevRouteRbacAuditMetadataHardeningSafety
+  });
+}
+
+export function validateApiDevRouteRbacAuditMetadataHardening() {
+  const report = buildApiDevRouteRbacAuditMetadataHardeningReport();
+  const errors = [];
+
+  if (report.policy.status !== 'resolved') errors.push('dev route RBAC/audit metadata hardening policy must be resolved');
+  if (report.policy.specGapId !== 'SPEC_GAP-1154') errors.push('dev route RBAC/audit hardening must cite SPEC_GAP-1154');
+  if (report.routeCount !== 3) errors.push('dev route RBAC/audit hardening must cover three synthetic dev routes');
+  if (report.allAuditRefsNotPersisted !== true) errors.push('all dev route auditRefs must remain not_persisted');
+  if (report.allPermissionsScaffoldingOnly !== true) errors.push('all dev route permissions must remain scaffolding only');
+  if (report.allDeniedActionsSafe !== true) errors.push('all dev route denied/unsupported actions must fail safely');
+  if (report.productionExposedRouteCount !== 0) errors.push('dev routes must expose zero production routes');
+  if (report.activeRouteCountOnImport !== 0) errors.push('dev routes must expose zero active routes on import');
+  if (report.forbiddenMatches.length !== 0) errors.push(`dev route RBAC/audit hardening found forbidden text: ${report.forbiddenMatches.join(', ')}`);
+  if (report.auditRef !== 'not_persisted') errors.push('aggregate auditRef must remain not_persisted');
+  if (report.permissions.enforcesRbac !== false) errors.push('aggregate permissions must not enforce RBAC');
+
+  for (const row of report.routeRows) {
+    if (row.auditRef !== 'not_persisted') errors.push(`${row.routeId} auditRef must remain not_persisted`);
+    if (row.enforcesRbac !== false) errors.push(`${row.routeId} must not enforce RBAC`);
+    if (row.startsServerOnImport !== false) errors.push(`${row.routeId} must not start on import`);
+    if (row.productionExposedRouteCount !== 0) errors.push(`${row.routeId} must expose zero production routes`);
+  }
+
+  for (const [key, value] of Object.entries(apiDevRouteRbacAuditMetadataHardeningSafety)) {
+    if (key === 'syntheticDataOnly' || key === 'metadataHardeningImplemented' || key === 'crossRouteCoverageImplemented' || key === 'canonicalEnvelopeAuditPermissionCoverage') {
+      if (value !== true) errors.push(`${key} must remain true`);
+    } else if (value !== false) {
+      errors.push(`${key} must remain false`);
+    }
+  }
+
+  return Object.freeze({
+    ok: errors.length === 0,
+    errors: Object.freeze(errors),
+    report
+  });
+}
+
+export const apiRuntimeTransitionNext20DecisionPackSafety = Object.freeze({
+  syntheticDataOnly: true,
+  decisionPackImplemented: true,
+  queueRecommendationsOnly: true,
+  startsServer: false,
+  exposesProductionRoutes: false,
+  performsDatabaseAccess: false,
+  performsDatabaseReads: false,
+  performsDatabaseWrites: false,
+  executesSql: false,
+  emitsEvents: false,
+  consumesEvents: false,
+  startsEventBus: false,
+  createsDeadLetters: false,
+  replaysEvents: false,
+  advancesWorkflowFromEvents: false,
+  startsWorker: false,
+  registersQueueRunner: false,
+  persistsAuditRecords: false,
+  enforcesRbac: false,
+  callsApis: false,
+  callsExternalSystems: false,
+  sendsPatientCommunications: false,
+  performsWriteback: false,
+  performsClinicalDecisioning: false,
+  performsBillingCodingOrClaimActions: false,
+  performsInfectionControlDecisioning: false,
+  performsAiBehavior: false,
+  productBehaviorImplemented: false,
+  productionBehaviorImplemented: false
+});
+
+export const apiRuntimeTransitionNext20DecisionQueue = Object.freeze([
+  Object.freeze({ order: 65, checkpoint: 'M07 synthetic task DB schema decision', status: 'recommended_queued' }),
+  Object.freeze({ order: 66, checkpoint: 'M07 synthetic task SQL migration decision', status: 'recommended_queued' }),
+  Object.freeze({ order: 67, checkpoint: 'M07 DB adapter integration preview', status: 'recommended_queued' }),
+  Object.freeze({ order: 68, checkpoint: 'M07 dev route DB-backed synthetic persistence pilot', status: 'recommended_queued' }),
+  Object.freeze({ order: 69, checkpoint: 'M07 browser dev-runtime DB-backed review path', status: 'recommended_queued' }),
+  Object.freeze({ order: 70, checkpoint: 'M04 workflow DB schema decision', status: 'recommended_queued' }),
+  Object.freeze({ order: 71, checkpoint: 'M04 workflow SQL migration decision', status: 'recommended_queued' }),
+  Object.freeze({ order: 72, checkpoint: 'M04 workflow DB adapter preview', status: 'recommended_queued' }),
+  Object.freeze({ order: 73, checkpoint: 'M04 dev route workflow DB-backed pilot', status: 'recommended_queued' }),
+  Object.freeze({ order: 74, checkpoint: 'Event envelope DB schema decision', status: 'recommended_queued' }),
+  Object.freeze({ order: 75, checkpoint: 'Event envelope SQL migration decision', status: 'recommended_queued' }),
+  Object.freeze({ order: 76, checkpoint: 'Event dev route DB-backed synthetic pilot', status: 'recommended_queued' }),
+  Object.freeze({ order: 77, checkpoint: 'Event dead-letter persistence decision', status: 'recommended_queued' }),
+  Object.freeze({ order: 78, checkpoint: 'Event replay job schema decision', status: 'recommended_queued' }),
+  Object.freeze({ order: 79, checkpoint: 'Event replay preview hardening', status: 'recommended_queued' }),
+  Object.freeze({ order: 80, checkpoint: 'Event-to-workflow correlation persistence decision', status: 'recommended_queued' }),
+  Object.freeze({ order: 81, checkpoint: 'Workflow worker activation decision', status: 'recommended_queued' }),
+  Object.freeze({ order: 82, checkpoint: 'RBAC enforcement implementation decision', status: 'recommended_queued' }),
+  Object.freeze({ order: 83, checkpoint: 'Audit persistence implementation decision', status: 'recommended_queued' }),
+  Object.freeze({ order: 84, checkpoint: 'Runtime transition review packaging', status: 'recommended_queued' })
+]);
+
+export const apiRuntimeTransitionNext20DecisionPackPolicy = Object.freeze({
+  specGapId: 'SPEC_GAP-1155',
+  status: 'resolved',
+  selectedOption: 'option-1',
+  implementation: 'runtime_transition_review_and_next_20_decision_pack',
+  sourceArtifacts: Object.freeze([
+    'docs/spec-gaps/SPEC_GAP-1155-runtime-transition-review-next-20-decision-pack.md',
+    'docs/roadmap/BUILD_QUEUE.md',
+    'docs/roadmap/CURRENT_ACTIVE_BUILD.md',
+    'docs/generated/build-ledger.md',
+    'apps/api/src/index.mjs'
+  ]),
+  recommendedQueueStart: 65,
+  recommendedQueueEnd: 84,
+  queueItemCount: apiRuntimeTransitionNext20DecisionQueue.length,
+  implementationAuthorized: false,
+  safety: apiRuntimeTransitionNext20DecisionPackSafety
+});
+
+export function buildApiRuntimeTransitionNext20DecisionPackReport() {
+  return Object.freeze({
+    sourceHealth: Object.freeze({
+      generatedSpecGaps: contracts.sourceHealth.generatedSpecGaps,
+      productBehaviorImplemented: contracts.safety.productBehaviorImplemented
+    }),
+    policy: apiRuntimeTransitionNext20DecisionPackPolicy,
+    queue: apiRuntimeTransitionNext20DecisionQueue,
+    queueItemCount: apiRuntimeTransitionNext20DecisionQueue.length,
+    previousCheckpointValidations: Object.freeze({
+      correlationPreviewOk: validateM04SyntheticEventWorkflowCorrelationPreview().ok,
+      rbacAuditPredecisionOk: validateApiSyntheticRuntimeRbacAuditPredecision().ok,
+      devRouteMetadataHardeningOk: validateApiDevRouteRbacAuditMetadataHardening().ok
+    }),
+    stopCondition: 'stop_for_review_after_checkpoint_64',
+    auditRef: 'not_persisted',
+    permissions: Object.freeze({
+      mode: 'visible_role_scaffolding_only',
+      enforcesRbac: false
+    }),
+    safety: apiRuntimeTransitionNext20DecisionPackSafety
+  });
+}
+
+export function validateApiRuntimeTransitionNext20DecisionPack() {
+  const report = buildApiRuntimeTransitionNext20DecisionPackReport();
+  const errors = [];
+
+  if (report.policy.status !== 'resolved') errors.push('runtime transition next-20 policy must be resolved');
+  if (report.policy.specGapId !== 'SPEC_GAP-1155') errors.push('runtime transition next-20 pack must cite SPEC_GAP-1155');
+  if (report.policy.implementationAuthorized !== false) errors.push('runtime next-20 implementation must remain unauthorized');
+  if (report.queueItemCount !== 20) errors.push('next-20 decision pack must include exactly 20 recommendations');
+  if (report.queue[0]?.order !== 65) errors.push('next-20 queue must start at checkpoint 65');
+  if (report.queue[19]?.order !== 84) errors.push('next-20 queue must end at checkpoint 84');
+  if (Object.values(report.previousCheckpointValidations).some((ok) => ok !== true)) {
+    errors.push('checkpoint 61-63 validations must pass before checkpoint 64 review');
+  }
+  if (report.auditRef !== 'not_persisted') errors.push('auditRef must remain not_persisted');
+  if (report.permissions.enforcesRbac !== false) errors.push('permissions must remain visible scaffolding only');
+
+  for (const [key, value] of Object.entries(apiRuntimeTransitionNext20DecisionPackSafety)) {
+    if (key === 'syntheticDataOnly' || key === 'decisionPackImplemented' || key === 'queueRecommendationsOnly') {
+      if (value !== true) errors.push(`${key} must remain true`);
+    } else if (value !== false) {
+      errors.push(`${key} must remain false`);
+    }
+  }
+
+  return Object.freeze({
+    ok: errors.length === 0,
+    errors: Object.freeze(errors),
+    report
+  });
+}
+
 export function buildApiStubRegistryReport() {
   const modules = [...new Set(apiOperationStubs.map((stub) => stub.moduleId))].sort();
   const missingOperationIds = apiOperationStubs.filter((stub) => !stub.operationId).map((stub) => stub.path);
@@ -6176,6 +6631,10 @@ export function buildApiStubRegistryReport() {
     syntheticEventDeadLetterReplayDecision: buildSyntheticEventDeadLetterReplayDecisionReport(),
     syntheticEventDeadLetterReplayPreview: buildSyntheticEventDeadLetterReplayPreviewReport(),
     m04SyntheticEventWorkflowCorrelationDecision: buildM04SyntheticEventWorkflowCorrelationDecisionReport(),
+    m04SyntheticEventWorkflowCorrelationPreview: buildM04SyntheticEventWorkflowCorrelationPreviewReport(),
+    syntheticRuntimeRbacAuditPredecision: buildApiSyntheticRuntimeRbacAuditPredecisionReport(),
+    devRouteRbacAuditMetadataHardening: buildApiDevRouteRbacAuditMetadataHardeningReport(),
+    runtimeTransitionNext20DecisionPack: buildApiRuntimeTransitionNext20DecisionPackReport(),
     safety: apiStubSafety
   });
 }
@@ -6781,6 +7240,54 @@ export function validateApiStubRegistry() {
       report.m04SyntheticEventWorkflowCorrelationDecision.safety.workflowAdvancementImplemented === false &&
       report.m04SyntheticEventWorkflowCorrelationDecision.safety.productBehaviorImplemented === false &&
       validateM04SyntheticEventWorkflowCorrelationDecision().ok === true &&
+      report.m04SyntheticEventWorkflowCorrelationPreview.policy.status === 'resolved' &&
+      report.m04SyntheticEventWorkflowCorrelationPreview.policy.specGapId === 'SPEC_GAP-1152' &&
+      report.m04SyntheticEventWorkflowCorrelationPreview.predecessorDecisionValidationOk === true &&
+      report.m04SyntheticEventWorkflowCorrelationPreview.previewRowCount ===
+        report.m04SyntheticEventWorkflowCorrelationDecision.eventCorrelationLabelCount &&
+      report.m04SyntheticEventWorkflowCorrelationPreview.knownPreview.ok === true &&
+      report.m04SyntheticEventWorkflowCorrelationPreview.unknownPreview.ok === false &&
+      report.m04SyntheticEventWorkflowCorrelationPreview.forbiddenMatches.length === 0 &&
+      report.m04SyntheticEventWorkflowCorrelationPreview.safety.emitsEvents === false &&
+      report.m04SyntheticEventWorkflowCorrelationPreview.safety.consumesEvents === false &&
+      report.m04SyntheticEventWorkflowCorrelationPreview.safety.advancesWorkflowFromEvents === false &&
+      report.m04SyntheticEventWorkflowCorrelationPreview.safety.productBehaviorImplemented === false &&
+      validateM04SyntheticEventWorkflowCorrelationPreview().ok === true &&
+      report.syntheticRuntimeRbacAuditPredecision.policy.status === 'resolved' &&
+      report.syntheticRuntimeRbacAuditPredecision.policy.specGapId === 'SPEC_GAP-1153' &&
+      report.syntheticRuntimeRbacAuditPredecision.policy.enforcementAuthorized === false &&
+      report.syntheticRuntimeRbacAuditPredecision.policy.auditPersistenceAuthorized === false &&
+      report.syntheticRuntimeRbacAuditPredecision.devRouteCountInScope === 3 &&
+      report.syntheticRuntimeRbacAuditPredecision.auditRef === 'not_persisted' &&
+      report.syntheticRuntimeRbacAuditPredecision.permissions.enforcesRbac === false &&
+      report.syntheticRuntimeRbacAuditPredecision.safety.enforcesRbac === false &&
+      report.syntheticRuntimeRbacAuditPredecision.safety.persistsAuditRecords === false &&
+      report.syntheticRuntimeRbacAuditPredecision.safety.productBehaviorImplemented === false &&
+      validateApiSyntheticRuntimeRbacAuditPredecision().ok === true &&
+      report.devRouteRbacAuditMetadataHardening.policy.status === 'resolved' &&
+      report.devRouteRbacAuditMetadataHardening.policy.specGapId === 'SPEC_GAP-1154' &&
+      report.devRouteRbacAuditMetadataHardening.routeCount === 3 &&
+      report.devRouteRbacAuditMetadataHardening.allAuditRefsNotPersisted === true &&
+      report.devRouteRbacAuditMetadataHardening.allPermissionsScaffoldingOnly === true &&
+      report.devRouteRbacAuditMetadataHardening.allDeniedActionsSafe === true &&
+      report.devRouteRbacAuditMetadataHardening.productionExposedRouteCount === 0 &&
+      report.devRouteRbacAuditMetadataHardening.activeRouteCountOnImport === 0 &&
+      report.devRouteRbacAuditMetadataHardening.forbiddenMatches.length === 0 &&
+      report.devRouteRbacAuditMetadataHardening.safety.enforcesRbac === false &&
+      report.devRouteRbacAuditMetadataHardening.safety.persistsAuditRecords === false &&
+      report.devRouteRbacAuditMetadataHardening.safety.productBehaviorImplemented === false &&
+      validateApiDevRouteRbacAuditMetadataHardening().ok === true &&
+      report.runtimeTransitionNext20DecisionPack.policy.status === 'resolved' &&
+      report.runtimeTransitionNext20DecisionPack.policy.specGapId === 'SPEC_GAP-1155' &&
+      report.runtimeTransitionNext20DecisionPack.queueItemCount === 20 &&
+      report.runtimeTransitionNext20DecisionPack.queue[0].order === 65 &&
+      report.runtimeTransitionNext20DecisionPack.queue[19].order === 84 &&
+      report.runtimeTransitionNext20DecisionPack.previousCheckpointValidations.correlationPreviewOk === true &&
+      report.runtimeTransitionNext20DecisionPack.previousCheckpointValidations.rbacAuditPredecisionOk === true &&
+      report.runtimeTransitionNext20DecisionPack.previousCheckpointValidations.devRouteMetadataHardeningOk === true &&
+      report.runtimeTransitionNext20DecisionPack.safety.queueRecommendationsOnly === true &&
+      report.runtimeTransitionNext20DecisionPack.safety.productBehaviorImplemented === false &&
+      validateApiRuntimeTransitionNext20DecisionPack().ok === true &&
       apiStubSafety.productBehaviorImplemented === false &&
       apiStubSafety.implementsRuntimeEndpointHandlers === false,
     generatedSpecGaps: report.sourceHealth.generatedSpecGaps,
@@ -6908,6 +7415,17 @@ export default Object.freeze({
   m04SyntheticEventWorkflowCorrelationDecisionPolicy,
   m04SyntheticEventWorkflowCorrelationDecisionSafety,
   m04SyntheticEventWorkflowCorrelationMatrix,
+  m04SyntheticEventWorkflowCorrelationPreviewPolicy,
+  m04SyntheticEventWorkflowCorrelationPreviewSafety,
+  m04SyntheticEventWorkflowCorrelationPreviewRows,
+  apiSyntheticRuntimeRbacAuditPredecisionPolicy,
+  apiSyntheticRuntimeRbacAuditPredecisionSafety,
+  apiSyntheticRuntimeRbacAuditPredecisionMatrix,
+  apiDevRouteRbacAuditMetadataHardeningPolicy,
+  apiDevRouteRbacAuditMetadataHardeningSafety,
+  apiRuntimeTransitionNext20DecisionPackPolicy,
+  apiRuntimeTransitionNext20DecisionPackSafety,
+  apiRuntimeTransitionNext20DecisionQueue,
   apiNonHealthReadOnlyMetadataSequencingDecision,
   apiNonHealthReadOnlyMetadataCandidateMatrix,
   apiAuthRbacRuntimePrerequisiteDecisionPack,
@@ -6987,6 +7505,10 @@ export default Object.freeze({
   buildSyntheticEventDeadLetterReplayDecisionReport,
   buildSyntheticEventDeadLetterReplayPreviewReport,
   buildM04SyntheticEventWorkflowCorrelationDecisionReport,
+  buildM04SyntheticEventWorkflowCorrelationPreviewReport,
+  buildApiSyntheticRuntimeRbacAuditPredecisionReport,
+  buildApiDevRouteRbacAuditMetadataHardeningReport,
+  buildApiRuntimeTransitionNext20DecisionPackReport,
   buildM07SyntheticTaskStateRuntimeReport,
   buildApiHealthMetadataEnvelope,
   buildApiDashboardMetadataEnvelope,
@@ -7016,6 +7538,7 @@ export default Object.freeze({
   handleSyntheticEventEnvelopeDatabaseRequest,
   previewM07SyntheticTaskStateDatabaseAdapterCall,
   previewSyntheticEventDeadLetterReplay,
+  previewM04SyntheticEventWorkflowCorrelation,
   previewApiGovernanceForOperation,
   previewApiDisabledValidationShell,
   previewApiRequestValidation,
@@ -7048,6 +7571,10 @@ export default Object.freeze({
   validateSyntheticEventDeadLetterReplayDecision,
   validateSyntheticEventDeadLetterReplayPreview,
   validateM04SyntheticEventWorkflowCorrelationDecision,
+  validateM04SyntheticEventWorkflowCorrelationPreview,
+  validateApiSyntheticRuntimeRbacAuditPredecision,
+  validateApiDevRouteRbacAuditMetadataHardening,
+  validateApiRuntimeTransitionNext20DecisionPack,
   validateM07SyntheticTaskStateRuntime,
   validateApiDevHealthMetadataListener,
   validateApiListenerRouterDecisionPack,

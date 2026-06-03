@@ -4,12 +4,16 @@ import * as workflowExports from './index.mjs';
 import {
   buildSyntheticWorkflowRuntimeReport,
   buildM04SyntheticEventWorkflowCorrelationDecisionReport,
+  buildM04SyntheticEventWorkflowCorrelationPreviewReport,
   buildM04SyntheticWorkflowDatabaseRepositoryReport,
   buildM04SyntheticWorkflowPersistenceDecisionReport,
   handleM04SyntheticWorkflowDatabaseRequest,
   handleSyntheticWorkflowRuntimeRequest,
   m04SyntheticEventWorkflowCorrelationDecisionPolicy,
   m04SyntheticEventWorkflowCorrelationDecisionSafety,
+  m04SyntheticEventWorkflowCorrelationPreviewPolicy,
+  m04SyntheticEventWorkflowCorrelationPreviewSafety,
+  m04SyntheticEventWorkflowCorrelationPreviewRows,
   m04SyntheticWorkflowDatabaseRepository,
   m04SyntheticWorkflowDatabaseRepositoryPolicy,
   m04SyntheticWorkflowDatabaseRepositorySafety,
@@ -18,9 +22,11 @@ import {
   resetM04SyntheticWorkflowDatabaseRepository,
   resetSyntheticWorkflowRuntimeStore,
   runM04SyntheticWorkflowDatabaseRollbackProbe,
+  previewM04SyntheticEventWorkflowCorrelation,
   syntheticWorkflowRuntimePolicy,
   syntheticWorkflowRuntimeStore,
   validateM04SyntheticEventWorkflowCorrelationDecision,
+  validateM04SyntheticEventWorkflowCorrelationPreview,
   validateM04SyntheticWorkflowDatabaseRepository,
   validateM04SyntheticWorkflowPersistenceDecision,
   validateSyntheticWorkflowRuntime
@@ -216,6 +222,50 @@ assert(m04CorrelationReport.correlationMatrix.every((row) => row.emitsEvent === 
 assert(m04CorrelationReport.correlationMatrix.every((row) => row.consumesEvent === false));
 assert(m04CorrelationReport.correlationMatrix.every((row) => row.advancesWorkflow === false));
 assert.deepEqual(m04CorrelationReport.forbiddenMatches, []);
+
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewPolicy.status, 'resolved');
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewPolicy.specGapId, 'SPEC_GAP-1152');
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewPolicy.predecessorSpecGapId, 'SPEC_GAP-1151');
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewPolicy.implementationAuthorized, false);
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewSafety.syntheticDataOnly, true);
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewSafety.importOnlyPreviewImplemented, true);
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewSafety.linksEventWorkflowAndTaskLabels, true);
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewSafety.eventEmissionImplemented, false);
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewSafety.eventConsumptionImplemented, false);
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewSafety.workflowAdvancementImplemented, false);
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewSafety.emitsEvents, false);
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewSafety.consumesEvents, false);
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewSafety.advancesWorkflowFromEvents, false);
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewSafety.productBehaviorImplemented, false);
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewRows.length, m04CorrelationReport.correlationMatrix.length);
+
+const knownCorrelationPreview = previewM04SyntheticEventWorkflowCorrelation({
+  eventName: m04SyntheticEventWorkflowCorrelationPreviewRows[0].eventName
+});
+assert.equal(knownCorrelationPreview.ok, true);
+assert.equal(knownCorrelationPreview.disabledBehaviorFlags.emitsEvents, false);
+assert.equal(knownCorrelationPreview.disabledBehaviorFlags.consumesEvents, false);
+assert.equal(knownCorrelationPreview.disabledBehaviorFlags.advancesWorkflowFromEvents, false);
+assert.equal(knownCorrelationPreview.disabledBehaviorFlags.persistsCorrelation, false);
+assert.equal(knownCorrelationPreview.auditRef, 'not_persisted');
+assert.equal(knownCorrelationPreview.permissions.enforcesRbac, false);
+
+const unknownCorrelationPreview = previewM04SyntheticEventWorkflowCorrelation({
+  eventName: 'patient Jane Doe MRN 123'
+});
+assert.equal(unknownCorrelationPreview.ok, false);
+assert.equal(unknownCorrelationPreview.eventName, 'unknown_event');
+assert.equal(unknownCorrelationPreview.rawValueEchoed, false);
+assert.equal(JSON.stringify(unknownCorrelationPreview).includes('Jane Doe'), false);
+assert.equal(JSON.stringify(unknownCorrelationPreview).includes('MRN'), false);
+
+const m04CorrelationPreviewReport = buildM04SyntheticEventWorkflowCorrelationPreviewReport();
+assert.equal(validateM04SyntheticEventWorkflowCorrelationPreview().ok, true);
+assert.equal(m04CorrelationPreviewReport.predecessorDecisionValidationOk, true);
+assert.equal(m04CorrelationPreviewReport.previewRowCount, m04CorrelationReport.eventCorrelationLabelCount);
+assert.equal(m04CorrelationPreviewReport.knownPreview.ok, true);
+assert.equal(m04CorrelationPreviewReport.unknownPreview.ok, false);
+assert.deepEqual(m04CorrelationPreviewReport.forbiddenMatches, []);
 
 const resetSnapshot = resetSyntheticWorkflowRuntimeStore();
 assert.equal(resetSnapshot.storeType, 'process_local_in_memory_synthetic_workflow_store');

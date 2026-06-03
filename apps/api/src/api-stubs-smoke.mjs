@@ -70,6 +70,9 @@ import {
   m04SyntheticWorkflowDatabaseRepositorySafety,
   m04SyntheticEventWorkflowCorrelationDecisionPolicy,
   m04SyntheticEventWorkflowCorrelationDecisionSafety,
+  m04SyntheticEventWorkflowCorrelationPreviewPolicy,
+  m04SyntheticEventWorkflowCorrelationPreviewSafety,
+  m04SyntheticEventWorkflowCorrelationPreviewRows,
   m04DevSyntheticWorkflowStateHardeningPolicy,
   m04DevSyntheticWorkflowStateHardeningSafety,
   m04DevSyntheticWorkflowStateListenerPolicy,
@@ -87,6 +90,13 @@ import {
   syntheticEventDeadLetterReplayDecisionPolicy,
   syntheticEventDeadLetterReplayDecisionSafety,
   syntheticEventDeadLetterReplayPreviewSafety,
+  apiSyntheticRuntimeRbacAuditPredecisionPolicy,
+  apiSyntheticRuntimeRbacAuditPredecisionSafety,
+  apiDevRouteRbacAuditMetadataHardeningPolicy,
+  apiDevRouteRbacAuditMetadataHardeningSafety,
+  apiRuntimeTransitionNext20DecisionPackPolicy,
+  apiRuntimeTransitionNext20DecisionPackSafety,
+  apiRuntimeTransitionNext20DecisionQueue,
   apiAuditAccessLogPrerequisiteDecisionPack,
   apiAuditAccessLogPrerequisiteMatrix,
   apiAuthRbacRuntimePrerequisiteDecisionPack,
@@ -159,6 +169,10 @@ import {
   buildM04SyntheticWorkflowPersistenceDecisionReport,
   buildM04SyntheticWorkflowDatabaseRepositoryReport,
   buildM04SyntheticEventWorkflowCorrelationDecisionReport,
+  buildM04SyntheticEventWorkflowCorrelationPreviewReport,
+  buildApiSyntheticRuntimeRbacAuditPredecisionReport,
+  buildApiDevRouteRbacAuditMetadataHardeningReport,
+  buildApiRuntimeTransitionNext20DecisionPackReport,
   buildM04DevSyntheticWorkflowStateHardeningReport,
   runM07SyntheticTaskStateDatabaseRollbackProbe,
   buildM04DevSyntheticWorkflowStateHttpResponse,
@@ -202,6 +216,7 @@ import {
   handleM07SyntheticTaskStateDatabaseRequest,
   handleM04SyntheticWorkflowDatabaseRequest,
   handleSyntheticEventEnvelopeDatabaseRequest,
+  previewM04SyntheticEventWorkflowCorrelation,
   previewM07SyntheticTaskStateDatabaseAdapterCall,
   previewSyntheticEventDeadLetterReplay,
   previewM07SyntheticTaskStateDbRowProjectionInput,
@@ -229,6 +244,10 @@ import {
   validateM04SyntheticWorkflowPersistenceDecision,
   validateM04SyntheticWorkflowDatabaseRepository,
   validateM04SyntheticEventWorkflowCorrelationDecision,
+  validateM04SyntheticEventWorkflowCorrelationPreview,
+  validateApiSyntheticRuntimeRbacAuditPredecision,
+  validateApiDevRouteRbacAuditMetadataHardening,
+  validateApiRuntimeTransitionNext20DecisionPack,
   validateM04DevSyntheticWorkflowStateHardening,
   validateM04DevSyntheticWorkflowStateListener,
   validateDevSyntheticEventRuntimeListener,
@@ -3875,6 +3894,103 @@ assert(eventWorkflowCorrelationReport.correlationMatrix.every((row) => row.emits
 assert(eventWorkflowCorrelationReport.correlationMatrix.every((row) => row.consumesEvent === false));
 assert(eventWorkflowCorrelationReport.correlationMatrix.every((row) => row.advancesWorkflow === false));
 assert.deepEqual(eventWorkflowCorrelationReport.forbiddenMatches, []);
+
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewPolicy.status, 'resolved');
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewPolicy.specGapId, 'SPEC_GAP-1152');
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewPolicy.predecessorSpecGapId, 'SPEC_GAP-1151');
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewPolicy.implementationAuthorized, false);
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewSafety.syntheticDataOnly, true);
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewSafety.importOnlyPreviewImplemented, true);
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewSafety.linksEventWorkflowAndTaskLabels, true);
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewSafety.emitsEvents, false);
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewSafety.consumesEvents, false);
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewSafety.advancesWorkflowFromEvents, false);
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewSafety.productBehaviorImplemented, false);
+assert(m04SyntheticEventWorkflowCorrelationPreviewRows.length > 0);
+
+const knownEventWorkflowCorrelationPreview = previewM04SyntheticEventWorkflowCorrelation({
+  eventName: m04SyntheticEventWorkflowCorrelationPreviewRows[0].eventName
+});
+assert.equal(knownEventWorkflowCorrelationPreview.ok, true);
+assert.equal(knownEventWorkflowCorrelationPreview.disabledBehaviorFlags.emitsEvents, false);
+assert.equal(knownEventWorkflowCorrelationPreview.disabledBehaviorFlags.consumesEvents, false);
+assert.equal(knownEventWorkflowCorrelationPreview.disabledBehaviorFlags.advancesWorkflowFromEvents, false);
+assert.equal(knownEventWorkflowCorrelationPreview.auditRef, 'not_persisted');
+assert.equal(knownEventWorkflowCorrelationPreview.permissions.enforcesRbac, false);
+
+const unknownEventWorkflowCorrelationPreview = previewM04SyntheticEventWorkflowCorrelation({
+  eventName: 'patient Jane Doe MRN 123'
+});
+assert.equal(unknownEventWorkflowCorrelationPreview.ok, false);
+assert.equal(unknownEventWorkflowCorrelationPreview.eventName, 'unknown_event');
+assert.equal(unknownEventWorkflowCorrelationPreview.rawValueEchoed, false);
+assert.equal(JSON.stringify(unknownEventWorkflowCorrelationPreview).includes('Jane Doe'), false);
+assert.equal(JSON.stringify(unknownEventWorkflowCorrelationPreview).includes('MRN'), false);
+
+const eventWorkflowCorrelationPreviewReport = buildM04SyntheticEventWorkflowCorrelationPreviewReport();
+assert.equal(validateM04SyntheticEventWorkflowCorrelationPreview().ok, true);
+assert.equal(report.m04SyntheticEventWorkflowCorrelationPreview.policy.status, 'resolved');
+assert.equal(eventWorkflowCorrelationPreviewReport.predecessorDecisionValidationOk, true);
+assert.equal(eventWorkflowCorrelationPreviewReport.previewRowCount, eventWorkflowCorrelationReport.eventCorrelationLabelCount);
+assert.equal(eventWorkflowCorrelationPreviewReport.knownPreview.ok, true);
+assert.equal(eventWorkflowCorrelationPreviewReport.unknownPreview.ok, false);
+assert.deepEqual(eventWorkflowCorrelationPreviewReport.forbiddenMatches, []);
+
+assert.equal(apiSyntheticRuntimeRbacAuditPredecisionPolicy.status, 'resolved');
+assert.equal(apiSyntheticRuntimeRbacAuditPredecisionPolicy.specGapId, 'SPEC_GAP-1153');
+assert.equal(apiSyntheticRuntimeRbacAuditPredecisionPolicy.enforcementAuthorized, false);
+assert.equal(apiSyntheticRuntimeRbacAuditPredecisionPolicy.auditPersistenceAuthorized, false);
+assert.equal(apiSyntheticRuntimeRbacAuditPredecisionPolicy.implementationAuthorized, false);
+assert.equal(apiSyntheticRuntimeRbacAuditPredecisionSafety.syntheticDataOnly, true);
+assert.equal(apiSyntheticRuntimeRbacAuditPredecisionSafety.decisionPacketImplemented, true);
+assert.equal(apiSyntheticRuntimeRbacAuditPredecisionSafety.enforcesRbac, false);
+assert.equal(apiSyntheticRuntimeRbacAuditPredecisionSafety.persistsAuditRecords, false);
+assert.equal(apiSyntheticRuntimeRbacAuditPredecisionSafety.productBehaviorImplemented, false);
+
+const rbacAuditPredecisionReport = buildApiSyntheticRuntimeRbacAuditPredecisionReport();
+assert.equal(validateApiSyntheticRuntimeRbacAuditPredecision().ok, true);
+assert.equal(report.syntheticRuntimeRbacAuditPredecision.policy.status, 'resolved');
+assert.equal(rbacAuditPredecisionReport.devRouteCountInScope, 3);
+assert.equal(rbacAuditPredecisionReport.auditRef, 'not_persisted');
+assert.equal(rbacAuditPredecisionReport.permissions.enforcesRbac, false);
+
+assert.equal(apiDevRouteRbacAuditMetadataHardeningPolicy.status, 'resolved');
+assert.equal(apiDevRouteRbacAuditMetadataHardeningPolicy.specGapId, 'SPEC_GAP-1154');
+assert.equal(apiDevRouteRbacAuditMetadataHardeningPolicy.implementationAuthorized, false);
+assert.equal(apiDevRouteRbacAuditMetadataHardeningSafety.syntheticDataOnly, true);
+assert.equal(apiDevRouteRbacAuditMetadataHardeningSafety.crossRouteCoverageImplemented, true);
+assert.equal(apiDevRouteRbacAuditMetadataHardeningSafety.enforcesRbac, false);
+assert.equal(apiDevRouteRbacAuditMetadataHardeningSafety.persistsAuditRecords, false);
+assert.equal(apiDevRouteRbacAuditMetadataHardeningSafety.productBehaviorImplemented, false);
+
+const devRouteRbacAuditHardeningReport = buildApiDevRouteRbacAuditMetadataHardeningReport();
+assert.equal(validateApiDevRouteRbacAuditMetadataHardening().ok, true);
+assert.equal(report.devRouteRbacAuditMetadataHardening.policy.status, 'resolved');
+assert.equal(devRouteRbacAuditHardeningReport.routeCount, 3);
+assert.equal(devRouteRbacAuditHardeningReport.allAuditRefsNotPersisted, true);
+assert.equal(devRouteRbacAuditHardeningReport.allPermissionsScaffoldingOnly, true);
+assert.equal(devRouteRbacAuditHardeningReport.allDeniedActionsSafe, true);
+assert.equal(devRouteRbacAuditHardeningReport.productionExposedRouteCount, 0);
+assert.equal(devRouteRbacAuditHardeningReport.activeRouteCountOnImport, 0);
+assert.deepEqual(devRouteRbacAuditHardeningReport.forbiddenMatches, []);
+
+assert.equal(apiRuntimeTransitionNext20DecisionPackPolicy.status, 'resolved');
+assert.equal(apiRuntimeTransitionNext20DecisionPackPolicy.specGapId, 'SPEC_GAP-1155');
+assert.equal(apiRuntimeTransitionNext20DecisionPackPolicy.implementationAuthorized, false);
+assert.equal(apiRuntimeTransitionNext20DecisionPackSafety.syntheticDataOnly, true);
+assert.equal(apiRuntimeTransitionNext20DecisionPackSafety.queueRecommendationsOnly, true);
+assert.equal(apiRuntimeTransitionNext20DecisionPackSafety.productBehaviorImplemented, false);
+assert.equal(apiRuntimeTransitionNext20DecisionQueue.length, 20);
+assert.equal(apiRuntimeTransitionNext20DecisionQueue[0].order, 65);
+assert.equal(apiRuntimeTransitionNext20DecisionQueue[19].order, 84);
+
+const next20DecisionPackReport = buildApiRuntimeTransitionNext20DecisionPackReport();
+assert.equal(validateApiRuntimeTransitionNext20DecisionPack().ok, true);
+assert.equal(report.runtimeTransitionNext20DecisionPack.policy.status, 'resolved');
+assert.equal(next20DecisionPackReport.queueItemCount, 20);
+assert.equal(next20DecisionPackReport.previousCheckpointValidations.correlationPreviewOk, true);
+assert.equal(next20DecisionPackReport.previousCheckpointValidations.rbacAuditPredecisionOk, true);
+assert.equal(next20DecisionPackReport.previousCheckpointValidations.devRouteMetadataHardeningOk, true);
 
 const healthStub = getApiOperationStub('getApiV61M07Health');
 assert.equal(healthStub?.operationId, 'getApiV61M07Health');

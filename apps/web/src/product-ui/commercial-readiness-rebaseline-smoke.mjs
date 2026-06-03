@@ -216,8 +216,9 @@ assert(
     currentActive.includes('Review / M07 DB Persistence Decision + M04 Dev Workflow Route') ||
     currentActive.includes('Review / M07 Synthetic DB Harness + Dev-Only Event Runtime') ||
     currentActive.includes('Review / M07 Dev Task-State Route + Browser Bridge + Adapter Skeleton') ||
-    currentActive.includes('Review / M04 Workflow DB Harness + Synthetic Event Persistence and Correlation Decisions')
-);
+    currentActive.includes('Review / M04 Workflow DB Harness + Synthetic Event Persistence and Correlation Decisions') ||
+    currentActive.includes('Review / Runtime Transition Checkpoint 64')
+  );
 assert(
   currentActive.includes('Synthetic product UI queue closure and Level 3 non-runtime frontend hardening readiness') ||
     currentActive.includes('Level 3 non-runtime frontend hardening checkpoint') ||
@@ -228,7 +229,8 @@ assert(
     currentActive.includes('M07 database-backed synthetic task-state persistence decision packet and M04 dev-only synthetic workflow-state route exposure') ||
     currentActive.includes('M07 database-backed synthetic task-state persistence foundation and dev-only synthetic event runtime route exposure') ||
     currentActive.includes('M07 dev-only synthetic task-state route over the process-local database harness') ||
-    currentActive.includes('M04 synthetic workflow/task database harness')
+    currentActive.includes('M04 synthetic workflow/task database harness') ||
+    currentActive.includes('import-only event-to-workflow correlation preview')
 );
 assert(currentActive.includes('Forbidden runtime actions remain blocked') || currentActive.includes('Explicitly not active'));
 

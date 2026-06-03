@@ -42,15 +42,17 @@ assert(
     activeBuild.includes('Review / M07 DB Persistence Decision + M04 Dev Workflow Route') ||
     activeBuild.includes('Review / M07 Synthetic DB Harness + Dev-Only Event Runtime') ||
     activeBuild.includes('Review / M07 Dev Task-State Route + Browser Bridge + Adapter Skeleton') ||
-    activeBuild.includes('Review / M04 Workflow DB Harness + Synthetic Event Persistence and Correlation Decisions')
-);
+    activeBuild.includes('Review / M04 Workflow DB Harness + Synthetic Event Persistence and Correlation Decisions') ||
+    activeBuild.includes('Review / Runtime Transition Checkpoint 64')
+  );
 assert(
   activeBuild.includes('No runtime lane is active.') ||
     activeBuild.includes('Import-only synthetic event foundation') ||
     activeBuild.includes('M07 database-backed synthetic task-state persistence decision packet') ||
     activeBuild.includes('M07 database-backed synthetic task-state persistence foundation') ||
     activeBuild.includes('M07 dev-only synthetic task-state route over the process-local database harness') ||
-    activeBuild.includes('M04 synthetic workflow/task database harness')
+    activeBuild.includes('M04 synthetic workflow/task database harness') ||
+    activeBuild.includes('import-only event-to-workflow correlation preview')
 );
 assert(activeBuild.includes('Forbidden runtime actions remain blocked') || activeBuild.includes('Explicitly not active'));
 

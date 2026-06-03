@@ -136,6 +136,10 @@ export interface ApiStubRegistryReport {
   syntheticEventDeadLetterReplayDecision: Readonly<Record<string, unknown>>;
   syntheticEventDeadLetterReplayPreview: Readonly<Record<string, unknown>>;
   m04SyntheticEventWorkflowCorrelationDecision: Readonly<Record<string, unknown>>;
+  m04SyntheticEventWorkflowCorrelationPreview: Readonly<Record<string, unknown>>;
+  syntheticRuntimeRbacAuditPredecision: Readonly<Record<string, unknown>>;
+  devRouteRbacAuditMetadataHardening: Readonly<Record<string, unknown>>;
+  runtimeTransitionNext20DecisionPack: Readonly<Record<string, unknown>>;
   safety: typeof apiStubSafety;
 }
 
@@ -350,6 +354,17 @@ export declare const syntheticEventDeadLetterReplayPreviewSafety: Readonly<Recor
 export declare const m04SyntheticEventWorkflowCorrelationDecisionSafety: Readonly<Record<string, boolean>>;
 export declare const m04SyntheticEventWorkflowCorrelationDecisionPolicy: Readonly<Record<string, unknown>>;
 export declare const m04SyntheticEventWorkflowCorrelationMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare const m04SyntheticEventWorkflowCorrelationPreviewSafety: Readonly<Record<string, boolean>>;
+export declare const m04SyntheticEventWorkflowCorrelationPreviewPolicy: Readonly<Record<string, unknown>>;
+export declare const m04SyntheticEventWorkflowCorrelationPreviewRows: readonly Readonly<Record<string, unknown>>[];
+export declare const apiSyntheticRuntimeRbacAuditPredecisionSafety: Readonly<Record<string, boolean>>;
+export declare const apiSyntheticRuntimeRbacAuditPredecisionPolicy: Readonly<Record<string, unknown>>;
+export declare const apiSyntheticRuntimeRbacAuditPredecisionMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare const apiDevRouteRbacAuditMetadataHardeningSafety: Readonly<Record<string, boolean>>;
+export declare const apiDevRouteRbacAuditMetadataHardeningPolicy: Readonly<Record<string, unknown>>;
+export declare const apiRuntimeTransitionNext20DecisionPackSafety: Readonly<Record<string, boolean>>;
+export declare const apiRuntimeTransitionNext20DecisionPackPolicy: Readonly<Record<string, unknown>>;
+export declare const apiRuntimeTransitionNext20DecisionQueue: readonly Readonly<Record<string, unknown>>[];
 export declare const apiOperationStubs: readonly ApiOperationStub[];
 export declare const apiOperationStubsById: Partial<Record<OperationId, ApiOperationStub>>;
 export declare const apiOperationStubsByModule: Partial<Record<ModuleId, readonly ApiOperationStub[]>>;
@@ -529,6 +544,17 @@ export declare function buildSyntheticEventDeadLetterReplayPreviewReport(): Read
 export declare function validateSyntheticEventDeadLetterReplayPreview(): Readonly<Record<string, unknown>>;
 export declare function buildM04SyntheticEventWorkflowCorrelationDecisionReport(): Readonly<Record<string, unknown>>;
 export declare function validateM04SyntheticEventWorkflowCorrelationDecision(): Readonly<Record<string, unknown>>;
+export declare function previewM04SyntheticEventWorkflowCorrelation(
+  input?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
+export declare function buildM04SyntheticEventWorkflowCorrelationPreviewReport(): Readonly<Record<string, unknown>>;
+export declare function validateM04SyntheticEventWorkflowCorrelationPreview(): Readonly<Record<string, unknown>>;
+export declare function buildApiSyntheticRuntimeRbacAuditPredecisionReport(): Readonly<Record<string, unknown>>;
+export declare function validateApiSyntheticRuntimeRbacAuditPredecision(): Readonly<Record<string, unknown>>;
+export declare function buildApiDevRouteRbacAuditMetadataHardeningReport(): Readonly<Record<string, unknown>>;
+export declare function validateApiDevRouteRbacAuditMetadataHardening(): Readonly<Record<string, unknown>>;
+export declare function buildApiRuntimeTransitionNext20DecisionPackReport(): Readonly<Record<string, unknown>>;
+export declare function validateApiRuntimeTransitionNext20DecisionPack(): Readonly<Record<string, unknown>>;
 export declare function buildApiStubRegistryReport(): ApiStubRegistryReport;
 export declare function validateApiStubRegistry(): Readonly<{
   ok: boolean;
@@ -653,6 +679,17 @@ declare const defaultExport: Readonly<{
   m04SyntheticEventWorkflowCorrelationDecisionPolicy: typeof m04SyntheticEventWorkflowCorrelationDecisionPolicy;
   m04SyntheticEventWorkflowCorrelationDecisionSafety: typeof m04SyntheticEventWorkflowCorrelationDecisionSafety;
   m04SyntheticEventWorkflowCorrelationMatrix: typeof m04SyntheticEventWorkflowCorrelationMatrix;
+  m04SyntheticEventWorkflowCorrelationPreviewPolicy: typeof m04SyntheticEventWorkflowCorrelationPreviewPolicy;
+  m04SyntheticEventWorkflowCorrelationPreviewSafety: typeof m04SyntheticEventWorkflowCorrelationPreviewSafety;
+  m04SyntheticEventWorkflowCorrelationPreviewRows: typeof m04SyntheticEventWorkflowCorrelationPreviewRows;
+  apiSyntheticRuntimeRbacAuditPredecisionPolicy: typeof apiSyntheticRuntimeRbacAuditPredecisionPolicy;
+  apiSyntheticRuntimeRbacAuditPredecisionSafety: typeof apiSyntheticRuntimeRbacAuditPredecisionSafety;
+  apiSyntheticRuntimeRbacAuditPredecisionMatrix: typeof apiSyntheticRuntimeRbacAuditPredecisionMatrix;
+  apiDevRouteRbacAuditMetadataHardeningPolicy: typeof apiDevRouteRbacAuditMetadataHardeningPolicy;
+  apiDevRouteRbacAuditMetadataHardeningSafety: typeof apiDevRouteRbacAuditMetadataHardeningSafety;
+  apiRuntimeTransitionNext20DecisionPackPolicy: typeof apiRuntimeTransitionNext20DecisionPackPolicy;
+  apiRuntimeTransitionNext20DecisionPackSafety: typeof apiRuntimeTransitionNext20DecisionPackSafety;
+  apiRuntimeTransitionNext20DecisionQueue: typeof apiRuntimeTransitionNext20DecisionQueue;
   apiNonHealthReadOnlyMetadataSequencingDecision: typeof apiNonHealthReadOnlyMetadataSequencingDecision;
   apiNonHealthReadOnlyMetadataCandidateMatrix: typeof apiNonHealthReadOnlyMetadataCandidateMatrix;
   apiAuthRbacRuntimePrerequisiteDecisionPack: typeof apiAuthRbacRuntimePrerequisiteDecisionPack;
@@ -730,6 +767,10 @@ declare const defaultExport: Readonly<{
   buildSyntheticEventDeadLetterReplayDecisionReport: typeof buildSyntheticEventDeadLetterReplayDecisionReport;
   buildSyntheticEventDeadLetterReplayPreviewReport: typeof buildSyntheticEventDeadLetterReplayPreviewReport;
   buildM04SyntheticEventWorkflowCorrelationDecisionReport: typeof buildM04SyntheticEventWorkflowCorrelationDecisionReport;
+  buildM04SyntheticEventWorkflowCorrelationPreviewReport: typeof buildM04SyntheticEventWorkflowCorrelationPreviewReport;
+  buildApiSyntheticRuntimeRbacAuditPredecisionReport: typeof buildApiSyntheticRuntimeRbacAuditPredecisionReport;
+  buildApiDevRouteRbacAuditMetadataHardeningReport: typeof buildApiDevRouteRbacAuditMetadataHardeningReport;
+  buildApiRuntimeTransitionNext20DecisionPackReport: typeof buildApiRuntimeTransitionNext20DecisionPackReport;
   buildApiHealthMetadataEnvelope: typeof buildApiHealthMetadataEnvelope;
   buildApiDashboardMetadataEnvelope: typeof buildApiDashboardMetadataEnvelope;
   buildApiHandlerDecisionPackReport: typeof buildApiHandlerDecisionPackReport;
@@ -758,6 +799,7 @@ declare const defaultExport: Readonly<{
   handleSyntheticEventEnvelopeDatabaseRequest: typeof handleSyntheticEventEnvelopeDatabaseRequest;
   previewM07SyntheticTaskStateDatabaseAdapterCall: typeof previewM07SyntheticTaskStateDatabaseAdapterCall;
   previewSyntheticEventDeadLetterReplay: typeof previewSyntheticEventDeadLetterReplay;
+  previewM04SyntheticEventWorkflowCorrelation: typeof previewM04SyntheticEventWorkflowCorrelation;
   previewApiGovernanceForOperation: typeof previewApiGovernanceForOperation;
   previewApiDisabledValidationShell: typeof previewApiDisabledValidationShell;
   previewApiRequestValidation: typeof previewApiRequestValidation;
@@ -790,6 +832,10 @@ declare const defaultExport: Readonly<{
   validateSyntheticEventDeadLetterReplayDecision: typeof validateSyntheticEventDeadLetterReplayDecision;
   validateSyntheticEventDeadLetterReplayPreview: typeof validateSyntheticEventDeadLetterReplayPreview;
   validateM04SyntheticEventWorkflowCorrelationDecision: typeof validateM04SyntheticEventWorkflowCorrelationDecision;
+  validateM04SyntheticEventWorkflowCorrelationPreview: typeof validateM04SyntheticEventWorkflowCorrelationPreview;
+  validateApiSyntheticRuntimeRbacAuditPredecision: typeof validateApiSyntheticRuntimeRbacAuditPredecision;
+  validateApiDevRouteRbacAuditMetadataHardening: typeof validateApiDevRouteRbacAuditMetadataHardening;
+  validateApiRuntimeTransitionNext20DecisionPack: typeof validateApiRuntimeTransitionNext20DecisionPack;
   validateApiDevHealthMetadataListener: typeof validateApiDevHealthMetadataListener;
   validateApiListenerRouterDecisionPack: typeof validateApiListenerRouterDecisionPack;
   validateApiReadOnlyHealthRuntime: typeof validateApiReadOnlyHealthRuntime;
