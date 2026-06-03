@@ -21,9 +21,78 @@ All real runtime side effects remain disabled until later approved runtime phase
 
 The build ledger records checkpoints, but it does not override the active roadmap files.
 
-## Runtime Transition Checkpoint 69: M07 Synthetic Task DB-Backed Review Segment
+## Runtime Transition Checkpoint 72: M04 Synthetic Workflow DB Adapter Preview Segment
 
 Status: Review.
+
+Branch / PR stack:
+- Current branch: `codex/aura-workflow-db-checkpoints-70-72`.
+- PR #28 was merged into `main` at merge commit `9a9529eaae9ef227f1ff384061d67bd79d9c8ef2` before this branch was created.
+
+Build queue evidence:
+- Checkpoint 69 is marked `Done`.
+- Checkpoints 70-71 are marked `Done`.
+- Checkpoint 72 is marked `Review`.
+- Checkpoints 73-84 remain `Queued`.
+
+Changed files for this checkpoint:
+- `packages/workflows/src/index.mjs`
+- `packages/workflows/src/index.d.ts`
+- `packages/workflows/src/workflow-runtime-smoke.mjs`
+- `apps/web/src/product-ui/commercial-readiness-rebaseline-smoke.mjs`
+- `apps/web/src/product-ui/level3-frontend-hardening-smoke.mjs`
+- `apps/web/src/product-ui/level3-responsive-visual-matrix-smoke.mjs`
+- `apps/web/src/product-ui/synthetic-design-system-consolidation-smoke.mjs`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/COMMERCIAL_READINESS_CHECKLIST.md`
+- `docs/spec-gaps/SPEC_GAP-1161-m04-workflow-db-schema-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1162-m04-workflow-sql-migration-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1163-m04-workflow-db-adapter-preview.md`
+- `docs/generated/build-ledger.md`
+
+Implementation evidence:
+- Added `SPEC_GAP-1161`, selecting Option 1 for using selected M04 workflow/task SQL objects as source-backed schema labels only.
+- Added `SPEC_GAP-1162`, selecting Option 1 for no SQL migration file, no migration scaffold, no SQL generation, and no SQL execution in this tranche.
+- Added `SPEC_GAP-1163`, selecting Option 1 for import-only adapter preview evidence over the process-local synthetic workflow database harness.
+- Extended `packages/workflows/src/index.mjs` with `buildM04RuntimeTransitionCheckpoints70to72Report()` and `validateM04RuntimeTransitionCheckpoints70to72()`.
+- Extended workflow smoke coverage for schema selection, deferred source objects, no-migration policy, adapter-preview allowed methods, blocked executable methods, PHI-safe unknown-method handling, row-count evidence, `auditRef: not_persisted`, and visible role scaffolding only.
+- Updated active-build smoke allowlists so product/frontend review smokes recognize the checkpoint 72 active-build label while preserving runtime-boundary checks.
+
+Safety boundary:
+- The only stateful behavior remains the existing process-local synthetic workflow database harness.
+- No live database connection, external database access, database client configuration, SQL migration, SQL generation, SQL execution, durable database persistence, production route, browser network call, audit persistence, RBAC enforcement, event emission, event consumption, workflow worker, queue runner, scheduler, workflow routing, event-driven advancement, writeback, patient messaging, payer call, AI execution, clinical behavior, billing behavior, infection-control behavior, or production behavior was added.
+- `auditRef` remains `not_persisted`.
+- Permissions remain visible role scaffolding only.
+
+Focused and workspace tests run for this checkpoint:
+- `pnpm --filter @aura/workflows lint`
+- `pnpm --filter @aura/workflows typecheck`
+- `pnpm --filter @aura/workflows test`
+- `pnpm --filter @aura/workflows build`
+- `pnpm --filter @aura/web test`
+- `pnpm --filter @aura/api test`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+
+QA / healthcare-safety review:
+- Workflow smoke coverage proves `SPEC_GAP-1161` through `SPEC_GAP-1163`, selected source SQL objects, deferred queue/SLA/escalation source objects, no SQL migration, no SQL generation/execution, adapter preview allowed labels, blocked executable adapter methods, PHI-safe unknown-method handling, process-local row-count evidence, `auditRef: not_persisted`, and visible role scaffolding only.
+- Web smoke coverage proves the active checkpoint 72 label is recognized while preserving the runtime-boundary checks used by product/frontend review gates.
+- Healthcare-safety review confirms no PHI, autonomous diagnosis, orders, coding, charges, claims, medical necessity, denial of care, patient messaging, EHR/PM writeback, payer calls, infection-control release, care-program activation, AI execution, audit persistence, RBAC enforcement, workflow worker, queue runner, scheduler, workflow routing, event bus behavior, live database access, durable persistence, SQL generation/execution, or production behavior was introduced.
+- `pnpm ci:security` passed the sensitive artifact scan across 1,757 files and reported only the known moderate production-dependency advisory under the high/critical security gate.
+
+Stop condition:
+- Stop for user review at checkpoint 72 before checkpoint 73, M04 dev route workflow DB-backed pilot work, event envelope DB schema decisions, live database access, production API exposure, real event bus middleware, event producer/consumer wiring, durable event storage, dead-letter persistence, replay execution, workflow workers, RBAC/audit enforcement, integration runtime, AI runtime, or production hardening.
+
+## Runtime Transition Checkpoint 69: M07 Synthetic Task DB-Backed Review Segment
+
+Status: Done.
 
 Branch / PR stack:
 - Current branch: `codex/aura-import-only-event-workflow-runtime`.
@@ -32,7 +101,7 @@ Branch / PR stack:
 Build queue evidence:
 - Checkpoint 64 is marked `Done`.
 - Checkpoints 65-68 are marked `Done`.
-- Checkpoint 69 is marked `Review`.
+- Checkpoint 69 is marked `Done`.
 - Checkpoints 70-84 remain `Queued`.
 
 Changed files for this checkpoint:
