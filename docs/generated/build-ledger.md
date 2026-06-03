@@ -21,9 +21,565 @@ All real runtime side effects remain disabled until later approved runtime phase
 
 The build ledger records checkpoints, but it does not override the active roadmap files.
 
-## Level 3 Module-Family Visual QA Checkpoint
+## Runtime Transition Checkpoint 69: M07 Synthetic Task DB-Backed Review Segment
 
 Status: Review.
+
+Branch / PR stack:
+- Current branch: `codex/aura-import-only-event-workflow-runtime`.
+- Existing draft PR: #28, stacked directly on `main`.
+
+Build queue evidence:
+- Checkpoint 64 is marked `Done`.
+- Checkpoints 65-68 are marked `Done`.
+- Checkpoint 69 is marked `Review`.
+- Checkpoints 70-84 remain `Queued`.
+
+Changed files for this checkpoint:
+- `apps/api/src/m07-runtime-transition-checkpoints-65-69.mjs`
+- `apps/api/src/index.mjs`
+- `apps/api/src/index.d.ts`
+- `apps/api/src/api-stubs-smoke.mjs`
+- `apps/web/src/m07-dev-runtime-bridge.mjs`
+- `apps/web/src/product-ui/m07-s01-product-ui-foundation-smoke.mjs`
+- `apps/web/src/product-ui/commercial-readiness-rebaseline-smoke.mjs`
+- `apps/web/src/product-ui/level3-frontend-hardening-smoke.mjs`
+- `apps/web/src/product-ui/level3-responsive-visual-matrix-smoke.mjs`
+- `apps/web/src/product-ui/synthetic-design-system-consolidation-smoke.mjs`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/COMMERCIAL_READINESS_CHECKLIST.md`
+- `docs/spec-gaps/SPEC_GAP-1156-m07-synthetic-task-db-schema-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1157-m07-synthetic-task-sql-migration-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1158-m07-db-adapter-integration-preview.md`
+- `docs/spec-gaps/SPEC_GAP-1159-m07-dev-route-db-backed-synthetic-persistence-pilot.md`
+- `docs/spec-gaps/SPEC_GAP-1160-m07-browser-dev-runtime-db-backed-review-path.md`
+- `docs/generated/build-ledger.md`
+
+Implementation evidence:
+- Added `SPEC_GAP-1156`, selecting Option 1 for using `aura.m07_visit_prep_task` as the source-backed M07 synthetic task-state schema label only.
+- Added `SPEC_GAP-1157`, selecting Option 1 for no SQL migration file, no migration scaffold, no SQL generation, and no SQL execution in this tranche.
+- Added `SPEC_GAP-1158`, selecting Option 1 for import-only adapter integration preview evidence over the process-local synthetic database harness.
+- Added `SPEC_GAP-1159`, selecting Option 1 for the existing explicit-start localhost-only M07 synthetic task-state DB route as the dev pilot.
+- Added `SPEC_GAP-1160`, selecting Option 1 for browser-visible review metadata and request previews only, with local synthetic UI state remaining the default.
+- Added `apps/api/src/m07-runtime-transition-checkpoints-65-69.mjs` with `buildM07RuntimeTransitionCheckpoints65to69Report()` and `validateM07RuntimeTransitionCheckpoints65to69()`.
+- Extended `apps/web/src/m07-dev-runtime-bridge.mjs` with `buildM07BrowserDbBackedReviewPathReport()` and `validateM07BrowserDbBackedReviewPath()`.
+- Updated API and web smoke coverage for schema/migration decision evidence, adapter preview, dev-route pilot evidence, browser fallback/no-transport evidence, PHI-safe output, and disabled runtime flags.
+
+Safety boundary:
+- The only stateful behavior remains process-local synthetic harness state and local browser synthetic UI state.
+- No live database connection, external database access, database client configuration, SQL migration, SQL generation, SQL execution, durable database persistence, production route, cloud route, production browser client transport, browser network call, audit persistence, RBAC enforcement, event emission, event consumption, workflow routing, writeback, patient messaging, payer call, AI execution, clinical behavior, billing behavior, infection-control behavior, or production behavior was added.
+- `auditRef` remains `not_persisted`.
+- Permissions remain visible role scaffolding only.
+
+Focused tests run for this checkpoint:
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm --filter @aura/web test`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+QA / healthcare-safety review:
+- API smoke coverage proves checkpoints 65-69 preserve the selected `aura.m07_visit_prep_task` source object, 30-column/5-index schema evidence, no SQL migration, no SQL generation/execution, blocked adapter execution, process-local repository evidence, explicit-start localhost-only route evidence, and browser review-path metadata with no browser transport.
+- Web smoke coverage proves the M07 browser review path remains visible as metadata/request-preview only, local fallback remains default, no browser network call is configured, no API call is made from the browser UI, no database access occurs from the browser, `auditRef` remains `not_persisted`, and RBAC remains unenforced scaffolding.
+- Healthcare-safety review confirms no PHI, autonomous diagnosis, orders, coding, charges, claims, medical necessity, denial of care, patient messaging, EHR/PM writeback, payer calls, infection-control release, care-program activation, AI execution, audit persistence, RBAC enforcement, workflow routing, event bus behavior, live database access, durable persistence, SQL execution, or production behavior was introduced.
+- `pnpm ci:security` passed the sensitive artifact scan across 1,754 files and reported only the known moderate production-dependency advisory under the high/critical security gate.
+
+Stop condition:
+- Stop for user review at checkpoint 69 before checkpoint 70, M04 workflow DB schema decisions, live database access, production API exposure, real event bus middleware, event producer/consumer wiring, durable event storage, dead-letter persistence, replay execution, workflow workers, RBAC/audit enforcement, integration runtime, AI runtime, or production hardening.
+
+## Runtime Transition Checkpoint 64: Correlation Preview, RBAC/Audit Predecision, and Next-20 Pack
+
+Status: Done.
+
+Branch / PR stack:
+- Current branch: `codex/aura-import-only-event-workflow-runtime`.
+- Existing draft PR: #28, stacked directly on `main`.
+
+Build queue evidence:
+- Checkpoints 45-60 are marked `Done`.
+- Checkpoints 61-63 are marked `Done`.
+- Checkpoint 64 is marked `Review`.
+- Checkpoints 65-84 are listed as `Queued` recommendation-only items.
+
+Changed files for this checkpoint:
+- `apps/api/src/index.mjs`
+- `apps/api/src/index.d.ts`
+- `apps/api/src/api-stubs-smoke.mjs`
+- `apps/web/src/product-ui/commercial-readiness-rebaseline-smoke.mjs`
+- `apps/web/src/product-ui/level3-frontend-hardening-smoke.mjs`
+- `apps/web/src/product-ui/level3-responsive-visual-matrix-smoke.mjs`
+- `apps/web/src/product-ui/synthetic-design-system-consolidation-smoke.mjs`
+- `packages/workflows/src/index.mjs`
+- `packages/workflows/src/index.d.ts`
+- `packages/workflows/src/workflow-runtime-smoke.mjs`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/COMMERCIAL_READINESS_CHECKLIST.md`
+- `docs/spec-gaps/SPEC_GAP-1152-event-to-workflow-correlation-preview.md`
+- `docs/spec-gaps/SPEC_GAP-1153-rbac-audit-runtime-predecision.md`
+- `docs/spec-gaps/SPEC_GAP-1154-dev-route-rbac-audit-metadata-hardening.md`
+- `docs/spec-gaps/SPEC_GAP-1155-runtime-transition-review-next-20-decision-pack.md`
+- `docs/generated/build-ledger.md`
+
+Implementation evidence:
+- Added `SPEC_GAP-1152`, selecting Option 1 for import-only event-to-workflow correlation preview labels. `packages/workflows/src/index.mjs` exposes `previewM04SyntheticEventWorkflowCorrelation()`, `buildM04SyntheticEventWorkflowCorrelationPreviewReport()`, and `validateM04SyntheticEventWorkflowCorrelationPreview()`.
+- Added `SPEC_GAP-1153`, selecting Option 1 for a metadata-only RBAC/audit runtime predecision. `apps/api/src/index.mjs` exposes `buildApiSyntheticRuntimeRbacAuditPredecisionReport()` and `validateApiSyntheticRuntimeRbacAuditPredecision()`.
+- Added `SPEC_GAP-1154`, selecting Option 1 for cross-route dev runtime RBAC/audit metadata hardening. The API aggregate report proves the M07 synthetic task-state DB route, M04 synthetic workflow-state route, and synthetic event runtime route keep `auditRef: not_persisted`, permission scaffolding only, safe unsupported-action responses, no active routes on import, and zero production route exposure.
+- Added `SPEC_GAP-1155`, selecting Option 1 for a review package and next-20 decision pack. The API package exposes `apiRuntimeTransitionNext20DecisionQueue`, `buildApiRuntimeTransitionNext20DecisionPackReport()`, and `validateApiRuntimeTransitionNext20DecisionPack()`.
+- Updated `BUILD_QUEUE.md` so checkpoints 60-63 are `Done`, checkpoint 64 is `Review`, and checkpoints 65-84 are queued recommendations.
+- Updated `CURRENT_ACTIVE_BUILD.md` to stop at checkpoint 64 before database migrations, live database access, production API exposure, event bus behavior, replay execution, workflow workers, RBAC enforcement, audit persistence, integration runtime, AI runtime, or production hardening.
+- Updated `COMMERCIAL_READINESS_CHECKLIST.md` with conservative evidence for checkpoints 61-64 while keeping backend/runtime/API/RBAC/audit/workflow/event production readiness unchecked.
+
+Safety boundary:
+- Event-to-workflow correlation preview is metadata only. It links source-backed event names, workflow labels, task labels, source references, and disabled behavior flags only.
+- RBAC/audit work is predecision and metadata hardening only. It does not validate tokens, call identity systems, enforce RBAC/ABAC, create denied-action audit records, persist audit/access logs, access databases, or authorize/deny real actions.
+- The next-20 decision pack is recommendation-only. It does not authorize actual database migrations, live DB access, SQL execution, event bus middleware, event producer/consumer wiring, replay execution, workflow workers, RBAC enforcement, audit persistence, or production behavior.
+- `auditRef` remains `not_persisted`.
+- Permissions remain visible role scaffolding only.
+
+Focused tests run for this checkpoint:
+- `pnpm --filter @aura/workflows test`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/workflows lint`
+- `pnpm --filter @aura/workflows typecheck`
+- `pnpm --filter @aura/workflows build`
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api build`
+- `pnpm --filter @aura/web test`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+QA / healthcare-safety review:
+- Workflow smoke coverage proves known correlation previews return labels only, unknown/noisy event names fail safely without raw-value echo, and no event emission, event consumption, workflow advancement, persistence, worker activation, RBAC enforcement, audit persistence, or product behavior is introduced.
+- API smoke coverage proves RBAC/audit predecision evidence stays metadata-only and dev-route hardening preserves `auditRef: not_persisted`, permission scaffolding only, safe unsupported-action responses, no active routes on import, and zero production exposure.
+- Healthcare-safety review confirms no PHI, autonomous diagnosis, orders, coding, charges, claims, medical necessity, denial of care, patient messaging, EHR/PM writeback, payer calls, infection-control release, care-program activation, AI execution, audit persistence, RBAC enforcement, workflow routing, event bus behavior, durable persistence, or production behavior was introduced.
+- The web smoke allowlists were updated so product/frontend review smokes recognize the checkpoint 64 active-build label while preserving their runtime-boundary checks.
+- `pnpm ci:security` passed the sensitive artifact scan across 1,748 files and reported only the known moderate production-dependency advisory under the high/critical security gate.
+
+Stop condition:
+- Stop for user review at checkpoint 64 before checkpoint 65, database migration decisions, live database access, production API exposure, real event bus middleware, event producer/consumer wiring, durable event storage, dead-letter persistence, replay execution, workflow workers, RBAC/audit enforcement, integration runtime, AI runtime, or production hardening.
+
+## M04 Workflow DB Harness + Synthetic Event Persistence / Replay / Correlation Decisions
+
+Status: Done.
+
+Branch / PR stack:
+- Current branch: `codex/aura-import-only-event-workflow-runtime`.
+- Existing draft PR: #28, stacked directly on `main`.
+
+Build queue evidence:
+- Checkpoints 45-51 are marked `Done`.
+- Checkpoints 52-60 are marked `Done`.
+
+Changed files for this checkpoint:
+- `.gitignore`
+- `apps/api/src/index.mjs`
+- `apps/api/src/index.d.ts`
+- `apps/api/src/api-stubs-smoke.mjs`
+- `apps/api/src/m04-dev-synthetic-workflow-state-listener.mjs`
+- `packages/events/src/index.mjs`
+- `packages/events/src/event-contracts-smoke.mjs`
+- `packages/workflows/src/index.mjs`
+- `packages/workflows/src/workflow-runtime-smoke.mjs`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/COMMERCIAL_READINESS_CHECKLIST.md`
+- `docs/spec-gaps/SPEC_GAP-1143-m04-synthetic-workflow-task-persistence-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1144-m04-synthetic-workflow-db-harness.md`
+- `docs/spec-gaps/SPEC_GAP-1145-m04-dev-only-workflow-api-hardening.md`
+- `docs/spec-gaps/SPEC_GAP-1146-event-runtime-catalog-enforcement-hardening.md`
+- `docs/spec-gaps/SPEC_GAP-1147-synthetic-event-envelope-persistence-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1148-synthetic-event-db-harness.md`
+- `docs/spec-gaps/SPEC_GAP-1149-event-dead-letter-replay-decision-packet.md`
+- `docs/spec-gaps/SPEC_GAP-1150-import-only-dead-letter-replay-preview.md`
+- `docs/spec-gaps/SPEC_GAP-1151-event-to-workflow-correlation-decision.md`
+- `docs/generated/build-ledger.md`
+
+Implementation evidence:
+- Added `SPEC_GAP-1143`, selecting Option 1 for an M04 workflow/task persistence decision packet only over source labels for `aura.m04_workflow_definition`, `aura.m04_workflow_run`, `aura.m04_task`, `aura.m04_task_assignment`, and `aura.m04_task_outcome`.
+- Added `SPEC_GAP-1144`, selecting Option 1 for a process-local M04 synthetic workflow/task database harness with deterministic snapshot, idempotent start/assign/complete behavior, reset behavior, and rollback-probe evidence.
+- Added `SPEC_GAP-1145` and a dedicated M04 dev workflow-state hardening report proving canonical envelopes, PHI-safe failures, disabled actions, unsupported method/query/body rejection, and zero production exposure.
+- Added `SPEC_GAP-1146`, strengthening synthetic event runtime catalog enforcement for the 211 source-backed event names, including legacy-alias and unknown-event safe rejection.
+- Added `SPEC_GAP-1147` and `SPEC_GAP-1148`, selecting Option 1 for synthetic event-envelope persistence decision evidence and a process-local event-envelope database harness with idempotent record, reset, and rollback-probe behavior.
+- Added `SPEC_GAP-1149` and `SPEC_GAP-1150`, selecting metadata-only dead-letter/replay boundaries plus an import-only dead-letter/replay preview helper. The preview creates no dead-letter records, creates no replay jobs, replays no events, and advances no workflows.
+- Added `SPEC_GAP-1151`, selecting event-to-workflow correlation labels only. The correlation matrix links source-backed event labels to M04 workflow/task labels without event emission, event consumption, or workflow advancement.
+- Extended aggregate API exports, declarations, registry report, registry validation, and smoke tests to include the checkpoint 52-60 evidence.
+- Quarantined a stale ignored Next build cache from `apps/web/.next` to `apps/web/.next-stale-runtime-1780433946` after the first production build attempt hung in an idle `next build` process. Added `.gitignore` coverage for `apps/web/.next-stale-*` so stale ignored build output remains outside review scope.
+
+Safety boundary:
+- The M04 workflow database harness is process-local synthetic state only. It does not configure a database client, connect to a live database, execute SQL, add migrations, persist audit records, start workers, route workflows, emit events, consume events, write back, send patient messages, execute AI, perform clinical behavior, perform billing behavior, perform infection-control behavior, or implement production behavior.
+- The synthetic event database harness is process-local synthetic state only. It does not configure a live database, persist durable event storage, start an event bus, register producers or consumers, create dead-letter records, replay events, advance workflows, persist audit records, call external systems, or implement production behavior.
+- The dead-letter/replay preview is import-only metadata. It does not execute replay, route workflows, persist dead letters, or emit/consume events.
+- Event-to-workflow correlation is label-only metadata. It does not advance M04 workflow state from events.
+- `auditRef` remains `not_persisted`.
+- Permissions remain visible role scaffolding only.
+- The commercial readiness checklist still leaves production API, production data model, RBAC, audit, workflow, event runtime, integration, AI, revenue-cycle, quality, infection-control, care-management, patient communication, and launch readiness unchecked.
+
+Focused tests run for this checkpoint:
+- `pnpm --filter @aura/events lint`
+- `pnpm --filter @aura/events typecheck`
+- `pnpm --filter @aura/events test`
+- `pnpm --filter @aura/events build`
+- `pnpm --filter @aura/workflows lint`
+- `pnpm --filter @aura/workflows typecheck`
+- `pnpm --filter @aura/workflows test`
+- `pnpm --filter @aura/workflows build`
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm --filter @aura/web test`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+QA / healthcare-safety review:
+- API smoke coverage proves the M04 synthetic workflow database harness supports snapshot, idempotent workflow preview start, task assignment, task completion, reset, rollback probe, unknown task rejection, unsupported action rejection, and unsupported field rejection without raw-value echo.
+- API smoke coverage proves the M04 dev workflow route hardening covers canonical envelopes, unsupported method/query/body rejection, PHI-safe error envelopes, disabled action proof, no server start on import, and zero production route exposure.
+- Event smoke coverage proves the event catalog remains exactly 211 source-backed event names; known event names record into synthetic process-local state; legacy aliases and unknown/noisy event names fail safely without raw-value echo.
+- Event smoke coverage proves the synthetic event-envelope database harness records idempotently, resets process-local state, rollback-probes safely, and never creates durable event storage, event bus middleware, dead letters, replay jobs, or workflow advancement.
+- Dead-letter/replay preview coverage proves preview helpers return PHI-safe labels only and do not create dead-letter records, replay events, create replay jobs, or advance workflows.
+- Event-to-workflow correlation coverage proves correlation labels remain metadata only and do not emit events, consume events, or advance M04 workflows.
+- Healthcare-safety review confirms no PHI, autonomous diagnosis, orders, coding, charges, claims, medical necessity, denial of care, patient messaging, EHR/PM writeback, payer calls, infection-control release, care-program activation, AI execution, audit persistence, RBAC enforcement, workflow routing, event bus behavior, durable persistence, or production behavior was introduced.
+- `pnpm ci:security` passed the sensitive artifact scan across 1,744 files and reported only the known moderate production-dependency advisory under the high/critical security gate.
+
+Stop condition:
+- This checkpoint was preserved as a completed review boundary before checkpoint 61 began. It did not authorize production database persistence, production API exposure, real event bus middleware, event producer/consumer wiring, durable event storage, dead-letter persistence, replay execution, workflow workers, RBAC/audit enforcement, integration runtime, AI runtime, or production hardening.
+
+## M07 Dev Task-State Route + Browser Bridge + Adapter Skeleton
+
+Status: Review.
+
+Branch / PR stack:
+- Current branch: `codex/aura-import-only-event-workflow-runtime`.
+- Existing draft PR: #28, stacked directly on `main`.
+
+Build queue evidence:
+- Checkpoint 44 is marked `Done`.
+- Checkpoints 45-50 are marked `Done`.
+- Checkpoint 51 is marked `Review`.
+
+Changed files for this checkpoint:
+- `apps/api/package.json`
+- `apps/api/src/index.mjs`
+- `apps/api/src/index.d.ts`
+- `apps/api/src/api-stubs-smoke.mjs`
+- `apps/api/src/m07-dev-synthetic-task-state-db-listener.mjs`
+- `apps/api/src/m07-synthetic-task-state-db-seed-reset-policy.mjs`
+- `apps/api/src/m07-synthetic-task-state-db-adapter.mjs`
+- `apps/web/app/globals.css`
+- `apps/web/app/m07-previsit-command-center-product-client.js`
+- `apps/web/src/m07-dev-runtime-bridge.mjs`
+- `apps/web/src/state/useSyntheticPreVisitStore.js`
+- `apps/web/src/product-ui/m07-product-module-smoke.mjs`
+- `apps/web/src/product-ui/m07-s01-product-ui-foundation-smoke.mjs`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/COMMERCIAL_READINESS_CHECKLIST.md`
+- `docs/spec-gaps/SPEC_GAP-1137-m07-dev-task-state-api-route-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1138-m07-dev-task-state-api-route-implementation.md`
+- `docs/spec-gaps/SPEC_GAP-1139-m07-browser-dev-runtime-integration-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1140-m07-browser-dev-runtime-integration.md`
+- `docs/spec-gaps/SPEC_GAP-1141-m07-synthetic-persistence-seed-reset-policy.md`
+- `docs/spec-gaps/SPEC_GAP-1142-m07-database-adapter-skeleton.md`
+- `docs/generated/build-ledger.md`
+
+Implementation evidence:
+- Added `SPEC_GAP-1137` and `SPEC_GAP-1138`, selecting Option 1 for exactly one explicit-start localhost-only M07 synthetic task-state route over the existing process-local database harness.
+- Added `apps/api/src/m07-dev-synthetic-task-state-db-listener.mjs` for `/__aura/dev/m07/synthetic-task-state-db` with safe GET/POST/DELETE response handling, canonical envelopes, PHI-safe errors, query/body/method/route validation, idempotent mark-reviewed behavior through the synthetic harness, and deterministic reset.
+- Added live ephemeral localhost smoke coverage for the M07 dev DB route: read, mark, repeated mark, reset, query rejection, unknown route rejection, unsupported field rejection, and unknown task rejection.
+- Added `SPEC_GAP-1139` and `SPEC_GAP-1140`, selecting Option 1 for a browser-visible dev-runtime bridge that exposes only static/imported metadata and local reducer context.
+- Added `apps/web/src/m07-dev-runtime-bridge.mjs` and rendered a compact “Dev runtime foundation” panel in the M07 PreVisit UI. The panel shows the dev route path, local fallback status, `auditRef: not_persisted`, visible role scaffolding, and no browser network transport.
+- Added `SPEC_GAP-1141` and `apps/api/src/m07-synthetic-task-state-db-seed-reset-policy.mjs` to define deterministic seed/reset, tenant-label, idempotency, rollback, and audit-boundary policy over five source-backed synthetic `aura.m07_visit_prep_task` rows.
+- Added `SPEC_GAP-1142` and `apps/api/src/m07-synthetic-task-state-db-adapter.mjs` as an import-only blocked adapter skeleton with zero callable database methods and blocked descriptors for future `connect`, read, write, upsert, reset, migration, and SQL execution methods.
+- Extended aggregate API registry exports, type declarations, report builders, and validators to include the new dev route, seed/reset policy, and adapter skeleton.
+- Extended M07 web smoke coverage to assert the dev-runtime bridge is visible, local fallback remains active, browser transport remains unconfigured, and no browser-side API/event/database/writeback/AI markers are introduced.
+
+Safety boundary:
+- The M07 dev task-state route is explicit-start and localhost-only. It does not start on import, register public routes, expose production/cloud routes, call external systems, persist audit records, enforce RBAC, emit events, route workflows, write back, send patient messages, execute AI, perform clinical behavior, perform billing behavior, perform infection-control behavior, or implement production behavior.
+- The M07 browser bridge is static/imported metadata only. It does not call the dev route automatically, configure browser transport, perform network calls, access a database, persist audit, emit events, route workflow, write back, send messages, execute AI, or replace local synthetic PreVisit UI state.
+- The M07 adapter skeleton exposes zero callable DB methods. It does not configure a database client, connect to a live database, generate SQL, execute SQL, run migrations, read rows, write rows, persist audit, or implement durable persistence.
+- `auditRef` remains `not_persisted`.
+- Permissions remain visible role scaffolding only.
+- The commercial readiness checklist still leaves production API, production data model, RBAC, audit, workflow, event runtime, integration, AI, revenue-cycle, quality, infection-control, care-management, patient communication, and launch readiness unchecked.
+
+Focused tests run for this checkpoint:
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+QA / healthcare-safety review:
+- API smoke coverage proves the route rejects unknown routes, unsupported fields, unsupported actions, query misuse, and unknown task keys without raw-value echo.
+- API smoke coverage proves the seed/reset policy resets to five synthetic rows with zero reviewed rows and zero idempotency records.
+- API smoke coverage proves the adapter skeleton is blocked, exposes no callable DB methods, and redacts unknown method input.
+- Web smoke coverage proves the M07 product UI remains product-first, the new runtime bridge is a secondary status panel, local fallback remains active, and browser-side source files avoid API/event/database/browser-storage transport markers.
+- Healthcare-safety review confirms no PHI, autonomous diagnosis, orders, coding, charges, claims, medical necessity, denial of care, patient messaging, EHR/PM writeback, payer calls, infection-control release, care-program activation, AI execution, audit persistence, RBAC enforcement, workflow routing, or production behavior was introduced.
+
+Stop condition:
+- Stop for user review at checkpoint 51 before M04 database harness checkpoint 52, production database persistence, production API exposure, real event bus middleware, event producer/consumer wiring, durable event storage, dead-letter persistence, replay execution, workflow workers, RBAC/audit enforcement, integration runtime, AI runtime, or production hardening.
+
+## M07 Synthetic DB Harness + Dev-Only Event Runtime
+
+Status: Done after checkpoints 45-51 were selected for review.
+
+Branch / PR stack:
+- Current branch: `codex/aura-import-only-event-workflow-runtime`.
+- Draft PR: #28, stacked directly on `main`.
+
+Changed files:
+- `apps/api/package.json`
+- `apps/api/src/index.mjs`
+- `apps/api/src/index.d.ts`
+- `apps/api/src/api-stubs-smoke.mjs`
+- `apps/api/src/m07-synthetic-task-state-db-repository.mjs`
+- `apps/api/src/dev-synthetic-event-runtime-listener.mjs`
+- `apps/web/src/product-ui/commercial-readiness-rebaseline-smoke.mjs`
+- `apps/web/src/product-ui/level3-frontend-hardening-smoke.mjs`
+- `apps/web/src/product-ui/level3-responsive-visual-matrix-smoke.mjs`
+- `apps/web/src/product-ui/synthetic-design-system-consolidation-smoke.mjs`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/COMMERCIAL_READINESS_CHECKLIST.md`
+- `docs/spec-gaps/SPEC_GAP-1135-m07-database-backed-synthetic-task-state-persistence-foundation.md`
+- `docs/spec-gaps/SPEC_GAP-1136-dev-only-synthetic-event-runtime-route-exposure.md`
+- `docs/generated/build-ledger.md`
+
+Implementation evidence:
+- Marked checkpoint 43 `Done` after the M07 database persistence decision and M04 dev workflow-state route reached green review evidence.
+- Added checkpoint 44 `Review` for the M07 synthetic database harness and dev-only synthetic event runtime route.
+- Added `SPEC_GAP-1135`, authorizing only a process-local synthetic database harness for M07 task state.
+- Added `apps/api/src/m07-synthetic-task-state-db-repository.mjs` with a five-row synthetic `aura.m07_visit_prep_task` seed, canonical envelopes, source SQL object labels, idempotent `mark_reviewed`, deterministic reset/seed behavior, rollback probe evidence, and PHI-safe errors.
+- Added `SPEC_GAP-1136`, authorizing only one explicit-start localhost dev route for synthetic event runtime review.
+- Added `apps/api/src/dev-synthetic-event-runtime-listener.mjs` with one dev route descriptor for `/__aura/dev/events/synthetic-event-runtime`, safe GET/POST/DELETE request handling, source-backed event-name validation through the existing 211-event catalog, legacy-alias rejection, idempotent synthetic event recording, reset behavior, and PHI-safe errors.
+- Extended `apps/api/src/api-stubs-smoke.mjs` with direct and live localhost smoke coverage for the M07 synthetic database harness and dev-only synthetic event runtime route.
+- Updated the product-UI checkpoint smokes so the frontend review tests recognize the new runtime review state without weakening their static-shell, route, or runtime-boundary assertions.
+- Renamed the ignored stale build cache `apps/web/.next` to `apps/web/.next-stale-level3-runtime-1780429146` after the first build attempt failed with an ignored-cache `ENOTEMPTY` cleanup error. No source files were removed.
+- Added the next 20 queued runtime-transition tranches to `docs/roadmap/BUILD_QUEUE.md`, orders 45-64, while preserving checkpoint 44 as `Review`. These rows are planning entries only and do not authorize production database persistence, production API exposure, event-bus middleware, workflow workers, RBAC enforcement, audit persistence, integrations, AI, PHI, clinical behavior, billing behavior, writeback, patient messaging, or production behavior.
+
+Safety boundary:
+- The M07 persistence implementation uses a process-local synthetic database harness only. It does not configure a live database client, connect to an external database, add SQL migrations, execute SQL statements, persist audit records, enforce RBAC, emit events, route workflows, write back, send messages, execute AI, perform clinical behavior, perform billing behavior, perform infection-control behavior, or implement production behavior.
+- The event runtime implementation is dev-only and explicit-start only. It does not start on import, binds only to localhost when explicitly started, uses process-local synthetic event state only, accepts canonical event names from the catalog, rejects unknown/legacy/noisy inputs without raw-value echo, and does not expose a production/cloud route.
+- The event route does not implement an event bus, event producer, event consumer, subscription, durable event store, dead-letter store, replay runtime, workflow advancement path, integration runtime, audit projection, patient communication, EHR/PM writeback, payer call, AI execution, clinical behavior, billing behavior, infection-control behavior, or production behavior.
+- `auditRef` remains `not_persisted`.
+- Permissions remain visible role scaffolding only.
+- The commercial readiness checklist still leaves production API, production data model, RBAC, audit, workflow, event runtime, integration, AI, revenue-cycle, quality, infection-control, care-management, patient communication, and launch readiness unchecked.
+
+Focused tests run for this checkpoint:
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm --filter @aura/events lint`
+- `pnpm --filter @aura/events typecheck`
+- `pnpm --filter @aura/events test`
+- `pnpm --filter @aura/events build`
+- `pnpm --filter @aura/web test`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+QA / healthcare-safety review:
+- API smoke coverage proves M07 synthetic task rows are seeded deterministically, `mark_reviewed` is idempotent, reset clears review state, rollback restores the synthetic database harness snapshot, and unknown/unsupported inputs do not echo PHI-like values.
+- API smoke coverage proves the dev-only synthetic event route records only source-backed catalog event names, rejects legacy aliases and unknown event names, records repeated synthetic event keys idempotently, resets process-local state, and rejects unsupported fields, unsupported actions, unknown routes, query misuse, and noisy labels without raw-value echo.
+- Web smoke coverage remains green after checkpoint reconciliation and continues to prove all synthetic product UI modules render without enabling runtime behavior.
+- `pnpm ci:security` passed the sensitive artifact scan across 1,725 files and reported only the known moderate production-dependency advisory under the high/critical security gate.
+- Healthcare-safety review confirms no PHI, autonomous diagnosis, orders, coding, charges, claims, medical necessity, denial of care, patient messaging, EHR/PM writeback, payer calls, infection-control release, care-program activation, AI execution, production event bus, durable event storage, workflow advancement, audit persistence, or production behavior was introduced.
+
+Stop condition:
+- Stop for user review before production database persistence, production API exposure, real event bus middleware, event producer/consumer wiring, durable event storage, dead-letter persistence, replay execution, workflow workers, RBAC/audit enforcement, integration runtime, AI runtime, or production hardening.
+
+## M07 DB Persistence Decision + M04 Dev Workflow Route
+
+Status: Done after checkpoint 44 was selected for review.
+
+Branch / PR stack:
+- Base: `main` after PR #27 merge commit `f8b846a`.
+- Current branch: `codex/aura-import-only-event-workflow-runtime`.
+- Draft PR: #28, stacked directly on `main`.
+
+Changed files:
+- `apps/api/package.json`
+- `apps/api/src/index.mjs`
+- `apps/api/src/index.d.ts`
+- `apps/api/src/api-stubs-smoke.mjs`
+- `apps/api/src/m07-synthetic-task-state-db-persistence-decision.mjs`
+- `apps/api/src/m04-dev-synthetic-workflow-state-listener.mjs`
+- `apps/web/src/product-ui/level3-frontend-hardening-smoke.mjs`
+- `apps/web/src/product-ui/level3-responsive-visual-matrix-smoke.mjs`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/COMMERCIAL_READINESS_CHECKLIST.md`
+- `docs/spec-gaps/SPEC_GAP-1133-m07-database-backed-synthetic-task-state-persistence-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1134-m04-dev-only-synthetic-workflow-state-route-exposure.md`
+- `pnpm-lock.yaml`
+
+Implementation evidence:
+- Repaired the PR #28 lockfile drift by refreshing `pnpm-lock.yaml` for the new `@aura/workflows` workspace package, addressing the frozen-lockfile CI install failure.
+- Marked checkpoint 42 `Done` after the import-only event/workflow foundation reached local gates and was opened for PR review.
+- Marked checkpoint 43 `Review` for the M07 database persistence decision plus M04 dev workflow-state route.
+- Added `SPEC_GAP-1133`, selecting M07 synthetic task state as the first database-backed synthetic persistence candidate while keeping actual persistence blocked.
+- Added `apps/api/src/m07-synthetic-task-state-db-persistence-decision.mjs` with the schema-usage, tenant-label, idempotency, reset/seed, audit-boundary, and rollback decision matrix; acceptance criteria; report builder; and validator.
+- Added `SPEC_GAP-1134`, authorizing a narrow explicit-start, localhost-only dev route for M04 synthetic workflow-state review.
+- Added `apps/api/src/m04-dev-synthetic-workflow-state-listener.mjs` with one dev route descriptor for `/__aura/dev/m04/synthetic-workflow-state`, HTTP response builder, explicit-start listener factory, report builder, and validator.
+- Extended `apps/api/src/api-stubs-smoke.mjs` with live localhost smoke checks for the M04 dev route and static checks for the M07 DB decision packet.
+- Updated web roadmap smoke expectations so Level 3 frontend evidence remains stable after the active runtime checkpoint moved from 42 to 43.
+
+Safety boundary:
+- The M07 database persistence work is decision-only. No SQL migration, database client, repository adapter, database read, database write, audit record, auth/RBAC enforcement, event emission, workflow routing, EHR/PM writeback, payer call, patient message, AI execution, clinical behavior, billing behavior, infection-control behavior, or production behavior was added.
+- The M04 workflow-state route is dev-only and explicit-start only. It does not start on import, binds only to localhost when explicitly started, uses process-local synthetic workflow state only, returns canonical envelopes, rejects unknown or noisy inputs without raw-value echo, and does not expose a production/cloud route.
+- `auditRef` remains `not_persisted`.
+- Permissions remain visible role scaffolding only.
+- The commercial readiness checklist still leaves production API, data model, RBAC, audit, workflow, event runtime, integration, AI, revenue-cycle, quality, infection-control, care-management, patient communication, and launch readiness unchecked.
+
+Tests run for this checkpoint:
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm --filter @aura/web test`
+- `pnpm --filter @aura/workflows test`
+- `pnpm install --frozen-lockfile`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+QA / healthcare-safety review:
+- API smoke coverage proves the M07 database persistence decision selects `aura.m07_visit_prep_task` as the first DB candidate and keeps database access, DB writes, SQL generation, audit persistence, event emission, workflow routing, writeback, patient communication, AI, clinical, billing, infection-control, product, and production behavior disabled.
+- API smoke coverage proves the M04 dev-only workflow route supports synthetic read/start/assign/complete/reset requests only when explicitly started on localhost and rejects unsupported fields, unsupported actions, unknown routes, query misuse, and unsafe task labels without raw-value echo.
+- Healthcare-safety review confirms no PHI, autonomous diagnosis, orders, coding, charges, claims, medical necessity, denial of care, patient messaging, EHR/PM writeback, payer calls, infection-control release, care-program activation, AI execution, or production behavior was introduced.
+
+Stop condition:
+- Stop for user review before actual database-backed synthetic persistence, production API exposure, RBAC/audit enforcement, event bus middleware, workflow workers, integration runtime, AI runtime, or production hardening.
+
+## Import-Only Synthetic Event + Workflow Runtime Foundation
+
+Status: Done after checkpoint 43 was selected for review.
+
+Branch / PR stack:
+- Base: `main` after PR #27 merge commit `f8b846a`.
+- Current branch: `codex/aura-import-only-event-workflow-runtime`.
+
+Changed files:
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/COMMERCIAL_READINESS_CHECKLIST.md`
+- `docs/spec-gaps/SPEC_GAP-1131-import-only-synthetic-event-runtime-foundation.md`
+- `docs/spec-gaps/SPEC_GAP-1132-import-only-m04-synthetic-workflow-foundation.md`
+- `packages/events/src/index.mjs`
+- `packages/events/src/index.d.ts`
+- `packages/events/src/event-contracts-smoke.mjs`
+- `apps/web/src/product-ui/commercial-readiness-rebaseline-smoke.mjs`
+- `apps/web/src/product-ui/level3-frontend-hardening-smoke.mjs`
+- `apps/web/src/product-ui/level3-responsive-visual-matrix-smoke.mjs`
+- `apps/web/src/product-ui/synthetic-design-system-consolidation-smoke.mjs`
+- `packages/workflows/package.json`
+- `packages/workflows/README.md`
+- `packages/workflows/src/index.mjs`
+- `packages/workflows/src/index.d.ts`
+- `packages/workflows/src/workflow-runtime-smoke.mjs`
+- `docs/generated/build-ledger.md`
+
+Implementation evidence:
+- Closed Level 3 module-family visual QA by marking checkpoint 41 `Done` after PR #27 was green, merge-clean, and merged into `main`.
+- Marked checkpoint 42 `Review` for the import-only synthetic event/workflow runtime foundation.
+- Added `SPEC_GAP-1131` with Option 1 authorization for process-local synthetic event state only.
+- Added `SPEC_GAP-1132` with Option 1 authorization for process-local synthetic M04 workflow/task state only.
+- Extended `@aura/events` with `syntheticEventRuntimePolicy`, `syntheticEventRuntimeStore`, `handleSyntheticEventRuntimeRequest`, `resetSyntheticEventRuntimeStore`, `buildSyntheticEventRuntimeReport`, and `validateSyntheticEventRuntime`.
+- Added process-local synthetic event snapshot/reset behavior, source-backed event-name validation, idempotent synthetic event keys, PHI-safe unknown/legacy event errors, canonical envelopes, `auditRef: not_persisted`, and visible role scaffolding only.
+- Added `@aura/workflows` with `syntheticWorkflowRuntimePolicy`, `syntheticWorkflowRuntimeStore`, `handleSyntheticWorkflowRuntimeRequest`, `resetSyntheticWorkflowRuntimeStore`, `buildSyntheticWorkflowRuntimeReport`, and `validateSyntheticWorkflowRuntime`.
+- Added process-local synthetic M04 workflow/task snapshot/reset behavior, workflow preview starts, local assignment/completion state, M04 event names as correlation labels only, PHI-safe unknown workflow/task errors, canonical envelopes, `auditRef: not_persisted`, and visible role scaffolding only.
+
+Safety boundary:
+- This checkpoint is import-only and synthetic-only.
+- `@aura/events` does not start a server, listen on a port, register producers/consumers, emit events, publish events, consume events, subscribe to events, persist event envelopes, create dead letters, replay events, create audit projections, route workflows, call external systems, access databases, send patient communications, perform writeback, execute AI, perform clinical/billing/infection-control behavior, or enable production behavior.
+- `@aura/workflows` does not start workers, register queue runners, schedule jobs, emit events, consume events, advance workflows from events, route real workflows, persist workflow/task records, persist audit records, call APIs, call external systems, access databases, send patient communications, perform writeback, execute AI, perform clinical/billing/infection-control behavior, or enable production behavior.
+- The commercial readiness checklist marks only evidence-backed frontend/design/synthetic-safety review items as complete; executable backend/runtime, API, RBAC, audit, workflow, event, integration, AI, and production readiness remain unchecked.
+
+Tests run for this checkpoint:
+- `pnpm --filter @aura/events lint`
+- `pnpm --filter @aura/events typecheck`
+- `pnpm --filter @aura/events test`
+- `pnpm --filter @aura/events build`
+- `pnpm --filter @aura/workflows lint`
+- `pnpm --filter @aura/workflows typecheck`
+- `pnpm --filter @aura/workflows test`
+- `pnpm --filter @aura/workflows build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm --filter @aura/web test`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+Test repair note:
+- Initial `pnpm test` failed because Level 3 roadmap smoke tests still expected checkpoint 41 to remain `Review`. The smoke tests were updated to accept checkpoint 41 as `Done` and checkpoint 42 as the current `Review` state while still requiring explicit runtime-disabled language. The focused web suite and full `pnpm test` passed after that repair.
+- `pnpm ci:security` passed the high/critical security gate and reported the known moderate advisory only.
+
+QA / healthcare-safety review:
+- Event smoke coverage proves the 211-event catalog count remains stable, canonical event names can be recorded into a process-local synthetic store, repeated synthetic event keys are idempotent, legacy aliases and unknown event names fail with PHI-safe labels, and forbidden event-bus/export behavior remains absent.
+- Workflow smoke coverage proves M04 synthetic workflow snapshots, local preview starts, local task assignment, local task completion, reset behavior, PHI-safe unknown workflow/task errors, and event-correlation-label-only behavior.
+- Healthcare-safety review confirms no autonomous diagnosis, orders, coding, charges, claims, medical necessity, denial of care, patient messaging, EHR/PM writeback, payer calls, infection-control release, care-program activation, AI execution, or production behavior was introduced.
+
+Stop condition:
+- Stop for user review before database-backed persistence, dev-only API route exposure, event bus middleware, workflow workers, RBAC/audit enforcement, integration runtime, AI runtime, or production hardening.
+
+## Level 3 Module-Family Visual QA Checkpoint
+
+Status: Done after PR #27 was confirmed green and merged into `main`.
 
 Changed files:
 - `docs/roadmap/BUILD_QUEUE.md`

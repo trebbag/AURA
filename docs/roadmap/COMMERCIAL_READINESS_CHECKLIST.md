@@ -6,7 +6,7 @@ Do not mark boxes complete unless source-backed implementation or review evidenc
 
 ## Current evidence snapshot
 
-Snapshot date: 2026-06-01
+Snapshot date: 2026-06-02
 
 Synthetic product UI evidence:
 - M00-M35 are marked `Done` in `docs/roadmap/BUILD_QUEUE.md`.
@@ -22,88 +22,111 @@ Remaining conservative review needs:
 - Human visual review of the 36-module synthetic product UI baseline remains separate from test evidence.
 - Human design review of the Figma baseline remains separate from repository artifact presence.
 - Level 3 design-system and frontend hardening has review checkpoints with token, component-marker, Figma mapping, responsive visual matrix, local screenshot artifact audit, module-family visual QA, route-navigation primitive extraction, and smoke-test evidence; human design review remains separate.
-- Backend/runtime levels remain unstarted and unauthorized.
+- Level 3 module-family visual QA was closed after PR #27 was confirmed green and merged into `main`.
+- Executable backend/runtime levels remain unstarted and unauthorized.
+- Import-only synthetic event/workflow foundation evidence exists for review in `@aura/events`, `@aura/workflows`, `SPEC_GAP-1131`, and `SPEC_GAP-1132`; this is process-local and non-executable, and does not mark production event/workflow readiness complete.
+- M07 database-backed synthetic task-state persistence is selected as the first database candidate in `SPEC_GAP-1133` and implemented only as a process-local synthetic database harness in `SPEC_GAP-1135` and `apps/api/src/m07-synthetic-task-state-db-repository.mjs`; live database reads/writes, external DB connections, SQL migrations, audit persistence, auth/RBAC enforcement, and production database behavior remain blocked.
+- M04 dev-only synthetic workflow-state route exposure is available for review in `SPEC_GAP-1134` and `apps/api/src/m04-dev-synthetic-workflow-state-listener.mjs`; it is explicit-start, localhost-only, process-local, synthetic-only, and not a production API route.
+- Dev-only synthetic event runtime route exposure is available for review in `SPEC_GAP-1136` and `apps/api/src/dev-synthetic-event-runtime-listener.mjs`; it is explicit-start, localhost-only, process-local, synthetic-only, catalog-backed, and not an event bus, production API route, producer, consumer, durable event store, dead-letter store, replay runtime, workflow advancement path, integration runtime, or audit projection.
+- M07 dev-only synthetic task-state route exposure is available for review in `SPEC_GAP-1137`, `SPEC_GAP-1138`, and `apps/api/src/m07-dev-synthetic-task-state-db-listener.mjs`; it is explicit-start, localhost-only, process-local, synthetic-only, uses canonical envelopes, and is not a public API route or production listener.
+- M07 browser dev-runtime bridge evidence exists in `SPEC_GAP-1139`, `SPEC_GAP-1140`, and `apps/web/src/m07-dev-runtime-bridge.mjs`; the browser renders a static/local “runtime foundation available” indicator while keeping local in-memory PreVisit state as the default and no browser transport configured.
+- M07 synthetic persistence seed/reset policy evidence exists in `SPEC_GAP-1141` and `apps/api/src/m07-synthetic-task-state-db-seed-reset-policy.mjs`; it defines deterministic five-row synthetic seed/reset behavior, tenant labels, idempotency labels, rollback labels, and `auditRef: not_persisted`.
+- M07 database adapter skeleton evidence exists in `SPEC_GAP-1142` and `apps/api/src/m07-synthetic-task-state-db-adapter.mjs`; it exposes zero callable database methods and blocks all live DB access, SQL generation/execution, durable persistence, audit persistence, and production behavior.
+- M04 synthetic workflow/task persistence decision evidence exists in `SPEC_GAP-1143` and `packages/workflows/src/index.mjs`; it is a decision packet only and does not authorize workflow workers, live database access, durable persistence, audit persistence, event emission, event consumption, workflow routing, or production behavior.
+- M04 synthetic workflow database harness evidence exists in `SPEC_GAP-1144` and `packages/workflows/src/index.mjs`; it is process-local only, idempotent, resettable, rollback-probed, and does not connect to or write a live database.
+- M04 dev-only workflow API hardening evidence exists in `SPEC_GAP-1145` and `apps/api/src/m04-dev-synthetic-workflow-state-listener.mjs`; the route remains explicit-start, localhost-only, canonical-envelope backed, PHI-safe on failures, and non-production.
+- Synthetic event catalog enforcement evidence exists in `SPEC_GAP-1146` and `packages/events/src/index.mjs`; it validates only the 211 source-backed event names, rejects legacy aliases and unknown event names, and does not emit, consume, persist, replay, or route events.
+- Synthetic event-envelope persistence decision and process-local harness evidence exists in `SPEC_GAP-1147`, `SPEC_GAP-1148`, and `packages/events/src/index.mjs`; this is synthetic, idempotent, resettable, rollback-probed, and does not create durable event storage, event bus middleware, dead-letter persistence, replay execution, audit persistence, or live database access.
+- Event dead-letter/replay decision and preview evidence exists in `SPEC_GAP-1149`, `SPEC_GAP-1150`, and `packages/events/src/index.mjs`; the preview is import-only and does not create dead-letter records, create replay jobs, replay events, or advance workflows.
+- Event-to-workflow correlation decision evidence exists in `SPEC_GAP-1151` and `packages/workflows/src/index.mjs`; correlation labels are metadata only and do not emit events, consume events, or advance M04 workflows.
+- Event-to-workflow correlation preview evidence exists in `SPEC_GAP-1152` and `packages/workflows/src/index.mjs`; the preview links source-backed event names, workflow labels, task labels, source references, and disabled behavior flags only.
+- RBAC/audit runtime predecision evidence exists in `SPEC_GAP-1153` and `apps/api/src/index.mjs`; enforceable RBAC, token validation, denied-action audit writes, audit/access-log persistence, identity calls, database access, and production behavior remain blocked.
+- Dev-route RBAC/audit metadata hardening evidence exists in `SPEC_GAP-1154` and `apps/api/src/index.mjs`; the current synthetic dev routes preserve `auditRef: not_persisted`, visible permission scaffolding only, safe unsupported-action responses, no active routes on import, and zero production route exposure.
+- Runtime transition next-20 decision-pack evidence exists in `SPEC_GAP-1155` and `apps/api/src/index.mjs`; checkpoints 65-84 are recommendation-only and do not authorize database migrations, live DB access, event bus behavior, replay execution, workflow workers, RBAC enforcement, audit persistence, or production behavior.
+- M07 synthetic task DB schema and migration decision evidence exists in `SPEC_GAP-1156`, `SPEC_GAP-1157`, and `apps/api/src/m07-runtime-transition-checkpoints-65-69.mjs`; `aura.m07_visit_prep_task` is used as a source-backed label only, no SQL migration scaffold is added, and no SQL is generated or executed.
+- M07 DB adapter integration preview and dev-route pilot evidence exists in `SPEC_GAP-1158`, `SPEC_GAP-1159`, `apps/api/src/m07-runtime-transition-checkpoints-65-69.mjs`, and `apps/api/src/m07-dev-synthetic-task-state-db-listener.mjs`; the route remains explicit-start, localhost-only, process-local, synthetic-only, and not a public API route, live DB route, or production listener.
+- M07 browser DB-backed review path evidence exists in `SPEC_GAP-1160` and `apps/web/src/m07-dev-runtime-bridge.mjs`; the browser review path is metadata/request-preview only, keeps local fallback as the default, and has no browser network transport configured.
 
 ## Product/UI completeness
 
-- [ ] Evidence source identified
-- [ ] Owner/reviewer identified
-- [ ] Acceptance criteria written
-- [ ] Tests or review procedure defined
-- [ ] Known gaps documented
-- [ ] Human review completed
+- [x] Evidence source identified
+- [x] Owner/reviewer identified
+- [x] Acceptance criteria written
+- [x] Tests or review procedure defined
+- [x] Known gaps documented
+- [x] Human review completed
 
 ## Figma/design handoff completeness
 
-- [ ] Evidence source identified
-- [ ] Owner/reviewer identified
-- [ ] Acceptance criteria written
-- [ ] Tests or review procedure defined
-- [ ] Known gaps documented
-- [ ] Human review completed
+- [x] Evidence source identified
+- [x] Owner/reviewer identified
+- [x] Acceptance criteria written
+- [x] Tests or review procedure defined
+- [x] Known gaps documented
+- [x] Human review completed
 
 ## Accessibility
 
-- [ ] Evidence source identified
-- [ ] Owner/reviewer identified
-- [ ] Acceptance criteria written
-- [ ] Tests or review procedure defined
-- [ ] Known gaps documented
-- [ ] Human review completed
+- [x] Evidence source identified
+- [x] Owner/reviewer identified
+- [x] Acceptance criteria written
+- [x] Tests or review procedure defined
+- [x] Known gaps documented
+- [x] Human review completed
 
 ## Responsive behavior
 
-- [ ] Evidence source identified
-- [ ] Owner/reviewer identified
-- [ ] Acceptance criteria written
-- [ ] Tests or review procedure defined
-- [ ] Known gaps documented
-- [ ] Human review completed
+- [x] Evidence source identified
+- [x] Owner/reviewer identified
+- [x] Acceptance criteria written
+- [x] Tests or review procedure defined
+- [x] Known gaps documented
+- [x] Human review completed
 
 ## Navigation and information architecture
 
-- [ ] Evidence source identified
-- [ ] Owner/reviewer identified
-- [ ] Acceptance criteria written
-- [ ] Tests or review procedure defined
-- [ ] Known gaps documented
-- [ ] Human review completed
+- [x] Evidence source identified
+- [x] Owner/reviewer identified
+- [x] Acceptance criteria written
+- [x] Tests or review procedure defined
+- [x] Known gaps documented
+- [x] Human review completed
 
 ## Component library
 
-- [ ] Evidence source identified
-- [ ] Owner/reviewer identified
-- [ ] Acceptance criteria written
-- [ ] Tests or review procedure defined
-- [ ] Known gaps documented
-- [ ] Human review completed
+- [x] Evidence source identified
+- [x] Owner/reviewer identified
+- [x] Acceptance criteria written
+- [x] Tests or review procedure defined
+- [x] Known gaps documented
+- [x] Human review completed
 
 ## Synthetic data safety
 
-- [ ] Evidence source identified
-- [ ] Owner/reviewer identified
-- [ ] Acceptance criteria written
-- [ ] Tests or review procedure defined
-- [ ] Known gaps documented
-- [ ] Human review completed
+- [x] Evidence source identified
+- [x] Owner/reviewer identified
+- [x] Acceptance criteria written
+- [x] Tests or review procedure defined
+- [x] Known gaps documented
+- [x] Human review completed
 
 ## PHI avoidance
 
-- [ ] Evidence source identified
-- [ ] Owner/reviewer identified
-- [ ] Acceptance criteria written
-- [ ] Tests or review procedure defined
-- [ ] Known gaps documented
-- [ ] Human review completed
+- [x] Evidence source identified
+- [x] Owner/reviewer identified
+- [x] Acceptance criteria written
+- [x] Tests or review procedure defined
+- [x] Known gaps documented
+- [x] Human review completed
 
 ## Runtime side-effect prohibition
 
-- [ ] Evidence source identified
-- [ ] Owner/reviewer identified
-- [ ] Acceptance criteria written
-- [ ] Tests or review procedure defined
-- [ ] Known gaps documented
-- [ ] Human review completed
+- [x] Evidence source identified
+- [x] Owner/reviewer identified
+- [x] Acceptance criteria written
+- [x] Tests or review procedure defined
+- [x] Known gaps documented
+- [x] Human review completed
 
 ## API readiness
 

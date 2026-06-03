@@ -25,8 +25,20 @@ A module may be marked `Done` only when full synthetic product UI evidence exist
 Current work remains in these lanes only:
 - Synthetic UI
 - Figma Baseline
+- Import-only Synthetic Runtime
+- Dev-Only Synthetic API
+- Synthetic Database Harness
+- Dev-Only Synthetic Event Runtime
+- Runtime Review Packaging
+- Dev-Only Synthetic API Decision
+- Synthetic Database Harness Decision
+- Event Runtime Decision
+- Event / Workflow Decision
+- RBAC / Audit Decision
 
-Do not move any module into Demo Backend, RBAC/Audit, Workflow Runtime, Event Runtime, Integration Runtime, AI Runtime, or Production Hardening without a later explicit decision.
+Do not move any module into production Demo Backend, RBAC/Audit enforcement, executable Workflow Runtime, executable Event Runtime, Integration Runtime, AI Runtime, or Production Hardening without a later explicit decision.
+
+Queued future runtime-transition rows are planning labels only. A row marked `Queued` does not authorize implementation of production database persistence, production API exposure, event-bus middleware, workflow workers, RBAC enforcement, audit persistence, integrations, AI, PHI, clinical behavior, billing behavior, writeback, patient messaging, or production behavior.
 
 ## Queue
 
@@ -79,4 +91,47 @@ These checkpoints are not module builds and do not authorize runtime behavior.
 | 38 | Level 3 design system and frontend hardening | Non-runtime frontend hardening checkpoint | Design System / Frontend Hardening | Done |
 | 39 | Level 3 responsive visual matrix | Representative route and viewport review matrix | Design System / Frontend Hardening | Done |
 | 40 | Level 3 responsive screenshot review | Screenshot capture, visual defect fix, and Figma responsive notes | Design System / Frontend Hardening | Done |
-| 41 | Level 3 module-family visual QA | Focused module-family screenshot review and route-nav primitive extraction | Design System / Frontend Hardening | Review |
+| 41 | Level 3 module-family visual QA | Focused module-family screenshot review and route-nav primitive extraction | Design System / Frontend Hardening | Done |
+| 42 | Import-only synthetic event and workflow runtime foundation | Process-local event/workflow foundation with no listeners, persistence, workers, buses, external calls, or product behavior | Import-only Synthetic Runtime | Done |
+| 43 | M07 DB persistence decision and M04 dev workflow route | Decision-only M07 database-backed synthetic task-state persistence packet plus explicit-start localhost-only M04 synthetic workflow-state route | Import-only Synthetic Runtime / Dev-Only Synthetic API | Done |
+| 44 | M07 synthetic DB harness and dev-only event runtime | M07 process-local synthetic database repository plus explicit-start localhost-only synthetic event runtime route | Synthetic Database Harness / Dev-Only Synthetic Event Runtime | Done |
+| 45 | Checkpoint 44 review package and PR readiness | Reconcile M07 synthetic DB harness and dev-only event runtime evidence, package PR notes, and preserve all runtime blockers | Runtime Review Packaging | Done |
+| 46 | M07 dev-only task-state API route decision | Decide the exact localhost-only API route boundary for M07 synthetic task-state review over the process-local synthetic database harness | Dev-Only Synthetic API Decision | Done |
+| 47 | M07 dev-only task-state API route | Implement one explicit-start localhost-only M07 synthetic task-state route with canonical envelopes, PHI-safe errors, reset behavior, and no production exposure | Dev-Only Synthetic API | Done |
+| 48 | M07 browser dev-runtime integration decision | Decide whether and how M07 product UI may call the localhost-only synthetic task-state route in dev mode while preserving local fallback and no production client transport | Dev-Only Synthetic API Decision | Done |
+| 49 | M07 browser dev-runtime integration | Add a dev-mode-only API-backed M07 task-state path with local synthetic fallback, visible demo labeling, no PHI, and no production network behavior | Dev-Only Synthetic API / Synthetic UI | Done |
+| 50 | M07 synthetic persistence seed/reset policy | Define deterministic seed, reset, tenant-label, idempotency, rollback, and audit-boundary policy for future M07 synthetic persistence | Synthetic Database Harness Decision | Done |
+| 51 | M07 database adapter skeleton | Add import-only adapter contracts and smoke tests for future DB-backed M07 synthetic task persistence without live DB connections or SQL execution | Synthetic Database Harness | Done |
+| 52 | M04 synthetic workflow/task persistence decision | Decide source-backed M04 workflow/task persistence boundaries, tenant labels, idempotency, reset, audit, rollback, and no-worker policy | Synthetic Database Harness Decision | Done |
+| 53 | M04 synthetic workflow DB harness | Add a process-local synthetic workflow/task repository mapped to source-backed M04 workflow/task labels with no live DB access, no workers, and no workflow routing | Synthetic Database Harness | Done |
+| 54 | M04 dev-only workflow API hardening | Harden the localhost-only M04 synthetic workflow route with canonical envelope coverage, PHI-safe failures, disabled-action proof, and no production exposure | Dev-Only Synthetic API | Done |
+| 55 | Event runtime catalog enforcement hardening | Strengthen catalog-backed event-name, schema-version, source-reference, and safe-error validation for the dev-only synthetic event route | Dev-Only Synthetic Event Runtime | Done |
+| 56 | Synthetic event envelope persistence decision | Decide DB-backed synthetic event-envelope persistence boundaries: schema labels, tenant labels, idempotency, reset, rollback, audit boundary, dead-letter boundary, and no event bus | Synthetic Database Harness Decision / Event Runtime Decision | Done |
+| 57 | Synthetic event DB harness | Add a process-local synthetic event-envelope repository with idempotent record, snapshot, reset, rollback probe, and no durable event storage or live DB access | Synthetic Database Harness / Dev-Only Synthetic Event Runtime | Done |
+| 58 | Event dead-letter and replay decision packet | Define metadata-only dead-letter and replay boundaries, blocked behaviors, PHI-safe labels, review gates, and required future decisions before execution | Event Runtime Decision | Done |
+| 59 | Import-only dead-letter and replay preview | Add import-only PHI-safe dead-letter/replay preview helpers over synthetic event state with no replay execution, routing, persistence, or workflow advancement | Import-only Synthetic Runtime | Done |
+| 60 | Event-to-workflow correlation decision | Decide safe correlation labels between catalog events and M04 synthetic workflows without event consumption, event emission, or workflow advancement | Event / Workflow Decision | Done |
+| 61 | Event-to-workflow correlation preview | Add import-only correlation reports linking event names, workflow labels, task labels, source references, and disabled behavior flags only | Import-only Synthetic Runtime | Done |
+| 62 | RBAC and audit runtime predecision | Decide prerequisites for moving from visible role/audit scaffolding to any enforceable RBAC or persisted audit behavior on synthetic dev routes | RBAC / Audit Decision | Done |
+| 63 | Dev-route RBAC and audit metadata hardening | Add cross-route tests for role labels, permission scaffolding, `auditRef: not_persisted`, denied-action labels, and no audit/RBAC enforcement | Dev-Only Synthetic API | Done |
+| 64 | Runtime transition review and next-20 decision pack | Reconcile ledger, checklist, SPEC_GAPs, QA, healthcare-safety evidence, and recommend the next 20 runtime tranches after this queue segment | Runtime Review Packaging | Done |
+| 65 | M07 synthetic task DB schema decision | Decide schema usage, tenant/site mapping, idempotency, audit, rollback, and migration boundaries for M07 synthetic task persistence | Synthetic Database Decision | Done |
+| 66 | M07 synthetic task SQL migration decision | Decide whether to add a synthetic-only migration scaffold for `aura.m07_visit_prep_task` without live DB access | Synthetic Database Decision | Done |
+| 67 | M07 DB adapter integration preview | Add import-only adapter preview evidence for DB-backed synthetic task state without executing SQL or opening a DB connection | Synthetic Database Harness | Done |
+| 68 | M07 dev route DB-backed synthetic persistence pilot | Decide and, if authorized, add a localhost-only dev pilot over synthetic DB state with no production exposure | Dev-Only Synthetic API | Done |
+| 69 | M07 browser dev-runtime DB-backed review path | Decide a browser-visible dev review path for DB-backed synthetic task state with local fallback and no production client transport | Synthetic UI / Dev Runtime Decision | Review |
+| 70 | M04 workflow DB schema decision | Decide schema usage, tenant labels, idempotency, audit, rollback, and no-worker policy for workflow/task persistence | Synthetic Database Decision | Queued |
+| 71 | M04 workflow SQL migration decision | Decide whether to add a synthetic-only migration scaffold for M04 workflow/task source objects without live DB access | Synthetic Database Decision | Queued |
+| 72 | M04 workflow DB adapter preview | Add import-only adapter preview evidence for DB-backed synthetic workflow/task state without executing SQL or routing workflows | Synthetic Database Harness | Queued |
+| 73 | M04 dev route workflow DB-backed pilot | Decide and, if authorized, add localhost-only dev route review over synthetic workflow DB state without workers | Dev-Only Synthetic API | Queued |
+| 74 | Event envelope DB schema decision | Decide source object usage, tenant labels, idempotency, audit, rollback, and event-bus boundaries for event envelope persistence | Event Runtime Decision | Queued |
+| 75 | Event envelope SQL migration decision | Decide whether to add a synthetic-only migration scaffold for event envelope source objects without durable event storage | Event Runtime Decision | Queued |
+| 76 | Event dev route DB-backed synthetic pilot | Decide and, if authorized, add localhost-only event route review over synthetic DB state without producers or consumers | Dev-Only Synthetic Event Runtime | Queued |
+| 77 | Event dead-letter persistence decision | Decide storage, redaction, audit, retention, and no-replay policy before any dead-letter persistence | Event Runtime Decision | Queued |
+| 78 | Event replay job schema decision | Decide replay job source object usage, operator authorization, safety gates, and rollback before any replay job storage | Event Runtime Decision | Queued |
+| 79 | Event replay preview hardening | Harden import-only replay preview evidence without replay execution, dead-letter persistence, or workflow advancement | Import-only Synthetic Runtime | Queued |
+| 80 | Event-to-workflow correlation persistence decision | Decide correlation storage, idempotency, audit, and no-advancement policy before any persisted event-workflow links | Event / Workflow Decision | Queued |
+| 81 | Workflow worker activation decision | Decide prerequisites for any worker, scheduler, queue runner, workflow routing, or event-driven advancement | Workflow Runtime Decision | Queued |
+| 82 | RBAC enforcement implementation decision | Decide identity integration, token validation, permission binding, and denied-action behavior before any RBAC enforcement | RBAC Decision | Queued |
+| 83 | Audit persistence implementation decision | Decide audit/access-log storage, retention, redaction, tenant isolation, and failure modes before any audit persistence | Audit Decision | Queued |
+| 84 | Runtime transition review packaging | Reconcile checkpoints 65-83, run QA/safety evidence, update ledger/checklist, and stop for review | Runtime Review Packaging | Queued |

@@ -50,6 +50,60 @@ import {
   m07SyntheticTaskStatePersistenceRepositoryContract,
   m07SyntheticTaskStateDbRowProjectionPolicy,
   m07SyntheticTaskStateDbRowProjectionSafety,
+  m07SyntheticTaskStateDatabasePersistenceDecisionPolicy,
+  m07SyntheticTaskStateDatabasePersistenceDecisionSafety,
+  m07SyntheticTaskStateDatabasePersistenceDecisionMatrix,
+  m07SyntheticTaskStateDatabasePersistenceAcceptanceCriteria,
+  m07SyntheticTaskStateDatabaseRepository,
+  m07SyntheticTaskStateDatabaseRepositoryPolicy,
+  m07SyntheticTaskStateDatabaseRepositorySafety,
+  m07SyntheticTaskStateDbSeedResetPolicy,
+  m07SyntheticTaskStateDbSeedResetPolicySafety,
+  m07SyntheticTaskStateDatabaseAdapterPolicy,
+  m07SyntheticTaskStateDatabaseAdapterSafety,
+  m07DevSyntheticTaskStateDatabaseListenerPolicy,
+  m07DevSyntheticTaskStateDatabaseListenerSafety,
+  m07DevSyntheticTaskStateDatabaseRouteDescriptor,
+  m07RuntimeTransitionCheckpoints65to69Policy,
+  m07RuntimeTransitionCheckpoints65to69Safety,
+  m07SyntheticTaskBrowserDbBackedReviewPath,
+  m07SyntheticTaskDbAdapterIntegrationPreview,
+  m07SyntheticTaskDbBackedDevRoutePilot,
+  m07SyntheticTaskDbSchemaDecision,
+  m07SyntheticTaskSqlMigrationDecision,
+  m04SyntheticWorkflowPersistenceDecisionPolicy,
+  m04SyntheticWorkflowPersistenceDecisionSafety,
+  m04SyntheticWorkflowDatabaseRepositoryPolicy,
+  m04SyntheticWorkflowDatabaseRepositorySafety,
+  m04SyntheticEventWorkflowCorrelationDecisionPolicy,
+  m04SyntheticEventWorkflowCorrelationDecisionSafety,
+  m04SyntheticEventWorkflowCorrelationPreviewPolicy,
+  m04SyntheticEventWorkflowCorrelationPreviewSafety,
+  m04SyntheticEventWorkflowCorrelationPreviewRows,
+  m04DevSyntheticWorkflowStateHardeningPolicy,
+  m04DevSyntheticWorkflowStateHardeningSafety,
+  m04DevSyntheticWorkflowStateListenerPolicy,
+  m04DevSyntheticWorkflowStateListenerSafety,
+  m04DevSyntheticWorkflowStateRouteDescriptor,
+  devSyntheticEventRuntimeListenerPolicy,
+  devSyntheticEventRuntimeListenerSafety,
+  devSyntheticEventRuntimeRouteDescriptor,
+  syntheticEventCatalogEnforcementPolicy,
+  syntheticEventCatalogEnforcementSafety,
+  syntheticEventEnvelopePersistenceDecisionPolicy,
+  syntheticEventEnvelopePersistenceDecisionSafety,
+  syntheticEventEnvelopeDatabaseRepositoryPolicy,
+  syntheticEventEnvelopeDatabaseRepositorySafety,
+  syntheticEventDeadLetterReplayDecisionPolicy,
+  syntheticEventDeadLetterReplayDecisionSafety,
+  syntheticEventDeadLetterReplayPreviewSafety,
+  apiSyntheticRuntimeRbacAuditPredecisionPolicy,
+  apiSyntheticRuntimeRbacAuditPredecisionSafety,
+  apiDevRouteRbacAuditMetadataHardeningPolicy,
+  apiDevRouteRbacAuditMetadataHardeningSafety,
+  apiRuntimeTransitionNext20DecisionPackPolicy,
+  apiRuntimeTransitionNext20DecisionPackSafety,
+  apiRuntimeTransitionNext20DecisionQueue,
   apiAuditAccessLogPrerequisiteDecisionPack,
   apiAuditAccessLogPrerequisiteMatrix,
   apiAuthRbacRuntimePrerequisiteDecisionPack,
@@ -113,6 +167,31 @@ import {
   buildM07DevSyntheticTaskStateListenerReport,
   buildM07SyntheticTaskStateCandidateRows,
   buildM07SyntheticTaskStateDbRowProjectionReport,
+  buildM07SyntheticTaskStateDatabasePersistenceDecisionReport,
+  buildM07SyntheticTaskStateDatabaseRepositoryReport,
+  buildM07SyntheticTaskStateDbSeedResetReport,
+  buildM07SyntheticTaskStateDatabaseAdapterReport,
+  buildM07DevSyntheticTaskStateDatabaseHttpResponse,
+  buildM07DevSyntheticTaskStateDatabaseListenerReport,
+  buildM07RuntimeTransitionCheckpoints65to69Report,
+  buildM04SyntheticWorkflowPersistenceDecisionReport,
+  buildM04SyntheticWorkflowDatabaseRepositoryReport,
+  buildM04SyntheticEventWorkflowCorrelationDecisionReport,
+  buildM04SyntheticEventWorkflowCorrelationPreviewReport,
+  buildApiSyntheticRuntimeRbacAuditPredecisionReport,
+  buildApiDevRouteRbacAuditMetadataHardeningReport,
+  buildApiRuntimeTransitionNext20DecisionPackReport,
+  buildM04DevSyntheticWorkflowStateHardeningReport,
+  runM07SyntheticTaskStateDatabaseRollbackProbe,
+  buildM04DevSyntheticWorkflowStateHttpResponse,
+  buildM04DevSyntheticWorkflowStateListenerReport,
+  buildDevSyntheticEventRuntimeHttpResponse,
+  buildDevSyntheticEventRuntimeListenerReport,
+  buildSyntheticEventCatalogEnforcementReport,
+  buildSyntheticEventEnvelopePersistenceDecisionReport,
+  buildSyntheticEventEnvelopeDatabaseRepositoryReport,
+  buildSyntheticEventDeadLetterReplayDecisionReport,
+  buildSyntheticEventDeadLetterReplayPreviewReport,
   buildM07SyntheticTaskStatePersistenceReadinessReport,
   buildM07SyntheticTaskStateEnvelope,
   buildM07SyntheticTaskStateRuntimeReport,
@@ -131,6 +210,9 @@ import {
   createApiDevDashboardMetadataListener,
   createApiDevCombinedMetadataListener,
   createM07DevSyntheticTaskStateListener,
+  createM07DevSyntheticTaskStateDatabaseListener,
+  createM04DevSyntheticWorkflowStateListener,
+  createDevSyntheticEventRuntimeListener,
   createDisabledApiRuntimeShell,
   getApiOperationStub,
   getApiOperationStubsForModule,
@@ -139,6 +221,12 @@ import {
   handleApiHealthMetadataRequest,
   handleApiDashboardMetadataRequest,
   handleM07SyntheticTaskStateRequest,
+  handleM07SyntheticTaskStateDatabaseRequest,
+  handleM04SyntheticWorkflowDatabaseRequest,
+  handleSyntheticEventEnvelopeDatabaseRequest,
+  previewM04SyntheticEventWorkflowCorrelation,
+  previewM07SyntheticTaskStateDatabaseAdapterCall,
+  previewSyntheticEventDeadLetterReplay,
   previewM07SyntheticTaskStateDbRowProjectionInput,
   previewM07SyntheticTaskStatePersistenceInput,
   previewApiGovernanceForOperation,
@@ -156,6 +244,27 @@ import {
   validateApiRuntimeNextDecisionPackets,
   validateM07DevSyntheticTaskStateListener,
   validateM07SyntheticTaskStateDbRowProjection,
+  validateM07SyntheticTaskStateDatabasePersistenceDecision,
+  validateM07SyntheticTaskStateDatabaseRepository,
+  validateM07SyntheticTaskStateDbSeedResetPolicy,
+  validateM07SyntheticTaskStateDatabaseAdapter,
+  validateM07DevSyntheticTaskStateDatabaseListener,
+  validateM07RuntimeTransitionCheckpoints65to69,
+  validateM04SyntheticWorkflowPersistenceDecision,
+  validateM04SyntheticWorkflowDatabaseRepository,
+  validateM04SyntheticEventWorkflowCorrelationDecision,
+  validateM04SyntheticEventWorkflowCorrelationPreview,
+  validateApiSyntheticRuntimeRbacAuditPredecision,
+  validateApiDevRouteRbacAuditMetadataHardening,
+  validateApiRuntimeTransitionNext20DecisionPack,
+  validateM04DevSyntheticWorkflowStateHardening,
+  validateM04DevSyntheticWorkflowStateListener,
+  validateDevSyntheticEventRuntimeListener,
+  validateSyntheticEventCatalogEnforcement,
+  validateSyntheticEventEnvelopePersistenceDecision,
+  validateSyntheticEventEnvelopeDatabaseRepository,
+  validateSyntheticEventDeadLetterReplayDecision,
+  validateSyntheticEventDeadLetterReplayPreview,
   validateM07SyntheticTaskStatePersistenceReadiness,
   validateM07SyntheticTaskStateRuntime,
   validateApiDevHealthMetadataListener,
@@ -2243,6 +2352,408 @@ try {
   assert.equal(closeAgainResult.alreadyClosed, true);
 }
 
+const fallbackM07TaskStateDatabaseListener = createM07DevSyntheticTaskStateDatabaseListener({ port: 0, host: '0.0.0.0' });
+assert.equal(fallbackM07TaskStateDatabaseListener.host, '127.0.0.1');
+assert.equal(fallbackM07TaskStateDatabaseListener.bindsOnlyLocalhost, true);
+assert.equal(fallbackM07TaskStateDatabaseListener.url, null);
+
+const devM07TaskStateDatabaseListener = createM07DevSyntheticTaskStateDatabaseListener({ port: 0, host: '127.0.0.1' });
+assert.equal(devM07TaskStateDatabaseListener.startsServerOnImport, false);
+assert.equal(devM07TaskStateDatabaseListener.url, null);
+const startedDevM07TaskStateDatabaseListener = await devM07TaskStateDatabaseListener.start();
+assert.equal(startedDevM07TaskStateDatabaseListener.ok, true);
+assert.equal(startedDevM07TaskStateDatabaseListener.host, '127.0.0.1');
+assert.equal(startedDevM07TaskStateDatabaseListener.routeCount, 1);
+assert.equal(startedDevM07TaskStateDatabaseListener.productBehaviorImplemented, false);
+assert.equal(startedDevM07TaskStateDatabaseListener.liveDatabaseConnectionConfigured, false);
+const startedDevM07TaskStateDatabaseListenerAgain = await devM07TaskStateDatabaseListener.start();
+assert.equal(startedDevM07TaskStateDatabaseListenerAgain.ok, true);
+assert.equal(startedDevM07TaskStateDatabaseListenerAgain.alreadyStarted, true);
+assert.equal(startedDevM07TaskStateDatabaseListenerAgain.url, startedDevM07TaskStateDatabaseListener.url);
+
+try {
+  const liveDbTaskReadResponse = await fetch(`${startedDevM07TaskStateDatabaseListener.url}/__aura/dev/m07/synthetic-task-state-db`);
+  const liveDbTaskReadEnvelope = await liveDbTaskReadResponse.json();
+  assert.equal(liveDbTaskReadResponse.status, 200);
+  assert.equal(liveDbTaskReadResponse.headers.get('cache-control'), 'no-store');
+  assert.equal(liveDbTaskReadResponse.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(liveDbTaskReadEnvelope.data.rowCount, 5);
+  assert.equal(liveDbTaskReadEnvelope.data.sourceSqlObject, 'aura.m07_visit_prep_task');
+  assert.equal(liveDbTaskReadEnvelope.data.disabledBehaviorFlags.liveDatabaseConnection, false);
+  assert.equal(liveDbTaskReadEnvelope.auditRef, 'not_persisted');
+  assert.equal(liveDbTaskReadEnvelope.permissions.enforcesRbac, false);
+
+  const liveDbTaskMarkResponse = await fetch(`${startedDevM07TaskStateDatabaseListener.url}/__aura/dev/m07/synthetic-task-state-db`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      action: 'mark_reviewed',
+      taskKey: 'synthetic-task-a',
+      actorRoleLabel: 'MA Pod 1',
+      tenantLabel: 'Reference Site 01',
+      idempotencyKey: 'live-db-task-state-review',
+      requestId: 'live-db-task-state-review'
+    })
+  });
+  const liveDbTaskMarkEnvelope = await liveDbTaskMarkResponse.json();
+  assert.equal(liveDbTaskMarkResponse.status, 200);
+  assert.equal(liveDbTaskMarkEnvelope.data.reviewedRowCount, 1);
+  assert.equal(liveDbTaskMarkEnvelope.data.idempotencyRecordCount, 1);
+  assert.equal(liveDbTaskMarkEnvelope.auditRef, 'not_persisted');
+
+  const liveDbTaskMarkRepeatResponse = await fetch(`${startedDevM07TaskStateDatabaseListener.url}/__aura/dev/m07/synthetic-task-state-db`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      action: 'mark_reviewed',
+      taskKey: 'synthetic-task-a',
+      actorRoleLabel: 'MA Pod 1',
+      tenantLabel: 'Reference Site 01',
+      idempotencyKey: 'live-db-task-state-review',
+      requestId: 'live-db-task-state-review-repeat'
+    })
+  });
+  const liveDbTaskMarkRepeatEnvelope = await liveDbTaskMarkRepeatResponse.json();
+  assert.equal(liveDbTaskMarkRepeatResponse.status, 200);
+  assert.equal(liveDbTaskMarkRepeatEnvelope.data.reviewedRowCount, 1);
+  assert.equal(liveDbTaskMarkRepeatEnvelope.data.idempotencyRecordCount, 1);
+
+  const liveDbTaskUnknownResponse = await fetch(`${startedDevM07TaskStateDatabaseListener.url}/__aura/dev/m07/synthetic-task-state-db`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      action: 'mark_reviewed',
+      taskKey: 'Patient Jane Doe MRN 123',
+      requestId: 'unsafe request id with spaces'
+    })
+  });
+  const liveDbTaskUnknownEnvelope = await liveDbTaskUnknownResponse.json();
+  const liveDbTaskUnknownJson = JSON.stringify(liveDbTaskUnknownEnvelope);
+  assert.equal(liveDbTaskUnknownResponse.status, 400);
+  assert(liveDbTaskUnknownEnvelope.errors.some((error) => error.code === 'M07_SYNTHETIC_DB_UNKNOWN_TASK_KEY'));
+  assert.equal(liveDbTaskUnknownJson.includes('Jane Doe'), false);
+  assert.equal(liveDbTaskUnknownJson.includes('MRN 123'), false);
+  assert.equal(liveDbTaskUnknownJson.includes('unsafe request id with spaces'), false);
+
+  const liveDbTaskUnsupportedFieldResponse = await fetch(`${startedDevM07TaskStateDatabaseListener.url}/__aura/dev/m07/synthetic-task-state-db`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ action: 'read_snapshot', patientName: 'Jane Doe' })
+  });
+  const liveDbTaskUnsupportedFieldEnvelope = await liveDbTaskUnsupportedFieldResponse.json();
+  const liveDbTaskUnsupportedFieldJson = JSON.stringify(liveDbTaskUnsupportedFieldEnvelope);
+  assert.equal(liveDbTaskUnsupportedFieldResponse.status, 400);
+  assert(liveDbTaskUnsupportedFieldEnvelope.errors.some((error) => error.code === 'M07_DEV_TASK_STATE_DB_UNSUPPORTED_FIELD'));
+  assert.equal(liveDbTaskUnsupportedFieldJson.includes('Jane Doe'), false);
+  assert.equal(liveDbTaskUnsupportedFieldJson.includes('patientName'), false);
+
+  const liveDbTaskQueryResponse = await fetch(`${startedDevM07TaskStateDatabaseListener.url}/__aura/dev/m07/synthetic-task-state-db?patient=Jane-Doe`);
+  const liveDbTaskQueryEnvelope = await liveDbTaskQueryResponse.json();
+  const liveDbTaskQueryJson = JSON.stringify(liveDbTaskQueryEnvelope);
+  assert.equal(liveDbTaskQueryResponse.status, 400);
+  assert(liveDbTaskQueryEnvelope.errors.some((error) => error.code === 'M07_DEV_TASK_STATE_DB_QUERY_NOT_ACCEPTED'));
+  assert.equal(liveDbTaskQueryJson.includes('Jane-Doe'), false);
+
+  const liveDbTaskUnknownRouteResponse = await fetch(`${startedDevM07TaskStateDatabaseListener.url}/patient/Jane-Doe/MRN-123`);
+  const liveDbTaskUnknownRouteEnvelope = await liveDbTaskUnknownRouteResponse.json();
+  const liveDbTaskUnknownRouteJson = JSON.stringify(liveDbTaskUnknownRouteEnvelope);
+  assert.equal(liveDbTaskUnknownRouteResponse.status, 404);
+  assert.equal(liveDbTaskUnknownRouteJson.includes('Jane-Doe'), false);
+  assert.equal(liveDbTaskUnknownRouteJson.includes('MRN-123'), false);
+
+  const liveDbTaskResetResponse = await fetch(`${startedDevM07TaskStateDatabaseListener.url}/__aura/dev/m07/synthetic-task-state-db`, {
+    method: 'DELETE'
+  });
+  const liveDbTaskResetEnvelope = await liveDbTaskResetResponse.json();
+  assert.equal(liveDbTaskResetResponse.status, 200);
+  assert.equal(liveDbTaskResetEnvelope.data.reviewedRowCount, 0);
+  assert.equal(liveDbTaskResetEnvelope.data.idempotencyRecordCount, 0);
+} finally {
+  const closeResult = await devM07TaskStateDatabaseListener.close();
+  assert.equal(closeResult.ok, true);
+  const closeAgainResult = await devM07TaskStateDatabaseListener.close();
+  assert.equal(closeAgainResult.ok, true);
+  assert.equal(closeAgainResult.alreadyClosed, true);
+}
+
+const fallbackM04WorkflowStateListener = createM04DevSyntheticWorkflowStateListener({ port: 0, host: '0.0.0.0' });
+assert.equal(fallbackM04WorkflowStateListener.host, '127.0.0.1');
+assert.equal(fallbackM04WorkflowStateListener.bindsOnlyLocalhost, true);
+assert.equal(fallbackM04WorkflowStateListener.url, null);
+
+const devM04WorkflowStateListener = createM04DevSyntheticWorkflowStateListener({ port: 0, host: '127.0.0.1' });
+assert.equal(devM04WorkflowStateListener.startsServerOnImport, false);
+assert.equal(devM04WorkflowStateListener.url, null);
+const startedDevM04WorkflowStateListener = await devM04WorkflowStateListener.start();
+assert.equal(startedDevM04WorkflowStateListener.ok, true);
+assert.equal(startedDevM04WorkflowStateListener.host, '127.0.0.1');
+assert.equal(startedDevM04WorkflowStateListener.routeCount, 1);
+assert.equal(startedDevM04WorkflowStateListener.productBehaviorImplemented, false);
+assert.equal(startedDevM04WorkflowStateListener.performsWorkflowRouting, false);
+const startedDevM04WorkflowStateListenerAgain = await devM04WorkflowStateListener.start();
+assert.equal(startedDevM04WorkflowStateListenerAgain.ok, true);
+assert.equal(startedDevM04WorkflowStateListenerAgain.alreadyStarted, true);
+assert.equal(startedDevM04WorkflowStateListenerAgain.url, startedDevM04WorkflowStateListener.url);
+
+try {
+  const liveWorkflowReadResponse = await fetch(`${startedDevM04WorkflowStateListener.url}/__aura/dev/m04/synthetic-workflow-state`);
+  const liveWorkflowReadEnvelope = await liveWorkflowReadResponse.json();
+  assert.equal(liveWorkflowReadResponse.status, 200);
+  assert.equal(liveWorkflowReadResponse.headers.get('cache-control'), 'no-store');
+  assert.equal(liveWorkflowReadResponse.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(liveWorkflowReadEnvelope.data.workflowDefinitionCount, 2);
+  assert.equal(liveWorkflowReadEnvelope.data.taskCount, 3);
+  assert.equal(liveWorkflowReadEnvelope.auditRef, 'not_persisted');
+  assert.equal(liveWorkflowReadEnvelope.permissions.enforcesRbac, false);
+  assert.equal(liveWorkflowReadEnvelope.data.disabledBehaviorFlags.emitsEvents, false);
+  assert.equal(liveWorkflowReadEnvelope.data.disabledBehaviorFlags.routesRealWorkflows, false);
+
+  const liveWorkflowStartResponse = await fetch(`${startedDevM04WorkflowStateListener.url}/__aura/dev/m04/synthetic-workflow-state`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      action: 'start_synthetic_workflow_preview',
+      workflowKey: 'm04.previsit-readiness-preview',
+      actorRoleLabel: 'M04 workflow reviewer',
+      tenantLabel: 'synthetic_tenant_reference_site',
+      requestId: 'live-workflow-state-start'
+    })
+  });
+  const liveWorkflowStartEnvelope = await liveWorkflowStartResponse.json();
+  assert.equal(liveWorkflowStartResponse.status, 200);
+  assert.equal(liveWorkflowStartEnvelope.data.workflowRunCount, 1);
+  assert.equal(liveWorkflowStartEnvelope.auditRef, 'not_persisted');
+
+  const liveWorkflowAssignResponse = await fetch(`${startedDevM04WorkflowStateListener.url}/__aura/dev/m04/synthetic-workflow-state`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      action: 'assign_synthetic_task',
+      taskKey: 'm04-task-previsit-records-ready',
+      ownerRoleLabel: 'MA Pod 2',
+      requestId: 'live-workflow-state-assign'
+    })
+  });
+  const liveWorkflowAssignEnvelope = await liveWorkflowAssignResponse.json();
+  assert.equal(liveWorkflowAssignResponse.status, 200);
+  assert(
+    liveWorkflowAssignEnvelope.data.tasks.some(
+      (task) => task.taskKey === 'm04-task-previsit-records-ready' && task.ownerRoleLabel === 'MA Pod 2'
+    )
+  );
+
+  const liveWorkflowCompleteResponse = await fetch(`${startedDevM04WorkflowStateListener.url}/__aura/dev/m04/synthetic-workflow-state`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      action: 'complete_synthetic_task',
+      taskKey: 'm04-task-previsit-records-ready',
+      outcomeLabel: 'staff_ready_for_human_review',
+      requestId: 'live-workflow-state-complete'
+    })
+  });
+  const liveWorkflowCompleteEnvelope = await liveWorkflowCompleteResponse.json();
+  assert.equal(liveWorkflowCompleteResponse.status, 200);
+  assert.equal(liveWorkflowCompleteEnvelope.data.completedTaskCount, 1);
+  assert.equal(liveWorkflowCompleteEnvelope.data.disabledBehaviorFlags.emitsEvents, false);
+  assert.equal(liveWorkflowCompleteEnvelope.data.disabledBehaviorFlags.persistsWorkflowRecords, false);
+
+  const liveWorkflowUnknownResponse = await fetch(`${startedDevM04WorkflowStateListener.url}/__aura/dev/m04/synthetic-workflow-state`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      action: 'complete_synthetic_task',
+      taskKey: 'Patient Jane Doe MRN 123'
+    })
+  });
+  const liveWorkflowUnknownEnvelope = await liveWorkflowUnknownResponse.json();
+  const liveWorkflowUnknownJson = JSON.stringify(liveWorkflowUnknownEnvelope);
+  assert.equal(liveWorkflowUnknownResponse.status, 400);
+  assert(liveWorkflowUnknownEnvelope.errors.some((error) => error.code === 'SYNTHETIC_WORKFLOW_UNKNOWN_TASK_KEY'));
+  assert.equal(liveWorkflowUnknownJson.includes('Jane Doe'), false);
+  assert.equal(liveWorkflowUnknownJson.includes('MRN 123'), false);
+
+  const liveWorkflowUnsupportedFieldResponse = await fetch(`${startedDevM04WorkflowStateListener.url}/__aura/dev/m04/synthetic-workflow-state`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ action: 'read_workflow_snapshot', patientName: 'Jane Doe' })
+  });
+  const liveWorkflowUnsupportedFieldEnvelope = await liveWorkflowUnsupportedFieldResponse.json();
+  const liveWorkflowUnsupportedFieldJson = JSON.stringify(liveWorkflowUnsupportedFieldEnvelope);
+  assert.equal(liveWorkflowUnsupportedFieldResponse.status, 400);
+  assert(liveWorkflowUnsupportedFieldEnvelope.errors.some((error) => error.code === 'M04_DEV_WORKFLOW_STATE_UNSUPPORTED_FIELD'));
+  assert.equal(liveWorkflowUnsupportedFieldJson.includes('Jane Doe'), false);
+  assert.equal(liveWorkflowUnsupportedFieldJson.includes('patientName'), false);
+
+  const liveWorkflowQueryResponse = await fetch(`${startedDevM04WorkflowStateListener.url}/__aura/dev/m04/synthetic-workflow-state?patient=Jane-Doe`);
+  const liveWorkflowQueryEnvelope = await liveWorkflowQueryResponse.json();
+  const liveWorkflowQueryJson = JSON.stringify(liveWorkflowQueryEnvelope);
+  assert.equal(liveWorkflowQueryResponse.status, 400);
+  assert(liveWorkflowQueryEnvelope.errors.some((error) => error.code === 'M04_DEV_WORKFLOW_STATE_QUERY_NOT_ACCEPTED'));
+  assert.equal(liveWorkflowQueryJson.includes('Jane-Doe'), false);
+
+  const liveWorkflowUnknownRouteResponse = await fetch(`${startedDevM04WorkflowStateListener.url}/patient/Jane-Doe/MRN-123`);
+  const liveWorkflowUnknownRouteEnvelope = await liveWorkflowUnknownRouteResponse.json();
+  const liveWorkflowUnknownRouteJson = JSON.stringify(liveWorkflowUnknownRouteEnvelope);
+  assert.equal(liveWorkflowUnknownRouteResponse.status, 404);
+  assert.equal(liveWorkflowUnknownRouteJson.includes('Jane-Doe'), false);
+  assert.equal(liveWorkflowUnknownRouteJson.includes('MRN-123'), false);
+
+  const liveWorkflowResetResponse = await fetch(`${startedDevM04WorkflowStateListener.url}/__aura/dev/m04/synthetic-workflow-state`, {
+    method: 'DELETE'
+  });
+  const liveWorkflowResetEnvelope = await liveWorkflowResetResponse.json();
+  assert.equal(liveWorkflowResetResponse.status, 200);
+  assert.equal(liveWorkflowResetEnvelope.data.workflowRunCount, 0);
+  assert.equal(liveWorkflowResetEnvelope.data.completedTaskCount, 0);
+} finally {
+  const closeResult = await devM04WorkflowStateListener.close();
+  assert.equal(closeResult.ok, true);
+  const closeAgainResult = await devM04WorkflowStateListener.close();
+  assert.equal(closeAgainResult.ok, true);
+  assert.equal(closeAgainResult.alreadyClosed, true);
+}
+
+const fallbackEventRuntimeListener = createDevSyntheticEventRuntimeListener({ port: 0, host: '0.0.0.0' });
+assert.equal(fallbackEventRuntimeListener.host, '127.0.0.1');
+assert.equal(fallbackEventRuntimeListener.bindsOnlyLocalhost, true);
+assert.equal(fallbackEventRuntimeListener.url, null);
+
+const devEventRuntimeListener = createDevSyntheticEventRuntimeListener({ port: 0, host: '127.0.0.1' });
+assert.equal(devEventRuntimeListener.startsServerOnImport, false);
+assert.equal(devEventRuntimeListener.url, null);
+const startedDevEventRuntimeListener = await devEventRuntimeListener.start();
+assert.equal(startedDevEventRuntimeListener.ok, true);
+assert.equal(startedDevEventRuntimeListener.host, '127.0.0.1');
+assert.equal(startedDevEventRuntimeListener.routeCount, 1);
+assert.equal(startedDevEventRuntimeListener.startsEventBus, false);
+assert.equal(startedDevEventRuntimeListener.productBehaviorImplemented, false);
+const startedDevEventRuntimeListenerAgain = await devEventRuntimeListener.start();
+assert.equal(startedDevEventRuntimeListenerAgain.ok, true);
+assert.equal(startedDevEventRuntimeListenerAgain.alreadyStarted, true);
+assert.equal(startedDevEventRuntimeListenerAgain.url, startedDevEventRuntimeListener.url);
+
+try {
+  const liveEventReadResponse = await fetch(`${startedDevEventRuntimeListener.url}/__aura/dev/events/synthetic-event-runtime`);
+  const liveEventReadEnvelope = await liveEventReadResponse.json();
+  assert.equal(liveEventReadResponse.status, 200);
+  assert.equal(liveEventReadResponse.headers.get('cache-control'), 'no-store');
+  assert.equal(liveEventReadResponse.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(liveEventReadEnvelope.data.catalogEventCount, 211);
+  assert.equal(liveEventReadEnvelope.data.recordedEventCount, 0);
+  assert.equal(liveEventReadEnvelope.auditRef, 'not_persisted');
+  assert.equal(liveEventReadEnvelope.permissions.enforcesRbac, false);
+  assert.equal(liveEventReadEnvelope.data.disabledBehaviorFlags.emitsEvents, false);
+  assert.equal(liveEventReadEnvelope.data.disabledBehaviorFlags.consumesEvents, false);
+  assert.equal(liveEventReadEnvelope.data.disabledBehaviorFlags.persistsEventEnvelopes, false);
+  assert.equal(liveEventReadEnvelope.data.disabledBehaviorFlags.performsWorkflowRouting, false);
+
+  const liveEventRecordResponse = await fetch(`${startedDevEventRuntimeListener.url}/__aura/dev/events/synthetic-event-runtime`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      action: 'record_synthetic_event',
+      eventName: 'task.created',
+      syntheticEventKey: 'live-synthetic-task-created-event',
+      actorRoleLabel: 'M04 workflow reviewer',
+      tenantLabel: 'synthetic_tenant_reference_site',
+      correlationLabel: 'live-synthetic-correlation',
+      requestId: 'live-event-runtime-record'
+    })
+  });
+  const liveEventRecordEnvelope = await liveEventRecordResponse.json();
+  assert.equal(liveEventRecordResponse.status, 200);
+  assert.equal(liveEventRecordEnvelope.data.recordedEventCount, 1);
+  assert.equal(liveEventRecordEnvelope.data.eventRecords[0].eventName, 'task.created');
+  assert.equal(liveEventRecordEnvelope.data.eventRecords[0].emitted, false);
+  assert.equal(liveEventRecordEnvelope.data.eventRecords[0].consumed, false);
+  assert.equal(liveEventRecordEnvelope.data.eventRecords[0].persisted, false);
+  assert.equal(liveEventRecordEnvelope.data.eventRecords[0].routesWorkflow, false);
+
+  const liveEventRepeatResponse = await fetch(`${startedDevEventRuntimeListener.url}/__aura/dev/events/synthetic-event-runtime`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      action: 'record_synthetic_event',
+      eventName: 'task.created',
+      syntheticEventKey: 'live-synthetic-task-created-event'
+    })
+  });
+  const liveEventRepeatEnvelope = await liveEventRepeatResponse.json();
+  assert.equal(liveEventRepeatResponse.status, 200);
+  assert.equal(liveEventRepeatEnvelope.data.recordedEventCount, 1);
+
+  const liveEventLegacyAliasResponse = await fetch(`${startedDevEventRuntimeListener.url}/__aura/dev/events/synthetic-event-runtime`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      action: 'record_synthetic_event',
+      eventName: 'room.occupied',
+      syntheticEventKey: 'legacy-alias-event'
+    })
+  });
+  const liveEventLegacyAliasEnvelope = await liveEventLegacyAliasResponse.json();
+  const liveEventLegacyAliasJson = JSON.stringify(liveEventLegacyAliasEnvelope);
+  assert.equal(liveEventLegacyAliasResponse.status, 400);
+  assert(liveEventLegacyAliasEnvelope.errors.some((error) => error.code === 'SYNTHETIC_EVENT_LEGACY_ALIAS_NOT_RUNTIME'));
+  assert.equal(liveEventLegacyAliasJson.includes('room.occupied'), false);
+
+  const liveEventUnknownResponse = await fetch(`${startedDevEventRuntimeListener.url}/__aura/dev/events/synthetic-event-runtime`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      action: 'record_synthetic_event',
+      eventName: 'Patient Jane Doe MRN 123',
+      syntheticEventKey: 'unsafe-event-name'
+    })
+  });
+  const liveEventUnknownEnvelope = await liveEventUnknownResponse.json();
+  const liveEventUnknownJson = JSON.stringify(liveEventUnknownEnvelope);
+  assert.equal(liveEventUnknownResponse.status, 400);
+  assert(liveEventUnknownEnvelope.errors.some((error) => error.code === 'SYNTHETIC_EVENT_UNKNOWN_EVENT_NAME'));
+  assert.equal(liveEventUnknownJson.includes('Jane Doe'), false);
+  assert.equal(liveEventUnknownJson.includes('MRN 123'), false);
+
+  const liveEventUnsupportedFieldResponse = await fetch(`${startedDevEventRuntimeListener.url}/__aura/dev/events/synthetic-event-runtime`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ action: 'read_event_snapshot', patientName: 'Jane Doe' })
+  });
+  const liveEventUnsupportedFieldEnvelope = await liveEventUnsupportedFieldResponse.json();
+  const liveEventUnsupportedFieldJson = JSON.stringify(liveEventUnsupportedFieldEnvelope);
+  assert.equal(liveEventUnsupportedFieldResponse.status, 400);
+  assert(liveEventUnsupportedFieldEnvelope.errors.some((error) => error.code === 'DEV_SYNTHETIC_EVENT_RUNTIME_UNSUPPORTED_FIELD'));
+  assert.equal(liveEventUnsupportedFieldJson.includes('Jane Doe'), false);
+  assert.equal(liveEventUnsupportedFieldJson.includes('patientName'), false);
+
+  const liveEventQueryResponse = await fetch(`${startedDevEventRuntimeListener.url}/__aura/dev/events/synthetic-event-runtime?patient=Jane-Doe`);
+  const liveEventQueryEnvelope = await liveEventQueryResponse.json();
+  const liveEventQueryJson = JSON.stringify(liveEventQueryEnvelope);
+  assert.equal(liveEventQueryResponse.status, 400);
+  assert(liveEventQueryEnvelope.errors.some((error) => error.code === 'DEV_SYNTHETIC_EVENT_RUNTIME_QUERY_NOT_ACCEPTED'));
+  assert.equal(liveEventQueryJson.includes('Jane-Doe'), false);
+
+  const liveEventUnknownRouteResponse = await fetch(`${startedDevEventRuntimeListener.url}/patient/Jane-Doe/MRN-123`);
+  const liveEventUnknownRouteEnvelope = await liveEventUnknownRouteResponse.json();
+  const liveEventUnknownRouteJson = JSON.stringify(liveEventUnknownRouteEnvelope);
+  assert.equal(liveEventUnknownRouteResponse.status, 404);
+  assert.equal(liveEventUnknownRouteJson.includes('Jane-Doe'), false);
+  assert.equal(liveEventUnknownRouteJson.includes('MRN-123'), false);
+
+  const liveEventResetResponse = await fetch(`${startedDevEventRuntimeListener.url}/__aura/dev/events/synthetic-event-runtime`, {
+    method: 'DELETE'
+  });
+  const liveEventResetEnvelope = await liveEventResetResponse.json();
+  assert.equal(liveEventResetResponse.status, 200);
+  assert.equal(liveEventResetEnvelope.data.recordedEventCount, 0);
+} finally {
+  const closeResult = await devEventRuntimeListener.close();
+  assert.equal(closeResult.ok, true);
+  const closeAgainResult = await devEventRuntimeListener.close();
+  assert.equal(closeAgainResult.ok, true);
+  assert.equal(closeAgainResult.alreadyClosed, true);
+}
+
 const report = buildApiStubRegistryReport();
 assert.equal(report.sourceHealth.generatedSpecGaps, 0);
 assert.equal(report.sourceHealth.productBehaviorImplemented, false);
@@ -2706,6 +3217,867 @@ assert.equal(m07DbProjectionUnknownPreview.taskKey, 'unknown_task_key');
 assert.equal(m07DbProjectionUnknownPreview.rawInputEchoed, false);
 assert(!m07DbProjectionUnknownJson.includes('Synthetic Patient Jane'));
 assert(!m07DbProjectionUnknownJson.includes('MRN 123'));
+
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionPolicy.status, 'resolved');
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionPolicy.specGapId, 'SPEC_GAP-1133');
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionPolicy.selectedTarget, 'm07_synthetic_task_state');
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionPolicy.selectedSourceSqlObject, 'aura.m07_visit_prep_task');
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionPolicy.databasePersistencePilotAuthorized, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionPolicy.implementationAuthorized, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionPolicy.auditRefPolicy, 'not_persisted');
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.syntheticDataOnly, true);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.decisionPacketImplemented, true);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.databasePersistenceImplemented, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.repositoryAdapterConfigured, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.databaseClientConfigured, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.sqlMigrationAdded, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.performsDatabaseAccess, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.performsDatabaseReads, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.performsDatabaseWrites, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.enforcesRbac, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.persistsAuditRecords, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.emitsEvents, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.performsWorkflowRouting, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.performsWriteback, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.sendsPatientCommunications, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.performsClinicalDecisioning, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.performsBillingCodingOrClaimActions, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.performsInfectionControlDecisioning, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.performsAiBehavior, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionSafety.productBehaviorImplemented, false);
+assert.equal(m07SyntheticTaskStateDatabasePersistenceDecisionMatrix.length, 6);
+assert(m07SyntheticTaskStateDatabasePersistenceDecisionMatrix.some((decision) => decision.category === 'schema_usage'));
+assert(m07SyntheticTaskStateDatabasePersistenceDecisionMatrix.some((decision) => decision.category === 'tenant_labels'));
+assert(m07SyntheticTaskStateDatabasePersistenceDecisionMatrix.some((decision) => decision.category === 'idempotency'));
+assert(m07SyntheticTaskStateDatabasePersistenceDecisionMatrix.some((decision) => decision.category === 'reset_seed_policy'));
+assert(m07SyntheticTaskStateDatabasePersistenceDecisionMatrix.some((decision) => decision.category === 'audit_boundaries'));
+assert(m07SyntheticTaskStateDatabasePersistenceDecisionMatrix.some((decision) => decision.category === 'rollback_policy'));
+assert(m07SyntheticTaskStateDatabasePersistenceDecisionMatrix.every((decision) => decision.blocksCurrentDurableWrite === true));
+assert(m07SyntheticTaskStateDatabasePersistenceAcceptanceCriteria.every((criterion) => criterion.actualValue === criterion.expectedValue));
+
+const m07DatabasePersistenceDecisionReport = buildM07SyntheticTaskStateDatabasePersistenceDecisionReport();
+assert.equal(validateM07SyntheticTaskStateDatabasePersistenceDecision().ok, true);
+assert.equal(report.m07SyntheticTaskStateDatabasePersistenceDecision.policy.status, 'resolved');
+assert.equal(m07DatabasePersistenceDecisionReport.selectedTarget, 'm07_synthetic_task_state');
+assert.equal(m07DatabasePersistenceDecisionReport.selectedSourceSqlObject, 'aura.m07_visit_prep_task');
+assert.equal(m07DatabasePersistenceDecisionReport.recognizedTaskKeyCount, 5);
+assert.equal(m07DatabasePersistenceDecisionReport.predecessorReadiness.validationOk, true);
+assert.equal(m07DatabasePersistenceDecisionReport.predecessorRowProjection.validationOk, true);
+assert.equal(m07DatabasePersistenceDecisionReport.policy.implementationAuthorized, false);
+assert.equal(m07DatabasePersistenceDecisionReport.policy.databasePersistencePilotAuthorized, false);
+assert.deepEqual(m07DatabasePersistenceDecisionReport.forbiddenMatches, []);
+
+assert.equal(m07SyntheticTaskStateDatabaseRepositoryPolicy.status, 'resolved');
+assert.equal(m07SyntheticTaskStateDatabaseRepositoryPolicy.specGapId, 'SPEC_GAP-1135');
+assert.equal(m07SyntheticTaskStateDatabaseRepositoryPolicy.sourceSqlObject, 'aura.m07_visit_prep_task');
+assert.equal(m07SyntheticTaskStateDatabaseRepositoryPolicy.storeBoundary, 'process_local_synthetic_database_harness');
+assert.equal(m07SyntheticTaskStateDatabaseRepositoryPolicy.auditRefPolicy, 'not_persisted');
+assert.equal(m07SyntheticTaskStateDatabaseRepositorySafety.syntheticDataOnly, true);
+assert.equal(m07SyntheticTaskStateDatabaseRepositorySafety.databaseBackedSyntheticPersistenceImplemented, true);
+assert.equal(m07SyntheticTaskStateDatabaseRepositorySafety.usesSyntheticDatabaseHarness, true);
+assert.equal(m07SyntheticTaskStateDatabaseRepositorySafety.sourceSqlObjectMapped, true);
+assert.equal(m07SyntheticTaskStateDatabaseRepositorySafety.deterministicSeedImplemented, true);
+assert.equal(m07SyntheticTaskStateDatabaseRepositorySafety.deterministicResetImplemented, true);
+assert.equal(m07SyntheticTaskStateDatabaseRepositorySafety.idempotencyImplemented, true);
+assert.equal(m07SyntheticTaskStateDatabaseRepositorySafety.rollbackProbeImplemented, true);
+assert.equal(m07SyntheticTaskStateDatabaseRepositorySafety.liveDatabaseConnectionConfigured, false);
+assert.equal(m07SyntheticTaskStateDatabaseRepositorySafety.externalDatabaseAccess, false);
+assert.equal(m07SyntheticTaskStateDatabaseRepositorySafety.databaseClientConfigured, false);
+assert.equal(m07SyntheticTaskStateDatabaseRepositorySafety.sqlMigrationAdded, false);
+assert.equal(m07SyntheticTaskStateDatabaseRepositorySafety.sqlStatementExecuted, false);
+assert.equal(m07SyntheticTaskStateDatabaseRepositorySafety.persistsAuditRecords, false);
+assert.equal(m07SyntheticTaskStateDatabaseRepositorySafety.enforcesRbac, false);
+assert.equal(m07SyntheticTaskStateDatabaseRepositorySafety.emitsEvents, false);
+assert.equal(m07SyntheticTaskStateDatabaseRepositorySafety.consumesEvents, false);
+assert.equal(m07SyntheticTaskStateDatabaseRepositorySafety.performsWorkflowRouting, false);
+assert.equal(m07SyntheticTaskStateDatabaseRepositorySafety.performsWriteback, false);
+assert.equal(m07SyntheticTaskStateDatabaseRepositorySafety.sendsPatientCommunications, false);
+assert.equal(m07SyntheticTaskStateDatabaseRepositorySafety.performsClinicalDecisioning, false);
+assert.equal(m07SyntheticTaskStateDatabaseRepositorySafety.performsBillingCodingOrClaimActions, false);
+assert.equal(m07SyntheticTaskStateDatabaseRepositorySafety.performsInfectionControlDecisioning, false);
+assert.equal(m07SyntheticTaskStateDatabaseRepositorySafety.performsAiBehavior, false);
+assert.equal(m07SyntheticTaskStateDatabaseRepositorySafety.productBehaviorImplemented, false);
+
+const m07DbHarnessReset = m07SyntheticTaskStateDatabaseRepository.reset();
+assert.equal(m07DbHarnessReset.rows.length, 5);
+assert.equal(m07DbHarnessReset.rows.every((row) => row.sourceSqlObject === 'aura.m07_visit_prep_task'), true);
+assert.equal(m07DbHarnessReset.rows.every((row) => row.status === 'open'), true);
+assert.equal(m07DbHarnessReset.idempotencyRecords.length, 0);
+
+const m07DbHarnessRead = handleM07SyntheticTaskStateDatabaseRequest({ action: 'read_snapshot', requestId: 'smoke-read-db' });
+assert.equal(m07DbHarnessRead.ok, true);
+assert.equal(m07DbHarnessRead.envelope.data.rowCount, 5);
+assert.equal(m07DbHarnessRead.envelope.data.reviewedRowCount, 0);
+assert.equal(m07DbHarnessRead.envelope.auditRef, 'not_persisted');
+assert.equal(m07DbHarnessRead.envelope.permissions.enforcesRbac, false);
+assert.equal(m07DbHarnessRead.envelope.data.disabledBehaviorFlags.liveDatabaseConnection, false);
+assert.equal(m07DbHarnessRead.envelope.data.disabledBehaviorFlags.eventEmission, false);
+assert.equal(m07DbHarnessRead.envelope.data.disabledBehaviorFlags.workflowRouting, false);
+
+const m07DbHarnessMark = handleM07SyntheticTaskStateDatabaseRequest({
+  action: 'mark_reviewed',
+  taskKey: 'synthetic-task-a',
+  actorRoleLabel: 'MA Pod 1',
+  tenantLabel: 'Reference Site 01',
+  idempotencyKey: 'smoke-db-task-a-review',
+  requestId: 'smoke-mark-db'
+});
+assert.equal(m07DbHarnessMark.ok, true);
+assert.equal(m07DbHarnessMark.envelope.data.reviewedRowCount, 1);
+assert.equal(m07DbHarnessMark.envelope.data.idempotencyRecordCount, 1);
+assert.equal(m07DbHarnessMark.envelope.data.rows.find((row) => row.taskKey === 'synthetic-task-a')?.row_version, 2);
+
+const m07DbHarnessMarkRepeat = handleM07SyntheticTaskStateDatabaseRequest({
+  action: 'mark_reviewed',
+  taskKey: 'synthetic-task-a',
+  actorRoleLabel: 'MA Pod 1',
+  tenantLabel: 'Reference Site 01',
+  idempotencyKey: 'smoke-db-task-a-review',
+  requestId: 'smoke-mark-db-repeat'
+});
+assert.equal(m07DbHarnessMarkRepeat.ok, true);
+assert.equal(m07DbHarnessMarkRepeat.envelope.data.reviewedRowCount, 1);
+assert.equal(m07DbHarnessMarkRepeat.envelope.data.idempotencyRecordCount, 1);
+
+const m07DbHarnessUnknown = handleM07SyntheticTaskStateDatabaseRequest({
+  action: 'mark_reviewed',
+  taskKey: 'patient Jane Doe MRN 123'
+});
+const m07DbHarnessUnknownJson = JSON.stringify(m07DbHarnessUnknown);
+assert.equal(m07DbHarnessUnknown.ok, false);
+assert.equal(m07DbHarnessUnknown.envelope.errors[0].code, 'M07_SYNTHETIC_DB_UNKNOWN_TASK_KEY');
+assert.equal(m07DbHarnessUnknownJson.includes('Jane Doe'), false);
+assert.equal(m07DbHarnessUnknownJson.includes('MRN 123'), false);
+
+const m07DbHarnessUnsupported = handleM07SyntheticTaskStateDatabaseRequest({
+  action: 'send_patient_message',
+  taskKey: 'synthetic-task-a'
+});
+const m07DbHarnessUnsupportedJson = JSON.stringify(m07DbHarnessUnsupported);
+assert.equal(m07DbHarnessUnsupported.ok, false);
+assert.equal(m07DbHarnessUnsupported.envelope.errors[0].code, 'M07_SYNTHETIC_DB_UNSUPPORTED_ACTION');
+assert.equal(m07DbHarnessUnsupportedJson.includes('send_patient_message'), false);
+
+const m07DbRollbackProbe = runM07SyntheticTaskStateDatabaseRollbackProbe();
+assert.equal(m07DbRollbackProbe.ok, true);
+assert.equal(m07DbRollbackProbe.restoredReviewedRowCount, 0);
+
+const m07DatabaseRepositoryReport = buildM07SyntheticTaskStateDatabaseRepositoryReport();
+assert.equal(validateM07SyntheticTaskStateDatabaseRepository().ok, true);
+assert.equal(report.m07SyntheticTaskStateDatabaseRepository.policy.status, 'resolved');
+assert.equal(m07DatabaseRepositoryReport.rowCount, 5);
+assert.equal(m07DatabaseRepositoryReport.reviewedRowCountAfterMark, 1);
+assert.equal(m07DatabaseRepositoryReport.idempotencyRecordCountAfterRepeat, 1);
+assert.equal(m07DatabaseRepositoryReport.resetReviewedRowCount, 0);
+assert.equal(m07DatabaseRepositoryReport.rollbackProbe.ok, true);
+assert.deepEqual(m07DatabaseRepositoryReport.forbiddenMatches, []);
+
+assert.equal(m07SyntheticTaskStateDbSeedResetPolicy.status, 'resolved');
+assert.equal(m07SyntheticTaskStateDbSeedResetPolicy.specGapId, 'SPEC_GAP-1141');
+assert.equal(m07SyntheticTaskStateDbSeedResetPolicy.sourceSqlObject, 'aura.m07_visit_prep_task');
+assert.equal(m07SyntheticTaskStateDbSeedResetPolicy.seedRowCount, 5);
+assert.equal(m07SyntheticTaskStateDbSeedResetPolicy.auditRefPolicy, 'not_persisted');
+assert.equal(m07SyntheticTaskStateDbSeedResetPolicySafety.syntheticDataOnly, true);
+assert.equal(m07SyntheticTaskStateDbSeedResetPolicySafety.seedResetPolicyDefined, true);
+assert.equal(m07SyntheticTaskStateDbSeedResetPolicySafety.performsDatabaseReads, false);
+assert.equal(m07SyntheticTaskStateDbSeedResetPolicySafety.performsDatabaseWrites, false);
+assert.equal(m07SyntheticTaskStateDbSeedResetPolicySafety.persistsAuditRecords, false);
+assert.equal(m07SyntheticTaskStateDbSeedResetPolicySafety.emitsEvents, false);
+assert.equal(m07SyntheticTaskStateDbSeedResetPolicySafety.productBehaviorImplemented, false);
+
+const m07DbSeedResetReport = buildM07SyntheticTaskStateDbSeedResetReport();
+assert.equal(validateM07SyntheticTaskStateDbSeedResetPolicy().ok, true);
+assert.equal(report.m07SyntheticTaskStateDbSeedResetPolicy.policy.status, 'resolved');
+assert.equal(m07DbSeedResetReport.rowCountAfterReset, 5);
+assert.equal(m07DbSeedResetReport.reviewedRowCountAfterReset, 0);
+assert.equal(m07DbSeedResetReport.idempotencyRecordCountAfterReset, 0);
+assert.equal(m07DbSeedResetReport.auditRef, 'not_persisted');
+
+assert.equal(m07SyntheticTaskStateDatabaseAdapterPolicy.status, 'resolved');
+assert.equal(m07SyntheticTaskStateDatabaseAdapterPolicy.specGapId, 'SPEC_GAP-1142');
+assert.equal(m07SyntheticTaskStateDatabaseAdapterPolicy.sourceSqlObject, 'aura.m07_visit_prep_task');
+assert.equal(m07SyntheticTaskStateDatabaseAdapterPolicy.callableDatabaseMethods.length, 0);
+assert.equal(m07SyntheticTaskStateDatabaseAdapterPolicy.blockedMethodNames.length, 7);
+assert.equal(m07SyntheticTaskStateDatabaseAdapterSafety.syntheticDataOnly, true);
+assert.equal(m07SyntheticTaskStateDatabaseAdapterSafety.adapterSkeletonDefined, true);
+assert.equal(m07SyntheticTaskStateDatabaseAdapterSafety.liveDatabaseConnectionConfigured, false);
+assert.equal(m07SyntheticTaskStateDatabaseAdapterSafety.performsDatabaseReads, false);
+assert.equal(m07SyntheticTaskStateDatabaseAdapterSafety.performsDatabaseWrites, false);
+assert.equal(m07SyntheticTaskStateDatabaseAdapterSafety.sqlStatementExecuted, false);
+assert.equal(m07SyntheticTaskStateDatabaseAdapterSafety.productBehaviorImplemented, false);
+
+const m07DbAdapterPreview = previewM07SyntheticTaskStateDatabaseAdapterCall({ methodName: 'writeRow' });
+const m07DbAdapterUnknownPreview = previewM07SyntheticTaskStateDatabaseAdapterCall({ methodName: 'Patient Jane Doe MRN 123' });
+const m07DbAdapterUnknownJson = JSON.stringify(m07DbAdapterUnknownPreview);
+assert.equal(m07DbAdapterPreview.ok, false);
+assert.equal(m07DbAdapterPreview.status, 'blocked_until_future_spec_gap');
+assert.equal(m07DbAdapterPreview.performsDatabaseAccess, false);
+assert.equal(m07DbAdapterUnknownPreview.methodName, 'unknown_method');
+assert.equal(m07DbAdapterUnknownPreview.rawInputEchoed, false);
+assert.equal(m07DbAdapterUnknownJson.includes('Jane Doe'), false);
+assert.equal(m07DbAdapterUnknownJson.includes('MRN 123'), false);
+
+const m07DbAdapterReport = buildM07SyntheticTaskStateDatabaseAdapterReport();
+assert.equal(validateM07SyntheticTaskStateDatabaseAdapter().ok, true);
+assert.equal(report.m07SyntheticTaskStateDatabaseAdapter.policy.status, 'resolved');
+assert.equal(m07DbAdapterReport.callableMethodCount, 0);
+assert.equal(m07DbAdapterReport.blockedMethodCount, 7);
+assert.deepEqual(m07DbAdapterReport.forbiddenMatches, []);
+
+assert.equal(m07DevSyntheticTaskStateDatabaseListenerPolicy.status, 'resolved');
+assert.equal(m07DevSyntheticTaskStateDatabaseListenerPolicy.specGapIds.includes('SPEC_GAP-1137'), true);
+assert.equal(m07DevSyntheticTaskStateDatabaseListenerPolicy.specGapIds.includes('SPEC_GAP-1138'), true);
+assert.equal(m07DevSyntheticTaskStateDatabaseListenerPolicy.productionExposureAuthorized, false);
+assert.equal(m07DevSyntheticTaskStateDatabaseListenerPolicy.cloudExposureAuthorized, false);
+assert.equal(m07DevSyntheticTaskStateDatabaseListenerSafety.syntheticDataOnly, true);
+assert.equal(m07DevSyntheticTaskStateDatabaseListenerSafety.devOnlyTaskStateDatabaseListenerImplemented, true);
+assert.equal(m07DevSyntheticTaskStateDatabaseListenerSafety.startsServerOnImport, false);
+assert.equal(m07DevSyntheticTaskStateDatabaseListenerSafety.canStartDevOnlyServerWhenExplicitlyCalled, true);
+assert.equal(m07DevSyntheticTaskStateDatabaseListenerSafety.bindsOnlyLocalhost, true);
+assert.equal(m07DevSyntheticTaskStateDatabaseListenerSafety.liveDatabaseConnectionConfigured, false);
+assert.equal(m07DevSyntheticTaskStateDatabaseListenerSafety.databaseClientConfigured, false);
+assert.equal(m07DevSyntheticTaskStateDatabaseListenerSafety.persistsAuditRecords, false);
+assert.equal(m07DevSyntheticTaskStateDatabaseListenerSafety.emitsEvents, false);
+assert.equal(m07DevSyntheticTaskStateDatabaseListenerSafety.performsWorkflowRouting, false);
+assert.equal(m07DevSyntheticTaskStateDatabaseListenerSafety.productBehaviorImplemented, false);
+assert.equal(m07DevSyntheticTaskStateDatabaseRouteDescriptor.path, '/__aura/dev/m07/synthetic-task-state-db');
+assert.deepEqual(m07DevSyntheticTaskStateDatabaseRouteDescriptor.methods, ['GET', 'POST', 'DELETE']);
+assert.equal(m07DevSyntheticTaskStateDatabaseRouteDescriptor.registeredOnImport, false);
+assert.equal(m07DevSyntheticTaskStateDatabaseRouteDescriptor.registeredWhenDevListenerExplicitlyStarted, true);
+
+const m07DevDbListenerReadResponse = buildM07DevSyntheticTaskStateDatabaseHttpResponse({
+  method: 'GET',
+  path: '/__aura/dev/m07/synthetic-task-state-db'
+});
+assert.equal(m07DevDbListenerReadResponse.statusCode, 200);
+assert.equal(m07DevDbListenerReadResponse.envelope.data.rowCount, 5);
+
+const m07DevDbListenerUnknownRouteResponse = buildM07DevSyntheticTaskStateDatabaseHttpResponse({
+  method: 'GET',
+  path: '/patient/Jane-Doe/MRN-123'
+});
+const m07DevDbListenerUnknownRouteJson = JSON.stringify(m07DevDbListenerUnknownRouteResponse.envelope);
+assert.equal(m07DevDbListenerUnknownRouteResponse.statusCode, 404);
+assert.equal(m07DevDbListenerUnknownRouteJson.includes('Jane-Doe'), false);
+assert.equal(m07DevDbListenerUnknownRouteJson.includes('MRN-123'), false);
+
+const m07DevDbListenerReport = buildM07DevSyntheticTaskStateDatabaseListenerReport();
+assert.equal(validateM07DevSyntheticTaskStateDatabaseListener().ok, true);
+assert.equal(report.m07DevSyntheticTaskStateDatabaseListener.policy.status, 'resolved');
+assert.equal(m07DevDbListenerReport.routeCount, 1);
+assert.equal(m07DevDbListenerReport.reviewedRowCountAfterRepeat, 1);
+assert.equal(m07DevDbListenerReport.idempotencyRecordCountAfterRepeat, 1);
+assert.deepEqual(m07DevDbListenerReport.forbiddenMatches, []);
+
+assert.equal(m07RuntimeTransitionCheckpoints65to69Policy.status, 'resolved');
+assert.deepEqual(m07RuntimeTransitionCheckpoints65to69Policy.specGapIds, [
+  'SPEC_GAP-1156',
+  'SPEC_GAP-1157',
+  'SPEC_GAP-1158',
+  'SPEC_GAP-1159',
+  'SPEC_GAP-1160'
+]);
+assert.equal(m07RuntimeTransitionCheckpoints65to69Policy.sourceSqlObject, 'aura.m07_visit_prep_task');
+assert.equal(m07RuntimeTransitionCheckpoints65to69Policy.routePath, '/__aura/dev/m07/synthetic-task-state-db');
+assert.equal(m07RuntimeTransitionCheckpoints65to69Safety.syntheticDataOnly, true);
+assert.equal(m07RuntimeTransitionCheckpoints65to69Safety.checkpointPackImplemented, true);
+assert.equal(m07RuntimeTransitionCheckpoints65to69Safety.processLocalSyntheticDatabaseHarnessUsed, true);
+assert.equal(m07RuntimeTransitionCheckpoints65to69Safety.liveDatabaseConnectionConfigured, false);
+assert.equal(m07RuntimeTransitionCheckpoints65to69Safety.sqlMigrationAdded, false);
+assert.equal(m07RuntimeTransitionCheckpoints65to69Safety.sqlStatementExecuted, false);
+assert.equal(m07RuntimeTransitionCheckpoints65to69Safety.durableDatabasePersistenceImplemented, false);
+assert.equal(m07RuntimeTransitionCheckpoints65to69Safety.browserNetworkCallsConfigured, false);
+assert.equal(m07RuntimeTransitionCheckpoints65to69Safety.persistsAuditRecords, false);
+assert.equal(m07RuntimeTransitionCheckpoints65to69Safety.enforcesRbac, false);
+assert.equal(m07RuntimeTransitionCheckpoints65to69Safety.emitsEvents, false);
+assert.equal(m07RuntimeTransitionCheckpoints65to69Safety.performsWorkflowRouting, false);
+assert.equal(m07RuntimeTransitionCheckpoints65to69Safety.productBehaviorImplemented, false);
+
+assert.equal(m07SyntheticTaskDbSchemaDecision.specGapId, 'SPEC_GAP-1156');
+assert.equal(m07SyntheticTaskDbSchemaDecision.sourceSqlObject, 'aura.m07_visit_prep_task');
+assert.equal(m07SyntheticTaskDbSchemaDecision.sourceColumnCountExpected, 30);
+assert.equal(m07SyntheticTaskDbSchemaDecision.sourceIndexCountExpected, 5);
+assert.equal(m07SyntheticTaskDbSchemaDecision.durablePersistenceAuthorized, false);
+assert.equal(m07SyntheticTaskSqlMigrationDecision.specGapId, 'SPEC_GAP-1157');
+assert.equal(m07SyntheticTaskSqlMigrationDecision.migrationFileAdded, false);
+assert.equal(m07SyntheticTaskSqlMigrationDecision.sqlStatementGenerated, false);
+assert.equal(m07SyntheticTaskSqlMigrationDecision.sqlStatementExecuted, false);
+assert.equal(m07SyntheticTaskDbAdapterIntegrationPreview.specGapId, 'SPEC_GAP-1158');
+assert.equal(m07SyntheticTaskDbAdapterIntegrationPreview.previewDoesNotExecuteSql, true);
+assert.equal(m07SyntheticTaskDbAdapterIntegrationPreview.previewDoesNotOpenConnection, true);
+assert.equal(m07SyntheticTaskDbBackedDevRoutePilot.specGapId, 'SPEC_GAP-1159');
+assert.equal(m07SyntheticTaskDbBackedDevRoutePilot.routePath, '/__aura/dev/m07/synthetic-task-state-db');
+assert.equal(m07SyntheticTaskDbBackedDevRoutePilot.startsServerOnImport, false);
+assert.equal(m07SyntheticTaskDbBackedDevRoutePilot.liveDatabaseConnectionConfigured, false);
+assert.equal(m07SyntheticTaskBrowserDbBackedReviewPath.specGapId, 'SPEC_GAP-1160');
+assert.equal(m07SyntheticTaskBrowserDbBackedReviewPath.browserTransportConfigured, false);
+assert.equal(m07SyntheticTaskBrowserDbBackedReviewPath.performsNetworkCalls, false);
+assert.equal(m07SyntheticTaskBrowserDbBackedReviewPath.localFallbackRemainsDefault, true);
+
+const m07RuntimeCheckpoint69Report = buildM07RuntimeTransitionCheckpoints65to69Report();
+assert.equal(validateM07RuntimeTransitionCheckpoints65to69().ok, true);
+assert.equal(report.m07RuntimeTransitionCheckpoints65to69.policy.status, 'resolved');
+assert.equal(m07RuntimeCheckpoint69Report.checkpointCount, 5);
+assert.equal(m07RuntimeCheckpoint69Report.checkpoints.map((checkpoint) => checkpoint.checkpoint).join('|'), '65|66|67|68|69');
+assert.equal(m07RuntimeCheckpoint69Report.recognizedTaskKeyCount, 5);
+assert.equal(m07RuntimeCheckpoint69Report.schemaEvidence.sourceColumnCount, 30);
+assert.equal(m07RuntimeCheckpoint69Report.schemaEvidence.sourceIndexCount, 5);
+assert.equal(m07RuntimeCheckpoint69Report.schemaEvidence.candidateRowCount, 5);
+assert.equal(m07RuntimeCheckpoint69Report.migrationEvidence.migrationFileAdded, false);
+assert.equal(m07RuntimeCheckpoint69Report.migrationEvidence.sqlStatementGenerated, false);
+assert.equal(m07RuntimeCheckpoint69Report.migrationEvidence.sqlStatementExecuted, false);
+assert.equal(m07RuntimeCheckpoint69Report.adapterIntegrationEvidence.adapterValidationOk, true);
+assert.equal(m07RuntimeCheckpoint69Report.adapterIntegrationEvidence.blockedPreview.ok, false);
+assert.equal(m07RuntimeCheckpoint69Report.adapterIntegrationEvidence.blockedPreview.performsDatabaseAccess, false);
+assert.equal(m07RuntimeCheckpoint69Report.processLocalRepositoryEvidence.repositoryValidationOk, true);
+assert.equal(m07RuntimeCheckpoint69Report.processLocalRepositoryEvidence.rowCount, 5);
+assert.equal(m07RuntimeCheckpoint69Report.processLocalRepositoryEvidence.rollbackProbeOk, true);
+assert.equal(m07RuntimeCheckpoint69Report.devRoutePilotEvidence.listenerValidationOk, true);
+assert.equal(m07RuntimeCheckpoint69Report.devRoutePilotEvidence.routeCount, 1);
+assert.equal(m07RuntimeCheckpoint69Report.devRoutePilotEvidence.readStatusCode, 200);
+assert.equal(m07RuntimeCheckpoint69Report.devRoutePilotEvidence.markStatusCode, 200);
+assert.equal(m07RuntimeCheckpoint69Report.devRoutePilotEvidence.auditRef, 'not_persisted');
+assert.equal(m07RuntimeCheckpoint69Report.devRoutePilotEvidence.enforcesRbac, false);
+assert.equal(m07RuntimeCheckpoint69Report.devRoutePilotEvidence.startsServerOnImport, false);
+assert.equal(m07RuntimeCheckpoint69Report.devRoutePilotEvidence.productionExposedRouteCount, 0);
+assert.equal(m07RuntimeCheckpoint69Report.browserReviewPathEvidence.browserTransportConfigured, false);
+assert.equal(m07RuntimeCheckpoint69Report.browserReviewPathEvidence.performsNetworkCalls, false);
+assert.equal(m07RuntimeCheckpoint69Report.browserReviewPathEvidence.requestPreview.previewOnly, true);
+assert.deepEqual(m07RuntimeCheckpoint69Report.forbiddenMatches, []);
+assert.equal(m07RuntimeCheckpoint69Report.auditRef, 'not_persisted');
+assert.equal(m07RuntimeCheckpoint69Report.permissions.enforcesRbac, false);
+
+assert.equal(m04SyntheticWorkflowPersistenceDecisionPolicy.status, 'resolved');
+assert.equal(m04SyntheticWorkflowPersistenceDecisionPolicy.specGapId, 'SPEC_GAP-1143');
+assert.equal(m04SyntheticWorkflowPersistenceDecisionPolicy.sourceSqlObjects.length, 5);
+assert.equal(m04SyntheticWorkflowPersistenceDecisionPolicy.workflowWorkerAuthorized, false);
+assert.equal(m04SyntheticWorkflowPersistenceDecisionPolicy.databasePersistencePilotAuthorized, false);
+assert.equal(m04SyntheticWorkflowPersistenceDecisionPolicy.implementationAuthorized, false);
+assert.equal(m04SyntheticWorkflowPersistenceDecisionSafety.syntheticDataOnly, true);
+assert.equal(m04SyntheticWorkflowPersistenceDecisionSafety.databasePersistenceImplemented, false);
+assert.equal(m04SyntheticWorkflowPersistenceDecisionSafety.performsDatabaseAccess, false);
+assert.equal(m04SyntheticWorkflowPersistenceDecisionSafety.startsWorker, false);
+assert.equal(m04SyntheticWorkflowPersistenceDecisionSafety.emitsEvents, false);
+assert.equal(m04SyntheticWorkflowPersistenceDecisionSafety.consumesEvents, false);
+assert.equal(m04SyntheticWorkflowPersistenceDecisionSafety.performsWorkflowRouting, false);
+assert.equal(m04SyntheticWorkflowPersistenceDecisionSafety.productBehaviorImplemented, false);
+
+const m04PersistenceDecisionReport = buildM04SyntheticWorkflowPersistenceDecisionReport();
+assert.equal(validateM04SyntheticWorkflowPersistenceDecision().ok, true);
+assert.equal(report.m04SyntheticWorkflowPersistenceDecision.policy.status, 'resolved');
+assert.equal(m04PersistenceDecisionReport.sourceSqlObjects.length, 5);
+assert.equal(m04PersistenceDecisionReport.decisionMatrix.length, 7);
+assert.deepEqual(m04PersistenceDecisionReport.forbiddenMatches, []);
+
+assert.equal(m04SyntheticWorkflowDatabaseRepositoryPolicy.status, 'resolved');
+assert.equal(m04SyntheticWorkflowDatabaseRepositoryPolicy.specGapId, 'SPEC_GAP-1144');
+assert.equal(m04SyntheticWorkflowDatabaseRepositoryPolicy.sourceSqlObjects.length, 5);
+assert.equal(m04SyntheticWorkflowDatabaseRepositorySafety.syntheticDataOnly, true);
+assert.equal(m04SyntheticWorkflowDatabaseRepositorySafety.databaseBackedSyntheticPersistenceImplemented, true);
+assert.equal(m04SyntheticWorkflowDatabaseRepositorySafety.usesSyntheticDatabaseHarness, true);
+assert.equal(m04SyntheticWorkflowDatabaseRepositorySafety.liveDatabaseConnectionConfigured, false);
+assert.equal(m04SyntheticWorkflowDatabaseRepositorySafety.performsDatabaseReads, false);
+assert.equal(m04SyntheticWorkflowDatabaseRepositorySafety.performsDatabaseWrites, false);
+assert.equal(m04SyntheticWorkflowDatabaseRepositorySafety.startsWorker, false);
+assert.equal(m04SyntheticWorkflowDatabaseRepositorySafety.emitsEvents, false);
+assert.equal(m04SyntheticWorkflowDatabaseRepositorySafety.consumesEvents, false);
+assert.equal(m04SyntheticWorkflowDatabaseRepositorySafety.performsWorkflowRouting, false);
+assert.equal(m04SyntheticWorkflowDatabaseRepositorySafety.productBehaviorImplemented, false);
+
+const m04WorkflowDbStart = handleM04SyntheticWorkflowDatabaseRequest({
+  action: 'start_synthetic_workflow_preview',
+  workflowKey: 'm04.previsit-readiness-preview',
+  workflowRunKey: 'api-smoke-m04-workflow-run',
+  idempotencyKey: 'api-smoke-m04-start'
+});
+assert.equal(m04WorkflowDbStart.errors.length, 0);
+assert.equal(m04WorkflowDbStart.data.workflowRunRowCount, 1);
+assert.equal(m04WorkflowDbStart.data.disabledBehaviorFlags.startsWorker, false);
+assert.equal(m04WorkflowDbStart.data.disabledBehaviorFlags.emitsEvents, false);
+assert.equal(m04WorkflowDbStart.data.disabledBehaviorFlags.routesRealWorkflows, false);
+
+const m04WorkflowDbUnknown = handleM04SyntheticWorkflowDatabaseRequest({
+  action: 'complete_synthetic_task',
+  taskKey: 'patient Jane Doe MRN 123'
+});
+assert.equal(m04WorkflowDbUnknown.data, null);
+assert.equal(m04WorkflowDbUnknown.errors[0].code, 'SYNTHETIC_WORKFLOW_UNKNOWN_TASK_KEY');
+assert.equal(JSON.stringify(m04WorkflowDbUnknown).includes('Jane Doe'), false);
+assert.equal(JSON.stringify(m04WorkflowDbUnknown).includes('MRN'), false);
+
+const m04WorkflowDbReport = buildM04SyntheticWorkflowDatabaseRepositoryReport();
+assert.equal(validateM04SyntheticWorkflowDatabaseRepository().ok, true);
+assert.equal(report.m04SyntheticWorkflowDatabaseRepository.policy.status, 'resolved');
+assert.equal(m04WorkflowDbReport.workflowDefinitionRowCount, 2);
+assert.equal(m04WorkflowDbReport.taskRowCount, 3);
+assert.equal(m04WorkflowDbReport.workflowRunRowCountAfterRepeat, 1);
+assert.equal(m04WorkflowDbReport.assignmentRowCountAfterAssign, 1);
+assert.equal(m04WorkflowDbReport.outcomeRowCountAfterRepeat, 1);
+assert.equal(m04WorkflowDbReport.idempotencyRecordCountAfterRepeat, 3);
+assert.deepEqual(m04WorkflowDbReport.forbiddenMatches, []);
+
+assert.equal(m04DevSyntheticWorkflowStateListenerPolicy.status, 'resolved');
+assert.equal(m04DevSyntheticWorkflowStateListenerPolicy.specGapId, 'SPEC_GAP-1134');
+assert.equal(m04DevSyntheticWorkflowStateListenerPolicy.productionExposureAuthorized, false);
+assert.equal(m04DevSyntheticWorkflowStateListenerPolicy.cloudExposureAuthorized, false);
+assert.equal(m04DevSyntheticWorkflowStateListenerPolicy.auditRefPolicy, 'not_persisted');
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.syntheticDataOnly, true);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.devOnlyWorkflowStateListenerImplemented, true);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.startsServerOnImport, false);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.canStartDevOnlyServerWhenExplicitlyCalled, true);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.bindsOnlyLocalhost, true);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.productionExposureAuthorized, false);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.enforcesRbac, false);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.persistsAuditRecords, false);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.performsDatabaseAccess, false);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.emitsEvents, false);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.consumesEvents, false);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.performsWorkflowRouting, false);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.sendsPatientCommunications, false);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.performsClinicalDecisioning, false);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.performsBillingCodingOrClaimActions, false);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.performsInfectionControlDecisioning, false);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.performsAiBehavior, false);
+assert.equal(m04DevSyntheticWorkflowStateListenerSafety.productBehaviorImplemented, false);
+assert.equal(m04DevSyntheticWorkflowStateRouteDescriptor.path, '/__aura/dev/m04/synthetic-workflow-state');
+assert.deepEqual(m04DevSyntheticWorkflowStateRouteDescriptor.methods, ['GET', 'POST', 'DELETE']);
+assert.equal(m04DevSyntheticWorkflowStateRouteDescriptor.registeredOnImport, false);
+assert.equal(m04DevSyntheticWorkflowStateRouteDescriptor.registeredWhenDevListenerExplicitlyStarted, true);
+
+const m04DevWorkflowStateReport = buildM04DevSyntheticWorkflowStateListenerReport();
+assert.equal(validateM04DevSyntheticWorkflowStateListener().ok, true);
+assert.equal(report.m04DevSyntheticWorkflowStateListener.policy.status, 'resolved');
+assert.equal(m04DevWorkflowStateReport.routeCount, 1);
+assert.equal(m04DevWorkflowStateReport.readResponse.statusCode, 200);
+assert.equal(m04DevWorkflowStateReport.startResponse.statusCode, 200);
+assert.equal(m04DevWorkflowStateReport.assignResponse.statusCode, 200);
+assert.equal(m04DevWorkflowStateReport.completeResponse.statusCode, 200);
+assert.equal(m04DevWorkflowStateReport.resetResponse.statusCode, 200);
+assert.equal(m04DevWorkflowStateReport.unknownTaskResponse.statusCode, 400);
+assert.equal(m04DevWorkflowStateReport.unsupportedActionResponse.statusCode, 400);
+assert.equal(m04DevWorkflowStateReport.unknownRouteResponse.statusCode, 404);
+assert.equal(m04DevWorkflowStateReport.unsupportedFieldResponse.statusCode, 400);
+assert.deepEqual(m04DevWorkflowStateReport.forbiddenMatches, []);
+assert.equal(m04DevWorkflowStateReport.completeResponse.envelope.auditRef, 'not_persisted');
+assert.equal(m04DevWorkflowStateReport.completeResponse.envelope.permissions.enforcesRbac, false);
+
+const m04DevReadResponse = buildM04DevSyntheticWorkflowStateHttpResponse({
+  method: 'GET',
+  path: '/__aura/dev/m04/synthetic-workflow-state'
+});
+assert.equal(m04DevReadResponse.statusCode, 200);
+assert.equal(m04DevReadResponse.envelope.data.taskCount, 3);
+
+const m04DevUnsupportedFieldResponse = buildM04DevSyntheticWorkflowStateHttpResponse({
+  method: 'POST',
+  path: '/__aura/dev/m04/synthetic-workflow-state',
+  hasBody: true,
+  body: { action: 'read_workflow_snapshot', patientName: 'Jane Doe' }
+});
+const m04DevUnsupportedFieldJson = JSON.stringify(m04DevUnsupportedFieldResponse);
+assert.equal(m04DevUnsupportedFieldResponse.statusCode, 400);
+assert(!m04DevUnsupportedFieldJson.includes('Jane Doe'));
+assert(!m04DevUnsupportedFieldJson.includes('patientName'));
+
+const m04DevNoisyRouteResponse = buildM04DevSyntheticWorkflowStateHttpResponse({
+  method: 'GET',
+  path: '/patient/Jane-Doe/MRN-123'
+});
+const m04DevNoisyRouteJson = JSON.stringify(m04DevNoisyRouteResponse);
+assert.equal(m04DevNoisyRouteResponse.statusCode, 404);
+assert(!m04DevNoisyRouteJson.includes('Jane-Doe'));
+assert(!m04DevNoisyRouteJson.includes('MRN-123'));
+
+assert.equal(m04DevSyntheticWorkflowStateHardeningPolicy.status, 'resolved');
+assert.equal(m04DevSyntheticWorkflowStateHardeningPolicy.specGapId, 'SPEC_GAP-1145');
+assert.equal(m04DevSyntheticWorkflowStateHardeningPolicy.predecessorRouteSpecGapId, 'SPEC_GAP-1134');
+assert.equal(m04DevSyntheticWorkflowStateHardeningSafety.syntheticDataOnly, true);
+assert.equal(m04DevSyntheticWorkflowStateHardeningSafety.hardeningEvidenceImplemented, true);
+assert.equal(m04DevSyntheticWorkflowStateHardeningSafety.canonicalEnvelopeCoverageProven, true);
+assert.equal(m04DevSyntheticWorkflowStateHardeningSafety.phiSafeFailureCoverageProven, true);
+assert.equal(m04DevSyntheticWorkflowStateHardeningSafety.disabledActionProofImplemented, true);
+assert.equal(m04DevSyntheticWorkflowStateHardeningSafety.startsServerOnImport, false);
+assert.equal(m04DevSyntheticWorkflowStateHardeningSafety.productionExposureAuthorized, false);
+assert.equal(m04DevSyntheticWorkflowStateHardeningSafety.performsDatabaseAccess, false);
+assert.equal(m04DevSyntheticWorkflowStateHardeningSafety.persistsAuditRecords, false);
+assert.equal(m04DevSyntheticWorkflowStateHardeningSafety.enforcesRbac, false);
+assert.equal(m04DevSyntheticWorkflowStateHardeningSafety.emitsEvents, false);
+assert.equal(m04DevSyntheticWorkflowStateHardeningSafety.consumesEvents, false);
+assert.equal(m04DevSyntheticWorkflowStateHardeningSafety.performsWorkflowRouting, false);
+assert.equal(m04DevSyntheticWorkflowStateHardeningSafety.productBehaviorImplemented, false);
+
+const m04DevHardeningReport = buildM04DevSyntheticWorkflowStateHardeningReport();
+assert.equal(validateM04DevSyntheticWorkflowStateHardening().ok, true);
+assert.equal(report.m04DevSyntheticWorkflowStateHardening.policy.status, 'resolved');
+assert.equal(m04DevHardeningReport.predecessorRouteValidation.ok, true);
+assert.equal(m04DevHardeningReport.routeCount, 1);
+assert.equal(m04DevHardeningReport.unsupportedMethodResponse.statusCode, 405);
+assert.equal(m04DevHardeningReport.queryResponse.statusCode, 400);
+assert.equal(m04DevHardeningReport.getBodyResponse.statusCode, 400);
+assert.equal(m04DevHardeningReport.deleteBodyResponse.statusCode, 400);
+assert.equal(m04DevHardeningReport.auditRef, 'not_persisted');
+assert.equal(m04DevHardeningReport.permissions.enforcesRbac, false);
+assert.equal(m04DevHardeningReport.startsServerOnImport, false);
+assert.equal(m04DevHardeningReport.activeRouteCountOnImport, 0);
+assert.equal(m04DevHardeningReport.productionExposedRouteCount, 0);
+assert.deepEqual(m04DevHardeningReport.forbiddenMatches, []);
+
+assert.equal(devSyntheticEventRuntimeListenerPolicy.status, 'resolved');
+assert.equal(devSyntheticEventRuntimeListenerPolicy.specGapId, 'SPEC_GAP-1136');
+assert.equal(devSyntheticEventRuntimeListenerPolicy.productionExposureAuthorized, false);
+assert.equal(devSyntheticEventRuntimeListenerPolicy.cloudExposureAuthorized, false);
+assert.equal(devSyntheticEventRuntimeListenerPolicy.auditRefPolicy, 'not_persisted');
+assert.equal(devSyntheticEventRuntimeListenerSafety.syntheticDataOnly, true);
+assert.equal(devSyntheticEventRuntimeListenerSafety.devOnlySyntheticEventRuntimeListenerImplemented, true);
+assert.equal(devSyntheticEventRuntimeListenerSafety.startsServerOnImport, false);
+assert.equal(devSyntheticEventRuntimeListenerSafety.canStartDevOnlyServerWhenExplicitlyCalled, true);
+assert.equal(devSyntheticEventRuntimeListenerSafety.bindsOnlyLocalhost, true);
+assert.equal(devSyntheticEventRuntimeListenerSafety.productionExposureAuthorized, false);
+assert.equal(devSyntheticEventRuntimeListenerSafety.startsEventBus, false);
+assert.equal(devSyntheticEventRuntimeListenerSafety.registersProducers, false);
+assert.equal(devSyntheticEventRuntimeListenerSafety.registersConsumers, false);
+assert.equal(devSyntheticEventRuntimeListenerSafety.emitsEvents, false);
+assert.equal(devSyntheticEventRuntimeListenerSafety.publishesEvents, false);
+assert.equal(devSyntheticEventRuntimeListenerSafety.consumesEvents, false);
+assert.equal(devSyntheticEventRuntimeListenerSafety.subscribesToEvents, false);
+assert.equal(devSyntheticEventRuntimeListenerSafety.persistsEventEnvelopes, false);
+assert.equal(devSyntheticEventRuntimeListenerSafety.createsDeadLetters, false);
+assert.equal(devSyntheticEventRuntimeListenerSafety.replaysEvents, false);
+assert.equal(devSyntheticEventRuntimeListenerSafety.advancesWorkflowFromEvents, false);
+assert.equal(devSyntheticEventRuntimeListenerSafety.persistsAuditRecords, false);
+assert.equal(devSyntheticEventRuntimeListenerSafety.performsDatabaseAccess, false);
+assert.equal(devSyntheticEventRuntimeListenerSafety.callsExternalSystems, false);
+assert.equal(devSyntheticEventRuntimeListenerSafety.sendsPatientCommunications, false);
+assert.equal(devSyntheticEventRuntimeListenerSafety.performsClinicalDecisioning, false);
+assert.equal(devSyntheticEventRuntimeListenerSafety.performsBillingCodingOrClaimActions, false);
+assert.equal(devSyntheticEventRuntimeListenerSafety.performsInfectionControlDecisioning, false);
+assert.equal(devSyntheticEventRuntimeListenerSafety.performsAiBehavior, false);
+assert.equal(devSyntheticEventRuntimeListenerSafety.productBehaviorImplemented, false);
+assert.equal(devSyntheticEventRuntimeRouteDescriptor.path, '/__aura/dev/events/synthetic-event-runtime');
+assert.deepEqual(devSyntheticEventRuntimeRouteDescriptor.methods, ['GET', 'POST', 'DELETE']);
+assert.equal(devSyntheticEventRuntimeRouteDescriptor.registeredOnImport, false);
+assert.equal(devSyntheticEventRuntimeRouteDescriptor.registeredWhenDevListenerExplicitlyStarted, true);
+assert.equal(devSyntheticEventRuntimeRouteDescriptor.catalogEventCount, 211);
+
+const devEventRuntimeReport = buildDevSyntheticEventRuntimeListenerReport();
+assert.equal(validateDevSyntheticEventRuntimeListener().ok, true);
+assert.equal(report.devSyntheticEventRuntimeListener.policy.status, 'resolved');
+assert.equal(devEventRuntimeReport.routeCount, 1);
+assert.equal(devEventRuntimeReport.readResponse.statusCode, 200);
+assert.equal(devEventRuntimeReport.recordResponse.statusCode, 200);
+assert.equal(devEventRuntimeReport.repeatedRecordResponse.statusCode, 200);
+assert.equal(devEventRuntimeReport.legacyAliasResponse.statusCode, 400);
+assert.equal(devEventRuntimeReport.unknownEventResponse.statusCode, 400);
+assert.equal(devEventRuntimeReport.unsupportedActionResponse.statusCode, 400);
+assert.equal(devEventRuntimeReport.unsupportedFieldResponse.statusCode, 400);
+assert.equal(devEventRuntimeReport.unknownRouteResponse.statusCode, 404);
+assert.equal(devEventRuntimeReport.resetResponse.statusCode, 200);
+assert.equal(devEventRuntimeReport.idempotentRecordedEventCount, 1);
+assert.equal(devEventRuntimeReport.resetRecordedEventCount, 0);
+assert.deepEqual(devEventRuntimeReport.forbiddenMatches, []);
+assert.equal(devEventRuntimeReport.recordResponse.envelope.auditRef, 'not_persisted');
+assert.equal(devEventRuntimeReport.recordResponse.envelope.permissions.enforcesRbac, false);
+assert.equal(devEventRuntimeReport.recordResponse.envelope.data.disabledBehaviorFlags.emitsEvents, false);
+assert.equal(devEventRuntimeReport.recordResponse.envelope.data.disabledBehaviorFlags.consumesEvents, false);
+assert.equal(devEventRuntimeReport.recordResponse.envelope.data.disabledBehaviorFlags.persistsEventEnvelopes, false);
+assert.equal(devEventRuntimeReport.recordResponse.envelope.data.disabledBehaviorFlags.performsWorkflowRouting, false);
+
+const devEventReadResponse = buildDevSyntheticEventRuntimeHttpResponse({
+  method: 'GET',
+  path: '/__aura/dev/events/synthetic-event-runtime'
+});
+assert.equal(devEventReadResponse.statusCode, 200);
+assert.equal(devEventReadResponse.envelope.data.catalogEventCount, 211);
+
+const devEventUnsupportedFieldResponse = buildDevSyntheticEventRuntimeHttpResponse({
+  method: 'POST',
+  path: '/__aura/dev/events/synthetic-event-runtime',
+  hasBody: true,
+  body: { action: 'read_event_snapshot', patientName: 'Jane Doe' }
+});
+const devEventUnsupportedFieldJson = JSON.stringify(devEventUnsupportedFieldResponse);
+assert.equal(devEventUnsupportedFieldResponse.statusCode, 400);
+assert(!devEventUnsupportedFieldJson.includes('Jane Doe'));
+assert(!devEventUnsupportedFieldJson.includes('patientName'));
+
+const devEventNoisyRouteResponse = buildDevSyntheticEventRuntimeHttpResponse({
+  method: 'GET',
+  path: '/patient/Jane-Doe/MRN-123'
+});
+const devEventNoisyRouteJson = JSON.stringify(devEventNoisyRouteResponse);
+assert.equal(devEventNoisyRouteResponse.statusCode, 404);
+assert(!devEventNoisyRouteJson.includes('Jane-Doe'));
+assert(!devEventNoisyRouteJson.includes('MRN-123'));
+
+assert.equal(syntheticEventCatalogEnforcementPolicy.status, 'resolved');
+assert.equal(syntheticEventCatalogEnforcementPolicy.specGapId, 'SPEC_GAP-1146');
+assert.equal(syntheticEventCatalogEnforcementPolicy.catalogEventCount, 211);
+assert.equal(syntheticEventCatalogEnforcementSafety.syntheticDataOnly, true);
+assert.equal(syntheticEventCatalogEnforcementSafety.catalogEnforcementHardened, true);
+assert.equal(syntheticEventCatalogEnforcementSafety.rejectsLegacyAliases, true);
+assert.equal(syntheticEventCatalogEnforcementSafety.rejectsUnknownEventNames, true);
+assert.equal(syntheticEventCatalogEnforcementSafety.emitsEvents, false);
+assert.equal(syntheticEventCatalogEnforcementSafety.consumesEvents, false);
+assert.equal(syntheticEventCatalogEnforcementSafety.persistsEventEnvelopes, false);
+assert.equal(syntheticEventCatalogEnforcementSafety.productBehaviorImplemented, false);
+
+const eventCatalogReport = buildSyntheticEventCatalogEnforcementReport();
+assert.equal(validateSyntheticEventCatalogEnforcement().ok, true);
+assert.equal(report.syntheticEventCatalogEnforcement.policy.status, 'resolved');
+assert.equal(eventCatalogReport.knownEventResponse.errors.length, 0);
+assert.equal(eventCatalogReport.legacyAliasResponse.errors[0].code, 'SYNTHETIC_EVENT_LEGACY_ALIAS_NOT_RUNTIME');
+assert.equal(eventCatalogReport.unknownEventResponse.errors[0].code, 'SYNTHETIC_EVENT_UNKNOWN_EVENT_NAME');
+assert.deepEqual(eventCatalogReport.forbiddenMatches, []);
+
+assert.equal(syntheticEventEnvelopePersistenceDecisionPolicy.status, 'resolved');
+assert.equal(syntheticEventEnvelopePersistenceDecisionPolicy.specGapId, 'SPEC_GAP-1147');
+assert.equal(syntheticEventEnvelopePersistenceDecisionPolicy.sourceSqlObjects.length, 2);
+assert.equal(syntheticEventEnvelopePersistenceDecisionPolicy.eventBusAuthorized, false);
+assert.equal(syntheticEventEnvelopePersistenceDecisionPolicy.durablePersistenceAuthorized, false);
+assert.equal(syntheticEventEnvelopePersistenceDecisionPolicy.implementationAuthorized, false);
+assert.equal(syntheticEventEnvelopePersistenceDecisionSafety.syntheticDataOnly, true);
+assert.equal(syntheticEventEnvelopePersistenceDecisionSafety.databasePersistenceImplemented, false);
+assert.equal(syntheticEventEnvelopePersistenceDecisionSafety.performsDatabaseAccess, false);
+assert.equal(syntheticEventEnvelopePersistenceDecisionSafety.startsEventBus, false);
+assert.equal(syntheticEventEnvelopePersistenceDecisionSafety.emitsEvents, false);
+assert.equal(syntheticEventEnvelopePersistenceDecisionSafety.consumesEvents, false);
+assert.equal(syntheticEventEnvelopePersistenceDecisionSafety.createsDeadLetters, false);
+assert.equal(syntheticEventEnvelopePersistenceDecisionSafety.replaysEvents, false);
+assert.equal(syntheticEventEnvelopePersistenceDecisionSafety.productBehaviorImplemented, false);
+
+const eventPersistenceDecisionReport = buildSyntheticEventEnvelopePersistenceDecisionReport();
+assert.equal(validateSyntheticEventEnvelopePersistenceDecision().ok, true);
+assert.equal(report.syntheticEventEnvelopePersistenceDecision.policy.status, 'resolved');
+assert.equal(eventPersistenceDecisionReport.sourceSqlObjects.length, 2);
+assert.equal(eventPersistenceDecisionReport.decisionMatrix.length, 7);
+assert.deepEqual(eventPersistenceDecisionReport.forbiddenMatches, []);
+
+assert.equal(syntheticEventEnvelopeDatabaseRepositoryPolicy.status, 'resolved');
+assert.equal(syntheticEventEnvelopeDatabaseRepositoryPolicy.specGapId, 'SPEC_GAP-1148');
+assert.equal(syntheticEventEnvelopeDatabaseRepositoryPolicy.sourceSqlObjects.length, 2);
+assert.equal(syntheticEventEnvelopeDatabaseRepositorySafety.syntheticDataOnly, true);
+assert.equal(syntheticEventEnvelopeDatabaseRepositorySafety.databaseBackedSyntheticPersistenceImplemented, true);
+assert.equal(syntheticEventEnvelopeDatabaseRepositorySafety.usesSyntheticDatabaseHarness, true);
+assert.equal(syntheticEventEnvelopeDatabaseRepositorySafety.liveDatabaseConnectionConfigured, false);
+assert.equal(syntheticEventEnvelopeDatabaseRepositorySafety.performsDatabaseReads, false);
+assert.equal(syntheticEventEnvelopeDatabaseRepositorySafety.performsDatabaseWrites, false);
+assert.equal(syntheticEventEnvelopeDatabaseRepositorySafety.startsEventBus, false);
+assert.equal(syntheticEventEnvelopeDatabaseRepositorySafety.emitsEvents, false);
+assert.equal(syntheticEventEnvelopeDatabaseRepositorySafety.consumesEvents, false);
+assert.equal(syntheticEventEnvelopeDatabaseRepositorySafety.createsDeadLetters, false);
+assert.equal(syntheticEventEnvelopeDatabaseRepositorySafety.replaysEvents, false);
+assert.equal(syntheticEventEnvelopeDatabaseRepositorySafety.productBehaviorImplemented, false);
+
+const eventDbRecord = handleSyntheticEventEnvelopeDatabaseRequest({
+  action: 'record_synthetic_event',
+  eventName: 'task.created',
+  syntheticEventKey: 'api-smoke-event-db-task-created',
+  tenantLabel: 'synthetic_tenant_reference_site',
+  actorRoleLabel: 'M04 workflow reviewer'
+});
+assert.equal(eventDbRecord.errors.length, 0);
+assert.equal(eventDbRecord.data.eventEnvelopeRowCount, 1);
+assert.equal(eventDbRecord.data.disabledBehaviorFlags.emitsEvents, false);
+assert.equal(eventDbRecord.data.disabledBehaviorFlags.consumesEvents, false);
+assert.equal(eventDbRecord.data.disabledBehaviorFlags.persistsDurableEventEnvelopes, false);
+assert.equal(eventDbRecord.data.disabledBehaviorFlags.advancesWorkflowFromEvents, false);
+
+const eventDbUnknown = handleSyntheticEventEnvelopeDatabaseRequest({
+  action: 'record_synthetic_event',
+  eventName: 'patient Jane Doe MRN 123',
+  syntheticEventKey: 'api-smoke-event-db-unknown'
+});
+assert.equal(eventDbUnknown.data, null);
+assert.equal(eventDbUnknown.errors[0].code, 'SYNTHETIC_EVENT_UNKNOWN_EVENT_NAME');
+assert.equal(JSON.stringify(eventDbUnknown).includes('Jane Doe'), false);
+assert.equal(JSON.stringify(eventDbUnknown).includes('MRN'), false);
+
+const eventDbReport = buildSyntheticEventEnvelopeDatabaseRepositoryReport();
+assert.equal(validateSyntheticEventEnvelopeDatabaseRepository().ok, true);
+assert.equal(report.syntheticEventEnvelopeDatabaseRepository.policy.status, 'resolved');
+assert.equal(eventDbReport.eventEnvelopeRowCountAfterRepeat, 1);
+assert.equal(eventDbReport.idempotencyRecordCountAfterRepeat, 1);
+assert.equal(eventDbReport.resetEventEnvelopeRowCount, 0);
+assert.equal(eventDbReport.rollbackProbe.ok, true);
+assert.deepEqual(eventDbReport.forbiddenMatches, []);
+
+assert.equal(syntheticEventDeadLetterReplayDecisionPolicy.status, 'resolved');
+assert.equal(syntheticEventDeadLetterReplayDecisionPolicy.specGapId, 'SPEC_GAP-1149');
+assert.equal(syntheticEventDeadLetterReplayDecisionPolicy.operatorReviewRequired, true);
+assert.equal(syntheticEventDeadLetterReplayDecisionPolicy.executableReplayAuthorized, false);
+assert.equal(syntheticEventDeadLetterReplayDecisionPolicy.deadLetterPersistenceAuthorized, false);
+assert.equal(syntheticEventDeadLetterReplayDecisionPolicy.implementationAuthorized, false);
+assert.equal(syntheticEventDeadLetterReplayDecisionSafety.syntheticDataOnly, true);
+assert.equal(syntheticEventDeadLetterReplayDecisionSafety.deadLetterPreviewAllowed, true);
+assert.equal(syntheticEventDeadLetterReplayDecisionSafety.replayPreviewAllowed, true);
+assert.equal(syntheticEventDeadLetterReplayDecisionSafety.createsDeadLetters, false);
+assert.equal(syntheticEventDeadLetterReplayDecisionSafety.replaysEvents, false);
+assert.equal(syntheticEventDeadLetterReplayDecisionSafety.advancesWorkflowFromEvents, false);
+assert.equal(syntheticEventDeadLetterReplayDecisionSafety.productBehaviorImplemented, false);
+
+const deadLetterDecisionReport = buildSyntheticEventDeadLetterReplayDecisionReport();
+assert.equal(validateSyntheticEventDeadLetterReplayDecision().ok, true);
+assert.equal(report.syntheticEventDeadLetterReplayDecision.policy.status, 'resolved');
+assert.equal(deadLetterDecisionReport.decisionMatrix.length, 4);
+assert.equal(deadLetterDecisionReport.eventDatabaseHarnessValidationOk, true);
+
+assert.equal(syntheticEventDeadLetterReplayPreviewSafety.syntheticDataOnly, true);
+assert.equal(syntheticEventDeadLetterReplayPreviewSafety.importOnlyPreviewImplemented, true);
+assert.equal(syntheticEventDeadLetterReplayPreviewSafety.createsDeadLetterRecords, false);
+assert.equal(syntheticEventDeadLetterReplayPreviewSafety.createsReplayJobs, false);
+assert.equal(syntheticEventDeadLetterReplayPreviewSafety.replaysEvents, false);
+assert.equal(syntheticEventDeadLetterReplayPreviewSafety.advancesWorkflowFromEvents, false);
+assert.equal(syntheticEventDeadLetterReplayPreviewSafety.productBehaviorImplemented, false);
+
+const deadLetterPreview = previewSyntheticEventDeadLetterReplay({
+  eventName: 'task.created',
+  syntheticEventKey: 'api-smoke-event-db-task-created',
+  deadLetterReasonLabel: 'validation_failure_label',
+  replayIntentLabel: 'operator_review_only'
+});
+assert.equal(deadLetterPreview.ok, true);
+assert.equal(deadLetterPreview.createsDeadLetterRecords, false);
+assert.equal(deadLetterPreview.createsReplayJobs, false);
+assert.equal(deadLetterPreview.replaysEvents, false);
+assert.equal(deadLetterPreview.advancesWorkflowFromEvents, false);
+
+const deadLetterUnknownPreview = previewSyntheticEventDeadLetterReplay({
+  eventName: 'patient Jane Doe MRN 123',
+  syntheticEventKey: 'patient Jane Doe MRN 123'
+});
+assert.equal(deadLetterUnknownPreview.ok, false);
+assert.equal(deadLetterUnknownPreview.eventName, 'unknown_event');
+assert.equal(JSON.stringify(deadLetterUnknownPreview).includes('Jane Doe'), false);
+assert.equal(JSON.stringify(deadLetterUnknownPreview).includes('MRN'), false);
+
+const deadLetterPreviewReport = buildSyntheticEventDeadLetterReplayPreviewReport();
+assert.equal(validateSyntheticEventDeadLetterReplayPreview().ok, true);
+assert.equal(report.syntheticEventDeadLetterReplayPreview.policy.status, 'resolved');
+assert.equal(deadLetterPreviewReport.knownPreview.ok, true);
+assert.equal(deadLetterPreviewReport.unknownPreview.ok, false);
+assert.deepEqual(deadLetterPreviewReport.forbiddenMatches, []);
+
+assert.equal(m04SyntheticEventWorkflowCorrelationDecisionPolicy.status, 'resolved');
+assert.equal(m04SyntheticEventWorkflowCorrelationDecisionPolicy.specGapId, 'SPEC_GAP-1151');
+assert.equal(m04SyntheticEventWorkflowCorrelationDecisionPolicy.implementationAuthorized, false);
+assert.equal(m04SyntheticEventWorkflowCorrelationDecisionSafety.syntheticDataOnly, true);
+assert.equal(m04SyntheticEventWorkflowCorrelationDecisionSafety.correlationLabelsDefined, true);
+assert.equal(m04SyntheticEventWorkflowCorrelationDecisionSafety.eventEmissionImplemented, false);
+assert.equal(m04SyntheticEventWorkflowCorrelationDecisionSafety.eventConsumptionImplemented, false);
+assert.equal(m04SyntheticEventWorkflowCorrelationDecisionSafety.workflowAdvancementImplemented, false);
+assert.equal(m04SyntheticEventWorkflowCorrelationDecisionSafety.emitsEvents, false);
+assert.equal(m04SyntheticEventWorkflowCorrelationDecisionSafety.consumesEvents, false);
+assert.equal(m04SyntheticEventWorkflowCorrelationDecisionSafety.advancesWorkflowFromEvents, false);
+assert.equal(m04SyntheticEventWorkflowCorrelationDecisionSafety.performsWorkflowRouting, false);
+assert.equal(m04SyntheticEventWorkflowCorrelationDecisionSafety.productBehaviorImplemented, false);
+
+const eventWorkflowCorrelationReport = buildM04SyntheticEventWorkflowCorrelationDecisionReport();
+assert.equal(validateM04SyntheticEventWorkflowCorrelationDecision().ok, true);
+assert.equal(report.m04SyntheticEventWorkflowCorrelationDecision.policy.status, 'resolved');
+assert(eventWorkflowCorrelationReport.eventCorrelationLabelCount > 0);
+assert.equal(eventWorkflowCorrelationReport.workflowDefinitionCount, 2);
+assert.equal(eventWorkflowCorrelationReport.taskLabelCount, 3);
+assert(eventWorkflowCorrelationReport.correlationMatrix.every((row) => row.emitsEvent === false));
+assert(eventWorkflowCorrelationReport.correlationMatrix.every((row) => row.consumesEvent === false));
+assert(eventWorkflowCorrelationReport.correlationMatrix.every((row) => row.advancesWorkflow === false));
+assert.deepEqual(eventWorkflowCorrelationReport.forbiddenMatches, []);
+
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewPolicy.status, 'resolved');
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewPolicy.specGapId, 'SPEC_GAP-1152');
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewPolicy.predecessorSpecGapId, 'SPEC_GAP-1151');
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewPolicy.implementationAuthorized, false);
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewSafety.syntheticDataOnly, true);
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewSafety.importOnlyPreviewImplemented, true);
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewSafety.linksEventWorkflowAndTaskLabels, true);
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewSafety.emitsEvents, false);
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewSafety.consumesEvents, false);
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewSafety.advancesWorkflowFromEvents, false);
+assert.equal(m04SyntheticEventWorkflowCorrelationPreviewSafety.productBehaviorImplemented, false);
+assert(m04SyntheticEventWorkflowCorrelationPreviewRows.length > 0);
+
+const knownEventWorkflowCorrelationPreview = previewM04SyntheticEventWorkflowCorrelation({
+  eventName: m04SyntheticEventWorkflowCorrelationPreviewRows[0].eventName
+});
+assert.equal(knownEventWorkflowCorrelationPreview.ok, true);
+assert.equal(knownEventWorkflowCorrelationPreview.disabledBehaviorFlags.emitsEvents, false);
+assert.equal(knownEventWorkflowCorrelationPreview.disabledBehaviorFlags.consumesEvents, false);
+assert.equal(knownEventWorkflowCorrelationPreview.disabledBehaviorFlags.advancesWorkflowFromEvents, false);
+assert.equal(knownEventWorkflowCorrelationPreview.auditRef, 'not_persisted');
+assert.equal(knownEventWorkflowCorrelationPreview.permissions.enforcesRbac, false);
+
+const unknownEventWorkflowCorrelationPreview = previewM04SyntheticEventWorkflowCorrelation({
+  eventName: 'patient Jane Doe MRN 123'
+});
+assert.equal(unknownEventWorkflowCorrelationPreview.ok, false);
+assert.equal(unknownEventWorkflowCorrelationPreview.eventName, 'unknown_event');
+assert.equal(unknownEventWorkflowCorrelationPreview.rawValueEchoed, false);
+assert.equal(JSON.stringify(unknownEventWorkflowCorrelationPreview).includes('Jane Doe'), false);
+assert.equal(JSON.stringify(unknownEventWorkflowCorrelationPreview).includes('MRN'), false);
+
+const eventWorkflowCorrelationPreviewReport = buildM04SyntheticEventWorkflowCorrelationPreviewReport();
+assert.equal(validateM04SyntheticEventWorkflowCorrelationPreview().ok, true);
+assert.equal(report.m04SyntheticEventWorkflowCorrelationPreview.policy.status, 'resolved');
+assert.equal(eventWorkflowCorrelationPreviewReport.predecessorDecisionValidationOk, true);
+assert.equal(eventWorkflowCorrelationPreviewReport.previewRowCount, eventWorkflowCorrelationReport.eventCorrelationLabelCount);
+assert.equal(eventWorkflowCorrelationPreviewReport.knownPreview.ok, true);
+assert.equal(eventWorkflowCorrelationPreviewReport.unknownPreview.ok, false);
+assert.deepEqual(eventWorkflowCorrelationPreviewReport.forbiddenMatches, []);
+
+assert.equal(apiSyntheticRuntimeRbacAuditPredecisionPolicy.status, 'resolved');
+assert.equal(apiSyntheticRuntimeRbacAuditPredecisionPolicy.specGapId, 'SPEC_GAP-1153');
+assert.equal(apiSyntheticRuntimeRbacAuditPredecisionPolicy.enforcementAuthorized, false);
+assert.equal(apiSyntheticRuntimeRbacAuditPredecisionPolicy.auditPersistenceAuthorized, false);
+assert.equal(apiSyntheticRuntimeRbacAuditPredecisionPolicy.implementationAuthorized, false);
+assert.equal(apiSyntheticRuntimeRbacAuditPredecisionSafety.syntheticDataOnly, true);
+assert.equal(apiSyntheticRuntimeRbacAuditPredecisionSafety.decisionPacketImplemented, true);
+assert.equal(apiSyntheticRuntimeRbacAuditPredecisionSafety.enforcesRbac, false);
+assert.equal(apiSyntheticRuntimeRbacAuditPredecisionSafety.persistsAuditRecords, false);
+assert.equal(apiSyntheticRuntimeRbacAuditPredecisionSafety.productBehaviorImplemented, false);
+
+const rbacAuditPredecisionReport = buildApiSyntheticRuntimeRbacAuditPredecisionReport();
+assert.equal(validateApiSyntheticRuntimeRbacAuditPredecision().ok, true);
+assert.equal(report.syntheticRuntimeRbacAuditPredecision.policy.status, 'resolved');
+assert.equal(rbacAuditPredecisionReport.devRouteCountInScope, 3);
+assert.equal(rbacAuditPredecisionReport.auditRef, 'not_persisted');
+assert.equal(rbacAuditPredecisionReport.permissions.enforcesRbac, false);
+
+assert.equal(apiDevRouteRbacAuditMetadataHardeningPolicy.status, 'resolved');
+assert.equal(apiDevRouteRbacAuditMetadataHardeningPolicy.specGapId, 'SPEC_GAP-1154');
+assert.equal(apiDevRouteRbacAuditMetadataHardeningPolicy.implementationAuthorized, false);
+assert.equal(apiDevRouteRbacAuditMetadataHardeningSafety.syntheticDataOnly, true);
+assert.equal(apiDevRouteRbacAuditMetadataHardeningSafety.crossRouteCoverageImplemented, true);
+assert.equal(apiDevRouteRbacAuditMetadataHardeningSafety.enforcesRbac, false);
+assert.equal(apiDevRouteRbacAuditMetadataHardeningSafety.persistsAuditRecords, false);
+assert.equal(apiDevRouteRbacAuditMetadataHardeningSafety.productBehaviorImplemented, false);
+
+const devRouteRbacAuditHardeningReport = buildApiDevRouteRbacAuditMetadataHardeningReport();
+assert.equal(validateApiDevRouteRbacAuditMetadataHardening().ok, true);
+assert.equal(report.devRouteRbacAuditMetadataHardening.policy.status, 'resolved');
+assert.equal(devRouteRbacAuditHardeningReport.routeCount, 3);
+assert.equal(devRouteRbacAuditHardeningReport.allAuditRefsNotPersisted, true);
+assert.equal(devRouteRbacAuditHardeningReport.allPermissionsScaffoldingOnly, true);
+assert.equal(devRouteRbacAuditHardeningReport.allDeniedActionsSafe, true);
+assert.equal(devRouteRbacAuditHardeningReport.productionExposedRouteCount, 0);
+assert.equal(devRouteRbacAuditHardeningReport.activeRouteCountOnImport, 0);
+assert.deepEqual(devRouteRbacAuditHardeningReport.forbiddenMatches, []);
+
+assert.equal(apiRuntimeTransitionNext20DecisionPackPolicy.status, 'resolved');
+assert.equal(apiRuntimeTransitionNext20DecisionPackPolicy.specGapId, 'SPEC_GAP-1155');
+assert.equal(apiRuntimeTransitionNext20DecisionPackPolicy.implementationAuthorized, false);
+assert.equal(apiRuntimeTransitionNext20DecisionPackSafety.syntheticDataOnly, true);
+assert.equal(apiRuntimeTransitionNext20DecisionPackSafety.queueRecommendationsOnly, true);
+assert.equal(apiRuntimeTransitionNext20DecisionPackSafety.productBehaviorImplemented, false);
+assert.equal(apiRuntimeTransitionNext20DecisionQueue.length, 20);
+assert.equal(apiRuntimeTransitionNext20DecisionQueue[0].order, 65);
+assert.equal(apiRuntimeTransitionNext20DecisionQueue[19].order, 84);
+
+const next20DecisionPackReport = buildApiRuntimeTransitionNext20DecisionPackReport();
+assert.equal(validateApiRuntimeTransitionNext20DecisionPack().ok, true);
+assert.equal(report.runtimeTransitionNext20DecisionPack.policy.status, 'resolved');
+assert.equal(next20DecisionPackReport.queueItemCount, 20);
+assert.equal(next20DecisionPackReport.previousCheckpointValidations.correlationPreviewOk, true);
+assert.equal(next20DecisionPackReport.previousCheckpointValidations.rbacAuditPredecisionOk, true);
+assert.equal(next20DecisionPackReport.previousCheckpointValidations.devRouteMetadataHardeningOk, true);
 
 const healthStub = getApiOperationStub('getApiV61M07Health');
 assert.equal(healthStub?.operationId, 'getApiV61M07Health');

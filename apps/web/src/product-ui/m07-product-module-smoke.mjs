@@ -10,6 +10,7 @@ import { preVisitHuddleItems } from '../fixtures/previsit-huddle-items.js';
 import { preVisitReadinessScores } from '../fixtures/previsit-readiness-scores.js';
 import { preVisitSyntheticTasks } from '../fixtures/previsit-synthetic-tasks.js';
 import { preVisitSyntheticVisits } from '../fixtures/previsit-synthetic-visits.js';
+import { validateM07DevRuntimeBridge } from '../m07-dev-runtime-bridge.mjs';
 import { getPreVisitRouteShellBySlug, preVisitRuntimeRoutes } from '../previsit-shells.mjs';
 import {
   buildSyntheticPreVisitInitialState,
@@ -70,6 +71,11 @@ for (const runtimeRoute of preVisitRuntimeRoutes) {
   assert(markup.includes('No database writes'), `${shell.screenId} missing database boundary`);
   assert(markup.includes('No writeback'), `${shell.screenId} missing writeback boundary`);
   assert(markup.includes('No AI execution'), `${shell.screenId} missing AI boundary`);
+  assert(markup.includes('data-m07-dev-runtime-bridge="true"'), `${shell.screenId} missing M07 dev runtime bridge indicator`);
+  assert(markup.includes('Dev-only task-state route'), `${shell.screenId} missing dev task-state route label`);
+  assert(markup.includes('/__aura/dev/m07/synthetic-task-state-db'), `${shell.screenId} missing dev task-state DB route path`);
+  assert(markup.includes('Local fallback active'), `${shell.screenId} missing local fallback status`);
+  assert(markup.includes('No browser network call configured'), `${shell.screenId} missing browser transport boundary`);
 
   for (const marker of requiredBySlug.get(runtimeRoute.screenSlug) ?? []) {
     assert(markup.includes(marker), `${shell.screenId} missing product marker ${marker}`);
@@ -105,6 +111,10 @@ for (const forbiddenPhi of ['MRN', 'DOB', 'SSN', 'phone', 'email', 'address', 'm
 }
 
 const initialState = buildSyntheticPreVisitInitialState();
+assert.equal(validateM07DevRuntimeBridge().ok, true);
+assert.equal(initialState.devRuntimeBridge.routePath, '/__aura/dev/m07/synthetic-task-state-db');
+assert.equal(initialState.devRuntimeBridge.disabledBehaviorFlags.performsNetworkCalls, false);
+assert.equal(initialState.devRuntimeBridge.disabledBehaviorFlags.performsDatabaseAccess, false);
 const selectedState = syntheticPreVisitReducer(initialState, { type: 'select_visit', visitKey: 'demo-visit-d' });
 assert.equal(selectedState.selectedVisitKey, 'demo-visit-d');
 

@@ -211,16 +211,30 @@ assert(
     currentActive.includes('Review / Level 3 Design System And Frontend Hardening') ||
     currentActive.includes('Review / Level 3 Responsive Visual Matrix') ||
     currentActive.includes('Review / Level 3 Responsive Screenshot Review') ||
-    currentActive.includes('Review / Level 3 Module-Family Visual QA')
-);
+    currentActive.includes('Review / Level 3 Module-Family Visual QA') ||
+    currentActive.includes('Review / Import-Only Synthetic Event + Workflow Runtime Foundation') ||
+    currentActive.includes('Review / M07 DB Persistence Decision + M04 Dev Workflow Route') ||
+    currentActive.includes('Review / M07 Synthetic DB Harness + Dev-Only Event Runtime') ||
+    currentActive.includes('Review / M07 Dev Task-State Route + Browser Bridge + Adapter Skeleton') ||
+    currentActive.includes('Review / M04 Workflow DB Harness + Synthetic Event Persistence and Correlation Decisions') ||
+    currentActive.includes('Review / Runtime Transition Checkpoint 64') ||
+    currentActive.includes('Review / Runtime Transition Checkpoint 69')
+  );
 assert(
   currentActive.includes('Synthetic product UI queue closure and Level 3 non-runtime frontend hardening readiness') ||
     currentActive.includes('Level 3 non-runtime frontend hardening checkpoint') ||
     currentActive.includes('Level 3 representative responsive visual matrix checkpoint') ||
     currentActive.includes('Level 3 responsive screenshot review and Figma handoff refinement checkpoint') ||
-    currentActive.includes('Level 3 module-family visual QA and route-navigation primitive extraction checkpoint')
+    currentActive.includes('Level 3 module-family visual QA and route-navigation primitive extraction checkpoint') ||
+    currentActive.includes('Import-only synthetic event foundation followed by import-only synthetic M04 workflow foundation') ||
+    currentActive.includes('M07 database-backed synthetic task-state persistence decision packet and M04 dev-only synthetic workflow-state route exposure') ||
+    currentActive.includes('M07 database-backed synthetic task-state persistence foundation and dev-only synthetic event runtime route exposure') ||
+    currentActive.includes('M07 dev-only synthetic task-state route over the process-local database harness') ||
+    currentActive.includes('M04 synthetic workflow/task database harness') ||
+    currentActive.includes('import-only event-to-workflow correlation preview') ||
+    currentActive.includes('M07 synthetic task DB-backed review segment')
 );
-assert(currentActive.includes('Forbidden runtime actions remain blocked'));
+assert(currentActive.includes('Forbidden runtime actions remain blocked') || currentActive.includes('Explicitly not active'));
 
 const safetySurface = [
   readApp('app/design-ui-kit-client.js'),

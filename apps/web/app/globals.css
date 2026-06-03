@@ -1120,6 +1120,7 @@ a {
 .aura-command-filters,
 .aura-readiness-breakdown,
 .aura-command-side-panel,
+.aura-dev-runtime-bridge,
 .aura-safety-footer {
   padding: 18px;
 }
@@ -1471,6 +1472,24 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.aura-dev-runtime-bridge {
+  align-items: center;
+  border-left: 5px solid #0f766e;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
+}
+
+.aura-dev-runtime-bridge h2 {
+  font-size: 20px;
+  margin: 0;
+}
+
+.aura-dev-runtime-bridge p {
+  color: #475569;
+  margin: 6px 0 0;
 }
 
 .aura-dev-trace-drawer {
@@ -1930,7 +1949,8 @@ a {
   .clinic-day-route-grid,
   .clinic-day-phase-stepper,
   .workflow-route-rail,
-  .workflow-phase-stepper {
+  .workflow-phase-stepper,
+  .aura-dev-runtime-bridge {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1940,7 +1960,8 @@ a {
 
   .product-workqueue-layout,
   .score-breakdown-row,
-  .aura-readiness-domain {
+  .aura-readiness-domain,
+  .aura-dev-runtime-bridge {
     grid-template-columns: 1fr;
   }
 

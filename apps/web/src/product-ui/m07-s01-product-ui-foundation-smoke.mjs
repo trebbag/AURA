@@ -10,6 +10,7 @@ import { preVisitHuddleItems } from '../fixtures/previsit-huddle-items.js';
 import { preVisitReadinessScores } from '../fixtures/previsit-readiness-scores.js';
 import { preVisitSyntheticTasks } from '../fixtures/previsit-synthetic-tasks.js';
 import { preVisitSyntheticVisits } from '../fixtures/previsit-synthetic-visits.js';
+import { buildM07BrowserDbBackedReviewPathReport, validateM07BrowserDbBackedReviewPath, validateM07DevRuntimeBridge } from '../m07-dev-runtime-bridge.mjs';
 import { getPreVisitRouteShellBySlug } from '../previsit-shells.mjs';
 import {
   buildSyntheticPreVisitInitialState,
@@ -45,6 +46,11 @@ assert(markup.includes('One-page NP handoff preview'));
 assert(markup.includes('Developer traceability'));
 assert(markup.includes('data-dev-trace-drawer="true"'));
 assert(markup.includes('data-source-trace-primary="false"'));
+assert(markup.includes('data-m07-dev-runtime-bridge="true"'));
+assert(markup.includes('Dev-only task-state route'));
+assert(markup.includes('/__aura/dev/m07/synthetic-task-state-db'));
+assert(markup.includes('Local fallback active'));
+assert(markup.includes('No browser network call configured'));
 assert(markup.includes('<header'));
 assert(markup.includes('<nav'));
 assert(markup.includes('<main'));
@@ -80,6 +86,21 @@ for (const forbiddenPhi of ['MRN', 'DOB', 'SSN', 'phone', 'email', 'address', 'm
 }
 
 const initialState = buildSyntheticPreVisitInitialState();
+assert.equal(validateM07DevRuntimeBridge().ok, true);
+const dbBackedReviewPathReport = buildM07BrowserDbBackedReviewPathReport();
+assert.equal(validateM07BrowserDbBackedReviewPath().ok, true);
+assert.equal(dbBackedReviewPathReport.policy.specGapId, 'SPEC_GAP-1160');
+assert.equal(dbBackedReviewPathReport.routePath, '/__aura/dev/m07/synthetic-task-state-db');
+assert.equal(dbBackedReviewPathReport.requestPreview.previewOnly, true);
+assert.equal(dbBackedReviewPathReport.disabledBehaviorFlags.browserTransportConfigured, false);
+assert.equal(dbBackedReviewPathReport.disabledBehaviorFlags.performsNetworkCalls, false);
+assert.equal(dbBackedReviewPathReport.disabledBehaviorFlags.callsApi, false);
+assert.equal(dbBackedReviewPathReport.disabledBehaviorFlags.performsDatabaseAccess, false);
+assert.equal(dbBackedReviewPathReport.auditRef, 'not_persisted');
+assert.equal(dbBackedReviewPathReport.permissions.enforcesRbac, false);
+assert.equal(initialState.devRuntimeBridge.routePath, '/__aura/dev/m07/synthetic-task-state-db');
+assert.equal(initialState.devRuntimeBridge.disabledBehaviorFlags.performsNetworkCalls, false);
+assert.equal(initialState.devRuntimeBridge.disabledBehaviorFlags.performsDatabaseAccess, false);
 const selectedState = syntheticPreVisitReducer(initialState, { type: 'select_visit', visitKey: 'demo-visit-b' });
 assert.equal(selectedState.selectedVisitKey, 'demo-visit-b');
 
