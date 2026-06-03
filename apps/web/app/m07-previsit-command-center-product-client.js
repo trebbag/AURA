@@ -204,6 +204,42 @@ function RuntimeBoundaryFooter() {
   );
 }
 
+function DevRuntimeBridgePanel({ bridge }) {
+  if (!bridge) return null;
+  return React.createElement(
+    'section',
+    {
+      className: 'aura-dev-runtime-bridge',
+      'aria-label': 'M07 dev runtime bridge status',
+      'data-m07-dev-runtime-bridge': 'true',
+      'data-browser-transport-configured': String(bridge.disabledBehaviorFlags.browserTransportConfigured),
+      'data-network-calls': String(bridge.disabledBehaviorFlags.performsNetworkCalls),
+      'data-database-access': String(bridge.disabledBehaviorFlags.performsDatabaseAccess),
+      'data-audit-persistence': String(bridge.disabledBehaviorFlags.persistsAuditRecords),
+      'data-product-behavior-implemented': String(bridge.disabledBehaviorFlags.productBehaviorImplemented)
+    },
+    React.createElement(
+      'div',
+      null,
+      React.createElement('span', { className: 'aura-product-eyebrow' }, 'Dev runtime foundation'),
+      React.createElement('h2', null, bridge.statusLabel),
+      React.createElement(
+        'p',
+        null,
+        `${bridge.routeLabel}: ${bridge.routePath}. ${bridge.localFallbackLabel}; ${bridge.transportLabel}.`
+      )
+    ),
+    React.createElement(
+      'div',
+      { className: 'aura-inline-actions' },
+      React.createElement(StatusChip, null, 'Local fallback active'),
+      React.createElement(StatusChip, null, 'No browser network call configured'),
+      React.createElement(StatusChip, null, 'auditRef: not_persisted'),
+      React.createElement(StatusChip, null, 'RBAC visible scaffolding only')
+    )
+  );
+}
+
 function CommandCenterScreen({ view, state, dispatch }) {
   return React.createElement(
     React.Fragment,
@@ -535,6 +571,7 @@ export function M07PreVisitProductModuleClient({ shell }) {
         'data-ai-execution': String(syntheticPreVisitRuntimeSafety.performsAiExecution)
       },
       React.createElement(ScreenBody, { shell, view, state, dispatch }),
+      React.createElement(DevRuntimeBridgePanel, { bridge: view.devRuntimeBridge }),
       React.createElement(RuntimeBoundaryFooter)
     )
   );

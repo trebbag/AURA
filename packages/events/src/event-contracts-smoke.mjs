@@ -22,11 +22,35 @@ import {
   getEventSchemasForModule,
   legacyEventAliasPolicy,
   planEventDeadLetterReplayPreview,
+  buildSyntheticEventCatalogEnforcementReport,
+  buildSyntheticEventDeadLetterReplayDecisionReport,
+  buildSyntheticEventDeadLetterReplayPreviewReport,
+  buildSyntheticEventEnvelopeDatabaseRepositoryReport,
+  buildSyntheticEventEnvelopePersistenceDecisionReport,
   buildSyntheticEventRuntimeReport,
+  handleSyntheticEventEnvelopeDatabaseRequest,
   handleSyntheticEventRuntimeRequest,
+  previewSyntheticEventDeadLetterReplay,
+  resetSyntheticEventEnvelopeDatabaseRepository,
   resetSyntheticEventRuntimeStore,
+  runSyntheticEventEnvelopeDatabaseRollbackProbe,
+  syntheticEventCatalogEnforcementPolicy,
+  syntheticEventCatalogEnforcementSafety,
+  syntheticEventDeadLetterReplayDecisionPolicy,
+  syntheticEventDeadLetterReplayDecisionSafety,
+  syntheticEventDeadLetterReplayPreviewSafety,
+  syntheticEventEnvelopeDatabaseRepository,
+  syntheticEventEnvelopeDatabaseRepositoryPolicy,
+  syntheticEventEnvelopeDatabaseRepositorySafety,
+  syntheticEventEnvelopePersistenceDecisionPolicy,
+  syntheticEventEnvelopePersistenceDecisionSafety,
   syntheticEventRuntimePolicy,
   syntheticEventRuntimeStore,
+  validateSyntheticEventCatalogEnforcement,
+  validateSyntheticEventDeadLetterReplayDecision,
+  validateSyntheticEventDeadLetterReplayPreview,
+  validateSyntheticEventEnvelopeDatabaseRepository,
+  validateSyntheticEventEnvelopePersistenceDecision,
   validateEventEnvelope,
   validateEventContractReadiness,
   validateSyntheticEventRuntime
@@ -189,6 +213,185 @@ assert.equal(syntheticEventRuntimePolicy.performsInfectionControlDecisioning, fa
 assert.equal(syntheticEventRuntimePolicy.performsAiBehavior, false);
 assert.equal(syntheticEventRuntimePolicy.productBehaviorImplemented, false);
 assert.equal(syntheticEventRuntimePolicy.productionBehaviorImplemented, false);
+
+assert.equal(syntheticEventCatalogEnforcementPolicy.status, 'resolved');
+assert.equal(syntheticEventCatalogEnforcementPolicy.specGapId, 'SPEC_GAP-1146');
+assert.equal(syntheticEventCatalogEnforcementPolicy.catalogEventCount, 211);
+assert.equal(syntheticEventCatalogEnforcementPolicy.moduleCount, 36);
+assert.equal(syntheticEventCatalogEnforcementPolicy.acceptedEventNamePolicy, 'canonical_event_catalog_names_only');
+assert.equal(syntheticEventCatalogEnforcementSafety.syntheticDataOnly, true);
+assert.equal(syntheticEventCatalogEnforcementSafety.catalogEnforcementHardened, true);
+assert.equal(syntheticEventCatalogEnforcementSafety.rejectsLegacyAliases, true);
+assert.equal(syntheticEventCatalogEnforcementSafety.rejectsUnknownEventNames, true);
+assert.equal(syntheticEventCatalogEnforcementSafety.emitsEvents, false);
+assert.equal(syntheticEventCatalogEnforcementSafety.consumesEvents, false);
+assert.equal(syntheticEventCatalogEnforcementSafety.persistsEventEnvelopes, false);
+assert.equal(syntheticEventCatalogEnforcementSafety.productBehaviorImplemented, false);
+
+const catalogEnforcementReport = buildSyntheticEventCatalogEnforcementReport();
+assert.equal(validateSyntheticEventCatalogEnforcement().ok, true);
+assert.equal(catalogEnforcementReport.knownEventResponse.errors.length, 0);
+assert.equal(catalogEnforcementReport.legacyAliasResponse.errors[0].code, 'SYNTHETIC_EVENT_LEGACY_ALIAS_NOT_RUNTIME');
+assert.equal(catalogEnforcementReport.unknownEventResponse.errors[0].code, 'SYNTHETIC_EVENT_UNKNOWN_EVENT_NAME');
+assert.deepEqual(catalogEnforcementReport.forbiddenMatches, []);
+
+assert.equal(syntheticEventEnvelopePersistenceDecisionPolicy.status, 'resolved');
+assert.equal(syntheticEventEnvelopePersistenceDecisionPolicy.specGapId, 'SPEC_GAP-1147');
+assert.equal(syntheticEventEnvelopePersistenceDecisionPolicy.sourceSqlObjects.length, 2);
+assert.equal(syntheticEventEnvelopePersistenceDecisionPolicy.eventBusAuthorized, false);
+assert.equal(syntheticEventEnvelopePersistenceDecisionPolicy.durablePersistenceAuthorized, false);
+assert.equal(syntheticEventEnvelopePersistenceDecisionPolicy.implementationAuthorized, false);
+assert.equal(syntheticEventEnvelopePersistenceDecisionSafety.syntheticDataOnly, true);
+assert.equal(syntheticEventEnvelopePersistenceDecisionSafety.databasePersistenceImplemented, false);
+assert.equal(syntheticEventEnvelopePersistenceDecisionSafety.performsDatabaseAccess, false);
+assert.equal(syntheticEventEnvelopePersistenceDecisionSafety.startsEventBus, false);
+assert.equal(syntheticEventEnvelopePersistenceDecisionSafety.emitsEvents, false);
+assert.equal(syntheticEventEnvelopePersistenceDecisionSafety.consumesEvents, false);
+assert.equal(syntheticEventEnvelopePersistenceDecisionSafety.createsDeadLetters, false);
+assert.equal(syntheticEventEnvelopePersistenceDecisionSafety.replaysEvents, false);
+assert.equal(syntheticEventEnvelopePersistenceDecisionSafety.productBehaviorImplemented, false);
+
+const eventPersistenceDecisionReport = buildSyntheticEventEnvelopePersistenceDecisionReport();
+assert.equal(validateSyntheticEventEnvelopePersistenceDecision().ok, true);
+assert.equal(eventPersistenceDecisionReport.sourceSqlObjects.length, 2);
+assert.equal(eventPersistenceDecisionReport.decisionMatrix.length, 7);
+assert.deepEqual(eventPersistenceDecisionReport.forbiddenMatches, []);
+
+assert.equal(syntheticEventEnvelopeDatabaseRepositoryPolicy.status, 'resolved');
+assert.equal(syntheticEventEnvelopeDatabaseRepositoryPolicy.specGapId, 'SPEC_GAP-1148');
+assert.equal(syntheticEventEnvelopeDatabaseRepositoryPolicy.sourceSqlObjects.length, 2);
+assert.equal(syntheticEventEnvelopeDatabaseRepositoryPolicy.storeBoundary, 'process_local_synthetic_database_harness');
+assert.equal(syntheticEventEnvelopeDatabaseRepositorySafety.syntheticDataOnly, true);
+assert.equal(syntheticEventEnvelopeDatabaseRepositorySafety.databaseBackedSyntheticPersistenceImplemented, true);
+assert.equal(syntheticEventEnvelopeDatabaseRepositorySafety.usesSyntheticDatabaseHarness, true);
+assert.equal(syntheticEventEnvelopeDatabaseRepositorySafety.liveDatabaseConnectionConfigured, false);
+assert.equal(syntheticEventEnvelopeDatabaseRepositorySafety.performsDatabaseReads, false);
+assert.equal(syntheticEventEnvelopeDatabaseRepositorySafety.performsDatabaseWrites, false);
+assert.equal(syntheticEventEnvelopeDatabaseRepositorySafety.startsEventBus, false);
+assert.equal(syntheticEventEnvelopeDatabaseRepositorySafety.emitsEvents, false);
+assert.equal(syntheticEventEnvelopeDatabaseRepositorySafety.consumesEvents, false);
+assert.equal(syntheticEventEnvelopeDatabaseRepositorySafety.createsDeadLetters, false);
+assert.equal(syntheticEventEnvelopeDatabaseRepositorySafety.replaysEvents, false);
+assert.equal(syntheticEventEnvelopeDatabaseRepositorySafety.productBehaviorImplemented, false);
+
+const eventDbReset = resetSyntheticEventEnvelopeDatabaseRepository();
+assert.equal(eventDbReset.eventEnvelopeRows.length, 0);
+assert.equal(syntheticEventEnvelopeDatabaseRepository.readSnapshot().eventEnvelopeRows.length, 0);
+
+const eventDbRecord = handleSyntheticEventEnvelopeDatabaseRequest({
+  action: 'record_synthetic_event',
+  eventName: 'task.created',
+  syntheticEventKey: 'event-db-smoke-task-created',
+  tenantLabel: 'synthetic_tenant_reference_site',
+  actorRoleLabel: 'M04 workflow reviewer',
+  correlationLabel: 'event-db-smoke-correlation'
+});
+assert.equal(eventDbRecord.errors.length, 0);
+assert.equal(eventDbRecord.data.eventEnvelopeRowCount, 1);
+assert.equal(eventDbRecord.data.disabledBehaviorFlags.emitsEvents, false);
+assert.equal(eventDbRecord.data.disabledBehaviorFlags.consumesEvents, false);
+assert.equal(eventDbRecord.data.disabledBehaviorFlags.persistsDurableEventEnvelopes, false);
+assert.equal(eventDbRecord.data.disabledBehaviorFlags.replaysEvents, false);
+assert.equal(eventDbRecord.data.disabledBehaviorFlags.advancesWorkflowFromEvents, false);
+assert.equal(eventDbRecord.auditRef, 'not_persisted');
+assert.equal(eventDbRecord.permissions.enforcesRbac, false);
+
+const eventDbRepeatedRecord = handleSyntheticEventEnvelopeDatabaseRequest({
+  action: 'record_synthetic_event',
+  eventName: 'task.created',
+  syntheticEventKey: 'event-db-smoke-task-created'
+});
+assert.equal(eventDbRepeatedRecord.data.eventEnvelopeRowCount, 1);
+assert.equal(eventDbRepeatedRecord.data.idempotencyRecordCount, 1);
+
+const eventDbUnknown = handleSyntheticEventEnvelopeDatabaseRequest({
+  action: 'record_synthetic_event',
+  eventName: 'patient Jane Doe MRN 123',
+  syntheticEventKey: 'event-db-unknown'
+});
+assert.equal(eventDbUnknown.data, null);
+assert.equal(eventDbUnknown.errors[0].code, 'SYNTHETIC_EVENT_UNKNOWN_EVENT_NAME');
+assert.equal(JSON.stringify(eventDbUnknown).includes('Jane Doe'), false);
+assert.equal(JSON.stringify(eventDbUnknown).includes('MRN'), false);
+
+const eventDbLegacy = handleSyntheticEventEnvelopeDatabaseRequest({
+  action: 'record_synthetic_event',
+  eventName: 'room.occupied',
+  syntheticEventKey: 'event-db-legacy'
+});
+assert.equal(eventDbLegacy.data, null);
+assert.equal(eventDbLegacy.errors[0].code, 'SYNTHETIC_EVENT_LEGACY_ALIAS_NOT_RUNTIME');
+assert.equal(JSON.stringify(eventDbLegacy).includes('room.occupied'), false);
+
+const eventDbRollback = runSyntheticEventEnvelopeDatabaseRollbackProbe();
+assert.equal(eventDbRollback.ok, true);
+assert.equal(eventDbRollback.performsDatabaseAccess, false);
+
+const eventDbReport = buildSyntheticEventEnvelopeDatabaseRepositoryReport();
+assert.equal(validateSyntheticEventEnvelopeDatabaseRepository().ok, true);
+assert.equal(eventDbReport.eventEnvelopeRowCountAfterRepeat, 1);
+assert.equal(eventDbReport.idempotencyRecordCountAfterRepeat, 1);
+assert.equal(eventDbReport.resetEventEnvelopeRowCount, 0);
+assert.deepEqual(eventDbReport.forbiddenMatches, []);
+
+assert.equal(syntheticEventDeadLetterReplayDecisionPolicy.status, 'resolved');
+assert.equal(syntheticEventDeadLetterReplayDecisionPolicy.specGapId, 'SPEC_GAP-1149');
+assert.equal(syntheticEventDeadLetterReplayDecisionPolicy.operatorReviewRequired, true);
+assert.equal(syntheticEventDeadLetterReplayDecisionPolicy.executableReplayAuthorized, false);
+assert.equal(syntheticEventDeadLetterReplayDecisionPolicy.deadLetterPersistenceAuthorized, false);
+assert.equal(syntheticEventDeadLetterReplayDecisionPolicy.implementationAuthorized, false);
+assert.equal(syntheticEventDeadLetterReplayDecisionSafety.syntheticDataOnly, true);
+assert.equal(syntheticEventDeadLetterReplayDecisionSafety.deadLetterPreviewAllowed, true);
+assert.equal(syntheticEventDeadLetterReplayDecisionSafety.replayPreviewAllowed, true);
+assert.equal(syntheticEventDeadLetterReplayDecisionSafety.deadLetterPersistenceImplemented, false);
+assert.equal(syntheticEventDeadLetterReplayDecisionSafety.replayExecutionImplemented, false);
+assert.equal(syntheticEventDeadLetterReplayDecisionSafety.createsDeadLetters, false);
+assert.equal(syntheticEventDeadLetterReplayDecisionSafety.replaysEvents, false);
+assert.equal(syntheticEventDeadLetterReplayDecisionSafety.advancesWorkflowFromEvents, false);
+assert.equal(syntheticEventDeadLetterReplayDecisionSafety.productBehaviorImplemented, false);
+
+const deadLetterDecisionReport = buildSyntheticEventDeadLetterReplayDecisionReport();
+assert.equal(validateSyntheticEventDeadLetterReplayDecision().ok, true);
+assert.equal(deadLetterDecisionReport.decisionMatrix.length, 4);
+assert.equal(deadLetterDecisionReport.eventDatabaseHarnessValidationOk, true);
+
+assert.equal(syntheticEventDeadLetterReplayPreviewSafety.syntheticDataOnly, true);
+assert.equal(syntheticEventDeadLetterReplayPreviewSafety.importOnlyPreviewImplemented, true);
+assert.equal(syntheticEventDeadLetterReplayPreviewSafety.phiSafeLabelsOnly, true);
+assert.equal(syntheticEventDeadLetterReplayPreviewSafety.createsDeadLetterRecords, false);
+assert.equal(syntheticEventDeadLetterReplayPreviewSafety.createsReplayJobs, false);
+assert.equal(syntheticEventDeadLetterReplayPreviewSafety.replaysEvents, false);
+assert.equal(syntheticEventDeadLetterReplayPreviewSafety.advancesWorkflowFromEvents, false);
+assert.equal(syntheticEventDeadLetterReplayPreviewSafety.performsDatabaseAccess, false);
+assert.equal(syntheticEventDeadLetterReplayPreviewSafety.productBehaviorImplemented, false);
+
+const knownDeadLetterPreview = previewSyntheticEventDeadLetterReplay({
+  eventName: 'task.created',
+  syntheticEventKey: 'event-db-smoke-task-created',
+  deadLetterReasonLabel: 'validation_failure_label',
+  replayIntentLabel: 'operator_review_only'
+});
+assert.equal(knownDeadLetterPreview.ok, true);
+assert.equal(knownDeadLetterPreview.eventName, 'task.created');
+assert.equal(knownDeadLetterPreview.createsDeadLetterRecords, false);
+assert.equal(knownDeadLetterPreview.createsReplayJobs, false);
+assert.equal(knownDeadLetterPreview.replaysEvents, false);
+assert.equal(knownDeadLetterPreview.advancesWorkflowFromEvents, false);
+
+const unknownDeadLetterPreview = previewSyntheticEventDeadLetterReplay({
+  eventName: 'patient Jane Doe MRN 123',
+  syntheticEventKey: 'patient Jane Doe MRN 123'
+});
+assert.equal(unknownDeadLetterPreview.ok, false);
+assert.equal(unknownDeadLetterPreview.eventName, 'unknown_event');
+assert.equal(JSON.stringify(unknownDeadLetterPreview).includes('Jane Doe'), false);
+assert.equal(JSON.stringify(unknownDeadLetterPreview).includes('MRN'), false);
+
+const deadLetterPreviewReport = buildSyntheticEventDeadLetterReplayPreviewReport();
+assert.equal(validateSyntheticEventDeadLetterReplayPreview().ok, true);
+assert.equal(deadLetterPreviewReport.knownPreview.ok, true);
+assert.equal(deadLetterPreviewReport.unknownPreview.ok, false);
+assert.deepEqual(deadLetterPreviewReport.forbiddenMatches, []);
 
 const resetEventSnapshot = resetSyntheticEventRuntimeStore();
 assert.equal(resetEventSnapshot.catalogEventCount, 211);

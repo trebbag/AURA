@@ -1,10 +1,10 @@
 # Current Active Build
 
-Status: Review / M07 DB Persistence Decision + M04 Dev Workflow Route
+Status: Review / M04 Workflow DB Harness + Synthetic Event Persistence and Correlation Decisions
 
 ## Active phase
 
-Runtime Transition - Import-Only Synthetic Foundations and dev-only synthetic route review.
+Runtime Transition - synthetic database harness, dev-only API hardening, and event/workflow decision evidence.
 
 ## Current default build unit
 
@@ -12,49 +12,75 @@ One explicit runtime-foundation checkpoint per review cycle.
 
 ## Current active task
 
-M07 database-backed synthetic task-state persistence decision packet and M04 dev-only synthetic workflow-state route exposure.
+Build queue checkpoints 52-60:
+
+- decide the M04 synthetic workflow/task persistence boundary;
+- add a process-local M04 synthetic workflow/task database harness;
+- harden the existing localhost-only M04 synthetic workflow-state route;
+- harden synthetic event catalog enforcement;
+- decide the synthetic event-envelope persistence boundary;
+- add a process-local synthetic event-envelope database harness;
+- decide dead-letter and replay boundaries;
+- add an import-only dead-letter/replay preview;
+- decide event-to-workflow correlation labels without event consumption, event emission, or workflow advancement.
 
 ## Current objective
 
-Close the import-only event/workflow foundation checkpoint, preserve the synthetic UI/Figma baseline, choose the first database-backed synthetic persistence candidate, and expose one narrow dev-only synthetic workflow-state route without enabling production runtime behavior.
+Move the runtime foundation one layer deeper while preserving synthetic-only review boundaries: process-local database harnesses and decision/report helpers only, with no live database access, no public API route expansion, no event bus, no durable event store, no replay execution, no workflow workers, and no production behavior.
 
 ## Completed checkpoints
 
-- Level 3 module-family visual QA is closed and marked `Done` in `docs/roadmap/BUILD_QUEUE.md` after PR #27 was confirmed green and merged.
-- Import-only synthetic event/workflow foundation is marked `Done` in `docs/roadmap/BUILD_QUEUE.md` after local gates passed and PR #28 was opened for review.
+- Level 3 module-family visual QA is closed and marked `Done`.
+- Import-only synthetic event/workflow foundation is marked `Done`.
+- M07 database persistence decision and M04 dev workflow-state route is marked `Done`.
+- M07 synthetic database harness and dev-only synthetic event runtime route is marked `Done`.
+- Checkpoints 45-51 are marked `Done`.
+- Checkpoints 52-59 are marked `Done`.
+- Checkpoint 60 is marked `Review`.
 
-This does not mean backend production runtime, AI runtime, clinical workflow execution, billing workflow execution, integration runtime, database persistence, production readiness, or pilot readiness is complete.
+This does not mean backend production runtime, AI runtime, clinical workflow execution, billing workflow execution, integration runtime, production database persistence, production event readiness, production workflow readiness, production readiness, or pilot readiness is complete.
 
 ## Current runtime-adjacent outputs
 
-- `@aura/events` now includes an import-only synthetic event runtime foundation with a process-local in-memory store, deterministic reset/snapshot behavior, catalog-backed event-name validation, PHI-safe error labels, and canonical response envelopes.
-- `@aura/workflows` is a new package for import-only synthetic M04 workflow/task state with process-local runs, tasks, owner labels, due-window labels, queue labels, event correlation labels, PHI-safe error labels, and canonical response envelopes.
-- `docs/spec-gaps/SPEC_GAP-1131-import-only-synthetic-event-runtime-foundation.md` authorizes Option 1 for import-only synthetic event state only.
-- `docs/spec-gaps/SPEC_GAP-1132-import-only-m04-synthetic-workflow-foundation.md` authorizes Option 1 for import-only synthetic M04 workflow state only.
-- `docs/spec-gaps/SPEC_GAP-1133-m07-database-backed-synthetic-task-state-persistence-decision.md` selects M07 synthetic task state as the first database-backed synthetic persistence candidate, but keeps actual database persistence blocked.
-- `docs/spec-gaps/SPEC_GAP-1134-m04-dev-only-synthetic-workflow-state-route-exposure.md` authorizes one explicit-start localhost-only dev route for M04 synthetic workflow-state review.
-- `apps/api/src/m07-synthetic-task-state-db-persistence-decision.mjs` exports the M07 database persistence decision packet, acceptance criteria, and validation helper.
-- `apps/api/src/m04-dev-synthetic-workflow-state-listener.mjs` exports the M04 dev-only synthetic workflow-state route descriptor, HTTP response builder, explicit-start listener factory, report, and validation helper.
+- `docs/spec-gaps/SPEC_GAP-1143-m04-synthetic-workflow-task-persistence-decision.md` selects Option 1 for an M04 workflow/task persistence decision packet only.
+- `packages/workflows/src/index.mjs` exposes the M04 synthetic workflow/task persistence decision report and validation helper.
+- `docs/spec-gaps/SPEC_GAP-1144-m04-synthetic-workflow-db-harness.md` selects Option 1 for a process-local M04 synthetic database harness.
+- `packages/workflows/src/index.mjs` exposes the M04 synthetic workflow database repository, handler, reset helper, rollback probe, report, and validator.
+- `docs/spec-gaps/SPEC_GAP-1145-m04-dev-only-workflow-api-hardening.md` records the localhost-only M04 dev workflow API hardening boundary.
+- `apps/api/src/m04-dev-synthetic-workflow-state-listener.mjs` now exposes a dedicated hardening policy/report/validator proving canonical envelopes, PHI-safe failures, disabled actions, and no production exposure.
+- `docs/spec-gaps/SPEC_GAP-1146-event-runtime-catalog-enforcement-hardening.md` records the event catalog enforcement hardening boundary.
+- `packages/events/src/index.mjs` exposes event catalog enforcement policy/report/validation for the 211 source-backed event names, legacy-alias rejection, and unknown-event safe failures.
+- `docs/spec-gaps/SPEC_GAP-1147-synthetic-event-envelope-persistence-decision.md` selects Option 1 for a synthetic event-envelope persistence decision packet only.
+- `docs/spec-gaps/SPEC_GAP-1148-synthetic-event-db-harness.md` selects Option 1 for a process-local synthetic event-envelope database harness.
+- `packages/events/src/index.mjs` exposes the synthetic event-envelope database repository, handler, reset helper, rollback probe, report, and validator.
+- `docs/spec-gaps/SPEC_GAP-1149-event-dead-letter-replay-decision-packet.md` records a metadata-only dead-letter/replay decision packet.
+- `docs/spec-gaps/SPEC_GAP-1150-import-only-dead-letter-replay-preview.md` records an import-only dead-letter/replay preview helper with no replay execution.
+- `docs/spec-gaps/SPEC_GAP-1151-event-to-workflow-correlation-decision.md` records event-to-workflow correlation labels only, with no emission, consumption, or workflow advancement.
+- `apps/api/src/index.mjs`, `apps/api/src/index.d.ts`, and `apps/api/src/api-stubs-smoke.mjs` aggregate and test the checkpoint 52-60 evidence.
 
 ## Explicitly not active
 
 - production HTTP listeners;
 - public API routes;
-- API client transport;
-- database writes;
-- database reads;
-- database clients;
+- production browser client transport;
+- live database connections;
+- external database access;
 - SQL migrations;
+- SQL statement execution;
+- production database reads;
+- production database writes;
 - durable event storage;
 - event bus middleware;
-- event producers;
-- event consumers;
+- real event producers;
+- real event consumers;
+- event subscriptions;
 - dead-letter persistence;
 - replay execution;
 - workflow workers;
 - queue runners;
 - schedulers;
 - workflow routing;
+- event-driven workflow advancement;
 - audit persistence;
 - RBAC/ABAC enforcement;
 - EHR/PM writeback;
@@ -76,6 +102,6 @@ This does not mean backend production runtime, AI runtime, clinical workflow exe
 
 ## Stop condition
 
-Stop for user review after the M07 database persistence decision packet and M04 dev-only workflow-state route reach green local gates and the build ledger/checklist evidence is updated.
+Stop for user review after checkpoint 60 reaches green local gates and the build ledger/checklist evidence is updated.
 
-Do not start actual database-backed synthetic task persistence, production API route exposure, event bus middleware, workflow workers, RBAC/audit enforcement, integration runtime, AI runtime, or production hardening until the user reviews this checkpoint and explicitly continues.
+Do not start checkpoint 61, event-to-workflow correlation preview implementation, production database persistence, production API exposure, real event bus middleware, event producer/consumer wiring, durable event storage, dead-letter persistence, replay execution, workflow workers, RBAC/audit enforcement, integration runtime, AI runtime, or production hardening until the user reviews this checkpoint and explicitly continues.

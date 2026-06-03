@@ -548,11 +548,928 @@ export function buildSyntheticWorkflowRuntimeReport() {
   });
 }
 
+const m04SyntheticWorkflowSourceSqlObjects = Object.freeze([
+  'aura.m04_workflow_definition',
+  'aura.m04_workflow_run',
+  'aura.m04_task',
+  'aura.m04_task_assignment',
+  'aura.m04_task_outcome'
+]);
+
+export const m04SyntheticWorkflowPersistenceDecisionSafety = Object.freeze({
+  syntheticDataOnly: true,
+  decisionPacketImplemented: true,
+  databasePersistenceImplemented: false,
+  databaseClientConfigured: false,
+  liveDatabaseConnectionConfigured: false,
+  sqlMigrationAdded: false,
+  sqlStatementExecuted: false,
+  performsDatabaseAccess: false,
+  performsDatabaseReads: false,
+  performsDatabaseWrites: false,
+  startsServer: false,
+  listensOnPort: false,
+  startsWorker: false,
+  registersQueueRunner: false,
+  registersScheduler: false,
+  emitsEvents: false,
+  consumesEvents: false,
+  advancesWorkflowFromEvents: false,
+  performsWorkflowRouting: false,
+  createsAuditRecords: false,
+  persistsAuditRecords: false,
+  enforcesAuthorization: false,
+  enforcesRbac: false,
+  callsApis: false,
+  callsExternalSystems: false,
+  sendsPatientCommunications: false,
+  performsWriteback: false,
+  performsClinicalDecisioning: false,
+  performsBillingCodingOrClaimActions: false,
+  performsInfectionControlDecisioning: false,
+  performsAiBehavior: false,
+  productionBehaviorImplemented: false,
+  productBehaviorImplemented: false
+});
+
+export const m04SyntheticWorkflowPersistenceDecisionPolicy = deepFreeze({
+  specGapId: 'SPEC_GAP-1143',
+  status: 'resolved',
+  selectedOption: 'option-1',
+  moduleId: 'M04',
+  selectedTarget: 'm04_synthetic_workflow_task_state',
+  implementation: 'database_backed_synthetic_workflow_persistence_decision_packet_only',
+  sourceSqlObjects: m04SyntheticWorkflowSourceSqlObjects,
+  predecessorRuntimeSpecGapId: syntheticWorkflowRuntimePolicy.specGapId,
+  auditRefPolicy: 'not_persisted',
+  permissionsPolicy: 'visible_role_scaffolding_only_no_enforcement',
+  workflowWorkerAuthorized: false,
+  databasePersistencePilotAuthorized: false,
+  implementationAuthorized: false,
+  sourceArtifacts: Object.freeze([
+    'docs/spec-gaps/SPEC_GAP-1143-m04-synthetic-workflow-task-persistence-decision.md',
+    'docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1.sql#aura.m04_workflow_definition',
+    'docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1.sql#aura.m04_workflow_run',
+    'docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1.sql#aura.m04_task',
+    'docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1.sql#aura.m04_task_assignment',
+    'docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1.sql#aura.m04_task_outcome',
+    'packages/workflows/src/index.mjs'
+  ]),
+  safety: m04SyntheticWorkflowPersistenceDecisionSafety
+});
+
+export const m04SyntheticWorkflowPersistenceDecisionMatrix = deepFreeze([
+  {
+    category: 'schema_usage',
+    currentDecision: 'source_object_labels_only',
+    sourceReferences: m04SyntheticWorkflowSourceSqlObjects,
+    currentStatus: 'decision_ready_future_implementation_blocked',
+    blocksCurrentDurableWrite: true
+  },
+  {
+    category: 'tenant_labels',
+    currentDecision: 'synthetic_tenant_reference_site_label_only',
+    sourceReferences: Object.freeze(['tenant_id', 'site_id']),
+    currentStatus: 'blocked_until_future_spec_gap',
+    blocksCurrentDurableWrite: true
+  },
+  {
+    category: 'idempotency',
+    currentDecision: 'process_local_synthetic_idempotency_keys_only',
+    sourceReferences: Object.freeze(['workflowRunKey', 'taskKey', 'ownerRoleLabel', 'outcomeLabel']),
+    currentStatus: 'blocked_until_future_spec_gap',
+    blocksCurrentDurableWrite: true
+  },
+  {
+    category: 'reset_seed_policy',
+    currentDecision: 'deterministic_process_local_seed_reset_only',
+    sourceReferences: Object.freeze(['synthetic workflow definitions', 'synthetic task rows']),
+    currentStatus: 'blocked_until_future_spec_gap',
+    blocksCurrentDurableWrite: true
+  },
+  {
+    category: 'audit_boundaries',
+    currentDecision: 'auditRef_remains_not_persisted',
+    sourceReferences: Object.freeze(['auditRef']),
+    currentStatus: 'blocked_until_future_spec_gap',
+    blocksCurrentDurableWrite: true
+  },
+  {
+    category: 'rollback_policy',
+    currentDecision: 'process_local_snapshot_restore_probe_only',
+    sourceReferences: Object.freeze(['rollback probe label']),
+    currentStatus: 'blocked_until_future_spec_gap',
+    blocksCurrentDurableWrite: true
+  },
+  {
+    category: 'no_worker_policy',
+    currentDecision: 'workers_queue_runners_schedulers_and_routing_blocked',
+    sourceReferences: Object.freeze(['packages/workflows/src/index.mjs']),
+    currentStatus: 'blocked_until_future_spec_gap',
+    blocksCurrentDurableWrite: true
+  }
+]);
+
+export const m04SyntheticWorkflowPersistenceAcceptanceCriteria = deepFreeze([
+  { criterionId: 'M04_DB_DECISION_SOURCE_OBJECTS', expectedValue: 5, actualValue: m04SyntheticWorkflowSourceSqlObjects.length },
+  { criterionId: 'M04_DB_DECISION_AUDIT_REF', expectedValue: 'not_persisted', actualValue: 'not_persisted' },
+  { criterionId: 'M04_DB_DECISION_WORKERS', expectedValue: false, actualValue: false },
+  { criterionId: 'M04_DB_DECISION_DATABASE_ACCESS', expectedValue: false, actualValue: false },
+  { criterionId: 'M04_DB_DECISION_EVENT_EMISSION', expectedValue: false, actualValue: false },
+  { criterionId: 'M04_DB_DECISION_WORKFLOW_ROUTING', expectedValue: false, actualValue: false },
+  { criterionId: 'M04_DB_DECISION_PRODUCT_BEHAVIOR', expectedValue: false, actualValue: false }
+]);
+
+export function buildM04SyntheticWorkflowPersistenceDecisionReport() {
+  const runtimeValidation = validateSyntheticWorkflowRuntime();
+  const forbiddenSubstrings = Object.freeze(['Jane Doe', 'MRN 123', 'DOB', 'SSN', 'phone', 'email', 'secret', 'token', 'clinical text', 'billing text']);
+  const serialized = JSON.stringify({
+    policy: m04SyntheticWorkflowPersistenceDecisionPolicy,
+    decisionMatrix: m04SyntheticWorkflowPersistenceDecisionMatrix,
+    acceptanceCriteria: m04SyntheticWorkflowPersistenceAcceptanceCriteria
+  });
+
+  return deepFreeze({
+    sourceHealth: {
+      generatedSpecGaps: 0,
+      productBehaviorImplemented: false
+    },
+    policy: m04SyntheticWorkflowPersistenceDecisionPolicy,
+    selectedTarget: m04SyntheticWorkflowPersistenceDecisionPolicy.selectedTarget,
+    sourceSqlObjects: m04SyntheticWorkflowSourceSqlObjects,
+    decisionMatrix: m04SyntheticWorkflowPersistenceDecisionMatrix,
+    acceptanceCriteria: m04SyntheticWorkflowPersistenceAcceptanceCriteria,
+    runtimeValidation,
+    nextRequiredDecisions: Object.freeze([
+      'synthetic_tenant_and_site_seed_mapping',
+      'workflow_run_idempotency_and_concurrency_policy',
+      'task_assignment_and_outcome_persistence_policy',
+      'reset_seed_cleanup_policy',
+      'audit_access_log_boundary',
+      'transaction_rollback_and_migration_policy',
+      'workflow_worker_activation_policy'
+    ]),
+    forbiddenMatches: Object.freeze(forbiddenSubstrings.filter((substring) => serialized.toLowerCase().includes(substring.toLowerCase()))),
+    auditRef: 'not_persisted',
+    permissions: Object.freeze({
+      mode: 'visible_role_scaffolding_only',
+      enforcesRbac: false
+    }),
+    safety: m04SyntheticWorkflowPersistenceDecisionSafety
+  });
+}
+
+export function validateM04SyntheticWorkflowPersistenceDecision() {
+  const report = buildM04SyntheticWorkflowPersistenceDecisionReport();
+  const errors = [];
+
+  if (report.policy.status !== 'resolved') errors.push('M04 workflow persistence decision policy must be resolved');
+  if (report.policy.specGapId !== 'SPEC_GAP-1143') errors.push('M04 workflow persistence decision must cite SPEC_GAP-1143');
+  if (report.sourceSqlObjects.length !== 5) errors.push('M04 workflow persistence decision must cite five source SQL objects');
+  if (report.decisionMatrix.length !== 7) errors.push('M04 workflow persistence decision matrix must cover seven categories');
+  if (report.runtimeValidation.ok !== true) errors.push('M04 workflow runtime validation must pass');
+  if (report.policy.workflowWorkerAuthorized !== false) errors.push('workflow workers must remain blocked');
+  if (report.policy.databasePersistencePilotAuthorized !== false) errors.push('database pilot must remain blocked');
+  if (report.policy.implementationAuthorized !== false) errors.push('database implementation must remain blocked');
+  if (report.acceptanceCriteria.some((criterion) => criterion.actualValue !== criterion.expectedValue)) {
+    errors.push('M04 workflow persistence acceptance criteria must match expected values');
+  }
+  if (report.auditRef !== 'not_persisted') errors.push('auditRef must remain not_persisted');
+  if (report.permissions.enforcesRbac !== false) errors.push('RBAC must remain visible role scaffolding only');
+  if (report.forbiddenMatches.length !== 0) errors.push(`M04 workflow persistence decision echoed forbidden text: ${report.forbiddenMatches.join(', ')}`);
+
+  for (const [key, value] of Object.entries(m04SyntheticWorkflowPersistenceDecisionSafety)) {
+    if (key === 'syntheticDataOnly' || key === 'decisionPacketImplemented') {
+      if (value !== true) errors.push(`${key} must remain true`);
+    } else if (value !== false) {
+      errors.push(`${key} must remain false`);
+    }
+  }
+
+  return deepFreeze({
+    ok: errors.length === 0,
+    errors,
+    report
+  });
+}
+
+function workflowDatabaseDisabledBehaviorFlags() {
+  return Object.freeze({
+    liveDatabaseConnection: false,
+    externalDatabaseAccess: false,
+    databaseClientConfigured: false,
+    sqlMigrationAdded: false,
+    sqlStatementExecution: false,
+    startsWorker: false,
+    registersQueueRunner: false,
+    registersScheduler: false,
+    emitsEvents: false,
+    consumesEvents: false,
+    advancesWorkflowFromEvents: false,
+    routesRealWorkflows: false,
+    auditPersistence: false,
+    rbacEnforcement: false,
+    callsApis: false,
+    callsExternalSystems: false,
+    ehrPmWriteback: false,
+    payerCalls: false,
+    patientMessaging: false,
+    aiExecution: false,
+    clinicalBehavior: false,
+    billingBehavior: false,
+    infectionControlBehavior: false,
+    productionBehaviorImplemented: false,
+    productBehaviorImplemented: false
+  });
+}
+
+function buildM04SyntheticWorkflowDatabaseInitialSnapshot() {
+  const runtimeSnapshot = buildInitialSyntheticWorkflowSnapshot();
+  return deepFreeze({
+    version: 1,
+    seedVersion: 'm04_synthetic_workflow_task_seed_v1',
+    moduleId: 'M04',
+    sourceSqlObjects: m04SyntheticWorkflowSourceSqlObjects,
+    storeScope: 'm04_synthetic_workflow_database_harness',
+    storeType: 'process_local_synthetic_database_harness',
+    workflowDefinitionRows: runtimeSnapshot.workflowDefinitions.map((definition) =>
+      Object.freeze({
+        syntheticRowKey: `m04-definition-${definition.workflowKey}`,
+        sourceSqlObject: 'aura.m04_workflow_definition',
+        workflowKey: definition.workflowKey,
+        workflowLabel: definition.workflowLabel,
+        queueLabel: definition.queueLabel,
+        tenantLabel: 'synthetic_tenant_reference_site',
+        status: 'active_preview',
+        sourceReferences: definition.sourceReferences,
+        productBehaviorImplemented: false
+      })
+    ),
+    workflowRunRows: Object.freeze([]),
+    taskRows: runtimeSnapshot.tasks.map((task) =>
+      Object.freeze({
+        syntheticRowKey: `m04-task-row-${task.taskKey}`,
+        sourceSqlObject: 'aura.m04_task',
+        taskKey: task.taskKey,
+        workflowKey: task.workflowKey,
+        taskLabel: task.taskLabel,
+        queueLabel: task.queueLabel,
+        ownerRoleLabel: task.ownerRoleLabel,
+        dueWindowLabel: task.dueWindowLabel,
+        statusLabel: task.statusLabel,
+        tenantLabel: 'synthetic_tenant_reference_site',
+        rowVersion: 1,
+        sourceReferences: task.sourceReferences,
+        auditRef: 'not_persisted',
+        productBehaviorImplemented: false
+      })
+    ),
+    assignmentRows: Object.freeze([]),
+    outcomeRows: Object.freeze([]),
+    idempotencyRecords: Object.freeze([]),
+    auditRef: 'not_persisted'
+  });
+}
+
+let m04SyntheticWorkflowDatabaseSnapshot = buildM04SyntheticWorkflowDatabaseInitialSnapshot();
+
+function workflowDatabaseDefinitionForKey(workflowKey) {
+  return m04SyntheticWorkflowDatabaseSnapshot.workflowDefinitionRows.find((row) => row.workflowKey === workflowKey);
+}
+
+function workflowDatabaseTaskForKey(taskKey) {
+  return m04SyntheticWorkflowDatabaseSnapshot.taskRows.find((row) => row.taskKey === taskKey);
+}
+
+function workflowDatabaseRecordForKey(idempotencyKey) {
+  return m04SyntheticWorkflowDatabaseSnapshot.idempotencyRecords.find((record) => record.idempotencyKey === idempotencyKey);
+}
+
+function replaceWorkflowDatabaseTask(nextTaskRow) {
+  m04SyntheticWorkflowDatabaseSnapshot = deepFreeze({
+    ...m04SyntheticWorkflowDatabaseSnapshot,
+    taskRows: m04SyntheticWorkflowDatabaseSnapshot.taskRows.map((taskRow) =>
+      taskRow.taskKey === nextTaskRow.taskKey ? nextTaskRow : taskRow
+    )
+  });
+  return m04SyntheticWorkflowDatabaseSnapshot;
+}
+
+function addWorkflowDatabaseIdempotencyRecord(record) {
+  m04SyntheticWorkflowDatabaseSnapshot = deepFreeze({
+    ...m04SyntheticWorkflowDatabaseSnapshot,
+    idempotencyRecords: [...m04SyntheticWorkflowDatabaseSnapshot.idempotencyRecords, record]
+  });
+  return m04SyntheticWorkflowDatabaseSnapshot;
+}
+
+function workflowDatabaseIdempotencyKey(request, action, subjectKey) {
+  const provided = sanitizeSafeToken(request.idempotencyKey, '');
+  if (provided) return provided;
+  return `m04:${request.tenantLabel ?? 'synthetic_tenant_reference_site'}:${action}:${subjectKey}:v${request.clientStateVersion ?? 'synthetic'}`;
+}
+
+function startWorkflowDatabasePreview(request) {
+  const definition = workflowDatabaseDefinitionForKey(request.workflowKey);
+  if (!definition) return m04SyntheticWorkflowDatabaseSnapshot;
+  const workflowRunKey = sanitizeSafeToken(request.workflowRunKey, workflowRunKeyForWorkflow(request.workflowKey));
+  const idempotencyKey = workflowDatabaseIdempotencyKey(request, 'start_synthetic_workflow_preview', workflowRunKey);
+  if (workflowDatabaseRecordForKey(idempotencyKey)) return m04SyntheticWorkflowDatabaseSnapshot;
+  if (m04SyntheticWorkflowDatabaseSnapshot.workflowRunRows.some((row) => row.workflowRunKey === workflowRunKey)) return m04SyntheticWorkflowDatabaseSnapshot;
+
+  m04SyntheticWorkflowDatabaseSnapshot = deepFreeze({
+    ...m04SyntheticWorkflowDatabaseSnapshot,
+    workflowRunRows: [
+      ...m04SyntheticWorkflowDatabaseSnapshot.workflowRunRows,
+      Object.freeze({
+        syntheticRowKey: `m04-run-row-${workflowRunKey}`,
+        sourceSqlObject: 'aura.m04_workflow_run',
+        workflowRunKey,
+        workflowKey: request.workflowKey,
+        queueLabel: definition.queueLabel,
+        statusLabel: 'preview_started',
+        tenantLabel: sanitizeLabel(request.tenantLabel, 'synthetic_tenant_reference_site', allowedTenantLabels),
+        sourceReferences,
+        auditRef: 'not_persisted',
+        disabledBehaviorFlags: workflowDatabaseDisabledBehaviorFlags()
+      })
+    ]
+  });
+  return addWorkflowDatabaseIdempotencyRecord(
+    Object.freeze({
+      idempotencyKey,
+      action: 'start_synthetic_workflow_preview',
+      subjectKey: workflowRunKey,
+      resultLabel: 'workflow_preview_started_once',
+      auditRef: 'not_persisted'
+    })
+  );
+}
+
+function assignWorkflowDatabaseTask(request) {
+  const task = workflowDatabaseTaskForKey(request.taskKey);
+  if (!task) return m04SyntheticWorkflowDatabaseSnapshot;
+  const ownerRoleLabel = sanitizeLabel(request.ownerRoleLabel, 'Synthetic workflow reviewer', allowedOwnerRoleLabels);
+  const idempotencyKey = workflowDatabaseIdempotencyKey(request, 'assign_synthetic_task', `${request.taskKey}:${ownerRoleLabel}`);
+  if (workflowDatabaseRecordForKey(idempotencyKey)) return m04SyntheticWorkflowDatabaseSnapshot;
+
+  replaceWorkflowDatabaseTask(
+    Object.freeze({
+      ...task,
+      ownerRoleLabel,
+      statusLabel: task.statusLabel === 'completed' ? 'completed' : 'assigned_locally',
+      rowVersion: task.statusLabel === 'completed' ? task.rowVersion : task.rowVersion + 1,
+      auditRef: 'not_persisted'
+    })
+  );
+  m04SyntheticWorkflowDatabaseSnapshot = deepFreeze({
+    ...m04SyntheticWorkflowDatabaseSnapshot,
+    assignmentRows: [
+      ...m04SyntheticWorkflowDatabaseSnapshot.assignmentRows,
+      Object.freeze({
+        syntheticRowKey: `m04-assignment-row-${request.taskKey}-${ownerRoleLabel.replaceAll(' ', '-')}`,
+        sourceSqlObject: 'aura.m04_task_assignment',
+        taskKey: request.taskKey,
+        ownerRoleLabel,
+        assignmentStatusLabel: 'assigned_locally',
+        auditRef: 'not_persisted'
+      })
+    ]
+  });
+  return addWorkflowDatabaseIdempotencyRecord(
+    Object.freeze({
+      idempotencyKey,
+      action: 'assign_synthetic_task',
+      subjectKey: request.taskKey,
+      resultLabel: 'task_assignment_recorded_once',
+      auditRef: 'not_persisted'
+    })
+  );
+}
+
+function completeWorkflowDatabaseTask(request) {
+  const task = workflowDatabaseTaskForKey(request.taskKey);
+  if (!task) return m04SyntheticWorkflowDatabaseSnapshot;
+  const outcomeLabel = sanitizeLabel(request.outcomeLabel, 'synthetic_task_completed', allowedOutcomeLabels);
+  const idempotencyKey = workflowDatabaseIdempotencyKey(request, 'complete_synthetic_task', `${request.taskKey}:${outcomeLabel}`);
+  if (workflowDatabaseRecordForKey(idempotencyKey)) return m04SyntheticWorkflowDatabaseSnapshot;
+
+  replaceWorkflowDatabaseTask(
+    Object.freeze({
+      ...task,
+      statusLabel: 'completed',
+      rowVersion: task.statusLabel === 'completed' ? task.rowVersion : task.rowVersion + 1,
+      auditRef: 'not_persisted'
+    })
+  );
+  m04SyntheticWorkflowDatabaseSnapshot = deepFreeze({
+    ...m04SyntheticWorkflowDatabaseSnapshot,
+    outcomeRows: [
+      ...m04SyntheticWorkflowDatabaseSnapshot.outcomeRows,
+      Object.freeze({
+        syntheticRowKey: `m04-outcome-row-${request.taskKey}-${outcomeLabel}`,
+        sourceSqlObject: 'aura.m04_task_outcome',
+        taskKey: request.taskKey,
+        outcomeLabel,
+        outcomeStatusLabel: 'completed_locally',
+        auditRef: 'not_persisted'
+      })
+    ]
+  });
+  return addWorkflowDatabaseIdempotencyRecord(
+    Object.freeze({
+      idempotencyKey,
+      action: 'complete_synthetic_task',
+      subjectKey: request.taskKey,
+      resultLabel: 'task_completion_recorded_once',
+      auditRef: 'not_persisted'
+    })
+  );
+}
+
+export function resetM04SyntheticWorkflowDatabaseRepository() {
+  m04SyntheticWorkflowDatabaseSnapshot = buildM04SyntheticWorkflowDatabaseInitialSnapshot();
+  return m04SyntheticWorkflowDatabaseSnapshot;
+}
+
+function buildM04SyntheticWorkflowDatabaseErrors(request, action) {
+  const errors = buildErrors(request, action);
+  for (const key of Object.keys(request)) {
+    if (![...allowedRequestLabels, 'idempotencyKey'].includes(key)) {
+      errors.push(
+        Object.freeze({
+          code: 'M04_SYNTHETIC_WORKFLOW_DB_UNSUPPORTED_FIELD',
+          fieldPath: '$.request',
+          message: 'Unsupported request label for M04 synthetic workflow database harness',
+          rawValueEchoed: false
+        })
+      );
+    }
+  }
+  return errors;
+}
+
+function buildM04SyntheticWorkflowDatabaseEnvelope({ request, action, snapshot, errors }) {
+  const completedTaskCount = snapshot.taskRows.filter((task) => task.statusLabel === 'completed').length;
+  const openTaskCount = snapshot.taskRows.filter((task) => task.statusLabel !== 'completed').length;
+
+  return deepFreeze({
+    requestId: sanitizeSafeToken(request.requestId, 'request-label-not-provided'),
+    tenantId: sanitizeLabel(request.tenantLabel, 'synthetic_tenant_reference_site', allowedTenantLabels),
+    data:
+      errors.length === 0
+        ? {
+            moduleId: 'M04',
+            actionLabel: action,
+            storeScope: snapshot.storeScope,
+            storeType: snapshot.storeType,
+            seedVersion: snapshot.seedVersion,
+            sourceSqlObjects: snapshot.sourceSqlObjects,
+            workflowDefinitionRowCount: snapshot.workflowDefinitionRows.length,
+            workflowRunRowCount: snapshot.workflowRunRows.length,
+            taskRowCount: snapshot.taskRows.length,
+            assignmentRowCount: snapshot.assignmentRows.length,
+            outcomeRowCount: snapshot.outcomeRows.length,
+            idempotencyRecordCount: snapshot.idempotencyRecords.length,
+            openTaskCount,
+            completedTaskCount,
+            workflowDefinitionRows: snapshot.workflowDefinitionRows,
+            workflowRunRows: snapshot.workflowRunRows,
+            taskRows: snapshot.taskRows,
+            assignmentRows: snapshot.assignmentRows,
+            outcomeRows: snapshot.outcomeRows,
+            idempotencyRecords: snapshot.idempotencyRecords,
+            sourceLabels: m04SyntheticWorkflowPersistenceDecisionPolicy.sourceArtifacts,
+            disabledBehaviorFlags: workflowDatabaseDisabledBehaviorFlags()
+          }
+        : null,
+    warnings: Object.freeze([
+      Object.freeze({
+        code: 'M04_SYNTHETIC_WORKFLOW_DB_HARNESS_ONLY',
+        message: 'Synthetic workflow/task database persistence uses an in-process harness and is not a live database connection'
+      }),
+      Object.freeze({
+        code: 'M04_SYNTHETIC_WORKFLOW_NO_WORKERS',
+        message: 'Workflow workers, queue runners, schedulers, routing, and event advancement remain disabled'
+      })
+    ]),
+    errors: Object.freeze(errors),
+    auditRef: 'not_persisted',
+    permissions: Object.freeze({
+      mode: 'visible_role_scaffolding_only',
+      enforcesRbac: false,
+      actorRoleLabel: sanitizeLabel(request.actorRoleLabel, 'synthetic_workflow_reviewer', allowedActorRoleLabels)
+    })
+  });
+}
+
+export const m04SyntheticWorkflowDatabaseRepositorySafety = Object.freeze({
+  syntheticDataOnly: true,
+  databaseBackedSyntheticPersistenceImplemented: true,
+  usesSyntheticDatabaseHarness: true,
+  sourceSqlObjectsMapped: true,
+  deterministicSeedImplemented: true,
+  deterministicResetImplemented: true,
+  idempotencyImplemented: true,
+  rollbackProbeImplemented: true,
+  liveDatabaseConnectionConfigured: false,
+  externalDatabaseAccess: false,
+  databaseClientConfigured: false,
+  sqlMigrationAdded: false,
+  sqlStatementExecuted: false,
+  performsDatabaseReads: false,
+  performsDatabaseWrites: false,
+  createsAuditRecords: false,
+  persistsAuditRecords: false,
+  enforcesAuthorization: false,
+  enforcesRbac: false,
+  startsWorker: false,
+  registersQueueRunner: false,
+  registersScheduler: false,
+  emitsEvents: false,
+  consumesEvents: false,
+  advancesWorkflowFromEvents: false,
+  performsWorkflowRouting: false,
+  callsApis: false,
+  callsExternalSystems: false,
+  performsWriteback: false,
+  sendsPatientCommunications: false,
+  performsClinicalDecisioning: false,
+  performsBillingCodingOrClaimActions: false,
+  performsInfectionControlDecisioning: false,
+  performsAiBehavior: false,
+  productionBehaviorImplemented: false,
+  productBehaviorImplemented: false
+});
+
+export const m04SyntheticWorkflowDatabaseRepositoryPolicy = deepFreeze({
+  specGapId: 'SPEC_GAP-1144',
+  status: 'resolved',
+  selectedOption: 'option-1',
+  moduleId: 'M04',
+  repositoryName: 'M04 process-local synthetic workflow/task database harness',
+  sourceSqlObjects: m04SyntheticWorkflowSourceSqlObjects,
+  canonicalEnvelopeFields: canonicalRuntimeEnvelopeFields,
+  allowedActions,
+  allowedRequestLabels: Object.freeze([...allowedRequestLabels, 'idempotencyKey']),
+  storeBoundary: 'process_local_synthetic_database_harness',
+  auditRefPolicy: 'not_persisted',
+  permissionsPolicy: 'visible_role_scaffolding_only_no_enforcement',
+  safety: m04SyntheticWorkflowDatabaseRepositorySafety
+});
+
+export const m04SyntheticWorkflowDatabaseRepository = Object.freeze({
+  storeScope: 'm04_synthetic_workflow_database_harness',
+  storeType: 'process_local_synthetic_database_harness',
+  readSnapshot: () => m04SyntheticWorkflowDatabaseSnapshot,
+  reset: resetM04SyntheticWorkflowDatabaseRepository
+});
+
+export function handleM04SyntheticWorkflowDatabaseRequest(request = {}) {
+  const action = typeof request.action === 'string' ? request.action : 'read_workflow_snapshot';
+  const errors = buildM04SyntheticWorkflowDatabaseErrors(request, action);
+  let snapshot = m04SyntheticWorkflowDatabaseSnapshot;
+
+  if (errors.length === 0 && action === 'start_synthetic_workflow_preview') {
+    snapshot = startWorkflowDatabasePreview(request);
+  } else if (errors.length === 0 && action === 'assign_synthetic_task') {
+    snapshot = assignWorkflowDatabaseTask(request);
+  } else if (errors.length === 0 && action === 'complete_synthetic_task') {
+    snapshot = completeWorkflowDatabaseTask(request);
+  } else if (errors.length === 0 && action === 'reset_synthetic_workflows') {
+    snapshot = resetM04SyntheticWorkflowDatabaseRepository();
+  }
+
+  return buildM04SyntheticWorkflowDatabaseEnvelope({ request, action, snapshot, errors });
+}
+
+export function runM04SyntheticWorkflowDatabaseRollbackProbe() {
+  const before = m04SyntheticWorkflowDatabaseSnapshot;
+  const probeTask = before.taskRows.find((task) => task.statusLabel !== 'completed') ?? before.taskRows[0];
+  const beforeCompletedTaskCount = before.taskRows.filter((task) => task.statusLabel === 'completed').length;
+  const completeResponse = handleM04SyntheticWorkflowDatabaseRequest({
+    action: 'complete_synthetic_task',
+    taskKey: probeTask.taskKey,
+    outcomeLabel: 'rollback_probe_local_restore',
+    idempotencyKey: `m04-rollback-probe-${probeTask.taskKey}-${before.idempotencyRecords.length}`
+  });
+  const afterMutation = m04SyntheticWorkflowDatabaseSnapshot;
+  m04SyntheticWorkflowDatabaseSnapshot = before;
+  return deepFreeze({
+    ok:
+      completeResponse.errors.length === 0 &&
+      afterMutation.taskRows.filter((task) => task.statusLabel === 'completed').length === beforeCompletedTaskCount + (probeTask.statusLabel === 'completed' ? 0 : 1) &&
+      m04SyntheticWorkflowDatabaseSnapshot === before,
+    sourceSqlObjects: m04SyntheticWorkflowSourceSqlObjects,
+    rollbackMode: 'process_local_snapshot_restore_probe_only',
+    durableRollbackExecuted: false,
+    performsDatabaseAccess: false,
+    auditRef: 'not_persisted'
+  });
+}
+
+export function buildM04SyntheticWorkflowDatabaseRepositoryReport() {
+  resetM04SyntheticWorkflowDatabaseRepository();
+  const readResponse = handleM04SyntheticWorkflowDatabaseRequest({ action: 'read_workflow_snapshot' });
+  const startResponse = handleM04SyntheticWorkflowDatabaseRequest({
+    action: 'start_synthetic_workflow_preview',
+    workflowKey: 'm04.previsit-readiness-preview',
+    workflowRunKey: 'm04-db-run-previsit',
+    idempotencyKey: 'm04-db-start-previsit',
+    actorRoleLabel: 'M04 workflow reviewer',
+    tenantLabel: 'synthetic_tenant_reference_site'
+  });
+  const repeatedStartResponse = handleM04SyntheticWorkflowDatabaseRequest({
+    action: 'start_synthetic_workflow_preview',
+    workflowKey: 'm04.previsit-readiness-preview',
+    workflowRunKey: 'm04-db-run-previsit',
+    idempotencyKey: 'm04-db-start-previsit'
+  });
+  const assignResponse = handleM04SyntheticWorkflowDatabaseRequest({
+    action: 'assign_synthetic_task',
+    taskKey: 'm04-task-previsit-records-ready',
+    ownerRoleLabel: 'MA Pod 2',
+    idempotencyKey: 'm04-db-assign-records',
+    actorRoleLabel: 'M04 workflow reviewer'
+  });
+  const completeResponse = handleM04SyntheticWorkflowDatabaseRequest({
+    action: 'complete_synthetic_task',
+    taskKey: 'm04-task-previsit-records-ready',
+    outcomeLabel: 'staff_ready_for_human_review',
+    idempotencyKey: 'm04-db-complete-records'
+  });
+  const repeatedCompleteResponse = handleM04SyntheticWorkflowDatabaseRequest({
+    action: 'complete_synthetic_task',
+    taskKey: 'm04-task-previsit-records-ready',
+    outcomeLabel: 'staff_ready_for_human_review',
+    idempotencyKey: 'm04-db-complete-records'
+  });
+  const unknownTaskResponse = handleM04SyntheticWorkflowDatabaseRequest({
+    action: 'complete_synthetic_task',
+    taskKey: 'patient Jane Doe MRN 123'
+  });
+  const unsupportedActionResponse = handleM04SyntheticWorkflowDatabaseRequest({
+    action: 'route_real_workflow',
+    taskKey: 'm04-task-previsit-records-ready'
+  });
+  const unsupportedFieldResponse = handleM04SyntheticWorkflowDatabaseRequest({
+    action: 'read_workflow_snapshot',
+    patientName: 'Jane Doe'
+  });
+  const rollbackProbe = runM04SyntheticWorkflowDatabaseRollbackProbe();
+  const resetResponse = handleM04SyntheticWorkflowDatabaseRequest({ action: 'reset_synthetic_workflows' });
+  const forbiddenSubstrings = Object.freeze([
+    'Jane Doe',
+    'MRN 123',
+    'DOB',
+    'SSN',
+    'patientName',
+    'route_real_workflow',
+    'secret',
+    'token',
+    'clinical free text',
+    'billing free text'
+  ]);
+  const serializedUnsafe = JSON.stringify({ unknownTaskResponse, unsupportedActionResponse, unsupportedFieldResponse });
+
+  return deepFreeze({
+    sourceHealth: {
+      generatedSpecGaps: 0,
+      productBehaviorImplemented: false
+    },
+    policy: m04SyntheticWorkflowDatabaseRepositoryPolicy,
+    readResponse,
+    startResponse,
+    repeatedStartResponse,
+    assignResponse,
+    completeResponse,
+    repeatedCompleteResponse,
+    resetResponse,
+    unknownTaskResponse,
+    unsupportedActionResponse,
+    unsupportedFieldResponse,
+    rollbackProbe,
+    sourceSqlObjects: m04SyntheticWorkflowSourceSqlObjects,
+    workflowDefinitionRowCount: readResponse.data.workflowDefinitionRowCount,
+    workflowRunRowCountAfterRepeat: repeatedStartResponse.data.workflowRunRowCount,
+    taskRowCount: readResponse.data.taskRowCount,
+    assignmentRowCountAfterAssign: assignResponse.data.assignmentRowCount,
+    outcomeRowCountAfterRepeat: repeatedCompleteResponse.data.outcomeRowCount,
+    idempotencyRecordCountAfterRepeat: repeatedCompleteResponse.data.idempotencyRecordCount,
+    resetCompletedTaskCount: resetResponse.data.completedTaskCount,
+    forbiddenMatches: Object.freeze(forbiddenSubstrings.filter((substring) => serializedUnsafe.toLowerCase().includes(substring.toLowerCase()))),
+    safety: m04SyntheticWorkflowDatabaseRepositorySafety
+  });
+}
+
+export function validateM04SyntheticWorkflowDatabaseRepository() {
+  const report = buildM04SyntheticWorkflowDatabaseRepositoryReport();
+  const errors = [];
+
+  if (report.policy.status !== 'resolved') errors.push('M04 workflow DB repository policy must be resolved');
+  if (report.policy.specGapId !== 'SPEC_GAP-1144') errors.push('M04 workflow DB repository must cite SPEC_GAP-1144');
+  if (report.sourceSqlObjects.length !== 5) errors.push('M04 workflow DB repository must map five source SQL objects');
+  if (report.workflowDefinitionRowCount !== 2) errors.push('M04 workflow DB repository must seed two workflow definitions');
+  if (report.taskRowCount !== 3) errors.push('M04 workflow DB repository must seed three synthetic tasks');
+  if (report.workflowRunRowCountAfterRepeat !== 1) errors.push('workflow start must be idempotent');
+  if (report.assignmentRowCountAfterAssign !== 1) errors.push('task assignment must create one synthetic assignment row');
+  if (report.outcomeRowCountAfterRepeat !== 1) errors.push('task completion must be idempotent');
+  if (report.idempotencyRecordCountAfterRepeat !== 3) errors.push('idempotency records must cover start, assign, and complete only once');
+  if (report.resetCompletedTaskCount !== 0) errors.push('reset must clear completed task state');
+  if (report.rollbackProbe.ok !== true) errors.push('rollback probe must pass');
+  if (report.unknownTaskResponse.data !== null) errors.push('unknown task response must not include data');
+  if (report.unsupportedActionResponse.data !== null) errors.push('unsupported action response must not include data');
+  if (report.unsupportedFieldResponse.data !== null) errors.push('unsupported field response must not include data');
+  if (report.forbiddenMatches.length !== 0) errors.push(`M04 workflow DB repository echoed forbidden text: ${report.forbiddenMatches.join(', ')}`);
+  if (report.completeResponse.auditRef !== 'not_persisted') errors.push('auditRef must remain not_persisted');
+  if (report.completeResponse.permissions.enforcesRbac !== false) errors.push('RBAC must remain visible role scaffolding only');
+
+  for (const [key, value] of Object.entries(m04SyntheticWorkflowDatabaseRepositorySafety)) {
+    if (
+      key === 'syntheticDataOnly' ||
+      key === 'databaseBackedSyntheticPersistenceImplemented' ||
+      key === 'usesSyntheticDatabaseHarness' ||
+      key === 'sourceSqlObjectsMapped' ||
+      key === 'deterministicSeedImplemented' ||
+      key === 'deterministicResetImplemented' ||
+      key === 'idempotencyImplemented' ||
+      key === 'rollbackProbeImplemented'
+    ) {
+      if (value !== true) errors.push(`${key} must remain true`);
+    } else if (value !== false) {
+      errors.push(`${key} must remain false`);
+    }
+  }
+
+  return deepFreeze({
+    ok: errors.length === 0,
+    errors,
+    report
+  });
+}
+
+export const m04SyntheticEventWorkflowCorrelationDecisionSafety = Object.freeze({
+  syntheticDataOnly: true,
+  decisionPacketImplemented: true,
+  correlationLabelsDefined: true,
+  eventEmissionImplemented: false,
+  eventConsumptionImplemented: false,
+  workflowAdvancementImplemented: false,
+  workflowTaskCreationFromEventsImplemented: false,
+  startsWorker: false,
+  registersQueueRunner: false,
+  registersScheduler: false,
+  emitsEvents: false,
+  consumesEvents: false,
+  advancesWorkflowFromEvents: false,
+  performsWorkflowRouting: false,
+  persistsEventEnvelopes: false,
+  persistsWorkflowRecords: false,
+  persistsAuditRecords: false,
+  performsDatabaseAccess: false,
+  callsApis: false,
+  callsExternalSystems: false,
+  sendsPatientCommunications: false,
+  performsWriteback: false,
+  performsClinicalDecisioning: false,
+  performsBillingCodingOrClaimActions: false,
+  performsInfectionControlDecisioning: false,
+  performsAiBehavior: false,
+  productionBehaviorImplemented: false,
+  productBehaviorImplemented: false
+});
+
+export const m04SyntheticEventWorkflowCorrelationDecisionPolicy = deepFreeze({
+  specGapId: 'SPEC_GAP-1151',
+  status: 'resolved',
+  selectedOption: 'option-1',
+  moduleId: 'M04',
+  implementation: 'metadata_only_event_to_workflow_correlation_decision',
+  eventSource: 'docs/specs/v6_1/AURA_ClinicOS_Event_Catalog_v6_1.json#M04',
+  workflowSource: 'packages/workflows/src/index.mjs',
+  correlationBoundary: 'labels_only_no_event_consumption_no_workflow_advancement',
+  eventCorrelationLabelCount: m04EventCorrelationLabels.length,
+  workflowDefinitionCount: workflowDefinitions.length,
+  taskLabelCount: initialTasks().length,
+  implementationAuthorized: false,
+  sourceArtifacts: Object.freeze([
+    'docs/spec-gaps/SPEC_GAP-1151-event-to-workflow-correlation-decision.md',
+    'docs/specs/v6_1/AURA_ClinicOS_Event_Catalog_v6_1.json#M04',
+    'packages/events/src/index.mjs',
+    'packages/workflows/src/index.mjs'
+  ]),
+  safety: m04SyntheticEventWorkflowCorrelationDecisionSafety
+});
+
+export const m04SyntheticEventWorkflowCorrelationMatrix = deepFreeze(
+  m04EventCorrelationLabels.map((eventLabel) => ({
+    eventName: eventLabel.eventName,
+    moduleId: eventLabel.moduleId,
+    schemaVersion: eventLabel.schemaVersion,
+    correlationOnly: true,
+    workflowLabels: workflowDefinitions.map((definition) => definition.workflowKey),
+    taskLabels: initialTasks()
+      .filter((task) => task.workflowKey === 'm04.previsit-readiness-preview' || eventLabel.eventName.includes('task'))
+      .map((task) => task.taskKey),
+    emitsEvent: false,
+    consumesEvent: false,
+    advancesWorkflow: false,
+    createsWorkflowTask: false,
+    persistsCorrelation: false
+  }))
+);
+
+export function buildM04SyntheticEventWorkflowCorrelationDecisionReport() {
+  const forbiddenSubstrings = Object.freeze(['Jane Doe', 'MRN 123', 'DOB', 'SSN', 'phone', 'email', 'secret', 'token', 'clinical text', 'billing text']);
+  const serialized = JSON.stringify({
+    policy: m04SyntheticEventWorkflowCorrelationDecisionPolicy,
+    matrix: m04SyntheticEventWorkflowCorrelationMatrix
+  });
+
+  return deepFreeze({
+    sourceHealth: {
+      generatedSpecGaps: 0,
+      productBehaviorImplemented: false
+    },
+    policy: m04SyntheticEventWorkflowCorrelationDecisionPolicy,
+    correlationMatrix: m04SyntheticEventWorkflowCorrelationMatrix,
+    eventCorrelationLabelCount: m04SyntheticEventWorkflowCorrelationMatrix.length,
+    workflowDefinitionCount: workflowDefinitions.length,
+    taskLabelCount: initialTasks().length,
+    nextRequiredDecisions: Object.freeze([
+      'event_consumption_authorization',
+      'workflow_advancement_authorization',
+      'task_creation_from_event_policy',
+      'audit_persistence_policy',
+      'idempotent_correlation_storage_policy',
+      'worker_queue_runner_scheduler_policy'
+    ]),
+    forbiddenMatches: Object.freeze(forbiddenSubstrings.filter((substring) => serialized.toLowerCase().includes(substring.toLowerCase()))),
+    auditRef: 'not_persisted',
+    permissions: Object.freeze({
+      mode: 'visible_role_scaffolding_only',
+      enforcesRbac: false
+    }),
+    safety: m04SyntheticEventWorkflowCorrelationDecisionSafety
+  });
+}
+
+export function validateM04SyntheticEventWorkflowCorrelationDecision() {
+  const report = buildM04SyntheticEventWorkflowCorrelationDecisionReport();
+  const errors = [];
+
+  if (report.policy.status !== 'resolved') errors.push('M04 event-workflow correlation decision policy must be resolved');
+  if (report.policy.specGapId !== 'SPEC_GAP-1151') errors.push('M04 event-workflow correlation decision must cite SPEC_GAP-1151');
+  if (report.eventCorrelationLabelCount !== m04EventCorrelationLabels.length) errors.push('event correlation label count must match M04 event catalog labels');
+  if (report.workflowDefinitionCount !== 2) errors.push('M04 correlation decision must include two workflow definitions');
+  if (report.taskLabelCount !== 3) errors.push('M04 correlation decision must include three task labels');
+  if (report.correlationMatrix.some((row) => row.emitsEvent || row.consumesEvent || row.advancesWorkflow || row.createsWorkflowTask || row.persistsCorrelation)) {
+    errors.push('correlation matrix must remain labels-only');
+  }
+  if (report.policy.implementationAuthorized !== false) errors.push('event-workflow implementation must remain unauthorized');
+  if (report.auditRef !== 'not_persisted') errors.push('auditRef must remain not_persisted');
+  if (report.permissions.enforcesRbac !== false) errors.push('RBAC must remain visible role scaffolding only');
+  if (report.forbiddenMatches.length !== 0) errors.push(`M04 event-workflow correlation decision echoed forbidden text: ${report.forbiddenMatches.join(', ')}`);
+
+  for (const [key, value] of Object.entries(m04SyntheticEventWorkflowCorrelationDecisionSafety)) {
+    if (key === 'syntheticDataOnly' || key === 'decisionPacketImplemented' || key === 'correlationLabelsDefined') {
+      if (value !== true) errors.push(`${key} must remain true`);
+    } else if (value !== false) {
+      errors.push(`${key} must remain false`);
+    }
+  }
+
+  return deepFreeze({
+    ok: errors.length === 0,
+    errors,
+    report
+  });
+}
+
 export default Object.freeze({
   syntheticWorkflowRuntimePolicy,
   syntheticWorkflowRuntimeStore,
   handleSyntheticWorkflowRuntimeRequest,
   resetSyntheticWorkflowRuntimeStore,
   buildSyntheticWorkflowRuntimeReport,
-  validateSyntheticWorkflowRuntime
+  validateSyntheticWorkflowRuntime,
+  m04SyntheticWorkflowPersistenceDecisionPolicy,
+  m04SyntheticWorkflowPersistenceDecisionSafety,
+  m04SyntheticWorkflowPersistenceDecisionMatrix,
+  m04SyntheticWorkflowPersistenceAcceptanceCriteria,
+  buildM04SyntheticWorkflowPersistenceDecisionReport,
+  validateM04SyntheticWorkflowPersistenceDecision,
+  m04SyntheticWorkflowDatabaseRepositoryPolicy,
+  m04SyntheticWorkflowDatabaseRepositorySafety,
+  m04SyntheticWorkflowDatabaseRepository,
+  handleM04SyntheticWorkflowDatabaseRequest,
+  resetM04SyntheticWorkflowDatabaseRepository,
+  runM04SyntheticWorkflowDatabaseRollbackProbe,
+  buildM04SyntheticWorkflowDatabaseRepositoryReport,
+  validateM04SyntheticWorkflowDatabaseRepository,
+  m04SyntheticEventWorkflowCorrelationDecisionPolicy,
+  m04SyntheticEventWorkflowCorrelationDecisionSafety,
+  m04SyntheticEventWorkflowCorrelationMatrix,
+  buildM04SyntheticEventWorkflowCorrelationDecisionReport,
+  validateM04SyntheticEventWorkflowCorrelationDecision
 });

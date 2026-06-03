@@ -8,6 +8,7 @@ import { preVisitHuddleItems } from '../fixtures/previsit-huddle-items.js';
 import { preVisitReadinessScores } from '../fixtures/previsit-readiness-scores.js';
 import { preVisitSyntheticTasks } from '../fixtures/previsit-synthetic-tasks.js';
 import { preVisitSyntheticVisits } from '../fixtures/previsit-synthetic-visits.js';
+import { buildM07DevRuntimeBridgeStatus } from '../m07-dev-runtime-bridge.mjs';
 
 export const syntheticPreVisitRuntimeSafety = Object.freeze({
   syntheticDataOnly: true,
@@ -48,6 +49,7 @@ export function buildSyntheticPreVisitInitialState() {
     recalculationRunCount: 0,
     verifiedHandoffSections: [],
     compactHandoffPreview: false,
+    devRuntimeBridge: buildM07DevRuntimeBridgeStatus(),
     actionLog: ['Synthetic command center opened']
   };
 }
@@ -226,6 +228,7 @@ export function derivePreVisitCommandCenterView(state) {
     careManagementCount: preVisitSyntheticVisits.filter((visit) => !visit.careManagementStatus.toLowerCase().includes('no care')).length,
     hardStopCount: effectiveScores.filter((score) => score.color === 'black').length,
     warningCount: effectiveScores.filter((score) => score.color === 'yellow' || score.color === 'red').length,
+    devRuntimeBridge: state.devRuntimeBridge,
     actionLog: state.actionLog
   };
 }

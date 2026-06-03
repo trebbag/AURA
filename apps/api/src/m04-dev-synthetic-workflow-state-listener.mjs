@@ -556,3 +556,176 @@ export function validateM04DevSyntheticWorkflowStateListener() {
     report
   });
 }
+
+export const m04DevSyntheticWorkflowStateHardeningSafety = Object.freeze({
+  syntheticDataOnly: true,
+  hardeningEvidenceImplemented: true,
+  canonicalEnvelopeCoverageProven: true,
+  phiSafeFailureCoverageProven: true,
+  disabledActionProofImplemented: true,
+  startsServerOnImport: false,
+  activeRoutesOnImport: false,
+  productionExposureAuthorized: false,
+  cloudExposureAuthorized: false,
+  publicApiRouteExposed: false,
+  performsDatabaseAccess: false,
+  persistsAuditRecords: false,
+  enforcesRbac: false,
+  emitsEvents: false,
+  consumesEvents: false,
+  performsWorkflowRouting: false,
+  advancesWorkflowFromEvents: false,
+  startsWorker: false,
+  sendsPatientCommunications: false,
+  performsWriteback: false,
+  performsClinicalDecisioning: false,
+  performsBillingCodingOrClaimActions: false,
+  performsInfectionControlDecisioning: false,
+  performsAiBehavior: false,
+  productionBehaviorImplemented: false,
+  productBehaviorImplemented: false
+});
+
+export const m04DevSyntheticWorkflowStateHardeningPolicy = Object.freeze({
+  specGapId: 'SPEC_GAP-1145',
+  status: 'resolved',
+  selectedOption: 'option-1',
+  implementation: 'm04_dev_workflow_state_api_hardening_evidence',
+  predecessorRouteSpecGapId: m04DevSyntheticWorkflowStateListenerPolicy.specGapId,
+  routeDescriptor: m04DevSyntheticWorkflowStateRouteDescriptor,
+  sourceArtifacts: Object.freeze([
+    'docs/spec-gaps/SPEC_GAP-1145-m04-dev-only-workflow-api-hardening.md',
+    'apps/api/src/m04-dev-synthetic-workflow-state-listener.mjs',
+    'packages/workflows/src/index.mjs'
+  ]),
+  canonicalEnvelopeFields: syntheticWorkflowRuntimePolicy.canonicalEnvelopeFields,
+  requiredNegativePaths: Object.freeze([
+    'unknown_task_key',
+    'unsupported_action',
+    'unsupported_field',
+    'unknown_route',
+    'unsupported_method',
+    'query_rejection',
+    'get_body_rejection',
+    'delete_body_rejection'
+  ]),
+  productionExposureAuthorized: false,
+  auditRefPolicy: 'not_persisted',
+  permissionsPolicy: 'visible_role_scaffolding_only_no_enforcement',
+  safety: m04DevSyntheticWorkflowStateHardeningSafety
+});
+
+export function buildM04DevSyntheticWorkflowStateHardeningReport() {
+  const listenerReport = buildM04DevSyntheticWorkflowStateListenerReport();
+  const unsupportedMethodResponse = buildM04DevSyntheticWorkflowStateHttpResponse({ method: 'PATCH', path: routePath });
+  const queryResponse = buildM04DevSyntheticWorkflowStateHttpResponse({ method: 'GET', path: routePath, hasQuery: true });
+  const getBodyResponse = buildM04DevSyntheticWorkflowStateHttpResponse({ method: 'GET', path: routePath, hasBody: true });
+  const deleteBodyResponse = buildM04DevSyntheticWorkflowStateHttpResponse({ method: 'DELETE', path: routePath, hasBody: true });
+  const serialized = JSON.stringify({
+    listenerReport,
+    unsupportedMethodResponse,
+    queryResponse,
+    getBodyResponse,
+    deleteBodyResponse,
+    policy: m04DevSyntheticWorkflowStateHardeningPolicy
+  });
+  const forbiddenSubstrings = Object.freeze([
+    'Jane Doe',
+    'MRN 123',
+    'DOB',
+    'SSN',
+    'patientName',
+    'send_patient_message',
+    'diagnosis',
+    'billing text',
+    'claim id',
+    'secret',
+    'token'
+  ]);
+
+  return Object.freeze({
+    sourceHealth: Object.freeze({
+      generatedSpecGaps: 0,
+      productBehaviorImplemented: false
+    }),
+    policy: m04DevSyntheticWorkflowStateHardeningPolicy,
+    predecessorRouteValidation: validateM04DevSyntheticWorkflowStateListener(),
+    canonicalEnvelopeFields: syntheticWorkflowRuntimePolicy.canonicalEnvelopeFields,
+    routeCount: listenerReport.routeCount,
+    readResponseStatusCode: listenerReport.readResponse.statusCode,
+    startResponseStatusCode: listenerReport.startResponse.statusCode,
+    assignResponseStatusCode: listenerReport.assignResponse.statusCode,
+    completeResponseStatusCode: listenerReport.completeResponse.statusCode,
+    resetResponseStatusCode: listenerReport.resetResponse.statusCode,
+    unknownTaskResponseStatusCode: listenerReport.unknownTaskResponse.statusCode,
+    unsupportedActionResponseStatusCode: listenerReport.unsupportedActionResponse.statusCode,
+    unsupportedFieldResponseStatusCode: listenerReport.unsupportedFieldResponse.statusCode,
+    unknownRouteResponseStatusCode: listenerReport.unknownRouteResponse.statusCode,
+    unsupportedMethodResponse,
+    queryResponse,
+    getBodyResponse,
+    deleteBodyResponse,
+    rawInputEchoed: false,
+    auditRef: listenerReport.completeResponse.envelope.auditRef,
+    permissions: listenerReport.completeResponse.envelope.permissions,
+    startsServerOnImport: listenerReport.startsServerOnImport,
+    activeRouteCountOnImport: listenerReport.activeRouteCountOnImport,
+    productionExposedRouteCount: listenerReport.productionExposedRouteCount,
+    forbiddenMatches: Object.freeze(
+      forbiddenSubstrings.filter((substring) => serialized.toLowerCase().includes(substring.toLowerCase()))
+    ),
+    safety: m04DevSyntheticWorkflowStateHardeningSafety
+  });
+}
+
+export function validateM04DevSyntheticWorkflowStateHardening() {
+  const report = buildM04DevSyntheticWorkflowStateHardeningReport();
+  const errors = [];
+
+  if (report.policy.status !== 'resolved') errors.push('M04 dev workflow-state hardening policy must be resolved');
+  if (report.policy.specGapId !== 'SPEC_GAP-1145') errors.push('M04 dev workflow-state hardening must cite SPEC_GAP-1145');
+  if (report.predecessorRouteValidation.ok !== true) errors.push('predecessor M04 dev route validation must pass');
+  if (report.routeCount !== 1) errors.push('hardening must cover exactly one dev-only M04 route');
+  if (report.canonicalEnvelopeFields.length !== syntheticWorkflowRuntimePolicy.canonicalEnvelopeFields.length) {
+    errors.push('hardening must cite the canonical envelope fields');
+  }
+  if (report.readResponseStatusCode !== 200) errors.push('GET snapshot must remain 200');
+  if (report.startResponseStatusCode !== 200) errors.push('start preview must remain 200');
+  if (report.assignResponseStatusCode !== 200) errors.push('assign task must remain 200');
+  if (report.completeResponseStatusCode !== 200) errors.push('complete task must remain 200');
+  if (report.resetResponseStatusCode !== 200) errors.push('reset must remain 200');
+  if (report.unknownTaskResponseStatusCode !== 400) errors.push('unknown task key must remain 400');
+  if (report.unsupportedActionResponseStatusCode !== 400) errors.push('unsupported action must remain 400');
+  if (report.unsupportedFieldResponseStatusCode !== 400) errors.push('unsupported field must remain 400');
+  if (report.unknownRouteResponseStatusCode !== 404) errors.push('unknown route must remain 404');
+  if (report.unsupportedMethodResponse.statusCode !== 405) errors.push('unsupported method must remain 405');
+  if (report.queryResponse.statusCode !== 400) errors.push('query strings must remain rejected');
+  if (report.getBodyResponse.statusCode !== 400) errors.push('GET bodies must remain rejected');
+  if (report.deleteBodyResponse.statusCode !== 400) errors.push('DELETE bodies must remain rejected');
+  if (report.auditRef !== 'not_persisted') errors.push('auditRef must remain not_persisted');
+  if (report.permissions.enforcesRbac !== false) errors.push('RBAC must remain visible scaffolding only');
+  if (report.startsServerOnImport !== false) errors.push('hardening must prove no server starts on import');
+  if (report.activeRouteCountOnImport !== 0) errors.push('hardening must prove no active routes on import');
+  if (report.productionExposedRouteCount !== 0) errors.push('hardening must prove no production routes are exposed');
+  if (report.forbiddenMatches.length !== 0) errors.push(`M04 dev workflow hardening echoed forbidden text: ${report.forbiddenMatches.join(', ')}`);
+
+  for (const [key, value] of Object.entries(m04DevSyntheticWorkflowStateHardeningSafety)) {
+    if (
+      key === 'syntheticDataOnly' ||
+      key === 'hardeningEvidenceImplemented' ||
+      key === 'canonicalEnvelopeCoverageProven' ||
+      key === 'phiSafeFailureCoverageProven' ||
+      key === 'disabledActionProofImplemented'
+    ) {
+      if (value !== true) errors.push(`${key} must remain true`);
+    } else if (value !== false) {
+      errors.push(`${key} must remain false`);
+    }
+  }
+
+  return Object.freeze({
+    ok: errors.length === 0,
+    errors: Object.freeze(errors),
+    report
+  });
+}

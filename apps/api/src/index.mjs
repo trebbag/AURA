@@ -2,6 +2,54 @@ import { createServer as createNodeHttpServer } from 'node:http';
 
 import { contracts, modules as contractModules, operations } from '../../../packages/contracts/src/index.mjs';
 import {
+  buildSyntheticEventCatalogEnforcementReport,
+  buildSyntheticEventDeadLetterReplayDecisionReport,
+  buildSyntheticEventDeadLetterReplayPreviewReport,
+  buildSyntheticEventEnvelopeDatabaseRepositoryReport,
+  buildSyntheticEventEnvelopePersistenceDecisionReport,
+  handleSyntheticEventEnvelopeDatabaseRequest,
+  previewSyntheticEventDeadLetterReplay,
+  resetSyntheticEventEnvelopeDatabaseRepository,
+  runSyntheticEventEnvelopeDatabaseRollbackProbe,
+  syntheticEventCatalogEnforcementPolicy,
+  syntheticEventCatalogEnforcementSafety,
+  syntheticEventDeadLetterReplayDecisionPolicy,
+  syntheticEventDeadLetterReplayDecisionSafety,
+  syntheticEventDeadLetterReplayPreviewSafety,
+  syntheticEventEnvelopeDatabaseRepository,
+  syntheticEventEnvelopeDatabaseRepositoryPolicy,
+  syntheticEventEnvelopeDatabaseRepositorySafety,
+  syntheticEventEnvelopePersistenceDecisionMatrix,
+  syntheticEventEnvelopePersistenceDecisionPolicy,
+  syntheticEventEnvelopePersistenceDecisionSafety,
+  validateSyntheticEventCatalogEnforcement,
+  validateSyntheticEventDeadLetterReplayDecision,
+  validateSyntheticEventDeadLetterReplayPreview,
+  validateSyntheticEventEnvelopeDatabaseRepository,
+  validateSyntheticEventEnvelopePersistenceDecision
+} from '../../../packages/events/src/index.mjs';
+import {
+  buildM04SyntheticEventWorkflowCorrelationDecisionReport,
+  buildM04SyntheticWorkflowDatabaseRepositoryReport,
+  buildM04SyntheticWorkflowPersistenceDecisionReport,
+  handleM04SyntheticWorkflowDatabaseRequest,
+  m04SyntheticEventWorkflowCorrelationDecisionPolicy,
+  m04SyntheticEventWorkflowCorrelationDecisionSafety,
+  m04SyntheticEventWorkflowCorrelationMatrix,
+  m04SyntheticWorkflowDatabaseRepository,
+  m04SyntheticWorkflowDatabaseRepositoryPolicy,
+  m04SyntheticWorkflowDatabaseRepositorySafety,
+  m04SyntheticWorkflowPersistenceAcceptanceCriteria,
+  m04SyntheticWorkflowPersistenceDecisionMatrix,
+  m04SyntheticWorkflowPersistenceDecisionPolicy,
+  m04SyntheticWorkflowPersistenceDecisionSafety,
+  resetM04SyntheticWorkflowDatabaseRepository,
+  runM04SyntheticWorkflowDatabaseRollbackProbe,
+  validateM04SyntheticEventWorkflowCorrelationDecision,
+  validateM04SyntheticWorkflowDatabaseRepository,
+  validateM04SyntheticWorkflowPersistenceDecision
+} from '../../../packages/workflows/src/index.mjs';
+import {
   buildM07SyntheticTaskStateRuntimeReport,
   m07SyntheticTaskStateHandlers,
   m07SyntheticTaskStateRuntimePolicy,
@@ -20,11 +68,15 @@ import {
 } from './m07-dev-synthetic-task-state-listener.mjs';
 import {
   buildM04DevSyntheticWorkflowStateHttpResponse,
+  buildM04DevSyntheticWorkflowStateHardeningReport,
   buildM04DevSyntheticWorkflowStateListenerReport,
   createM04DevSyntheticWorkflowStateListener,
+  m04DevSyntheticWorkflowStateHardeningPolicy,
+  m04DevSyntheticWorkflowStateHardeningSafety,
   m04DevSyntheticWorkflowStateListenerPolicy,
   m04DevSyntheticWorkflowStateListenerSafety,
   m04DevSyntheticWorkflowStateRouteDescriptor,
+  validateM04DevSyntheticWorkflowStateHardening,
   validateM04DevSyntheticWorkflowStateListener
 } from './m04-dev-synthetic-workflow-state-listener.mjs';
 import {
@@ -53,6 +105,47 @@ import {
   m07SyntheticTaskStateDatabasePersistenceDecisionSafety,
   validateM07SyntheticTaskStateDatabasePersistenceDecision
 } from './m07-synthetic-task-state-db-persistence-decision.mjs';
+import {
+  buildM07SyntheticTaskStateDatabaseRepositoryReport,
+  handleM07SyntheticTaskStateDatabaseRequest,
+  m07SyntheticTaskStateDatabaseRepository,
+  m07SyntheticTaskStateDatabaseRepositoryPolicy,
+  m07SyntheticTaskStateDatabaseRepositorySafety,
+  resetM07SyntheticTaskStateDatabaseRepository,
+  runM07SyntheticTaskStateDatabaseRollbackProbe,
+  validateM07SyntheticTaskStateDatabaseRepository
+} from './m07-synthetic-task-state-db-repository.mjs';
+import {
+  buildM07SyntheticTaskStateDbSeedResetReport,
+  m07SyntheticTaskStateDbSeedResetPolicy,
+  m07SyntheticTaskStateDbSeedResetPolicySafety,
+  validateM07SyntheticTaskStateDbSeedResetPolicy
+} from './m07-synthetic-task-state-db-seed-reset-policy.mjs';
+import {
+  buildM07SyntheticTaskStateDatabaseAdapterReport,
+  m07SyntheticTaskStateDatabaseAdapterPolicy,
+  m07SyntheticTaskStateDatabaseAdapterSafety,
+  previewM07SyntheticTaskStateDatabaseAdapterCall,
+  validateM07SyntheticTaskStateDatabaseAdapter
+} from './m07-synthetic-task-state-db-adapter.mjs';
+import {
+  buildM07DevSyntheticTaskStateDatabaseHttpResponse,
+  buildM07DevSyntheticTaskStateDatabaseListenerReport,
+  createM07DevSyntheticTaskStateDatabaseListener,
+  m07DevSyntheticTaskStateDatabaseListenerPolicy,
+  m07DevSyntheticTaskStateDatabaseListenerSafety,
+  m07DevSyntheticTaskStateDatabaseRouteDescriptor,
+  validateM07DevSyntheticTaskStateDatabaseListener
+} from './m07-dev-synthetic-task-state-db-listener.mjs';
+import {
+  buildDevSyntheticEventRuntimeHttpResponse,
+  buildDevSyntheticEventRuntimeListenerReport,
+  createDevSyntheticEventRuntimeListener,
+  devSyntheticEventRuntimeListenerPolicy,
+  devSyntheticEventRuntimeListenerSafety,
+  devSyntheticEventRuntimeRouteDescriptor,
+  validateDevSyntheticEventRuntimeListener
+} from './dev-synthetic-event-runtime-listener.mjs';
 
 export {
   buildM07DevSyntheticTaskStateHttpResponse,
@@ -66,11 +159,15 @@ export {
 
 export {
   buildM04DevSyntheticWorkflowStateHttpResponse,
+  buildM04DevSyntheticWorkflowStateHardeningReport,
   buildM04DevSyntheticWorkflowStateListenerReport,
   createM04DevSyntheticWorkflowStateListener,
+  m04DevSyntheticWorkflowStateHardeningPolicy,
+  m04DevSyntheticWorkflowStateHardeningSafety,
   m04DevSyntheticWorkflowStateListenerPolicy,
   m04DevSyntheticWorkflowStateListenerSafety,
   m04DevSyntheticWorkflowStateRouteDescriptor,
+  validateM04DevSyntheticWorkflowStateHardening,
   validateM04DevSyntheticWorkflowStateListener
 } from './m04-dev-synthetic-workflow-state-listener.mjs';
 
@@ -115,6 +212,102 @@ export {
   m07SyntheticTaskStateDatabasePersistenceDecisionSafety,
   validateM07SyntheticTaskStateDatabasePersistenceDecision
 } from './m07-synthetic-task-state-db-persistence-decision.mjs';
+
+export {
+  buildM07SyntheticTaskStateDatabaseRepositoryReport,
+  handleM07SyntheticTaskStateDatabaseRequest,
+  m07SyntheticTaskStateDatabaseRepository,
+  m07SyntheticTaskStateDatabaseRepositoryPolicy,
+  m07SyntheticTaskStateDatabaseRepositorySafety,
+  resetM07SyntheticTaskStateDatabaseRepository,
+  runM07SyntheticTaskStateDatabaseRollbackProbe,
+  validateM07SyntheticTaskStateDatabaseRepository
+} from './m07-synthetic-task-state-db-repository.mjs';
+
+export {
+  buildM07SyntheticTaskStateDbSeedResetReport,
+  m07SyntheticTaskStateDbSeedResetPolicy,
+  m07SyntheticTaskStateDbSeedResetPolicySafety,
+  validateM07SyntheticTaskStateDbSeedResetPolicy
+} from './m07-synthetic-task-state-db-seed-reset-policy.mjs';
+
+export {
+  buildM07SyntheticTaskStateDatabaseAdapterReport,
+  m07SyntheticTaskStateDatabaseAdapterPolicy,
+  m07SyntheticTaskStateDatabaseAdapterSafety,
+  previewM07SyntheticTaskStateDatabaseAdapterCall,
+  validateM07SyntheticTaskStateDatabaseAdapter
+} from './m07-synthetic-task-state-db-adapter.mjs';
+
+export {
+  buildM07DevSyntheticTaskStateDatabaseHttpResponse,
+  buildM07DevSyntheticTaskStateDatabaseListenerReport,
+  createM07DevSyntheticTaskStateDatabaseListener,
+  m07DevSyntheticTaskStateDatabaseListenerPolicy,
+  m07DevSyntheticTaskStateDatabaseListenerSafety,
+  m07DevSyntheticTaskStateDatabaseRouteDescriptor,
+  validateM07DevSyntheticTaskStateDatabaseListener
+} from './m07-dev-synthetic-task-state-db-listener.mjs';
+
+export {
+  buildDevSyntheticEventRuntimeHttpResponse,
+  buildDevSyntheticEventRuntimeListenerReport,
+  createDevSyntheticEventRuntimeListener,
+  devSyntheticEventRuntimeListenerPolicy,
+  devSyntheticEventRuntimeListenerSafety,
+  devSyntheticEventRuntimeRouteDescriptor,
+  validateDevSyntheticEventRuntimeListener
+} from './dev-synthetic-event-runtime-listener.mjs';
+
+export {
+  buildM04SyntheticEventWorkflowCorrelationDecisionReport,
+  buildM04SyntheticWorkflowDatabaseRepositoryReport,
+  buildM04SyntheticWorkflowPersistenceDecisionReport,
+  handleM04SyntheticWorkflowDatabaseRequest,
+  m04SyntheticEventWorkflowCorrelationDecisionPolicy,
+  m04SyntheticEventWorkflowCorrelationDecisionSafety,
+  m04SyntheticEventWorkflowCorrelationMatrix,
+  m04SyntheticWorkflowDatabaseRepository,
+  m04SyntheticWorkflowDatabaseRepositoryPolicy,
+  m04SyntheticWorkflowDatabaseRepositorySafety,
+  m04SyntheticWorkflowPersistenceAcceptanceCriteria,
+  m04SyntheticWorkflowPersistenceDecisionMatrix,
+  m04SyntheticWorkflowPersistenceDecisionPolicy,
+  m04SyntheticWorkflowPersistenceDecisionSafety,
+  resetM04SyntheticWorkflowDatabaseRepository,
+  runM04SyntheticWorkflowDatabaseRollbackProbe,
+  validateM04SyntheticEventWorkflowCorrelationDecision,
+  validateM04SyntheticWorkflowDatabaseRepository,
+  validateM04SyntheticWorkflowPersistenceDecision
+} from '../../../packages/workflows/src/index.mjs';
+
+export {
+  buildSyntheticEventCatalogEnforcementReport,
+  buildSyntheticEventDeadLetterReplayDecisionReport,
+  buildSyntheticEventDeadLetterReplayPreviewReport,
+  buildSyntheticEventEnvelopeDatabaseRepositoryReport,
+  buildSyntheticEventEnvelopePersistenceDecisionReport,
+  handleSyntheticEventEnvelopeDatabaseRequest,
+  previewSyntheticEventDeadLetterReplay,
+  resetSyntheticEventEnvelopeDatabaseRepository,
+  runSyntheticEventEnvelopeDatabaseRollbackProbe,
+  syntheticEventCatalogEnforcementPolicy,
+  syntheticEventCatalogEnforcementSafety,
+  syntheticEventDeadLetterReplayDecisionPolicy,
+  syntheticEventDeadLetterReplayDecisionSafety,
+  syntheticEventDeadLetterReplayPreviewSafety,
+  syntheticEventEnvelopeDatabaseRepository,
+  syntheticEventEnvelopeDatabaseRepositoryPolicy,
+  syntheticEventEnvelopeDatabaseRepositorySafety,
+  syntheticEventEnvelopePersistenceDecisionMatrix,
+  syntheticEventEnvelopePersistenceDecisionPolicy,
+  syntheticEventEnvelopePersistenceDecisionSafety,
+  validateSyntheticEventCatalogEnforcement,
+  validateSyntheticEventDeadLetterReplayDecision,
+  validateSyntheticEventDeadLetterReplayPreview,
+  validateSyntheticEventEnvelopeDatabaseRepository,
+  validateSyntheticEventEnvelopePersistenceDecision
+} from '../../../packages/events/src/index.mjs';
 
 export const apiStubSafety = Object.freeze({
   syntheticDataOnly: true,
@@ -5968,7 +6161,21 @@ export function buildApiStubRegistryReport() {
     m07SyntheticTaskStatePersistenceReadiness: buildM07SyntheticTaskStatePersistenceReadinessReport(),
     m07SyntheticTaskStateDbRowProjection: buildM07SyntheticTaskStateDbRowProjectionReport(),
     m07SyntheticTaskStateDatabasePersistenceDecision: buildM07SyntheticTaskStateDatabasePersistenceDecisionReport(),
+    m07SyntheticTaskStateDatabaseRepository: buildM07SyntheticTaskStateDatabaseRepositoryReport(),
+    m07SyntheticTaskStateDbSeedResetPolicy: buildM07SyntheticTaskStateDbSeedResetReport(),
+    m07SyntheticTaskStateDatabaseAdapter: buildM07SyntheticTaskStateDatabaseAdapterReport(),
+    m07DevSyntheticTaskStateDatabaseListener: buildM07DevSyntheticTaskStateDatabaseListenerReport(),
+    m04SyntheticWorkflowPersistenceDecision: buildM04SyntheticWorkflowPersistenceDecisionReport(),
+    m04SyntheticWorkflowDatabaseRepository: buildM04SyntheticWorkflowDatabaseRepositoryReport(),
     m04DevSyntheticWorkflowStateListener: buildM04DevSyntheticWorkflowStateListenerReport(),
+    m04DevSyntheticWorkflowStateHardening: buildM04DevSyntheticWorkflowStateHardeningReport(),
+    devSyntheticEventRuntimeListener: buildDevSyntheticEventRuntimeListenerReport(),
+    syntheticEventCatalogEnforcement: buildSyntheticEventCatalogEnforcementReport(),
+    syntheticEventEnvelopePersistenceDecision: buildSyntheticEventEnvelopePersistenceDecisionReport(),
+    syntheticEventEnvelopeDatabaseRepository: buildSyntheticEventEnvelopeDatabaseRepositoryReport(),
+    syntheticEventDeadLetterReplayDecision: buildSyntheticEventDeadLetterReplayDecisionReport(),
+    syntheticEventDeadLetterReplayPreview: buildSyntheticEventDeadLetterReplayPreviewReport(),
+    m04SyntheticEventWorkflowCorrelationDecision: buildM04SyntheticEventWorkflowCorrelationDecisionReport(),
     safety: apiStubSafety
   });
 }
@@ -6280,6 +6487,122 @@ export function validateApiStubRegistry() {
       report.m07SyntheticTaskStateDatabasePersistenceDecision.safety.emitsEvents === false &&
       report.m07SyntheticTaskStateDatabasePersistenceDecision.safety.productBehaviorImplemented === false &&
       validateM07SyntheticTaskStateDatabasePersistenceDecision().ok === true &&
+      report.m07SyntheticTaskStateDatabaseRepository.policy.status === 'resolved' &&
+      report.m07SyntheticTaskStateDatabaseRepository.policy.specGapId === 'SPEC_GAP-1135' &&
+      report.m07SyntheticTaskStateDatabaseRepository.policy.sourceSqlObject === 'aura.m07_visit_prep_task' &&
+      report.m07SyntheticTaskStateDatabaseRepository.rowCount === 5 &&
+      report.m07SyntheticTaskStateDatabaseRepository.reviewedRowCountAfterMark === 1 &&
+      report.m07SyntheticTaskStateDatabaseRepository.idempotencyRecordCountAfterRepeat === 1 &&
+      report.m07SyntheticTaskStateDatabaseRepository.resetReviewedRowCount === 0 &&
+      report.m07SyntheticTaskStateDatabaseRepository.rollbackProbe.ok === true &&
+      report.m07SyntheticTaskStateDatabaseRepository.unknownTaskResponse.ok === false &&
+      report.m07SyntheticTaskStateDatabaseRepository.unsupportedActionResponse.ok === false &&
+      report.m07SyntheticTaskStateDatabaseRepository.forbiddenMatches.length === 0 &&
+      report.m07SyntheticTaskStateDatabaseRepository.markReviewedResponse.envelope.auditRef === 'not_persisted' &&
+      report.m07SyntheticTaskStateDatabaseRepository.markReviewedResponse.envelope.permissions.enforcesRbac === false &&
+      report.m07SyntheticTaskStateDatabaseRepository.safety.databaseBackedSyntheticPersistenceImplemented === true &&
+      report.m07SyntheticTaskStateDatabaseRepository.safety.usesSyntheticDatabaseHarness === true &&
+      report.m07SyntheticTaskStateDatabaseRepository.safety.liveDatabaseConnectionConfigured === false &&
+      report.m07SyntheticTaskStateDatabaseRepository.safety.externalDatabaseAccess === false &&
+      report.m07SyntheticTaskStateDatabaseRepository.safety.databaseClientConfigured === false &&
+      report.m07SyntheticTaskStateDatabaseRepository.safety.sqlMigrationAdded === false &&
+      report.m07SyntheticTaskStateDatabaseRepository.safety.sqlStatementExecuted === false &&
+      report.m07SyntheticTaskStateDatabaseRepository.safety.persistsAuditRecords === false &&
+      report.m07SyntheticTaskStateDatabaseRepository.safety.emitsEvents === false &&
+      report.m07SyntheticTaskStateDatabaseRepository.safety.performsWorkflowRouting === false &&
+      report.m07SyntheticTaskStateDatabaseRepository.safety.productBehaviorImplemented === false &&
+      validateM07SyntheticTaskStateDatabaseRepository().ok === true &&
+      report.m07SyntheticTaskStateDbSeedResetPolicy.policy.status === 'resolved' &&
+      report.m07SyntheticTaskStateDbSeedResetPolicy.policy.specGapId === 'SPEC_GAP-1141' &&
+      report.m07SyntheticTaskStateDbSeedResetPolicy.sourceSqlObject === 'aura.m07_visit_prep_task' &&
+      report.m07SyntheticTaskStateDbSeedResetPolicy.seedVersion === 'm07_synthetic_task_state_seed_v1' &&
+      report.m07SyntheticTaskStateDbSeedResetPolicy.rowCountAfterReset === 5 &&
+      report.m07SyntheticTaskStateDbSeedResetPolicy.reviewedRowCountAfterReset === 0 &&
+      report.m07SyntheticTaskStateDbSeedResetPolicy.idempotencyRecordCountAfterReset === 0 &&
+      report.m07SyntheticTaskStateDbSeedResetPolicy.auditRef === 'not_persisted' &&
+      report.m07SyntheticTaskStateDbSeedResetPolicy.safety.performsDatabaseReads === false &&
+      report.m07SyntheticTaskStateDbSeedResetPolicy.safety.performsDatabaseWrites === false &&
+      report.m07SyntheticTaskStateDbSeedResetPolicy.safety.persistsAuditRecords === false &&
+      report.m07SyntheticTaskStateDbSeedResetPolicy.safety.emitsEvents === false &&
+      report.m07SyntheticTaskStateDbSeedResetPolicy.safety.productBehaviorImplemented === false &&
+      validateM07SyntheticTaskStateDbSeedResetPolicy().ok === true &&
+      report.m07SyntheticTaskStateDatabaseAdapter.policy.status === 'resolved' &&
+      report.m07SyntheticTaskStateDatabaseAdapter.policy.specGapId === 'SPEC_GAP-1142' &&
+      report.m07SyntheticTaskStateDatabaseAdapter.sourceSqlObject === 'aura.m07_visit_prep_task' &&
+      report.m07SyntheticTaskStateDatabaseAdapter.callableMethodCount === 0 &&
+      report.m07SyntheticTaskStateDatabaseAdapter.blockedMethodCount === 7 &&
+      report.m07SyntheticTaskStateDatabaseAdapter.blockedPreview.ok === false &&
+      report.m07SyntheticTaskStateDatabaseAdapter.unknownPreview.methodName === 'unknown_method' &&
+      report.m07SyntheticTaskStateDatabaseAdapter.forbiddenMatches.length === 0 &&
+      report.m07SyntheticTaskStateDatabaseAdapter.safety.liveDatabaseConnectionConfigured === false &&
+      report.m07SyntheticTaskStateDatabaseAdapter.safety.performsDatabaseReads === false &&
+      report.m07SyntheticTaskStateDatabaseAdapter.safety.performsDatabaseWrites === false &&
+      report.m07SyntheticTaskStateDatabaseAdapter.safety.sqlStatementExecuted === false &&
+      report.m07SyntheticTaskStateDatabaseAdapter.safety.productBehaviorImplemented === false &&
+      validateM07SyntheticTaskStateDatabaseAdapter().ok === true &&
+      report.m07DevSyntheticTaskStateDatabaseListener.policy.status === 'resolved' &&
+      report.m07DevSyntheticTaskStateDatabaseListener.routeCount === 1 &&
+      report.m07DevSyntheticTaskStateDatabaseListener.readResponse.statusCode === 200 &&
+      report.m07DevSyntheticTaskStateDatabaseListener.markResponse.statusCode === 200 &&
+      report.m07DevSyntheticTaskStateDatabaseListener.repeatedMarkResponse.statusCode === 200 &&
+      report.m07DevSyntheticTaskStateDatabaseListener.resetResponse.statusCode === 200 &&
+      report.m07DevSyntheticTaskStateDatabaseListener.unknownTaskResponse.statusCode === 400 &&
+      report.m07DevSyntheticTaskStateDatabaseListener.unsupportedActionResponse.statusCode === 400 &&
+      report.m07DevSyntheticTaskStateDatabaseListener.unknownRouteResponse.statusCode === 404 &&
+      report.m07DevSyntheticTaskStateDatabaseListener.unsupportedFieldResponse.statusCode === 400 &&
+      report.m07DevSyntheticTaskStateDatabaseListener.reviewedRowCountAfterRepeat === 1 &&
+      report.m07DevSyntheticTaskStateDatabaseListener.idempotencyRecordCountAfterRepeat === 1 &&
+      report.m07DevSyntheticTaskStateDatabaseListener.forbiddenMatches.length === 0 &&
+      report.m07DevSyntheticTaskStateDatabaseListener.startsServerOnImport === false &&
+      report.m07DevSyntheticTaskStateDatabaseListener.activeRouteCountOnImport === 0 &&
+      report.m07DevSyntheticTaskStateDatabaseListener.productionExposedRouteCount === 0 &&
+      report.m07DevSyntheticTaskStateDatabaseListener.safety.canStartDevOnlyServerWhenExplicitlyCalled === true &&
+      report.m07DevSyntheticTaskStateDatabaseListener.safety.liveDatabaseConnectionConfigured === false &&
+      report.m07DevSyntheticTaskStateDatabaseListener.safety.databaseClientConfigured === false &&
+      report.m07DevSyntheticTaskStateDatabaseListener.safety.persistsAuditRecords === false &&
+      report.m07DevSyntheticTaskStateDatabaseListener.safety.emitsEvents === false &&
+      report.m07DevSyntheticTaskStateDatabaseListener.safety.performsWorkflowRouting === false &&
+      report.m07DevSyntheticTaskStateDatabaseListener.safety.productBehaviorImplemented === false &&
+      validateM07DevSyntheticTaskStateDatabaseListener().ok === true &&
+      report.m04SyntheticWorkflowPersistenceDecision.policy.status === 'resolved' &&
+      report.m04SyntheticWorkflowPersistenceDecision.policy.specGapId === 'SPEC_GAP-1143' &&
+      report.m04SyntheticWorkflowPersistenceDecision.sourceSqlObjects.length === 5 &&
+      report.m04SyntheticWorkflowPersistenceDecision.decisionMatrix.length === 7 &&
+      report.m04SyntheticWorkflowPersistenceDecision.policy.workflowWorkerAuthorized === false &&
+      report.m04SyntheticWorkflowPersistenceDecision.policy.databasePersistencePilotAuthorized === false &&
+      report.m04SyntheticWorkflowPersistenceDecision.policy.implementationAuthorized === false &&
+      report.m04SyntheticWorkflowPersistenceDecision.forbiddenMatches.length === 0 &&
+      report.m04SyntheticWorkflowPersistenceDecision.safety.databasePersistenceImplemented === false &&
+      report.m04SyntheticWorkflowPersistenceDecision.safety.performsDatabaseAccess === false &&
+      report.m04SyntheticWorkflowPersistenceDecision.safety.startsWorker === false &&
+      report.m04SyntheticWorkflowPersistenceDecision.safety.emitsEvents === false &&
+      report.m04SyntheticWorkflowPersistenceDecision.safety.consumesEvents === false &&
+      report.m04SyntheticWorkflowPersistenceDecision.safety.performsWorkflowRouting === false &&
+      report.m04SyntheticWorkflowPersistenceDecision.safety.productBehaviorImplemented === false &&
+      validateM04SyntheticWorkflowPersistenceDecision().ok === true &&
+      report.m04SyntheticWorkflowDatabaseRepository.policy.status === 'resolved' &&
+      report.m04SyntheticWorkflowDatabaseRepository.policy.specGapId === 'SPEC_GAP-1144' &&
+      report.m04SyntheticWorkflowDatabaseRepository.sourceSqlObjects.length === 5 &&
+      report.m04SyntheticWorkflowDatabaseRepository.workflowDefinitionRowCount === 2 &&
+      report.m04SyntheticWorkflowDatabaseRepository.taskRowCount === 3 &&
+      report.m04SyntheticWorkflowDatabaseRepository.workflowRunRowCountAfterRepeat === 1 &&
+      report.m04SyntheticWorkflowDatabaseRepository.assignmentRowCountAfterAssign === 1 &&
+      report.m04SyntheticWorkflowDatabaseRepository.outcomeRowCountAfterRepeat === 1 &&
+      report.m04SyntheticWorkflowDatabaseRepository.idempotencyRecordCountAfterRepeat === 3 &&
+      report.m04SyntheticWorkflowDatabaseRepository.resetCompletedTaskCount === 0 &&
+      report.m04SyntheticWorkflowDatabaseRepository.rollbackProbe.ok === true &&
+      report.m04SyntheticWorkflowDatabaseRepository.forbiddenMatches.length === 0 &&
+      report.m04SyntheticWorkflowDatabaseRepository.safety.databaseBackedSyntheticPersistenceImplemented === true &&
+      report.m04SyntheticWorkflowDatabaseRepository.safety.usesSyntheticDatabaseHarness === true &&
+      report.m04SyntheticWorkflowDatabaseRepository.safety.liveDatabaseConnectionConfigured === false &&
+      report.m04SyntheticWorkflowDatabaseRepository.safety.performsDatabaseReads === false &&
+      report.m04SyntheticWorkflowDatabaseRepository.safety.performsDatabaseWrites === false &&
+      report.m04SyntheticWorkflowDatabaseRepository.safety.startsWorker === false &&
+      report.m04SyntheticWorkflowDatabaseRepository.safety.emitsEvents === false &&
+      report.m04SyntheticWorkflowDatabaseRepository.safety.consumesEvents === false &&
+      report.m04SyntheticWorkflowDatabaseRepository.safety.performsWorkflowRouting === false &&
+      report.m04SyntheticWorkflowDatabaseRepository.safety.productBehaviorImplemented === false &&
+      validateM04SyntheticWorkflowDatabaseRepository().ok === true &&
       report.m04DevSyntheticWorkflowStateListener.policy.status === 'resolved' &&
       report.m04DevSyntheticWorkflowStateListener.policy.specGapId === 'SPEC_GAP-1134' &&
       report.m04DevSyntheticWorkflowStateListener.routeCount === 1 &&
@@ -6305,6 +6628,159 @@ export function validateApiStubRegistry() {
       report.m04DevSyntheticWorkflowStateListener.safety.sendsPatientCommunications === false &&
       report.m04DevSyntheticWorkflowStateListener.safety.productBehaviorImplemented === false &&
       validateM04DevSyntheticWorkflowStateListener().ok === true &&
+      report.m04DevSyntheticWorkflowStateHardening.policy.status === 'resolved' &&
+      report.m04DevSyntheticWorkflowStateHardening.policy.specGapId === 'SPEC_GAP-1145' &&
+      report.m04DevSyntheticWorkflowStateHardening.policy.predecessorRouteSpecGapId === 'SPEC_GAP-1134' &&
+      report.m04DevSyntheticWorkflowStateHardening.predecessorRouteValidation.ok === true &&
+      report.m04DevSyntheticWorkflowStateHardening.routeCount === 1 &&
+      report.m04DevSyntheticWorkflowStateHardening.readResponseStatusCode === 200 &&
+      report.m04DevSyntheticWorkflowStateHardening.startResponseStatusCode === 200 &&
+      report.m04DevSyntheticWorkflowStateHardening.assignResponseStatusCode === 200 &&
+      report.m04DevSyntheticWorkflowStateHardening.completeResponseStatusCode === 200 &&
+      report.m04DevSyntheticWorkflowStateHardening.resetResponseStatusCode === 200 &&
+      report.m04DevSyntheticWorkflowStateHardening.unknownTaskResponseStatusCode === 400 &&
+      report.m04DevSyntheticWorkflowStateHardening.unsupportedActionResponseStatusCode === 400 &&
+      report.m04DevSyntheticWorkflowStateHardening.unsupportedFieldResponseStatusCode === 400 &&
+      report.m04DevSyntheticWorkflowStateHardening.unknownRouteResponseStatusCode === 404 &&
+      report.m04DevSyntheticWorkflowStateHardening.unsupportedMethodResponse.statusCode === 405 &&
+      report.m04DevSyntheticWorkflowStateHardening.queryResponse.statusCode === 400 &&
+      report.m04DevSyntheticWorkflowStateHardening.getBodyResponse.statusCode === 400 &&
+      report.m04DevSyntheticWorkflowStateHardening.deleteBodyResponse.statusCode === 400 &&
+      report.m04DevSyntheticWorkflowStateHardening.auditRef === 'not_persisted' &&
+      report.m04DevSyntheticWorkflowStateHardening.permissions.enforcesRbac === false &&
+      report.m04DevSyntheticWorkflowStateHardening.startsServerOnImport === false &&
+      report.m04DevSyntheticWorkflowStateHardening.activeRouteCountOnImport === 0 &&
+      report.m04DevSyntheticWorkflowStateHardening.productionExposedRouteCount === 0 &&
+      report.m04DevSyntheticWorkflowStateHardening.forbiddenMatches.length === 0 &&
+      report.m04DevSyntheticWorkflowStateHardening.safety.canonicalEnvelopeCoverageProven === true &&
+      report.m04DevSyntheticWorkflowStateHardening.safety.phiSafeFailureCoverageProven === true &&
+      report.m04DevSyntheticWorkflowStateHardening.safety.disabledActionProofImplemented === true &&
+      report.m04DevSyntheticWorkflowStateHardening.safety.performsDatabaseAccess === false &&
+      report.m04DevSyntheticWorkflowStateHardening.safety.persistsAuditRecords === false &&
+      report.m04DevSyntheticWorkflowStateHardening.safety.emitsEvents === false &&
+      report.m04DevSyntheticWorkflowStateHardening.safety.consumesEvents === false &&
+      report.m04DevSyntheticWorkflowStateHardening.safety.performsWorkflowRouting === false &&
+      report.m04DevSyntheticWorkflowStateHardening.safety.productBehaviorImplemented === false &&
+      validateM04DevSyntheticWorkflowStateHardening().ok === true &&
+      report.devSyntheticEventRuntimeListener.policy.status === 'resolved' &&
+      report.devSyntheticEventRuntimeListener.policy.specGapId === 'SPEC_GAP-1136' &&
+      report.devSyntheticEventRuntimeListener.routeCount === 1 &&
+      report.devSyntheticEventRuntimeListener.readResponse.statusCode === 200 &&
+      report.devSyntheticEventRuntimeListener.recordResponse.statusCode === 200 &&
+      report.devSyntheticEventRuntimeListener.repeatedRecordResponse.statusCode === 200 &&
+      report.devSyntheticEventRuntimeListener.legacyAliasResponse.statusCode === 400 &&
+      report.devSyntheticEventRuntimeListener.unknownEventResponse.statusCode === 400 &&
+      report.devSyntheticEventRuntimeListener.unsupportedActionResponse.statusCode === 400 &&
+      report.devSyntheticEventRuntimeListener.unsupportedFieldResponse.statusCode === 400 &&
+      report.devSyntheticEventRuntimeListener.unknownRouteResponse.statusCode === 404 &&
+      report.devSyntheticEventRuntimeListener.resetResponse.statusCode === 200 &&
+      report.devSyntheticEventRuntimeListener.idempotentRecordedEventCount === 1 &&
+      report.devSyntheticEventRuntimeListener.resetRecordedEventCount === 0 &&
+      report.devSyntheticEventRuntimeListener.forbiddenMatches.length === 0 &&
+      report.devSyntheticEventRuntimeListener.startsServerOnImport === false &&
+      report.devSyntheticEventRuntimeListener.activeRouteCountOnImport === 0 &&
+      report.devSyntheticEventRuntimeListener.productionExposedRouteCount === 0 &&
+      report.devSyntheticEventRuntimeListener.safety.canStartDevOnlyServerWhenExplicitlyCalled === true &&
+      report.devSyntheticEventRuntimeListener.safety.startsEventBus === false &&
+      report.devSyntheticEventRuntimeListener.safety.emitsEvents === false &&
+      report.devSyntheticEventRuntimeListener.safety.publishesEvents === false &&
+      report.devSyntheticEventRuntimeListener.safety.consumesEvents === false &&
+      report.devSyntheticEventRuntimeListener.safety.subscribesToEvents === false &&
+      report.devSyntheticEventRuntimeListener.safety.persistsEventEnvelopes === false &&
+      report.devSyntheticEventRuntimeListener.safety.createsDeadLetters === false &&
+      report.devSyntheticEventRuntimeListener.safety.replaysEvents === false &&
+      report.devSyntheticEventRuntimeListener.safety.advancesWorkflowFromEvents === false &&
+      report.devSyntheticEventRuntimeListener.safety.performsDatabaseAccess === false &&
+      report.devSyntheticEventRuntimeListener.safety.productBehaviorImplemented === false &&
+      validateDevSyntheticEventRuntimeListener().ok === true &&
+      report.syntheticEventCatalogEnforcement.policy.status === 'resolved' &&
+      report.syntheticEventCatalogEnforcement.policy.specGapId === 'SPEC_GAP-1146' &&
+      report.syntheticEventCatalogEnforcement.catalogEventCount === 211 &&
+      report.syntheticEventCatalogEnforcement.knownEventResponse.errors.length === 0 &&
+      report.syntheticEventCatalogEnforcement.legacyAliasResponse.errors[0].code === 'SYNTHETIC_EVENT_LEGACY_ALIAS_NOT_RUNTIME' &&
+      report.syntheticEventCatalogEnforcement.unknownEventResponse.errors[0].code === 'SYNTHETIC_EVENT_UNKNOWN_EVENT_NAME' &&
+      report.syntheticEventCatalogEnforcement.forbiddenMatches.length === 0 &&
+      report.syntheticEventCatalogEnforcement.safety.emitsEvents === false &&
+      report.syntheticEventCatalogEnforcement.safety.consumesEvents === false &&
+      report.syntheticEventCatalogEnforcement.safety.persistsEventEnvelopes === false &&
+      report.syntheticEventCatalogEnforcement.safety.productBehaviorImplemented === false &&
+      validateSyntheticEventCatalogEnforcement().ok === true &&
+      report.syntheticEventEnvelopePersistenceDecision.policy.status === 'resolved' &&
+      report.syntheticEventEnvelopePersistenceDecision.policy.specGapId === 'SPEC_GAP-1147' &&
+      report.syntheticEventEnvelopePersistenceDecision.sourceSqlObjects.length === 2 &&
+      report.syntheticEventEnvelopePersistenceDecision.decisionMatrix.length === 7 &&
+      report.syntheticEventEnvelopePersistenceDecision.policy.eventBusAuthorized === false &&
+      report.syntheticEventEnvelopePersistenceDecision.policy.durablePersistenceAuthorized === false &&
+      report.syntheticEventEnvelopePersistenceDecision.policy.implementationAuthorized === false &&
+      report.syntheticEventEnvelopePersistenceDecision.forbiddenMatches.length === 0 &&
+      report.syntheticEventEnvelopePersistenceDecision.safety.performsDatabaseAccess === false &&
+      report.syntheticEventEnvelopePersistenceDecision.safety.startsEventBus === false &&
+      report.syntheticEventEnvelopePersistenceDecision.safety.emitsEvents === false &&
+      report.syntheticEventEnvelopePersistenceDecision.safety.consumesEvents === false &&
+      report.syntheticEventEnvelopePersistenceDecision.safety.createsDeadLetters === false &&
+      report.syntheticEventEnvelopePersistenceDecision.safety.replaysEvents === false &&
+      report.syntheticEventEnvelopePersistenceDecision.safety.productBehaviorImplemented === false &&
+      validateSyntheticEventEnvelopePersistenceDecision().ok === true &&
+      report.syntheticEventEnvelopeDatabaseRepository.policy.status === 'resolved' &&
+      report.syntheticEventEnvelopeDatabaseRepository.policy.specGapId === 'SPEC_GAP-1148' &&
+      report.syntheticEventEnvelopeDatabaseRepository.sourceSqlObjects.length === 2 &&
+      report.syntheticEventEnvelopeDatabaseRepository.eventEnvelopeRowCountAfterRepeat === 1 &&
+      report.syntheticEventEnvelopeDatabaseRepository.idempotencyRecordCountAfterRepeat === 1 &&
+      report.syntheticEventEnvelopeDatabaseRepository.resetEventEnvelopeRowCount === 0 &&
+      report.syntheticEventEnvelopeDatabaseRepository.rollbackProbe.ok === true &&
+      report.syntheticEventEnvelopeDatabaseRepository.forbiddenMatches.length === 0 &&
+      report.syntheticEventEnvelopeDatabaseRepository.safety.databaseBackedSyntheticPersistenceImplemented === true &&
+      report.syntheticEventEnvelopeDatabaseRepository.safety.usesSyntheticDatabaseHarness === true &&
+      report.syntheticEventEnvelopeDatabaseRepository.safety.liveDatabaseConnectionConfigured === false &&
+      report.syntheticEventEnvelopeDatabaseRepository.safety.performsDatabaseReads === false &&
+      report.syntheticEventEnvelopeDatabaseRepository.safety.performsDatabaseWrites === false &&
+      report.syntheticEventEnvelopeDatabaseRepository.safety.startsEventBus === false &&
+      report.syntheticEventEnvelopeDatabaseRepository.safety.emitsEvents === false &&
+      report.syntheticEventEnvelopeDatabaseRepository.safety.consumesEvents === false &&
+      report.syntheticEventEnvelopeDatabaseRepository.safety.createsDeadLetters === false &&
+      report.syntheticEventEnvelopeDatabaseRepository.safety.replaysEvents === false &&
+      report.syntheticEventEnvelopeDatabaseRepository.safety.productBehaviorImplemented === false &&
+      validateSyntheticEventEnvelopeDatabaseRepository().ok === true &&
+      report.syntheticEventDeadLetterReplayDecision.policy.status === 'resolved' &&
+      report.syntheticEventDeadLetterReplayDecision.policy.specGapId === 'SPEC_GAP-1149' &&
+      report.syntheticEventDeadLetterReplayDecision.policy.operatorReviewRequired === true &&
+      report.syntheticEventDeadLetterReplayDecision.policy.executableReplayAuthorized === false &&
+      report.syntheticEventDeadLetterReplayDecision.policy.deadLetterPersistenceAuthorized === false &&
+      report.syntheticEventDeadLetterReplayDecision.policy.implementationAuthorized === false &&
+      report.syntheticEventDeadLetterReplayDecision.safety.createsDeadLetters === false &&
+      report.syntheticEventDeadLetterReplayDecision.safety.replaysEvents === false &&
+      report.syntheticEventDeadLetterReplayDecision.safety.advancesWorkflowFromEvents === false &&
+      report.syntheticEventDeadLetterReplayDecision.safety.productBehaviorImplemented === false &&
+      validateSyntheticEventDeadLetterReplayDecision().ok === true &&
+      report.syntheticEventDeadLetterReplayPreview.policy.status === 'resolved' &&
+      report.syntheticEventDeadLetterReplayPreview.policy.specGapId === 'SPEC_GAP-1150' &&
+      report.syntheticEventDeadLetterReplayPreview.knownPreview.ok === true &&
+      report.syntheticEventDeadLetterReplayPreview.knownPreview.createsDeadLetterRecords === false &&
+      report.syntheticEventDeadLetterReplayPreview.knownPreview.createsReplayJobs === false &&
+      report.syntheticEventDeadLetterReplayPreview.knownPreview.replaysEvents === false &&
+      report.syntheticEventDeadLetterReplayPreview.knownPreview.advancesWorkflowFromEvents === false &&
+      report.syntheticEventDeadLetterReplayPreview.unknownPreview.ok === false &&
+      report.syntheticEventDeadLetterReplayPreview.forbiddenMatches.length === 0 &&
+      report.syntheticEventDeadLetterReplayPreview.safety.createsDeadLetterRecords === false &&
+      report.syntheticEventDeadLetterReplayPreview.safety.replaysEvents === false &&
+      report.syntheticEventDeadLetterReplayPreview.safety.advancesWorkflowFromEvents === false &&
+      report.syntheticEventDeadLetterReplayPreview.safety.productBehaviorImplemented === false &&
+      validateSyntheticEventDeadLetterReplayPreview().ok === true &&
+      report.m04SyntheticEventWorkflowCorrelationDecision.policy.status === 'resolved' &&
+      report.m04SyntheticEventWorkflowCorrelationDecision.policy.specGapId === 'SPEC_GAP-1151' &&
+      report.m04SyntheticEventWorkflowCorrelationDecision.eventCorrelationLabelCount > 0 &&
+      report.m04SyntheticEventWorkflowCorrelationDecision.workflowDefinitionCount === 2 &&
+      report.m04SyntheticEventWorkflowCorrelationDecision.taskLabelCount === 3 &&
+      report.m04SyntheticEventWorkflowCorrelationDecision.policy.implementationAuthorized === false &&
+      report.m04SyntheticEventWorkflowCorrelationDecision.correlationMatrix.every((row) => row.emitsEvent === false) &&
+      report.m04SyntheticEventWorkflowCorrelationDecision.correlationMatrix.every((row) => row.consumesEvent === false) &&
+      report.m04SyntheticEventWorkflowCorrelationDecision.correlationMatrix.every((row) => row.advancesWorkflow === false) &&
+      report.m04SyntheticEventWorkflowCorrelationDecision.forbiddenMatches.length === 0 &&
+      report.m04SyntheticEventWorkflowCorrelationDecision.safety.eventEmissionImplemented === false &&
+      report.m04SyntheticEventWorkflowCorrelationDecision.safety.eventConsumptionImplemented === false &&
+      report.m04SyntheticEventWorkflowCorrelationDecision.safety.workflowAdvancementImplemented === false &&
+      report.m04SyntheticEventWorkflowCorrelationDecision.safety.productBehaviorImplemented === false &&
+      validateM04SyntheticEventWorkflowCorrelationDecision().ok === true &&
       apiStubSafety.productBehaviorImplemented === false &&
       apiStubSafety.implementsRuntimeEndpointHandlers === false,
     generatedSpecGaps: report.sourceHealth.generatedSpecGaps,
@@ -6393,9 +6869,45 @@ export default Object.freeze({
   m07SyntheticTaskStateDbRowProjectionSafety,
   m07SyntheticTaskStateDatabasePersistenceDecisionPolicy,
   m07SyntheticTaskStateDatabasePersistenceDecisionSafety,
+  m07SyntheticTaskStateDatabaseRepositoryPolicy,
+  m07SyntheticTaskStateDatabaseRepositorySafety,
+  m07SyntheticTaskStateDatabaseRepository,
+  m07SyntheticTaskStateDbSeedResetPolicy,
+  m07SyntheticTaskStateDbSeedResetPolicySafety,
+  m07SyntheticTaskStateDatabaseAdapterPolicy,
+  m07SyntheticTaskStateDatabaseAdapterSafety,
+  m07DevSyntheticTaskStateDatabaseListenerPolicy,
+  m07DevSyntheticTaskStateDatabaseListenerSafety,
+  m07DevSyntheticTaskStateDatabaseRouteDescriptor,
+  m04SyntheticWorkflowPersistenceDecisionPolicy,
+  m04SyntheticWorkflowPersistenceDecisionSafety,
+  m04SyntheticWorkflowPersistenceDecisionMatrix,
+  m04SyntheticWorkflowPersistenceAcceptanceCriteria,
+  m04SyntheticWorkflowDatabaseRepositoryPolicy,
+  m04SyntheticWorkflowDatabaseRepositorySafety,
+  m04SyntheticWorkflowDatabaseRepository,
+  m04DevSyntheticWorkflowStateHardeningPolicy,
+  m04DevSyntheticWorkflowStateHardeningSafety,
   m04DevSyntheticWorkflowStateListenerPolicy,
   m04DevSyntheticWorkflowStateListenerSafety,
   m04DevSyntheticWorkflowStateRouteDescriptor,
+  devSyntheticEventRuntimeListenerPolicy,
+  devSyntheticEventRuntimeListenerSafety,
+  devSyntheticEventRuntimeRouteDescriptor,
+  syntheticEventCatalogEnforcementPolicy,
+  syntheticEventCatalogEnforcementSafety,
+  syntheticEventEnvelopePersistenceDecisionPolicy,
+  syntheticEventEnvelopePersistenceDecisionSafety,
+  syntheticEventEnvelopePersistenceDecisionMatrix,
+  syntheticEventEnvelopeDatabaseRepositoryPolicy,
+  syntheticEventEnvelopeDatabaseRepositorySafety,
+  syntheticEventEnvelopeDatabaseRepository,
+  syntheticEventDeadLetterReplayDecisionPolicy,
+  syntheticEventDeadLetterReplayDecisionSafety,
+  syntheticEventDeadLetterReplayPreviewSafety,
+  m04SyntheticEventWorkflowCorrelationDecisionPolicy,
+  m04SyntheticEventWorkflowCorrelationDecisionSafety,
+  m04SyntheticEventWorkflowCorrelationMatrix,
   apiNonHealthReadOnlyMetadataSequencingDecision,
   apiNonHealthReadOnlyMetadataCandidateMatrix,
   apiAuthRbacRuntimePrerequisiteDecisionPack,
@@ -6453,8 +6965,28 @@ export default Object.freeze({
   buildM07SyntheticTaskStateCandidateRows,
   buildM07SyntheticTaskStateDbRowProjectionReport,
   buildM07SyntheticTaskStateDatabasePersistenceDecisionReport,
+  buildM07SyntheticTaskStateDatabaseRepositoryReport,
+  buildM07SyntheticTaskStateDbSeedResetReport,
+  buildM07SyntheticTaskStateDatabaseAdapterReport,
+  buildM07DevSyntheticTaskStateDatabaseHttpResponse,
+  buildM07DevSyntheticTaskStateDatabaseListenerReport,
+  resetM07SyntheticTaskStateDatabaseRepository,
+  runM07SyntheticTaskStateDatabaseRollbackProbe,
+  buildM04SyntheticWorkflowPersistenceDecisionReport,
+  buildM04SyntheticWorkflowDatabaseRepositoryReport,
+  resetM04SyntheticWorkflowDatabaseRepository,
+  runM04SyntheticWorkflowDatabaseRollbackProbe,
   buildM04DevSyntheticWorkflowStateHttpResponse,
+  buildM04DevSyntheticWorkflowStateHardeningReport,
   buildM04DevSyntheticWorkflowStateListenerReport,
+  buildDevSyntheticEventRuntimeHttpResponse,
+  buildDevSyntheticEventRuntimeListenerReport,
+  buildSyntheticEventCatalogEnforcementReport,
+  buildSyntheticEventEnvelopePersistenceDecisionReport,
+  buildSyntheticEventEnvelopeDatabaseRepositoryReport,
+  buildSyntheticEventDeadLetterReplayDecisionReport,
+  buildSyntheticEventDeadLetterReplayPreviewReport,
+  buildM04SyntheticEventWorkflowCorrelationDecisionReport,
   buildM07SyntheticTaskStateRuntimeReport,
   buildApiHealthMetadataEnvelope,
   buildApiDashboardMetadataEnvelope,
@@ -6467,7 +6999,9 @@ export default Object.freeze({
   buildApiStubRegistryReport,
   createDisabledApiRuntimeShell,
   createM07DevSyntheticTaskStateListener,
+  createM07DevSyntheticTaskStateDatabaseListener,
   createM04DevSyntheticWorkflowStateListener,
+  createDevSyntheticEventRuntimeListener,
   createApiDevDashboardMetadataListener,
   createApiDevCombinedMetadataListener,
   createApiDevHealthMetadataListener,
@@ -6477,6 +7011,11 @@ export default Object.freeze({
   getApiRouteDescriptorsForPath,
   handleApiHealthMetadataRequest,
   handleApiDashboardMetadataRequest,
+  handleM07SyntheticTaskStateDatabaseRequest,
+  handleM04SyntheticWorkflowDatabaseRequest,
+  handleSyntheticEventEnvelopeDatabaseRequest,
+  previewM07SyntheticTaskStateDatabaseAdapterCall,
+  previewSyntheticEventDeadLetterReplay,
   previewApiGovernanceForOperation,
   previewApiDisabledValidationShell,
   previewApiRequestValidation,
@@ -6494,7 +7033,21 @@ export default Object.freeze({
   validateM07SyntheticTaskStatePersistenceReadiness,
   validateM07SyntheticTaskStateDbRowProjection,
   validateM07SyntheticTaskStateDatabasePersistenceDecision,
+  validateM07SyntheticTaskStateDatabaseRepository,
+  validateM07SyntheticTaskStateDbSeedResetPolicy,
+  validateM07SyntheticTaskStateDatabaseAdapter,
+  validateM07DevSyntheticTaskStateDatabaseListener,
+  validateM04SyntheticWorkflowPersistenceDecision,
+  validateM04SyntheticWorkflowDatabaseRepository,
+  validateM04DevSyntheticWorkflowStateHardening,
   validateM04DevSyntheticWorkflowStateListener,
+  validateDevSyntheticEventRuntimeListener,
+  validateSyntheticEventCatalogEnforcement,
+  validateSyntheticEventEnvelopePersistenceDecision,
+  validateSyntheticEventEnvelopeDatabaseRepository,
+  validateSyntheticEventDeadLetterReplayDecision,
+  validateSyntheticEventDeadLetterReplayPreview,
+  validateM04SyntheticEventWorkflowCorrelationDecision,
   validateM07SyntheticTaskStateRuntime,
   validateApiDevHealthMetadataListener,
   validateApiListenerRouterDecisionPack,
