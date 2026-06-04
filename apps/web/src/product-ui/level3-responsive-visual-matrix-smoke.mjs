@@ -96,10 +96,11 @@ assert(
     activeBuild.includes('Review / Runtime Transition Checkpoint 72') ||
     activeBuild.includes('Review / Runtime Transition Checkpoints 73-76 + UI/UX Completeness Audit') ||
     activeBuild.includes('Review / Runtime Transition Checkpoints 77-81') ||
-    activeBuild.includes('Review / Runtime Transition Checkpoint 82') ||
-    activeBuild.includes('Review / Runtime Transition Checkpoint 83') ||
-    activeBuild.includes('Review / Runtime Transition Checkpoints 84-93')
-  );
+	    activeBuild.includes('Review / Runtime Transition Checkpoint 82') ||
+	    activeBuild.includes('Review / Runtime Transition Checkpoint 83') ||
+	    activeBuild.includes('Review / Runtime Transition Checkpoints 84-93') ||
+	    activeBuild.includes('Review / Production Readiness Checkpoints 94-108')
+	  );
 assert(
   activeBuild.includes('No runtime lane is active.') ||
     activeBuild.includes('Import-only synthetic event foundation') ||
@@ -112,10 +113,12 @@ assert(
 	    activeBuild.includes('M04 synthetic workflow DB adapter preview segment') ||
 		    activeBuild.includes('explicit-start synthetic dev route pilots and event envelope persistence decisions') ||
 			    activeBuild.includes('event dead-letter, replay, event-workflow correlation, and workflow-worker activation decisions') ||
-			    activeBuild.includes('RBAC enforcement implementation decision') ||
-			    activeBuild.includes('audit persistence implementation decision') ||
-			    activeBuild.includes('auth/RBAC/audit and workflow-runtime readiness decisions')
-		);
+				    activeBuild.includes('RBAC enforcement implementation decision') ||
+				    activeBuild.includes('audit persistence implementation decision') ||
+				    activeBuild.includes('auth/RBAC/audit and workflow-runtime readiness decisions') ||
+				    activeBuild.includes('Production Readiness Rebaseline') ||
+				    activeBuild.includes('Close items 94-108 as a combined decision/control package')
+			);
 assert(activeBuild.includes('Forbidden runtime actions remain blocked') || activeBuild.includes('Explicitly not active'));
 
 const visualReviewDoc = readRepo('docs/design/LEVEL_3_RESPONSIVE_VISUAL_REVIEW.md');

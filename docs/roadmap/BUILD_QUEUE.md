@@ -143,4 +143,12 @@ These checkpoints are not module builds and do not authorize runtime behavior.
 | 90 | Audit persistence migration readiness decision | Decide audit SQL migration, retention/redaction, tenant isolation, rollback, and access-log prerequisites before persistence | Audit Decision | Done |
 | 91 | Level 6 workflow runtime readiness decision | Decide workflow-runtime prerequisites before workers, queue runners, schedulers, task persistence, or event-driven advancement | Workflow Runtime Decision | Done |
 | 92 | M04 workflow transition semantics decision | Decide task state transition, owner reassignment, completion, audit, and rollback semantics before workflow mutation | Workflow Runtime Decision | Done |
-| 93 | Workflow SLA, escalation, and worker handoff decision | Decide SLA timers, escalation routing, queue runners, schedulers, worker handoff, and operations safety prerequisites | Workflow Runtime Decision | Review |
+| 93 | Workflow SLA, escalation, and worker handoff decision | Decide SLA timers, escalation routing, queue runners, schedulers, worker handoff, and operations safety prerequisites | Workflow Runtime Decision | Done |
+
+## Production Readiness Remaining Work
+
+The complete remaining work queue from checkpoint 94 through post-launch compliance evidence is maintained in `docs/roadmap/PRODUCTION_READINESS_WORK_QUEUE.md`.
+
+That queue is the active source for production-readiness work tasks after checkpoint 93 review. Items 94-107 are closed as decision/control evidence, and item 108 is the current review checkpoint for the read-only API runtime foundation decision. It includes governance closure, demo backend, database, identity, RBAC, audit, workflow runtime, event runtime, integrations, data/analytics, AI governance, healthcare safety validation, security, observability, pilot readiness, production deployment, launch authorization, hypercare, and post-launch evidence.
+
+Rows in `docs/roadmap/PRODUCTION_READINESS_WORK_QUEUE.md` are planning tasks only. They do not authorize production database persistence, production API exposure, identity integration, RBAC enforcement, audit persistence, event-bus middleware, workflow workers, integrations, AI, PHI, clinical behavior, billing behavior, writeback, patient messaging, production deployment, or production launch without future explicit SPEC_GAP decisions and review evidence.

@@ -191,14 +191,25 @@ Future runtime phases require separate decisions:
 - production hardening;
 - pilot readiness.
 
+## Production readiness remaining work
+
+The detailed remaining work queue from the current runtime-transition state to production readiness is controlled by:
+
+- `docs/roadmap/PRODUCTION_READINESS_WORK_QUEUE.md`
+- `docs/spec-gaps/SPEC_GAP-1185-production-readiness-remaining-work-queue.md`
+
+That queue covers governance closure, demo backend, database, identity, RBAC, audit, workflow runtime, event runtime, integrations, data/analytics, AI governance, healthcare safety validation, security, observability, pilot readiness, production deployment, launch authorization, hypercare, and post-launch evidence.
+
+The queue is planning authority only. It does not authorize executable runtime behavior. Each production-readiness runtime family still requires a future explicit SPEC_GAP or implementation decision before code may perform live database access, production API exposure, identity-provider calls, token validation, RBAC/ABAC enforcement, audit persistence, workflow routing, event-bus behavior, integrations, AI execution, clinical behavior, billing behavior, infection-control behavior, patient messaging, writeback, production deployment, or production launch.
+
 ## Build gate rule
 
 Codex may not begin a later phase until the current phase gate is satisfied.
 
 Current phase gate:
-The M00-M35 synthetic product UI queue and Figma UI baseline are closed, and Commercial Readiness Level 3: Module-Family Visual QA is the active review checkpoint.
+The M00-M35 synthetic product UI queue and Figma UI baseline are closed. Production-readiness checkpoints 94-108 are the active review checkpoint, and later production-readiness work remains queued in `docs/roadmap/PRODUCTION_READINESS_WORK_QUEUE.md`.
 
-Do not continue into demo backend readiness, M23 AI runtime, backend persistence, API wiring, event runtime, database work, model integration, RAG retrieval, tool execution, audit persistence, or any runtime phase without a later explicit decision.
+Do not continue into demo backend readiness, executable identity, RBAC enforcement, audit persistence, workflow workers, event runtime, integrations, AI runtime, backend persistence, production API exposure, production deployment, or production launch without a later explicit decision.
 
 If Codex completes tests but the Level 3 work still lacks component markers, token mapping, responsive matrix evidence, screenshot artifact evidence, accessibility evidence, visual regression evidence, Figma mapping notes, or source-backed queue status, the phase is not complete.
 

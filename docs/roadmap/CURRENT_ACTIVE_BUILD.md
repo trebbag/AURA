@@ -1,32 +1,40 @@
 # Current Active Build
 
-Status: Review / Runtime Transition Checkpoints 84-93
+Status: Review / Production Readiness Checkpoints 94-108
 
 ## Active phase
 
-Runtime Transition - auth/RBAC/audit and workflow-runtime readiness decisions.
+Production Readiness Rebaseline - governance closure, demo backend decisions, database/persistence decisions, and read-only API runtime foundation decision.
 
 ## Current default build unit
 
-One safe runtime-transition batch per review cycle when the user explicitly requests a larger tranche.
+One safe production-readiness checkpoint batch per review cycle when the user explicitly requests a larger tranche.
 
 ## Current active task
 
-Build queue checkpoints 84-93:
+Production readiness work queue items 94-108:
 
-- reconcile checkpoints 65-83 into a single review package;
-- decide Level 5 auth/RBAC/audit readiness without enabling enforcement;
-- decide identity-provider, token/session, route/action guard, denied-action, break-glass, and consent boundaries;
-- decide audit persistence migration readiness without SQL migrations or audit writes;
-- decide Level 6 workflow runtime readiness;
-- decide M04 workflow transition semantics;
-- decide workflow SLA, escalation, queue runner, scheduler, and worker handoff prerequisites.
+- close the runtime checkpoint 84-93 review package as roadmap evidence;
+- rebaseline the production readiness roadmap;
+- define PR stack and release-branch policy boundaries;
+- capture founder/product/design synthetic UI acceptance review prerequisites;
+- define commercial pilot scope boundaries;
+- create the runtime architecture decision dossier;
+- define demo tenant/environment labels and lifecycle policy;
+- define the production data classification and PHI boundary;
+- decide the database platform selection prerequisites;
+- decide the database migration harness prerequisites;
+- decide the synthetic demo database seed-pack prerequisites;
+- decide M07 task persistence runtime prerequisites;
+- decide M04 workflow/task persistence runtime prerequisites;
+- decide cross-module operational state persistence prerequisites;
+- decide read-only API runtime foundation prerequisites.
 
 ## Current objective
 
-Close checkpoints 84-93 as a combined metadata-only decision package while preserving synthetic-only runtime boundaries. The output is review evidence only: resolved SPEC_GAP records, import-only API report helpers, smoke coverage, roadmap/checklist evidence, and build-ledger evidence.
+Close items 94-108 as a combined decision/control package while preserving all production runtime blockers. The output is review evidence only: resolved SPEC_GAP records, import-only API report helpers, smoke coverage, roadmap/checklist evidence, and build-ledger evidence.
 
-The current output does not implement identity-provider calls, token validation, authorization-header parsing, session creation, RBAC enforcement, ABAC enforcement, route guards, action guards, denied-action runtime behavior, break-glass execution, consent/ROI evaluation, audit record creation, audit writes, access-log writes, audit persistence, audit SQL migrations, live database access, event bus behavior, workflow workers, queue runners, schedulers, workflow routing, writeback, patient messaging, clinical behavior, billing behavior, infection-control behavior, AI behavior, product behavior, production listeners, public API routes, or production behavior.
+The current output does not implement PR merging/retargeting, release branch creation, final database platform selection, database migration runners, SQL migrations, SQL execution, live database access, durable seed data, M07 task persistence, M04 workflow persistence, cross-module state persistence, public API routes, production listeners, route registration, token validation, RBAC/ABAC enforcement, audit persistence, workflow routing, event behavior, external integrations, AI behavior, clinical behavior, billing behavior, infection-control behavior, product behavior, or production behavior.
 
 ## Completed checkpoints
 
@@ -34,21 +42,22 @@ The current output does not implement identity-provider calls, token validation,
 - Import-only synthetic event/workflow foundation is marked `Done`.
 - M07 database persistence decision and M04 dev workflow-state route is marked `Done`.
 - M07 synthetic database harness and dev-only synthetic event runtime route is marked `Done`.
-- Checkpoints 45-92 are marked `Done`.
-- Checkpoint 93 is marked `Review`.
+- Checkpoints 45-107 are marked `Done`.
+- Checkpoint 108 is marked `Review`.
 
 This does not mean backend production runtime, AI runtime, clinical workflow execution, billing workflow execution, integration runtime, production database persistence, production event readiness, production workflow readiness, enforceable RBAC, audit persistence, production readiness, or pilot readiness is complete.
 
 ## Current runtime-adjacent outputs
 
-- `docs/spec-gaps/SPEC_GAP-1175-runtime-transition-review-packaging-65-83.md` selects Option 1 for metadata-only review packaging.
-- `docs/spec-gaps/SPEC_GAP-1176-level-5-auth-rbac-audit-readiness-decision.md` through `docs/spec-gaps/SPEC_GAP-1184-workflow-sla-escalation-worker-handoff-decision.md` select Option 1 for metadata-only auth/RBAC/audit and workflow readiness decisions.
-- `apps/api/src/runtime-transition-checkpoints-84-93.mjs` exposes `runtimeTransitionCheckpoints84to93Policy`, `runtimeTransitionCheckpoints84to93DecisionMatrix`, `buildRuntimeTransitionCheckpoints84to93Report()`, and `validateRuntimeTransitionCheckpoints84to93()`.
-- `apps/api/src/index.mjs` re-exports the checkpoint 84-93 helpers and includes the decision report in the API stub registry report.
-- `apps/api/src/api-stubs-smoke.mjs` proves the 84-93 package cites ten SPEC_GAPs, has ten checkpoint rows, preserves checkpoint 82 and 83 predecessor evidence, has zero routes, zero active routes on import, zero production exposure, `auditRef: not_persisted`, visible permission scaffolding only, PHI-safe report text, and blocked identity/RBAC/audit/workflow behavior.
+- `docs/spec-gaps/SPEC_GAP-1185-production-readiness-remaining-work-queue.md` and `docs/roadmap/PRODUCTION_READINESS_WORK_QUEUE.md` enumerate the remaining work from the current state through production readiness while preserving future SPEC_GAP gates for executable runtime behavior.
+- `docs/spec-gaps/SPEC_GAP-1186-close-runtime-checkpoint-84-93-review.md` through `docs/spec-gaps/SPEC_GAP-1200-readonly-api-runtime-foundation-decision.md` select Option 1 for decision/control-only production-readiness checkpoints 94-108.
+- `apps/api/src/production-readiness-checkpoints-94-108.mjs` exposes `productionReadinessCheckpoints94to108Policy`, `productionReadinessCheckpoints94to108DecisionMatrix`, `buildProductionReadinessCheckpoints94to108Report()`, and `validateProductionReadinessCheckpoints94to108()`.
+- `apps/api/src/index.mjs` re-exports the checkpoint 94-108 helpers and includes the decision report in the API stub registry report.
+- `apps/api/src/api-stubs-smoke.mjs` proves the 94-108 package cites fifteen SPEC_GAPs, has fifteen checkpoint rows, has zero routes, zero active routes on import, zero production exposure, `auditRef: not_persisted`, visible permission scaffolding only, PHI-safe report text, and blocked database/API/persistence/runtime behavior.
 
 ## Explicitly not active
 
+- PR merge execution, retargeting, or release branch creation;
 - production HTTP listeners;
 - public API routes;
 - production browser client transport;
@@ -82,9 +91,15 @@ This does not mean backend production runtime, AI runtime, clinical workflow exe
 - live database connections;
 - external database access;
 - SQL migrations;
+- migration runners;
 - SQL statement generation;
 - SQL statement execution;
 - durable database persistence;
+- durable synthetic seed data;
+- M07 task persistence;
+- M04 workflow/task persistence;
+- cross-module operational state persistence;
+- final database platform selection;
 - event bus middleware;
 - real event producers;
 - real event consumers;
@@ -118,6 +133,6 @@ This does not mean backend production runtime, AI runtime, clinical workflow exe
 
 ## Stop condition
 
-Stop for user review after checkpoints 84-93 reach green local gates and build ledger/checklist evidence is updated.
+Stop for user review after checkpoints 94-108 reach green local gates and build ledger/checklist evidence is updated.
 
-Do not start checkpoint 94, executable identity integration, RBAC enforcement, audit persistence, workflow worker activation, event bus runtime, integration runtime, AI runtime, production hardening, or any executable auth/audit/workflow behavior until the user reviews this checkpoint and explicitly continues.
+Do not start checkpoint 109, dev/demo browser API client transport, executable database migration harness work, durable persistence, read-only API route exposure, identity integration, RBAC enforcement, audit persistence, workflow worker activation, event bus runtime, integration runtime, AI runtime, production hardening, or any executable production-readiness behavior until the user reviews this checkpoint and explicitly continues.

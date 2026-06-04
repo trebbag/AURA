@@ -21,6 +21,118 @@ All real runtime side effects remain disabled until later approved runtime phase
 
 The build ledger records checkpoints, but it does not override the active roadmap files.
 
+## Production Readiness Checkpoints 94-108
+
+Status: Done.
+
+Branch / PR stack:
+- Current branch: `codex/aura-runtime-checkpoints-84-93-decision-pack`.
+- This change is stacked after the checkpoint 84-93 decision package and does not merge, retarget, or create release branches.
+
+Build queue evidence:
+- Checkpoint 93 is marked `Done`.
+- Production-readiness queue items 94-107 are marked `Done`.
+- Production-readiness queue item 108 is marked `Review`.
+- Item 109 remains `Queued`.
+
+Changed files for this checkpoint batch:
+- `apps/api/src/production-readiness-checkpoints-94-108.mjs`
+- `apps/api/src/index.mjs`
+- `apps/api/src/index.d.ts`
+- `apps/api/src/api-stubs-smoke.mjs`
+- `apps/api/package.json`
+- `docs/spec-gaps/SPEC_GAP-1186-close-runtime-checkpoint-84-93-review.md`
+- `docs/spec-gaps/SPEC_GAP-1187-production-readiness-roadmap-rebaseline.md`
+- `docs/spec-gaps/SPEC_GAP-1188-pr-stack-release-branch-policy.md`
+- `docs/spec-gaps/SPEC_GAP-1189-synthetic-ui-baseline-acceptance-review.md`
+- `docs/spec-gaps/SPEC_GAP-1190-commercial-pilot-scope-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1191-runtime-architecture-decision-dossier.md`
+- `docs/spec-gaps/SPEC_GAP-1192-demo-tenant-environment-model.md`
+- `docs/spec-gaps/SPEC_GAP-1193-production-data-classification-phi-boundary.md`
+- `docs/spec-gaps/SPEC_GAP-1194-database-platform-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1195-database-migration-harness-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1196-synthetic-demo-database-seed-pack-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1197-m07-task-persistence-runtime-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1198-m04-workflow-task-persistence-runtime-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1199-cross-module-operational-state-persistence-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1200-readonly-api-runtime-foundation-decision.md`
+- `docs/roadmap/PRODUCTION_READINESS_WORK_QUEUE.md`
+- `docs/roadmap/AURA_CLINICOS_MASTER_BUILD_PLAN.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/COMMERCIAL_READINESS_CHECKLIST.md`
+- `docs/generated/build-ledger.md`
+
+Implementation evidence:
+- Added `SPEC_GAP-1186` through `SPEC_GAP-1200`, selecting Option 1 for decision/control-only checkpoint evidence from runtime checkpoint review closure through read-only API runtime foundation prerequisites.
+- Added `apps/api/src/production-readiness-checkpoints-94-108.mjs` with `productionReadinessCheckpoints94to108Policy`, `productionReadinessCheckpoints94to108DecisionMatrix`, `buildProductionReadinessCheckpoints94to108Report()`, and `validateProductionReadinessCheckpoints94to108()`.
+- Updated the API stub registry report, declaration file, package checks, and smoke coverage to include checkpoints 94-108.
+- Updated the production-readiness work queue so items 94-107 are `Done`, item 108 is `Review`, and item 109 remains `Queued`.
+
+Safety boundary:
+- This checkpoint batch is decision/report evidence only.
+- No PR merge execution, retargeting, release branch creation, final database platform selection, migration runner, SQL migration, SQL generation, SQL execution, live database access, database read, database write, durable seed data, M07 task persistence, M04 workflow persistence, cross-module state persistence, route registration, public API route, production listener, token validation, RBAC enforcement, ABAC enforcement, authorization decision, denied-action execution, audit record creation, audit persistence, event bus behavior, event emission, event consumption, workflow worker, queue runner, scheduler, workflow routing, writeback, patient messaging, payer call, AI execution, clinical behavior, billing behavior, infection-control behavior, product behavior, production infrastructure deployment, production launch authorization, or production behavior was added.
+- `auditRef` remains `not_persisted`.
+- Permissions remain visible role scaffolding only.
+
+Focused and workspace tests run for this checkpoint batch:
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm --filter @aura/web test` (126 smoke checks passed)
+- `git diff --check`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security` (passes with the known moderate advisory still present under the high/critical gate)
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+
+QA / healthcare-safety review:
+- API smoke coverage proves `SPEC_GAP-1186` through `SPEC_GAP-1200`, fifteen checkpoint rows, zero routes, zero active routes on import, zero production exposure, `auditRef: not_persisted`, visible permission scaffolding only, no forbidden PHI-like report matches, and blocked database/API/persistence/runtime behavior.
+- Healthcare-safety review confirms this package introduces no PHI, autonomous diagnosis, orders, coding, charges, claims, medical necessity, denial of care, patient messaging, EHR/PM writeback, payer calls, infection-control release, care-program activation, AI execution, audit persistence, access-log persistence, RBAC enforcement, ABAC enforcement, token validation, identity-provider calls, workflow routing, event bus behavior, durable persistence, SQL execution, or production behavior.
+
+Stop condition:
+- Stop for user review at checkpoint 108 before checkpoint 109, dev/demo browser API client transport, executable database migration harness work, durable persistence, read-only API route exposure, identity integration, RBAC enforcement, audit persistence, workflow worker activation, event bus runtime, integration runtime, AI runtime, production hardening, or any executable production-readiness behavior.
+
+## Production Readiness Remaining Work Queue
+
+Status: Created as roadmap/control evidence.
+
+Branch / PR stack:
+- Current branch: `codex/aura-runtime-checkpoints-84-93-decision-pack`.
+- This change is stacked after the checkpoint 84-93 decision package and does not modify runtime implementation.
+
+Changed files for this roadmap-control update:
+- `docs/roadmap/PRODUCTION_READINESS_WORK_QUEUE.md`
+- `docs/spec-gaps/SPEC_GAP-1185-production-readiness-remaining-work-queue.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/roadmap/AURA_CLINICOS_MASTER_BUILD_PLAN.md`
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/COMMERCIAL_READINESS_CHECKLIST.md`
+- `docs/generated/build-ledger.md`
+
+Implementation evidence:
+- Added `SPEC_GAP-1185`, selecting Option 1 for a roadmap-level production-readiness remaining-work queue and future child SPEC_GAP discipline.
+- Added `docs/roadmap/PRODUCTION_READINESS_WORK_QUEUE.md` with queued work tasks from checkpoint 94 through post-launch compliance evidence.
+- The queue covers review closure, PR stack reconciliation, demo backend, database, identity, RBAC, audit, workflow runtime, event runtime, integrations, data/analytics, AI governance, clinical/revenue/infection/patient-message safety validation, security, observability, backup/restore, DR, incident response, pilot readiness, production deployment, launch authorization, hypercare, and post-launch evidence.
+- Updated roadmap controls to point to the new remaining-work queue after checkpoint 93.
+
+Safety boundary:
+- This is roadmap/control evidence only.
+- No live database access, SQL migration, production API route, production listener, identity-provider call, token validation, session creation, RBAC/ABAC enforcement, denied-action execution, audit/access-log persistence, workflow worker, queue runner, scheduler, event bus, event producer, event consumer, integration, AI execution, clinical behavior, billing behavior, infection-control behavior, patient messaging, writeback, production deployment, launch authorization, product behavior, or production behavior was added.
+
+Validation:
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm --filter @aura/web test` (126 smoke checks passed)
+- `git diff --check`
+
 ## Runtime Transition Checkpoints 84-93
 
 Status: Review.
@@ -33,7 +145,7 @@ Branch / PR stack:
 Build queue evidence:
 - Checkpoint 83 is marked `Done`.
 - Checkpoints 84-92 are marked `Done`.
-- Checkpoint 93 is marked `Review`.
+- Checkpoint 93 is marked `Done`.
 
 Changed files for this checkpoint batch:
 - `apps/api/src/runtime-transition-checkpoints-84-93.mjs`
@@ -94,7 +206,7 @@ QA / healthcare-safety review:
 - Healthcare-safety review confirms no PHI, autonomous diagnosis, orders, coding, charges, claims, medical necessity, denial of care, patient messaging, EHR/PM writeback, payer calls, infection-control release, care-program activation, AI execution, audit persistence, access-log persistence, RBAC enforcement, ABAC enforcement, token validation, identity-provider calls, break-glass execution, consent evaluation, workflow routing, event bus behavior, durable persistence, SQL execution, or production behavior was introduced.
 
 Stop condition:
-- Stop for user review at checkpoint 93 before checkpoint 94, executable identity integration, RBAC enforcement, audit persistence, workflow worker activation, event bus runtime, integration runtime, AI runtime, production hardening, or any executable auth/audit/workflow behavior.
+- Closed by the production-readiness checkpoints 94-108 review package above. Runtime blockers for executable identity integration, RBAC enforcement, audit persistence, workflow worker activation, event bus runtime, integration runtime, AI runtime, production hardening, and executable auth/audit/workflow behavior remain in force.
 
 ## Runtime Transition Checkpoint 83
 

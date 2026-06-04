@@ -241,6 +241,13 @@ import {
   validateRuntimeTransitionCheckpoints84to93
 } from './runtime-transition-checkpoints-84-93.mjs';
 import {
+  buildProductionReadinessCheckpoints94to108Report,
+  productionReadinessCheckpoints94to108DecisionMatrix,
+  productionReadinessCheckpoints94to108Policy,
+  productionReadinessCheckpoints94to108Safety,
+  validateProductionReadinessCheckpoints94to108
+} from './production-readiness-checkpoints-94-108.mjs';
+import {
   apiRbacEnforcementDeniedActionDecisionMatrix,
   apiRbacEnforcementIdentityReadinessMatrix,
   apiRbacEnforcementImplementationDecisionPolicy,
@@ -436,6 +443,14 @@ export {
   runtimeTransitionCheckpoints84to93Safety,
   validateRuntimeTransitionCheckpoints84to93
 } from './runtime-transition-checkpoints-84-93.mjs';
+
+export {
+  buildProductionReadinessCheckpoints94to108Report,
+  productionReadinessCheckpoints94to108DecisionMatrix,
+  productionReadinessCheckpoints94to108Policy,
+  productionReadinessCheckpoints94to108Safety,
+  validateProductionReadinessCheckpoints94to108
+} from './production-readiness-checkpoints-94-108.mjs';
 
 export {
   apiRbacEnforcementDeniedActionDecisionMatrix,
@@ -6874,6 +6889,7 @@ export function buildApiStubRegistryReport() {
     runtimeTransitionCheckpoints73to76: buildRuntimeTransitionCheckpoints73to76Report(),
     runtimeTransitionCheckpoints77to81: buildRuntimeTransitionCheckpoints77to81Report(),
     runtimeTransitionCheckpoints84to93: buildRuntimeTransitionCheckpoints84to93Report(),
+    productionReadinessCheckpoints94to108: buildProductionReadinessCheckpoints94to108Report(),
     rbacEnforcementImplementationDecision: buildApiRbacEnforcementImplementationDecisionReport(),
     auditPersistenceImplementationDecision: buildApiAuditPersistenceImplementationDecisionReport(),
     safety: apiStubSafety
@@ -7843,6 +7859,31 @@ export function validateApiStubRegistry() {
       report.runtimeTransitionCheckpoints84to93.safety.performsWorkflowRouting === false &&
       report.runtimeTransitionCheckpoints84to93.safety.productBehaviorImplemented === false &&
       validateRuntimeTransitionCheckpoints84to93().ok === true &&
+      report.productionReadinessCheckpoints94to108.policy.status === 'resolved' &&
+      report.productionReadinessCheckpoints94to108.policy.specGapRange.length === 15 &&
+      report.productionReadinessCheckpoints94to108.checkpointCount === 15 &&
+      report.productionReadinessCheckpoints94to108.checkpointOrderRange[0] === 94 &&
+      report.productionReadinessCheckpoints94to108.checkpointOrderRange[1] === 108 &&
+      report.productionReadinessCheckpoints94to108.routeCount === 0 &&
+      report.productionReadinessCheckpoints94to108.activeRouteCountOnImport === 0 &&
+      report.productionReadinessCheckpoints94to108.productionExposedRouteCount === 0 &&
+      report.productionReadinessCheckpoints94to108.auditRef === 'not_persisted' &&
+      report.productionReadinessCheckpoints94to108.permissions.enforcesRbac === false &&
+      report.productionReadinessCheckpoints94to108.forbiddenMatches.length === 0 &&
+      report.productionReadinessCheckpoints94to108.safety.checkpointPackageImplemented === true &&
+      report.productionReadinessCheckpoints94to108.safety.databasePlatformDecisionImplemented === true &&
+      report.productionReadinessCheckpoints94to108.safety.readOnlyApiRuntimeFoundationDecisionImplemented === true &&
+      report.productionReadinessCheckpoints94to108.safety.selectsFinalDatabasePlatform === false &&
+      report.productionReadinessCheckpoints94to108.safety.generatesSqlMigrations === false &&
+      report.productionReadinessCheckpoints94to108.safety.executesSql === false &&
+      report.productionReadinessCheckpoints94to108.safety.performsDatabaseAccess === false &&
+      report.productionReadinessCheckpoints94to108.safety.exposesPublicApiRoutes === false &&
+      report.productionReadinessCheckpoints94to108.safety.exposesProductionListener === false &&
+      report.productionReadinessCheckpoints94to108.safety.enforcesRbac === false &&
+      report.productionReadinessCheckpoints94to108.safety.persistsAuditRecords === false &&
+      report.productionReadinessCheckpoints94to108.safety.startsWorkflowWorker === false &&
+      report.productionReadinessCheckpoints94to108.safety.productBehaviorImplemented === false &&
+      validateProductionReadinessCheckpoints94to108().ok === true &&
       report.rbacEnforcementImplementationDecision.policy.status === 'resolved' &&
       report.rbacEnforcementImplementationDecision.policy.specGapId === 'SPEC_GAP-1173' &&
       report.rbacEnforcementImplementationDecision.rbacMatrixSummary.grantRowCount === 570 &&
@@ -8063,6 +8104,9 @@ export default Object.freeze({
   runtimeTransitionCheckpoints84to93Policy,
   runtimeTransitionCheckpoints84to93Safety,
   runtimeTransitionCheckpoints84to93DecisionMatrix,
+  productionReadinessCheckpoints94to108Policy,
+  productionReadinessCheckpoints94to108Safety,
+  productionReadinessCheckpoints94to108DecisionMatrix,
   apiRbacEnforcementImplementationDecisionPolicy,
   apiRbacEnforcementImplementationDecisionSafety,
   apiRbacEnforcementIdentityReadinessMatrix,
@@ -8180,6 +8224,7 @@ export default Object.freeze({
   buildRuntimeTransitionCheckpoints73to76Report,
   buildRuntimeTransitionCheckpoints77to81Report,
   buildRuntimeTransitionCheckpoints84to93Report,
+  buildProductionReadinessCheckpoints94to108Report,
   buildApiRbacEnforcementImplementationDecisionReport,
   buildApiAuditPersistenceImplementationDecisionReport,
   buildM07SyntheticTaskStateRuntimeReport,
@@ -8265,6 +8310,7 @@ export default Object.freeze({
   validateRuntimeTransitionCheckpoints73to76,
   validateRuntimeTransitionCheckpoints77to81,
   validateRuntimeTransitionCheckpoints84to93,
+  validateProductionReadinessCheckpoints94to108,
   validateApiRbacEnforcementImplementationDecision,
   validateApiAuditPersistenceImplementationDecision,
   validateM07SyntheticTaskStateRuntime,
