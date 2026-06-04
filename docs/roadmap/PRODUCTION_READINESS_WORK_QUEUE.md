@@ -35,6 +35,8 @@ Checkpoint items 94-108 have been completed as a decision/control package only. 
 
 Checkpoint items 109-123 have been completed as a decision/control package only. Items 109-123 remain blocked for executable runtime implementation until future child SPEC_GAPs authorize dev/demo browser transport, production listener exposure, identity provider integration, token/session validation, RBAC/ABAC enforcement, audit/access-log persistence, privacy guard execution, security telemetry, workflow workers, and M04 transition execution.
 
+Checkpoint items 124-138 have been completed as a decision/control package only. Items 124-138 remain blocked for executable runtime implementation until future child SPEC_GAPs authorize task assignment/completion mutation, SLA timers, escalation routing, workflow workers, workflow observability persistence/telemetry, event bus runtime, event envelope durable storage, event producers/consumers, dead-letter/replay execution, event-to-workflow advancement, integration runtime, and SMART/FHIR calls.
+
 | Order | Work task | Required output | Runtime authorization | Status |
 |---:|---|---|---|---|
 | 94 | Close runtime checkpoint 84-93 review | Human review notes, merge decision, updated ledger | None | Done |
@@ -66,22 +68,22 @@ Checkpoint items 109-123 have been completed as a decision/control package only.
 | 120 | Audit writer runtime | Append-only audit writer, failure modes, correlation IDs, no sensitive payloads | Requires audit SPEC_GAP | Done |
 | 121 | Access log and security telemetry runtime | Access logging, request IDs, auth context, redaction, alert thresholds | Requires security SPEC_GAP | Done |
 | 122 | Workflow runtime implementation decision | Durable semantics, worker model, queue runner, scheduler, failure modes | Decision only | Done |
-| 123 | M04 workflow transition runtime | Allowed state transitions, idempotency, actor binding, rollback, audit | Requires workflow SPEC_GAP | Review |
-| 124 | Task assignment and ownership runtime | Owner assignment, reassignment, due windows, tenant/site guardrails | Requires workflow/RBAC SPEC_GAP | Queued |
-| 125 | Task completion runtime | Completion semantics, staff verification, audit, undo/rollback rules | Requires workflow/audit SPEC_GAP | Queued |
-| 126 | SLA timer runtime | Timer source, schedule drift, pause/stop rules, escalation preconditions | Requires workflow SPEC_GAP | Queued |
-| 127 | Escalation runtime | Escalation chains, role targets, notification boundaries, no patient messages | Requires workflow/RBAC SPEC_GAP | Queued |
-| 128 | Workflow worker runtime | Explicit workers, queue runner, scheduler, idempotency, retry, health checks | Requires workflow SPEC_GAP | Queued |
-| 129 | Workflow observability | Run history, temporal trace, queue metrics, failure dashboards, audit links | Requires observability SPEC_GAP | Queued |
-| 130 | Event runtime implementation decision | Event bus, producers, consumers, storage, replay, dead-letter, audit projection | Decision only | Queued |
-| 131 | Event envelope durable storage | Event table, schema version, tenant, idempotency key, retention, redaction | Requires event + DB SPEC_GAP | Queued |
-| 132 | Event producer runtime | Producer APIs, source-backed event names only, payload validation, audit links | Requires event SPEC_GAP | Queued |
-| 133 | Event consumer runtime | Consumer registration, delivery semantics, retry, isolation, disabled unsafe actions | Requires event SPEC_GAP | Queued |
-| 134 | Dead-letter runtime | Dead-letter storage, redaction, operator workflow, no automatic replay | Requires event/audit SPEC_GAP | Queued |
-| 135 | Replay runtime | Replay authorization, dry-run, bounded replay, audit, no clinical/billing automation | Requires event/security SPEC_GAP | Queued |
-| 136 | Event-to-workflow runtime | Approved event triggers, workflow correlation, no unsafe auto-advancement | Requires event/workflow SPEC_GAP | Queued |
-| 137 | Integration architecture decision | Integration order, credential policy, sandbox-first approach, source freshness | Decision only | Queued |
-| 138 | SMART/FHIR read-only integration | Launch context, patient/encounter read, scopes, refresh, safe failure states | Requires integration/privacy SPEC_GAP | Queued |
+| 123 | M04 workflow transition runtime | Allowed state transitions, idempotency, actor binding, rollback, audit | Requires workflow SPEC_GAP | Done |
+| 124 | Task assignment and ownership runtime | Owner assignment, reassignment, due windows, tenant/site guardrails | Requires workflow/RBAC SPEC_GAP | Done |
+| 125 | Task completion runtime | Completion semantics, staff verification, audit, undo/rollback rules | Requires workflow/audit SPEC_GAP | Done |
+| 126 | SLA timer runtime | Timer source, schedule drift, pause/stop rules, escalation preconditions | Requires workflow SPEC_GAP | Done |
+| 127 | Escalation runtime | Escalation chains, role targets, notification boundaries, no patient messages | Requires workflow/RBAC SPEC_GAP | Done |
+| 128 | Workflow worker runtime | Explicit workers, queue runner, scheduler, idempotency, retry, health checks | Requires workflow SPEC_GAP | Done |
+| 129 | Workflow observability | Run history, temporal trace, queue metrics, failure dashboards, audit links | Requires observability SPEC_GAP | Done |
+| 130 | Event runtime implementation decision | Event bus, producers, consumers, storage, replay, dead-letter, audit projection | Decision only | Done |
+| 131 | Event envelope durable storage | Event table, schema version, tenant, idempotency key, retention, redaction | Requires event + DB SPEC_GAP | Done |
+| 132 | Event producer runtime | Producer APIs, source-backed event names only, payload validation, audit links | Requires event SPEC_GAP | Done |
+| 133 | Event consumer runtime | Consumer registration, delivery semantics, retry, isolation, disabled unsafe actions | Requires event SPEC_GAP | Done |
+| 134 | Dead-letter runtime | Dead-letter storage, redaction, operator workflow, no automatic replay | Requires event/audit SPEC_GAP | Done |
+| 135 | Replay runtime | Replay authorization, dry-run, bounded replay, audit, no clinical/billing automation | Requires event/security SPEC_GAP | Done |
+| 136 | Event-to-workflow runtime | Approved event triggers, workflow correlation, no unsafe auto-advancement | Requires event/workflow SPEC_GAP | Done |
+| 137 | Integration architecture decision | Integration order, credential policy, sandbox-first approach, source freshness | Decision only | Done |
+| 138 | SMART/FHIR read-only integration | Launch context, patient/encounter read, scopes, refresh, safe failure states | Requires integration/privacy SPEC_GAP | Review |
 | 139 | HL7/ADT ingestion | ADT feed parser, validation, idempotency, quarantine, PHI-safe logs | Requires integration/event SPEC_GAP | Queued |
 | 140 | Records/HIE retrieval integration | Source freshness, document status, retrieval errors, no AI summary by default | Requires integration SPEC_GAP | Queued |
 | 141 | Eligibility and payer API integration | Eligibility checks, payer failures, no coverage/medical-necessity finalization | Requires payer/privacy SPEC_GAP | Queued |

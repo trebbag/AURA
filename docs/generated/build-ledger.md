@@ -21,9 +21,94 @@ All real runtime side effects remain disabled until later approved runtime phase
 
 The build ledger records checkpoints, but it does not override the active roadmap files.
 
-## Production Readiness Checkpoints 109-123
+## Production Readiness Checkpoints 124-138
 
 Status: Review.
+
+Branch / PR stack:
+- Current branch: `codex/aura-runtime-checkpoints-84-93-decision-pack`.
+- This change is stacked after the production-readiness checkpoints 109-123 decision package and does not merge, retarget, create release branches, or enable executable runtime behavior.
+
+Build queue evidence:
+- Production-readiness queue item 123 is marked `Done`.
+- Production-readiness queue items 124-137 are marked `Done`.
+- Production-readiness queue item 138 is marked `Review`.
+- Item 139 remains `Queued`.
+
+Changed files for this checkpoint batch:
+- `apps/api/src/production-readiness-checkpoints-124-138.mjs`
+- `apps/api/src/index.mjs`
+- `apps/api/src/index.d.ts`
+- `apps/api/src/api-stubs-smoke.mjs`
+- `apps/api/package.json`
+- `apps/web/src/product-ui/commercial-readiness-rebaseline-smoke.mjs`
+- `apps/web/src/product-ui/level3-frontend-hardening-smoke.mjs`
+- `apps/web/src/product-ui/level3-responsive-visual-matrix-smoke.mjs`
+- `apps/web/src/product-ui/synthetic-design-system-consolidation-smoke.mjs`
+- `docs/spec-gaps/SPEC_GAP-1216-task-assignment-ownership-runtime-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1217-task-completion-runtime-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1218-sla-timer-runtime-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1219-escalation-runtime-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1220-workflow-worker-runtime-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1221-workflow-observability-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1222-event-runtime-implementation-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1223-event-envelope-durable-storage-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1224-event-producer-runtime-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1225-event-consumer-runtime-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1226-dead-letter-runtime-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1227-replay-runtime-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1228-event-to-workflow-runtime-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1229-integration-architecture-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1230-smart-fhir-readonly-integration-decision.md`
+- `docs/roadmap/PRODUCTION_READINESS_WORK_QUEUE.md`
+- `docs/roadmap/AURA_CLINICOS_MASTER_BUILD_PLAN.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/COMMERCIAL_READINESS_CHECKLIST.md`
+- `docs/generated/build-ledger.md`
+
+Implementation evidence:
+- Added `SPEC_GAP-1216` through `SPEC_GAP-1230`, selecting Option 1 for decision/control-only checkpoint evidence from task assignment and ownership runtime through SMART/FHIR read-only integration prerequisites.
+- Added `apps/api/src/production-readiness-checkpoints-124-138.mjs` with `productionReadinessCheckpoints124to138Policy`, `productionReadinessCheckpoints124to138DecisionMatrix`, `buildProductionReadinessCheckpoints124to138Report()`, and `validateProductionReadinessCheckpoints124to138()`.
+- Updated the API stub registry report, declaration file, package checks, and smoke coverage to include checkpoints 124-138.
+- Updated roadmap smoke allowlists so prior frontend review gates recognize the new checkpoint label without weakening runtime-boundary checks.
+- Updated the production-readiness work queue so items 124-137 are `Done`, item 138 is `Review`, and item 139 remains `Queued`.
+
+Safety boundary:
+- This checkpoint batch is decision/report evidence only.
+- No task assignment mutation, reassignment mutation, task completion mutation, staff verification record, due-window persistence, SLA timer, timer pause/stop, escalation routing, notification, workflow worker, queue runner, scheduler, workflow routing, workflow task mutation, workflow transition execution, workflow record persistence, workflow history persistence, queue metric emission, trace export, failure dashboard, event bus middleware, event producer runtime, event consumer runtime, event emission, event consumption, durable event storage, event envelope persistence, dead-letter runtime, dead-letter persistence, replay execution, replay job persistence, workflow advancement from events, integration client, credential read, SMART launch, OAuth scope request, token validation, FHIR patient read, FHIR encounter read, PHI read, external API call, SQL migration, SQL generation, SQL execution, live database access, audit write, audit persistence, patient messaging, writeback, payer call, AI execution, clinical behavior, billing behavior, infection-control behavior, product behavior, production infrastructure deployment, production launch authorization, or production behavior was added.
+- `auditRef` remains `not_persisted`.
+- Permissions remain visible role scaffolding only.
+
+Focused and workspace tests run for this checkpoint batch:
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test` (126 smoke checks passed)
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security` (passes with the known moderate advisory still present under the high/critical gate)
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+QA / healthcare-safety review:
+- API smoke coverage proves `SPEC_GAP-1216` through `SPEC_GAP-1230`, fifteen checkpoint rows, zero routes, zero active routes on import, zero production exposure, `auditRef: not_persisted`, visible permission scaffolding only, no forbidden PHI/token-like report matches, and blocked workflow/event/integration runtime behavior.
+- Healthcare-safety review confirms this package introduces no PHI, autonomous diagnosis, orders, coding, charges, claims, medical necessity, denial of care, patient messaging, EHR/PM writeback, payer calls, SMART/FHIR calls, infection-control release, care-program activation, AI execution, audit persistence, access-log persistence, RBAC enforcement, ABAC enforcement, token validation, identity-provider calls, workflow routing, workflow workers, event bus behavior, durable event persistence, event replay, SQL execution, integration runtime, or production behavior.
+
+Stop condition:
+- Stop for user review at checkpoint 138 before checkpoint 139, HL7/ADT ingestion, Records/HIE retrieval integration, payer API integration, patient messaging integration, RTLS live boundary, EHR/PM writeback, data platform runtime, analytics runtime, AI runtime, production hardening, or any executable production-readiness behavior.
+
+## Production Readiness Checkpoints 109-123
+
+Status: Done.
 
 Branch / PR stack:
 - Current branch: `codex/aura-runtime-checkpoints-84-93-decision-pack`.
@@ -31,9 +116,8 @@ Branch / PR stack:
 
 Build queue evidence:
 - Production-readiness queue item 108 is marked `Done`.
-- Production-readiness queue items 109-122 are marked `Done`.
-- Production-readiness queue item 123 is marked `Review`.
-- Item 124 remains `Queued`.
+- Production-readiness queue items 109-123 are marked `Done`.
+- Item 124 was advanced into the production-readiness checkpoints 124-138 package above.
 
 Changed files for this checkpoint batch:
 - `apps/api/src/production-readiness-checkpoints-109-123.mjs`
@@ -72,7 +156,7 @@ Implementation evidence:
 - Added `apps/api/src/production-readiness-checkpoints-109-123.mjs` with `productionReadinessCheckpoints109to123Policy`, `productionReadinessCheckpoints109to123DecisionMatrix`, `buildProductionReadinessCheckpoints109to123Report()`, and `validateProductionReadinessCheckpoints109to123()`.
 - Updated the API stub registry report, declaration file, package checks, and smoke coverage to include checkpoints 109-123.
 - Updated roadmap smoke allowlists so prior frontend review gates recognize the new checkpoint label without weakening runtime-boundary checks.
-- Updated the production-readiness work queue so items 109-122 are `Done`, item 123 is `Review`, and item 124 remains `Queued`.
+- Updated the production-readiness work queue so items 109-123 are `Done` before advancing into the 124-138 checkpoint package.
 
 Safety boundary:
 - This checkpoint batch is decision/report evidence only.
@@ -104,7 +188,7 @@ QA / healthcare-safety review:
 - Healthcare-safety review confirms this package introduces no PHI, autonomous diagnosis, orders, coding, charges, claims, medical necessity, denial of care, patient messaging, EHR/PM writeback, payer calls, infection-control release, care-program activation, AI execution, audit persistence, access-log persistence, RBAC enforcement, ABAC enforcement, token validation, identity-provider calls, workflow routing, event bus behavior, durable persistence, SQL execution, workflow transition execution, or production behavior.
 
 Stop condition:
-- Stop for user review at checkpoint 123 before checkpoint 124, executable task assignment/ownership runtime, task completion runtime, SLA timers, escalation runtime, workflow workers, event bus runtime, integration runtime, AI runtime, production hardening, or any executable production-readiness behavior.
+- Closed by the production-readiness checkpoints 124-138 review package above. Runtime blockers for task assignment/completion mutation, SLA timers, escalation routing, workflow workers, event bus runtime, event durable storage, dead-letter/replay execution, event-to-workflow advancement, integration runtime, SMART/FHIR calls, AI runtime, production hardening, and executable production-readiness behavior remain in force.
 
 ## Production Readiness Checkpoints 94-108
 

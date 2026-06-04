@@ -255,6 +255,13 @@ import {
   validateProductionReadinessCheckpoints109to123
 } from './production-readiness-checkpoints-109-123.mjs';
 import {
+  buildProductionReadinessCheckpoints124to138Report,
+  productionReadinessCheckpoints124to138DecisionMatrix,
+  productionReadinessCheckpoints124to138Policy,
+  productionReadinessCheckpoints124to138Safety,
+  validateProductionReadinessCheckpoints124to138
+} from './production-readiness-checkpoints-124-138.mjs';
+import {
   apiRbacEnforcementDeniedActionDecisionMatrix,
   apiRbacEnforcementIdentityReadinessMatrix,
   apiRbacEnforcementImplementationDecisionPolicy,
@@ -466,6 +473,14 @@ export {
   productionReadinessCheckpoints109to123Safety,
   validateProductionReadinessCheckpoints109to123
 } from './production-readiness-checkpoints-109-123.mjs';
+
+export {
+  buildProductionReadinessCheckpoints124to138Report,
+  productionReadinessCheckpoints124to138DecisionMatrix,
+  productionReadinessCheckpoints124to138Policy,
+  productionReadinessCheckpoints124to138Safety,
+  validateProductionReadinessCheckpoints124to138
+} from './production-readiness-checkpoints-124-138.mjs';
 
 export {
   apiRbacEnforcementDeniedActionDecisionMatrix,
@@ -6906,6 +6921,7 @@ export function buildApiStubRegistryReport() {
     runtimeTransitionCheckpoints84to93: buildRuntimeTransitionCheckpoints84to93Report(),
     productionReadinessCheckpoints94to108: buildProductionReadinessCheckpoints94to108Report(),
     productionReadinessCheckpoints109to123: buildProductionReadinessCheckpoints109to123Report(),
+    productionReadinessCheckpoints124to138: buildProductionReadinessCheckpoints124to138Report(),
     rbacEnforcementImplementationDecision: buildApiRbacEnforcementImplementationDecisionReport(),
     auditPersistenceImplementationDecision: buildApiAuditPersistenceImplementationDecisionReport(),
     safety: apiStubSafety
@@ -7933,6 +7949,43 @@ export function validateApiStubRegistry() {
       report.productionReadinessCheckpoints109to123.safety.executesWorkflowTransitions === false &&
       report.productionReadinessCheckpoints109to123.safety.productBehaviorImplemented === false &&
       validateProductionReadinessCheckpoints109to123().ok === true &&
+      report.productionReadinessCheckpoints124to138.policy.status === 'resolved' &&
+      report.productionReadinessCheckpoints124to138.policy.specGapRange.length === 15 &&
+      report.productionReadinessCheckpoints124to138.checkpointCount === 15 &&
+      report.productionReadinessCheckpoints124to138.checkpointOrderRange[0] === 124 &&
+      report.productionReadinessCheckpoints124to138.checkpointOrderRange[1] === 138 &&
+      report.productionReadinessCheckpoints124to138.routeCount === 0 &&
+      report.productionReadinessCheckpoints124to138.activeRouteCountOnImport === 0 &&
+      report.productionReadinessCheckpoints124to138.productionExposedRouteCount === 0 &&
+      report.productionReadinessCheckpoints124to138.auditRef === 'not_persisted' &&
+      report.productionReadinessCheckpoints124to138.permissions.enforcesRbac === false &&
+      report.productionReadinessCheckpoints124to138.permissions.enforcesAbac === false &&
+      report.productionReadinessCheckpoints124to138.forbiddenMatches.length === 0 &&
+      report.productionReadinessCheckpoints124to138.safety.checkpointPackageImplemented === true &&
+      report.productionReadinessCheckpoints124to138.safety.taskAssignmentOwnershipRuntimeDecisionImplemented === true &&
+      report.productionReadinessCheckpoints124to138.safety.taskCompletionRuntimeDecisionImplemented === true &&
+      report.productionReadinessCheckpoints124to138.safety.workflowWorkerRuntimeDecisionImplemented === true &&
+      report.productionReadinessCheckpoints124to138.safety.eventRuntimeImplementationDecisionImplemented === true &&
+      report.productionReadinessCheckpoints124to138.safety.eventEnvelopeDurableStorageDecisionImplemented === true &&
+      report.productionReadinessCheckpoints124to138.safety.integrationArchitectureDecisionImplemented === true &&
+      report.productionReadinessCheckpoints124to138.safety.smartFhirReadOnlyIntegrationDecisionImplemented === true &&
+      report.productionReadinessCheckpoints124to138.safety.persistsTaskAssignments === false &&
+      report.productionReadinessCheckpoints124to138.safety.completesWorkflowTasks === false &&
+      report.productionReadinessCheckpoints124to138.safety.startsSlaTimers === false &&
+      report.productionReadinessCheckpoints124to138.safety.escalatesWork === false &&
+      report.productionReadinessCheckpoints124to138.safety.startsWorkflowWorker === false &&
+      report.productionReadinessCheckpoints124to138.safety.startsEventBus === false &&
+      report.productionReadinessCheckpoints124to138.safety.emitsEvents === false &&
+      report.productionReadinessCheckpoints124to138.safety.consumesEvents === false &&
+      report.productionReadinessCheckpoints124to138.safety.persistsEventEnvelopes === false &&
+      report.productionReadinessCheckpoints124to138.safety.executesReplayRuntime === false &&
+      report.productionReadinessCheckpoints124to138.safety.advancesWorkflowFromEvent === false &&
+      report.productionReadinessCheckpoints124to138.safety.callsFhirServer === false &&
+      report.productionReadinessCheckpoints124to138.safety.requestsOauthScopes === false &&
+      report.productionReadinessCheckpoints124to138.safety.readsPatientContext === false &&
+      report.productionReadinessCheckpoints124to138.safety.performsDatabaseAccess === false &&
+      report.productionReadinessCheckpoints124to138.safety.productBehaviorImplemented === false &&
+      validateProductionReadinessCheckpoints124to138().ok === true &&
       report.rbacEnforcementImplementationDecision.policy.status === 'resolved' &&
       report.rbacEnforcementImplementationDecision.policy.specGapId === 'SPEC_GAP-1173' &&
       report.rbacEnforcementImplementationDecision.rbacMatrixSummary.grantRowCount === 570 &&
@@ -8159,6 +8212,9 @@ export default Object.freeze({
   productionReadinessCheckpoints109to123Policy,
   productionReadinessCheckpoints109to123Safety,
   productionReadinessCheckpoints109to123DecisionMatrix,
+  productionReadinessCheckpoints124to138Policy,
+  productionReadinessCheckpoints124to138Safety,
+  productionReadinessCheckpoints124to138DecisionMatrix,
   apiRbacEnforcementImplementationDecisionPolicy,
   apiRbacEnforcementImplementationDecisionSafety,
   apiRbacEnforcementIdentityReadinessMatrix,
@@ -8278,6 +8334,7 @@ export default Object.freeze({
   buildRuntimeTransitionCheckpoints84to93Report,
   buildProductionReadinessCheckpoints94to108Report,
   buildProductionReadinessCheckpoints109to123Report,
+  buildProductionReadinessCheckpoints124to138Report,
   buildApiRbacEnforcementImplementationDecisionReport,
   buildApiAuditPersistenceImplementationDecisionReport,
   buildM07SyntheticTaskStateRuntimeReport,
@@ -8365,6 +8422,7 @@ export default Object.freeze({
   validateRuntimeTransitionCheckpoints84to93,
   validateProductionReadinessCheckpoints94to108,
   validateProductionReadinessCheckpoints109to123,
+  validateProductionReadinessCheckpoints124to138,
   validateApiRbacEnforcementImplementationDecision,
   validateApiAuditPersistenceImplementationDecision,
   validateM07SyntheticTaskStateRuntime,
