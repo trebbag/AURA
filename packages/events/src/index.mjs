@@ -1500,6 +1500,307 @@ export function validateSyntheticEventEnvelopePersistenceDecision() {
   });
 }
 
+export const syntheticEventEnvelopeDbSchemaDecisionSafety = Object.freeze({
+  syntheticDataOnly: true,
+  decisionPacketImplemented: true,
+  sourceSqlObjectsSelected: true,
+  tenantLabelDecisionDefined: true,
+  idempotencyBoundaryDefined: true,
+  resetRollbackBoundaryDefined: true,
+  auditBoundaryDefined: true,
+  eventBusBoundaryDefined: true,
+  databasePersistenceImplemented: false,
+  databaseClientConfigured: false,
+  liveDatabaseConnectionConfigured: false,
+  sqlMigrationAdded: false,
+  sqlStatementExecuted: false,
+  performsDatabaseAccess: false,
+  performsDatabaseReads: false,
+  performsDatabaseWrites: false,
+  startsEventBus: false,
+  registersProducers: false,
+  registersConsumers: false,
+  emitsEvents: false,
+  publishesEvents: false,
+  consumesEvents: false,
+  subscribesToEvents: false,
+  persistsDurableEventEnvelopes: false,
+  createsDeadLetters: false,
+  replaysEvents: false,
+  advancesWorkflowFromEvents: false,
+  persistsAuditRecords: false,
+  performsWorkflowRouting: false,
+  callsExternalSystems: false,
+  sendsPatientCommunications: false,
+  performsWriteback: false,
+  performsClinicalDecisioning: false,
+  performsBillingCodingOrClaimActions: false,
+  performsInfectionControlDecisioning: false,
+  performsAiBehavior: false,
+  productionBehaviorImplemented: false,
+  productBehaviorImplemented: false
+});
+
+export const syntheticEventEnvelopeDbSchemaDecisionPolicy = deepFreeze({
+  specGapId: 'SPEC_GAP-1165',
+  status: 'resolved',
+  selectedOption: 'option-1',
+  implementation: 'event_envelope_db_schema_decision_packet_only',
+  sourceSqlObjects: syntheticEventEnvelopeSourceSqlObjects,
+  selectedSourceSqlObjects: syntheticEventEnvelopeSourceSqlObjects,
+  deferredSourceSqlObjects: Object.freeze(['aura.m25_dead_letter_event', 'aura.m34_event_replay_job']),
+  tenantLabelPolicy: 'synthetic_tenant_reference_site_label_only_until_future_identity_mapping_spec_gap',
+  idempotencyPolicy: 'syntheticEventKey_process_local_only_until_future_durable_deduplication_spec_gap',
+  resetPolicy: 'process_local_reset_only_no_durable_cleanup',
+  rollbackPolicy: 'process_local_snapshot_restore_probe_only_no_database_rollback',
+  auditRefPolicy: 'not_persisted',
+  eventBusPolicy: 'event_names_are_catalog_metadata_no_event_bus_transport',
+  catalogEventCount: eventCatalog.length,
+  predecessorDecisionSpecGapId: syntheticEventEnvelopePersistenceDecisionPolicy.specGapId,
+  sourceArtifacts: Object.freeze([
+    'docs/spec-gaps/SPEC_GAP-1165-event-envelope-db-schema-decision.md',
+    'docs/spec-gaps/SPEC_GAP-1147-synthetic-event-envelope-persistence-decision.md',
+    'docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1.sql#aura.event_store',
+    'docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1.sql#aura.m26_event_envelope',
+    'docs/specs/v6_1/AURA_ClinicOS_Event_Catalog_v6_1.json',
+    'packages/events/src/index.mjs'
+  ]),
+  durablePersistenceAuthorized: false,
+  eventBusAuthorized: false,
+  implementationAuthorized: false,
+  safety: syntheticEventEnvelopeDbSchemaDecisionSafety
+});
+
+export const syntheticEventEnvelopeDbSchemaDecisionMatrix = deepFreeze([
+  {
+    category: 'source_objects',
+    decision: 'use_event_store_and_m26_event_envelope_as_schema_labels_only',
+    sourceReferences: syntheticEventEnvelopeSourceSqlObjects,
+    durableWriteAuthorized: false
+  },
+  {
+    category: 'tenant_labels',
+    decision: 'synthetic_tenant_reference_site_label_only',
+    sourceReferences: Object.freeze(['tenant_id']),
+    durableWriteAuthorized: false
+  },
+  {
+    category: 'idempotency',
+    decision: 'syntheticEventKey_is_process_local_idempotency_key',
+    sourceReferences: Object.freeze(['syntheticEventKey', 'idempotency_key']),
+    durableWriteAuthorized: false
+  },
+  {
+    category: 'reset_rollback',
+    decision: 'process_local_reset_and_snapshot_probe_only',
+    sourceReferences: Object.freeze(['reset_synthetic_events', 'rollback_probe']),
+    durableWriteAuthorized: false
+  },
+  {
+    category: 'audit_boundary',
+    decision: 'auditRef_not_persisted_no_audit_projection',
+    sourceReferences: Object.freeze(['auditRef']),
+    durableWriteAuthorized: false
+  },
+  {
+    category: 'event_bus_boundary',
+    decision: 'no_producer_consumer_transport_or_subscription',
+    sourceReferences: Object.freeze(['docs/specs/v6_1/AURA_ClinicOS_Event_Catalog_v6_1.json']),
+    durableWriteAuthorized: false
+  }
+]);
+
+export const syntheticEventEnvelopeSqlMigrationDecisionSafety = Object.freeze({
+  syntheticDataOnly: true,
+  decisionPacketImplemented: true,
+  noSqlMigrationDecisionImplemented: true,
+  sqlMigrationAdded: false,
+  sqlMigrationScaffoldAdded: false,
+  sqlStatementGenerated: false,
+  sqlStatementExecuted: false,
+  databaseClientConfigured: false,
+  liveDatabaseConnectionConfigured: false,
+  performsDatabaseAccess: false,
+  performsDatabaseReads: false,
+  performsDatabaseWrites: false,
+  startsEventBus: false,
+  registersProducers: false,
+  registersConsumers: false,
+  emitsEvents: false,
+  publishesEvents: false,
+  consumesEvents: false,
+  subscribesToEvents: false,
+  persistsDurableEventEnvelopes: false,
+  createsDeadLetters: false,
+  replaysEvents: false,
+  advancesWorkflowFromEvents: false,
+  persistsAuditRecords: false,
+  performsWorkflowRouting: false,
+  callsExternalSystems: false,
+  sendsPatientCommunications: false,
+  performsWriteback: false,
+  performsClinicalDecisioning: false,
+  performsBillingCodingOrClaimActions: false,
+  performsInfectionControlDecisioning: false,
+  performsAiBehavior: false,
+  productionBehaviorImplemented: false,
+  productBehaviorImplemented: false
+});
+
+export const syntheticEventEnvelopeSqlMigrationDecisionPolicy = deepFreeze({
+  specGapId: 'SPEC_GAP-1166',
+  status: 'resolved',
+  selectedOption: 'option-1',
+  implementation: 'event_envelope_no_sql_migration_decision_packet',
+  sourceSqlObjects: syntheticEventEnvelopeSourceSqlObjects,
+  migrationDecision: 'no_sql_migration_or_scaffold_in_this_tranche',
+  reason:
+    'checkpoint 75 is limited to process-local synthetic event-envelope state and dev-route review; durable event storage requires later tenant, audit, retention, rollback, dead-letter, replay, and event-bus decisions',
+  predecessorSpecGapId: syntheticEventEnvelopeDbSchemaDecisionPolicy.specGapId,
+  sourceArtifacts: Object.freeze([
+    'docs/spec-gaps/SPEC_GAP-1166-event-envelope-sql-migration-decision.md',
+    'docs/spec-gaps/SPEC_GAP-1165-event-envelope-db-schema-decision.md',
+    'docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1.sql#aura.event_store',
+    'docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1.sql#aura.m26_event_envelope',
+    'packages/events/src/index.mjs'
+  ]),
+  durablePersistenceAuthorized: false,
+  sqlMigrationAuthorized: false,
+  eventBusAuthorized: false,
+  implementationAuthorized: false,
+  safety: syntheticEventEnvelopeSqlMigrationDecisionSafety
+});
+
+export function buildSyntheticEventEnvelopeDbSchemaDecisionReport() {
+  const predecessorValidation = validateSyntheticEventEnvelopePersistenceDecision();
+  const forbiddenSubstrings = Object.freeze(['Jane Doe', 'MRN 123', 'DOB', 'SSN', 'phone', 'email', 'secret', 'token', 'clinical text', 'billing text']);
+  const serialized = JSON.stringify({
+    policy: syntheticEventEnvelopeDbSchemaDecisionPolicy,
+    matrix: syntheticEventEnvelopeDbSchemaDecisionMatrix
+  });
+
+  return deepFreeze({
+    sourceHealth: {
+      generatedSpecGaps: 0,
+      productBehaviorImplemented: false
+    },
+    policy: syntheticEventEnvelopeDbSchemaDecisionPolicy,
+    predecessorValidationOk: predecessorValidation.ok,
+    sourceSqlObjects: syntheticEventEnvelopeSourceSqlObjects,
+    decisionMatrix: syntheticEventEnvelopeDbSchemaDecisionMatrix,
+    catalogEventCount: eventCatalog.length,
+    forbiddenMatches: Object.freeze(forbiddenSubstrings.filter((substring) => serialized.toLowerCase().includes(substring.toLowerCase()))),
+    auditRef: 'not_persisted',
+    permissions: Object.freeze({
+      mode: 'visible_role_scaffolding_only',
+      enforcesRbac: false
+    }),
+    safety: syntheticEventEnvelopeDbSchemaDecisionSafety
+  });
+}
+
+export function validateSyntheticEventEnvelopeDbSchemaDecision() {
+  const report = buildSyntheticEventEnvelopeDbSchemaDecisionReport();
+  const errors = [];
+
+  if (report.policy.status !== 'resolved') errors.push('synthetic event envelope DB schema decision must be resolved');
+  if (report.policy.specGapId !== 'SPEC_GAP-1165') errors.push('synthetic event envelope DB schema decision must cite SPEC_GAP-1165');
+  if (report.predecessorValidationOk !== true) errors.push('predecessor event envelope persistence decision validation must pass');
+  if (report.sourceSqlObjects.length !== 2) errors.push('event envelope DB schema decision must select two source SQL objects');
+  if (report.decisionMatrix.length !== 6) errors.push('event envelope DB schema decision matrix must cover six categories');
+  if (report.catalogEventCount !== 211) errors.push('event catalog count must remain 211');
+  if (report.policy.durablePersistenceAuthorized !== false) errors.push('durable persistence must remain unauthorized');
+  if (report.policy.eventBusAuthorized !== false) errors.push('event bus must remain unauthorized');
+  if (report.policy.implementationAuthorized !== false) errors.push('event DB schema implementation must remain blocked');
+  if (report.auditRef !== 'not_persisted') errors.push('auditRef must remain not_persisted');
+  if (report.permissions.enforcesRbac !== false) errors.push('RBAC must remain visible role scaffolding only');
+  if (report.forbiddenMatches.length !== 0) errors.push(`synthetic event envelope DB schema decision echoed forbidden text: ${report.forbiddenMatches.join(', ')}`);
+
+  for (const [key, value] of Object.entries(syntheticEventEnvelopeDbSchemaDecisionSafety)) {
+    if (
+      key === 'syntheticDataOnly' ||
+      key === 'decisionPacketImplemented' ||
+      key === 'sourceSqlObjectsSelected' ||
+      key === 'tenantLabelDecisionDefined' ||
+      key === 'idempotencyBoundaryDefined' ||
+      key === 'resetRollbackBoundaryDefined' ||
+      key === 'auditBoundaryDefined' ||
+      key === 'eventBusBoundaryDefined'
+    ) {
+      if (value !== true) errors.push(`${key} must remain true`);
+    } else if (value !== false) {
+      errors.push(`${key} must remain false`);
+    }
+  }
+
+  return deepFreeze({
+    ok: errors.length === 0,
+    errors,
+    report
+  });
+}
+
+export function buildSyntheticEventEnvelopeSqlMigrationDecisionReport() {
+  const schemaValidation = validateSyntheticEventEnvelopeDbSchemaDecision();
+  const forbiddenSubstrings = Object.freeze(['Jane Doe', 'MRN 123', 'DOB', 'SSN', 'phone', 'email', 'secret', 'token', 'clinical text', 'billing text']);
+  const serialized = JSON.stringify({ policy: syntheticEventEnvelopeSqlMigrationDecisionPolicy });
+
+  return deepFreeze({
+    sourceHealth: {
+      generatedSpecGaps: 0,
+      productBehaviorImplemented: false
+    },
+    policy: syntheticEventEnvelopeSqlMigrationDecisionPolicy,
+    schemaDecisionValidationOk: schemaValidation.ok,
+    sourceSqlObjects: syntheticEventEnvelopeSourceSqlObjects,
+    migrationAdded: false,
+    migrationScaffoldAdded: false,
+    sqlGenerated: false,
+    sqlExecuted: false,
+    forbiddenMatches: Object.freeze(forbiddenSubstrings.filter((substring) => serialized.toLowerCase().includes(substring.toLowerCase()))),
+    auditRef: 'not_persisted',
+    permissions: Object.freeze({
+      mode: 'visible_role_scaffolding_only',
+      enforcesRbac: false
+    }),
+    safety: syntheticEventEnvelopeSqlMigrationDecisionSafety
+  });
+}
+
+export function validateSyntheticEventEnvelopeSqlMigrationDecision() {
+  const report = buildSyntheticEventEnvelopeSqlMigrationDecisionReport();
+  const errors = [];
+
+  if (report.policy.status !== 'resolved') errors.push('synthetic event envelope SQL migration decision must be resolved');
+  if (report.policy.specGapId !== 'SPEC_GAP-1166') errors.push('synthetic event envelope SQL migration decision must cite SPEC_GAP-1166');
+  if (report.schemaDecisionValidationOk !== true) errors.push('schema decision validation must pass before SQL migration decision');
+  if (report.migrationAdded !== false) errors.push('no SQL migration may be added in this tranche');
+  if (report.migrationScaffoldAdded !== false) errors.push('no SQL migration scaffold may be added in this tranche');
+  if (report.sqlGenerated !== false) errors.push('no SQL may be generated in this tranche');
+  if (report.sqlExecuted !== false) errors.push('no SQL may be executed in this tranche');
+  if (report.policy.sqlMigrationAuthorized !== false) errors.push('SQL migration must remain unauthorized');
+  if (report.policy.durablePersistenceAuthorized !== false) errors.push('durable persistence must remain unauthorized');
+  if (report.policy.eventBusAuthorized !== false) errors.push('event bus must remain unauthorized');
+  if (report.policy.implementationAuthorized !== false) errors.push('event SQL migration implementation must remain blocked');
+  if (report.auditRef !== 'not_persisted') errors.push('auditRef must remain not_persisted');
+  if (report.permissions.enforcesRbac !== false) errors.push('RBAC must remain visible role scaffolding only');
+  if (report.forbiddenMatches.length !== 0) errors.push(`synthetic event envelope SQL migration decision echoed forbidden text: ${report.forbiddenMatches.join(', ')}`);
+
+  for (const [key, value] of Object.entries(syntheticEventEnvelopeSqlMigrationDecisionSafety)) {
+    if (key === 'syntheticDataOnly' || key === 'decisionPacketImplemented' || key === 'noSqlMigrationDecisionImplemented') {
+      if (value !== true) errors.push(`${key} must remain true`);
+    } else if (value !== false) {
+      errors.push(`${key} must remain false`);
+    }
+  }
+
+  return deepFreeze({
+    ok: errors.length === 0,
+    errors,
+    report
+  });
+}
+
 function eventDatabaseDisabledBehaviorFlags() {
   return Object.freeze({
     liveDatabaseConnection: false,
@@ -2154,6 +2455,8 @@ export function buildEventContractReadinessReport() {
     syntheticEventRuntime: buildSyntheticEventRuntimeReport(),
     syntheticEventCatalogEnforcement: buildSyntheticEventCatalogEnforcementReport(),
     syntheticEventEnvelopePersistenceDecision: buildSyntheticEventEnvelopePersistenceDecisionReport(),
+    syntheticEventEnvelopeDbSchemaDecision: buildSyntheticEventEnvelopeDbSchemaDecisionReport(),
+    syntheticEventEnvelopeSqlMigrationDecision: buildSyntheticEventEnvelopeSqlMigrationDecisionReport(),
     syntheticEventEnvelopeDatabaseRepository: buildSyntheticEventEnvelopeDatabaseRepositoryReport(),
     syntheticEventDeadLetterReplayDecision: buildSyntheticEventDeadLetterReplayDecisionReport(),
     syntheticEventDeadLetterReplayPreview: buildSyntheticEventDeadLetterReplayPreviewReport(),
@@ -2244,6 +2547,23 @@ export function validateEventContractReadiness() {
       report.syntheticEventEnvelopePersistenceDecision.policy.durablePersistenceAuthorized === false &&
       report.syntheticEventEnvelopePersistenceDecision.policy.implementationAuthorized === false &&
       report.syntheticEventEnvelopePersistenceDecision.forbiddenMatches.length === 0 &&
+      report.syntheticEventEnvelopeDbSchemaDecision.policy.status === 'resolved' &&
+      report.syntheticEventEnvelopeDbSchemaDecision.policy.specGapId === 'SPEC_GAP-1165' &&
+      report.syntheticEventEnvelopeDbSchemaDecision.sourceSqlObjects.length === 2 &&
+      report.syntheticEventEnvelopeDbSchemaDecision.catalogEventCount === 211 &&
+      report.syntheticEventEnvelopeDbSchemaDecision.policy.eventBusAuthorized === false &&
+      report.syntheticEventEnvelopeDbSchemaDecision.policy.durablePersistenceAuthorized === false &&
+      report.syntheticEventEnvelopeDbSchemaDecision.policy.implementationAuthorized === false &&
+      report.syntheticEventEnvelopeDbSchemaDecision.forbiddenMatches.length === 0 &&
+      report.syntheticEventEnvelopeSqlMigrationDecision.policy.status === 'resolved' &&
+      report.syntheticEventEnvelopeSqlMigrationDecision.policy.specGapId === 'SPEC_GAP-1166' &&
+      report.syntheticEventEnvelopeSqlMigrationDecision.migrationAdded === false &&
+      report.syntheticEventEnvelopeSqlMigrationDecision.migrationScaffoldAdded === false &&
+      report.syntheticEventEnvelopeSqlMigrationDecision.sqlGenerated === false &&
+      report.syntheticEventEnvelopeSqlMigrationDecision.sqlExecuted === false &&
+      report.syntheticEventEnvelopeSqlMigrationDecision.policy.sqlMigrationAuthorized === false &&
+      report.syntheticEventEnvelopeSqlMigrationDecision.policy.implementationAuthorized === false &&
+      report.syntheticEventEnvelopeSqlMigrationDecision.forbiddenMatches.length === 0 &&
       report.syntheticEventEnvelopeDatabaseRepository.policy.status === 'resolved' &&
       report.syntheticEventEnvelopeDatabaseRepository.policy.specGapId === 'SPEC_GAP-1148' &&
       report.syntheticEventEnvelopeDatabaseRepository.sourceSqlObjects.length === 2 &&
@@ -2325,6 +2645,15 @@ export default Object.freeze({
   syntheticEventEnvelopePersistenceDecisionMatrix,
   buildSyntheticEventEnvelopePersistenceDecisionReport,
   validateSyntheticEventEnvelopePersistenceDecision,
+  syntheticEventEnvelopeDbSchemaDecisionPolicy,
+  syntheticEventEnvelopeDbSchemaDecisionSafety,
+  syntheticEventEnvelopeDbSchemaDecisionMatrix,
+  buildSyntheticEventEnvelopeDbSchemaDecisionReport,
+  validateSyntheticEventEnvelopeDbSchemaDecision,
+  syntheticEventEnvelopeSqlMigrationDecisionPolicy,
+  syntheticEventEnvelopeSqlMigrationDecisionSafety,
+  buildSyntheticEventEnvelopeSqlMigrationDecisionReport,
+  validateSyntheticEventEnvelopeSqlMigrationDecision,
   syntheticEventEnvelopeDatabaseRepositoryPolicy,
   syntheticEventEnvelopeDatabaseRepositorySafety,
   syntheticEventEnvelopeDatabaseRepository,

@@ -132,6 +132,8 @@ export interface EventContractReadinessReport {
   runtimeOwnership: typeof eventRuntimeOwnership;
   legacyEventAliasPolicy: LegacyEventAliasPolicy;
   syntheticEventRuntime: ReturnType<typeof buildSyntheticEventRuntimeReport>;
+  syntheticEventEnvelopeDbSchemaDecision: Readonly<Record<string, unknown>>;
+  syntheticEventEnvelopeSqlMigrationDecision: Readonly<Record<string, unknown>>;
   safety: typeof eventContractSafety;
 }
 
@@ -397,6 +399,15 @@ export declare function validateSyntheticEventRuntime(): Readonly<{
   eventBehaviorImplemented: false;
   productBehaviorImplemented: false;
 }>;
+export declare const syntheticEventEnvelopeDbSchemaDecisionPolicy: Readonly<Record<string, unknown>>;
+export declare const syntheticEventEnvelopeDbSchemaDecisionSafety: Readonly<Record<string, boolean>>;
+export declare const syntheticEventEnvelopeDbSchemaDecisionMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare function buildSyntheticEventEnvelopeDbSchemaDecisionReport(): Readonly<Record<string, unknown>>;
+export declare function validateSyntheticEventEnvelopeDbSchemaDecision(): Readonly<Record<string, unknown>>;
+export declare const syntheticEventEnvelopeSqlMigrationDecisionPolicy: Readonly<Record<string, unknown>>;
+export declare const syntheticEventEnvelopeSqlMigrationDecisionSafety: Readonly<Record<string, boolean>>;
+export declare function buildSyntheticEventEnvelopeSqlMigrationDecisionReport(): Readonly<Record<string, unknown>>;
+export declare function validateSyntheticEventEnvelopeSqlMigrationDecision(): Readonly<Record<string, unknown>>;
 export declare function validateEventEnvelope(envelope: unknown): EventValidationResult;
 export declare function buildEventContractReadinessReport(): EventContractReadinessReport;
 export declare function validateEventContractReadiness(): Readonly<{
@@ -449,6 +460,15 @@ declare const defaultExport: Readonly<{
   resetSyntheticEventRuntimeStore: typeof resetSyntheticEventRuntimeStore;
   buildSyntheticEventRuntimeReport: typeof buildSyntheticEventRuntimeReport;
   validateSyntheticEventRuntime: typeof validateSyntheticEventRuntime;
+  syntheticEventEnvelopeDbSchemaDecisionPolicy: typeof syntheticEventEnvelopeDbSchemaDecisionPolicy;
+  syntheticEventEnvelopeDbSchemaDecisionSafety: typeof syntheticEventEnvelopeDbSchemaDecisionSafety;
+  syntheticEventEnvelopeDbSchemaDecisionMatrix: typeof syntheticEventEnvelopeDbSchemaDecisionMatrix;
+  buildSyntheticEventEnvelopeDbSchemaDecisionReport: typeof buildSyntheticEventEnvelopeDbSchemaDecisionReport;
+  validateSyntheticEventEnvelopeDbSchemaDecision: typeof validateSyntheticEventEnvelopeDbSchemaDecision;
+  syntheticEventEnvelopeSqlMigrationDecisionPolicy: typeof syntheticEventEnvelopeSqlMigrationDecisionPolicy;
+  syntheticEventEnvelopeSqlMigrationDecisionSafety: typeof syntheticEventEnvelopeSqlMigrationDecisionSafety;
+  buildSyntheticEventEnvelopeSqlMigrationDecisionReport: typeof buildSyntheticEventEnvelopeSqlMigrationDecisionReport;
+  validateSyntheticEventEnvelopeSqlMigrationDecision: typeof validateSyntheticEventEnvelopeSqlMigrationDecision;
   validateEventEnvelope: typeof validateEventEnvelope;
   validateEventContractReadiness: typeof validateEventContractReadiness;
 }>;

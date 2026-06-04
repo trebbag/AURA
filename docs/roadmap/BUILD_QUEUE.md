@@ -122,11 +122,11 @@ These checkpoints are not module builds and do not authorize runtime behavior.
 | 69 | M07 browser dev-runtime DB-backed review path | Decide a browser-visible dev review path for DB-backed synthetic task state with local fallback and no production client transport | Synthetic UI / Dev Runtime Decision | Done |
 | 70 | M04 workflow DB schema decision | Decide schema usage, tenant labels, idempotency, audit, rollback, and no-worker policy for workflow/task persistence | Synthetic Database Decision | Done |
 | 71 | M04 workflow SQL migration decision | Decide whether to add a synthetic-only migration scaffold for M04 workflow/task source objects without live DB access | Synthetic Database Decision | Done |
-| 72 | M04 workflow DB adapter preview | Add import-only adapter preview evidence for DB-backed synthetic workflow/task state without executing SQL or routing workflows | Synthetic Database Harness | Review |
-| 73 | M04 dev route workflow DB-backed pilot | Decide and, if authorized, add localhost-only dev route review over synthetic workflow DB state without workers | Dev-Only Synthetic API | Queued |
-| 74 | Event envelope DB schema decision | Decide source object usage, tenant labels, idempotency, audit, rollback, and event-bus boundaries for event envelope persistence | Event Runtime Decision | Queued |
-| 75 | Event envelope SQL migration decision | Decide whether to add a synthetic-only migration scaffold for event envelope source objects without durable event storage | Event Runtime Decision | Queued |
-| 76 | Event dev route DB-backed synthetic pilot | Decide and, if authorized, add localhost-only event route review over synthetic DB state without producers or consumers | Dev-Only Synthetic Event Runtime | Queued |
+| 72 | M04 workflow DB adapter preview | Add import-only adapter preview evidence for DB-backed synthetic workflow/task state without executing SQL or routing workflows | Synthetic Database Harness | Done |
+| 73 | M04 dev route workflow DB-backed pilot | Decide and, if authorized, add localhost-only dev route review over synthetic workflow DB state without workers | Dev-Only Synthetic API | Done |
+| 74 | Event envelope DB schema decision | Decide source object usage, tenant labels, idempotency, audit, rollback, and event-bus boundaries for event envelope persistence | Event Runtime Decision | Done |
+| 75 | Event envelope SQL migration decision | Decide whether to add a synthetic-only migration scaffold for event envelope source objects without durable event storage | Event Runtime Decision | Done |
+| 76 | Event dev route DB-backed synthetic pilot | Decide and, if authorized, add localhost-only event route review over synthetic DB state without producers or consumers | Dev-Only Synthetic Event Runtime | Review |
 | 77 | Event dead-letter persistence decision | Decide storage, redaction, audit, retention, and no-replay policy before any dead-letter persistence | Event Runtime Decision | Queued |
 | 78 | Event replay job schema decision | Decide replay job source object usage, operator authorization, safety gates, and rollback before any replay job storage | Event Runtime Decision | Queued |
 | 79 | Event replay preview hardening | Harden import-only replay preview evidence without replay execution, dead-letter persistence, or workflow advancement | Import-only Synthetic Runtime | Queued |

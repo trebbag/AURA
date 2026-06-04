@@ -85,13 +85,23 @@ import {
   m04DevSyntheticWorkflowStateListenerPolicy,
   m04DevSyntheticWorkflowStateListenerSafety,
   m04DevSyntheticWorkflowStateRouteDescriptor,
+  m04DevSyntheticWorkflowDatabaseListenerPolicy,
+  m04DevSyntheticWorkflowDatabaseListenerSafety,
+  m04DevSyntheticWorkflowDatabaseRouteDescriptor,
   devSyntheticEventRuntimeListenerPolicy,
   devSyntheticEventRuntimeListenerSafety,
   devSyntheticEventRuntimeRouteDescriptor,
+  devSyntheticEventDatabaseListenerPolicy,
+  devSyntheticEventDatabaseListenerSafety,
+  devSyntheticEventDatabaseRouteDescriptor,
   syntheticEventCatalogEnforcementPolicy,
   syntheticEventCatalogEnforcementSafety,
   syntheticEventEnvelopePersistenceDecisionPolicy,
   syntheticEventEnvelopePersistenceDecisionSafety,
+  syntheticEventEnvelopeDbSchemaDecisionPolicy,
+  syntheticEventEnvelopeDbSchemaDecisionSafety,
+  syntheticEventEnvelopeSqlMigrationDecisionPolicy,
+  syntheticEventEnvelopeSqlMigrationDecisionSafety,
   syntheticEventEnvelopeDatabaseRepositoryPolicy,
   syntheticEventEnvelopeDatabaseRepositorySafety,
   syntheticEventDeadLetterReplayDecisionPolicy,
@@ -104,6 +114,12 @@ import {
   apiRuntimeTransitionNext20DecisionPackPolicy,
   apiRuntimeTransitionNext20DecisionPackSafety,
   apiRuntimeTransitionNext20DecisionQueue,
+  runtimeTransitionCheckpoints73to76Policy,
+  runtimeTransitionCheckpoints73to76Safety,
+  m04WorkflowDbBackedDevRoutePilot,
+  eventEnvelopeDbSchemaDecision,
+  eventEnvelopeSqlMigrationDecision,
+  eventEnvelopeDbBackedDevRoutePilot,
   apiAuditAccessLogPrerequisiteDecisionPack,
   apiAuditAccessLogPrerequisiteMatrix,
   apiAuthRbacRuntimePrerequisiteDecisionPack,
@@ -185,10 +201,16 @@ import {
   runM07SyntheticTaskStateDatabaseRollbackProbe,
   buildM04DevSyntheticWorkflowStateHttpResponse,
   buildM04DevSyntheticWorkflowStateListenerReport,
+  buildM04DevSyntheticWorkflowDatabaseHttpResponse,
+  buildM04DevSyntheticWorkflowDatabaseListenerReport,
   buildDevSyntheticEventRuntimeHttpResponse,
   buildDevSyntheticEventRuntimeListenerReport,
+  buildDevSyntheticEventDatabaseHttpResponse,
+  buildDevSyntheticEventDatabaseListenerReport,
   buildSyntheticEventCatalogEnforcementReport,
   buildSyntheticEventEnvelopePersistenceDecisionReport,
+  buildSyntheticEventEnvelopeDbSchemaDecisionReport,
+  buildSyntheticEventEnvelopeSqlMigrationDecisionReport,
   buildSyntheticEventEnvelopeDatabaseRepositoryReport,
   buildSyntheticEventDeadLetterReplayDecisionReport,
   buildSyntheticEventDeadLetterReplayPreviewReport,
@@ -206,13 +228,16 @@ import {
   buildApiDisabledValidationShellReport,
   buildApiResponseEnvelopePreview,
   buildApiStubRegistryReport,
+  buildRuntimeTransitionCheckpoints73to76Report,
   createApiDevHealthMetadataListener,
   createApiDevDashboardMetadataListener,
   createApiDevCombinedMetadataListener,
   createM07DevSyntheticTaskStateListener,
   createM07DevSyntheticTaskStateDatabaseListener,
   createM04DevSyntheticWorkflowStateListener,
+  createM04DevSyntheticWorkflowDatabaseListener,
   createDevSyntheticEventRuntimeListener,
+  createDevSyntheticEventDatabaseListener,
   createDisabledApiRuntimeShell,
   getApiOperationStub,
   getApiOperationStubsForModule,
@@ -257,11 +282,16 @@ import {
   validateApiSyntheticRuntimeRbacAuditPredecision,
   validateApiDevRouteRbacAuditMetadataHardening,
   validateApiRuntimeTransitionNext20DecisionPack,
+  validateRuntimeTransitionCheckpoints73to76,
   validateM04DevSyntheticWorkflowStateHardening,
   validateM04DevSyntheticWorkflowStateListener,
+  validateM04DevSyntheticWorkflowDatabaseListener,
   validateDevSyntheticEventRuntimeListener,
+  validateDevSyntheticEventDatabaseListener,
   validateSyntheticEventCatalogEnforcement,
   validateSyntheticEventEnvelopePersistenceDecision,
+  validateSyntheticEventEnvelopeDbSchemaDecision,
+  validateSyntheticEventEnvelopeSqlMigrationDecision,
   validateSyntheticEventEnvelopeDatabaseRepository,
   validateSyntheticEventDeadLetterReplayDecision,
   validateSyntheticEventDeadLetterReplayPreview,
@@ -3722,6 +3752,79 @@ assert.equal(m04DevHardeningReport.activeRouteCountOnImport, 0);
 assert.equal(m04DevHardeningReport.productionExposedRouteCount, 0);
 assert.deepEqual(m04DevHardeningReport.forbiddenMatches, []);
 
+assert.equal(m04DevSyntheticWorkflowDatabaseListenerPolicy.status, 'resolved');
+assert.equal(m04DevSyntheticWorkflowDatabaseListenerPolicy.specGapId, 'SPEC_GAP-1164');
+assert.equal(m04DevSyntheticWorkflowDatabaseListenerPolicy.productionExposureAuthorized, false);
+assert.equal(m04DevSyntheticWorkflowDatabaseListenerPolicy.cloudExposureAuthorized, false);
+assert.equal(m04DevSyntheticWorkflowDatabaseListenerPolicy.auditRefPolicy, 'not_persisted');
+assert.equal(m04DevSyntheticWorkflowDatabaseListenerSafety.syntheticDataOnly, true);
+assert.equal(m04DevSyntheticWorkflowDatabaseListenerSafety.devOnlyWorkflowDatabaseListenerImplemented, true);
+assert.equal(m04DevSyntheticWorkflowDatabaseListenerSafety.usesSyntheticDatabaseHarness, true);
+assert.equal(m04DevSyntheticWorkflowDatabaseListenerSafety.startsServerOnImport, false);
+assert.equal(m04DevSyntheticWorkflowDatabaseListenerSafety.canStartDevOnlyServerWhenExplicitlyCalled, true);
+assert.equal(m04DevSyntheticWorkflowDatabaseListenerSafety.bindsOnlyLocalhost, true);
+assert.equal(m04DevSyntheticWorkflowDatabaseListenerSafety.productionExposureAuthorized, false);
+assert.equal(m04DevSyntheticWorkflowDatabaseListenerSafety.liveDatabaseConnectionConfigured, false);
+assert.equal(m04DevSyntheticWorkflowDatabaseListenerSafety.performsDatabaseAccess, false);
+assert.equal(m04DevSyntheticWorkflowDatabaseListenerSafety.performsDatabaseReads, false);
+assert.equal(m04DevSyntheticWorkflowDatabaseListenerSafety.performsDatabaseWrites, false);
+assert.equal(m04DevSyntheticWorkflowDatabaseListenerSafety.sqlMigrationAdded, false);
+assert.equal(m04DevSyntheticWorkflowDatabaseListenerSafety.sqlStatementExecuted, false);
+assert.equal(m04DevSyntheticWorkflowDatabaseListenerSafety.persistsAuditRecords, false);
+assert.equal(m04DevSyntheticWorkflowDatabaseListenerSafety.emitsEvents, false);
+assert.equal(m04DevSyntheticWorkflowDatabaseListenerSafety.consumesEvents, false);
+assert.equal(m04DevSyntheticWorkflowDatabaseListenerSafety.performsWorkflowRouting, false);
+assert.equal(m04DevSyntheticWorkflowDatabaseListenerSafety.startsWorker, false);
+assert.equal(m04DevSyntheticWorkflowDatabaseListenerSafety.sendsPatientCommunications, false);
+assert.equal(m04DevSyntheticWorkflowDatabaseListenerSafety.productBehaviorImplemented, false);
+assert.equal(m04DevSyntheticWorkflowDatabaseRouteDescriptor.path, '/__aura/dev/m04/synthetic-workflow-db');
+assert.deepEqual(m04DevSyntheticWorkflowDatabaseRouteDescriptor.methods, ['GET', 'POST', 'DELETE']);
+assert.equal(m04DevSyntheticWorkflowDatabaseRouteDescriptor.registeredOnImport, false);
+assert.equal(m04DevSyntheticWorkflowDatabaseRouteDescriptor.registeredWhenDevListenerExplicitlyStarted, true);
+
+const m04DevWorkflowDbReport = buildM04DevSyntheticWorkflowDatabaseListenerReport();
+assert.equal(validateM04DevSyntheticWorkflowDatabaseListener().ok, true);
+assert.equal(report.m04DevSyntheticWorkflowDatabaseListener.policy.status, 'resolved');
+assert.equal(m04DevWorkflowDbReport.routeCount, 1);
+assert.equal(m04DevWorkflowDbReport.readResponse.statusCode, 200);
+assert.equal(m04DevWorkflowDbReport.startResponse.statusCode, 200);
+assert.equal(m04DevWorkflowDbReport.repeatedStartResponse.statusCode, 200);
+assert.equal(m04DevWorkflowDbReport.assignResponse.statusCode, 200);
+assert.equal(m04DevWorkflowDbReport.completeResponse.statusCode, 200);
+assert.equal(m04DevWorkflowDbReport.repeatedCompleteResponse.statusCode, 200);
+assert.equal(m04DevWorkflowDbReport.resetResponse.statusCode, 200);
+assert.equal(m04DevWorkflowDbReport.unknownTaskResponse.statusCode, 400);
+assert.equal(m04DevWorkflowDbReport.unsupportedActionResponse.statusCode, 400);
+assert.equal(m04DevWorkflowDbReport.unsupportedFieldResponse.statusCode, 400);
+assert.equal(m04DevWorkflowDbReport.unknownRouteResponse.statusCode, 404);
+assert.equal(m04DevWorkflowDbReport.unsupportedMethodResponse.statusCode, 405);
+assert.equal(m04DevWorkflowDbReport.queryResponse.statusCode, 400);
+assert.equal(m04DevWorkflowDbReport.workflowRunRowCountAfterRepeat, 1);
+assert.equal(m04DevWorkflowDbReport.outcomeRowCountAfterRepeat, 1);
+assert.equal(m04DevWorkflowDbReport.idempotencyRecordCountAfterRepeat, 3);
+assert.equal(m04DevWorkflowDbReport.resetCompletedTaskCount, 0);
+assert.deepEqual(m04DevWorkflowDbReport.forbiddenMatches, []);
+assert.equal(m04DevWorkflowDbReport.completeResponse.envelope.auditRef, 'not_persisted');
+assert.equal(m04DevWorkflowDbReport.completeResponse.envelope.permissions.enforcesRbac, false);
+
+const m04DevDbReadResponse = buildM04DevSyntheticWorkflowDatabaseHttpResponse({
+  method: 'GET',
+  path: '/__aura/dev/m04/synthetic-workflow-db'
+});
+assert.equal(m04DevDbReadResponse.statusCode, 200);
+assert.equal(m04DevDbReadResponse.envelope.data.taskRowCount, 3);
+
+const m04DevDbUnsupportedFieldResponse = buildM04DevSyntheticWorkflowDatabaseHttpResponse({
+  method: 'POST',
+  path: '/__aura/dev/m04/synthetic-workflow-db',
+  hasBody: true,
+  body: { action: 'read_workflow_snapshot', patientName: 'Jane Doe' }
+});
+const m04DevDbUnsupportedFieldJson = JSON.stringify(m04DevDbUnsupportedFieldResponse);
+assert.equal(m04DevDbUnsupportedFieldResponse.statusCode, 400);
+assert(!m04DevDbUnsupportedFieldJson.includes('Jane Doe'));
+assert(!m04DevDbUnsupportedFieldJson.includes('patientName'));
+
 assert.equal(devSyntheticEventRuntimeListenerPolicy.status, 'resolved');
 assert.equal(devSyntheticEventRuntimeListenerPolicy.specGapId, 'SPEC_GAP-1136');
 assert.equal(devSyntheticEventRuntimeListenerPolicy.productionExposureAuthorized, false);
@@ -3809,6 +3912,86 @@ assert.equal(devEventNoisyRouteResponse.statusCode, 404);
 assert(!devEventNoisyRouteJson.includes('Jane-Doe'));
 assert(!devEventNoisyRouteJson.includes('MRN-123'));
 
+assert.equal(devSyntheticEventDatabaseListenerPolicy.status, 'resolved');
+assert.equal(devSyntheticEventDatabaseListenerPolicy.specGapId, 'SPEC_GAP-1167');
+assert.equal(devSyntheticEventDatabaseListenerPolicy.productionExposureAuthorized, false);
+assert.equal(devSyntheticEventDatabaseListenerPolicy.cloudExposureAuthorized, false);
+assert.equal(devSyntheticEventDatabaseListenerPolicy.auditRefPolicy, 'not_persisted');
+assert.equal(devSyntheticEventDatabaseListenerSafety.syntheticDataOnly, true);
+assert.equal(devSyntheticEventDatabaseListenerSafety.devOnlySyntheticEventDatabaseListenerImplemented, true);
+assert.equal(devSyntheticEventDatabaseListenerSafety.usesSyntheticDatabaseHarness, true);
+assert.equal(devSyntheticEventDatabaseListenerSafety.startsServerOnImport, false);
+assert.equal(devSyntheticEventDatabaseListenerSafety.canStartDevOnlyServerWhenExplicitlyCalled, true);
+assert.equal(devSyntheticEventDatabaseListenerSafety.bindsOnlyLocalhost, true);
+assert.equal(devSyntheticEventDatabaseListenerSafety.productionExposureAuthorized, false);
+assert.equal(devSyntheticEventDatabaseListenerSafety.startsEventBus, false);
+assert.equal(devSyntheticEventDatabaseListenerSafety.registersProducers, false);
+assert.equal(devSyntheticEventDatabaseListenerSafety.registersConsumers, false);
+assert.equal(devSyntheticEventDatabaseListenerSafety.emitsEvents, false);
+assert.equal(devSyntheticEventDatabaseListenerSafety.publishesEvents, false);
+assert.equal(devSyntheticEventDatabaseListenerSafety.consumesEvents, false);
+assert.equal(devSyntheticEventDatabaseListenerSafety.subscribesToEvents, false);
+assert.equal(devSyntheticEventDatabaseListenerSafety.persistsDurableEventEnvelopes, false);
+assert.equal(devSyntheticEventDatabaseListenerSafety.createsDeadLetters, false);
+assert.equal(devSyntheticEventDatabaseListenerSafety.replaysEvents, false);
+assert.equal(devSyntheticEventDatabaseListenerSafety.advancesWorkflowFromEvents, false);
+assert.equal(devSyntheticEventDatabaseListenerSafety.liveDatabaseConnectionConfigured, false);
+assert.equal(devSyntheticEventDatabaseListenerSafety.performsDatabaseAccess, false);
+assert.equal(devSyntheticEventDatabaseListenerSafety.performsDatabaseReads, false);
+assert.equal(devSyntheticEventDatabaseListenerSafety.performsDatabaseWrites, false);
+assert.equal(devSyntheticEventDatabaseListenerSafety.sqlMigrationAdded, false);
+assert.equal(devSyntheticEventDatabaseListenerSafety.sqlStatementExecuted, false);
+assert.equal(devSyntheticEventDatabaseListenerSafety.productBehaviorImplemented, false);
+assert.equal(devSyntheticEventDatabaseRouteDescriptor.path, '/__aura/dev/events/synthetic-event-db');
+assert.deepEqual(devSyntheticEventDatabaseRouteDescriptor.methods, ['GET', 'POST', 'DELETE']);
+assert.equal(devSyntheticEventDatabaseRouteDescriptor.registeredOnImport, false);
+assert.equal(devSyntheticEventDatabaseRouteDescriptor.registeredWhenDevListenerExplicitlyStarted, true);
+assert.equal(devSyntheticEventDatabaseRouteDescriptor.catalogEventCount, 211);
+
+const devEventDbReport = buildDevSyntheticEventDatabaseListenerReport();
+assert.equal(validateDevSyntheticEventDatabaseListener().ok, true);
+assert.equal(report.devSyntheticEventDatabaseListener.policy.status, 'resolved');
+assert.equal(devEventDbReport.routeCount, 1);
+assert.equal(devEventDbReport.readResponse.statusCode, 200);
+assert.equal(devEventDbReport.recordResponse.statusCode, 200);
+assert.equal(devEventDbReport.repeatedRecordResponse.statusCode, 200);
+assert.equal(devEventDbReport.legacyAliasResponse.statusCode, 400);
+assert.equal(devEventDbReport.unknownEventResponse.statusCode, 400);
+assert.equal(devEventDbReport.unsupportedActionResponse.statusCode, 400);
+assert.equal(devEventDbReport.unsupportedFieldResponse.statusCode, 400);
+assert.equal(devEventDbReport.unknownRouteResponse.statusCode, 404);
+assert.equal(devEventDbReport.unsupportedMethodResponse.statusCode, 405);
+assert.equal(devEventDbReport.queryResponse.statusCode, 400);
+assert.equal(devEventDbReport.resetResponse.statusCode, 200);
+assert.equal(devEventDbReport.idempotentEventEnvelopeRowCount, 1);
+assert.equal(devEventDbReport.idempotentRecordCount, 1);
+assert.equal(devEventDbReport.resetEventEnvelopeRowCount, 0);
+assert.deepEqual(devEventDbReport.forbiddenMatches, []);
+assert.equal(devEventDbReport.recordResponse.envelope.auditRef, 'not_persisted');
+assert.equal(devEventDbReport.recordResponse.envelope.permissions.enforcesRbac, false);
+assert.equal(devEventDbReport.recordResponse.envelope.data.disabledBehaviorFlags.emitsEvents, false);
+assert.equal(devEventDbReport.recordResponse.envelope.data.disabledBehaviorFlags.consumesEvents, false);
+assert.equal(devEventDbReport.recordResponse.envelope.data.disabledBehaviorFlags.persistsDurableEventEnvelopes, false);
+assert.equal(devEventDbReport.recordResponse.envelope.data.disabledBehaviorFlags.advancesWorkflowFromEvents, false);
+
+const devEventDbReadResponse = buildDevSyntheticEventDatabaseHttpResponse({
+  method: 'GET',
+  path: '/__aura/dev/events/synthetic-event-db'
+});
+assert.equal(devEventDbReadResponse.statusCode, 200);
+assert.equal(devEventDbReadResponse.envelope.data.catalogEventCount, 211);
+
+const devEventDbUnsupportedFieldResponse = buildDevSyntheticEventDatabaseHttpResponse({
+  method: 'POST',
+  path: '/__aura/dev/events/synthetic-event-db',
+  hasBody: true,
+  body: { action: 'read_event_snapshot', patientName: 'Jane Doe' }
+});
+const devEventDbUnsupportedFieldJson = JSON.stringify(devEventDbUnsupportedFieldResponse);
+assert.equal(devEventDbUnsupportedFieldResponse.statusCode, 400);
+assert(!devEventDbUnsupportedFieldJson.includes('Jane Doe'));
+assert(!devEventDbUnsupportedFieldJson.includes('patientName'));
+
 assert.equal(syntheticEventCatalogEnforcementPolicy.status, 'resolved');
 assert.equal(syntheticEventCatalogEnforcementPolicy.specGapId, 'SPEC_GAP-1146');
 assert.equal(syntheticEventCatalogEnforcementPolicy.catalogEventCount, 211);
@@ -3851,6 +4034,54 @@ assert.equal(report.syntheticEventEnvelopePersistenceDecision.policy.status, 're
 assert.equal(eventPersistenceDecisionReport.sourceSqlObjects.length, 2);
 assert.equal(eventPersistenceDecisionReport.decisionMatrix.length, 7);
 assert.deepEqual(eventPersistenceDecisionReport.forbiddenMatches, []);
+
+assert.equal(syntheticEventEnvelopeDbSchemaDecisionPolicy.status, 'resolved');
+assert.equal(syntheticEventEnvelopeDbSchemaDecisionPolicy.specGapId, 'SPEC_GAP-1165');
+assert.equal(syntheticEventEnvelopeDbSchemaDecisionPolicy.sourceSqlObjects.length, 2);
+assert.equal(syntheticEventEnvelopeDbSchemaDecisionPolicy.eventBusAuthorized, false);
+assert.equal(syntheticEventEnvelopeDbSchemaDecisionPolicy.durablePersistenceAuthorized, false);
+assert.equal(syntheticEventEnvelopeDbSchemaDecisionPolicy.implementationAuthorized, false);
+assert.equal(syntheticEventEnvelopeDbSchemaDecisionSafety.syntheticDataOnly, true);
+assert.equal(syntheticEventEnvelopeDbSchemaDecisionSafety.sourceSqlObjectsSelected, true);
+assert.equal(syntheticEventEnvelopeDbSchemaDecisionSafety.tenantLabelDecisionDefined, true);
+assert.equal(syntheticEventEnvelopeDbSchemaDecisionSafety.idempotencyBoundaryDefined, true);
+assert.equal(syntheticEventEnvelopeDbSchemaDecisionSafety.performsDatabaseAccess, false);
+assert.equal(syntheticEventEnvelopeDbSchemaDecisionSafety.startsEventBus, false);
+assert.equal(syntheticEventEnvelopeDbSchemaDecisionSafety.emitsEvents, false);
+assert.equal(syntheticEventEnvelopeDbSchemaDecisionSafety.consumesEvents, false);
+assert.equal(syntheticEventEnvelopeDbSchemaDecisionSafety.productBehaviorImplemented, false);
+
+const eventDbSchemaDecisionReport = buildSyntheticEventEnvelopeDbSchemaDecisionReport();
+assert.equal(validateSyntheticEventEnvelopeDbSchemaDecision().ok, true);
+assert.equal(report.syntheticEventEnvelopeDbSchemaDecision.policy.status, 'resolved');
+assert.equal(eventDbSchemaDecisionReport.sourceSqlObjects.length, 2);
+assert.equal(eventDbSchemaDecisionReport.decisionMatrix.length, 6);
+assert.equal(eventDbSchemaDecisionReport.catalogEventCount, 211);
+assert.deepEqual(eventDbSchemaDecisionReport.forbiddenMatches, []);
+
+assert.equal(syntheticEventEnvelopeSqlMigrationDecisionPolicy.status, 'resolved');
+assert.equal(syntheticEventEnvelopeSqlMigrationDecisionPolicy.specGapId, 'SPEC_GAP-1166');
+assert.equal(syntheticEventEnvelopeSqlMigrationDecisionPolicy.sqlMigrationAuthorized, false);
+assert.equal(syntheticEventEnvelopeSqlMigrationDecisionPolicy.durablePersistenceAuthorized, false);
+assert.equal(syntheticEventEnvelopeSqlMigrationDecisionPolicy.eventBusAuthorized, false);
+assert.equal(syntheticEventEnvelopeSqlMigrationDecisionPolicy.implementationAuthorized, false);
+assert.equal(syntheticEventEnvelopeSqlMigrationDecisionSafety.syntheticDataOnly, true);
+assert.equal(syntheticEventEnvelopeSqlMigrationDecisionSafety.noSqlMigrationDecisionImplemented, true);
+assert.equal(syntheticEventEnvelopeSqlMigrationDecisionSafety.sqlMigrationAdded, false);
+assert.equal(syntheticEventEnvelopeSqlMigrationDecisionSafety.sqlMigrationScaffoldAdded, false);
+assert.equal(syntheticEventEnvelopeSqlMigrationDecisionSafety.sqlStatementGenerated, false);
+assert.equal(syntheticEventEnvelopeSqlMigrationDecisionSafety.sqlStatementExecuted, false);
+assert.equal(syntheticEventEnvelopeSqlMigrationDecisionSafety.performsDatabaseAccess, false);
+assert.equal(syntheticEventEnvelopeSqlMigrationDecisionSafety.productBehaviorImplemented, false);
+
+const eventSqlMigrationDecisionReport = buildSyntheticEventEnvelopeSqlMigrationDecisionReport();
+assert.equal(validateSyntheticEventEnvelopeSqlMigrationDecision().ok, true);
+assert.equal(report.syntheticEventEnvelopeSqlMigrationDecision.policy.status, 'resolved');
+assert.equal(eventSqlMigrationDecisionReport.migrationAdded, false);
+assert.equal(eventSqlMigrationDecisionReport.migrationScaffoldAdded, false);
+assert.equal(eventSqlMigrationDecisionReport.sqlGenerated, false);
+assert.equal(eventSqlMigrationDecisionReport.sqlExecuted, false);
+assert.deepEqual(eventSqlMigrationDecisionReport.forbiddenMatches, []);
 
 assert.equal(syntheticEventEnvelopeDatabaseRepositoryPolicy.status, 'resolved');
 assert.equal(syntheticEventEnvelopeDatabaseRepositoryPolicy.specGapId, 'SPEC_GAP-1148');
@@ -4078,6 +4309,58 @@ assert.equal(next20DecisionPackReport.queueItemCount, 20);
 assert.equal(next20DecisionPackReport.previousCheckpointValidations.correlationPreviewOk, true);
 assert.equal(next20DecisionPackReport.previousCheckpointValidations.rbacAuditPredecisionOk, true);
 assert.equal(next20DecisionPackReport.previousCheckpointValidations.devRouteMetadataHardeningOk, true);
+
+assert.equal(runtimeTransitionCheckpoints73to76Policy.status, 'resolved');
+assert.deepEqual(runtimeTransitionCheckpoints73to76Policy.specGapRange, [
+  'SPEC_GAP-1164',
+  'SPEC_GAP-1165',
+  'SPEC_GAP-1166',
+  'SPEC_GAP-1167'
+]);
+assert.equal(runtimeTransitionCheckpoints73to76Safety.syntheticDataOnly, true);
+assert.equal(runtimeTransitionCheckpoints73to76Safety.checkpointPackageImplemented, true);
+assert.equal(runtimeTransitionCheckpoints73to76Safety.m04WorkflowDbDevRouteReviewImplemented, true);
+assert.equal(runtimeTransitionCheckpoints73to76Safety.eventEnvelopeDbSchemaDecisionImplemented, true);
+assert.equal(runtimeTransitionCheckpoints73to76Safety.eventEnvelopeSqlMigrationDecisionImplemented, true);
+assert.equal(runtimeTransitionCheckpoints73to76Safety.eventEnvelopeDbDevRouteReviewImplemented, true);
+assert.equal(runtimeTransitionCheckpoints73to76Safety.liveDatabaseConnectionConfigured, false);
+assert.equal(runtimeTransitionCheckpoints73to76Safety.performsDatabaseAccess, false);
+assert.equal(runtimeTransitionCheckpoints73to76Safety.sqlMigrationAdded, false);
+assert.equal(runtimeTransitionCheckpoints73to76Safety.sqlStatementExecuted, false);
+assert.equal(runtimeTransitionCheckpoints73to76Safety.startsEventBus, false);
+assert.equal(runtimeTransitionCheckpoints73to76Safety.emitsEvents, false);
+assert.equal(runtimeTransitionCheckpoints73to76Safety.consumesEvents, false);
+assert.equal(runtimeTransitionCheckpoints73to76Safety.startsWorker, false);
+assert.equal(runtimeTransitionCheckpoints73to76Safety.performsWorkflowRouting, false);
+assert.equal(runtimeTransitionCheckpoints73to76Safety.productBehaviorImplemented, false);
+assert.equal(m04WorkflowDbBackedDevRoutePilot.specGapId, 'SPEC_GAP-1164');
+assert.equal(m04WorkflowDbBackedDevRoutePilot.productionExposureAuthorized, false);
+assert.equal(m04WorkflowDbBackedDevRoutePilot.workflowRoutingAuthorized, false);
+assert.equal(eventEnvelopeDbSchemaDecision.specGapId, 'SPEC_GAP-1165');
+assert.equal(eventEnvelopeDbSchemaDecision.selectedSourceSqlObjects.length, 2);
+assert.equal(eventEnvelopeDbSchemaDecision.eventBusAuthorized, false);
+assert.equal(eventEnvelopeSqlMigrationDecision.specGapId, 'SPEC_GAP-1166');
+assert.equal(eventEnvelopeSqlMigrationDecision.sqlMigrationAdded, false);
+assert.equal(eventEnvelopeSqlMigrationDecision.sqlStatementExecuted, false);
+assert.equal(eventEnvelopeDbBackedDevRoutePilot.specGapId, 'SPEC_GAP-1167');
+assert.equal(eventEnvelopeDbBackedDevRoutePilot.eventBusAuthorized, false);
+assert.equal(eventEnvelopeDbBackedDevRoutePilot.durableEventStorageAuthorized, false);
+
+const checkpoint73to76Report = buildRuntimeTransitionCheckpoints73to76Report();
+assert.equal(validateRuntimeTransitionCheckpoints73to76().ok, true);
+assert.equal(report.runtimeTransitionCheckpoints73to76.policy.status, 'resolved');
+assert.equal(checkpoint73to76Report.routeCount, 2);
+assert.equal(checkpoint73to76Report.explicitStartDevRouteCount, 2);
+assert.equal(checkpoint73to76Report.activeRouteCountOnImport, 0);
+assert.equal(checkpoint73to76Report.productionExposedRouteCount, 0);
+assert.equal(checkpoint73to76Report.catalogEventCount, 211);
+assert.equal(checkpoint73to76Report.checkpointValidations.m04DevRoute.ok, true);
+assert.equal(checkpoint73to76Report.checkpointValidations.eventSchemaDecision.ok, true);
+assert.equal(checkpoint73to76Report.checkpointValidations.eventSqlMigrationDecision.ok, true);
+assert.equal(checkpoint73to76Report.checkpointValidations.eventDevRoute.ok, true);
+assert.deepEqual(checkpoint73to76Report.forbiddenMatches, []);
+assert.equal(checkpoint73to76Report.auditRef, 'not_persisted');
+assert.equal(checkpoint73to76Report.permissions.enforcesRbac, false);
 
 const healthStub = getApiOperationStub('getApiV61M07Health');
 assert.equal(healthStub?.operationId, 'getApiV61M07Health');

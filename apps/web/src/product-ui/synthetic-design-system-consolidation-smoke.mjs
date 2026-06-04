@@ -131,7 +131,8 @@ assert(
     currentActiveBuild.includes('M04 synthetic workflow/task database harness') ||
     currentActiveBuild.includes('import-only event-to-workflow correlation preview') ||
     currentActiveBuild.includes('M07 synthetic task DB-backed review segment') ||
-    currentActiveBuild.includes('M04 synthetic workflow DB adapter preview segment')
+    currentActiveBuild.includes('M04 synthetic workflow DB adapter preview segment') ||
+    currentActiveBuild.includes('explicit-start synthetic dev route pilots and event envelope persistence decisions')
 );
 assert(currentActiveBuild.includes('Forbidden runtime actions remain blocked') || currentActiveBuild.includes('Explicitly not active'));
 
