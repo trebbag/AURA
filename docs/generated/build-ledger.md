@@ -1,6 +1,6 @@
 # AURA Build Ledger
 
-Generated/updated: 2026-05-18
+Generated/updated: 2026-06-04
 
 This ledger is an operational build-control artifact for the autonomous orchestrator. It does not authorize product behavior beyond the repository source-of-truth artifacts.
 
@@ -21,9 +21,107 @@ All real runtime side effects remain disabled until later approved runtime phase
 
 The build ledger records checkpoints, but it does not override the active roadmap files.
 
-## Runtime Transition Checkpoint 72: M04 Synthetic Workflow DB Adapter Preview Segment
+## Runtime Transition Checkpoints 73-76 and Frontend UI/UX Completeness Audit
 
 Status: Review.
+
+Branch / PR stack:
+- Current branch: `codex/aura-runtime-checkpoints-73-76-ui-audit`.
+- PR #32 was merged into `main` at merge commit `83d4f7fa9492cf72f265e05c85ccf2a950859115` before this branch was created.
+
+Build queue evidence:
+- Checkpoint 72 is marked `Done`.
+- Checkpoints 73-75 are marked `Done`.
+- Checkpoint 76 is marked `Review`.
+- Checkpoints 77-84 remain `Queued`.
+
+Changed files for this checkpoint:
+- `apps/api/src/m04-dev-synthetic-workflow-db-listener.mjs`
+- `apps/api/src/dev-synthetic-event-db-listener.mjs`
+- `apps/api/src/runtime-transition-checkpoints-73-76.mjs`
+- `apps/api/src/index.mjs`
+- `apps/api/src/index.d.ts`
+- `apps/api/src/api-stubs-smoke.mjs`
+- `apps/api/package.json`
+- `packages/events/src/index.mjs`
+- `packages/events/src/index.d.ts`
+- `packages/events/src/event-contracts-smoke.mjs`
+- `apps/web/src/product-ui/frontend-ui-ux-completeness-audit-smoke.mjs`
+- `apps/web/src/product-ui/commercial-readiness-rebaseline-smoke.mjs`
+- `apps/web/src/product-ui/level3-frontend-hardening-smoke.mjs`
+- `apps/web/src/product-ui/level3-responsive-visual-matrix-smoke.mjs`
+- `apps/web/src/product-ui/synthetic-design-system-consolidation-smoke.mjs`
+- `docs/design/FRONTEND_UI_UX_COMPLETENESS_AUDIT.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/COMMERCIAL_READINESS_CHECKLIST.md`
+- `docs/spec-gaps/SPEC_GAP-1164-m04-dev-route-workflow-db-backed-pilot.md`
+- `docs/spec-gaps/SPEC_GAP-1165-event-envelope-db-schema-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1166-event-envelope-sql-migration-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1167-event-dev-route-db-backed-synthetic-pilot.md`
+- `docs/generated/build-ledger.md`
+
+Implementation evidence:
+- Added `SPEC_GAP-1164`, selecting Option 1 for an explicit-start localhost-only M04 workflow DB-backed synthetic dev route over process-local state.
+- Added `apps/api/src/m04-dev-synthetic-workflow-db-listener.mjs` with `createM04DevSyntheticWorkflowDatabaseListener()`, `buildM04DevSyntheticWorkflowDatabaseListenerReport()`, and `validateM04DevSyntheticWorkflowDatabaseListener()`.
+- Added `SPEC_GAP-1165`, selecting Option 1 for synthetic event envelope DB schema labels, tenant labels, idempotency labels, audit boundary, rollback boundary, and no-event-bus policy.
+- Added `SPEC_GAP-1166`, selecting Option 1 for no synthetic event-envelope SQL migration file, migration scaffold, SQL generation, or SQL execution in this tranche.
+- Extended `packages/events/src/index.mjs` with `buildSyntheticEventEnvelopeDbSchemaDecisionReport()`, `validateSyntheticEventEnvelopeDbSchemaDecision()`, `buildSyntheticEventEnvelopeSqlMigrationDecisionReport()`, and `validateSyntheticEventEnvelopeSqlMigrationDecision()`.
+- Added `SPEC_GAP-1167`, selecting Option 1 for an explicit-start localhost-only synthetic event DB-backed dev route over process-local event envelope state.
+- Added `apps/api/src/dev-synthetic-event-db-listener.mjs` with `createDevSyntheticEventDatabaseListener()`, `buildDevSyntheticEventDatabaseListenerReport()`, and `validateDevSyntheticEventDatabaseListener()`.
+- Added `apps/api/src/runtime-transition-checkpoints-73-76.mjs` with `buildRuntimeTransitionCheckpoints73to76Report()` and `validateRuntimeTransitionCheckpoints73to76()`.
+- Updated API and event smoke coverage for checkpoint 73-76 reports, idempotency, PHI-safe unknown input handling, unsupported action/path/field handling, no start on import, no production exposure, and blocked runtime behavior.
+- Added `docs/design/FRONTEND_UI_UX_COMPLETENESS_AUDIT.md` and `apps/web/src/product-ui/frontend-ui-ux-completeness-audit-smoke.mjs`.
+- Updated active-build smoke allowlists so product/frontend review smokes recognize the checkpoint 73-76 active-build label while preserving runtime-boundary checks.
+
+Frontend UI/UX audit conclusion:
+- The source-backed planned frontend baseline is present: 36 modules, 180 routes, 180 screens, five routes per module, 36 dynamic module route pages, product clients or vertical-slice clients, synthetic state/fixture stores, module smoke tests, Figma/design handoff artifacts, secondary developer traceability, and disabled runtime boundaries.
+- No missing planned source-backed screens were found.
+- Remaining frontend work is not broad static shell expansion. Remaining frontend work is human/Figma visual review, implementation of accepted redesign feedback, visual regression expansion, deeper manual accessibility review, and runtime-backed UI states after real auth/RBAC, audit, API, database, event, workflow, integration, and AI runtime phases are separately approved.
+
+Safety boundary:
+- The only stateful behavior remains process-local synthetic harness state and local/browser synthetic UI state.
+- The new dev listeners are explicit-start, localhost-only, process-local, synthetic-only, and do not start on import.
+- No live database connection, external database access, database client configuration, SQL migration, SQL generation, SQL execution, durable database persistence, production route, production browser client transport, browser network call from product UI, audit persistence, RBAC enforcement, event bus middleware, real event producers, real event consumers, dead-letter persistence, replay execution, workflow worker, queue runner, scheduler, workflow routing, event-driven advancement, writeback, patient messaging, payer call, AI execution, clinical behavior, billing behavior, infection-control behavior, or production behavior was added.
+- `auditRef` remains `not_persisted`.
+- Permissions remain visible role scaffolding only.
+
+Focused and workspace tests run for this checkpoint:
+- `pnpm --filter @aura/events lint`
+- `pnpm --filter @aura/events typecheck`
+- `pnpm --filter @aura/events test`
+- `pnpm --filter @aura/events build`
+- `pnpm --filter @aura/workflows lint`
+- `pnpm --filter @aura/workflows typecheck`
+- `pnpm --filter @aura/workflows test`
+- `pnpm --filter @aura/workflows build`
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm --filter @aura/web test`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+QA / healthcare-safety review:
+- API smoke coverage proves the M04 workflow DB-backed dev route and synthetic event DB-backed dev route are explicit-start, localhost-only, safe on unknown inputs, idempotent where applicable, and not production routes.
+- Event smoke coverage proves event envelope DB schema and no-migration decisions are metadata-only and do not create durable event storage, SQL, event bus behavior, producers, consumers, dead-letter persistence, replay execution, audit persistence, or live database access.
+- Web smoke coverage proves the planned frontend UI/UX surface has source-backed route/screen coverage, product-first module client coverage, synthetic store coverage, module smoke coverage, Figma/design handoff coverage, secondary traceability evidence, and no direct browser runtime transport markers in the planned audit surface.
+- Healthcare-safety review confirms no PHI, autonomous diagnosis, orders, coding, charges, claims, medical necessity, denial of care, patient messaging, EHR/PM writeback, payer calls, infection-control release, care-program activation, AI execution, audit persistence, RBAC enforcement, workflow routing, event bus behavior, durable persistence, SQL execution, or production behavior was introduced.
+
+Stop condition:
+- Stop for user review at checkpoint 76 before checkpoint 77, event dead-letter persistence decisions, event replay job schema decisions, live database access, production API exposure, real event bus middleware, event producer/consumer wiring, durable event storage, dead-letter persistence, replay execution, workflow workers, RBAC/audit enforcement, integration runtime, AI runtime, or production hardening.
+
+## Runtime Transition Checkpoint 72: M04 Synthetic Workflow DB Adapter Preview Segment
+
+Status: Done.
 
 Branch / PR stack:
 - Current branch: `codex/aura-workflow-db-checkpoints-70-72`.

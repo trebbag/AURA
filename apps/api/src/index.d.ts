@@ -130,9 +130,13 @@ export interface ApiStubRegistryReport {
   m04SyntheticWorkflowDatabaseRepository: Readonly<Record<string, unknown>>;
   m04DevSyntheticWorkflowStateListener: Readonly<Record<string, unknown>>;
   m04DevSyntheticWorkflowStateHardening: Readonly<Record<string, unknown>>;
+  m04DevSyntheticWorkflowDatabaseListener: Readonly<Record<string, unknown>>;
   devSyntheticEventRuntimeListener: Readonly<Record<string, unknown>>;
+  devSyntheticEventDatabaseListener: Readonly<Record<string, unknown>>;
   syntheticEventCatalogEnforcement: Readonly<Record<string, unknown>>;
   syntheticEventEnvelopePersistenceDecision: Readonly<Record<string, unknown>>;
+  syntheticEventEnvelopeDbSchemaDecision: Readonly<Record<string, unknown>>;
+  syntheticEventEnvelopeSqlMigrationDecision: Readonly<Record<string, unknown>>;
   syntheticEventEnvelopeDatabaseRepository: Readonly<Record<string, unknown>>;
   syntheticEventDeadLetterReplayDecision: Readonly<Record<string, unknown>>;
   syntheticEventDeadLetterReplayPreview: Readonly<Record<string, unknown>>;
@@ -141,6 +145,7 @@ export interface ApiStubRegistryReport {
   syntheticRuntimeRbacAuditPredecision: Readonly<Record<string, unknown>>;
   devRouteRbacAuditMetadataHardening: Readonly<Record<string, unknown>>;
   runtimeTransitionNext20DecisionPack: Readonly<Record<string, unknown>>;
+  runtimeTransitionCheckpoints73to76: Readonly<Record<string, unknown>>;
   safety: typeof apiStubSafety;
 }
 
@@ -345,14 +350,25 @@ export declare const m04DevSyntheticWorkflowStateHardeningPolicy: Readonly<Recor
 export declare const m04DevSyntheticWorkflowStateListenerSafety: Readonly<Record<string, boolean>>;
 export declare const m04DevSyntheticWorkflowStateListenerPolicy: Readonly<Record<string, unknown>>;
 export declare const m04DevSyntheticWorkflowStateRouteDescriptor: Readonly<Record<string, unknown>>;
+export declare const m04DevSyntheticWorkflowDatabaseListenerSafety: Readonly<Record<string, boolean>>;
+export declare const m04DevSyntheticWorkflowDatabaseListenerPolicy: Readonly<Record<string, unknown>>;
+export declare const m04DevSyntheticWorkflowDatabaseRouteDescriptor: Readonly<Record<string, unknown>>;
 export declare const devSyntheticEventRuntimeListenerSafety: Readonly<Record<string, boolean>>;
 export declare const devSyntheticEventRuntimeListenerPolicy: Readonly<Record<string, unknown>>;
 export declare const devSyntheticEventRuntimeRouteDescriptor: Readonly<Record<string, unknown>>;
+export declare const devSyntheticEventDatabaseListenerSafety: Readonly<Record<string, boolean>>;
+export declare const devSyntheticEventDatabaseListenerPolicy: Readonly<Record<string, unknown>>;
+export declare const devSyntheticEventDatabaseRouteDescriptor: Readonly<Record<string, unknown>>;
 export declare const syntheticEventCatalogEnforcementSafety: Readonly<Record<string, boolean>>;
 export declare const syntheticEventCatalogEnforcementPolicy: Readonly<Record<string, unknown>>;
 export declare const syntheticEventEnvelopePersistenceDecisionSafety: Readonly<Record<string, boolean>>;
 export declare const syntheticEventEnvelopePersistenceDecisionPolicy: Readonly<Record<string, unknown>>;
 export declare const syntheticEventEnvelopePersistenceDecisionMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare const syntheticEventEnvelopeDbSchemaDecisionSafety: Readonly<Record<string, boolean>>;
+export declare const syntheticEventEnvelopeDbSchemaDecisionPolicy: Readonly<Record<string, unknown>>;
+export declare const syntheticEventEnvelopeDbSchemaDecisionMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare const syntheticEventEnvelopeSqlMigrationDecisionSafety: Readonly<Record<string, boolean>>;
+export declare const syntheticEventEnvelopeSqlMigrationDecisionPolicy: Readonly<Record<string, unknown>>;
 export declare const syntheticEventEnvelopeDatabaseRepositorySafety: Readonly<Record<string, boolean>>;
 export declare const syntheticEventEnvelopeDatabaseRepositoryPolicy: Readonly<Record<string, unknown>>;
 export declare const syntheticEventEnvelopeDatabaseRepository: Readonly<Record<string, unknown>>;
@@ -373,6 +389,12 @@ export declare const apiDevRouteRbacAuditMetadataHardeningPolicy: Readonly<Recor
 export declare const apiRuntimeTransitionNext20DecisionPackSafety: Readonly<Record<string, boolean>>;
 export declare const apiRuntimeTransitionNext20DecisionPackPolicy: Readonly<Record<string, unknown>>;
 export declare const apiRuntimeTransitionNext20DecisionQueue: readonly Readonly<Record<string, unknown>>[];
+export declare const runtimeTransitionCheckpoints73to76Safety: Readonly<Record<string, boolean>>;
+export declare const runtimeTransitionCheckpoints73to76Policy: Readonly<Record<string, unknown>>;
+export declare const m04WorkflowDbBackedDevRoutePilot: Readonly<Record<string, unknown>>;
+export declare const eventEnvelopeDbSchemaDecision: Readonly<Record<string, unknown>>;
+export declare const eventEnvelopeSqlMigrationDecision: Readonly<Record<string, unknown>>;
+export declare const eventEnvelopeDbBackedDevRoutePilot: Readonly<Record<string, unknown>>;
 export declare const apiOperationStubs: readonly ApiOperationStub[];
 export declare const apiOperationStubsById: Partial<Record<OperationId, ApiOperationStub>>;
 export declare const apiOperationStubsByModule: Partial<Record<ModuleId, readonly ApiOperationStub[]>>;
@@ -528,6 +550,14 @@ export declare function buildM04DevSyntheticWorkflowStateListenerReport(): Reado
 export declare function validateM04DevSyntheticWorkflowStateListener(): Readonly<Record<string, unknown>>;
 export declare function buildM04DevSyntheticWorkflowStateHardeningReport(): Readonly<Record<string, unknown>>;
 export declare function validateM04DevSyntheticWorkflowStateHardening(): Readonly<Record<string, unknown>>;
+export declare function buildM04DevSyntheticWorkflowDatabaseHttpResponse(
+  requestMetadata?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
+export declare function createM04DevSyntheticWorkflowDatabaseListener(
+  options?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
+export declare function buildM04DevSyntheticWorkflowDatabaseListenerReport(): Readonly<Record<string, unknown>>;
+export declare function validateM04DevSyntheticWorkflowDatabaseListener(): Readonly<Record<string, unknown>>;
 export declare function buildDevSyntheticEventRuntimeHttpResponse(
   requestMetadata?: Readonly<Record<string, unknown>>
 ): Readonly<Record<string, unknown>>;
@@ -536,10 +566,22 @@ export declare function createDevSyntheticEventRuntimeListener(
 ): Readonly<Record<string, unknown>>;
 export declare function buildDevSyntheticEventRuntimeListenerReport(): Readonly<Record<string, unknown>>;
 export declare function validateDevSyntheticEventRuntimeListener(): Readonly<Record<string, unknown>>;
+export declare function buildDevSyntheticEventDatabaseHttpResponse(
+  requestMetadata?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
+export declare function createDevSyntheticEventDatabaseListener(
+  options?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
+export declare function buildDevSyntheticEventDatabaseListenerReport(): Readonly<Record<string, unknown>>;
+export declare function validateDevSyntheticEventDatabaseListener(): Readonly<Record<string, unknown>>;
 export declare function buildSyntheticEventCatalogEnforcementReport(): Readonly<Record<string, unknown>>;
 export declare function validateSyntheticEventCatalogEnforcement(): Readonly<Record<string, unknown>>;
 export declare function buildSyntheticEventEnvelopePersistenceDecisionReport(): Readonly<Record<string, unknown>>;
 export declare function validateSyntheticEventEnvelopePersistenceDecision(): Readonly<Record<string, unknown>>;
+export declare function buildSyntheticEventEnvelopeDbSchemaDecisionReport(): Readonly<Record<string, unknown>>;
+export declare function validateSyntheticEventEnvelopeDbSchemaDecision(): Readonly<Record<string, unknown>>;
+export declare function buildSyntheticEventEnvelopeSqlMigrationDecisionReport(): Readonly<Record<string, unknown>>;
+export declare function validateSyntheticEventEnvelopeSqlMigrationDecision(): Readonly<Record<string, unknown>>;
 export declare function handleSyntheticEventEnvelopeDatabaseRequest(
   request?: Readonly<Record<string, unknown>>
 ): Readonly<Record<string, unknown>>;
@@ -565,6 +607,8 @@ export declare function buildApiDevRouteRbacAuditMetadataHardeningReport(): Read
 export declare function validateApiDevRouteRbacAuditMetadataHardening(): Readonly<Record<string, unknown>>;
 export declare function buildApiRuntimeTransitionNext20DecisionPackReport(): Readonly<Record<string, unknown>>;
 export declare function validateApiRuntimeTransitionNext20DecisionPack(): Readonly<Record<string, unknown>>;
+export declare function buildRuntimeTransitionCheckpoints73to76Report(): Readonly<Record<string, unknown>>;
+export declare function validateRuntimeTransitionCheckpoints73to76(): Readonly<Record<string, unknown>>;
 export declare function buildApiStubRegistryReport(): ApiStubRegistryReport;
 export declare function validateApiStubRegistry(): Readonly<{
   ok: boolean;
@@ -679,14 +723,25 @@ declare const defaultExport: Readonly<{
   m04DevSyntheticWorkflowStateListenerPolicy: typeof m04DevSyntheticWorkflowStateListenerPolicy;
   m04DevSyntheticWorkflowStateListenerSafety: typeof m04DevSyntheticWorkflowStateListenerSafety;
   m04DevSyntheticWorkflowStateRouteDescriptor: typeof m04DevSyntheticWorkflowStateRouteDescriptor;
+  m04DevSyntheticWorkflowDatabaseListenerPolicy: typeof m04DevSyntheticWorkflowDatabaseListenerPolicy;
+  m04DevSyntheticWorkflowDatabaseListenerSafety: typeof m04DevSyntheticWorkflowDatabaseListenerSafety;
+  m04DevSyntheticWorkflowDatabaseRouteDescriptor: typeof m04DevSyntheticWorkflowDatabaseRouteDescriptor;
   devSyntheticEventRuntimeListenerPolicy: typeof devSyntheticEventRuntimeListenerPolicy;
   devSyntheticEventRuntimeListenerSafety: typeof devSyntheticEventRuntimeListenerSafety;
   devSyntheticEventRuntimeRouteDescriptor: typeof devSyntheticEventRuntimeRouteDescriptor;
+  devSyntheticEventDatabaseListenerPolicy: typeof devSyntheticEventDatabaseListenerPolicy;
+  devSyntheticEventDatabaseListenerSafety: typeof devSyntheticEventDatabaseListenerSafety;
+  devSyntheticEventDatabaseRouteDescriptor: typeof devSyntheticEventDatabaseRouteDescriptor;
   syntheticEventCatalogEnforcementPolicy: typeof syntheticEventCatalogEnforcementPolicy;
   syntheticEventCatalogEnforcementSafety: typeof syntheticEventCatalogEnforcementSafety;
   syntheticEventEnvelopePersistenceDecisionPolicy: typeof syntheticEventEnvelopePersistenceDecisionPolicy;
   syntheticEventEnvelopePersistenceDecisionSafety: typeof syntheticEventEnvelopePersistenceDecisionSafety;
   syntheticEventEnvelopePersistenceDecisionMatrix: typeof syntheticEventEnvelopePersistenceDecisionMatrix;
+  syntheticEventEnvelopeDbSchemaDecisionPolicy: typeof syntheticEventEnvelopeDbSchemaDecisionPolicy;
+  syntheticEventEnvelopeDbSchemaDecisionSafety: typeof syntheticEventEnvelopeDbSchemaDecisionSafety;
+  syntheticEventEnvelopeDbSchemaDecisionMatrix: typeof syntheticEventEnvelopeDbSchemaDecisionMatrix;
+  syntheticEventEnvelopeSqlMigrationDecisionPolicy: typeof syntheticEventEnvelopeSqlMigrationDecisionPolicy;
+  syntheticEventEnvelopeSqlMigrationDecisionSafety: typeof syntheticEventEnvelopeSqlMigrationDecisionSafety;
   syntheticEventEnvelopeDatabaseRepositoryPolicy: typeof syntheticEventEnvelopeDatabaseRepositoryPolicy;
   syntheticEventEnvelopeDatabaseRepositorySafety: typeof syntheticEventEnvelopeDatabaseRepositorySafety;
   syntheticEventEnvelopeDatabaseRepository: typeof syntheticEventEnvelopeDatabaseRepository;
@@ -707,6 +762,12 @@ declare const defaultExport: Readonly<{
   apiRuntimeTransitionNext20DecisionPackPolicy: typeof apiRuntimeTransitionNext20DecisionPackPolicy;
   apiRuntimeTransitionNext20DecisionPackSafety: typeof apiRuntimeTransitionNext20DecisionPackSafety;
   apiRuntimeTransitionNext20DecisionQueue: typeof apiRuntimeTransitionNext20DecisionQueue;
+  runtimeTransitionCheckpoints73to76Policy: typeof runtimeTransitionCheckpoints73to76Policy;
+  runtimeTransitionCheckpoints73to76Safety: typeof runtimeTransitionCheckpoints73to76Safety;
+  m04WorkflowDbBackedDevRoutePilot: typeof m04WorkflowDbBackedDevRoutePilot;
+  eventEnvelopeDbSchemaDecision: typeof eventEnvelopeDbSchemaDecision;
+  eventEnvelopeSqlMigrationDecision: typeof eventEnvelopeSqlMigrationDecision;
+  eventEnvelopeDbBackedDevRoutePilot: typeof eventEnvelopeDbBackedDevRoutePilot;
   apiNonHealthReadOnlyMetadataSequencingDecision: typeof apiNonHealthReadOnlyMetadataSequencingDecision;
   apiNonHealthReadOnlyMetadataCandidateMatrix: typeof apiNonHealthReadOnlyMetadataCandidateMatrix;
   apiAuthRbacRuntimePrerequisiteDecisionPack: typeof apiAuthRbacRuntimePrerequisiteDecisionPack;
@@ -777,10 +838,16 @@ declare const defaultExport: Readonly<{
   buildM04DevSyntheticWorkflowStateHttpResponse: typeof buildM04DevSyntheticWorkflowStateHttpResponse;
   buildM04DevSyntheticWorkflowStateHardeningReport: typeof buildM04DevSyntheticWorkflowStateHardeningReport;
   buildM04DevSyntheticWorkflowStateListenerReport: typeof buildM04DevSyntheticWorkflowStateListenerReport;
+  buildM04DevSyntheticWorkflowDatabaseHttpResponse: typeof buildM04DevSyntheticWorkflowDatabaseHttpResponse;
+  buildM04DevSyntheticWorkflowDatabaseListenerReport: typeof buildM04DevSyntheticWorkflowDatabaseListenerReport;
   buildDevSyntheticEventRuntimeHttpResponse: typeof buildDevSyntheticEventRuntimeHttpResponse;
   buildDevSyntheticEventRuntimeListenerReport: typeof buildDevSyntheticEventRuntimeListenerReport;
+  buildDevSyntheticEventDatabaseHttpResponse: typeof buildDevSyntheticEventDatabaseHttpResponse;
+  buildDevSyntheticEventDatabaseListenerReport: typeof buildDevSyntheticEventDatabaseListenerReport;
   buildSyntheticEventCatalogEnforcementReport: typeof buildSyntheticEventCatalogEnforcementReport;
   buildSyntheticEventEnvelopePersistenceDecisionReport: typeof buildSyntheticEventEnvelopePersistenceDecisionReport;
+  buildSyntheticEventEnvelopeDbSchemaDecisionReport: typeof buildSyntheticEventEnvelopeDbSchemaDecisionReport;
+  buildSyntheticEventEnvelopeSqlMigrationDecisionReport: typeof buildSyntheticEventEnvelopeSqlMigrationDecisionReport;
   buildSyntheticEventEnvelopeDatabaseRepositoryReport: typeof buildSyntheticEventEnvelopeDatabaseRepositoryReport;
   buildSyntheticEventDeadLetterReplayDecisionReport: typeof buildSyntheticEventDeadLetterReplayDecisionReport;
   buildSyntheticEventDeadLetterReplayPreviewReport: typeof buildSyntheticEventDeadLetterReplayPreviewReport;
@@ -789,6 +856,7 @@ declare const defaultExport: Readonly<{
   buildApiSyntheticRuntimeRbacAuditPredecisionReport: typeof buildApiSyntheticRuntimeRbacAuditPredecisionReport;
   buildApiDevRouteRbacAuditMetadataHardeningReport: typeof buildApiDevRouteRbacAuditMetadataHardeningReport;
   buildApiRuntimeTransitionNext20DecisionPackReport: typeof buildApiRuntimeTransitionNext20DecisionPackReport;
+  buildRuntimeTransitionCheckpoints73to76Report: typeof buildRuntimeTransitionCheckpoints73to76Report;
   buildApiHealthMetadataEnvelope: typeof buildApiHealthMetadataEnvelope;
   buildApiDashboardMetadataEnvelope: typeof buildApiDashboardMetadataEnvelope;
   buildApiHandlerDecisionPackReport: typeof buildApiHandlerDecisionPackReport;
@@ -801,7 +869,9 @@ declare const defaultExport: Readonly<{
   createM07DevSyntheticTaskStateListener: typeof createM07DevSyntheticTaskStateListener;
   createM07DevSyntheticTaskStateDatabaseListener: typeof createM07DevSyntheticTaskStateDatabaseListener;
   createM04DevSyntheticWorkflowStateListener: typeof createM04DevSyntheticWorkflowStateListener;
+  createM04DevSyntheticWorkflowDatabaseListener: typeof createM04DevSyntheticWorkflowDatabaseListener;
   createDevSyntheticEventRuntimeListener: typeof createDevSyntheticEventRuntimeListener;
+  createDevSyntheticEventDatabaseListener: typeof createDevSyntheticEventDatabaseListener;
   createApiDevDashboardMetadataListener: typeof createApiDevDashboardMetadataListener;
   createApiDevCombinedMetadataListener: typeof createApiDevCombinedMetadataListener;
   createApiDevHealthMetadataListener: typeof createApiDevHealthMetadataListener;
@@ -844,9 +914,13 @@ declare const defaultExport: Readonly<{
   validateM04SyntheticWorkflowDatabaseRepository: typeof validateM04SyntheticWorkflowDatabaseRepository;
   validateM04DevSyntheticWorkflowStateHardening: typeof validateM04DevSyntheticWorkflowStateHardening;
   validateM04DevSyntheticWorkflowStateListener: typeof validateM04DevSyntheticWorkflowStateListener;
+  validateM04DevSyntheticWorkflowDatabaseListener: typeof validateM04DevSyntheticWorkflowDatabaseListener;
   validateDevSyntheticEventRuntimeListener: typeof validateDevSyntheticEventRuntimeListener;
+  validateDevSyntheticEventDatabaseListener: typeof validateDevSyntheticEventDatabaseListener;
   validateSyntheticEventCatalogEnforcement: typeof validateSyntheticEventCatalogEnforcement;
   validateSyntheticEventEnvelopePersistenceDecision: typeof validateSyntheticEventEnvelopePersistenceDecision;
+  validateSyntheticEventEnvelopeDbSchemaDecision: typeof validateSyntheticEventEnvelopeDbSchemaDecision;
+  validateSyntheticEventEnvelopeSqlMigrationDecision: typeof validateSyntheticEventEnvelopeSqlMigrationDecision;
   validateSyntheticEventEnvelopeDatabaseRepository: typeof validateSyntheticEventEnvelopeDatabaseRepository;
   validateSyntheticEventDeadLetterReplayDecision: typeof validateSyntheticEventDeadLetterReplayDecision;
   validateSyntheticEventDeadLetterReplayPreview: typeof validateSyntheticEventDeadLetterReplayPreview;
@@ -855,6 +929,7 @@ declare const defaultExport: Readonly<{
   validateApiSyntheticRuntimeRbacAuditPredecision: typeof validateApiSyntheticRuntimeRbacAuditPredecision;
   validateApiDevRouteRbacAuditMetadataHardening: typeof validateApiDevRouteRbacAuditMetadataHardening;
   validateApiRuntimeTransitionNext20DecisionPack: typeof validateApiRuntimeTransitionNext20DecisionPack;
+  validateRuntimeTransitionCheckpoints73to76: typeof validateRuntimeTransitionCheckpoints73to76;
   validateApiDevHealthMetadataListener: typeof validateApiDevHealthMetadataListener;
   validateApiListenerRouterDecisionPack: typeof validateApiListenerRouterDecisionPack;
   validateApiReadOnlyHealthRuntime: typeof validateApiReadOnlyHealthRuntime;

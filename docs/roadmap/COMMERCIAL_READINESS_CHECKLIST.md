@@ -6,7 +6,7 @@ Do not mark boxes complete unless source-backed implementation or review evidenc
 
 ## Current evidence snapshot
 
-Snapshot date: 2026-06-03
+Snapshot date: 2026-06-04
 
 Synthetic product UI evidence:
 - M00-M35 are marked `Done` in `docs/roadmap/BUILD_QUEUE.md`.
@@ -49,6 +49,11 @@ Remaining conservative review needs:
 - M04 workflow DB schema decision evidence exists in `SPEC_GAP-1161` and `packages/workflows/src/index.mjs`; selected M04 workflow/task SQL objects are used as source-backed labels only, while live database access, workflow workers, routing, RBAC enforcement, audit persistence, and production behavior remain blocked.
 - M04 workflow SQL migration decision evidence exists in `SPEC_GAP-1162` and `packages/workflows/src/index.mjs`; no SQL migration file, migration scaffold, SQL generation, SQL execution, live DB reads, live DB writes, durable persistence, workflow workers, queue runners, schedulers, or production database behavior is added.
 - M04 workflow DB adapter preview evidence exists in `SPEC_GAP-1163` and `packages/workflows/src/index.mjs`; the adapter preview is import-only over the process-local synthetic workflow database harness, allows safe preview labels only, blocks executable database/workflow methods, and does not open a DB connection or route workflows.
+- M04 workflow DB-backed dev route pilot evidence exists in `SPEC_GAP-1164` and `apps/api/src/m04-dev-synthetic-workflow-db-listener.mjs`; the listener is explicit-start, localhost-only, process-local, synthetic-only, and does not start on import, expose production routes, open a live database connection, execute SQL, run workflow workers, route workflows, persist audit records, emit events, consume events, write back, message patients, or enable production behavior.
+- Synthetic event envelope DB schema decision evidence exists in `SPEC_GAP-1165` and `packages/events/src/index.mjs`; selected event-envelope source labels, tenant labels, idempotency labels, rollback labels, and audit boundary labels are metadata only, while durable event storage, event bus middleware, event producers, event consumers, dead-letter persistence, replay execution, live database access, audit persistence, and production behavior remain blocked.
+- Synthetic event envelope SQL migration decision evidence exists in `SPEC_GAP-1166` and `packages/events/src/index.mjs`; no event-envelope SQL migration file, migration scaffold, SQL generation, SQL execution, live DB reads, live DB writes, durable persistence, event-bus behavior, dead-letter persistence, replay execution, audit persistence, or production database behavior is added.
+- Synthetic event DB-backed dev route pilot evidence exists in `SPEC_GAP-1167` and `apps/api/src/dev-synthetic-event-db-listener.mjs`; the listener is explicit-start, localhost-only, process-local, synthetic-only, catalog-backed, and not an event bus, producer, consumer, durable event store, dead-letter store, replay runtime, workflow advancement path, integration runtime, audit projection, production API route, or production listener.
+- Repo-wide planned frontend UI/UX completeness audit evidence exists in `docs/design/FRONTEND_UI_UX_COMPLETENESS_AUDIT.md` and `apps/web/src/product-ui/frontend-ui-ux-completeness-audit-smoke.mjs`; the audit verifies 36 modules, 180 source-backed frontend routes, 180 source-backed screens, five routes per module, product-first module clients or vertical-slice clients, synthetic stores, module smokes, Figma route-frame coverage, and no direct browser runtime markers in the planned frontend audit surface.
 
 ## Product/UI completeness
 

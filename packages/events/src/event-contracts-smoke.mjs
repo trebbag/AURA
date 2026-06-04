@@ -25,8 +25,10 @@ import {
   buildSyntheticEventCatalogEnforcementReport,
   buildSyntheticEventDeadLetterReplayDecisionReport,
   buildSyntheticEventDeadLetterReplayPreviewReport,
+  buildSyntheticEventEnvelopeDbSchemaDecisionReport,
   buildSyntheticEventEnvelopeDatabaseRepositoryReport,
   buildSyntheticEventEnvelopePersistenceDecisionReport,
+  buildSyntheticEventEnvelopeSqlMigrationDecisionReport,
   buildSyntheticEventRuntimeReport,
   handleSyntheticEventEnvelopeDatabaseRequest,
   handleSyntheticEventRuntimeRequest,
@@ -39,18 +41,24 @@ import {
   syntheticEventDeadLetterReplayDecisionPolicy,
   syntheticEventDeadLetterReplayDecisionSafety,
   syntheticEventDeadLetterReplayPreviewSafety,
+  syntheticEventEnvelopeDbSchemaDecisionPolicy,
+  syntheticEventEnvelopeDbSchemaDecisionSafety,
   syntheticEventEnvelopeDatabaseRepository,
   syntheticEventEnvelopeDatabaseRepositoryPolicy,
   syntheticEventEnvelopeDatabaseRepositorySafety,
   syntheticEventEnvelopePersistenceDecisionPolicy,
   syntheticEventEnvelopePersistenceDecisionSafety,
+  syntheticEventEnvelopeSqlMigrationDecisionPolicy,
+  syntheticEventEnvelopeSqlMigrationDecisionSafety,
   syntheticEventRuntimePolicy,
   syntheticEventRuntimeStore,
   validateSyntheticEventCatalogEnforcement,
   validateSyntheticEventDeadLetterReplayDecision,
   validateSyntheticEventDeadLetterReplayPreview,
+  validateSyntheticEventEnvelopeDbSchemaDecision,
   validateSyntheticEventEnvelopeDatabaseRepository,
   validateSyntheticEventEnvelopePersistenceDecision,
+  validateSyntheticEventEnvelopeSqlMigrationDecision,
   validateEventEnvelope,
   validateEventContractReadiness,
   validateSyntheticEventRuntime
@@ -256,6 +264,52 @@ assert.equal(validateSyntheticEventEnvelopePersistenceDecision().ok, true);
 assert.equal(eventPersistenceDecisionReport.sourceSqlObjects.length, 2);
 assert.equal(eventPersistenceDecisionReport.decisionMatrix.length, 7);
 assert.deepEqual(eventPersistenceDecisionReport.forbiddenMatches, []);
+
+assert.equal(syntheticEventEnvelopeDbSchemaDecisionPolicy.status, 'resolved');
+assert.equal(syntheticEventEnvelopeDbSchemaDecisionPolicy.specGapId, 'SPEC_GAP-1165');
+assert.equal(syntheticEventEnvelopeDbSchemaDecisionPolicy.sourceSqlObjects.length, 2);
+assert.equal(syntheticEventEnvelopeDbSchemaDecisionPolicy.durablePersistenceAuthorized, false);
+assert.equal(syntheticEventEnvelopeDbSchemaDecisionPolicy.eventBusAuthorized, false);
+assert.equal(syntheticEventEnvelopeDbSchemaDecisionPolicy.implementationAuthorized, false);
+assert.equal(syntheticEventEnvelopeDbSchemaDecisionSafety.syntheticDataOnly, true);
+assert.equal(syntheticEventEnvelopeDbSchemaDecisionSafety.sourceSqlObjectsSelected, true);
+assert.equal(syntheticEventEnvelopeDbSchemaDecisionSafety.tenantLabelDecisionDefined, true);
+assert.equal(syntheticEventEnvelopeDbSchemaDecisionSafety.idempotencyBoundaryDefined, true);
+assert.equal(syntheticEventEnvelopeDbSchemaDecisionSafety.performsDatabaseAccess, false);
+assert.equal(syntheticEventEnvelopeDbSchemaDecisionSafety.startsEventBus, false);
+assert.equal(syntheticEventEnvelopeDbSchemaDecisionSafety.emitsEvents, false);
+assert.equal(syntheticEventEnvelopeDbSchemaDecisionSafety.consumesEvents, false);
+assert.equal(syntheticEventEnvelopeDbSchemaDecisionSafety.productBehaviorImplemented, false);
+
+const eventDbSchemaDecisionReport = buildSyntheticEventEnvelopeDbSchemaDecisionReport();
+assert.equal(validateSyntheticEventEnvelopeDbSchemaDecision().ok, true);
+assert.equal(eventDbSchemaDecisionReport.sourceSqlObjects.length, 2);
+assert.equal(eventDbSchemaDecisionReport.decisionMatrix.length, 6);
+assert.equal(eventDbSchemaDecisionReport.catalogEventCount, 211);
+assert.deepEqual(eventDbSchemaDecisionReport.forbiddenMatches, []);
+
+assert.equal(syntheticEventEnvelopeSqlMigrationDecisionPolicy.status, 'resolved');
+assert.equal(syntheticEventEnvelopeSqlMigrationDecisionPolicy.specGapId, 'SPEC_GAP-1166');
+assert.equal(syntheticEventEnvelopeSqlMigrationDecisionPolicy.sqlMigrationAuthorized, false);
+assert.equal(syntheticEventEnvelopeSqlMigrationDecisionPolicy.durablePersistenceAuthorized, false);
+assert.equal(syntheticEventEnvelopeSqlMigrationDecisionPolicy.eventBusAuthorized, false);
+assert.equal(syntheticEventEnvelopeSqlMigrationDecisionPolicy.implementationAuthorized, false);
+assert.equal(syntheticEventEnvelopeSqlMigrationDecisionSafety.syntheticDataOnly, true);
+assert.equal(syntheticEventEnvelopeSqlMigrationDecisionSafety.noSqlMigrationDecisionImplemented, true);
+assert.equal(syntheticEventEnvelopeSqlMigrationDecisionSafety.sqlMigrationAdded, false);
+assert.equal(syntheticEventEnvelopeSqlMigrationDecisionSafety.sqlMigrationScaffoldAdded, false);
+assert.equal(syntheticEventEnvelopeSqlMigrationDecisionSafety.sqlStatementGenerated, false);
+assert.equal(syntheticEventEnvelopeSqlMigrationDecisionSafety.sqlStatementExecuted, false);
+assert.equal(syntheticEventEnvelopeSqlMigrationDecisionSafety.performsDatabaseAccess, false);
+assert.equal(syntheticEventEnvelopeSqlMigrationDecisionSafety.productBehaviorImplemented, false);
+
+const eventSqlMigrationDecisionReport = buildSyntheticEventEnvelopeSqlMigrationDecisionReport();
+assert.equal(validateSyntheticEventEnvelopeSqlMigrationDecision().ok, true);
+assert.equal(eventSqlMigrationDecisionReport.migrationAdded, false);
+assert.equal(eventSqlMigrationDecisionReport.migrationScaffoldAdded, false);
+assert.equal(eventSqlMigrationDecisionReport.sqlGenerated, false);
+assert.equal(eventSqlMigrationDecisionReport.sqlExecuted, false);
+assert.deepEqual(eventSqlMigrationDecisionReport.forbiddenMatches, []);
 
 assert.equal(syntheticEventEnvelopeDatabaseRepositoryPolicy.status, 'resolved');
 assert.equal(syntheticEventEnvelopeDatabaseRepositoryPolicy.specGapId, 'SPEC_GAP-1148');
