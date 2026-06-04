@@ -25,13 +25,17 @@ import {
   buildSyntheticEventCatalogEnforcementReport,
   buildSyntheticEventDeadLetterReplayDecisionReport,
   buildSyntheticEventDeadLetterReplayPreviewReport,
+  buildSyntheticEventDeadLetterPersistenceDecisionReport,
   buildSyntheticEventEnvelopeDbSchemaDecisionReport,
   buildSyntheticEventEnvelopeDatabaseRepositoryReport,
   buildSyntheticEventEnvelopePersistenceDecisionReport,
   buildSyntheticEventEnvelopeSqlMigrationDecisionReport,
+  buildSyntheticEventReplayJobSchemaDecisionReport,
+  buildSyntheticEventReplayPreviewHardeningReport,
   buildSyntheticEventRuntimeReport,
   handleSyntheticEventEnvelopeDatabaseRequest,
   handleSyntheticEventRuntimeRequest,
+  previewSyntheticEventReplayHardened,
   previewSyntheticEventDeadLetterReplay,
   resetSyntheticEventEnvelopeDatabaseRepository,
   resetSyntheticEventRuntimeStore,
@@ -41,6 +45,8 @@ import {
   syntheticEventDeadLetterReplayDecisionPolicy,
   syntheticEventDeadLetterReplayDecisionSafety,
   syntheticEventDeadLetterReplayPreviewSafety,
+  syntheticEventDeadLetterPersistenceDecisionPolicy,
+  syntheticEventDeadLetterPersistenceDecisionSafety,
   syntheticEventEnvelopeDbSchemaDecisionPolicy,
   syntheticEventEnvelopeDbSchemaDecisionSafety,
   syntheticEventEnvelopeDatabaseRepository,
@@ -50,15 +56,22 @@ import {
   syntheticEventEnvelopePersistenceDecisionSafety,
   syntheticEventEnvelopeSqlMigrationDecisionPolicy,
   syntheticEventEnvelopeSqlMigrationDecisionSafety,
+  syntheticEventReplayJobSchemaDecisionPolicy,
+  syntheticEventReplayJobSchemaDecisionSafety,
+  syntheticEventReplayPreviewHardeningPolicy,
+  syntheticEventReplayPreviewHardeningSafety,
   syntheticEventRuntimePolicy,
   syntheticEventRuntimeStore,
   validateSyntheticEventCatalogEnforcement,
   validateSyntheticEventDeadLetterReplayDecision,
   validateSyntheticEventDeadLetterReplayPreview,
+  validateSyntheticEventDeadLetterPersistenceDecision,
   validateSyntheticEventEnvelopeDbSchemaDecision,
   validateSyntheticEventEnvelopeDatabaseRepository,
   validateSyntheticEventEnvelopePersistenceDecision,
   validateSyntheticEventEnvelopeSqlMigrationDecision,
+  validateSyntheticEventReplayJobSchemaDecision,
+  validateSyntheticEventReplayPreviewHardening,
   validateEventEnvelope,
   validateEventContractReadiness,
   validateSyntheticEventRuntime
@@ -446,6 +459,101 @@ assert.equal(validateSyntheticEventDeadLetterReplayPreview().ok, true);
 assert.equal(deadLetterPreviewReport.knownPreview.ok, true);
 assert.equal(deadLetterPreviewReport.unknownPreview.ok, false);
 assert.deepEqual(deadLetterPreviewReport.forbiddenMatches, []);
+
+assert.equal(syntheticEventDeadLetterPersistenceDecisionPolicy.status, 'resolved');
+assert.equal(syntheticEventDeadLetterPersistenceDecisionPolicy.specGapId, 'SPEC_GAP-1168');
+assert.equal(syntheticEventDeadLetterPersistenceDecisionPolicy.sourceSqlObject, 'aura.m25_dead_letter_event');
+assert.equal(syntheticEventDeadLetterPersistenceDecisionPolicy.durableDeadLetterPersistenceAuthorized, false);
+assert.equal(syntheticEventDeadLetterPersistenceDecisionPolicy.replayFromDeadLetterAuthorized, false);
+assert.equal(syntheticEventDeadLetterPersistenceDecisionPolicy.liveDatabaseAccessAuthorized, false);
+assert.equal(syntheticEventDeadLetterPersistenceDecisionPolicy.implementationAuthorized, false);
+assert.equal(syntheticEventDeadLetterPersistenceDecisionSafety.syntheticDataOnly, true);
+assert.equal(syntheticEventDeadLetterPersistenceDecisionSafety.decisionPacketImplemented, true);
+assert.equal(syntheticEventDeadLetterPersistenceDecisionSafety.redactionBoundaryDefined, true);
+assert.equal(syntheticEventDeadLetterPersistenceDecisionSafety.retentionBoundaryDefined, true);
+assert.equal(syntheticEventDeadLetterPersistenceDecisionSafety.deadLetterPersistenceImplemented, false);
+assert.equal(syntheticEventDeadLetterPersistenceDecisionSafety.createsDeadLetterRecords, false);
+assert.equal(syntheticEventDeadLetterPersistenceDecisionSafety.persistsDeadLetterRecords, false);
+assert.equal(syntheticEventDeadLetterPersistenceDecisionSafety.replaysEvents, false);
+assert.equal(syntheticEventDeadLetterPersistenceDecisionSafety.advancesWorkflowFromEvents, false);
+assert.equal(syntheticEventDeadLetterPersistenceDecisionSafety.performsDatabaseAccess, false);
+assert.equal(syntheticEventDeadLetterPersistenceDecisionSafety.productBehaviorImplemented, false);
+
+const deadLetterPersistenceDecisionReport = buildSyntheticEventDeadLetterPersistenceDecisionReport();
+assert.equal(validateSyntheticEventDeadLetterPersistenceDecision().ok, true);
+assert.equal(deadLetterPersistenceDecisionReport.decisionMatrix.length, 5);
+assert.equal(deadLetterPersistenceDecisionReport.predecessorValidations.deadLetterReplayDecision, true);
+assert.equal(deadLetterPersistenceDecisionReport.predecessorValidations.eventEnvelopeDbSchemaDecision, true);
+assert.deepEqual(deadLetterPersistenceDecisionReport.forbiddenMatches, []);
+
+assert.equal(syntheticEventReplayJobSchemaDecisionPolicy.status, 'resolved');
+assert.equal(syntheticEventReplayJobSchemaDecisionPolicy.specGapId, 'SPEC_GAP-1169');
+assert.equal(syntheticEventReplayJobSchemaDecisionPolicy.sourceSqlObject, 'aura.m34_event_replay_job');
+assert.equal(syntheticEventReplayJobSchemaDecisionPolicy.replayJobStorageAuthorized, false);
+assert.equal(syntheticEventReplayJobSchemaDecisionPolicy.replayExecutionAuthorized, false);
+assert.equal(syntheticEventReplayJobSchemaDecisionPolicy.deadLetterPersistenceAuthorized, false);
+assert.equal(syntheticEventReplayJobSchemaDecisionPolicy.liveDatabaseAccessAuthorized, false);
+assert.equal(syntheticEventReplayJobSchemaDecisionPolicy.implementationAuthorized, false);
+assert.equal(syntheticEventReplayJobSchemaDecisionSafety.syntheticDataOnly, true);
+assert.equal(syntheticEventReplayJobSchemaDecisionSafety.operatorAuthorizationBoundaryDefined, true);
+assert.equal(syntheticEventReplayJobSchemaDecisionSafety.safetyGatesDefined, true);
+assert.equal(syntheticEventReplayJobSchemaDecisionSafety.rollbackBoundaryDefined, true);
+assert.equal(syntheticEventReplayJobSchemaDecisionSafety.replayJobStorageImplemented, false);
+assert.equal(syntheticEventReplayJobSchemaDecisionSafety.createsReplayJobs, false);
+assert.equal(syntheticEventReplayJobSchemaDecisionSafety.persistsReplayJobs, false);
+assert.equal(syntheticEventReplayJobSchemaDecisionSafety.replaysEvents, false);
+assert.equal(syntheticEventReplayJobSchemaDecisionSafety.performsDatabaseAccess, false);
+assert.equal(syntheticEventReplayJobSchemaDecisionSafety.productBehaviorImplemented, false);
+
+const replayJobSchemaDecisionReport = buildSyntheticEventReplayJobSchemaDecisionReport();
+assert.equal(validateSyntheticEventReplayJobSchemaDecision().ok, true);
+assert.equal(replayJobSchemaDecisionReport.decisionMatrix.length, 5);
+assert.equal(replayJobSchemaDecisionReport.predecessorValidations.deadLetterPersistenceDecision, true);
+assert.deepEqual(replayJobSchemaDecisionReport.forbiddenMatches, []);
+
+assert.equal(syntheticEventReplayPreviewHardeningPolicy.status, 'resolved');
+assert.equal(syntheticEventReplayPreviewHardeningPolicy.specGapId, 'SPEC_GAP-1170');
+assert.equal(syntheticEventReplayPreviewHardeningSafety.syntheticDataOnly, true);
+assert.equal(syntheticEventReplayPreviewHardeningSafety.importOnlyPreviewHardened, true);
+assert.equal(syntheticEventReplayPreviewHardeningSafety.phiSafeLabelsOnly, true);
+assert.equal(syntheticEventReplayPreviewHardeningSafety.unknownInputsRedacted, true);
+assert.equal(syntheticEventReplayPreviewHardeningSafety.createsDeadLetterRecords, false);
+assert.equal(syntheticEventReplayPreviewHardeningSafety.createsReplayJobs, false);
+assert.equal(syntheticEventReplayPreviewHardeningSafety.replaysEvents, false);
+assert.equal(syntheticEventReplayPreviewHardeningSafety.advancesWorkflowFromEvents, false);
+assert.equal(syntheticEventReplayPreviewHardeningSafety.performsDatabaseAccess, false);
+assert.equal(syntheticEventReplayPreviewHardeningSafety.productBehaviorImplemented, false);
+
+const hardenedReplayPreview = previewSyntheticEventReplayHardened({
+  eventName: 'task.created',
+  syntheticEventKey: 'event-db-smoke-task-created',
+  deadLetterReasonLabel: 'validation_failure_label',
+  replayIntentLabel: 'operator_review_only'
+});
+assert.equal(hardenedReplayPreview.ok, true);
+assert.equal(hardenedReplayPreview.eventName, 'task.created');
+assert.equal(hardenedReplayPreview.disabledBehaviorFlags.createsDeadLetterRecords, false);
+assert.equal(hardenedReplayPreview.disabledBehaviorFlags.createsReplayJobs, false);
+assert.equal(hardenedReplayPreview.disabledBehaviorFlags.replaysEvents, false);
+assert.equal(hardenedReplayPreview.disabledBehaviorFlags.advancesWorkflowFromEvents, false);
+assert.equal(hardenedReplayPreview.auditRef, 'not_persisted');
+assert.equal(hardenedReplayPreview.permissions.enforcesRbac, false);
+
+const unknownHardenedReplayPreview = previewSyntheticEventReplayHardened({
+  eventName: 'patient Jane Doe MRN 123',
+  syntheticEventKey: 'patient Jane Doe MRN 123'
+});
+assert.equal(unknownHardenedReplayPreview.ok, false);
+assert.equal(unknownHardenedReplayPreview.eventName, 'unknown_event');
+assert.equal(unknownHardenedReplayPreview.rawInputEchoed, false);
+assert.equal(JSON.stringify(unknownHardenedReplayPreview).includes('Jane Doe'), false);
+assert.equal(JSON.stringify(unknownHardenedReplayPreview).includes('MRN'), false);
+
+const replayPreviewHardeningReport = buildSyntheticEventReplayPreviewHardeningReport();
+assert.equal(validateSyntheticEventReplayPreviewHardening().ok, true);
+assert.equal(replayPreviewHardeningReport.knownPreview.ok, true);
+assert.equal(replayPreviewHardeningReport.unknownPreview.ok, false);
+assert.deepEqual(replayPreviewHardeningReport.forbiddenMatches, []);
 
 const resetEventSnapshot = resetSyntheticEventRuntimeStore();
 assert.equal(resetEventSnapshot.catalogEventCount, 211);

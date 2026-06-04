@@ -193,6 +193,16 @@ export declare function previewM04SyntheticEventWorkflowCorrelation(
 ): Readonly<Record<string, unknown>>;
 export declare function buildM04SyntheticEventWorkflowCorrelationPreviewReport(): Readonly<Record<string, unknown>>;
 export declare function validateM04SyntheticEventWorkflowCorrelationPreview(): Readonly<Record<string, unknown>>;
+export declare const m04EventWorkflowCorrelationPersistenceDecisionPolicy: Readonly<Record<string, unknown>>;
+export declare const m04EventWorkflowCorrelationPersistenceDecisionSafety: Readonly<Record<string, boolean>>;
+export declare const m04EventWorkflowCorrelationPersistenceDecisionMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare function buildM04EventWorkflowCorrelationPersistenceDecisionReport(): Readonly<Record<string, unknown>>;
+export declare function validateM04EventWorkflowCorrelationPersistenceDecision(): Readonly<Record<string, unknown>>;
+export declare const m04WorkflowWorkerActivationDecisionPolicy: Readonly<Record<string, unknown>>;
+export declare const m04WorkflowWorkerActivationDecisionSafety: Readonly<Record<string, boolean>>;
+export declare const m04WorkflowWorkerActivationPrerequisiteMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare function buildM04WorkflowWorkerActivationDecisionReport(): Readonly<Record<string, unknown>>;
+export declare function validateM04WorkflowWorkerActivationDecision(): Readonly<Record<string, unknown>>;
 
 declare const defaultExport: Readonly<{
   syntheticWorkflowRuntimePolicy: typeof syntheticWorkflowRuntimePolicy;
@@ -235,5 +245,15 @@ declare const defaultExport: Readonly<{
   previewM04SyntheticEventWorkflowCorrelation: typeof previewM04SyntheticEventWorkflowCorrelation;
   buildM04SyntheticEventWorkflowCorrelationPreviewReport: typeof buildM04SyntheticEventWorkflowCorrelationPreviewReport;
   validateM04SyntheticEventWorkflowCorrelationPreview: typeof validateM04SyntheticEventWorkflowCorrelationPreview;
+  m04EventWorkflowCorrelationPersistenceDecisionPolicy: typeof m04EventWorkflowCorrelationPersistenceDecisionPolicy;
+  m04EventWorkflowCorrelationPersistenceDecisionSafety: typeof m04EventWorkflowCorrelationPersistenceDecisionSafety;
+  m04EventWorkflowCorrelationPersistenceDecisionMatrix: typeof m04EventWorkflowCorrelationPersistenceDecisionMatrix;
+  buildM04EventWorkflowCorrelationPersistenceDecisionReport: typeof buildM04EventWorkflowCorrelationPersistenceDecisionReport;
+  validateM04EventWorkflowCorrelationPersistenceDecision: typeof validateM04EventWorkflowCorrelationPersistenceDecision;
+  m04WorkflowWorkerActivationDecisionPolicy: typeof m04WorkflowWorkerActivationDecisionPolicy;
+  m04WorkflowWorkerActivationDecisionSafety: typeof m04WorkflowWorkerActivationDecisionSafety;
+  m04WorkflowWorkerActivationPrerequisiteMatrix: typeof m04WorkflowWorkerActivationPrerequisiteMatrix;
+  buildM04WorkflowWorkerActivationDecisionReport: typeof buildM04WorkflowWorkerActivationDecisionReport;
+  validateM04WorkflowWorkerActivationDecision: typeof validateM04WorkflowWorkerActivationDecision;
 }>;
 export default defaultExport;

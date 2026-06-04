@@ -220,7 +220,8 @@ assert(
     currentActive.includes('Review / Runtime Transition Checkpoint 64') ||
     currentActive.includes('Review / Runtime Transition Checkpoint 69') ||
     currentActive.includes('Review / Runtime Transition Checkpoint 72') ||
-    currentActive.includes('Review / Runtime Transition Checkpoints 73-76 + UI/UX Completeness Audit')
+    currentActive.includes('Review / Runtime Transition Checkpoints 73-76 + UI/UX Completeness Audit') ||
+    currentActive.includes('Review / Runtime Transition Checkpoints 77-81')
   );
 assert(
   currentActive.includes('Synthetic product UI queue closure and Level 3 non-runtime frontend hardening readiness') ||
@@ -234,10 +235,11 @@ assert(
     currentActive.includes('M07 dev-only synthetic task-state route over the process-local database harness') ||
     currentActive.includes('M04 synthetic workflow/task database harness') ||
     currentActive.includes('import-only event-to-workflow correlation preview') ||
-    currentActive.includes('M07 synthetic task DB-backed review segment') ||
-    currentActive.includes('M04 synthetic workflow DB adapter preview segment') ||
-    currentActive.includes('explicit-start synthetic dev route pilots and event envelope persistence decisions')
-);
+	    currentActive.includes('M07 synthetic task DB-backed review segment') ||
+	    currentActive.includes('M04 synthetic workflow DB adapter preview segment') ||
+	    currentActive.includes('explicit-start synthetic dev route pilots and event envelope persistence decisions') ||
+	    currentActive.includes('event dead-letter, replay, event-workflow correlation, and workflow-worker activation decisions')
+	);
 assert(currentActive.includes('Forbidden runtime actions remain blocked') || currentActive.includes('Explicitly not active'));
 
 const safetySurface = [

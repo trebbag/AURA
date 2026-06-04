@@ -3,18 +3,24 @@ import { createServer as createNodeHttpServer } from 'node:http';
 import { contracts, modules as contractModules, operations } from '../../../packages/contracts/src/index.mjs';
 import {
   buildSyntheticEventCatalogEnforcementReport,
+  buildSyntheticEventDeadLetterPersistenceDecisionReport,
   buildSyntheticEventDeadLetterReplayDecisionReport,
   buildSyntheticEventDeadLetterReplayPreviewReport,
   buildSyntheticEventEnvelopeDbSchemaDecisionReport,
   buildSyntheticEventEnvelopeDatabaseRepositoryReport,
   buildSyntheticEventEnvelopePersistenceDecisionReport,
   buildSyntheticEventEnvelopeSqlMigrationDecisionReport,
+  buildSyntheticEventReplayJobSchemaDecisionReport,
+  buildSyntheticEventReplayPreviewHardeningReport,
   handleSyntheticEventEnvelopeDatabaseRequest,
+  previewSyntheticEventReplayHardened,
   previewSyntheticEventDeadLetterReplay,
   resetSyntheticEventEnvelopeDatabaseRepository,
   runSyntheticEventEnvelopeDatabaseRollbackProbe,
   syntheticEventCatalogEnforcementPolicy,
   syntheticEventCatalogEnforcementSafety,
+  syntheticEventDeadLetterPersistenceDecisionPolicy,
+  syntheticEventDeadLetterPersistenceDecisionSafety,
   syntheticEventDeadLetterReplayDecisionPolicy,
   syntheticEventDeadLetterReplayDecisionSafety,
   syntheticEventDeadLetterReplayPreviewSafety,
@@ -29,20 +35,31 @@ import {
   syntheticEventEnvelopePersistenceDecisionSafety,
   syntheticEventEnvelopeSqlMigrationDecisionPolicy,
   syntheticEventEnvelopeSqlMigrationDecisionSafety,
+  syntheticEventReplayJobSchemaDecisionPolicy,
+  syntheticEventReplayJobSchemaDecisionSafety,
+  syntheticEventReplayPreviewHardeningPolicy,
+  syntheticEventReplayPreviewHardeningSafety,
   validateSyntheticEventCatalogEnforcement,
+  validateSyntheticEventDeadLetterPersistenceDecision,
   validateSyntheticEventDeadLetterReplayDecision,
   validateSyntheticEventDeadLetterReplayPreview,
   validateSyntheticEventEnvelopeDbSchemaDecision,
   validateSyntheticEventEnvelopeDatabaseRepository,
   validateSyntheticEventEnvelopePersistenceDecision,
-  validateSyntheticEventEnvelopeSqlMigrationDecision
+  validateSyntheticEventEnvelopeSqlMigrationDecision,
+  validateSyntheticEventReplayJobSchemaDecision,
+  validateSyntheticEventReplayPreviewHardening
 } from '../../../packages/events/src/index.mjs';
 import {
+  buildM04EventWorkflowCorrelationPersistenceDecisionReport,
+  buildM04WorkflowWorkerActivationDecisionReport,
   buildM04SyntheticEventWorkflowCorrelationDecisionReport,
   buildM04SyntheticEventWorkflowCorrelationPreviewReport,
   buildM04SyntheticWorkflowDatabaseRepositoryReport,
   buildM04SyntheticWorkflowPersistenceDecisionReport,
   handleM04SyntheticWorkflowDatabaseRequest,
+  m04EventWorkflowCorrelationPersistenceDecisionPolicy,
+  m04EventWorkflowCorrelationPersistenceDecisionSafety,
   m04SyntheticEventWorkflowCorrelationDecisionPolicy,
   m04SyntheticEventWorkflowCorrelationDecisionSafety,
   m04SyntheticEventWorkflowCorrelationMatrix,
@@ -52,6 +69,9 @@ import {
   m04SyntheticWorkflowDatabaseRepository,
   m04SyntheticWorkflowDatabaseRepositoryPolicy,
   m04SyntheticWorkflowDatabaseRepositorySafety,
+  m04WorkflowWorkerActivationDecisionPolicy,
+  m04WorkflowWorkerActivationDecisionSafety,
+  m04WorkflowWorkerActivationPrerequisiteMatrix,
   previewM04SyntheticEventWorkflowCorrelation,
   m04SyntheticWorkflowPersistenceAcceptanceCriteria,
   m04SyntheticWorkflowPersistenceDecisionMatrix,
@@ -59,6 +79,8 @@ import {
   m04SyntheticWorkflowPersistenceDecisionSafety,
   resetM04SyntheticWorkflowDatabaseRepository,
   runM04SyntheticWorkflowDatabaseRollbackProbe,
+  validateM04EventWorkflowCorrelationPersistenceDecision,
+  validateM04WorkflowWorkerActivationDecision,
   validateM04SyntheticEventWorkflowCorrelationDecision,
   validateM04SyntheticEventWorkflowCorrelationPreview,
   validateM04SyntheticWorkflowDatabaseRepository,
@@ -200,6 +222,17 @@ import {
   runtimeTransitionCheckpoints73to76Safety,
   validateRuntimeTransitionCheckpoints73to76
 } from './runtime-transition-checkpoints-73-76.mjs';
+import {
+  buildRuntimeTransitionCheckpoints77to81Report,
+  eventDeadLetterPersistenceDecision,
+  eventReplayJobSchemaDecision,
+  eventReplayPreviewHardening,
+  eventWorkflowCorrelationPersistenceDecision,
+  runtimeTransitionCheckpoints77to81Policy,
+  runtimeTransitionCheckpoints77to81Safety,
+  validateRuntimeTransitionCheckpoints77to81,
+  workflowWorkerActivationDecision
+} from './runtime-transition-checkpoints-77-81.mjs';
 
 export {
   buildM07DevSyntheticTaskStateHttpResponse,
@@ -357,11 +390,27 @@ export {
 } from './runtime-transition-checkpoints-73-76.mjs';
 
 export {
+  buildRuntimeTransitionCheckpoints77to81Report,
+  eventDeadLetterPersistenceDecision,
+  eventReplayJobSchemaDecision,
+  eventReplayPreviewHardening,
+  eventWorkflowCorrelationPersistenceDecision,
+  runtimeTransitionCheckpoints77to81Policy,
+  runtimeTransitionCheckpoints77to81Safety,
+  validateRuntimeTransitionCheckpoints77to81,
+  workflowWorkerActivationDecision
+} from './runtime-transition-checkpoints-77-81.mjs';
+
+export {
+  buildM04EventWorkflowCorrelationPersistenceDecisionReport,
+  buildM04WorkflowWorkerActivationDecisionReport,
   buildM04SyntheticEventWorkflowCorrelationDecisionReport,
   buildM04SyntheticEventWorkflowCorrelationPreviewReport,
   buildM04SyntheticWorkflowDatabaseRepositoryReport,
   buildM04SyntheticWorkflowPersistenceDecisionReport,
   handleM04SyntheticWorkflowDatabaseRequest,
+  m04EventWorkflowCorrelationPersistenceDecisionPolicy,
+  m04EventWorkflowCorrelationPersistenceDecisionSafety,
   m04SyntheticEventWorkflowCorrelationDecisionPolicy,
   m04SyntheticEventWorkflowCorrelationDecisionSafety,
   m04SyntheticEventWorkflowCorrelationMatrix,
@@ -371,6 +420,9 @@ export {
   m04SyntheticWorkflowDatabaseRepository,
   m04SyntheticWorkflowDatabaseRepositoryPolicy,
   m04SyntheticWorkflowDatabaseRepositorySafety,
+  m04WorkflowWorkerActivationDecisionPolicy,
+  m04WorkflowWorkerActivationDecisionSafety,
+  m04WorkflowWorkerActivationPrerequisiteMatrix,
   previewM04SyntheticEventWorkflowCorrelation,
   m04SyntheticWorkflowPersistenceAcceptanceCriteria,
   m04SyntheticWorkflowPersistenceDecisionMatrix,
@@ -378,6 +430,8 @@ export {
   m04SyntheticWorkflowPersistenceDecisionSafety,
   resetM04SyntheticWorkflowDatabaseRepository,
   runM04SyntheticWorkflowDatabaseRollbackProbe,
+  validateM04EventWorkflowCorrelationPersistenceDecision,
+  validateM04WorkflowWorkerActivationDecision,
   validateM04SyntheticEventWorkflowCorrelationDecision,
   validateM04SyntheticEventWorkflowCorrelationPreview,
   validateM04SyntheticWorkflowDatabaseRepository,
@@ -386,18 +440,24 @@ export {
 
 export {
   buildSyntheticEventCatalogEnforcementReport,
+  buildSyntheticEventDeadLetterPersistenceDecisionReport,
   buildSyntheticEventDeadLetterReplayDecisionReport,
   buildSyntheticEventDeadLetterReplayPreviewReport,
   buildSyntheticEventEnvelopeDbSchemaDecisionReport,
   buildSyntheticEventEnvelopeDatabaseRepositoryReport,
   buildSyntheticEventEnvelopePersistenceDecisionReport,
   buildSyntheticEventEnvelopeSqlMigrationDecisionReport,
+  buildSyntheticEventReplayJobSchemaDecisionReport,
+  buildSyntheticEventReplayPreviewHardeningReport,
   handleSyntheticEventEnvelopeDatabaseRequest,
+  previewSyntheticEventReplayHardened,
   previewSyntheticEventDeadLetterReplay,
   resetSyntheticEventEnvelopeDatabaseRepository,
   runSyntheticEventEnvelopeDatabaseRollbackProbe,
   syntheticEventCatalogEnforcementPolicy,
   syntheticEventCatalogEnforcementSafety,
+  syntheticEventDeadLetterPersistenceDecisionPolicy,
+  syntheticEventDeadLetterPersistenceDecisionSafety,
   syntheticEventDeadLetterReplayDecisionPolicy,
   syntheticEventDeadLetterReplayDecisionSafety,
   syntheticEventDeadLetterReplayPreviewSafety,
@@ -412,13 +472,20 @@ export {
   syntheticEventEnvelopePersistenceDecisionSafety,
   syntheticEventEnvelopeSqlMigrationDecisionPolicy,
   syntheticEventEnvelopeSqlMigrationDecisionSafety,
+  syntheticEventReplayJobSchemaDecisionPolicy,
+  syntheticEventReplayJobSchemaDecisionSafety,
+  syntheticEventReplayPreviewHardeningPolicy,
+  syntheticEventReplayPreviewHardeningSafety,
   validateSyntheticEventCatalogEnforcement,
+  validateSyntheticEventDeadLetterPersistenceDecision,
   validateSyntheticEventDeadLetterReplayDecision,
   validateSyntheticEventDeadLetterReplayPreview,
   validateSyntheticEventEnvelopeDbSchemaDecision,
   validateSyntheticEventEnvelopeDatabaseRepository,
   validateSyntheticEventEnvelopePersistenceDecision,
-  validateSyntheticEventEnvelopeSqlMigrationDecision
+  validateSyntheticEventEnvelopeSqlMigrationDecision,
+  validateSyntheticEventReplayJobSchemaDecision,
+  validateSyntheticEventReplayPreviewHardening
 } from '../../../packages/events/src/index.mjs';
 
 export const apiStubSafety = Object.freeze({
@@ -6735,12 +6802,18 @@ export function buildApiStubRegistryReport() {
     syntheticEventEnvelopeDatabaseRepository: buildSyntheticEventEnvelopeDatabaseRepositoryReport(),
     syntheticEventDeadLetterReplayDecision: buildSyntheticEventDeadLetterReplayDecisionReport(),
     syntheticEventDeadLetterReplayPreview: buildSyntheticEventDeadLetterReplayPreviewReport(),
+    syntheticEventDeadLetterPersistenceDecision: buildSyntheticEventDeadLetterPersistenceDecisionReport(),
+    syntheticEventReplayJobSchemaDecision: buildSyntheticEventReplayJobSchemaDecisionReport(),
+    syntheticEventReplayPreviewHardening: buildSyntheticEventReplayPreviewHardeningReport(),
     m04SyntheticEventWorkflowCorrelationDecision: buildM04SyntheticEventWorkflowCorrelationDecisionReport(),
     m04SyntheticEventWorkflowCorrelationPreview: buildM04SyntheticEventWorkflowCorrelationPreviewReport(),
+    m04EventWorkflowCorrelationPersistenceDecision: buildM04EventWorkflowCorrelationPersistenceDecisionReport(),
+    m04WorkflowWorkerActivationDecision: buildM04WorkflowWorkerActivationDecisionReport(),
     syntheticRuntimeRbacAuditPredecision: buildApiSyntheticRuntimeRbacAuditPredecisionReport(),
     devRouteRbacAuditMetadataHardening: buildApiDevRouteRbacAuditMetadataHardeningReport(),
     runtimeTransitionNext20DecisionPack: buildApiRuntimeTransitionNext20DecisionPackReport(),
     runtimeTransitionCheckpoints73to76: buildRuntimeTransitionCheckpoints73to76Report(),
+    runtimeTransitionCheckpoints77to81: buildRuntimeTransitionCheckpoints77to81Report(),
     safety: apiStubSafety
   });
 }
@@ -7484,6 +7557,42 @@ export function validateApiStubRegistry() {
       report.syntheticEventDeadLetterReplayPreview.safety.advancesWorkflowFromEvents === false &&
       report.syntheticEventDeadLetterReplayPreview.safety.productBehaviorImplemented === false &&
       validateSyntheticEventDeadLetterReplayPreview().ok === true &&
+      report.syntheticEventDeadLetterPersistenceDecision.policy.status === 'resolved' &&
+      report.syntheticEventDeadLetterPersistenceDecision.policy.specGapId === 'SPEC_GAP-1168' &&
+      report.syntheticEventDeadLetterPersistenceDecision.policy.sourceSqlObject === 'aura.m25_dead_letter_event' &&
+      report.syntheticEventDeadLetterPersistenceDecision.policy.durableDeadLetterPersistenceAuthorized === false &&
+      report.syntheticEventDeadLetterPersistenceDecision.policy.replayFromDeadLetterAuthorized === false &&
+      report.syntheticEventDeadLetterPersistenceDecision.policy.implementationAuthorized === false &&
+      report.syntheticEventDeadLetterPersistenceDecision.forbiddenMatches.length === 0 &&
+      report.syntheticEventDeadLetterPersistenceDecision.safety.deadLetterPersistenceImplemented === false &&
+      report.syntheticEventDeadLetterPersistenceDecision.safety.createsDeadLetterRecords === false &&
+      report.syntheticEventDeadLetterPersistenceDecision.safety.persistsDeadLetterRecords === false &&
+      report.syntheticEventDeadLetterPersistenceDecision.safety.replaysEvents === false &&
+      report.syntheticEventDeadLetterPersistenceDecision.safety.productBehaviorImplemented === false &&
+      validateSyntheticEventDeadLetterPersistenceDecision().ok === true &&
+      report.syntheticEventReplayJobSchemaDecision.policy.status === 'resolved' &&
+      report.syntheticEventReplayJobSchemaDecision.policy.specGapId === 'SPEC_GAP-1169' &&
+      report.syntheticEventReplayJobSchemaDecision.policy.sourceSqlObject === 'aura.m34_event_replay_job' &&
+      report.syntheticEventReplayJobSchemaDecision.policy.replayJobStorageAuthorized === false &&
+      report.syntheticEventReplayJobSchemaDecision.policy.replayExecutionAuthorized === false &&
+      report.syntheticEventReplayJobSchemaDecision.policy.implementationAuthorized === false &&
+      report.syntheticEventReplayJobSchemaDecision.forbiddenMatches.length === 0 &&
+      report.syntheticEventReplayJobSchemaDecision.safety.createsReplayJobs === false &&
+      report.syntheticEventReplayJobSchemaDecision.safety.persistsReplayJobs === false &&
+      report.syntheticEventReplayJobSchemaDecision.safety.replaysEvents === false &&
+      report.syntheticEventReplayJobSchemaDecision.safety.productBehaviorImplemented === false &&
+      validateSyntheticEventReplayJobSchemaDecision().ok === true &&
+      report.syntheticEventReplayPreviewHardening.policy.status === 'resolved' &&
+      report.syntheticEventReplayPreviewHardening.policy.specGapId === 'SPEC_GAP-1170' &&
+      report.syntheticEventReplayPreviewHardening.knownPreview.ok === true &&
+      report.syntheticEventReplayPreviewHardening.unknownPreview.ok === false &&
+      report.syntheticEventReplayPreviewHardening.forbiddenMatches.length === 0 &&
+      report.syntheticEventReplayPreviewHardening.knownPreview.disabledBehaviorFlags.createsDeadLetterRecords === false &&
+      report.syntheticEventReplayPreviewHardening.knownPreview.disabledBehaviorFlags.createsReplayJobs === false &&
+      report.syntheticEventReplayPreviewHardening.knownPreview.disabledBehaviorFlags.replaysEvents === false &&
+      report.syntheticEventReplayPreviewHardening.knownPreview.disabledBehaviorFlags.advancesWorkflowFromEvents === false &&
+      report.syntheticEventReplayPreviewHardening.safety.productBehaviorImplemented === false &&
+      validateSyntheticEventReplayPreviewHardening().ok === true &&
       report.m04SyntheticEventWorkflowCorrelationDecision.policy.status === 'resolved' &&
       report.m04SyntheticEventWorkflowCorrelationDecision.policy.specGapId === 'SPEC_GAP-1151' &&
       report.m04SyntheticEventWorkflowCorrelationDecision.eventCorrelationLabelCount > 0 &&
@@ -7512,6 +7621,34 @@ export function validateApiStubRegistry() {
       report.m04SyntheticEventWorkflowCorrelationPreview.safety.advancesWorkflowFromEvents === false &&
       report.m04SyntheticEventWorkflowCorrelationPreview.safety.productBehaviorImplemented === false &&
       validateM04SyntheticEventWorkflowCorrelationPreview().ok === true &&
+      report.m04EventWorkflowCorrelationPersistenceDecision.policy.status === 'resolved' &&
+      report.m04EventWorkflowCorrelationPersistenceDecision.policy.specGapId === 'SPEC_GAP-1171' &&
+      report.m04EventWorkflowCorrelationPersistenceDecision.policy.correlationStorageAuthorized === false &&
+      report.m04EventWorkflowCorrelationPersistenceDecision.policy.eventConsumptionAuthorized === false &&
+      report.m04EventWorkflowCorrelationPersistenceDecision.policy.workflowAdvancementAuthorized === false &&
+      report.m04EventWorkflowCorrelationPersistenceDecision.policy.implementationAuthorized === false &&
+      report.m04EventWorkflowCorrelationPersistenceDecision.forbiddenMatches.length === 0 &&
+      report.m04EventWorkflowCorrelationPersistenceDecision.safety.persistsCorrelation === false &&
+      report.m04EventWorkflowCorrelationPersistenceDecision.safety.emitsEvents === false &&
+      report.m04EventWorkflowCorrelationPersistenceDecision.safety.consumesEvents === false &&
+      report.m04EventWorkflowCorrelationPersistenceDecision.safety.advancesWorkflowFromEvents === false &&
+      report.m04EventWorkflowCorrelationPersistenceDecision.safety.productBehaviorImplemented === false &&
+      validateM04EventWorkflowCorrelationPersistenceDecision().ok === true &&
+      report.m04WorkflowWorkerActivationDecision.policy.status === 'resolved' &&
+      report.m04WorkflowWorkerActivationDecision.policy.specGapId === 'SPEC_GAP-1172' &&
+      report.m04WorkflowWorkerActivationDecision.policy.workerActivationAuthorized === false &&
+      report.m04WorkflowWorkerActivationDecision.policy.queueRunnerAuthorized === false &&
+      report.m04WorkflowWorkerActivationDecision.policy.schedulerAuthorized === false &&
+      report.m04WorkflowWorkerActivationDecision.policy.eventDrivenAdvancementAuthorized === false &&
+      report.m04WorkflowWorkerActivationDecision.policy.workflowRoutingAuthorized === false &&
+      report.m04WorkflowWorkerActivationDecision.policy.implementationAuthorized === false &&
+      report.m04WorkflowWorkerActivationDecision.forbiddenMatches.length === 0 &&
+      report.m04WorkflowWorkerActivationDecision.safety.startsWorker === false &&
+      report.m04WorkflowWorkerActivationDecision.safety.registersQueueRunner === false &&
+      report.m04WorkflowWorkerActivationDecision.safety.registersScheduler === false &&
+      report.m04WorkflowWorkerActivationDecision.safety.advancesWorkflowFromEvents === false &&
+      report.m04WorkflowWorkerActivationDecision.safety.productBehaviorImplemented === false &&
+      validateM04WorkflowWorkerActivationDecision().ok === true &&
       report.syntheticRuntimeRbacAuditPredecision.policy.status === 'resolved' &&
       report.syntheticRuntimeRbacAuditPredecision.policy.specGapId === 'SPEC_GAP-1153' &&
       report.syntheticRuntimeRbacAuditPredecision.policy.enforcementAuthorized === false &&
@@ -7579,6 +7716,37 @@ export function validateApiStubRegistry() {
       report.runtimeTransitionCheckpoints73to76.safety.performsWorkflowRouting === false &&
       report.runtimeTransitionCheckpoints73to76.safety.productBehaviorImplemented === false &&
       validateRuntimeTransitionCheckpoints73to76().ok === true &&
+      report.runtimeTransitionCheckpoints77to81.policy.status === 'resolved' &&
+      report.runtimeTransitionCheckpoints77to81.policy.specGapRange.length === 5 &&
+      report.runtimeTransitionCheckpoints77to81.routeCount === 0 &&
+      report.runtimeTransitionCheckpoints77to81.activeRouteCountOnImport === 0 &&
+      report.runtimeTransitionCheckpoints77to81.productionExposedRouteCount === 0 &&
+      report.runtimeTransitionCheckpoints77to81.checkpointValidations.deadLetterPersistenceDecision.ok === true &&
+      report.runtimeTransitionCheckpoints77to81.checkpointValidations.replayJobSchemaDecision.ok === true &&
+      report.runtimeTransitionCheckpoints77to81.checkpointValidations.replayPreviewHardening.ok === true &&
+      report.runtimeTransitionCheckpoints77to81.checkpointValidations.eventWorkflowCorrelationPersistenceDecision.ok === true &&
+      report.runtimeTransitionCheckpoints77to81.checkpointValidations.workflowWorkerActivationDecision.ok === true &&
+      report.runtimeTransitionCheckpoints77to81.auditRef === 'not_persisted' &&
+      report.runtimeTransitionCheckpoints77to81.permissions.enforcesRbac === false &&
+      report.runtimeTransitionCheckpoints77to81.forbiddenMatches.length === 0 &&
+      report.runtimeTransitionCheckpoints77to81.safety.checkpointPackageImplemented === true &&
+      report.runtimeTransitionCheckpoints77to81.safety.eventDeadLetterPersistenceDecisionImplemented === true &&
+      report.runtimeTransitionCheckpoints77to81.safety.eventReplayJobSchemaDecisionImplemented === true &&
+      report.runtimeTransitionCheckpoints77to81.safety.eventReplayPreviewHardeningImplemented === true &&
+      report.runtimeTransitionCheckpoints77to81.safety.eventWorkflowCorrelationPersistenceDecisionImplemented === true &&
+      report.runtimeTransitionCheckpoints77to81.safety.workflowWorkerActivationDecisionImplemented === true &&
+      report.runtimeTransitionCheckpoints77to81.safety.liveDatabaseConnectionConfigured === false &&
+      report.runtimeTransitionCheckpoints77to81.safety.performsDatabaseAccess === false &&
+      report.runtimeTransitionCheckpoints77to81.safety.startsEventBus === false &&
+      report.runtimeTransitionCheckpoints77to81.safety.emitsEvents === false &&
+      report.runtimeTransitionCheckpoints77to81.safety.consumesEvents === false &&
+      report.runtimeTransitionCheckpoints77to81.safety.createsDeadLetters === false &&
+      report.runtimeTransitionCheckpoints77to81.safety.createsReplayJobs === false &&
+      report.runtimeTransitionCheckpoints77to81.safety.replaysEvents === false &&
+      report.runtimeTransitionCheckpoints77to81.safety.startsWorker === false &&
+      report.runtimeTransitionCheckpoints77to81.safety.performsWorkflowRouting === false &&
+      report.runtimeTransitionCheckpoints77to81.safety.productBehaviorImplemented === false &&
+      validateRuntimeTransitionCheckpoints77to81().ok === true &&
       apiStubSafety.productBehaviorImplemented === false &&
       apiStubSafety.implementsRuntimeEndpointHandlers === false,
     generatedSpecGaps: report.sourceHealth.generatedSpecGaps,
@@ -7700,6 +7868,8 @@ export default Object.freeze({
   devSyntheticEventDatabaseRouteDescriptor,
   syntheticEventCatalogEnforcementPolicy,
   syntheticEventCatalogEnforcementSafety,
+  syntheticEventDeadLetterPersistenceDecisionPolicy,
+  syntheticEventDeadLetterPersistenceDecisionSafety,
   syntheticEventEnvelopePersistenceDecisionPolicy,
   syntheticEventEnvelopePersistenceDecisionSafety,
   syntheticEventEnvelopePersistenceDecisionMatrix,
@@ -7714,12 +7884,21 @@ export default Object.freeze({
   syntheticEventDeadLetterReplayDecisionPolicy,
   syntheticEventDeadLetterReplayDecisionSafety,
   syntheticEventDeadLetterReplayPreviewSafety,
+  syntheticEventReplayJobSchemaDecisionPolicy,
+  syntheticEventReplayJobSchemaDecisionSafety,
+  syntheticEventReplayPreviewHardeningPolicy,
+  syntheticEventReplayPreviewHardeningSafety,
   m04SyntheticEventWorkflowCorrelationDecisionPolicy,
   m04SyntheticEventWorkflowCorrelationDecisionSafety,
   m04SyntheticEventWorkflowCorrelationMatrix,
   m04SyntheticEventWorkflowCorrelationPreviewPolicy,
   m04SyntheticEventWorkflowCorrelationPreviewSafety,
   m04SyntheticEventWorkflowCorrelationPreviewRows,
+  m04EventWorkflowCorrelationPersistenceDecisionPolicy,
+  m04EventWorkflowCorrelationPersistenceDecisionSafety,
+  m04WorkflowWorkerActivationDecisionPolicy,
+  m04WorkflowWorkerActivationDecisionSafety,
+  m04WorkflowWorkerActivationPrerequisiteMatrix,
   apiSyntheticRuntimeRbacAuditPredecisionPolicy,
   apiSyntheticRuntimeRbacAuditPredecisionSafety,
   apiSyntheticRuntimeRbacAuditPredecisionMatrix,
@@ -7730,10 +7909,17 @@ export default Object.freeze({
   apiRuntimeTransitionNext20DecisionQueue,
   runtimeTransitionCheckpoints73to76Policy,
   runtimeTransitionCheckpoints73to76Safety,
+  runtimeTransitionCheckpoints77to81Policy,
+  runtimeTransitionCheckpoints77to81Safety,
   m04WorkflowDbBackedDevRoutePilot,
   eventEnvelopeDbSchemaDecision,
   eventEnvelopeSqlMigrationDecision,
   eventEnvelopeDbBackedDevRoutePilot,
+  eventDeadLetterPersistenceDecision,
+  eventReplayJobSchemaDecision,
+  eventReplayPreviewHardening,
+  eventWorkflowCorrelationPersistenceDecision,
+  workflowWorkerActivationDecision,
   apiNonHealthReadOnlyMetadataSequencingDecision,
   apiNonHealthReadOnlyMetadataCandidateMatrix,
   apiAuthRbacRuntimePrerequisiteDecisionPack,
@@ -7812,18 +7998,24 @@ export default Object.freeze({
   buildDevSyntheticEventDatabaseHttpResponse,
   buildDevSyntheticEventDatabaseListenerReport,
   buildSyntheticEventCatalogEnforcementReport,
+  buildSyntheticEventDeadLetterPersistenceDecisionReport,
   buildSyntheticEventEnvelopePersistenceDecisionReport,
   buildSyntheticEventEnvelopeDbSchemaDecisionReport,
   buildSyntheticEventEnvelopeSqlMigrationDecisionReport,
   buildSyntheticEventEnvelopeDatabaseRepositoryReport,
   buildSyntheticEventDeadLetterReplayDecisionReport,
   buildSyntheticEventDeadLetterReplayPreviewReport,
+  buildSyntheticEventReplayJobSchemaDecisionReport,
+  buildSyntheticEventReplayPreviewHardeningReport,
   buildM04SyntheticEventWorkflowCorrelationDecisionReport,
   buildM04SyntheticEventWorkflowCorrelationPreviewReport,
+  buildM04EventWorkflowCorrelationPersistenceDecisionReport,
+  buildM04WorkflowWorkerActivationDecisionReport,
   buildApiSyntheticRuntimeRbacAuditPredecisionReport,
   buildApiDevRouteRbacAuditMetadataHardeningReport,
   buildApiRuntimeTransitionNext20DecisionPackReport,
   buildRuntimeTransitionCheckpoints73to76Report,
+  buildRuntimeTransitionCheckpoints77to81Report,
   buildM07SyntheticTaskStateRuntimeReport,
   buildApiHealthMetadataEnvelope,
   buildApiDashboardMetadataEnvelope,
@@ -7855,6 +8047,7 @@ export default Object.freeze({
   handleSyntheticEventEnvelopeDatabaseRequest,
   previewM07SyntheticTaskStateDatabaseAdapterCall,
   previewSyntheticEventDeadLetterReplay,
+  previewSyntheticEventReplayHardened,
   previewM04SyntheticEventWorkflowCorrelation,
   previewApiGovernanceForOperation,
   previewApiDisabledValidationShell,
@@ -7885,18 +8078,24 @@ export default Object.freeze({
   validateDevSyntheticEventRuntimeListener,
   validateDevSyntheticEventDatabaseListener,
   validateSyntheticEventCatalogEnforcement,
+  validateSyntheticEventDeadLetterPersistenceDecision,
   validateSyntheticEventEnvelopePersistenceDecision,
   validateSyntheticEventEnvelopeDbSchemaDecision,
   validateSyntheticEventEnvelopeSqlMigrationDecision,
   validateSyntheticEventEnvelopeDatabaseRepository,
   validateSyntheticEventDeadLetterReplayDecision,
   validateSyntheticEventDeadLetterReplayPreview,
+  validateSyntheticEventReplayJobSchemaDecision,
+  validateSyntheticEventReplayPreviewHardening,
   validateM04SyntheticEventWorkflowCorrelationDecision,
   validateM04SyntheticEventWorkflowCorrelationPreview,
+  validateM04EventWorkflowCorrelationPersistenceDecision,
+  validateM04WorkflowWorkerActivationDecision,
   validateApiSyntheticRuntimeRbacAuditPredecision,
   validateApiDevRouteRbacAuditMetadataHardening,
   validateApiRuntimeTransitionNext20DecisionPack,
   validateRuntimeTransitionCheckpoints73to76,
+  validateRuntimeTransitionCheckpoints77to81,
   validateM07SyntheticTaskStateRuntime,
   validateApiDevHealthMetadataListener,
   validateApiListenerRouterDecisionPack,

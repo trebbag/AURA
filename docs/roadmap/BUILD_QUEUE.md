@@ -126,12 +126,12 @@ These checkpoints are not module builds and do not authorize runtime behavior.
 | 73 | M04 dev route workflow DB-backed pilot | Decide and, if authorized, add localhost-only dev route review over synthetic workflow DB state without workers | Dev-Only Synthetic API | Done |
 | 74 | Event envelope DB schema decision | Decide source object usage, tenant labels, idempotency, audit, rollback, and event-bus boundaries for event envelope persistence | Event Runtime Decision | Done |
 | 75 | Event envelope SQL migration decision | Decide whether to add a synthetic-only migration scaffold for event envelope source objects without durable event storage | Event Runtime Decision | Done |
-| 76 | Event dev route DB-backed synthetic pilot | Decide and, if authorized, add localhost-only event route review over synthetic DB state without producers or consumers | Dev-Only Synthetic Event Runtime | Review |
-| 77 | Event dead-letter persistence decision | Decide storage, redaction, audit, retention, and no-replay policy before any dead-letter persistence | Event Runtime Decision | Queued |
-| 78 | Event replay job schema decision | Decide replay job source object usage, operator authorization, safety gates, and rollback before any replay job storage | Event Runtime Decision | Queued |
-| 79 | Event replay preview hardening | Harden import-only replay preview evidence without replay execution, dead-letter persistence, or workflow advancement | Import-only Synthetic Runtime | Queued |
-| 80 | Event-to-workflow correlation persistence decision | Decide correlation storage, idempotency, audit, and no-advancement policy before any persisted event-workflow links | Event / Workflow Decision | Queued |
-| 81 | Workflow worker activation decision | Decide prerequisites for any worker, scheduler, queue runner, workflow routing, or event-driven advancement | Workflow Runtime Decision | Queued |
+| 76 | Event dev route DB-backed synthetic pilot | Decide and, if authorized, add localhost-only event route review over synthetic DB state without producers or consumers | Dev-Only Synthetic Event Runtime | Done |
+| 77 | Event dead-letter persistence decision | Decide storage, redaction, audit, retention, and no-replay policy before any dead-letter persistence | Event Runtime Decision | Done |
+| 78 | Event replay job schema decision | Decide replay job source object usage, operator authorization, safety gates, and rollback before any replay job storage | Event Runtime Decision | Done |
+| 79 | Event replay preview hardening | Harden import-only replay preview evidence without replay execution, dead-letter persistence, or workflow advancement | Import-only Synthetic Runtime | Done |
+| 80 | Event-to-workflow correlation persistence decision | Decide correlation storage, idempotency, audit, and no-advancement policy before any persisted event-workflow links | Event / Workflow Decision | Done |
+| 81 | Workflow worker activation decision | Decide prerequisites for any worker, scheduler, queue runner, workflow routing, or event-driven advancement | Workflow Runtime Decision | Review |
 | 82 | RBAC enforcement implementation decision | Decide identity integration, token validation, permission binding, and denied-action behavior before any RBAC enforcement | RBAC Decision | Queued |
 | 83 | Audit persistence implementation decision | Decide audit/access-log storage, retention, redaction, tenant isolation, and failure modes before any audit persistence | Audit Decision | Queued |
 | 84 | Runtime transition review packaging | Reconcile checkpoints 65-83, run QA/safety evidence, update ledger/checklist, and stop for review | Runtime Review Packaging | Queued |

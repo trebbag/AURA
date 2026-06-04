@@ -2421,6 +2421,540 @@ export function validateSyntheticEventDeadLetterReplayPreview() {
   });
 }
 
+export const syntheticEventDeadLetterPersistenceDecisionSafety = Object.freeze({
+  syntheticDataOnly: true,
+  decisionPacketImplemented: true,
+  sourceSqlObjectSelected: true,
+  redactionBoundaryDefined: true,
+  retentionBoundaryDefined: true,
+  noReplayPolicyDefined: true,
+  deadLetterPersistenceImplemented: false,
+  createsDeadLetterRecords: false,
+  persistsDeadLetterRecords: false,
+  readsDeadLetterRecords: false,
+  updatesDeadLetterRecords: false,
+  deletesDeadLetterRecords: false,
+  startsEventBus: false,
+  registersProducers: false,
+  registersConsumers: false,
+  emitsEvents: false,
+  publishesEvents: false,
+  consumesEvents: false,
+  subscribesToEvents: false,
+  persistsEventEnvelopes: false,
+  createsReplayJobs: false,
+  replaysEvents: false,
+  advancesWorkflowFromEvents: false,
+  persistsAuditRecords: false,
+  performsDatabaseAccess: false,
+  performsWorkflowRouting: false,
+  callsExternalSystems: false,
+  sendsPatientCommunications: false,
+  performsWriteback: false,
+  performsClinicalDecisioning: false,
+  performsBillingCodingOrClaimActions: false,
+  performsInfectionControlDecisioning: false,
+  performsAiBehavior: false,
+  productionBehaviorImplemented: false,
+  productBehaviorImplemented: false
+});
+
+export const syntheticEventDeadLetterPersistenceDecisionPolicy = deepFreeze({
+  specGapId: 'SPEC_GAP-1168',
+  predecessorSpecGapIds: Object.freeze(['SPEC_GAP-1149', 'SPEC_GAP-1165', 'SPEC_GAP-1166', 'SPEC_GAP-1167']),
+  status: 'resolved',
+  selectedOption: 'option-1',
+  implementation: 'metadata_only_dead_letter_persistence_decision',
+  sourceSqlObject: 'aura.m25_dead_letter_event',
+  tenantBoundary: 'tenant_label_only_no_enforcement',
+  idempotencyBoundary: 'synthetic_dead_letter_key_label_only',
+  redactionBoundary: 'store_safe_event_labels_counts_and_error_codes_only',
+  retentionBoundary: 'future_policy_required_before_storage',
+  auditBoundary: 'auditRef_not_persisted',
+  replayFromDeadLetterAuthorized: false,
+  durableDeadLetterPersistenceAuthorized: false,
+  liveDatabaseAccessAuthorized: false,
+  implementationAuthorized: false,
+  sourceArtifacts: Object.freeze([
+    'docs/spec-gaps/SPEC_GAP-1168-event-dead-letter-persistence-decision.md',
+    'docs/spec-gaps/SPEC_GAP-1149-event-dead-letter-replay-decision-packet.md',
+    'docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1.sql#aura.m25_dead_letter_event',
+    'packages/events/src/index.mjs'
+  ]),
+  safety: syntheticEventDeadLetterPersistenceDecisionSafety
+});
+
+export const syntheticEventDeadLetterPersistenceDecisionMatrix = deepFreeze([
+  {
+    category: 'storage',
+    sourceReference: 'aura.m25_dead_letter_event',
+    currentDecision: 'source_object_label_only_no_dead_letter_records',
+    currentStatus: 'blocked_until_future_spec_gap'
+  },
+  {
+    category: 'redaction',
+    sourceReference: 'event_validation_error_catalog',
+    currentDecision: 'safe_labels_counts_and_error_codes_only_no_payload_snippets',
+    currentStatus: 'metadata_only_defined_for_future_review'
+  },
+  {
+    category: 'audit',
+    sourceReference: 'auditRef',
+    currentDecision: 'auditRef_not_persisted_no_audit_access_log_write',
+    currentStatus: 'blocked_until_future_spec_gap'
+  },
+  {
+    category: 'retention',
+    sourceReference: 'future_dead_letter_retention_policy',
+    currentDecision: 'retention_policy_required_before_storage',
+    currentStatus: 'blocked_until_future_spec_gap'
+  },
+  {
+    category: 'replay',
+    sourceReference: 'eventRuntimePlanningContract',
+    currentDecision: 'dead_letters_do_not_authorize_replay_execution',
+    currentStatus: 'blocked_until_future_spec_gap'
+  }
+]);
+
+export function buildSyntheticEventDeadLetterPersistenceDecisionReport() {
+  const predecessorDecision = validateSyntheticEventDeadLetterReplayDecision();
+  const schemaDecision = validateSyntheticEventEnvelopeDbSchemaDecision();
+  const sqlMigrationDecision = validateSyntheticEventEnvelopeSqlMigrationDecision();
+  const eventDbHarness = validateSyntheticEventEnvelopeDatabaseRepository();
+  const serialized = JSON.stringify({
+    policy: syntheticEventDeadLetterPersistenceDecisionPolicy,
+    matrix: syntheticEventDeadLetterPersistenceDecisionMatrix
+  });
+  const forbiddenSubstrings = Object.freeze(['Jane Doe', 'MRN 123', 'DOB', 'SSN', 'secret', 'token', 'clinical text', 'billing text']);
+
+  return deepFreeze({
+    sourceHealth: {
+      generatedSpecGaps: 0,
+      productBehaviorImplemented: false
+    },
+    policy: syntheticEventDeadLetterPersistenceDecisionPolicy,
+    decisionMatrix: syntheticEventDeadLetterPersistenceDecisionMatrix,
+    predecessorValidations: Object.freeze({
+      deadLetterReplayDecision: predecessorDecision.ok,
+      eventEnvelopeDbSchemaDecision: schemaDecision.ok,
+      eventEnvelopeSqlMigrationDecision: sqlMigrationDecision.ok,
+      eventEnvelopeDatabaseRepository: eventDbHarness.ok
+    }),
+    sourceSqlObject: syntheticEventDeadLetterPersistenceDecisionPolicy.sourceSqlObject,
+    nextRequiredDecisions: Object.freeze([
+      'durable_dead_letter_storage_authorization',
+      'tenant_isolation_and_retention_policy',
+      'dead_letter_payload_redaction_policy',
+      'dead_letter_audit_persistence_policy',
+      'dead_letter_replay_eligibility_policy',
+      'dead_letter_rollback_policy'
+    ]),
+    forbiddenMatches: Object.freeze(forbiddenSubstrings.filter((substring) => serialized.toLowerCase().includes(substring.toLowerCase()))),
+    auditRef: 'not_persisted',
+    permissions: Object.freeze({
+      mode: 'visible_role_scaffolding_only',
+      enforcesRbac: false
+    }),
+    safety: syntheticEventDeadLetterPersistenceDecisionSafety
+  });
+}
+
+export function validateSyntheticEventDeadLetterPersistenceDecision() {
+  const report = buildSyntheticEventDeadLetterPersistenceDecisionReport();
+  const errors = [];
+
+  if (report.policy.status !== 'resolved') errors.push('dead-letter persistence decision must be resolved');
+  if (report.policy.specGapId !== 'SPEC_GAP-1168') errors.push('dead-letter persistence decision must cite SPEC_GAP-1168');
+  if (report.policy.sourceSqlObject !== 'aura.m25_dead_letter_event') errors.push('dead-letter persistence decision must cite aura.m25_dead_letter_event');
+  if (report.decisionMatrix.length !== 5) errors.push('dead-letter persistence matrix must cover five categories');
+  if (Object.values(report.predecessorValidations).some((ok) => ok !== true)) errors.push('predecessor validations must pass');
+  if (report.policy.replayFromDeadLetterAuthorized !== false) errors.push('dead letters must not authorize replay');
+  if (report.policy.durableDeadLetterPersistenceAuthorized !== false) errors.push('durable dead-letter persistence must remain blocked');
+  if (report.policy.liveDatabaseAccessAuthorized !== false) errors.push('live database access must remain blocked');
+  if (report.policy.implementationAuthorized !== false) errors.push('dead-letter persistence implementation must remain blocked');
+  if (report.auditRef !== 'not_persisted') errors.push('auditRef must remain not_persisted');
+  if (report.permissions.enforcesRbac !== false) errors.push('RBAC must remain visible scaffolding only');
+  if (report.forbiddenMatches.length !== 0) errors.push(`dead-letter persistence decision echoed forbidden text: ${report.forbiddenMatches.join(', ')}`);
+
+  for (const [key, value] of Object.entries(syntheticEventDeadLetterPersistenceDecisionSafety)) {
+    if (
+      key === 'syntheticDataOnly' ||
+      key === 'decisionPacketImplemented' ||
+      key === 'sourceSqlObjectSelected' ||
+      key === 'redactionBoundaryDefined' ||
+      key === 'retentionBoundaryDefined' ||
+      key === 'noReplayPolicyDefined'
+    ) {
+      if (value !== true) errors.push(`${key} must remain true`);
+    } else if (value !== false) {
+      errors.push(`${key} must remain false`);
+    }
+  }
+
+  return deepFreeze({
+    ok: errors.length === 0,
+    errors,
+    report
+  });
+}
+
+export const syntheticEventReplayJobSchemaDecisionSafety = Object.freeze({
+  syntheticDataOnly: true,
+  decisionPacketImplemented: true,
+  sourceSqlObjectSelected: true,
+  operatorAuthorizationBoundaryDefined: true,
+  safetyGatesDefined: true,
+  rollbackBoundaryDefined: true,
+  replayJobStorageImplemented: false,
+  createsReplayJobs: false,
+  persistsReplayJobs: false,
+  readsReplayJobs: false,
+  updatesReplayJobs: false,
+  deletesReplayJobs: false,
+  startsEventBus: false,
+  registersProducers: false,
+  registersConsumers: false,
+  emitsEvents: false,
+  publishesEvents: false,
+  consumesEvents: false,
+  subscribesToEvents: false,
+  createsDeadLetters: false,
+  persistsDeadLetterRecords: false,
+  persistsEventEnvelopes: false,
+  replaysEvents: false,
+  advancesWorkflowFromEvents: false,
+  persistsAuditRecords: false,
+  performsDatabaseAccess: false,
+  performsWorkflowRouting: false,
+  callsExternalSystems: false,
+  sendsPatientCommunications: false,
+  performsWriteback: false,
+  performsClinicalDecisioning: false,
+  performsBillingCodingOrClaimActions: false,
+  performsInfectionControlDecisioning: false,
+  performsAiBehavior: false,
+  productionBehaviorImplemented: false,
+  productBehaviorImplemented: false
+});
+
+export const syntheticEventReplayJobSchemaDecisionPolicy = deepFreeze({
+  specGapId: 'SPEC_GAP-1169',
+  predecessorSpecGapIds: Object.freeze(['SPEC_GAP-1168', 'SPEC_GAP-1149', 'SPEC_GAP-1150']),
+  status: 'resolved',
+  selectedOption: 'option-1',
+  implementation: 'metadata_only_replay_job_schema_decision',
+  sourceSqlObject: 'aura.m34_event_replay_job',
+  replayJobStorageBoundary: 'source_object_label_only_no_replay_job_records',
+  operatorAuthorizationBoundary: 'future_identity_rbac_and_two_person_review_required',
+  safetyGateBoundary: 'future_scope_redaction_audit_rollback_and_no_workflow_advancement_controls_required',
+  rollbackBoundary: 'future_durable_rollback_policy_required_before_storage',
+  replayJobStorageAuthorized: false,
+  replayExecutionAuthorized: false,
+  deadLetterPersistenceAuthorized: false,
+  liveDatabaseAccessAuthorized: false,
+  implementationAuthorized: false,
+  sourceArtifacts: Object.freeze([
+    'docs/spec-gaps/SPEC_GAP-1169-event-replay-job-schema-decision.md',
+    'docs/spec-gaps/SPEC_GAP-1168-event-dead-letter-persistence-decision.md',
+    'docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1.sql#aura.m34_event_replay_job',
+    'packages/events/src/index.mjs'
+  ]),
+  safety: syntheticEventReplayJobSchemaDecisionSafety
+});
+
+export const syntheticEventReplayJobSchemaDecisionMatrix = deepFreeze([
+  {
+    category: 'schema_source',
+    sourceReference: 'aura.m34_event_replay_job',
+    currentDecision: 'source_object_label_only_no_replay_job_rows',
+    currentStatus: 'blocked_until_future_spec_gap'
+  },
+  {
+    category: 'operator_authorization',
+    sourceReference: 'future_identity_rbac_policy',
+    currentDecision: 'operator_authorization_required_before_storage_or_execution',
+    currentStatus: 'blocked_until_future_spec_gap'
+  },
+  {
+    category: 'safety_gates',
+    sourceReference: 'future_replay_scope_redaction_and_audit_policy',
+    currentDecision: 'safety_gates_required_before_replay_job_storage',
+    currentStatus: 'blocked_until_future_spec_gap'
+  },
+  {
+    category: 'rollback',
+    sourceReference: 'future_replay_rollback_policy',
+    currentDecision: 'rollback_policy_required_before_replay_job_storage',
+    currentStatus: 'blocked_until_future_spec_gap'
+  },
+  {
+    category: 'execution',
+    sourceReference: 'eventRuntimePlanningContract',
+    currentDecision: 'replay_execution_and_workflow_advancement_blocked',
+    currentStatus: 'blocked_until_future_spec_gap'
+  }
+]);
+
+export function buildSyntheticEventReplayJobSchemaDecisionReport() {
+  const predecessorDecision = validateSyntheticEventDeadLetterPersistenceDecision();
+  const previewValidation = validateSyntheticEventDeadLetterReplayPreview();
+  const serialized = JSON.stringify({
+    policy: syntheticEventReplayJobSchemaDecisionPolicy,
+    matrix: syntheticEventReplayJobSchemaDecisionMatrix
+  });
+  const forbiddenSubstrings = Object.freeze(['Jane Doe', 'MRN 123', 'DOB', 'SSN', 'payload', 'secret', 'token', 'clinical text', 'billing text']);
+
+  return deepFreeze({
+    sourceHealth: {
+      generatedSpecGaps: 0,
+      productBehaviorImplemented: false
+    },
+    policy: syntheticEventReplayJobSchemaDecisionPolicy,
+    decisionMatrix: syntheticEventReplayJobSchemaDecisionMatrix,
+    predecessorValidations: Object.freeze({
+      deadLetterPersistenceDecision: predecessorDecision.ok,
+      deadLetterReplayPreview: previewValidation.ok
+    }),
+    sourceSqlObject: syntheticEventReplayJobSchemaDecisionPolicy.sourceSqlObject,
+    nextRequiredDecisions: Object.freeze([
+      'operator_authorization_policy',
+      'replay_scope_policy',
+      'safe_payload_redaction_policy',
+      'audit_persistence_policy',
+      'rollback_policy',
+      'workflow_advancement_policy'
+    ]),
+    forbiddenMatches: Object.freeze(forbiddenSubstrings.filter((substring) => serialized.toLowerCase().includes(substring.toLowerCase()))),
+    auditRef: 'not_persisted',
+    permissions: Object.freeze({
+      mode: 'visible_role_scaffolding_only',
+      enforcesRbac: false
+    }),
+    safety: syntheticEventReplayJobSchemaDecisionSafety
+  });
+}
+
+export function validateSyntheticEventReplayJobSchemaDecision() {
+  const report = buildSyntheticEventReplayJobSchemaDecisionReport();
+  const errors = [];
+
+  if (report.policy.status !== 'resolved') errors.push('replay job schema decision must be resolved');
+  if (report.policy.specGapId !== 'SPEC_GAP-1169') errors.push('replay job schema decision must cite SPEC_GAP-1169');
+  if (report.policy.sourceSqlObject !== 'aura.m34_event_replay_job') errors.push('replay job schema decision must cite aura.m34_event_replay_job');
+  if (report.decisionMatrix.length !== 5) errors.push('replay job schema matrix must cover five categories');
+  if (Object.values(report.predecessorValidations).some((ok) => ok !== true)) errors.push('predecessor validations must pass');
+  if (report.policy.replayJobStorageAuthorized !== false) errors.push('replay job storage must remain blocked');
+  if (report.policy.replayExecutionAuthorized !== false) errors.push('replay execution must remain blocked');
+  if (report.policy.deadLetterPersistenceAuthorized !== false) errors.push('dead-letter persistence must remain blocked');
+  if (report.policy.liveDatabaseAccessAuthorized !== false) errors.push('live database access must remain blocked');
+  if (report.policy.implementationAuthorized !== false) errors.push('replay job implementation must remain blocked');
+  if (report.auditRef !== 'not_persisted') errors.push('auditRef must remain not_persisted');
+  if (report.permissions.enforcesRbac !== false) errors.push('RBAC must remain visible scaffolding only');
+  if (report.forbiddenMatches.length !== 0) errors.push(`replay job schema decision echoed forbidden text: ${report.forbiddenMatches.join(', ')}`);
+
+  for (const [key, value] of Object.entries(syntheticEventReplayJobSchemaDecisionSafety)) {
+    if (
+      key === 'syntheticDataOnly' ||
+      key === 'decisionPacketImplemented' ||
+      key === 'sourceSqlObjectSelected' ||
+      key === 'operatorAuthorizationBoundaryDefined' ||
+      key === 'safetyGatesDefined' ||
+      key === 'rollbackBoundaryDefined'
+    ) {
+      if (value !== true) errors.push(`${key} must remain true`);
+    } else if (value !== false) {
+      errors.push(`${key} must remain false`);
+    }
+  }
+
+  return deepFreeze({
+    ok: errors.length === 0,
+    errors,
+    report
+  });
+}
+
+export const syntheticEventReplayPreviewHardeningSafety = Object.freeze({
+  syntheticDataOnly: true,
+  importOnlyPreviewHardened: true,
+  phiSafeLabelsOnly: true,
+  unknownInputsRedacted: true,
+  createsDeadLetterRecords: false,
+  persistsDeadLetterRecords: false,
+  createsReplayJobs: false,
+  persistsReplayJobs: false,
+  replaysEvents: false,
+  emitsEvents: false,
+  publishesEvents: false,
+  consumesEvents: false,
+  advancesWorkflowFromEvents: false,
+  persistsEventEnvelopes: false,
+  persistsAuditRecords: false,
+  performsDatabaseAccess: false,
+  performsWorkflowRouting: false,
+  callsExternalSystems: false,
+  sendsPatientCommunications: false,
+  performsWriteback: false,
+  performsClinicalDecisioning: false,
+  performsBillingCodingOrClaimActions: false,
+  performsInfectionControlDecisioning: false,
+  performsAiBehavior: false,
+  productionBehaviorImplemented: false,
+  productBehaviorImplemented: false
+});
+
+function replayPreviewDisabledBehaviorFlags() {
+  return Object.freeze({
+    createsDeadLetterRecords: false,
+    persistsDeadLetterRecords: false,
+    createsReplayJobs: false,
+    persistsReplayJobs: false,
+    replaysEvents: false,
+    emitsEvents: false,
+    consumesEvents: false,
+    advancesWorkflowFromEvents: false,
+    persistsEventEnvelopes: false,
+    persistsAuditRecords: false,
+    performsDatabaseAccess: false,
+    performsWorkflowRouting: false,
+    callsExternalSystems: false,
+    sendsPatientCommunications: false,
+    performsWriteback: false,
+    productBehaviorImplemented: false,
+    productionBehaviorImplemented: false
+  });
+}
+
+export const syntheticEventReplayPreviewHardeningPolicy = deepFreeze({
+  specGapId: 'SPEC_GAP-1170',
+  predecessorSpecGapIds: Object.freeze(['SPEC_GAP-1168', 'SPEC_GAP-1169', 'SPEC_GAP-1150']),
+  status: 'resolved',
+  selectedOption: 'option-1',
+  implementation: 'import_only_replay_preview_hardening',
+  previewBoundary: 'safe_labels_only_no_dead_letter_persistence_no_replay_jobs_no_execution',
+  sourceSqlObjects: deadLetterReplaySourceSqlObjects,
+  auditRefPolicy: 'not_persisted',
+  permissionsPolicy: 'visible_role_scaffolding_only_no_enforcement',
+  implementationAuthorized: true,
+  sourceArtifacts: Object.freeze([
+    'docs/spec-gaps/SPEC_GAP-1170-event-replay-preview-hardening.md',
+    'docs/spec-gaps/SPEC_GAP-1168-event-dead-letter-persistence-decision.md',
+    'docs/spec-gaps/SPEC_GAP-1169-event-replay-job-schema-decision.md',
+    'packages/events/src/index.mjs'
+  ]),
+  safety: syntheticEventReplayPreviewHardeningSafety
+});
+
+export function previewSyntheticEventReplayHardened(input = {}) {
+  const basePreview = previewSyntheticEventDeadLetterReplay(input);
+
+  return deepFreeze({
+    specGapId: 'SPEC_GAP-1170',
+    ok: basePreview.ok,
+    previewKey: basePreview.ok ? `event-replay-preview-${basePreview.eventName.replaceAll('.', '-')}` : 'unknown_event_replay_preview',
+    eventName: basePreview.eventName,
+    moduleId: basePreview.moduleId,
+    schemaVersion: basePreview.schemaVersion,
+    syntheticEventKey: basePreview.syntheticEventKey,
+    sourceEventEnvelopeRowCount: basePreview.sourceEventEnvelopeRowCount,
+    sourceSqlObjects: syntheticEventReplayPreviewHardeningPolicy.sourceSqlObjects,
+    deadLetterReasonLabel: basePreview.deadLetterReasonLabel,
+    replayIntentLabel: basePreview.replayIntentLabel,
+    operatorReviewRequired: true,
+    rawInputEchoed: false,
+    disabledBehaviorFlags: replayPreviewDisabledBehaviorFlags(),
+    auditRef: 'not_persisted',
+    permissions: Object.freeze({
+      mode: 'visible_role_scaffolding_only',
+      enforcesRbac: false
+    })
+  });
+}
+
+export function buildSyntheticEventReplayPreviewHardeningReport() {
+  resetSyntheticEventEnvelopeDatabaseRepository();
+  const recordResponse = handleSyntheticEventEnvelopeDatabaseRequest({
+    action: 'record_synthetic_event',
+    eventName: 'task.created',
+    syntheticEventKey: 'hardened-replay-preview-source-event'
+  });
+  const knownPreview = previewSyntheticEventReplayHardened({
+    eventName: 'task.created',
+    syntheticEventKey: 'hardened-replay-preview-source-event',
+    deadLetterReasonLabel: 'validation_failure_label',
+    replayIntentLabel: 'operator_review_only'
+  });
+  const unknownPreview = previewSyntheticEventReplayHardened({
+    eventName: 'patient Jane Doe MRN 123',
+    syntheticEventKey: 'patient Jane Doe MRN 123',
+    deadLetterReasonLabel: 'raw clinical text',
+    replayIntentLabel: 'publish event'
+  });
+  const deadLetterDecision = validateSyntheticEventDeadLetterPersistenceDecision();
+  const replayJobDecision = validateSyntheticEventReplayJobSchemaDecision();
+  const predecessorPreview = validateSyntheticEventDeadLetterReplayPreview();
+  const unsafeSerialized = JSON.stringify({ unknownPreview });
+  const forbiddenSubstrings = Object.freeze(['Jane Doe', 'MRN 123', 'raw clinical text', 'publish event', 'DOB', 'SSN', 'payload', 'secret', 'token']);
+
+  return deepFreeze({
+    sourceHealth: {
+      generatedSpecGaps: 0,
+      productBehaviorImplemented: false
+    },
+    policy: syntheticEventReplayPreviewHardeningPolicy,
+    predecessorValidations: Object.freeze({
+      deadLetterPersistenceDecision: deadLetterDecision.ok,
+      replayJobSchemaDecision: replayJobDecision.ok,
+      deadLetterReplayPreview: predecessorPreview.ok
+    }),
+    recordResponse,
+    knownPreview,
+    unknownPreview,
+    forbiddenMatches: Object.freeze(forbiddenSubstrings.filter((substring) => unsafeSerialized.toLowerCase().includes(substring.toLowerCase()))),
+    safety: syntheticEventReplayPreviewHardeningSafety
+  });
+}
+
+export function validateSyntheticEventReplayPreviewHardening() {
+  const report = buildSyntheticEventReplayPreviewHardeningReport();
+  const errors = [];
+
+  if (report.policy.status !== 'resolved') errors.push('event replay preview hardening policy must be resolved');
+  if (report.policy.specGapId !== 'SPEC_GAP-1170') errors.push('event replay preview hardening must cite SPEC_GAP-1170');
+  if (Object.values(report.predecessorValidations).some((ok) => ok !== true)) errors.push('predecessor validations must pass');
+  if (report.recordResponse.errors.length !== 0) errors.push('source synthetic event record must succeed before hardened preview');
+  if (report.knownPreview.ok !== true) errors.push('known hardened replay preview must be ok');
+  if (report.unknownPreview.ok !== false) errors.push('unknown hardened replay preview must fail safely');
+  if (report.unknownPreview.rawInputEchoed !== false) errors.push('unknown hardened replay preview must not echo raw input');
+  if (report.knownPreview.disabledBehaviorFlags.createsDeadLetterRecords !== false) errors.push('hardened preview must not create dead letters');
+  if (report.knownPreview.disabledBehaviorFlags.createsReplayJobs !== false) errors.push('hardened preview must not create replay jobs');
+  if (report.knownPreview.disabledBehaviorFlags.replaysEvents !== false) errors.push('hardened preview must not replay events');
+  if (report.knownPreview.disabledBehaviorFlags.advancesWorkflowFromEvents !== false) errors.push('hardened preview must not advance workflows');
+  if (report.knownPreview.auditRef !== 'not_persisted') errors.push('auditRef must remain not_persisted');
+  if (report.knownPreview.permissions.enforcesRbac !== false) errors.push('RBAC must remain visible scaffolding only');
+  if (report.forbiddenMatches.length !== 0) errors.push(`hardened replay preview echoed forbidden text: ${report.forbiddenMatches.join(', ')}`);
+
+  for (const [key, value] of Object.entries(syntheticEventReplayPreviewHardeningSafety)) {
+    if (
+      key === 'syntheticDataOnly' ||
+      key === 'importOnlyPreviewHardened' ||
+      key === 'phiSafeLabelsOnly' ||
+      key === 'unknownInputsRedacted'
+    ) {
+      if (value !== true) errors.push(`${key} must remain true`);
+    } else if (value !== false) {
+      errors.push(`${key} must remain false`);
+    }
+  }
+
+  return deepFreeze({
+    ok: errors.length === 0,
+    errors,
+    report
+  });
+}
+
 export function buildEventContractReadinessReport() {
   return Object.freeze({
     sourceHealth: Object.freeze({
@@ -2460,6 +2994,9 @@ export function buildEventContractReadinessReport() {
     syntheticEventEnvelopeDatabaseRepository: buildSyntheticEventEnvelopeDatabaseRepositoryReport(),
     syntheticEventDeadLetterReplayDecision: buildSyntheticEventDeadLetterReplayDecisionReport(),
     syntheticEventDeadLetterReplayPreview: buildSyntheticEventDeadLetterReplayPreviewReport(),
+    syntheticEventDeadLetterPersistenceDecision: buildSyntheticEventDeadLetterPersistenceDecisionReport(),
+    syntheticEventReplayJobSchemaDecision: buildSyntheticEventReplayJobSchemaDecisionReport(),
+    syntheticEventReplayPreviewHardening: buildSyntheticEventReplayPreviewHardeningReport(),
     safety: eventContractSafety
   });
 }
@@ -2586,6 +3123,29 @@ export function validateEventContractReadiness() {
       report.syntheticEventDeadLetterReplayPreview.knownPreview.advancesWorkflowFromEvents === false &&
       report.syntheticEventDeadLetterReplayPreview.unknownPreview.ok === false &&
       report.syntheticEventDeadLetterReplayPreview.forbiddenMatches.length === 0 &&
+      report.syntheticEventDeadLetterPersistenceDecision.policy.status === 'resolved' &&
+      report.syntheticEventDeadLetterPersistenceDecision.policy.specGapId === 'SPEC_GAP-1168' &&
+      report.syntheticEventDeadLetterPersistenceDecision.policy.sourceSqlObject === 'aura.m25_dead_letter_event' &&
+      report.syntheticEventDeadLetterPersistenceDecision.policy.durableDeadLetterPersistenceAuthorized === false &&
+      report.syntheticEventDeadLetterPersistenceDecision.policy.replayFromDeadLetterAuthorized === false &&
+      report.syntheticEventDeadLetterPersistenceDecision.policy.implementationAuthorized === false &&
+      report.syntheticEventDeadLetterPersistenceDecision.forbiddenMatches.length === 0 &&
+      report.syntheticEventReplayJobSchemaDecision.policy.status === 'resolved' &&
+      report.syntheticEventReplayJobSchemaDecision.policy.specGapId === 'SPEC_GAP-1169' &&
+      report.syntheticEventReplayJobSchemaDecision.policy.sourceSqlObject === 'aura.m34_event_replay_job' &&
+      report.syntheticEventReplayJobSchemaDecision.policy.replayJobStorageAuthorized === false &&
+      report.syntheticEventReplayJobSchemaDecision.policy.replayExecutionAuthorized === false &&
+      report.syntheticEventReplayJobSchemaDecision.policy.implementationAuthorized === false &&
+      report.syntheticEventReplayJobSchemaDecision.forbiddenMatches.length === 0 &&
+      report.syntheticEventReplayPreviewHardening.policy.status === 'resolved' &&
+      report.syntheticEventReplayPreviewHardening.policy.specGapId === 'SPEC_GAP-1170' &&
+      report.syntheticEventReplayPreviewHardening.knownPreview.ok === true &&
+      report.syntheticEventReplayPreviewHardening.knownPreview.disabledBehaviorFlags.createsDeadLetterRecords === false &&
+      report.syntheticEventReplayPreviewHardening.knownPreview.disabledBehaviorFlags.createsReplayJobs === false &&
+      report.syntheticEventReplayPreviewHardening.knownPreview.disabledBehaviorFlags.replaysEvents === false &&
+      report.syntheticEventReplayPreviewHardening.knownPreview.disabledBehaviorFlags.advancesWorkflowFromEvents === false &&
+      report.syntheticEventReplayPreviewHardening.unknownPreview.ok === false &&
+      report.syntheticEventReplayPreviewHardening.forbiddenMatches.length === 0 &&
       report.safety.productBehaviorImplemented === false &&
       report.safety.validatesPayloads === true &&
       report.safety.validationSideEffectFree === true &&
@@ -2671,6 +3231,21 @@ export default Object.freeze({
   previewSyntheticEventDeadLetterReplay,
   buildSyntheticEventDeadLetterReplayPreviewReport,
   validateSyntheticEventDeadLetterReplayPreview,
+  syntheticEventDeadLetterPersistenceDecisionPolicy,
+  syntheticEventDeadLetterPersistenceDecisionSafety,
+  syntheticEventDeadLetterPersistenceDecisionMatrix,
+  buildSyntheticEventDeadLetterPersistenceDecisionReport,
+  validateSyntheticEventDeadLetterPersistenceDecision,
+  syntheticEventReplayJobSchemaDecisionPolicy,
+  syntheticEventReplayJobSchemaDecisionSafety,
+  syntheticEventReplayJobSchemaDecisionMatrix,
+  buildSyntheticEventReplayJobSchemaDecisionReport,
+  validateSyntheticEventReplayJobSchemaDecision,
+  syntheticEventReplayPreviewHardeningPolicy,
+  syntheticEventReplayPreviewHardeningSafety,
+  previewSyntheticEventReplayHardened,
+  buildSyntheticEventReplayPreviewHardeningReport,
+  validateSyntheticEventReplayPreviewHardening,
   syntheticEventRuntimePolicy,
   syntheticEventRuntimeStore,
   handleSyntheticEventRuntimeRequest,

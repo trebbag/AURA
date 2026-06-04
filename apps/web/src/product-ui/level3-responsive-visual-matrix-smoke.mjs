@@ -94,8 +94,9 @@ assert(
     activeBuild.includes('Review / Runtime Transition Checkpoint 64') ||
     activeBuild.includes('Review / Runtime Transition Checkpoint 69') ||
     activeBuild.includes('Review / Runtime Transition Checkpoint 72') ||
-    activeBuild.includes('Review / Runtime Transition Checkpoints 73-76 + UI/UX Completeness Audit')
-);
+    activeBuild.includes('Review / Runtime Transition Checkpoints 73-76 + UI/UX Completeness Audit') ||
+    activeBuild.includes('Review / Runtime Transition Checkpoints 77-81')
+  );
 assert(
   activeBuild.includes('No runtime lane is active.') ||
     activeBuild.includes('Import-only synthetic event foundation') ||
@@ -103,11 +104,12 @@ assert(
     activeBuild.includes('M07 database-backed synthetic task-state persistence foundation') ||
     activeBuild.includes('M07 dev-only synthetic task-state route over the process-local database harness') ||
     activeBuild.includes('M04 synthetic workflow/task database harness') ||
-    activeBuild.includes('import-only event-to-workflow correlation preview') ||
-    activeBuild.includes('M07 synthetic task DB-backed review segment') ||
-    activeBuild.includes('M04 synthetic workflow DB adapter preview segment') ||
-    activeBuild.includes('explicit-start synthetic dev route pilots and event envelope persistence decisions')
-);
+	    activeBuild.includes('import-only event-to-workflow correlation preview') ||
+	    activeBuild.includes('M07 synthetic task DB-backed review segment') ||
+	    activeBuild.includes('M04 synthetic workflow DB adapter preview segment') ||
+	    activeBuild.includes('explicit-start synthetic dev route pilots and event envelope persistence decisions') ||
+	    activeBuild.includes('event dead-letter, replay, event-workflow correlation, and workflow-worker activation decisions')
+	);
 assert(activeBuild.includes('Forbidden runtime actions remain blocked') || activeBuild.includes('Explicitly not active'));
 
 const visualReviewDoc = readRepo('docs/design/LEVEL_3_RESPONSIVE_VISUAL_REVIEW.md');

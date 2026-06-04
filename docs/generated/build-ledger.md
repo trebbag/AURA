@@ -21,19 +21,110 @@ All real runtime side effects remain disabled until later approved runtime phase
 
 The build ledger records checkpoints, but it does not override the active roadmap files.
 
-## Runtime Transition Checkpoints 73-76 and Frontend UI/UX Completeness Audit
+## Runtime Transition Checkpoints 77-81
 
 Status: Review.
 
 Branch / PR stack:
-- Current branch: `codex/aura-runtime-checkpoints-73-76-ui-audit`.
+- Current branch: `codex/aura-runtime-checkpoints-77-81`.
+- PR #33 was merged into `main` at merge commit `bc3838addcc311a284e89b092f3e9b6747e2971e` before this branch was created.
+
+Build queue evidence:
+- Checkpoint 76 is marked `Done`.
+- Checkpoints 77-80 are marked `Done`.
+- Checkpoint 81 is marked `Review`.
+- Checkpoints 82-84 remain `Queued`.
+
+Changed files for this checkpoint:
+- `apps/api/src/runtime-transition-checkpoints-77-81.mjs`
+- `apps/api/src/index.mjs`
+- `apps/api/src/index.d.ts`
+- `apps/api/src/api-stubs-smoke.mjs`
+- `apps/api/package.json`
+- `apps/web/src/product-ui/commercial-readiness-rebaseline-smoke.mjs`
+- `apps/web/src/product-ui/level3-frontend-hardening-smoke.mjs`
+- `apps/web/src/product-ui/level3-responsive-visual-matrix-smoke.mjs`
+- `apps/web/src/product-ui/synthetic-design-system-consolidation-smoke.mjs`
+- `packages/events/src/index.mjs`
+- `packages/events/src/index.d.ts`
+- `packages/events/src/event-contracts-smoke.mjs`
+- `packages/workflows/src/index.mjs`
+- `packages/workflows/src/index.d.ts`
+- `packages/workflows/src/workflow-runtime-smoke.mjs`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/COMMERCIAL_READINESS_CHECKLIST.md`
+- `docs/spec-gaps/SPEC_GAP-1168-event-dead-letter-persistence-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1169-event-replay-job-schema-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1170-event-replay-preview-hardening.md`
+- `docs/spec-gaps/SPEC_GAP-1171-event-workflow-correlation-persistence-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1172-workflow-worker-activation-decision.md`
+- `docs/generated/build-ledger.md`
+
+Implementation evidence:
+- Added `SPEC_GAP-1168`, selecting Option 1 for metadata-only dead-letter persistence decisions over `aura.m25_dead_letter_event`.
+- Added `SPEC_GAP-1169`, selecting Option 1 for metadata-only replay job schema decisions over `aura.m34_event_replay_job`.
+- Added `SPEC_GAP-1170`, selecting Option 1 for import-only PHI-safe replay preview hardening.
+- Added `SPEC_GAP-1171`, selecting Option 1 for metadata-only event-workflow correlation persistence decisions.
+- Added `SPEC_GAP-1172`, selecting Option 1 for workflow worker activation prerequisites and blocked worker/scheduler/routing behavior.
+- Extended `packages/events/src/index.mjs` with `buildSyntheticEventDeadLetterPersistenceDecisionReport()`, `validateSyntheticEventDeadLetterPersistenceDecision()`, `buildSyntheticEventReplayJobSchemaDecisionReport()`, `validateSyntheticEventReplayJobSchemaDecision()`, `previewSyntheticEventReplayHardened()`, `buildSyntheticEventReplayPreviewHardeningReport()`, and `validateSyntheticEventReplayPreviewHardening()`.
+- Extended `packages/workflows/src/index.mjs` with `buildM04EventWorkflowCorrelationPersistenceDecisionReport()`, `validateM04EventWorkflowCorrelationPersistenceDecision()`, `buildM04WorkflowWorkerActivationDecisionReport()`, and `validateM04WorkflowWorkerActivationDecision()`.
+- Added `apps/api/src/runtime-transition-checkpoints-77-81.mjs` with `buildRuntimeTransitionCheckpoints77to81Report()` and `validateRuntimeTransitionCheckpoints77to81()`.
+- Updated event, workflow, and API smoke coverage for source SQL labels, predecessor validations, PHI-safe unknown input handling, no route creation, no production exposure, `auditRef: not_persisted`, visible permission scaffolding only, and blocked runtime behavior.
+
+Safety boundary:
+- This checkpoint is decision/report/preview evidence only.
+- No new route, listener, browser transport, live database connection, SQL migration, SQL generation, SQL execution, durable persistence, event bus middleware, event producer, event consumer, dead-letter persistence, replay job persistence, replay execution, workflow worker, queue runner, scheduler, workflow routing, event-driven advancement, audit persistence, RBAC enforcement, writeback, patient messaging, payer call, AI execution, clinical behavior, billing behavior, infection-control behavior, or production behavior was added.
+- `auditRef` remains `not_persisted`.
+- Permissions remain visible role scaffolding only.
+
+Focused and workspace tests run for this checkpoint:
+- `pnpm --filter @aura/events lint`
+- `pnpm --filter @aura/events typecheck`
+- `pnpm --filter @aura/events test`
+- `pnpm --filter @aura/events build`
+- `pnpm --filter @aura/workflows lint`
+- `pnpm --filter @aura/workflows typecheck`
+- `pnpm --filter @aura/workflows test`
+- `pnpm --filter @aura/workflows build`
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+QA / healthcare-safety review:
+- Event smoke coverage proves `SPEC_GAP-1168` through `SPEC_GAP-1170`, source SQL labels, PHI-safe redaction, import-only replay preview hardening, no dead-letter records, no replay jobs, no replay execution, no workflow advancement, no live database access, and no product behavior.
+- Workflow smoke coverage proves `SPEC_GAP-1171` and `SPEC_GAP-1172`, labels-only correlation persistence decisions, blocked event consumption/emission, blocked workflow advancement, blocked workers, blocked queue runners, blocked schedulers, blocked routing, and no product behavior.
+- API smoke coverage proves checkpoints 77-81 aggregate through a single importable report with zero routes, zero active routes on import, zero production exposure, safe validations, and no runtime side effects.
+- Healthcare-safety review confirms no PHI, autonomous diagnosis, orders, coding, charges, claims, medical necessity, denial of care, patient messaging, EHR/PM writeback, payer calls, infection-control release, care-program activation, AI execution, audit persistence, RBAC enforcement, workflow routing, event bus behavior, durable persistence, SQL execution, or production behavior was introduced.
+
+Stop condition:
+- Stop for user review at checkpoint 81 before checkpoint 82, RBAC enforcement implementation decisions, audit persistence implementation decisions, live database access, production API exposure, real event bus middleware, event producer/consumer wiring, durable event storage, dead-letter persistence, replay execution, workflow workers, RBAC/audit enforcement, integration runtime, AI runtime, or production hardening.
+
+## Runtime Transition Checkpoints 73-76 and Frontend UI/UX Completeness Audit
+
+Status: Done. Merged through PR #33 before checkpoint 77-81 work began.
+
+Branch / PR stack:
+- Current branch at review time: `codex/aura-runtime-checkpoints-73-76-ui-audit`.
 - PR #32 was merged into `main` at merge commit `83d4f7fa9492cf72f265e05c85ccf2a950859115` before this branch was created.
+- PR #33 was merged into `main` at merge commit `bc3838addcc311a284e89b092f3e9b6747e2971e`.
 
 Build queue evidence:
 - Checkpoint 72 is marked `Done`.
 - Checkpoints 73-75 are marked `Done`.
-- Checkpoint 76 is marked `Review`.
-- Checkpoints 77-84 remain `Queued`.
+- Checkpoint 76 is marked `Done`.
+- Checkpoints 77-81 are covered by the current review checkpoint above.
+- Checkpoints 82-84 remain `Queued`.
 
 Changed files for this checkpoint:
 - `apps/api/src/m04-dev-synthetic-workflow-db-listener.mjs`

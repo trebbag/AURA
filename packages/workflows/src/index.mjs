@@ -2046,6 +2046,364 @@ export function validateM04SyntheticEventWorkflowCorrelationPreview() {
   });
 }
 
+export const m04EventWorkflowCorrelationPersistenceDecisionSafety = Object.freeze({
+  syntheticDataOnly: true,
+  decisionPacketImplemented: true,
+  correlationStorageBoundaryDefined: true,
+  idempotencyBoundaryDefined: true,
+  auditBoundaryDefined: true,
+  noAdvancementPolicyDefined: true,
+  correlationPersistenceImplemented: false,
+  persistsCorrelation: false,
+  readsCorrelationRecords: false,
+  writesCorrelationRecords: false,
+  updatesCorrelationRecords: false,
+  deletesCorrelationRecords: false,
+  startsWorker: false,
+  registersQueueRunner: false,
+  registersScheduler: false,
+  emitsEvents: false,
+  consumesEvents: false,
+  advancesWorkflowFromEvents: false,
+  createsWorkflowTask: false,
+  performsWorkflowRouting: false,
+  persistsEventEnvelopes: false,
+  persistsWorkflowRecords: false,
+  persistsAuditRecords: false,
+  performsDatabaseAccess: false,
+  callsApis: false,
+  callsExternalSystems: false,
+  sendsPatientCommunications: false,
+  performsWriteback: false,
+  performsClinicalDecisioning: false,
+  performsBillingCodingOrClaimActions: false,
+  performsInfectionControlDecisioning: false,
+  performsAiBehavior: false,
+  productionBehaviorImplemented: false,
+  productBehaviorImplemented: false
+});
+
+export const m04EventWorkflowCorrelationPersistenceDecisionPolicy = deepFreeze({
+  specGapId: 'SPEC_GAP-1171',
+  predecessorSpecGapIds: Object.freeze(['SPEC_GAP-1151', 'SPEC_GAP-1152', 'SPEC_GAP-1161', 'SPEC_GAP-1162', 'SPEC_GAP-1163']),
+  status: 'resolved',
+  selectedOption: 'option-1',
+  moduleId: 'M04',
+  implementation: 'metadata_only_event_workflow_correlation_persistence_decision',
+  correlationStorageBoundary: 'source_labels_only_no_persisted_correlation_records',
+  selectedSourceLabels: Object.freeze([
+    'docs/specs/v6_1/AURA_ClinicOS_Event_Catalog_v6_1.json#M04',
+    'docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1.sql#aura.workflow_run',
+    'docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1.sql#aura.task'
+  ]),
+  idempotencyBoundary: 'future_event_workflow_correlation_key_policy_required_before_storage',
+  auditBoundary: 'auditRef_not_persisted',
+  noAdvancementPolicy: 'correlation_records_do_not_advance_workflows',
+  correlationStorageAuthorized: false,
+  eventConsumptionAuthorized: false,
+  workflowAdvancementAuthorized: false,
+  liveDatabaseAccessAuthorized: false,
+  implementationAuthorized: false,
+  sourceArtifacts: Object.freeze([
+    'docs/spec-gaps/SPEC_GAP-1171-event-workflow-correlation-persistence-decision.md',
+    'docs/spec-gaps/SPEC_GAP-1151-event-to-workflow-correlation-decision.md',
+    'docs/spec-gaps/SPEC_GAP-1152-event-to-workflow-correlation-preview.md',
+    'packages/events/src/index.mjs',
+    'packages/workflows/src/index.mjs'
+  ]),
+  safety: m04EventWorkflowCorrelationPersistenceDecisionSafety
+});
+
+export const m04EventWorkflowCorrelationPersistenceDecisionMatrix = deepFreeze([
+  {
+    category: 'correlation_storage',
+    sourceReference: 'M04 event labels plus workflow/task labels',
+    currentDecision: 'source_labels_only_no_persisted_correlation_rows',
+    currentStatus: 'blocked_until_future_spec_gap'
+  },
+  {
+    category: 'idempotency',
+    sourceReference: 'future_event_workflow_correlation_key',
+    currentDecision: 'idempotency_policy_required_before_storage',
+    currentStatus: 'blocked_until_future_spec_gap'
+  },
+  {
+    category: 'audit',
+    sourceReference: 'auditRef',
+    currentDecision: 'auditRef_not_persisted_no_audit_access_log_write',
+    currentStatus: 'blocked_until_future_spec_gap'
+  },
+  {
+    category: 'event_runtime',
+    sourceReference: 'Event catalog M04 labels',
+    currentDecision: 'no_event_consumption_no_event_emission',
+    currentStatus: 'blocked_until_future_spec_gap'
+  },
+  {
+    category: 'workflow_runtime',
+    sourceReference: 'M04 workflow/task labels',
+    currentDecision: 'no_workflow_advancement_no_task_creation_from_events',
+    currentStatus: 'blocked_until_future_spec_gap'
+  }
+]);
+
+export function buildM04EventWorkflowCorrelationPersistenceDecisionReport() {
+  const correlationDecision = validateM04SyntheticEventWorkflowCorrelationDecision();
+  const correlationPreview = validateM04SyntheticEventWorkflowCorrelationPreview();
+  const workflowDbSchema = buildM04RuntimeTransitionCheckpoints70to72Report();
+  const serialized = JSON.stringify({
+    policy: m04EventWorkflowCorrelationPersistenceDecisionPolicy,
+    matrix: m04EventWorkflowCorrelationPersistenceDecisionMatrix
+  });
+  const forbiddenSubstrings = Object.freeze(['Jane Doe', 'MRN 123', 'DOB', 'SSN', 'phone', 'email', 'secret', 'token', 'clinical text', 'billing text']);
+
+  return deepFreeze({
+    sourceHealth: {
+      generatedSpecGaps: 0,
+      productBehaviorImplemented: false
+    },
+    policy: m04EventWorkflowCorrelationPersistenceDecisionPolicy,
+    decisionMatrix: m04EventWorkflowCorrelationPersistenceDecisionMatrix,
+    predecessorValidations: Object.freeze({
+      correlationDecision: correlationDecision.ok,
+      correlationPreview: correlationPreview.ok,
+      workflowDbCheckpoints70to72: workflowDbSchema.repositoryValidationOk === true
+    }),
+    eventCorrelationLabelCount: m04EventCorrelationLabels.length,
+    workflowDefinitionCount: workflowDefinitions.length,
+    taskLabelCount: initialTasks().length,
+    nextRequiredDecisions: Object.freeze([
+      'correlation_storage_schema_policy',
+      'event_consumption_authorization',
+      'workflow_advancement_authorization',
+      'idempotent_correlation_key_policy',
+      'audit_persistence_policy',
+      'rollback_policy'
+    ]),
+    forbiddenMatches: Object.freeze(forbiddenSubstrings.filter((substring) => serialized.toLowerCase().includes(substring.toLowerCase()))),
+    auditRef: 'not_persisted',
+    permissions: Object.freeze({
+      mode: 'visible_role_scaffolding_only',
+      enforcesRbac: false
+    }),
+    safety: m04EventWorkflowCorrelationPersistenceDecisionSafety
+  });
+}
+
+export function validateM04EventWorkflowCorrelationPersistenceDecision() {
+  const report = buildM04EventWorkflowCorrelationPersistenceDecisionReport();
+  const errors = [];
+
+  if (report.policy.status !== 'resolved') errors.push('M04 event-workflow correlation persistence decision must be resolved');
+  if (report.policy.specGapId !== 'SPEC_GAP-1171') errors.push('M04 event-workflow correlation persistence decision must cite SPEC_GAP-1171');
+  if (report.decisionMatrix.length !== 5) errors.push('M04 event-workflow correlation persistence matrix must cover five categories');
+  if (Object.values(report.predecessorValidations).some((ok) => ok !== true)) errors.push('predecessor validations must pass');
+  if (report.eventCorrelationLabelCount !== m04EventCorrelationLabels.length) errors.push('event correlation label count must match M04 labels');
+  if (report.workflowDefinitionCount !== 2) errors.push('M04 workflow definition count must remain two');
+  if (report.taskLabelCount !== 3) errors.push('M04 task label count must remain three');
+  if (report.policy.correlationStorageAuthorized !== false) errors.push('correlation storage must remain blocked');
+  if (report.policy.eventConsumptionAuthorized !== false) errors.push('event consumption must remain blocked');
+  if (report.policy.workflowAdvancementAuthorized !== false) errors.push('workflow advancement must remain blocked');
+  if (report.policy.liveDatabaseAccessAuthorized !== false) errors.push('live database access must remain blocked');
+  if (report.policy.implementationAuthorized !== false) errors.push('correlation persistence implementation must remain blocked');
+  if (report.auditRef !== 'not_persisted') errors.push('auditRef must remain not_persisted');
+  if (report.permissions.enforcesRbac !== false) errors.push('RBAC must remain visible scaffolding only');
+  if (report.forbiddenMatches.length !== 0) errors.push(`M04 event-workflow correlation persistence decision echoed forbidden text: ${report.forbiddenMatches.join(', ')}`);
+
+  for (const [key, value] of Object.entries(m04EventWorkflowCorrelationPersistenceDecisionSafety)) {
+    if (
+      key === 'syntheticDataOnly' ||
+      key === 'decisionPacketImplemented' ||
+      key === 'correlationStorageBoundaryDefined' ||
+      key === 'idempotencyBoundaryDefined' ||
+      key === 'auditBoundaryDefined' ||
+      key === 'noAdvancementPolicyDefined'
+    ) {
+      if (value !== true) errors.push(`${key} must remain true`);
+    } else if (value !== false) {
+      errors.push(`${key} must remain false`);
+    }
+  }
+
+  return deepFreeze({
+    ok: errors.length === 0,
+    errors,
+    report
+  });
+}
+
+export const m04WorkflowWorkerActivationDecisionSafety = Object.freeze({
+  syntheticDataOnly: true,
+  decisionPacketImplemented: true,
+  workerPrerequisitesDefined: true,
+  noWorkerPolicyDefined: true,
+  startsWorker: false,
+  registersWorkflowWorker: false,
+  registersQueueRunner: false,
+  registersScheduler: false,
+  schedulesJobs: false,
+  startsTemporalRuntime: false,
+  consumesEvents: false,
+  emitsEvents: false,
+  advancesWorkflowFromEvents: false,
+  performsWorkflowRouting: false,
+  createsWorkflowTask: false,
+  persistsWorkflowRecords: false,
+  persistsEventEnvelopes: false,
+  persistsAuditRecords: false,
+  performsDatabaseAccess: false,
+  callsApis: false,
+  callsExternalSystems: false,
+  sendsPatientCommunications: false,
+  performsWriteback: false,
+  performsClinicalDecisioning: false,
+  performsBillingCodingOrClaimActions: false,
+  performsInfectionControlDecisioning: false,
+  performsAiBehavior: false,
+  productionBehaviorImplemented: false,
+  productBehaviorImplemented: false
+});
+
+export const m04WorkflowWorkerActivationDecisionPolicy = deepFreeze({
+  specGapId: 'SPEC_GAP-1172',
+  predecessorSpecGapIds: Object.freeze(['SPEC_GAP-1171', 'SPEC_GAP-1132', 'SPEC_GAP-1143', 'SPEC_GAP-1144']),
+  status: 'resolved',
+  selectedOption: 'option-1',
+  moduleId: 'M04',
+  implementation: 'metadata_only_workflow_worker_activation_decision',
+  workerActivationBoundary: 'workers_queue_runners_schedulers_temporal_runtime_and_event_driven_advancement_blocked',
+  workerActivationAuthorized: false,
+  queueRunnerAuthorized: false,
+  schedulerAuthorized: false,
+  temporalRuntimeAuthorized: false,
+  eventDrivenAdvancementAuthorized: false,
+  workflowRoutingAuthorized: false,
+  liveDatabaseAccessAuthorized: false,
+  implementationAuthorized: false,
+  sourceArtifacts: Object.freeze([
+    'docs/spec-gaps/SPEC_GAP-1172-workflow-worker-activation-decision.md',
+    'docs/spec-gaps/SPEC_GAP-1171-event-workflow-correlation-persistence-decision.md',
+    'packages/workflows/src/index.mjs'
+  ]),
+  safety: m04WorkflowWorkerActivationDecisionSafety
+});
+
+export const m04WorkflowWorkerActivationPrerequisiteMatrix = deepFreeze([
+  {
+    prerequisite: 'database_persistence',
+    currentStatus: 'blocked_until_future_spec_gap',
+    requiredBeforeActivation: true,
+    currentEvidence: 'process_local_synthetic_database_harness_only'
+  },
+  {
+    prerequisite: 'rbac_enforcement',
+    currentStatus: 'blocked_until_future_spec_gap',
+    requiredBeforeActivation: true,
+    currentEvidence: 'visible_role_scaffolding_only'
+  },
+  {
+    prerequisite: 'audit_persistence',
+    currentStatus: 'blocked_until_future_spec_gap',
+    requiredBeforeActivation: true,
+    currentEvidence: 'auditRef_not_persisted'
+  },
+  {
+    prerequisite: 'event_consumption_policy',
+    currentStatus: 'blocked_until_future_spec_gap',
+    requiredBeforeActivation: true,
+    currentEvidence: 'event_labels_only_no_event_consumption'
+  },
+  {
+    prerequisite: 'workflow_side_effect_policy',
+    currentStatus: 'blocked_until_future_spec_gap',
+    requiredBeforeActivation: true,
+    currentEvidence: 'no_workers_no_routing_no_external_calls'
+  },
+  {
+    prerequisite: 'healthcare_safety_review',
+    currentStatus: 'human_review_required',
+    requiredBeforeActivation: true,
+    currentEvidence: 'synthetic_runtime_foundation_only'
+  }
+]);
+
+export function buildM04WorkflowWorkerActivationDecisionReport() {
+  const correlationPersistence = validateM04EventWorkflowCorrelationPersistenceDecision();
+  const workflowRuntime = validateSyntheticWorkflowRuntime();
+  const workflowDbHarness = validateM04SyntheticWorkflowDatabaseRepository();
+  const serialized = JSON.stringify({
+    policy: m04WorkflowWorkerActivationDecisionPolicy,
+    matrix: m04WorkflowWorkerActivationPrerequisiteMatrix
+  });
+  const forbiddenSubstrings = Object.freeze(['Jane Doe', 'MRN 123', 'DOB', 'SSN', 'phone', 'email', 'secret', 'token', 'clinical text', 'billing text']);
+
+  return deepFreeze({
+    sourceHealth: {
+      generatedSpecGaps: 0,
+      productBehaviorImplemented: false
+    },
+    policy: m04WorkflowWorkerActivationDecisionPolicy,
+    prerequisiteMatrix: m04WorkflowWorkerActivationPrerequisiteMatrix,
+    predecessorValidations: Object.freeze({
+      correlationPersistenceDecision: correlationPersistence.ok,
+      workflowRuntime: workflowRuntime.ok,
+      workflowDatabaseHarness: workflowDbHarness.ok
+    }),
+    blockedWorkerSurfaceCount: m04WorkflowWorkerActivationPrerequisiteMatrix.length,
+    nextRequiredDecisions: Object.freeze([
+      'workflow_worker_runtime_selection',
+      'queue_runner_scheduler_policy',
+      'durable_database_repository_policy',
+      'event_consumption_policy',
+      'rbac_enforcement_policy',
+      'audit_persistence_policy',
+      'healthcare_safety_release_gate'
+    ]),
+    forbiddenMatches: Object.freeze(forbiddenSubstrings.filter((substring) => serialized.toLowerCase().includes(substring.toLowerCase()))),
+    auditRef: 'not_persisted',
+    permissions: Object.freeze({
+      mode: 'visible_role_scaffolding_only',
+      enforcesRbac: false
+    }),
+    safety: m04WorkflowWorkerActivationDecisionSafety
+  });
+}
+
+export function validateM04WorkflowWorkerActivationDecision() {
+  const report = buildM04WorkflowWorkerActivationDecisionReport();
+  const errors = [];
+
+  if (report.policy.status !== 'resolved') errors.push('M04 workflow worker activation decision must be resolved');
+  if (report.policy.specGapId !== 'SPEC_GAP-1172') errors.push('M04 workflow worker activation decision must cite SPEC_GAP-1172');
+  if (report.prerequisiteMatrix.length !== 6) errors.push('worker activation prerequisite matrix must cover six prerequisites');
+  if (Object.values(report.predecessorValidations).some((ok) => ok !== true)) errors.push('predecessor validations must pass');
+  if (report.policy.workerActivationAuthorized !== false) errors.push('worker activation must remain blocked');
+  if (report.policy.queueRunnerAuthorized !== false) errors.push('queue runner must remain blocked');
+  if (report.policy.schedulerAuthorized !== false) errors.push('scheduler must remain blocked');
+  if (report.policy.temporalRuntimeAuthorized !== false) errors.push('Temporal runtime must remain blocked');
+  if (report.policy.eventDrivenAdvancementAuthorized !== false) errors.push('event-driven advancement must remain blocked');
+  if (report.policy.workflowRoutingAuthorized !== false) errors.push('workflow routing must remain blocked');
+  if (report.policy.liveDatabaseAccessAuthorized !== false) errors.push('live database access must remain blocked');
+  if (report.policy.implementationAuthorized !== false) errors.push('worker implementation must remain blocked');
+  if (report.auditRef !== 'not_persisted') errors.push('auditRef must remain not_persisted');
+  if (report.permissions.enforcesRbac !== false) errors.push('RBAC must remain visible scaffolding only');
+  if (report.forbiddenMatches.length !== 0) errors.push(`M04 workflow worker activation decision echoed forbidden text: ${report.forbiddenMatches.join(', ')}`);
+
+  for (const [key, value] of Object.entries(m04WorkflowWorkerActivationDecisionSafety)) {
+    if (key === 'syntheticDataOnly' || key === 'decisionPacketImplemented' || key === 'workerPrerequisitesDefined' || key === 'noWorkerPolicyDefined') {
+      if (value !== true) errors.push(`${key} must remain true`);
+    } else if (value !== false) {
+      errors.push(`${key} must remain false`);
+    }
+  }
+
+  return deepFreeze({
+    ok: errors.length === 0,
+    errors,
+    report
+  });
+}
+
 export default Object.freeze({
   syntheticWorkflowRuntimePolicy,
   syntheticWorkflowRuntimeStore,
@@ -2086,5 +2444,15 @@ export default Object.freeze({
   m04SyntheticEventWorkflowCorrelationPreviewRows,
   previewM04SyntheticEventWorkflowCorrelation,
   buildM04SyntheticEventWorkflowCorrelationPreviewReport,
-  validateM04SyntheticEventWorkflowCorrelationPreview
+  validateM04SyntheticEventWorkflowCorrelationPreview,
+  m04EventWorkflowCorrelationPersistenceDecisionPolicy,
+  m04EventWorkflowCorrelationPersistenceDecisionSafety,
+  m04EventWorkflowCorrelationPersistenceDecisionMatrix,
+  buildM04EventWorkflowCorrelationPersistenceDecisionReport,
+  validateM04EventWorkflowCorrelationPersistenceDecision,
+  m04WorkflowWorkerActivationDecisionPolicy,
+  m04WorkflowWorkerActivationDecisionSafety,
+  m04WorkflowWorkerActivationPrerequisiteMatrix,
+  buildM04WorkflowWorkerActivationDecisionReport,
+  validateM04WorkflowWorkerActivationDecision
 });

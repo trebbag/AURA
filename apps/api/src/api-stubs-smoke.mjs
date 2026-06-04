@@ -80,6 +80,10 @@ import {
   m04SyntheticEventWorkflowCorrelationPreviewPolicy,
   m04SyntheticEventWorkflowCorrelationPreviewSafety,
   m04SyntheticEventWorkflowCorrelationPreviewRows,
+  m04EventWorkflowCorrelationPersistenceDecisionPolicy,
+  m04EventWorkflowCorrelationPersistenceDecisionSafety,
+  m04WorkflowWorkerActivationDecisionPolicy,
+  m04WorkflowWorkerActivationDecisionSafety,
   m04DevSyntheticWorkflowStateHardeningPolicy,
   m04DevSyntheticWorkflowStateHardeningSafety,
   m04DevSyntheticWorkflowStateListenerPolicy,
@@ -104,9 +108,15 @@ import {
   syntheticEventEnvelopeSqlMigrationDecisionSafety,
   syntheticEventEnvelopeDatabaseRepositoryPolicy,
   syntheticEventEnvelopeDatabaseRepositorySafety,
+  syntheticEventDeadLetterPersistenceDecisionPolicy,
+  syntheticEventDeadLetterPersistenceDecisionSafety,
   syntheticEventDeadLetterReplayDecisionPolicy,
   syntheticEventDeadLetterReplayDecisionSafety,
   syntheticEventDeadLetterReplayPreviewSafety,
+  syntheticEventReplayJobSchemaDecisionPolicy,
+  syntheticEventReplayJobSchemaDecisionSafety,
+  syntheticEventReplayPreviewHardeningPolicy,
+  syntheticEventReplayPreviewHardeningSafety,
   apiSyntheticRuntimeRbacAuditPredecisionPolicy,
   apiSyntheticRuntimeRbacAuditPredecisionSafety,
   apiDevRouteRbacAuditMetadataHardeningPolicy,
@@ -116,10 +126,17 @@ import {
   apiRuntimeTransitionNext20DecisionQueue,
   runtimeTransitionCheckpoints73to76Policy,
   runtimeTransitionCheckpoints73to76Safety,
+  runtimeTransitionCheckpoints77to81Policy,
+  runtimeTransitionCheckpoints77to81Safety,
   m04WorkflowDbBackedDevRoutePilot,
   eventEnvelopeDbSchemaDecision,
   eventEnvelopeSqlMigrationDecision,
   eventEnvelopeDbBackedDevRoutePilot,
+  eventDeadLetterPersistenceDecision,
+  eventReplayJobSchemaDecision,
+  eventReplayPreviewHardening,
+  eventWorkflowCorrelationPersistenceDecision,
+  workflowWorkerActivationDecision,
   apiAuditAccessLogPrerequisiteDecisionPack,
   apiAuditAccessLogPrerequisiteMatrix,
   apiAuthRbacRuntimePrerequisiteDecisionPack,
@@ -194,6 +211,8 @@ import {
   buildM04SyntheticWorkflowDatabaseRepositoryReport,
   buildM04SyntheticEventWorkflowCorrelationDecisionReport,
   buildM04SyntheticEventWorkflowCorrelationPreviewReport,
+  buildM04EventWorkflowCorrelationPersistenceDecisionReport,
+  buildM04WorkflowWorkerActivationDecisionReport,
   buildApiSyntheticRuntimeRbacAuditPredecisionReport,
   buildApiDevRouteRbacAuditMetadataHardeningReport,
   buildApiRuntimeTransitionNext20DecisionPackReport,
@@ -214,6 +233,9 @@ import {
   buildSyntheticEventEnvelopeDatabaseRepositoryReport,
   buildSyntheticEventDeadLetterReplayDecisionReport,
   buildSyntheticEventDeadLetterReplayPreviewReport,
+  buildSyntheticEventDeadLetterPersistenceDecisionReport,
+  buildSyntheticEventReplayJobSchemaDecisionReport,
+  buildSyntheticEventReplayPreviewHardeningReport,
   buildM07SyntheticTaskStatePersistenceReadinessReport,
   buildM07SyntheticTaskStateEnvelope,
   buildM07SyntheticTaskStateRuntimeReport,
@@ -229,6 +251,7 @@ import {
   buildApiResponseEnvelopePreview,
   buildApiStubRegistryReport,
   buildRuntimeTransitionCheckpoints73to76Report,
+  buildRuntimeTransitionCheckpoints77to81Report,
   createApiDevHealthMetadataListener,
   createApiDevDashboardMetadataListener,
   createApiDevCombinedMetadataListener,
@@ -252,6 +275,7 @@ import {
   previewM04SyntheticEventWorkflowCorrelation,
   previewM07SyntheticTaskStateDatabaseAdapterCall,
   previewSyntheticEventDeadLetterReplay,
+  previewSyntheticEventReplayHardened,
   previewM07SyntheticTaskStateDbRowProjectionInput,
   previewM07SyntheticTaskStatePersistenceInput,
   previewApiGovernanceForOperation,
@@ -279,10 +303,13 @@ import {
   validateM04SyntheticWorkflowDatabaseRepository,
   validateM04SyntheticEventWorkflowCorrelationDecision,
   validateM04SyntheticEventWorkflowCorrelationPreview,
+  validateM04EventWorkflowCorrelationPersistenceDecision,
+  validateM04WorkflowWorkerActivationDecision,
   validateApiSyntheticRuntimeRbacAuditPredecision,
   validateApiDevRouteRbacAuditMetadataHardening,
   validateApiRuntimeTransitionNext20DecisionPack,
   validateRuntimeTransitionCheckpoints73to76,
+  validateRuntimeTransitionCheckpoints77to81,
   validateM04DevSyntheticWorkflowStateHardening,
   validateM04DevSyntheticWorkflowStateListener,
   validateM04DevSyntheticWorkflowDatabaseListener,
@@ -295,6 +322,9 @@ import {
   validateSyntheticEventEnvelopeDatabaseRepository,
   validateSyntheticEventDeadLetterReplayDecision,
   validateSyntheticEventDeadLetterReplayPreview,
+  validateSyntheticEventDeadLetterPersistenceDecision,
+  validateSyntheticEventReplayJobSchemaDecision,
+  validateSyntheticEventReplayPreviewHardening,
   validateM07SyntheticTaskStatePersistenceReadiness,
   validateM07SyntheticTaskStateRuntime,
   validateApiDevHealthMetadataListener,
@@ -4361,6 +4391,130 @@ assert.equal(checkpoint73to76Report.checkpointValidations.eventDevRoute.ok, true
 assert.deepEqual(checkpoint73to76Report.forbiddenMatches, []);
 assert.equal(checkpoint73to76Report.auditRef, 'not_persisted');
 assert.equal(checkpoint73to76Report.permissions.enforcesRbac, false);
+
+assert.equal(syntheticEventDeadLetterPersistenceDecisionPolicy.status, 'resolved');
+assert.equal(syntheticEventDeadLetterPersistenceDecisionPolicy.specGapId, 'SPEC_GAP-1168');
+assert.equal(syntheticEventDeadLetterPersistenceDecisionPolicy.durableDeadLetterPersistenceAuthorized, false);
+assert.equal(syntheticEventDeadLetterPersistenceDecisionPolicy.replayFromDeadLetterAuthorized, false);
+assert.equal(syntheticEventDeadLetterPersistenceDecisionSafety.deadLetterPersistenceImplemented, false);
+assert.equal(syntheticEventDeadLetterPersistenceDecisionSafety.createsDeadLetterRecords, false);
+assert.equal(syntheticEventDeadLetterPersistenceDecisionSafety.performsDatabaseAccess, false);
+
+const deadLetterPersistenceApiReport = buildSyntheticEventDeadLetterPersistenceDecisionReport();
+assert.equal(validateSyntheticEventDeadLetterPersistenceDecision().ok, true);
+assert.deepEqual(deadLetterPersistenceApiReport.forbiddenMatches, []);
+
+assert.equal(syntheticEventReplayJobSchemaDecisionPolicy.status, 'resolved');
+assert.equal(syntheticEventReplayJobSchemaDecisionPolicy.specGapId, 'SPEC_GAP-1169');
+assert.equal(syntheticEventReplayJobSchemaDecisionPolicy.replayJobStorageAuthorized, false);
+assert.equal(syntheticEventReplayJobSchemaDecisionPolicy.replayExecutionAuthorized, false);
+assert.equal(syntheticEventReplayJobSchemaDecisionSafety.createsReplayJobs, false);
+assert.equal(syntheticEventReplayJobSchemaDecisionSafety.replaysEvents, false);
+assert.equal(syntheticEventReplayJobSchemaDecisionSafety.performsDatabaseAccess, false);
+
+const replayJobSchemaApiReport = buildSyntheticEventReplayJobSchemaDecisionReport();
+assert.equal(validateSyntheticEventReplayJobSchemaDecision().ok, true);
+assert.deepEqual(replayJobSchemaApiReport.forbiddenMatches, []);
+
+assert.equal(syntheticEventReplayPreviewHardeningPolicy.status, 'resolved');
+assert.equal(syntheticEventReplayPreviewHardeningPolicy.specGapId, 'SPEC_GAP-1170');
+assert.equal(syntheticEventReplayPreviewHardeningSafety.importOnlyPreviewHardened, true);
+assert.equal(syntheticEventReplayPreviewHardeningSafety.createsDeadLetterRecords, false);
+assert.equal(syntheticEventReplayPreviewHardeningSafety.createsReplayJobs, false);
+assert.equal(syntheticEventReplayPreviewHardeningSafety.replaysEvents, false);
+assert.equal(syntheticEventReplayPreviewHardeningSafety.advancesWorkflowFromEvents, false);
+
+const hardenedApiPreview = previewSyntheticEventReplayHardened({
+  eventName: 'task.created',
+  syntheticEventKey: 'api-runtime-checkpoint-79'
+});
+assert.equal(hardenedApiPreview.ok, true);
+assert.equal(hardenedApiPreview.disabledBehaviorFlags.createsDeadLetterRecords, false);
+assert.equal(hardenedApiPreview.disabledBehaviorFlags.createsReplayJobs, false);
+assert.equal(hardenedApiPreview.disabledBehaviorFlags.replaysEvents, false);
+
+const replayPreviewHardeningApiReport = buildSyntheticEventReplayPreviewHardeningReport();
+assert.equal(validateSyntheticEventReplayPreviewHardening().ok, true);
+assert.deepEqual(replayPreviewHardeningApiReport.forbiddenMatches, []);
+
+assert.equal(m04EventWorkflowCorrelationPersistenceDecisionPolicy.status, 'resolved');
+assert.equal(m04EventWorkflowCorrelationPersistenceDecisionPolicy.specGapId, 'SPEC_GAP-1171');
+assert.equal(m04EventWorkflowCorrelationPersistenceDecisionPolicy.correlationStorageAuthorized, false);
+assert.equal(m04EventWorkflowCorrelationPersistenceDecisionPolicy.eventConsumptionAuthorized, false);
+assert.equal(m04EventWorkflowCorrelationPersistenceDecisionPolicy.workflowAdvancementAuthorized, false);
+assert.equal(m04EventWorkflowCorrelationPersistenceDecisionSafety.persistsCorrelation, false);
+assert.equal(m04EventWorkflowCorrelationPersistenceDecisionSafety.consumesEvents, false);
+assert.equal(m04EventWorkflowCorrelationPersistenceDecisionSafety.advancesWorkflowFromEvents, false);
+
+const eventWorkflowCorrelationPersistenceApiReport = buildM04EventWorkflowCorrelationPersistenceDecisionReport();
+assert.equal(validateM04EventWorkflowCorrelationPersistenceDecision().ok, true);
+assert.deepEqual(eventWorkflowCorrelationPersistenceApiReport.forbiddenMatches, []);
+
+assert.equal(m04WorkflowWorkerActivationDecisionPolicy.status, 'resolved');
+assert.equal(m04WorkflowWorkerActivationDecisionPolicy.specGapId, 'SPEC_GAP-1172');
+assert.equal(m04WorkflowWorkerActivationDecisionPolicy.workerActivationAuthorized, false);
+assert.equal(m04WorkflowWorkerActivationDecisionPolicy.queueRunnerAuthorized, false);
+assert.equal(m04WorkflowWorkerActivationDecisionPolicy.schedulerAuthorized, false);
+assert.equal(m04WorkflowWorkerActivationDecisionPolicy.workflowRoutingAuthorized, false);
+assert.equal(m04WorkflowWorkerActivationDecisionSafety.startsWorker, false);
+assert.equal(m04WorkflowWorkerActivationDecisionSafety.registersQueueRunner, false);
+assert.equal(m04WorkflowWorkerActivationDecisionSafety.performsWorkflowRouting, false);
+
+const workflowWorkerActivationApiReport = buildM04WorkflowWorkerActivationDecisionReport();
+assert.equal(validateM04WorkflowWorkerActivationDecision().ok, true);
+assert.deepEqual(workflowWorkerActivationApiReport.forbiddenMatches, []);
+
+assert.equal(runtimeTransitionCheckpoints77to81Policy.status, 'resolved');
+assert.deepEqual(runtimeTransitionCheckpoints77to81Policy.specGapRange, [
+  'SPEC_GAP-1168',
+  'SPEC_GAP-1169',
+  'SPEC_GAP-1170',
+  'SPEC_GAP-1171',
+  'SPEC_GAP-1172'
+]);
+assert.equal(runtimeTransitionCheckpoints77to81Safety.syntheticDataOnly, true);
+assert.equal(runtimeTransitionCheckpoints77to81Safety.checkpointPackageImplemented, true);
+assert.equal(runtimeTransitionCheckpoints77to81Safety.eventDeadLetterPersistenceDecisionImplemented, true);
+assert.equal(runtimeTransitionCheckpoints77to81Safety.eventReplayJobSchemaDecisionImplemented, true);
+assert.equal(runtimeTransitionCheckpoints77to81Safety.eventReplayPreviewHardeningImplemented, true);
+assert.equal(runtimeTransitionCheckpoints77to81Safety.eventWorkflowCorrelationPersistenceDecisionImplemented, true);
+assert.equal(runtimeTransitionCheckpoints77to81Safety.workflowWorkerActivationDecisionImplemented, true);
+assert.equal(runtimeTransitionCheckpoints77to81Safety.performsDatabaseAccess, false);
+assert.equal(runtimeTransitionCheckpoints77to81Safety.startsEventBus, false);
+assert.equal(runtimeTransitionCheckpoints77to81Safety.emitsEvents, false);
+assert.equal(runtimeTransitionCheckpoints77to81Safety.consumesEvents, false);
+assert.equal(runtimeTransitionCheckpoints77to81Safety.createsDeadLetters, false);
+assert.equal(runtimeTransitionCheckpoints77to81Safety.createsReplayJobs, false);
+assert.equal(runtimeTransitionCheckpoints77to81Safety.replaysEvents, false);
+assert.equal(runtimeTransitionCheckpoints77to81Safety.startsWorker, false);
+assert.equal(runtimeTransitionCheckpoints77to81Safety.performsWorkflowRouting, false);
+assert.equal(runtimeTransitionCheckpoints77to81Safety.productBehaviorImplemented, false);
+assert.equal(eventDeadLetterPersistenceDecision.specGapId, 'SPEC_GAP-1168');
+assert.equal(eventDeadLetterPersistenceDecision.durableDeadLetterPersistenceAuthorized, false);
+assert.equal(eventReplayJobSchemaDecision.specGapId, 'SPEC_GAP-1169');
+assert.equal(eventReplayJobSchemaDecision.replayExecutionAuthorized, false);
+assert.equal(eventReplayPreviewHardening.specGapId, 'SPEC_GAP-1170');
+assert.equal(eventReplayPreviewHardening.replaysEvents, false);
+assert.equal(eventWorkflowCorrelationPersistenceDecision.specGapId, 'SPEC_GAP-1171');
+assert.equal(eventWorkflowCorrelationPersistenceDecision.workflowAdvancementAuthorized, false);
+assert.equal(workflowWorkerActivationDecision.specGapId, 'SPEC_GAP-1172');
+assert.equal(workflowWorkerActivationDecision.workerActivationAuthorized, false);
+
+const checkpoint77to81Report = buildRuntimeTransitionCheckpoints77to81Report();
+assert.equal(validateRuntimeTransitionCheckpoints77to81().ok, true);
+assert.equal(report.runtimeTransitionCheckpoints77to81.policy.status, 'resolved');
+assert.equal(checkpoint77to81Report.routeCount, 0);
+assert.equal(checkpoint77to81Report.explicitStartDevRouteCount, 0);
+assert.equal(checkpoint77to81Report.activeRouteCountOnImport, 0);
+assert.equal(checkpoint77to81Report.productionExposedRouteCount, 0);
+assert.equal(checkpoint77to81Report.checkpointValidations.deadLetterPersistenceDecision.ok, true);
+assert.equal(checkpoint77to81Report.checkpointValidations.replayJobSchemaDecision.ok, true);
+assert.equal(checkpoint77to81Report.checkpointValidations.replayPreviewHardening.ok, true);
+assert.equal(checkpoint77to81Report.checkpointValidations.eventWorkflowCorrelationPersistenceDecision.ok, true);
+assert.equal(checkpoint77to81Report.checkpointValidations.workflowWorkerActivationDecision.ok, true);
+assert.deepEqual(checkpoint77to81Report.forbiddenMatches, []);
+assert.equal(checkpoint77to81Report.auditRef, 'not_persisted');
+assert.equal(checkpoint77to81Report.permissions.enforcesRbac, false);
 
 const healthStub = getApiOperationStub('getApiV61M07Health');
 assert.equal(healthStub?.operationId, 'getApiV61M07Health');

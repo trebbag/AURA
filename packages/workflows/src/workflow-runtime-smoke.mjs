@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 
 import * as workflowExports from './index.mjs';
 import {
+  buildM04EventWorkflowCorrelationPersistenceDecisionReport,
   buildSyntheticWorkflowRuntimeReport,
+  buildM04WorkflowWorkerActivationDecisionReport,
   buildM04SyntheticEventWorkflowCorrelationDecisionReport,
   buildM04SyntheticEventWorkflowCorrelationPreviewReport,
   buildM04SyntheticWorkflowDatabaseRepositoryReport,
@@ -14,8 +16,14 @@ import {
   m04WorkflowDbAdapterPreviewSafety,
   m04WorkflowDbSchemaDecisionPolicy,
   m04WorkflowDbSchemaDecisionSafety,
+  m04WorkflowWorkerActivationDecisionPolicy,
+  m04WorkflowWorkerActivationDecisionSafety,
+  m04WorkflowWorkerActivationPrerequisiteMatrix,
   m04WorkflowSqlMigrationDecisionPolicy,
   m04WorkflowSqlMigrationDecisionSafety,
+  m04EventWorkflowCorrelationPersistenceDecisionPolicy,
+  m04EventWorkflowCorrelationPersistenceDecisionSafety,
+  m04EventWorkflowCorrelationPersistenceDecisionMatrix,
   m04SyntheticEventWorkflowCorrelationDecisionPolicy,
   m04SyntheticEventWorkflowCorrelationDecisionSafety,
   m04SyntheticEventWorkflowCorrelationPreviewPolicy,
@@ -33,6 +41,8 @@ import {
   previewM04SyntheticEventWorkflowCorrelation,
   syntheticWorkflowRuntimePolicy,
   syntheticWorkflowRuntimeStore,
+  validateM04EventWorkflowCorrelationPersistenceDecision,
+  validateM04WorkflowWorkerActivationDecision,
   validateM04SyntheticEventWorkflowCorrelationDecision,
   validateM04SyntheticEventWorkflowCorrelationPreview,
   validateM04SyntheticWorkflowDatabaseRepository,
@@ -365,6 +375,75 @@ assert.equal(m04CorrelationPreviewReport.previewRowCount, m04CorrelationReport.e
 assert.equal(m04CorrelationPreviewReport.knownPreview.ok, true);
 assert.equal(m04CorrelationPreviewReport.unknownPreview.ok, false);
 assert.deepEqual(m04CorrelationPreviewReport.forbiddenMatches, []);
+
+assert.equal(m04EventWorkflowCorrelationPersistenceDecisionPolicy.status, 'resolved');
+assert.equal(m04EventWorkflowCorrelationPersistenceDecisionPolicy.specGapId, 'SPEC_GAP-1171');
+assert.equal(m04EventWorkflowCorrelationPersistenceDecisionPolicy.moduleId, 'M04');
+assert.equal(m04EventWorkflowCorrelationPersistenceDecisionPolicy.correlationStorageAuthorized, false);
+assert.equal(m04EventWorkflowCorrelationPersistenceDecisionPolicy.eventConsumptionAuthorized, false);
+assert.equal(m04EventWorkflowCorrelationPersistenceDecisionPolicy.workflowAdvancementAuthorized, false);
+assert.equal(m04EventWorkflowCorrelationPersistenceDecisionPolicy.liveDatabaseAccessAuthorized, false);
+assert.equal(m04EventWorkflowCorrelationPersistenceDecisionPolicy.implementationAuthorized, false);
+assert.equal(m04EventWorkflowCorrelationPersistenceDecisionSafety.syntheticDataOnly, true);
+assert.equal(m04EventWorkflowCorrelationPersistenceDecisionSafety.decisionPacketImplemented, true);
+assert.equal(m04EventWorkflowCorrelationPersistenceDecisionSafety.correlationStorageBoundaryDefined, true);
+assert.equal(m04EventWorkflowCorrelationPersistenceDecisionSafety.idempotencyBoundaryDefined, true);
+assert.equal(m04EventWorkflowCorrelationPersistenceDecisionSafety.auditBoundaryDefined, true);
+assert.equal(m04EventWorkflowCorrelationPersistenceDecisionSafety.noAdvancementPolicyDefined, true);
+assert.equal(m04EventWorkflowCorrelationPersistenceDecisionSafety.correlationPersistenceImplemented, false);
+assert.equal(m04EventWorkflowCorrelationPersistenceDecisionSafety.persistsCorrelation, false);
+assert.equal(m04EventWorkflowCorrelationPersistenceDecisionSafety.emitsEvents, false);
+assert.equal(m04EventWorkflowCorrelationPersistenceDecisionSafety.consumesEvents, false);
+assert.equal(m04EventWorkflowCorrelationPersistenceDecisionSafety.advancesWorkflowFromEvents, false);
+assert.equal(m04EventWorkflowCorrelationPersistenceDecisionSafety.performsWorkflowRouting, false);
+assert.equal(m04EventWorkflowCorrelationPersistenceDecisionSafety.performsDatabaseAccess, false);
+assert.equal(m04EventWorkflowCorrelationPersistenceDecisionSafety.productBehaviorImplemented, false);
+assert.equal(m04EventWorkflowCorrelationPersistenceDecisionMatrix.length, 5);
+
+const m04CorrelationPersistenceReport = buildM04EventWorkflowCorrelationPersistenceDecisionReport();
+assert.equal(validateM04EventWorkflowCorrelationPersistenceDecision().ok, true);
+assert.equal(m04CorrelationPersistenceReport.eventCorrelationLabelCount, m04CorrelationReport.eventCorrelationLabelCount);
+assert.equal(m04CorrelationPersistenceReport.workflowDefinitionCount, 2);
+assert.equal(m04CorrelationPersistenceReport.taskLabelCount, 3);
+assert.equal(m04CorrelationPersistenceReport.predecessorValidations.correlationDecision, true);
+assert.equal(m04CorrelationPersistenceReport.predecessorValidations.correlationPreview, true);
+assert.deepEqual(m04CorrelationPersistenceReport.forbiddenMatches, []);
+
+assert.equal(m04WorkflowWorkerActivationDecisionPolicy.status, 'resolved');
+assert.equal(m04WorkflowWorkerActivationDecisionPolicy.specGapId, 'SPEC_GAP-1172');
+assert.equal(m04WorkflowWorkerActivationDecisionPolicy.moduleId, 'M04');
+assert.equal(m04WorkflowWorkerActivationDecisionPolicy.workerActivationAuthorized, false);
+assert.equal(m04WorkflowWorkerActivationDecisionPolicy.queueRunnerAuthorized, false);
+assert.equal(m04WorkflowWorkerActivationDecisionPolicy.schedulerAuthorized, false);
+assert.equal(m04WorkflowWorkerActivationDecisionPolicy.temporalRuntimeAuthorized, false);
+assert.equal(m04WorkflowWorkerActivationDecisionPolicy.eventDrivenAdvancementAuthorized, false);
+assert.equal(m04WorkflowWorkerActivationDecisionPolicy.workflowRoutingAuthorized, false);
+assert.equal(m04WorkflowWorkerActivationDecisionPolicy.liveDatabaseAccessAuthorized, false);
+assert.equal(m04WorkflowWorkerActivationDecisionPolicy.implementationAuthorized, false);
+assert.equal(m04WorkflowWorkerActivationDecisionSafety.syntheticDataOnly, true);
+assert.equal(m04WorkflowWorkerActivationDecisionSafety.decisionPacketImplemented, true);
+assert.equal(m04WorkflowWorkerActivationDecisionSafety.workerPrerequisitesDefined, true);
+assert.equal(m04WorkflowWorkerActivationDecisionSafety.noWorkerPolicyDefined, true);
+assert.equal(m04WorkflowWorkerActivationDecisionSafety.startsWorker, false);
+assert.equal(m04WorkflowWorkerActivationDecisionSafety.registersWorkflowWorker, false);
+assert.equal(m04WorkflowWorkerActivationDecisionSafety.registersQueueRunner, false);
+assert.equal(m04WorkflowWorkerActivationDecisionSafety.registersScheduler, false);
+assert.equal(m04WorkflowWorkerActivationDecisionSafety.startsTemporalRuntime, false);
+assert.equal(m04WorkflowWorkerActivationDecisionSafety.consumesEvents, false);
+assert.equal(m04WorkflowWorkerActivationDecisionSafety.emitsEvents, false);
+assert.equal(m04WorkflowWorkerActivationDecisionSafety.advancesWorkflowFromEvents, false);
+assert.equal(m04WorkflowWorkerActivationDecisionSafety.performsWorkflowRouting, false);
+assert.equal(m04WorkflowWorkerActivationDecisionSafety.performsDatabaseAccess, false);
+assert.equal(m04WorkflowWorkerActivationDecisionSafety.productBehaviorImplemented, false);
+assert.equal(m04WorkflowWorkerActivationPrerequisiteMatrix.length, 6);
+
+const m04WorkerActivationReport = buildM04WorkflowWorkerActivationDecisionReport();
+assert.equal(validateM04WorkflowWorkerActivationDecision().ok, true);
+assert.equal(m04WorkerActivationReport.predecessorValidations.correlationPersistenceDecision, true);
+assert.equal(m04WorkerActivationReport.predecessorValidations.workflowRuntime, true);
+assert.equal(m04WorkerActivationReport.predecessorValidations.workflowDatabaseHarness, true);
+assert.equal(m04WorkerActivationReport.blockedWorkerSurfaceCount, 6);
+assert.deepEqual(m04WorkerActivationReport.forbiddenMatches, []);
 
 const resetSnapshot = resetSyntheticWorkflowRuntimeStore();
 assert.equal(resetSnapshot.storeType, 'process_local_in_memory_synthetic_workflow_store');

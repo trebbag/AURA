@@ -1,10 +1,10 @@
 # Current Active Build
 
-Status: Review / Runtime Transition Checkpoints 73-76 + UI/UX Completeness Audit
+Status: Review / Runtime Transition Checkpoints 77-81
 
 ## Active phase
 
-Runtime Transition - explicit-start synthetic dev route pilots and event envelope persistence decisions.
+Runtime Transition - event dead-letter, replay, event-workflow correlation, and workflow-worker activation decisions.
 
 ## Current default build unit
 
@@ -12,19 +12,19 @@ One explicit runtime-foundation checkpoint segment per review cycle.
 
 ## Current active task
 
-Build queue checkpoints 73-76 plus a repo-wide planned frontend UI/UX completeness audit:
+Build queue checkpoints 77-81:
 
-- add a localhost-only, explicit-start M04 synthetic workflow DB-backed dev route pilot over process-local synthetic workflow state;
-- decide event envelope DB schema labels, tenant labels, idempotency labels, audit boundary, rollback boundary, and no-event-bus policy;
-- decide that no SQL migration scaffold is added for event envelope source objects in this tranche;
-- add a localhost-only, explicit-start synthetic event DB-backed dev route pilot over process-local synthetic event envelope state;
-- review the planned M00-M35 frontend UI/UX surface against source-backed route, screen, module, smoke, design-handoff, and safety evidence.
+- decide event dead-letter persistence storage, redaction, audit, retention, and no-replay boundaries;
+- decide event replay job schema source labels, operator authorization prerequisites, safety gates, and rollback prerequisites;
+- harden import-only event replay preview evidence without replay execution;
+- decide event-to-workflow correlation persistence, idempotency, audit, and no-advancement boundaries;
+- decide prerequisites before any workflow worker, scheduler, queue runner, workflow routing, or event-driven advancement.
 
 ## Current objective
 
-Close checkpoints 73-76 while preserving synthetic-only runtime boundaries, then document whether the planned frontend UI/UX elements are present in the repository. The output is review evidence over explicit-start localhost-only dev route pilots, event persistence decisions, and repo-wide frontend completeness evidence.
+Close checkpoints 77-81 while preserving synthetic-only runtime boundaries. The output is review evidence only: source-backed decision packets, import-only report helpers, smoke coverage, and roadmap/ledger evidence.
 
-The current output does not implement live database access, SQL migrations, production API exposure, production browser client transport, RBAC enforcement, audit persistence, event bus behavior, event producers, event consumers, workflow routing, workflow workers, queue runners, schedulers, writeback, patient messaging, clinical behavior, billing behavior, infection-control behavior, AI behavior, or production behavior.
+The current output does not implement live database access, SQL migrations, production API exposure, production browser client transport, RBAC enforcement, audit persistence, event bus behavior, event producers, event consumers, dead-letter persistence, replay job persistence, replay execution, workflow routing, workflow workers, queue runners, schedulers, writeback, patient messaging, clinical behavior, billing behavior, infection-control behavior, AI behavior, or production behavior.
 
 ## Completed checkpoints
 
@@ -32,44 +32,23 @@ The current output does not implement live database access, SQL migrations, prod
 - Import-only synthetic event/workflow foundation is marked `Done`.
 - M07 database persistence decision and M04 dev workflow-state route is marked `Done`.
 - M07 synthetic database harness and dev-only synthetic event runtime route is marked `Done`.
-- Checkpoints 45-72 are marked `Done`.
-- Checkpoints 73-75 are marked `Done`.
-- Checkpoint 76 is marked `Review`.
-- Checkpoints 77-84 remain `Queued`.
+- Checkpoints 45-76 are marked `Done`.
+- Checkpoints 77-80 are marked `Done`.
+- Checkpoint 81 is marked `Review`.
+- Checkpoints 82-84 remain `Queued`.
 
 This does not mean backend production runtime, AI runtime, clinical workflow execution, billing workflow execution, integration runtime, production database persistence, production event readiness, production workflow readiness, production readiness, or pilot readiness is complete.
 
 ## Current runtime-adjacent outputs
 
-- `docs/spec-gaps/SPEC_GAP-1164-m04-dev-route-workflow-db-backed-pilot.md` selects Option 1 for an explicit-start localhost-only M04 workflow DB-backed synthetic dev route over process-local state.
-- `docs/spec-gaps/SPEC_GAP-1165-event-envelope-db-schema-decision.md` selects Option 1 for event envelope source object labels, tenant labels, idempotency labels, audit boundary, rollback boundary, and no-event-bus policy.
-- `docs/spec-gaps/SPEC_GAP-1166-event-envelope-sql-migration-decision.md` selects Option 1 for no SQL migration file, no migration scaffold, no SQL generation, and no SQL execution in this tranche.
-- `docs/spec-gaps/SPEC_GAP-1167-event-dev-route-db-backed-synthetic-pilot.md` selects Option 1 for an explicit-start localhost-only synthetic event DB-backed dev route over process-local state.
-- `apps/api/src/runtime-transition-checkpoints-73-76.mjs` exposes `buildRuntimeTransitionCheckpoints73to76Report()` and `validateRuntimeTransitionCheckpoints73to76()`.
-- `docs/design/FRONTEND_UI_UX_COMPLETENESS_AUDIT.md` records the repo-wide frontend UI/UX completeness audit.
-- `apps/web/src/product-ui/frontend-ui-ux-completeness-audit-smoke.mjs` verifies planned route, screen, module, product client, synthetic state, smoke, design handoff, and no-runtime-side-effect evidence.
-
-## Frontend UI/UX audit summary
-
-The planned source-backed synthetic product UI baseline is present:
-
-- 36 modules, M00-M35;
-- 180 source-backed frontend routes;
-- 180 source-backed frontend screens;
-- five routes per module;
-- 36 dynamic module route pages;
-- 36 product-first module clients or vertical-slice clients;
-- 36 module smoke tests;
-- synthetic state/fixture stores for each module;
-- Figma/design handoff artifacts and a design UI kit route;
-- secondary developer traceability and disabled runtime boundaries.
-
-Remaining frontend work is not missing planned source-backed screens. Remaining frontend work is design/review/runtime-dependent polish:
-
-- human visual and Figma review;
-- implementation of any accepted redesign from Figma;
-- real auth/RBAC, audit, loading/error/offline, event, workflow, database, and integration states after those runtimes are explicitly authorized;
-- deeper manual accessibility and visual-regression review after runtime-backed states exist.
+- `docs/spec-gaps/SPEC_GAP-1168-event-dead-letter-persistence-decision.md` selects Option 1 for metadata-only dead-letter persistence decisions over `aura.m25_dead_letter_event`.
+- `docs/spec-gaps/SPEC_GAP-1169-event-replay-job-schema-decision.md` selects Option 1 for metadata-only replay job schema decisions over `aura.m34_event_replay_job`.
+- `docs/spec-gaps/SPEC_GAP-1170-event-replay-preview-hardening.md` selects Option 1 for import-only PHI-safe replay preview hardening.
+- `docs/spec-gaps/SPEC_GAP-1171-event-workflow-correlation-persistence-decision.md` selects Option 1 for metadata-only event-workflow correlation persistence decisions.
+- `docs/spec-gaps/SPEC_GAP-1172-workflow-worker-activation-decision.md` selects Option 1 for blocking workflow workers, queue runners, schedulers, routing, and event-driven advancement until future decisions.
+- `apps/api/src/runtime-transition-checkpoints-77-81.mjs` exposes `buildRuntimeTransitionCheckpoints77to81Report()` and `validateRuntimeTransitionCheckpoints77to81()`.
+- `packages/events/src/index.mjs` exposes event dead-letter persistence, replay job schema, and replay preview hardening report/validation helpers.
+- `packages/workflows/src/index.mjs` exposes M04 event-workflow correlation persistence and worker activation report/validation helpers.
 
 ## Explicitly not active
 
@@ -91,6 +70,7 @@ Remaining frontend work is not missing planned source-backed screens. Remaining 
 - real event consumers;
 - event subscriptions;
 - dead-letter persistence;
+- replay job persistence;
 - replay execution;
 - workflow workers;
 - queue runners;
@@ -118,6 +98,6 @@ Remaining frontend work is not missing planned source-backed screens. Remaining 
 
 ## Stop condition
 
-Stop for user review after checkpoint 76 reaches green local gates and the build ledger/checklist/UI audit evidence is updated.
+Stop for user review after checkpoint 81 reaches green local gates and the build ledger/checklist evidence is updated.
 
-Do not start checkpoint 77, event dead-letter persistence decisions, event replay job schema decisions, live database access, production API exposure, real event bus middleware, event producer/consumer wiring, durable event storage, dead-letter persistence, replay execution, workflow workers, RBAC/audit enforcement, integration runtime, AI runtime, or production hardening until the user reviews this checkpoint and explicitly continues.
+Do not start checkpoint 82, RBAC enforcement implementation decisions, audit persistence implementation decisions, live database access, production API exposure, real event bus middleware, event producer/consumer wiring, durable event storage, dead-letter persistence, replay execution, workflow workers, RBAC/audit enforcement, integration runtime, AI runtime, or production hardening until the user reviews this checkpoint and explicitly continues.

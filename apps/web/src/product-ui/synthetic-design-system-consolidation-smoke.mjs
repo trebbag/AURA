@@ -129,11 +129,12 @@ assert(
     currentActiveBuild.includes('M07 database-backed synthetic task-state persistence foundation and dev-only synthetic event runtime route exposure') ||
     currentActiveBuild.includes('M07 dev-only synthetic task-state route over the process-local database harness') ||
     currentActiveBuild.includes('M04 synthetic workflow/task database harness') ||
-    currentActiveBuild.includes('import-only event-to-workflow correlation preview') ||
-    currentActiveBuild.includes('M07 synthetic task DB-backed review segment') ||
-    currentActiveBuild.includes('M04 synthetic workflow DB adapter preview segment') ||
-    currentActiveBuild.includes('explicit-start synthetic dev route pilots and event envelope persistence decisions')
-);
+	    currentActiveBuild.includes('import-only event-to-workflow correlation preview') ||
+	    currentActiveBuild.includes('M07 synthetic task DB-backed review segment') ||
+	    currentActiveBuild.includes('M04 synthetic workflow DB adapter preview segment') ||
+	    currentActiveBuild.includes('explicit-start synthetic dev route pilots and event envelope persistence decisions') ||
+	    currentActiveBuild.includes('event dead-letter, replay, event-workflow correlation, and workflow-worker activation decisions')
+	);
 assert(currentActiveBuild.includes('Forbidden runtime actions remain blocked') || currentActiveBuild.includes('Explicitly not active'));
 
 const buildQueue = readRepo('docs/roadmap/BUILD_QUEUE.md');
