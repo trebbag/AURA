@@ -21,9 +21,71 @@ All real runtime side effects remain disabled until later approved runtime phase
 
 The build ledger records checkpoints, but it does not override the active roadmap files.
 
-## Runtime Transition Checkpoint 82
+## Runtime Transition Checkpoint 83
 
 Status: Review.
+
+Branch / PR stack:
+- Current branch: `codex/aura-runtime-checkpoint-83-audit-decision`.
+- Stacked on draft PR #35 branch `codex/aura-runtime-checkpoint-82-rbac-decision`; PR #35 remains open and green at the time this checkpoint began.
+
+Build queue evidence:
+- Checkpoints 45-82 are marked `Done`.
+- Checkpoint 83 is marked `Review`.
+- Checkpoint 84 remains `Queued`.
+
+Changed files for this checkpoint:
+- `apps/api/src/audit-persistence-implementation-decision.mjs`
+- `apps/api/src/index.mjs`
+- `apps/api/src/index.d.ts`
+- `apps/api/src/api-stubs-smoke.mjs`
+- `apps/api/package.json`
+- `docs/spec-gaps/SPEC_GAP-1174-audit-persistence-implementation-decision.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/COMMERCIAL_READINESS_CHECKLIST.md`
+- `docs/generated/build-ledger.md`
+
+Implementation evidence:
+- Added `SPEC_GAP-1174`, selecting Option 1 for a metadata-only audit persistence implementation decision.
+- Added `apps/api/src/audit-persistence-implementation-decision.mjs` with `buildApiAuditPersistenceImplementationDecisionReport()`, `validateApiAuditPersistenceImplementationDecision()`, and `previewApiAuditPersistenceDecisionInput()`.
+- The decision report summarizes source-backed audit SQL labels: `aura.audit_log`, `aura.m01_audit_log`, `aura.m23_ai_audit_log`, and `aura.m35_audit_export`.
+- The decision report summarizes 30 disabled `/audit` OpenAPI operation descriptors with `auditor, compliance` role labels as source-backed metadata only.
+- The preview helper accepts safe storage/operation/tenant labels and returns PHI-safe unknown-label responses without raw input echo.
+- Updated the API stub registry report and smoke coverage to include checkpoint 83 evidence.
+
+Safety boundary:
+- This checkpoint is decision/report/preview evidence only.
+- No audit record creation, audit record write, audit record read, access-log write, audit/access-log persistence, denied-action audit write, audit route activation, audit export, retention job, redaction job, live database access, SQL generation, SQL execution, route exposure, listener startup, token validation, RBAC enforcement, ABAC enforcement, event behavior, workflow routing, writeback, patient messaging, payer call, AI execution, clinical behavior, billing behavior, infection-control behavior, product behavior, or production behavior was added.
+- `auditRef` remains `not_persisted`.
+- Permissions remain visible role scaffolding only.
+
+Focused and workspace tests run for this checkpoint:
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm --filter @aura/web test`
+- `pnpm test`
+- `pnpm ci:security` (passes with the known moderate advisory still present)
+- `git diff --check`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+
+QA / healthcare-safety review:
+- API smoke coverage proves `SPEC_GAP-1174`, source-backed audit SQL object counts, disabled `/audit` operation descriptor counts, safe known-label preview, PHI-safe unknown-label preview with no raw-value echo, zero routes, zero active routes on import, zero production exposure, `auditRef: not_persisted`, visible permission scaffolding only, and blocked audit persistence behavior.
+- Healthcare-safety review confirms no PHI, autonomous diagnosis, orders, coding, charges, claims, medical necessity, denial of care, patient messaging, EHR/PM writeback, payer calls, infection-control release, care-program activation, AI execution, audit persistence, access-log persistence, audit reads, audit exports, RBAC enforcement, ABAC enforcement, token validation, identity-provider calls, break-glass execution, consent evaluation, workflow routing, event bus behavior, durable persistence, SQL execution, or production behavior was introduced.
+
+Stop condition:
+- Stop for user review at checkpoint 83 before checkpoint 84, runtime transition review packaging, live database access, production API exposure, RBAC/audit enforcement, integration runtime, AI runtime, production hardening, or executable audit behavior.
+
+## Runtime Transition Checkpoint 82
+
+Status: Done.
 
 Branch / PR stack:
 - Current branch: `codex/aura-runtime-checkpoint-82-rbac-decision`.
@@ -31,8 +93,9 @@ Branch / PR stack:
 
 Build queue evidence:
 - Checkpoints 45-81 are marked `Done`.
-- Checkpoint 82 is marked `Review`.
-- Checkpoints 83-84 remain `Queued`.
+- Checkpoint 82 is marked `Done`.
+- Checkpoint 83 is marked `Review`.
+- Checkpoint 84 remains `Queued`.
 
 Changed files for this checkpoint:
 - `apps/api/src/rbac-enforcement-implementation-decision.mjs`

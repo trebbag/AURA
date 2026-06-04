@@ -243,6 +243,17 @@ import {
   previewApiRbacEnforcementDecisionInput,
   validateApiRbacEnforcementImplementationDecision
 } from './rbac-enforcement-implementation-decision.mjs';
+import {
+  apiAuditPersistenceFailureModeMatrix,
+  apiAuditPersistenceImplementationDecisionPolicy,
+  apiAuditPersistenceImplementationDecisionSafety,
+  apiAuditPersistenceRetentionRedactionMatrix,
+  apiAuditPersistenceStorageReadinessMatrix,
+  apiAuditPersistenceTenantIsolationMatrix,
+  buildApiAuditPersistenceImplementationDecisionReport,
+  previewApiAuditPersistenceDecisionInput,
+  validateApiAuditPersistenceImplementationDecision
+} from './audit-persistence-implementation-decision.mjs';
 
 export {
   buildM07DevSyntheticTaskStateHttpResponse,
@@ -421,6 +432,18 @@ export {
   previewApiRbacEnforcementDecisionInput,
   validateApiRbacEnforcementImplementationDecision
 } from './rbac-enforcement-implementation-decision.mjs';
+
+export {
+  apiAuditPersistenceFailureModeMatrix,
+  apiAuditPersistenceImplementationDecisionPolicy,
+  apiAuditPersistenceImplementationDecisionSafety,
+  apiAuditPersistenceRetentionRedactionMatrix,
+  apiAuditPersistenceStorageReadinessMatrix,
+  apiAuditPersistenceTenantIsolationMatrix,
+  buildApiAuditPersistenceImplementationDecisionReport,
+  previewApiAuditPersistenceDecisionInput,
+  validateApiAuditPersistenceImplementationDecision
+} from './audit-persistence-implementation-decision.mjs';
 
 export {
   buildM04EventWorkflowCorrelationPersistenceDecisionReport,
@@ -6836,6 +6859,7 @@ export function buildApiStubRegistryReport() {
     runtimeTransitionCheckpoints73to76: buildRuntimeTransitionCheckpoints73to76Report(),
     runtimeTransitionCheckpoints77to81: buildRuntimeTransitionCheckpoints77to81Report(),
     rbacEnforcementImplementationDecision: buildApiRbacEnforcementImplementationDecisionReport(),
+    auditPersistenceImplementationDecision: buildApiAuditPersistenceImplementationDecisionReport(),
     safety: apiStubSafety
   });
 }
@@ -7796,6 +7820,32 @@ export function validateApiStubRegistry() {
       report.rbacEnforcementImplementationDecision.safety.persistsAuditRecords === false &&
       report.rbacEnforcementImplementationDecision.safety.productBehaviorImplemented === false &&
       validateApiRbacEnforcementImplementationDecision().ok === true &&
+      report.auditPersistenceImplementationDecision.policy.status === 'resolved' &&
+      report.auditPersistenceImplementationDecision.policy.specGapId === 'SPEC_GAP-1174' &&
+      report.auditPersistenceImplementationDecision.auditSourceInventory.auditStorageObjectCount === 4 &&
+      report.auditPersistenceImplementationDecision.auditSourceInventory.auditOperationCount === 30 &&
+      report.auditPersistenceImplementationDecision.auditSourceInventory.auditOperationModuleCount === 30 &&
+      report.auditPersistenceImplementationDecision.knownPreview.ok === true &&
+      report.auditPersistenceImplementationDecision.knownPreview.wouldPersistAuditRecord === false &&
+      report.auditPersistenceImplementationDecision.unknownPreview.ok === false &&
+      report.auditPersistenceImplementationDecision.unknownInputRawValueEchoed === false &&
+      report.auditPersistenceImplementationDecision.routeCount === 0 &&
+      report.auditPersistenceImplementationDecision.activeRouteCountOnImport === 0 &&
+      report.auditPersistenceImplementationDecision.productionExposedRouteCount === 0 &&
+      report.auditPersistenceImplementationDecision.auditRef === 'not_persisted' &&
+      report.auditPersistenceImplementationDecision.permissions.enforcesRbac === false &&
+      report.auditPersistenceImplementationDecision.forbiddenMatches.length === 0 &&
+      report.auditPersistenceImplementationDecision.safety.decisionPacketImplemented === true &&
+      report.auditPersistenceImplementationDecision.safety.sourceBackedAuditStorageReferenced === true &&
+      report.auditPersistenceImplementationDecision.safety.sourceBackedAuditOperationsReferenced === true &&
+      report.auditPersistenceImplementationDecision.safety.createsAuditRecords === false &&
+      report.auditPersistenceImplementationDecision.safety.writesAuditRecords === false &&
+      report.auditPersistenceImplementationDecision.safety.persistsAuditRecords === false &&
+      report.auditPersistenceImplementationDecision.safety.writesAccessLogs === false &&
+      report.auditPersistenceImplementationDecision.safety.persistsAccessLogs === false &&
+      report.auditPersistenceImplementationDecision.safety.performsDatabaseAccess === false &&
+      report.auditPersistenceImplementationDecision.safety.productBehaviorImplemented === false &&
+      validateApiAuditPersistenceImplementationDecision().ok === true &&
       apiStubSafety.productBehaviorImplemented === false &&
       apiStubSafety.implementsRuntimeEndpointHandlers === false,
     generatedSpecGaps: report.sourceHealth.generatedSpecGaps,
@@ -7965,6 +8015,12 @@ export default Object.freeze({
   apiRbacEnforcementIdentityReadinessMatrix,
   apiRbacEnforcementPermissionBindingMatrix,
   apiRbacEnforcementDeniedActionDecisionMatrix,
+  apiAuditPersistenceImplementationDecisionPolicy,
+  apiAuditPersistenceImplementationDecisionSafety,
+  apiAuditPersistenceStorageReadinessMatrix,
+  apiAuditPersistenceRetentionRedactionMatrix,
+  apiAuditPersistenceTenantIsolationMatrix,
+  apiAuditPersistenceFailureModeMatrix,
   m04WorkflowDbBackedDevRoutePilot,
   eventEnvelopeDbSchemaDecision,
   eventEnvelopeSqlMigrationDecision,
@@ -8071,6 +8127,7 @@ export default Object.freeze({
   buildRuntimeTransitionCheckpoints73to76Report,
   buildRuntimeTransitionCheckpoints77to81Report,
   buildApiRbacEnforcementImplementationDecisionReport,
+  buildApiAuditPersistenceImplementationDecisionReport,
   buildM07SyntheticTaskStateRuntimeReport,
   buildApiHealthMetadataEnvelope,
   buildApiDashboardMetadataEnvelope,
@@ -8105,6 +8162,7 @@ export default Object.freeze({
   previewSyntheticEventReplayHardened,
   previewM04SyntheticEventWorkflowCorrelation,
   previewApiRbacEnforcementDecisionInput,
+  previewApiAuditPersistenceDecisionInput,
   previewApiGovernanceForOperation,
   previewApiDisabledValidationShell,
   previewApiRequestValidation,
@@ -8153,6 +8211,7 @@ export default Object.freeze({
   validateRuntimeTransitionCheckpoints73to76,
   validateRuntimeTransitionCheckpoints77to81,
   validateApiRbacEnforcementImplementationDecision,
+  validateApiAuditPersistenceImplementationDecision,
   validateM07SyntheticTaskStateRuntime,
   validateApiDevHealthMetadataListener,
   validateApiListenerRouterDecisionPack,

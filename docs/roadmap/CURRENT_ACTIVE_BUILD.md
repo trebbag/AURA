@@ -1,10 +1,10 @@
 # Current Active Build
 
-Status: Review / Runtime Transition Checkpoint 82
+Status: Review / Runtime Transition Checkpoint 83
 
 ## Active phase
 
-Runtime Transition - RBAC enforcement implementation decision.
+Runtime Transition - audit persistence implementation decision.
 
 ## Current default build unit
 
@@ -12,19 +12,19 @@ One explicit runtime-foundation checkpoint segment per review cycle.
 
 ## Current active task
 
-Build queue checkpoint 82:
+Build queue checkpoint 83:
 
-- decide identity integration prerequisites before any Entra/OIDC/SAML or identity-provider calls;
-- decide token validation prerequisites before any authorization-header parsing or token verification;
-- decide role/permission binding prerequisites before any RBAC/ABAC enforcement;
-- decide denied-action behavior prerequisites before any executable denial or denied-action audit write;
-- keep current dev-route permissions as visible scaffolding only.
+- decide audit/access-log storage prerequisites before any audit record creation or access-log write;
+- decide retention and redaction prerequisites before any audit record persistence or export;
+- decide tenant isolation and actor correlation prerequisites before any audit read/write;
+- decide audit failure-mode prerequisites before any state-changing runtime behavior depends on audit persistence;
+- keep current runtime-adjacent routes returning `auditRef: not_persisted`.
 
 ## Current objective
 
-Close checkpoint 82 while preserving synthetic-only runtime boundaries. The output is review evidence only: a source-backed RBAC enforcement decision packet, import-only report helpers, PHI-safe preview labels, smoke coverage, and roadmap/ledger evidence.
+Close checkpoint 83 while preserving synthetic-only runtime boundaries. The output is review evidence only: a source-backed audit persistence decision packet, import-only report helpers, PHI-safe preview labels, smoke coverage, and roadmap/ledger evidence.
 
-The current output does not implement token validation, identity-provider calls, session creation, RBAC enforcement, ABAC enforcement, authorization decisions, real action denial, denied-action audit writes, audit/access-log persistence, live database access, production API exposure, event/workflow behavior, writeback, patient messaging, clinical behavior, billing behavior, infection-control behavior, AI behavior, or production behavior.
+The current output does not implement audit record creation, audit record writes, audit record reads, access-log writes, audit/access-log persistence, denied-action audit writes, audit route activation, audit exports, retention jobs, redaction jobs, live database access, SQL generation/execution, production API exposure, RBAC enforcement, ABAC enforcement, token validation, event/workflow behavior, writeback, patient messaging, clinical behavior, billing behavior, infection-control behavior, AI behavior, or production behavior.
 
 ## Completed checkpoints
 
@@ -32,18 +32,18 @@ The current output does not implement token validation, identity-provider calls,
 - Import-only synthetic event/workflow foundation is marked `Done`.
 - M07 database persistence decision and M04 dev workflow-state route is marked `Done`.
 - M07 synthetic database harness and dev-only synthetic event runtime route is marked `Done`.
-- Checkpoints 45-81 are marked `Done`.
-- Checkpoint 82 is marked `Review`.
-- Checkpoints 83-84 remain `Queued`.
+- Checkpoints 45-82 are marked `Done`.
+- Checkpoint 83 is marked `Review`.
+- Checkpoint 84 remains `Queued`.
 
 This does not mean backend production runtime, AI runtime, clinical workflow execution, billing workflow execution, integration runtime, production database persistence, production event readiness, production workflow readiness, enforceable RBAC, audit persistence, production readiness, or pilot readiness is complete.
 
 ## Current runtime-adjacent outputs
 
-- `docs/spec-gaps/SPEC_GAP-1173-rbac-enforcement-implementation-decision.md` selects Option 1 for metadata-only RBAC enforcement implementation decisions.
-- `apps/api/src/rbac-enforcement-implementation-decision.mjs` exposes `buildApiRbacEnforcementImplementationDecisionReport()`, `validateApiRbacEnforcementImplementationDecision()`, and `previewApiRbacEnforcementDecisionInput()`.
-- `apps/api/src/index.mjs` re-exports the checkpoint 82 decision helpers and includes the decision report in the API stub registry report.
-- `apps/api/src/api-stubs-smoke.mjs` proves source-backed RBAC matrix counts, PHI-safe unknown input handling, zero routes, zero active routes on import, zero production exposure, `auditRef: not_persisted`, visible permission scaffolding only, and blocked enforcement behavior.
+- `docs/spec-gaps/SPEC_GAP-1174-audit-persistence-implementation-decision.md` selects Option 1 for metadata-only audit persistence implementation decisions.
+- `apps/api/src/audit-persistence-implementation-decision.mjs` exposes `buildApiAuditPersistenceImplementationDecisionReport()`, `validateApiAuditPersistenceImplementationDecision()`, and `previewApiAuditPersistenceDecisionInput()`.
+- `apps/api/src/index.mjs` re-exports the checkpoint 83 decision helpers and includes the decision report in the API stub registry report.
+- `apps/api/src/api-stubs-smoke.mjs` proves source-backed audit SQL label counts, source-backed disabled `/audit` operation counts, PHI-safe unknown input handling, zero routes, zero active routes on import, zero production exposure, `auditRef: not_persisted`, visible permission scaffolding only, and blocked audit persistence behavior.
 
 ## Explicitly not active
 
@@ -51,6 +51,16 @@ This does not mean backend production runtime, AI runtime, clinical workflow exe
 - public API routes;
 - production browser client transport;
 - browser network calls from product UI;
+- audit record creation;
+- audit record writes;
+- audit record reads;
+- access-log writes;
+- audit/access-log persistence;
+- denied-action audit writes;
+- audit route activation;
+- audit exports;
+- retention jobs;
+- redaction jobs;
 - token validation;
 - authorization-header parsing;
 - session creation;
@@ -61,9 +71,6 @@ This does not mean backend production runtime, AI runtime, clinical workflow exe
 - ABAC enforcement;
 - authorization decisions;
 - executable denied-action behavior;
-- denied-action audit writes;
-- audit persistence;
-- access-log persistence;
 - break-glass execution;
 - consent/ROI evaluation;
 - live database connections;
@@ -98,6 +105,6 @@ This does not mean backend production runtime, AI runtime, clinical workflow exe
 
 ## Stop condition
 
-Stop for user review after checkpoint 82 reaches green local gates and the build ledger/checklist evidence is updated.
+Stop for user review after checkpoint 83 reaches green local gates and the build ledger/checklist evidence is updated.
 
-Do not start checkpoint 83, audit persistence implementation decisions, live database access, production API exposure, RBAC/audit enforcement, integration runtime, AI runtime, production hardening, or any executable authorization behavior until the user reviews this checkpoint and explicitly continues.
+Do not start checkpoint 84, runtime transition review packaging, live database access, production API exposure, RBAC/audit enforcement, integration runtime, AI runtime, production hardening, or any executable audit behavior until the user reviews this checkpoint and explicitly continues.
