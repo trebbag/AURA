@@ -96,7 +96,8 @@ assert(
     activeBuild.includes('Review / Runtime Transition Checkpoint 72') ||
     activeBuild.includes('Review / Runtime Transition Checkpoints 73-76 + UI/UX Completeness Audit') ||
     activeBuild.includes('Review / Runtime Transition Checkpoints 77-81') ||
-    activeBuild.includes('Review / Runtime Transition Checkpoint 82')
+    activeBuild.includes('Review / Runtime Transition Checkpoint 82') ||
+    activeBuild.includes('Review / Runtime Transition Checkpoint 83')
   );
 assert(
   activeBuild.includes('No runtime lane is active.') ||
@@ -110,7 +111,8 @@ assert(
 	    activeBuild.includes('M04 synthetic workflow DB adapter preview segment') ||
 	    activeBuild.includes('explicit-start synthetic dev route pilots and event envelope persistence decisions') ||
 		    activeBuild.includes('event dead-letter, replay, event-workflow correlation, and workflow-worker activation decisions') ||
-		    activeBuild.includes('RBAC enforcement implementation decision')
+		    activeBuild.includes('RBAC enforcement implementation decision') ||
+		    activeBuild.includes('audit persistence implementation decision')
 	);
 assert(activeBuild.includes('Forbidden runtime actions remain blocked') || activeBuild.includes('Explicitly not active'));
 

@@ -133,6 +133,12 @@ import {
   apiRbacEnforcementIdentityReadinessMatrix,
   apiRbacEnforcementPermissionBindingMatrix,
   apiRbacEnforcementDeniedActionDecisionMatrix,
+  apiAuditPersistenceImplementationDecisionPolicy,
+  apiAuditPersistenceImplementationDecisionSafety,
+  apiAuditPersistenceStorageReadinessMatrix,
+  apiAuditPersistenceRetentionRedactionMatrix,
+  apiAuditPersistenceTenantIsolationMatrix,
+  apiAuditPersistenceFailureModeMatrix,
   m04WorkflowDbBackedDevRoutePilot,
   eventEnvelopeDbSchemaDecision,
   eventEnvelopeSqlMigrationDecision,
@@ -223,6 +229,7 @@ import {
   buildApiRuntimeTransitionNext20DecisionPackReport,
   buildM04DevSyntheticWorkflowStateHardeningReport,
   buildApiRbacEnforcementImplementationDecisionReport,
+  buildApiAuditPersistenceImplementationDecisionReport,
   runM07SyntheticTaskStateDatabaseRollbackProbe,
   buildM04DevSyntheticWorkflowStateHttpResponse,
   buildM04DevSyntheticWorkflowStateListenerReport,
@@ -283,6 +290,7 @@ import {
   previewSyntheticEventDeadLetterReplay,
   previewSyntheticEventReplayHardened,
   previewApiRbacEnforcementDecisionInput,
+  previewApiAuditPersistenceDecisionInput,
   previewM07SyntheticTaskStateDbRowProjectionInput,
   previewM07SyntheticTaskStatePersistenceInput,
   previewApiGovernanceForOperation,
@@ -318,6 +326,7 @@ import {
   validateRuntimeTransitionCheckpoints73to76,
   validateRuntimeTransitionCheckpoints77to81,
   validateApiRbacEnforcementImplementationDecision,
+  validateApiAuditPersistenceImplementationDecision,
   validateM04DevSyntheticWorkflowStateHardening,
   validateM04DevSyntheticWorkflowStateListener,
   validateM04DevSyntheticWorkflowDatabaseListener,
@@ -4592,6 +4601,87 @@ assert.equal(rbacEnforcementDecisionReport.productionExposedRouteCount, 0);
 assert.equal(rbacEnforcementDecisionReport.auditRef, 'not_persisted');
 assert.equal(rbacEnforcementDecisionReport.permissions.enforcesRbac, false);
 assert.deepEqual(rbacEnforcementDecisionReport.forbiddenMatches, []);
+
+assert.equal(apiAuditPersistenceImplementationDecisionPolicy.status, 'resolved');
+assert.equal(apiAuditPersistenceImplementationDecisionPolicy.specGapId, 'SPEC_GAP-1174');
+assert.deepEqual(apiAuditPersistenceImplementationDecisionPolicy.predecessorSpecGapIds, [
+  'SPEC_GAP-1153',
+  'SPEC_GAP-1154',
+  'SPEC_GAP-1173'
+]);
+assert.equal(apiAuditPersistenceImplementationDecisionPolicy.auditPersistenceAuthorized, false);
+assert.equal(apiAuditPersistenceImplementationDecisionPolicy.accessLogPersistenceAuthorized, false);
+assert.equal(apiAuditPersistenceImplementationDecisionPolicy.auditRecordCreationAuthorized, false);
+assert.equal(apiAuditPersistenceImplementationDecisionPolicy.auditRouteActivationAuthorized, false);
+assert.equal(apiAuditPersistenceImplementationDecisionPolicy.deniedActionAuditAuthorized, false);
+assert.equal(apiAuditPersistenceImplementationDecisionPolicy.databaseAccessAuthorized, false);
+assert.equal(apiAuditPersistenceImplementationDecisionSafety.syntheticDataOnly, true);
+assert.equal(apiAuditPersistenceImplementationDecisionSafety.decisionPacketImplemented, true);
+assert.equal(apiAuditPersistenceImplementationDecisionSafety.sourceBackedAuditStorageReferenced, true);
+assert.equal(apiAuditPersistenceImplementationDecisionSafety.sourceBackedAuditOperationsReferenced, true);
+assert.equal(apiAuditPersistenceImplementationDecisionSafety.createsAuditRecords, false);
+assert.equal(apiAuditPersistenceImplementationDecisionSafety.writesAuditRecords, false);
+assert.equal(apiAuditPersistenceImplementationDecisionSafety.persistsAuditRecords, false);
+assert.equal(apiAuditPersistenceImplementationDecisionSafety.writesAccessLogs, false);
+assert.equal(apiAuditPersistenceImplementationDecisionSafety.persistsAccessLogs, false);
+assert.equal(apiAuditPersistenceImplementationDecisionSafety.readsAuditRecords, false);
+assert.equal(apiAuditPersistenceImplementationDecisionSafety.exportsAuditRecords, false);
+assert.equal(apiAuditPersistenceImplementationDecisionSafety.performsDatabaseAccess, false);
+assert.equal(apiAuditPersistenceImplementationDecisionSafety.executesSql, false);
+assert.equal(apiAuditPersistenceImplementationDecisionSafety.productBehaviorImplemented, false);
+assert.equal(apiAuditPersistenceStorageReadinessMatrix.length, 4);
+assert.equal(apiAuditPersistenceRetentionRedactionMatrix.length, 3);
+assert.equal(apiAuditPersistenceTenantIsolationMatrix.length, 3);
+assert.equal(apiAuditPersistenceFailureModeMatrix.length, 3);
+assert(apiAuditPersistenceStorageReadinessMatrix.every((row) => row.persistsAuditRecords !== true));
+assert(apiAuditPersistenceRetentionRedactionMatrix.every((row) => row.persistsAuditRecords !== true));
+assert(apiAuditPersistenceTenantIsolationMatrix.every((row) => row.readsAuditRecords !== true));
+assert(apiAuditPersistenceFailureModeMatrix.every((row) => row.productBehaviorImplemented !== true));
+
+const knownAuditPersistencePreview = previewApiAuditPersistenceDecisionInput({
+  storageObjectLabel: 'aura.audit_log',
+  auditOperationId: 'getApiV61M07Audit',
+  tenantLabel: 'synthetic_tenant'
+});
+assert.equal(knownAuditPersistencePreview.ok, true);
+assert.equal(knownAuditPersistencePreview.wouldCreateAuditRecord, false);
+assert.equal(knownAuditPersistencePreview.wouldPersistAuditRecord, false);
+assert.equal(knownAuditPersistencePreview.wouldPersistAccessLog, false);
+assert.equal(knownAuditPersistencePreview.wouldReadAuditRecord, false);
+assert.equal(knownAuditPersistencePreview.wouldExecuteSql, false);
+assert.equal(knownAuditPersistencePreview.auditRef, 'not_persisted');
+assert.equal(knownAuditPersistencePreview.permissions.enforcesRbac, false);
+
+const unknownAuditPersistencePreview = previewApiAuditPersistenceDecisionInput({
+  storageObjectLabel: 'patient payload DOB token table',
+  auditOperationId: 'MRN-secret-audit-route',
+  tenantLabel: 'real tenant Jane Doe'
+});
+assert.equal(unknownAuditPersistencePreview.ok, false);
+assert.equal(unknownAuditPersistencePreview.storageObjectLabel, 'unknown_audit_storage_object');
+assert.equal(unknownAuditPersistencePreview.auditOperationId, 'unknown_audit_operation');
+assert.equal(unknownAuditPersistencePreview.tenantLabel, 'unknown_tenant_label');
+assert.equal(unknownAuditPersistencePreview.rawInputEchoed, false);
+assert.equal(JSON.stringify(unknownAuditPersistencePreview).includes('Jane Doe'), false);
+assert.equal(JSON.stringify(unknownAuditPersistencePreview).includes('MRN-secret-audit-route'), false);
+assert.equal(JSON.stringify(unknownAuditPersistencePreview).includes('patient payload'), false);
+
+const auditPersistenceDecisionReport = buildApiAuditPersistenceImplementationDecisionReport();
+assert.equal(validateApiAuditPersistenceImplementationDecision().ok, true);
+assert.equal(report.auditPersistenceImplementationDecision.policy.status, 'resolved');
+assert.equal(auditPersistenceDecisionReport.auditSourceInventory.auditStorageObjectCount, 4);
+assert.equal(auditPersistenceDecisionReport.auditSourceInventory.auditOperationCount, 30);
+assert.equal(auditPersistenceDecisionReport.auditSourceInventory.auditOperationModuleCount, 30);
+assert(auditPersistenceDecisionReport.auditSourceInventory.auditStorageObjectLabels.includes('aura.audit_log'));
+assert(auditPersistenceDecisionReport.auditSourceInventory.auditOperationIds.includes('getApiV61M07Audit'));
+assert(auditPersistenceDecisionReport.auditSourceInventory.authorizedRoleLabels.includes('auditor, compliance'));
+assert.equal(auditPersistenceDecisionReport.auditSourceInventory.auditOperationsDisabledDescriptorOnly, true);
+assert.equal(auditPersistenceDecisionReport.routeCount, 0);
+assert.equal(auditPersistenceDecisionReport.activeRouteCountOnImport, 0);
+assert.equal(auditPersistenceDecisionReport.productionExposedRouteCount, 0);
+assert.equal(auditPersistenceDecisionReport.auditRef, 'not_persisted');
+assert.equal(auditPersistenceDecisionReport.permissions.enforcesRbac, false);
+assert.deepEqual(auditPersistenceDecisionReport.forbiddenMatches, []);
 
 const healthStub = getApiOperationStub('getApiV61M07Health');
 assert.equal(healthStub?.operationId, 'getApiV61M07Health');
