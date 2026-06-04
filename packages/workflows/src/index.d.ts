@@ -148,6 +148,38 @@ export declare function validateSyntheticWorkflowRuntime(): Readonly<{
   productBehaviorImplemented: false;
 }>;
 
+export declare const m04SyntheticWorkflowPersistenceDecisionPolicy: Readonly<Record<string, unknown>>;
+export declare const m04SyntheticWorkflowPersistenceDecisionSafety: Readonly<Record<string, boolean>>;
+export declare const m04SyntheticWorkflowPersistenceDecisionMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare const m04SyntheticWorkflowPersistenceAcceptanceCriteria: readonly Readonly<Record<string, unknown>>[];
+export declare function buildM04SyntheticWorkflowPersistenceDecisionReport(): Readonly<Record<string, unknown>>;
+export declare function validateM04SyntheticWorkflowPersistenceDecision(): Readonly<Record<string, unknown>>;
+export declare const m04SyntheticWorkflowDatabaseRepositoryPolicy: Readonly<Record<string, unknown>>;
+export declare const m04SyntheticWorkflowDatabaseRepositorySafety: Readonly<Record<string, boolean>>;
+export declare const m04SyntheticWorkflowDatabaseRepository: Readonly<{
+  storeScope: string;
+  storeType: string;
+  readSnapshot: () => Readonly<Record<string, unknown>>;
+  reset: typeof resetM04SyntheticWorkflowDatabaseRepository;
+}>;
+export declare function handleM04SyntheticWorkflowDatabaseRequest(
+  request?: Readonly<Record<string, unknown>>
+): SyntheticWorkflowRuntimeEnvelope | Readonly<Record<string, unknown>>;
+export declare function resetM04SyntheticWorkflowDatabaseRepository(): Readonly<Record<string, unknown>>;
+export declare function runM04SyntheticWorkflowDatabaseRollbackProbe(): Readonly<Record<string, unknown>>;
+export declare function buildM04SyntheticWorkflowDatabaseRepositoryReport(): Readonly<Record<string, unknown>>;
+export declare function validateM04SyntheticWorkflowDatabaseRepository(): Readonly<Record<string, unknown>>;
+export declare const m04WorkflowDbSchemaDecisionPolicy: Readonly<Record<string, unknown>>;
+export declare const m04WorkflowDbSchemaDecisionSafety: Readonly<Record<string, boolean>>;
+export declare const m04WorkflowSqlMigrationDecisionPolicy: Readonly<Record<string, unknown>>;
+export declare const m04WorkflowSqlMigrationDecisionSafety: Readonly<Record<string, boolean>>;
+export declare const m04WorkflowDbAdapterPreviewPolicy: Readonly<Record<string, unknown>>;
+export declare const m04WorkflowDbAdapterPreviewSafety: Readonly<Record<string, boolean>>;
+export declare function previewM04WorkflowDatabaseAdapterCall(
+  input?: Readonly<Record<string, unknown>>
+): Readonly<Record<string, unknown>>;
+export declare function buildM04RuntimeTransitionCheckpoints70to72Report(): Readonly<Record<string, unknown>>;
+export declare function validateM04RuntimeTransitionCheckpoints70to72(): Readonly<Record<string, unknown>>;
 export declare const m04SyntheticEventWorkflowCorrelationDecisionPolicy: Readonly<Record<string, unknown>>;
 export declare const m04SyntheticEventWorkflowCorrelationDecisionSafety: Readonly<Record<string, boolean>>;
 export declare const m04SyntheticEventWorkflowCorrelationMatrix: readonly Readonly<Record<string, unknown>>[];
@@ -169,6 +201,29 @@ declare const defaultExport: Readonly<{
   resetSyntheticWorkflowRuntimeStore: typeof resetSyntheticWorkflowRuntimeStore;
   buildSyntheticWorkflowRuntimeReport: typeof buildSyntheticWorkflowRuntimeReport;
   validateSyntheticWorkflowRuntime: typeof validateSyntheticWorkflowRuntime;
+  m04SyntheticWorkflowPersistenceDecisionPolicy: typeof m04SyntheticWorkflowPersistenceDecisionPolicy;
+  m04SyntheticWorkflowPersistenceDecisionSafety: typeof m04SyntheticWorkflowPersistenceDecisionSafety;
+  m04SyntheticWorkflowPersistenceDecisionMatrix: typeof m04SyntheticWorkflowPersistenceDecisionMatrix;
+  m04SyntheticWorkflowPersistenceAcceptanceCriteria: typeof m04SyntheticWorkflowPersistenceAcceptanceCriteria;
+  buildM04SyntheticWorkflowPersistenceDecisionReport: typeof buildM04SyntheticWorkflowPersistenceDecisionReport;
+  validateM04SyntheticWorkflowPersistenceDecision: typeof validateM04SyntheticWorkflowPersistenceDecision;
+  m04SyntheticWorkflowDatabaseRepositoryPolicy: typeof m04SyntheticWorkflowDatabaseRepositoryPolicy;
+  m04SyntheticWorkflowDatabaseRepositorySafety: typeof m04SyntheticWorkflowDatabaseRepositorySafety;
+  m04SyntheticWorkflowDatabaseRepository: typeof m04SyntheticWorkflowDatabaseRepository;
+  handleM04SyntheticWorkflowDatabaseRequest: typeof handleM04SyntheticWorkflowDatabaseRequest;
+  resetM04SyntheticWorkflowDatabaseRepository: typeof resetM04SyntheticWorkflowDatabaseRepository;
+  runM04SyntheticWorkflowDatabaseRollbackProbe: typeof runM04SyntheticWorkflowDatabaseRollbackProbe;
+  buildM04SyntheticWorkflowDatabaseRepositoryReport: typeof buildM04SyntheticWorkflowDatabaseRepositoryReport;
+  validateM04SyntheticWorkflowDatabaseRepository: typeof validateM04SyntheticWorkflowDatabaseRepository;
+  m04WorkflowDbSchemaDecisionPolicy: typeof m04WorkflowDbSchemaDecisionPolicy;
+  m04WorkflowDbSchemaDecisionSafety: typeof m04WorkflowDbSchemaDecisionSafety;
+  m04WorkflowSqlMigrationDecisionPolicy: typeof m04WorkflowSqlMigrationDecisionPolicy;
+  m04WorkflowSqlMigrationDecisionSafety: typeof m04WorkflowSqlMigrationDecisionSafety;
+  m04WorkflowDbAdapterPreviewPolicy: typeof m04WorkflowDbAdapterPreviewPolicy;
+  m04WorkflowDbAdapterPreviewSafety: typeof m04WorkflowDbAdapterPreviewSafety;
+  previewM04WorkflowDatabaseAdapterCall: typeof previewM04WorkflowDatabaseAdapterCall;
+  buildM04RuntimeTransitionCheckpoints70to72Report: typeof buildM04RuntimeTransitionCheckpoints70to72Report;
+  validateM04RuntimeTransitionCheckpoints70to72: typeof validateM04RuntimeTransitionCheckpoints70to72;
   m04SyntheticEventWorkflowCorrelationDecisionPolicy: typeof m04SyntheticEventWorkflowCorrelationDecisionPolicy;
   m04SyntheticEventWorkflowCorrelationDecisionSafety: typeof m04SyntheticEventWorkflowCorrelationDecisionSafety;
   m04SyntheticEventWorkflowCorrelationMatrix: typeof m04SyntheticEventWorkflowCorrelationMatrix;

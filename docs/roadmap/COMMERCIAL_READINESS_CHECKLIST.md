@@ -6,7 +6,7 @@ Do not mark boxes complete unless source-backed implementation or review evidenc
 
 ## Current evidence snapshot
 
-Snapshot date: 2026-06-02
+Snapshot date: 2026-06-03
 
 Synthetic product UI evidence:
 - M00-M35 are marked `Done` in `docs/roadmap/BUILD_QUEUE.md`.
@@ -46,6 +46,9 @@ Remaining conservative review needs:
 - M07 synthetic task DB schema and migration decision evidence exists in `SPEC_GAP-1156`, `SPEC_GAP-1157`, and `apps/api/src/m07-runtime-transition-checkpoints-65-69.mjs`; `aura.m07_visit_prep_task` is used as a source-backed label only, no SQL migration scaffold is added, and no SQL is generated or executed.
 - M07 DB adapter integration preview and dev-route pilot evidence exists in `SPEC_GAP-1158`, `SPEC_GAP-1159`, `apps/api/src/m07-runtime-transition-checkpoints-65-69.mjs`, and `apps/api/src/m07-dev-synthetic-task-state-db-listener.mjs`; the route remains explicit-start, localhost-only, process-local, synthetic-only, and not a public API route, live DB route, or production listener.
 - M07 browser DB-backed review path evidence exists in `SPEC_GAP-1160` and `apps/web/src/m07-dev-runtime-bridge.mjs`; the browser review path is metadata/request-preview only, keeps local fallback as the default, and has no browser network transport configured.
+- M04 workflow DB schema decision evidence exists in `SPEC_GAP-1161` and `packages/workflows/src/index.mjs`; selected M04 workflow/task SQL objects are used as source-backed labels only, while live database access, workflow workers, routing, RBAC enforcement, audit persistence, and production behavior remain blocked.
+- M04 workflow SQL migration decision evidence exists in `SPEC_GAP-1162` and `packages/workflows/src/index.mjs`; no SQL migration file, migration scaffold, SQL generation, SQL execution, live DB reads, live DB writes, durable persistence, workflow workers, queue runners, schedulers, or production database behavior is added.
+- M04 workflow DB adapter preview evidence exists in `SPEC_GAP-1163` and `packages/workflows/src/index.mjs`; the adapter preview is import-only over the process-local synthetic workflow database harness, allows safe preview labels only, blocks executable database/workflow methods, and does not open a DB connection or route workflows.
 
 ## Product/UI completeness
 

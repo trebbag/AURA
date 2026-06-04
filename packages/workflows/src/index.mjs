@@ -1308,6 +1308,413 @@ export function validateM04SyntheticWorkflowDatabaseRepository() {
   });
 }
 
+export const m04WorkflowDbSchemaDecisionSafety = Object.freeze({
+  syntheticDataOnly: true,
+  schemaDecisionImplemented: true,
+  sourceSqlObjectsLocked: true,
+  tenantLabelsDefined: true,
+  idempotencyLabelsDefined: true,
+  rollbackBoundaryDefined: true,
+  noWorkerPolicyDefined: true,
+  databasePersistenceImplemented: false,
+  liveDatabaseConnectionConfigured: false,
+  externalDatabaseAccess: false,
+  databaseClientConfigured: false,
+  sqlMigrationAdded: false,
+  sqlStatementGenerated: false,
+  sqlStatementExecuted: false,
+  performsDatabaseReads: false,
+  performsDatabaseWrites: false,
+  startsWorker: false,
+  registersQueueRunner: false,
+  registersScheduler: false,
+  emitsEvents: false,
+  consumesEvents: false,
+  advancesWorkflowFromEvents: false,
+  performsWorkflowRouting: false,
+  createsAuditRecords: false,
+  persistsAuditRecords: false,
+  enforcesAuthorization: false,
+  enforcesRbac: false,
+  callsApis: false,
+  callsExternalSystems: false,
+  sendsPatientCommunications: false,
+  performsWriteback: false,
+  performsClinicalDecisioning: false,
+  performsBillingCodingOrClaimActions: false,
+  performsInfectionControlDecisioning: false,
+  performsAiBehavior: false,
+  productionBehaviorImplemented: false,
+  productBehaviorImplemented: false
+});
+
+export const m04WorkflowDbSchemaDecisionPolicy = deepFreeze({
+  specGapId: 'SPEC_GAP-1161',
+  status: 'resolved',
+  selectedOption: 'option-1',
+  moduleId: 'M04',
+  checkpoint: 70,
+  decision: 'lock_existing_source_backed_workflow_task_schema_labels_only',
+  selectedSourceSqlObjects: m04SyntheticWorkflowSourceSqlObjects,
+  deferredSourceSqlObjects: Object.freeze(['aura.m04_queue', 'aura.m04_sla_policy', 'aura.m04_escalation_rule']),
+  tenantMapping: 'synthetic_tenant_reference_site_label_only',
+  siteMapping: 'Reference Site 01 label only',
+  idempotencyPolicy: 'idempotencyKey_label_plus_action_subject_owner_outcome_client_version_for_process_local_harness_only',
+  auditPolicy: 'auditRef_not_persisted',
+  rollbackPolicy: 'process_local_snapshot_restore_probe_only',
+  noWorkerPolicy: 'workers_queue_runners_schedulers_and_workflow_routing_blocked',
+  sourceArtifacts: Object.freeze([
+    'docs/spec-gaps/SPEC_GAP-1161-m04-workflow-db-schema-decision.md',
+    'docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1.sql#aura.m04_workflow_definition',
+    'docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1.sql#aura.m04_workflow_run',
+    'docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1.sql#aura.m04_task',
+    'docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1.sql#aura.m04_task_assignment',
+    'docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1.sql#aura.m04_task_outcome',
+    'packages/workflows/src/index.mjs'
+  ]),
+  durablePersistenceAuthorized: false,
+  liveDatabaseAccessAuthorized: false,
+  workflowWorkerAuthorized: false,
+  implementationAuthorized: false,
+  safety: m04WorkflowDbSchemaDecisionSafety
+});
+
+export const m04WorkflowSqlMigrationDecisionSafety = Object.freeze({
+  syntheticDataOnly: true,
+  sqlMigrationDecisionImplemented: true,
+  migrationFileAdded: false,
+  migrationScaffoldAdded: false,
+  sqlStatementGenerated: false,
+  sqlStatementExecuted: false,
+  liveDatabaseConnectionConfigured: false,
+  externalDatabaseAccess: false,
+  databaseClientConfigured: false,
+  durableDatabasePersistenceImplemented: false,
+  performsDatabaseReads: false,
+  performsDatabaseWrites: false,
+  startsWorker: false,
+  registersQueueRunner: false,
+  registersScheduler: false,
+  emitsEvents: false,
+  consumesEvents: false,
+  advancesWorkflowFromEvents: false,
+  performsWorkflowRouting: false,
+  createsAuditRecords: false,
+  persistsAuditRecords: false,
+  enforcesAuthorization: false,
+  enforcesRbac: false,
+  callsApis: false,
+  callsExternalSystems: false,
+  sendsPatientCommunications: false,
+  performsWriteback: false,
+  performsClinicalDecisioning: false,
+  performsBillingCodingOrClaimActions: false,
+  performsInfectionControlDecisioning: false,
+  performsAiBehavior: false,
+  productionBehaviorImplemented: false,
+  productBehaviorImplemented: false
+});
+
+export const m04WorkflowSqlMigrationDecisionPolicy = deepFreeze({
+  specGapId: 'SPEC_GAP-1162',
+  status: 'resolved',
+  selectedOption: 'option-1',
+  moduleId: 'M04',
+  checkpoint: 71,
+  predecessorSpecGapId: m04WorkflowDbSchemaDecisionPolicy.specGapId,
+  decision: 'do_not_add_sql_migration_or_migration_scaffold_in_this_tranche',
+  selectedSourceSqlObjects: m04SyntheticWorkflowSourceSqlObjects,
+  futureMigrationPrerequisites: Object.freeze([
+    'synthetic_environment_database_target',
+    'tenant_site_seed_identity_policy',
+    'workflow_run_task_assignment_outcome_transaction_policy',
+    'audit_access_log_boundary',
+    'rollback_and_cleanup_plan',
+    'migration_test_database_policy',
+    'worker_activation_and_no_worker_transition_policy'
+  ]),
+  sourceArtifacts: Object.freeze([
+    'docs/spec-gaps/SPEC_GAP-1162-m04-workflow-sql-migration-decision.md',
+    'docs/spec-gaps/SPEC_GAP-1161-m04-workflow-db-schema-decision.md',
+    'docs/specs/v6_1/AURA_ClinicOS_Data_Model_v6_1.sql#M04',
+    'packages/workflows/src/index.mjs'
+  ]),
+  implementationAuthorized: false,
+  safety: m04WorkflowSqlMigrationDecisionSafety
+});
+
+function workflowDbAdapterPreviewDisabledBehaviorFlags() {
+  return Object.freeze({
+    opensDatabaseConnection: false,
+    executesSql: false,
+    generatesSql: false,
+    readsLiveDatabase: false,
+    writesLiveDatabase: false,
+    persistsWorkflowRecords: false,
+    startsWorker: false,
+    registersQueueRunner: false,
+    registersScheduler: false,
+    routesWorkflow: false,
+    emitsEvents: false,
+    consumesEvents: false,
+    persistsAuditRecords: false,
+    enforcesRbac: false,
+    callsApis: false,
+    callsExternalSystems: false,
+    productBehaviorImplemented: false,
+    productionBehaviorImplemented: false
+  });
+}
+
+const m04WorkflowDbAdapterAllowedPreviewMethods = Object.freeze([
+  'read_snapshot_preview',
+  'seed_reset_preview',
+  'idempotency_preview',
+  'rollback_probe_preview'
+]);
+
+const m04WorkflowDbAdapterBlockedMethods = Object.freeze([
+  'connect',
+  'query',
+  'executeSql',
+  'insertWorkflowRun',
+  'updateTaskRow',
+  'persistAssignment',
+  'persistOutcome',
+  'persistAuditRecord',
+  'startWorker',
+  'registerQueueRunner',
+  'routeWorkflow'
+]);
+
+function safeWorkflowAdapterMethodName(input) {
+  if (typeof input !== 'string') return 'unknown_method';
+  if (m04WorkflowDbAdapterAllowedPreviewMethods.includes(input)) return input;
+  if (m04WorkflowDbAdapterBlockedMethods.includes(input)) return input;
+  return 'unknown_method';
+}
+
+export const m04WorkflowDbAdapterPreviewSafety = Object.freeze({
+  syntheticDataOnly: true,
+  adapterPreviewImplemented: true,
+  usesProcessLocalSyntheticDatabaseHarness: true,
+  liveDatabaseConnectionConfigured: false,
+  externalDatabaseAccess: false,
+  databaseClientConfigured: false,
+  sqlMigrationAdded: false,
+  sqlStatementGenerated: false,
+  sqlStatementExecuted: false,
+  performsDatabaseReads: false,
+  performsDatabaseWrites: false,
+  persistsWorkflowRecords: false,
+  startsWorker: false,
+  registersQueueRunner: false,
+  registersScheduler: false,
+  emitsEvents: false,
+  consumesEvents: false,
+  advancesWorkflowFromEvents: false,
+  performsWorkflowRouting: false,
+  createsAuditRecords: false,
+  persistsAuditRecords: false,
+  enforcesAuthorization: false,
+  enforcesRbac: false,
+  callsApis: false,
+  callsExternalSystems: false,
+  sendsPatientCommunications: false,
+  performsWriteback: false,
+  performsClinicalDecisioning: false,
+  performsBillingCodingOrClaimActions: false,
+  performsInfectionControlDecisioning: false,
+  performsAiBehavior: false,
+  productionBehaviorImplemented: false,
+  productBehaviorImplemented: false
+});
+
+export const m04WorkflowDbAdapterPreviewPolicy = deepFreeze({
+  specGapId: 'SPEC_GAP-1163',
+  status: 'resolved',
+  selectedOption: 'option-1',
+  moduleId: 'M04',
+  checkpoint: 72,
+  predecessorSpecGapIds: Object.freeze([m04WorkflowDbSchemaDecisionPolicy.specGapId, m04WorkflowSqlMigrationDecisionPolicy.specGapId]),
+  previewKind: 'import_only_adapter_preview_over_process_local_synthetic_workflow_database_harness',
+  selectedSourceSqlObjects: m04SyntheticWorkflowSourceSqlObjects,
+  allowedPreviewMethods: m04WorkflowDbAdapterAllowedPreviewMethods,
+  blockedExecutableMethods: m04WorkflowDbAdapterBlockedMethods,
+  sourceArtifacts: Object.freeze([
+    'docs/spec-gaps/SPEC_GAP-1163-m04-workflow-db-adapter-preview.md',
+    'docs/spec-gaps/SPEC_GAP-1161-m04-workflow-db-schema-decision.md',
+    'docs/spec-gaps/SPEC_GAP-1162-m04-workflow-sql-migration-decision.md',
+    'packages/workflows/src/index.mjs'
+  ]),
+  auditRefPolicy: 'not_persisted',
+  permissionsPolicy: 'visible_role_scaffolding_only_no_enforcement',
+  implementationAuthorized: true,
+  executableDatabaseAdapterAuthorized: false,
+  safety: m04WorkflowDbAdapterPreviewSafety
+});
+
+export function previewM04WorkflowDatabaseAdapterCall(input = {}) {
+  const methodName = safeWorkflowAdapterMethodName(input.methodName);
+  const repositorySnapshot = m04SyntheticWorkflowDatabaseRepository.readSnapshot();
+  const isAllowedPreviewMethod = m04WorkflowDbAdapterAllowedPreviewMethods.includes(methodName);
+  const isBlockedExecutableMethod = m04WorkflowDbAdapterBlockedMethods.includes(methodName);
+
+  return deepFreeze({
+    ok: isAllowedPreviewMethod,
+    methodName: isAllowedPreviewMethod || isBlockedExecutableMethod ? methodName : 'unknown_method',
+    moduleId: 'M04',
+    previewKind: m04WorkflowDbAdapterPreviewPolicy.previewKind,
+    sourceSqlObjects: m04SyntheticWorkflowSourceSqlObjects,
+    rowCounts: Object.freeze({
+      workflowDefinitionRows: repositorySnapshot.workflowDefinitionRows.length,
+      workflowRunRows: repositorySnapshot.workflowRunRows.length,
+      taskRows: repositorySnapshot.taskRows.length,
+      assignmentRows: repositorySnapshot.assignmentRows.length,
+      outcomeRows: repositorySnapshot.outcomeRows.length,
+      idempotencyRecords: repositorySnapshot.idempotencyRecords.length
+    }),
+    errorCode: isAllowedPreviewMethod ? null : 'M04_WORKFLOW_DB_ADAPTER_METHOD_BLOCKED',
+    rawValueEchoed: false,
+    disabledBehaviorFlags: workflowDbAdapterPreviewDisabledBehaviorFlags(),
+    auditRef: 'not_persisted',
+    permissions: Object.freeze({
+      mode: 'visible_role_scaffolding_only',
+      enforcesRbac: false
+    })
+  });
+}
+
+function forbiddenWorkflowRuntimeMatches(value) {
+  const serialized = JSON.stringify(value);
+  const forbiddenSubstrings = Object.freeze([
+    'Jane Doe',
+    'MRN 123',
+    'DOB',
+    'SSN',
+    'phone',
+    'email',
+    'address',
+    'secret-token',
+    'payload snippet',
+    'clinical free text',
+    'billing free text',
+    'live patient'
+  ]);
+  return Object.freeze(forbiddenSubstrings.filter((substring) => serialized.toLowerCase().includes(substring.toLowerCase())));
+}
+
+export function buildM04RuntimeTransitionCheckpoints70to72Report() {
+  const repositoryValidation = validateM04SyntheticWorkflowDatabaseRepository();
+  const repositoryReport = buildM04SyntheticWorkflowDatabaseRepositoryReport();
+  const readSnapshotPreview = previewM04WorkflowDatabaseAdapterCall({ methodName: 'read_snapshot_preview' });
+  const rollbackProbePreview = previewM04WorkflowDatabaseAdapterCall({ methodName: 'rollback_probe_preview' });
+  const blockedExecutionPreview = previewM04WorkflowDatabaseAdapterCall({ methodName: 'executeSql' });
+  const unknownUnsafePreview = previewM04WorkflowDatabaseAdapterCall({ methodName: 'patient Jane Doe MRN 123' });
+
+  const report = deepFreeze({
+    sourceHealth: {
+      generatedSpecGaps: 0,
+      productBehaviorImplemented: false
+    },
+    checkpointRange: '70-72',
+    checkpointOrders: Object.freeze([70, 71, 72]),
+    specGapIds: Object.freeze([
+      m04WorkflowDbSchemaDecisionPolicy.specGapId,
+      m04WorkflowSqlMigrationDecisionPolicy.specGapId,
+      m04WorkflowDbAdapterPreviewPolicy.specGapId
+    ]),
+    schemaDecision: m04WorkflowDbSchemaDecisionPolicy,
+    sqlMigrationDecision: m04WorkflowSqlMigrationDecisionPolicy,
+    adapterPreview: m04WorkflowDbAdapterPreviewPolicy,
+    repositoryValidationOk: repositoryValidation.ok,
+    repositoryRowCounts: Object.freeze({
+      workflowDefinitionRows: repositoryReport.workflowDefinitionRowCount,
+      taskRows: repositoryReport.taskRowCount,
+      workflowRunRowsAfterRepeat: repositoryReport.workflowRunRowCountAfterRepeat,
+      assignmentRowsAfterAssign: repositoryReport.assignmentRowCountAfterAssign,
+      outcomeRowsAfterRepeat: repositoryReport.outcomeRowCountAfterRepeat,
+      idempotencyRecordsAfterRepeat: repositoryReport.idempotencyRecordCountAfterRepeat
+    }),
+    readSnapshotPreview,
+    rollbackProbePreview,
+    blockedExecutionPreview,
+    unknownUnsafePreview,
+    auditRef: 'not_persisted',
+    permissions: Object.freeze({
+      mode: 'visible_role_scaffolding_only',
+      enforcesRbac: false
+    }),
+    safety: Object.freeze({
+      schemaDecision: m04WorkflowDbSchemaDecisionSafety,
+      sqlMigrationDecision: m04WorkflowSqlMigrationDecisionSafety,
+      adapterPreview: m04WorkflowDbAdapterPreviewSafety
+    })
+  });
+
+  return deepFreeze({
+    ...report,
+    forbiddenMatches: forbiddenWorkflowRuntimeMatches(report)
+  });
+}
+
+export function validateM04RuntimeTransitionCheckpoints70to72() {
+  const report = buildM04RuntimeTransitionCheckpoints70to72Report();
+  const errors = [];
+
+  if (report.specGapIds.join(',') !== 'SPEC_GAP-1161,SPEC_GAP-1162,SPEC_GAP-1163') {
+    errors.push('checkpoint 70-72 report must cite SPEC_GAP-1161 through SPEC_GAP-1163');
+  }
+  if (report.schemaDecision.selectedSourceSqlObjects.length !== 5) errors.push('schema decision must lock five selected source SQL objects');
+  if (report.schemaDecision.deferredSourceSqlObjects.length !== 3) errors.push('schema decision must defer queue, SLA, and escalation source objects');
+  if (report.schemaDecision.liveDatabaseAccessAuthorized !== false) errors.push('live database access must remain unauthorized');
+  if (report.schemaDecision.workflowWorkerAuthorized !== false) errors.push('workflow workers must remain unauthorized');
+  if (report.sqlMigrationDecision.safety.migrationFileAdded !== false) errors.push('SQL migration file must not be added');
+  if (report.sqlMigrationDecision.safety.sqlStatementGenerated !== false) errors.push('SQL statements must not be generated');
+  if (report.sqlMigrationDecision.safety.sqlStatementExecuted !== false) errors.push('SQL statements must not be executed');
+  if (report.adapterPreview.executableDatabaseAdapterAuthorized !== false) errors.push('executable database adapter must remain unauthorized');
+  if (report.repositoryValidationOk !== true) errors.push('existing M04 synthetic workflow DB harness validation must pass');
+  if (report.repositoryRowCounts.workflowDefinitionRows !== 2) errors.push('adapter preview must observe two workflow definitions');
+  if (report.repositoryRowCounts.taskRows !== 3) errors.push('adapter preview must observe three synthetic task rows');
+  if (report.readSnapshotPreview.ok !== true) errors.push('read snapshot adapter preview must be allowed');
+  if (report.rollbackProbePreview.ok !== true) errors.push('rollback probe adapter preview must be allowed');
+  if (report.blockedExecutionPreview.ok !== false) errors.push('executeSql preview must be blocked');
+  if (report.blockedExecutionPreview.disabledBehaviorFlags.executesSql !== false) errors.push('executeSql preview must not execute SQL');
+  if (report.unknownUnsafePreview.methodName !== 'unknown_method') errors.push('unknown unsafe adapter method must be sanitized');
+  if (report.unknownUnsafePreview.rawValueEchoed !== false) errors.push('unknown unsafe adapter method must not echo raw values');
+  if (report.auditRef !== 'not_persisted') errors.push('auditRef must remain not_persisted');
+  if (report.permissions.enforcesRbac !== false) errors.push('RBAC must remain visible role scaffolding only');
+  if (report.forbiddenMatches.length !== 0) errors.push(`checkpoint 70-72 report echoed forbidden text: ${report.forbiddenMatches.join(', ')}`);
+
+  for (const safety of [m04WorkflowDbSchemaDecisionSafety, m04WorkflowSqlMigrationDecisionSafety, m04WorkflowDbAdapterPreviewSafety]) {
+    for (const [key, value] of Object.entries(safety)) {
+      const allowedTrue = new Set([
+        'syntheticDataOnly',
+        'schemaDecisionImplemented',
+        'sourceSqlObjectsLocked',
+        'tenantLabelsDefined',
+        'idempotencyLabelsDefined',
+        'rollbackBoundaryDefined',
+        'noWorkerPolicyDefined',
+        'sqlMigrationDecisionImplemented',
+        'adapterPreviewImplemented',
+        'usesProcessLocalSyntheticDatabaseHarness'
+      ]);
+      if (allowedTrue.has(key)) {
+        if (value !== true) errors.push(`${key} must remain true`);
+      } else if (value !== false) {
+        errors.push(`${key} must remain false`);
+      }
+    }
+  }
+
+  return deepFreeze({
+    ok: errors.length === 0,
+    errors,
+    report
+  });
+}
+
 export const m04SyntheticEventWorkflowCorrelationDecisionSafety = Object.freeze({
   syntheticDataOnly: true,
   decisionPacketImplemented: true,
@@ -1660,6 +2067,15 @@ export default Object.freeze({
   runM04SyntheticWorkflowDatabaseRollbackProbe,
   buildM04SyntheticWorkflowDatabaseRepositoryReport,
   validateM04SyntheticWorkflowDatabaseRepository,
+  m04WorkflowDbSchemaDecisionPolicy,
+  m04WorkflowDbSchemaDecisionSafety,
+  m04WorkflowSqlMigrationDecisionPolicy,
+  m04WorkflowSqlMigrationDecisionSafety,
+  m04WorkflowDbAdapterPreviewPolicy,
+  m04WorkflowDbAdapterPreviewSafety,
+  previewM04WorkflowDatabaseAdapterCall,
+  buildM04RuntimeTransitionCheckpoints70to72Report,
+  validateM04RuntimeTransitionCheckpoints70to72,
   m04SyntheticEventWorkflowCorrelationDecisionPolicy,
   m04SyntheticEventWorkflowCorrelationDecisionSafety,
   m04SyntheticEventWorkflowCorrelationMatrix,

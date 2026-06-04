@@ -92,7 +92,8 @@ assert(
     activeBuild.includes('Review / M07 Dev Task-State Route + Browser Bridge + Adapter Skeleton') ||
     activeBuild.includes('Review / M04 Workflow DB Harness + Synthetic Event Persistence and Correlation Decisions') ||
     activeBuild.includes('Review / Runtime Transition Checkpoint 64') ||
-    activeBuild.includes('Review / Runtime Transition Checkpoint 69')
+    activeBuild.includes('Review / Runtime Transition Checkpoint 69') ||
+    activeBuild.includes('Review / Runtime Transition Checkpoint 72')
 );
 assert(
   activeBuild.includes('No runtime lane is active.') ||
@@ -102,7 +103,8 @@ assert(
     activeBuild.includes('M07 dev-only synthetic task-state route over the process-local database harness') ||
     activeBuild.includes('M04 synthetic workflow/task database harness') ||
     activeBuild.includes('import-only event-to-workflow correlation preview') ||
-    activeBuild.includes('M07 synthetic task DB-backed review segment')
+    activeBuild.includes('M07 synthetic task DB-backed review segment') ||
+    activeBuild.includes('M04 synthetic workflow DB adapter preview segment')
 );
 assert(activeBuild.includes('Forbidden runtime actions remain blocked') || activeBuild.includes('Explicitly not active'));
 

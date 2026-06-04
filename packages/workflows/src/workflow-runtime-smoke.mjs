@@ -7,8 +7,15 @@ import {
   buildM04SyntheticEventWorkflowCorrelationPreviewReport,
   buildM04SyntheticWorkflowDatabaseRepositoryReport,
   buildM04SyntheticWorkflowPersistenceDecisionReport,
+  buildM04RuntimeTransitionCheckpoints70to72Report,
   handleM04SyntheticWorkflowDatabaseRequest,
   handleSyntheticWorkflowRuntimeRequest,
+  m04WorkflowDbAdapterPreviewPolicy,
+  m04WorkflowDbAdapterPreviewSafety,
+  m04WorkflowDbSchemaDecisionPolicy,
+  m04WorkflowDbSchemaDecisionSafety,
+  m04WorkflowSqlMigrationDecisionPolicy,
+  m04WorkflowSqlMigrationDecisionSafety,
   m04SyntheticEventWorkflowCorrelationDecisionPolicy,
   m04SyntheticEventWorkflowCorrelationDecisionSafety,
   m04SyntheticEventWorkflowCorrelationPreviewPolicy,
@@ -19,6 +26,7 @@ import {
   m04SyntheticWorkflowDatabaseRepositorySafety,
   m04SyntheticWorkflowPersistenceDecisionPolicy,
   m04SyntheticWorkflowPersistenceDecisionSafety,
+  previewM04WorkflowDatabaseAdapterCall,
   resetM04SyntheticWorkflowDatabaseRepository,
   resetSyntheticWorkflowRuntimeStore,
   runM04SyntheticWorkflowDatabaseRollbackProbe,
@@ -29,6 +37,7 @@ import {
   validateM04SyntheticEventWorkflowCorrelationPreview,
   validateM04SyntheticWorkflowDatabaseRepository,
   validateM04SyntheticWorkflowPersistenceDecision,
+  validateM04RuntimeTransitionCheckpoints70to72,
   validateSyntheticWorkflowRuntime
 } from './index.mjs';
 
@@ -198,6 +207,96 @@ assert.equal(m04DbReport.assignmentRowCountAfterAssign, 1);
 assert.equal(m04DbReport.outcomeRowCountAfterRepeat, 1);
 assert.equal(m04DbReport.idempotencyRecordCountAfterRepeat, 3);
 assert.deepEqual(m04DbReport.forbiddenMatches, []);
+
+assert.equal(m04WorkflowDbSchemaDecisionPolicy.status, 'resolved');
+assert.equal(m04WorkflowDbSchemaDecisionPolicy.specGapId, 'SPEC_GAP-1161');
+assert.equal(m04WorkflowDbSchemaDecisionPolicy.selectedOption, 'option-1');
+assert.equal(m04WorkflowDbSchemaDecisionPolicy.selectedSourceSqlObjects.length, 5);
+assert.deepEqual(m04WorkflowDbSchemaDecisionPolicy.deferredSourceSqlObjects, [
+  'aura.m04_queue',
+  'aura.m04_sla_policy',
+  'aura.m04_escalation_rule'
+]);
+assert.equal(m04WorkflowDbSchemaDecisionPolicy.liveDatabaseAccessAuthorized, false);
+assert.equal(m04WorkflowDbSchemaDecisionPolicy.workflowWorkerAuthorized, false);
+assert.equal(m04WorkflowDbSchemaDecisionSafety.syntheticDataOnly, true);
+assert.equal(m04WorkflowDbSchemaDecisionSafety.schemaDecisionImplemented, true);
+assert.equal(m04WorkflowDbSchemaDecisionSafety.databasePersistenceImplemented, false);
+assert.equal(m04WorkflowDbSchemaDecisionSafety.liveDatabaseConnectionConfigured, false);
+assert.equal(m04WorkflowDbSchemaDecisionSafety.sqlStatementExecuted, false);
+assert.equal(m04WorkflowDbSchemaDecisionSafety.startsWorker, false);
+assert.equal(m04WorkflowDbSchemaDecisionSafety.performsWorkflowRouting, false);
+assert.equal(m04WorkflowDbSchemaDecisionSafety.productBehaviorImplemented, false);
+
+assert.equal(m04WorkflowSqlMigrationDecisionPolicy.status, 'resolved');
+assert.equal(m04WorkflowSqlMigrationDecisionPolicy.specGapId, 'SPEC_GAP-1162');
+assert.equal(m04WorkflowSqlMigrationDecisionPolicy.predecessorSpecGapId, 'SPEC_GAP-1161');
+assert.equal(m04WorkflowSqlMigrationDecisionPolicy.selectedOption, 'option-1');
+assert.equal(m04WorkflowSqlMigrationDecisionPolicy.safety.migrationFileAdded, false);
+assert.equal(m04WorkflowSqlMigrationDecisionPolicy.safety.migrationScaffoldAdded, false);
+assert.equal(m04WorkflowSqlMigrationDecisionPolicy.safety.sqlStatementGenerated, false);
+assert.equal(m04WorkflowSqlMigrationDecisionPolicy.safety.sqlStatementExecuted, false);
+assert.equal(m04WorkflowSqlMigrationDecisionSafety.sqlMigrationDecisionImplemented, true);
+assert.equal(m04WorkflowSqlMigrationDecisionSafety.durableDatabasePersistenceImplemented, false);
+assert.equal(m04WorkflowSqlMigrationDecisionSafety.liveDatabaseConnectionConfigured, false);
+assert.equal(m04WorkflowSqlMigrationDecisionSafety.startsWorker, false);
+assert.equal(m04WorkflowSqlMigrationDecisionSafety.performsWorkflowRouting, false);
+assert.equal(m04WorkflowSqlMigrationDecisionSafety.productBehaviorImplemented, false);
+
+assert.equal(m04WorkflowDbAdapterPreviewPolicy.status, 'resolved');
+assert.equal(m04WorkflowDbAdapterPreviewPolicy.specGapId, 'SPEC_GAP-1163');
+assert.deepEqual(m04WorkflowDbAdapterPreviewPolicy.predecessorSpecGapIds, ['SPEC_GAP-1161', 'SPEC_GAP-1162']);
+assert.equal(m04WorkflowDbAdapterPreviewPolicy.executableDatabaseAdapterAuthorized, false);
+assert.equal(m04WorkflowDbAdapterPreviewSafety.syntheticDataOnly, true);
+assert.equal(m04WorkflowDbAdapterPreviewSafety.adapterPreviewImplemented, true);
+assert.equal(m04WorkflowDbAdapterPreviewSafety.usesProcessLocalSyntheticDatabaseHarness, true);
+assert.equal(m04WorkflowDbAdapterPreviewSafety.liveDatabaseConnectionConfigured, false);
+assert.equal(m04WorkflowDbAdapterPreviewSafety.sqlStatementExecuted, false);
+assert.equal(m04WorkflowDbAdapterPreviewSafety.performsDatabaseReads, false);
+assert.equal(m04WorkflowDbAdapterPreviewSafety.performsDatabaseWrites, false);
+assert.equal(m04WorkflowDbAdapterPreviewSafety.startsWorker, false);
+assert.equal(m04WorkflowDbAdapterPreviewSafety.performsWorkflowRouting, false);
+assert.equal(m04WorkflowDbAdapterPreviewSafety.productBehaviorImplemented, false);
+
+const m04AdapterReadPreview = previewM04WorkflowDatabaseAdapterCall({ methodName: 'read_snapshot_preview' });
+assert.equal(m04AdapterReadPreview.ok, true);
+assert.equal(m04AdapterReadPreview.rowCounts.workflowDefinitionRows, 2);
+assert.equal(m04AdapterReadPreview.rowCounts.taskRows, 3);
+assert.equal(m04AdapterReadPreview.disabledBehaviorFlags.opensDatabaseConnection, false);
+assert.equal(m04AdapterReadPreview.disabledBehaviorFlags.executesSql, false);
+assert.equal(m04AdapterReadPreview.disabledBehaviorFlags.startsWorker, false);
+assert.equal(m04AdapterReadPreview.disabledBehaviorFlags.routesWorkflow, false);
+assert.equal(m04AdapterReadPreview.auditRef, 'not_persisted');
+assert.equal(m04AdapterReadPreview.permissions.enforcesRbac, false);
+
+const m04AdapterBlockedPreview = previewM04WorkflowDatabaseAdapterCall({ methodName: 'executeSql' });
+assert.equal(m04AdapterBlockedPreview.ok, false);
+assert.equal(m04AdapterBlockedPreview.errorCode, 'M04_WORKFLOW_DB_ADAPTER_METHOD_BLOCKED');
+assert.equal(m04AdapterBlockedPreview.disabledBehaviorFlags.executesSql, false);
+assert.equal(m04AdapterBlockedPreview.disabledBehaviorFlags.writesLiveDatabase, false);
+assert.equal(m04AdapterBlockedPreview.rawValueEchoed, false);
+
+const m04AdapterUnknownPreview = previewM04WorkflowDatabaseAdapterCall({ methodName: 'patient Jane Doe MRN 123' });
+assert.equal(m04AdapterUnknownPreview.ok, false);
+assert.equal(m04AdapterUnknownPreview.methodName, 'unknown_method');
+assert.equal(m04AdapterUnknownPreview.rawValueEchoed, false);
+assert.equal(JSON.stringify(m04AdapterUnknownPreview).includes('Jane Doe'), false);
+assert.equal(JSON.stringify(m04AdapterUnknownPreview).includes('MRN'), false);
+
+const m04Checkpoint70to72Report = buildM04RuntimeTransitionCheckpoints70to72Report();
+const m04Checkpoint70to72Validation = validateM04RuntimeTransitionCheckpoints70to72();
+assert.equal(m04Checkpoint70to72Validation.ok, true);
+assert.deepEqual(m04Checkpoint70to72Report.specGapIds, ['SPEC_GAP-1161', 'SPEC_GAP-1162', 'SPEC_GAP-1163']);
+assert.equal(m04Checkpoint70to72Report.repositoryValidationOk, true);
+assert.equal(m04Checkpoint70to72Report.repositoryRowCounts.workflowDefinitionRows, 2);
+assert.equal(m04Checkpoint70to72Report.repositoryRowCounts.taskRows, 3);
+assert.equal(m04Checkpoint70to72Report.readSnapshotPreview.ok, true);
+assert.equal(m04Checkpoint70to72Report.rollbackProbePreview.ok, true);
+assert.equal(m04Checkpoint70to72Report.blockedExecutionPreview.ok, false);
+assert.equal(m04Checkpoint70to72Report.unknownUnsafePreview.methodName, 'unknown_method');
+assert.equal(m04Checkpoint70to72Report.auditRef, 'not_persisted');
+assert.equal(m04Checkpoint70to72Report.permissions.enforcesRbac, false);
+assert.deepEqual(m04Checkpoint70to72Report.forbiddenMatches, []);
 
 assert.equal(m04SyntheticEventWorkflowCorrelationDecisionPolicy.status, 'resolved');
 assert.equal(m04SyntheticEventWorkflowCorrelationDecisionPolicy.specGapId, 'SPEC_GAP-1151');
