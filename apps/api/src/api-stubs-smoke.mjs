@@ -128,6 +128,11 @@ import {
   runtimeTransitionCheckpoints73to76Safety,
   runtimeTransitionCheckpoints77to81Policy,
   runtimeTransitionCheckpoints77to81Safety,
+  apiRbacEnforcementImplementationDecisionPolicy,
+  apiRbacEnforcementImplementationDecisionSafety,
+  apiRbacEnforcementIdentityReadinessMatrix,
+  apiRbacEnforcementPermissionBindingMatrix,
+  apiRbacEnforcementDeniedActionDecisionMatrix,
   m04WorkflowDbBackedDevRoutePilot,
   eventEnvelopeDbSchemaDecision,
   eventEnvelopeSqlMigrationDecision,
@@ -217,6 +222,7 @@ import {
   buildApiDevRouteRbacAuditMetadataHardeningReport,
   buildApiRuntimeTransitionNext20DecisionPackReport,
   buildM04DevSyntheticWorkflowStateHardeningReport,
+  buildApiRbacEnforcementImplementationDecisionReport,
   runM07SyntheticTaskStateDatabaseRollbackProbe,
   buildM04DevSyntheticWorkflowStateHttpResponse,
   buildM04DevSyntheticWorkflowStateListenerReport,
@@ -276,6 +282,7 @@ import {
   previewM07SyntheticTaskStateDatabaseAdapterCall,
   previewSyntheticEventDeadLetterReplay,
   previewSyntheticEventReplayHardened,
+  previewApiRbacEnforcementDecisionInput,
   previewM07SyntheticTaskStateDbRowProjectionInput,
   previewM07SyntheticTaskStatePersistenceInput,
   previewApiGovernanceForOperation,
@@ -310,6 +317,7 @@ import {
   validateApiRuntimeTransitionNext20DecisionPack,
   validateRuntimeTransitionCheckpoints73to76,
   validateRuntimeTransitionCheckpoints77to81,
+  validateApiRbacEnforcementImplementationDecision,
   validateM04DevSyntheticWorkflowStateHardening,
   validateM04DevSyntheticWorkflowStateListener,
   validateM04DevSyntheticWorkflowDatabaseListener,
@@ -4515,6 +4523,75 @@ assert.equal(checkpoint77to81Report.checkpointValidations.workflowWorkerActivati
 assert.deepEqual(checkpoint77to81Report.forbiddenMatches, []);
 assert.equal(checkpoint77to81Report.auditRef, 'not_persisted');
 assert.equal(checkpoint77to81Report.permissions.enforcesRbac, false);
+
+assert.equal(apiRbacEnforcementImplementationDecisionPolicy.status, 'resolved');
+assert.equal(apiRbacEnforcementImplementationDecisionPolicy.specGapId, 'SPEC_GAP-1173');
+assert.deepEqual(apiRbacEnforcementImplementationDecisionPolicy.predecessorSpecGapIds, ['SPEC_GAP-1153', 'SPEC_GAP-1154']);
+assert.equal(apiRbacEnforcementImplementationDecisionPolicy.enforcementAuthorized, false);
+assert.equal(apiRbacEnforcementImplementationDecisionPolicy.identityIntegrationAuthorized, false);
+assert.equal(apiRbacEnforcementImplementationDecisionPolicy.tokenValidationAuthorized, false);
+assert.equal(apiRbacEnforcementImplementationDecisionPolicy.permissionBindingAuthorized, false);
+assert.equal(apiRbacEnforcementImplementationDecisionPolicy.deniedActionRuntimeAuthorized, false);
+assert.equal(apiRbacEnforcementImplementationDecisionPolicy.auditPersistenceAuthorized, false);
+assert.equal(apiRbacEnforcementImplementationDecisionSafety.syntheticDataOnly, true);
+assert.equal(apiRbacEnforcementImplementationDecisionSafety.decisionPacketImplemented, true);
+assert.equal(apiRbacEnforcementImplementationDecisionSafety.sourceBackedRbacMatrixReferenced, true);
+assert.equal(apiRbacEnforcementImplementationDecisionSafety.validatesTokens, false);
+assert.equal(apiRbacEnforcementImplementationDecisionSafety.callsIdentitySystems, false);
+assert.equal(apiRbacEnforcementImplementationDecisionSafety.enforcesAuthorization, false);
+assert.equal(apiRbacEnforcementImplementationDecisionSafety.enforcesRbac, false);
+assert.equal(apiRbacEnforcementImplementationDecisionSafety.authorizesActions, false);
+assert.equal(apiRbacEnforcementImplementationDecisionSafety.deniesRealActions, false);
+assert.equal(apiRbacEnforcementImplementationDecisionSafety.writesDeniedActionAudit, false);
+assert.equal(apiRbacEnforcementImplementationDecisionSafety.persistsAuditRecords, false);
+assert.equal(apiRbacEnforcementImplementationDecisionSafety.productBehaviorImplemented, false);
+assert.equal(apiRbacEnforcementIdentityReadinessMatrix.length, 3);
+assert.equal(apiRbacEnforcementPermissionBindingMatrix.length, 6);
+assert.equal(apiRbacEnforcementDeniedActionDecisionMatrix.length, 3);
+assert(apiRbacEnforcementIdentityReadinessMatrix.every((row) => row.validatesTokens !== true));
+assert(apiRbacEnforcementPermissionBindingMatrix.every((row) => row.enforcesRbac !== true));
+assert(apiRbacEnforcementDeniedActionDecisionMatrix.every((row) => row.persistsAuditRecords !== true));
+
+const knownRbacDecisionPreview = previewApiRbacEnforcementDecisionInput({
+  roleLabel: 'Owner Autonomous NP',
+  moduleId: 'M07',
+  permissionName: 'read'
+});
+assert.equal(knownRbacDecisionPreview.ok, true);
+assert.equal(knownRbacDecisionPreview.wouldValidateToken, false);
+assert.equal(knownRbacDecisionPreview.wouldAuthorize, false);
+assert.equal(knownRbacDecisionPreview.wouldDenyRealAction, false);
+assert.equal(knownRbacDecisionPreview.auditRef, 'not_persisted');
+assert.equal(knownRbacDecisionPreview.permissions.enforcesRbac, false);
+
+const unknownRbacDecisionPreview = previewApiRbacEnforcementDecisionInput({
+  roleLabel: 'Jane Doe secret token MRN 123',
+  moduleId: 'DOB payload',
+  permissionName: 'writeback-secret'
+});
+assert.equal(unknownRbacDecisionPreview.ok, false);
+assert.equal(unknownRbacDecisionPreview.roleLabel, 'unknown_role');
+assert.equal(unknownRbacDecisionPreview.moduleId, 'unknown_module');
+assert.equal(unknownRbacDecisionPreview.permissionName, 'unknown_permission');
+assert.equal(unknownRbacDecisionPreview.rawInputEchoed, false);
+assert.equal(JSON.stringify(unknownRbacDecisionPreview).includes('Jane Doe'), false);
+assert.equal(JSON.stringify(unknownRbacDecisionPreview).includes('MRN 123'), false);
+assert.equal(JSON.stringify(unknownRbacDecisionPreview).includes('secret token'), false);
+
+const rbacEnforcementDecisionReport = buildApiRbacEnforcementImplementationDecisionReport();
+assert.equal(validateApiRbacEnforcementImplementationDecision().ok, true);
+assert.equal(report.rbacEnforcementImplementationDecision.policy.status, 'resolved');
+assert.equal(rbacEnforcementDecisionReport.rbacMatrixSummary.grantRowCount, 570);
+assert.equal(rbacEnforcementDecisionReport.rbacMatrixSummary.moduleCount, 30);
+assert.equal(rbacEnforcementDecisionReport.rbacMatrixSummary.roleCount, 19);
+assert.equal(rbacEnforcementDecisionReport.rbacMatrixSummary.permissionCount, 6);
+assert.equal(rbacEnforcementDecisionReport.rbacMatrixSummary.denyByDefaultRulePresent, true);
+assert.equal(rbacEnforcementDecisionReport.routeCount, 0);
+assert.equal(rbacEnforcementDecisionReport.activeRouteCountOnImport, 0);
+assert.equal(rbacEnforcementDecisionReport.productionExposedRouteCount, 0);
+assert.equal(rbacEnforcementDecisionReport.auditRef, 'not_persisted');
+assert.equal(rbacEnforcementDecisionReport.permissions.enforcesRbac, false);
+assert.deepEqual(rbacEnforcementDecisionReport.forbiddenMatches, []);
 
 const healthStub = getApiOperationStub('getApiV61M07Health');
 assert.equal(healthStub?.operationId, 'getApiV61M07Health');
