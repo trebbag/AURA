@@ -99,7 +99,8 @@ assert(
 	    activeBuild.includes('Review / Runtime Transition Checkpoint 82') ||
 	    activeBuild.includes('Review / Runtime Transition Checkpoint 83') ||
 	    activeBuild.includes('Review / Runtime Transition Checkpoints 84-93') ||
-	    activeBuild.includes('Review / Production Readiness Checkpoints 94-108')
+	    activeBuild.includes('Review / Production Readiness Checkpoints 94-108') ||
+	    activeBuild.includes('Review / Production Readiness Checkpoints 109-123')
 	  );
 assert(
   activeBuild.includes('No runtime lane is active.') ||
@@ -117,7 +118,9 @@ assert(
 				    activeBuild.includes('audit persistence implementation decision') ||
 				    activeBuild.includes('auth/RBAC/audit and workflow-runtime readiness decisions') ||
 				    activeBuild.includes('Production Readiness Rebaseline') ||
-				    activeBuild.includes('Close items 94-108 as a combined decision/control package')
+				    activeBuild.includes('Close items 94-108 as a combined decision/control package') ||
+				    activeBuild.includes('Production Readiness Runtime-Boundary Decisions') ||
+				    activeBuild.includes('Close items 109-123 as a combined decision/control package')
 			);
 assert(activeBuild.includes('Forbidden runtime actions remain blocked') || activeBuild.includes('Explicitly not active'));
 

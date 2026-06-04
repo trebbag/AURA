@@ -33,6 +33,8 @@ AURA is production ready only when all of these are true:
 
 Checkpoint items 94-108 have been completed as a decision/control package only. Items 103-108 remain blocked for executable runtime implementation until future child SPEC_GAPs authorize platform-specific database, persistence, API, audit, workflow, and production-listener behavior.
 
+Checkpoint items 109-123 have been completed as a decision/control package only. Items 109-123 remain blocked for executable runtime implementation until future child SPEC_GAPs authorize dev/demo browser transport, production listener exposure, identity provider integration, token/session validation, RBAC/ABAC enforcement, audit/access-log persistence, privacy guard execution, security telemetry, workflow workers, and M04 transition execution.
+
 | Order | Work task | Required output | Runtime authorization | Status |
 |---:|---|---|---|---|
 | 94 | Close runtime checkpoint 84-93 review | Human review notes, merge decision, updated ledger | None | Done |
@@ -49,22 +51,22 @@ Checkpoint items 94-108 have been completed as a decision/control package only. 
 | 105 | M07 task persistence runtime | Tenant-safe M07 task persistence, idempotent updates, reset/rollback, audit boundary | Requires DB + audit decision | Done |
 | 106 | M04 workflow/task persistence runtime | Durable synthetic workflow/task records, owner assignment, state transitions, rollback | Requires DB + workflow decision | Done |
 | 107 | Cross-module operational state persistence | Shared readiness/task/source state for M03/M04/M07/M08/M16/M17 | Requires DB + workflow decision | Done |
-| 108 | Read-only API runtime foundation | Canonical envelopes, validation, error catalog, no write actions, no PHI leaks | Requires API SPEC_GAP | Review |
-| 109 | Dev/demo browser API client transport | Demo-only client transport, safe fallback, no production credentials, no PHI | Requires API/client SPEC_GAP | Queued |
-| 110 | Production listener boundary decision | Host/bind/TLS/CORS/rate-limit/health/readiness boundary | Decision only | Queued |
-| 111 | Entra/OIDC/SAML implementation decision | Provider config, JWKS/key rotation, claim trust, failure modes | Decision only | Queued |
-| 112 | Token validation and session runtime | Token verification, session binding, timeout, replay defense, safe errors | Requires identity SPEC_GAP | Queued |
-| 113 | Role/group mapping runtime | Entra/group to AURA role mapping, role bundle policy, small-clinic bundling | Requires identity/RBAC SPEC_GAP | Queued |
-| 114 | RBAC/ABAC route guard runtime | Route guards, permission checks, tenant isolation, deny-by-default tests | Requires RBAC SPEC_GAP | Queued |
-| 115 | Action guard runtime | Per-action permissions, disabled/denied states, no hidden mutation paths | Requires RBAC SPEC_GAP | Queued |
-| 116 | Denied-action audit runtime | Denied-action records, PHI-safe evidence, actor/tenant correlation, no raw payloads | Requires audit SPEC_GAP | Queued |
-| 117 | Break-glass runtime policy | Eligibility, approvals, session limits, alerts, post-review, audit evidence | Requires security/privacy SPEC_GAP | Queued |
-| 118 | Consent/ROI privacy guard runtime | Consent/ROI status checks, privacy blocks, safe exceptions, audit trail | Requires privacy SPEC_GAP | Queued |
-| 119 | Audit storage migration | Audit tables/indexes, retention/redaction, tenant isolation, rollback probe | Requires audit + DB SPEC_GAP | Queued |
-| 120 | Audit writer runtime | Append-only audit writer, failure modes, correlation IDs, no sensitive payloads | Requires audit SPEC_GAP | Queued |
-| 121 | Access log and security telemetry runtime | Access logging, request IDs, auth context, redaction, alert thresholds | Requires security SPEC_GAP | Queued |
-| 122 | Workflow runtime implementation decision | Durable semantics, worker model, queue runner, scheduler, failure modes | Decision only | Queued |
-| 123 | M04 workflow transition runtime | Allowed state transitions, idempotency, actor binding, rollback, audit | Requires workflow SPEC_GAP | Queued |
+| 108 | Read-only API runtime foundation | Canonical envelopes, validation, error catalog, no write actions, no PHI leaks | Requires API SPEC_GAP | Done |
+| 109 | Dev/demo browser API client transport | Demo-only client transport, safe fallback, no production credentials, no PHI | Requires API/client SPEC_GAP | Done |
+| 110 | Production listener boundary decision | Host/bind/TLS/CORS/rate-limit/health/readiness boundary | Decision only | Done |
+| 111 | Entra/OIDC/SAML implementation decision | Provider config, JWKS/key rotation, claim trust, failure modes | Decision only | Done |
+| 112 | Token validation and session runtime | Token verification, session binding, timeout, replay defense, safe errors | Requires identity SPEC_GAP | Done |
+| 113 | Role/group mapping runtime | Entra/group to AURA role mapping, role bundle policy, small-clinic bundling | Requires identity/RBAC SPEC_GAP | Done |
+| 114 | RBAC/ABAC route guard runtime | Route guards, permission checks, tenant isolation, deny-by-default tests | Requires RBAC SPEC_GAP | Done |
+| 115 | Action guard runtime | Per-action permissions, disabled/denied states, no hidden mutation paths | Requires RBAC SPEC_GAP | Done |
+| 116 | Denied-action audit runtime | Denied-action records, PHI-safe evidence, actor/tenant correlation, no raw payloads | Requires audit SPEC_GAP | Done |
+| 117 | Break-glass runtime policy | Eligibility, approvals, session limits, alerts, post-review, audit evidence | Requires security/privacy SPEC_GAP | Done |
+| 118 | Consent/ROI privacy guard runtime | Consent/ROI status checks, privacy blocks, safe exceptions, audit trail | Requires privacy SPEC_GAP | Done |
+| 119 | Audit storage migration | Audit tables/indexes, retention/redaction, tenant isolation, rollback probe | Requires audit + DB SPEC_GAP | Done |
+| 120 | Audit writer runtime | Append-only audit writer, failure modes, correlation IDs, no sensitive payloads | Requires audit SPEC_GAP | Done |
+| 121 | Access log and security telemetry runtime | Access logging, request IDs, auth context, redaction, alert thresholds | Requires security SPEC_GAP | Done |
+| 122 | Workflow runtime implementation decision | Durable semantics, worker model, queue runner, scheduler, failure modes | Decision only | Done |
+| 123 | M04 workflow transition runtime | Allowed state transitions, idempotency, actor binding, rollback, audit | Requires workflow SPEC_GAP | Review |
 | 124 | Task assignment and ownership runtime | Owner assignment, reassignment, due windows, tenant/site guardrails | Requires workflow/RBAC SPEC_GAP | Queued |
 | 125 | Task completion runtime | Completion semantics, staff verification, audit, undo/rollback rules | Requires workflow/audit SPEC_GAP | Queued |
 | 126 | SLA timer runtime | Timer source, schedule drift, pause/stop rules, escalation preconditions | Requires workflow SPEC_GAP | Queued |
