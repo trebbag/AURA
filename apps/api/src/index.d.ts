@@ -152,6 +152,7 @@ export interface ApiStubRegistryReport {
   runtimeTransitionNext20DecisionPack: Readonly<Record<string, unknown>>;
   runtimeTransitionCheckpoints73to76: Readonly<Record<string, unknown>>;
   runtimeTransitionCheckpoints77to81: Readonly<Record<string, unknown>>;
+  rbacEnforcementImplementationDecision: Readonly<Record<string, unknown>>;
   safety: typeof apiStubSafety;
 }
 
@@ -410,6 +411,11 @@ export declare const runtimeTransitionCheckpoints73to76Safety: Readonly<Record<s
 export declare const runtimeTransitionCheckpoints73to76Policy: Readonly<Record<string, unknown>>;
 export declare const runtimeTransitionCheckpoints77to81Safety: Readonly<Record<string, boolean>>;
 export declare const runtimeTransitionCheckpoints77to81Policy: Readonly<Record<string, unknown>>;
+export declare const apiRbacEnforcementImplementationDecisionSafety: Readonly<Record<string, boolean>>;
+export declare const apiRbacEnforcementImplementationDecisionPolicy: Readonly<Record<string, unknown>>;
+export declare const apiRbacEnforcementIdentityReadinessMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare const apiRbacEnforcementPermissionBindingMatrix: readonly Readonly<Record<string, unknown>>[];
+export declare const apiRbacEnforcementDeniedActionDecisionMatrix: readonly Readonly<Record<string, unknown>>[];
 export declare const m04WorkflowDbBackedDevRoutePilot: Readonly<Record<string, unknown>>;
 export declare const eventEnvelopeDbSchemaDecision: Readonly<Record<string, unknown>>;
 export declare const eventEnvelopeSqlMigrationDecision: Readonly<Record<string, unknown>>;
@@ -630,6 +636,7 @@ export declare function validateM04SyntheticEventWorkflowCorrelationDecision(): 
 export declare function previewM04SyntheticEventWorkflowCorrelation(
   input?: Readonly<Record<string, unknown>>
 ): Readonly<Record<string, unknown>>;
+export declare function previewApiRbacEnforcementDecisionInput(input?: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>>;
 export declare function buildM04SyntheticEventWorkflowCorrelationPreviewReport(): Readonly<Record<string, unknown>>;
 export declare function validateM04SyntheticEventWorkflowCorrelationPreview(): Readonly<Record<string, unknown>>;
 export declare function buildM04EventWorkflowCorrelationPersistenceDecisionReport(): Readonly<Record<string, unknown>>;
@@ -646,6 +653,8 @@ export declare function buildRuntimeTransitionCheckpoints73to76Report(): Readonl
 export declare function validateRuntimeTransitionCheckpoints73to76(): Readonly<Record<string, unknown>>;
 export declare function buildRuntimeTransitionCheckpoints77to81Report(): Readonly<Record<string, unknown>>;
 export declare function validateRuntimeTransitionCheckpoints77to81(): Readonly<Record<string, unknown>>;
+export declare function buildApiRbacEnforcementImplementationDecisionReport(): Readonly<Record<string, unknown>>;
+export declare function validateApiRbacEnforcementImplementationDecision(): Readonly<Record<string, unknown>>;
 export declare function buildApiStubRegistryReport(): ApiStubRegistryReport;
 export declare function validateApiStubRegistry(): Readonly<{
   ok: boolean;
@@ -814,6 +823,11 @@ declare const defaultExport: Readonly<{
   runtimeTransitionCheckpoints73to76Safety: typeof runtimeTransitionCheckpoints73to76Safety;
   runtimeTransitionCheckpoints77to81Policy: typeof runtimeTransitionCheckpoints77to81Policy;
   runtimeTransitionCheckpoints77to81Safety: typeof runtimeTransitionCheckpoints77to81Safety;
+  apiRbacEnforcementImplementationDecisionPolicy: typeof apiRbacEnforcementImplementationDecisionPolicy;
+  apiRbacEnforcementImplementationDecisionSafety: typeof apiRbacEnforcementImplementationDecisionSafety;
+  apiRbacEnforcementIdentityReadinessMatrix: typeof apiRbacEnforcementIdentityReadinessMatrix;
+  apiRbacEnforcementPermissionBindingMatrix: typeof apiRbacEnforcementPermissionBindingMatrix;
+  apiRbacEnforcementDeniedActionDecisionMatrix: typeof apiRbacEnforcementDeniedActionDecisionMatrix;
   m04WorkflowDbBackedDevRoutePilot: typeof m04WorkflowDbBackedDevRoutePilot;
   eventEnvelopeDbSchemaDecision: typeof eventEnvelopeDbSchemaDecision;
   eventEnvelopeSqlMigrationDecision: typeof eventEnvelopeSqlMigrationDecision;
@@ -918,6 +932,7 @@ declare const defaultExport: Readonly<{
   buildApiRuntimeTransitionNext20DecisionPackReport: typeof buildApiRuntimeTransitionNext20DecisionPackReport;
   buildRuntimeTransitionCheckpoints73to76Report: typeof buildRuntimeTransitionCheckpoints73to76Report;
   buildRuntimeTransitionCheckpoints77to81Report: typeof buildRuntimeTransitionCheckpoints77to81Report;
+  buildApiRbacEnforcementImplementationDecisionReport: typeof buildApiRbacEnforcementImplementationDecisionReport;
   buildApiHealthMetadataEnvelope: typeof buildApiHealthMetadataEnvelope;
   buildApiDashboardMetadataEnvelope: typeof buildApiDashboardMetadataEnvelope;
   buildApiHandlerDecisionPackReport: typeof buildApiHandlerDecisionPackReport;
@@ -950,6 +965,7 @@ declare const defaultExport: Readonly<{
   previewSyntheticEventDeadLetterReplay: typeof previewSyntheticEventDeadLetterReplay;
   previewSyntheticEventReplayHardened: typeof previewSyntheticEventReplayHardened;
   previewM04SyntheticEventWorkflowCorrelation: typeof previewM04SyntheticEventWorkflowCorrelation;
+  previewApiRbacEnforcementDecisionInput: typeof previewApiRbacEnforcementDecisionInput;
   previewApiGovernanceForOperation: typeof previewApiGovernanceForOperation;
   previewApiDisabledValidationShell: typeof previewApiDisabledValidationShell;
   previewApiRequestValidation: typeof previewApiRequestValidation;
@@ -998,6 +1014,7 @@ declare const defaultExport: Readonly<{
   validateApiRuntimeTransitionNext20DecisionPack: typeof validateApiRuntimeTransitionNext20DecisionPack;
   validateRuntimeTransitionCheckpoints73to76: typeof validateRuntimeTransitionCheckpoints73to76;
   validateRuntimeTransitionCheckpoints77to81: typeof validateRuntimeTransitionCheckpoints77to81;
+  validateApiRbacEnforcementImplementationDecision: typeof validateApiRbacEnforcementImplementationDecision;
   validateApiDevHealthMetadataListener: typeof validateApiDevHealthMetadataListener;
   validateApiListenerRouterDecisionPack: typeof validateApiListenerRouterDecisionPack;
   validateApiReadOnlyHealthRuntime: typeof validateApiReadOnlyHealthRuntime;

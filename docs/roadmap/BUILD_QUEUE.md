@@ -131,7 +131,7 @@ These checkpoints are not module builds and do not authorize runtime behavior.
 | 78 | Event replay job schema decision | Decide replay job source object usage, operator authorization, safety gates, and rollback before any replay job storage | Event Runtime Decision | Done |
 | 79 | Event replay preview hardening | Harden import-only replay preview evidence without replay execution, dead-letter persistence, or workflow advancement | Import-only Synthetic Runtime | Done |
 | 80 | Event-to-workflow correlation persistence decision | Decide correlation storage, idempotency, audit, and no-advancement policy before any persisted event-workflow links | Event / Workflow Decision | Done |
-| 81 | Workflow worker activation decision | Decide prerequisites for any worker, scheduler, queue runner, workflow routing, or event-driven advancement | Workflow Runtime Decision | Review |
-| 82 | RBAC enforcement implementation decision | Decide identity integration, token validation, permission binding, and denied-action behavior before any RBAC enforcement | RBAC Decision | Queued |
+| 81 | Workflow worker activation decision | Decide prerequisites for any worker, scheduler, queue runner, workflow routing, or event-driven advancement | Workflow Runtime Decision | Done |
+| 82 | RBAC enforcement implementation decision | Decide identity integration, token validation, permission binding, and denied-action behavior before any RBAC enforcement | RBAC Decision | Review |
 | 83 | Audit persistence implementation decision | Decide audit/access-log storage, retention, redaction, tenant isolation, and failure modes before any audit persistence | Audit Decision | Queued |
 | 84 | Runtime transition review packaging | Reconcile checkpoints 65-83, run QA/safety evidence, update ledger/checklist, and stop for review | Runtime Review Packaging | Queued |

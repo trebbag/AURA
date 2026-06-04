@@ -233,6 +233,16 @@ import {
   validateRuntimeTransitionCheckpoints77to81,
   workflowWorkerActivationDecision
 } from './runtime-transition-checkpoints-77-81.mjs';
+import {
+  apiRbacEnforcementDeniedActionDecisionMatrix,
+  apiRbacEnforcementIdentityReadinessMatrix,
+  apiRbacEnforcementImplementationDecisionPolicy,
+  apiRbacEnforcementImplementationDecisionSafety,
+  apiRbacEnforcementPermissionBindingMatrix,
+  buildApiRbacEnforcementImplementationDecisionReport,
+  previewApiRbacEnforcementDecisionInput,
+  validateApiRbacEnforcementImplementationDecision
+} from './rbac-enforcement-implementation-decision.mjs';
 
 export {
   buildM07DevSyntheticTaskStateHttpResponse,
@@ -400,6 +410,17 @@ export {
   validateRuntimeTransitionCheckpoints77to81,
   workflowWorkerActivationDecision
 } from './runtime-transition-checkpoints-77-81.mjs';
+
+export {
+  apiRbacEnforcementDeniedActionDecisionMatrix,
+  apiRbacEnforcementIdentityReadinessMatrix,
+  apiRbacEnforcementImplementationDecisionPolicy,
+  apiRbacEnforcementImplementationDecisionSafety,
+  apiRbacEnforcementPermissionBindingMatrix,
+  buildApiRbacEnforcementImplementationDecisionReport,
+  previewApiRbacEnforcementDecisionInput,
+  validateApiRbacEnforcementImplementationDecision
+} from './rbac-enforcement-implementation-decision.mjs';
 
 export {
   buildM04EventWorkflowCorrelationPersistenceDecisionReport,
@@ -6814,6 +6835,7 @@ export function buildApiStubRegistryReport() {
     runtimeTransitionNext20DecisionPack: buildApiRuntimeTransitionNext20DecisionPackReport(),
     runtimeTransitionCheckpoints73to76: buildRuntimeTransitionCheckpoints73to76Report(),
     runtimeTransitionCheckpoints77to81: buildRuntimeTransitionCheckpoints77to81Report(),
+    rbacEnforcementImplementationDecision: buildApiRbacEnforcementImplementationDecisionReport(),
     safety: apiStubSafety
   });
 }
@@ -7747,6 +7769,33 @@ export function validateApiStubRegistry() {
       report.runtimeTransitionCheckpoints77to81.safety.performsWorkflowRouting === false &&
       report.runtimeTransitionCheckpoints77to81.safety.productBehaviorImplemented === false &&
       validateRuntimeTransitionCheckpoints77to81().ok === true &&
+      report.rbacEnforcementImplementationDecision.policy.status === 'resolved' &&
+      report.rbacEnforcementImplementationDecision.policy.specGapId === 'SPEC_GAP-1173' &&
+      report.rbacEnforcementImplementationDecision.rbacMatrixSummary.grantRowCount === 570 &&
+      report.rbacEnforcementImplementationDecision.rbacMatrixSummary.moduleCount === 30 &&
+      report.rbacEnforcementImplementationDecision.rbacMatrixSummary.roleCount === 19 &&
+      report.rbacEnforcementImplementationDecision.rbacMatrixSummary.permissionCount === 6 &&
+      report.rbacEnforcementImplementationDecision.knownPreview.ok === true &&
+      report.rbacEnforcementImplementationDecision.knownPreview.wouldAuthorize === false &&
+      report.rbacEnforcementImplementationDecision.unknownPreview.ok === false &&
+      report.rbacEnforcementImplementationDecision.unknownInputRawValueEchoed === false &&
+      report.rbacEnforcementImplementationDecision.routeCount === 0 &&
+      report.rbacEnforcementImplementationDecision.activeRouteCountOnImport === 0 &&
+      report.rbacEnforcementImplementationDecision.productionExposedRouteCount === 0 &&
+      report.rbacEnforcementImplementationDecision.auditRef === 'not_persisted' &&
+      report.rbacEnforcementImplementationDecision.permissions.enforcesRbac === false &&
+      report.rbacEnforcementImplementationDecision.forbiddenMatches.length === 0 &&
+      report.rbacEnforcementImplementationDecision.safety.decisionPacketImplemented === true &&
+      report.rbacEnforcementImplementationDecision.safety.sourceBackedRbacMatrixReferenced === true &&
+      report.rbacEnforcementImplementationDecision.safety.validatesTokens === false &&
+      report.rbacEnforcementImplementationDecision.safety.callsIdentitySystems === false &&
+      report.rbacEnforcementImplementationDecision.safety.enforcesRbac === false &&
+      report.rbacEnforcementImplementationDecision.safety.authorizesActions === false &&
+      report.rbacEnforcementImplementationDecision.safety.deniesRealActions === false &&
+      report.rbacEnforcementImplementationDecision.safety.writesDeniedActionAudit === false &&
+      report.rbacEnforcementImplementationDecision.safety.persistsAuditRecords === false &&
+      report.rbacEnforcementImplementationDecision.safety.productBehaviorImplemented === false &&
+      validateApiRbacEnforcementImplementationDecision().ok === true &&
       apiStubSafety.productBehaviorImplemented === false &&
       apiStubSafety.implementsRuntimeEndpointHandlers === false,
     generatedSpecGaps: report.sourceHealth.generatedSpecGaps,
@@ -7911,6 +7960,11 @@ export default Object.freeze({
   runtimeTransitionCheckpoints73to76Safety,
   runtimeTransitionCheckpoints77to81Policy,
   runtimeTransitionCheckpoints77to81Safety,
+  apiRbacEnforcementImplementationDecisionPolicy,
+  apiRbacEnforcementImplementationDecisionSafety,
+  apiRbacEnforcementIdentityReadinessMatrix,
+  apiRbacEnforcementPermissionBindingMatrix,
+  apiRbacEnforcementDeniedActionDecisionMatrix,
   m04WorkflowDbBackedDevRoutePilot,
   eventEnvelopeDbSchemaDecision,
   eventEnvelopeSqlMigrationDecision,
@@ -8016,6 +8070,7 @@ export default Object.freeze({
   buildApiRuntimeTransitionNext20DecisionPackReport,
   buildRuntimeTransitionCheckpoints73to76Report,
   buildRuntimeTransitionCheckpoints77to81Report,
+  buildApiRbacEnforcementImplementationDecisionReport,
   buildM07SyntheticTaskStateRuntimeReport,
   buildApiHealthMetadataEnvelope,
   buildApiDashboardMetadataEnvelope,
@@ -8049,6 +8104,7 @@ export default Object.freeze({
   previewSyntheticEventDeadLetterReplay,
   previewSyntheticEventReplayHardened,
   previewM04SyntheticEventWorkflowCorrelation,
+  previewApiRbacEnforcementDecisionInput,
   previewApiGovernanceForOperation,
   previewApiDisabledValidationShell,
   previewApiRequestValidation,
@@ -8096,6 +8152,7 @@ export default Object.freeze({
   validateApiRuntimeTransitionNext20DecisionPack,
   validateRuntimeTransitionCheckpoints73to76,
   validateRuntimeTransitionCheckpoints77to81,
+  validateApiRbacEnforcementImplementationDecision,
   validateM07SyntheticTaskStateRuntime,
   validateApiDevHealthMetadataListener,
   validateApiListenerRouterDecisionPack,
