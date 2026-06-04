@@ -21,9 +21,84 @@ All real runtime side effects remain disabled until later approved runtime phase
 
 The build ledger records checkpoints, but it does not override the active roadmap files.
 
-## Runtime Transition Checkpoint 83
+## Runtime Transition Checkpoints 84-93
 
 Status: Review.
+
+Branch / PR stack:
+- Current branch: `codex/aura-runtime-checkpoints-84-93-decision-pack`.
+- Stacked on draft PR #36 branch `codex/aura-runtime-checkpoint-83-audit-decision`; PR #36 remains the immediate base branch for this review package.
+- User explicitly requested the next 10 tranches without stopping at intermediate checkpoints, so checkpoints 84-93 are packaged as one review batch.
+
+Build queue evidence:
+- Checkpoint 83 is marked `Done`.
+- Checkpoints 84-92 are marked `Done`.
+- Checkpoint 93 is marked `Review`.
+
+Changed files for this checkpoint batch:
+- `apps/api/src/runtime-transition-checkpoints-84-93.mjs`
+- `apps/api/src/index.mjs`
+- `apps/api/src/index.d.ts`
+- `apps/api/src/api-stubs-smoke.mjs`
+- `apps/api/package.json`
+- `apps/web/src/product-ui/commercial-readiness-rebaseline-smoke.mjs`
+- `apps/web/src/product-ui/level3-frontend-hardening-smoke.mjs`
+- `apps/web/src/product-ui/level3-responsive-visual-matrix-smoke.mjs`
+- `apps/web/src/product-ui/synthetic-design-system-consolidation-smoke.mjs`
+- `docs/spec-gaps/SPEC_GAP-1175-runtime-transition-review-packaging-65-83.md`
+- `docs/spec-gaps/SPEC_GAP-1176-level-5-auth-rbac-audit-readiness-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1177-identity-provider-boundary-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1178-token-session-boundary-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1179-route-action-guard-boundary-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1180-denied-action-break-glass-consent-boundary-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1181-audit-persistence-migration-readiness-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1182-level-6-workflow-runtime-readiness-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1183-m04-workflow-transition-semantics-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1184-workflow-sla-escalation-worker-handoff-decision.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/COMMERCIAL_READINESS_CHECKLIST.md`
+- `docs/generated/build-ledger.md`
+
+Implementation evidence:
+- Added `SPEC_GAP-1175` through `SPEC_GAP-1184`, selecting Option 1 for metadata-only review packaging, auth/RBAC/audit readiness decisions, identity/token/session/guard/denied-action/break-glass/consent boundaries, audit migration readiness, and workflow runtime/SLA/escalation/worker handoff decisions.
+- Added `apps/api/src/runtime-transition-checkpoints-84-93.mjs` with `runtimeTransitionCheckpoints84to93Policy`, `runtimeTransitionCheckpoints84to93DecisionMatrix`, `buildRuntimeTransitionCheckpoints84to93Report()`, and `validateRuntimeTransitionCheckpoints84to93()`.
+- The report preserves predecessor evidence from checkpoint 82 and 83: 570 RBAC grant rows, 4 audit SQL object labels, and 30 disabled audit operation descriptors.
+- Updated the API stub registry report, declaration file, package checks, and smoke coverage to include checkpoints 84-93.
+- Updated active-build web smoke allowlists so prior frontend review gates recognize the new runtime-transition review label without weakening runtime-boundary checks.
+
+Safety boundary:
+- This checkpoint batch is decision/report evidence only.
+- No identity-provider call, key discovery, token validation, authorization-header parsing, session creation, route guard, action guard, RBAC enforcement, ABAC enforcement, authorization decision, denied-action execution, denied-action audit write, break-glass execution, consent/ROI evaluation, audit record creation, audit write, access-log write, audit persistence, audit SQL migration, live database access, SQL generation, SQL execution, route exposure, listener startup, event bus behavior, event emission, event consumption, workflow worker, queue runner, scheduler, workflow routing, SLA timer execution, escalation routing, worker handoff execution, writeback, patient messaging, payer call, AI execution, clinical behavior, billing behavior, infection-control behavior, product behavior, or production behavior was added.
+- `auditRef` remains `not_persisted`.
+- Permissions remain visible role scaffolding only.
+
+Focused and workspace tests run for this checkpoint batch:
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm --filter @aura/web test` (126 smoke checks passed)
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security` (passes with the known moderate advisory still present under the high/critical gate)
+- `git diff --check`
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+
+QA / healthcare-safety review:
+- API smoke coverage proves `SPEC_GAP-1175` through `SPEC_GAP-1184`, ten checkpoint rows, predecessor evidence preservation, zero routes, zero active routes on import, zero production exposure, `auditRef: not_persisted`, visible permission scaffolding only, no forbidden PHI-like report matches, and blocked identity/RBAC/audit/workflow runtime behavior.
+- Healthcare-safety review confirms no PHI, autonomous diagnosis, orders, coding, charges, claims, medical necessity, denial of care, patient messaging, EHR/PM writeback, payer calls, infection-control release, care-program activation, AI execution, audit persistence, access-log persistence, RBAC enforcement, ABAC enforcement, token validation, identity-provider calls, break-glass execution, consent evaluation, workflow routing, event bus behavior, durable persistence, SQL execution, or production behavior was introduced.
+
+Stop condition:
+- Stop for user review at checkpoint 93 before checkpoint 94, executable identity integration, RBAC enforcement, audit persistence, workflow worker activation, event bus runtime, integration runtime, AI runtime, production hardening, or any executable auth/audit/workflow behavior.
+
+## Runtime Transition Checkpoint 83
+
+Status: Done.
 
 Branch / PR stack:
 - Current branch: `codex/aura-runtime-checkpoint-83-audit-decision`.

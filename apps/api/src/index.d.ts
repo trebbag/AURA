@@ -152,6 +152,7 @@ export interface ApiStubRegistryReport {
   runtimeTransitionNext20DecisionPack: Readonly<Record<string, unknown>>;
   runtimeTransitionCheckpoints73to76: Readonly<Record<string, unknown>>;
   runtimeTransitionCheckpoints77to81: Readonly<Record<string, unknown>>;
+  runtimeTransitionCheckpoints84to93: Readonly<Record<string, unknown>>;
   rbacEnforcementImplementationDecision: Readonly<Record<string, unknown>>;
   auditPersistenceImplementationDecision: Readonly<Record<string, unknown>>;
   safety: typeof apiStubSafety;
@@ -412,6 +413,9 @@ export declare const runtimeTransitionCheckpoints73to76Safety: Readonly<Record<s
 export declare const runtimeTransitionCheckpoints73to76Policy: Readonly<Record<string, unknown>>;
 export declare const runtimeTransitionCheckpoints77to81Safety: Readonly<Record<string, boolean>>;
 export declare const runtimeTransitionCheckpoints77to81Policy: Readonly<Record<string, unknown>>;
+export declare const runtimeTransitionCheckpoints84to93Safety: Readonly<Record<string, boolean>>;
+export declare const runtimeTransitionCheckpoints84to93Policy: Readonly<Record<string, unknown>>;
+export declare const runtimeTransitionCheckpoints84to93DecisionMatrix: readonly Readonly<Record<string, unknown>>[];
 export declare const apiRbacEnforcementImplementationDecisionSafety: Readonly<Record<string, boolean>>;
 export declare const apiRbacEnforcementImplementationDecisionPolicy: Readonly<Record<string, unknown>>;
 export declare const apiRbacEnforcementIdentityReadinessMatrix: readonly Readonly<Record<string, unknown>>[];
@@ -661,6 +665,8 @@ export declare function buildRuntimeTransitionCheckpoints73to76Report(): Readonl
 export declare function validateRuntimeTransitionCheckpoints73to76(): Readonly<Record<string, unknown>>;
 export declare function buildRuntimeTransitionCheckpoints77to81Report(): Readonly<Record<string, unknown>>;
 export declare function validateRuntimeTransitionCheckpoints77to81(): Readonly<Record<string, unknown>>;
+export declare function buildRuntimeTransitionCheckpoints84to93Report(): Readonly<Record<string, unknown>>;
+export declare function validateRuntimeTransitionCheckpoints84to93(): Readonly<Record<string, unknown>>;
 export declare function buildApiRbacEnforcementImplementationDecisionReport(): Readonly<Record<string, unknown>>;
 export declare function validateApiRbacEnforcementImplementationDecision(): Readonly<Record<string, unknown>>;
 export declare function buildApiAuditPersistenceImplementationDecisionReport(): Readonly<Record<string, unknown>>;
@@ -833,6 +839,9 @@ declare const defaultExport: Readonly<{
   runtimeTransitionCheckpoints73to76Safety: typeof runtimeTransitionCheckpoints73to76Safety;
   runtimeTransitionCheckpoints77to81Policy: typeof runtimeTransitionCheckpoints77to81Policy;
   runtimeTransitionCheckpoints77to81Safety: typeof runtimeTransitionCheckpoints77to81Safety;
+  runtimeTransitionCheckpoints84to93Policy: typeof runtimeTransitionCheckpoints84to93Policy;
+  runtimeTransitionCheckpoints84to93Safety: typeof runtimeTransitionCheckpoints84to93Safety;
+  runtimeTransitionCheckpoints84to93DecisionMatrix: typeof runtimeTransitionCheckpoints84to93DecisionMatrix;
   apiRbacEnforcementImplementationDecisionPolicy: typeof apiRbacEnforcementImplementationDecisionPolicy;
   apiRbacEnforcementImplementationDecisionSafety: typeof apiRbacEnforcementImplementationDecisionSafety;
   apiRbacEnforcementIdentityReadinessMatrix: typeof apiRbacEnforcementIdentityReadinessMatrix;
@@ -948,6 +957,7 @@ declare const defaultExport: Readonly<{
   buildApiRuntimeTransitionNext20DecisionPackReport: typeof buildApiRuntimeTransitionNext20DecisionPackReport;
   buildRuntimeTransitionCheckpoints73to76Report: typeof buildRuntimeTransitionCheckpoints73to76Report;
   buildRuntimeTransitionCheckpoints77to81Report: typeof buildRuntimeTransitionCheckpoints77to81Report;
+  buildRuntimeTransitionCheckpoints84to93Report: typeof buildRuntimeTransitionCheckpoints84to93Report;
   buildApiRbacEnforcementImplementationDecisionReport: typeof buildApiRbacEnforcementImplementationDecisionReport;
   buildApiAuditPersistenceImplementationDecisionReport: typeof buildApiAuditPersistenceImplementationDecisionReport;
   buildApiHealthMetadataEnvelope: typeof buildApiHealthMetadataEnvelope;
@@ -1032,6 +1042,7 @@ declare const defaultExport: Readonly<{
   validateApiRuntimeTransitionNext20DecisionPack: typeof validateApiRuntimeTransitionNext20DecisionPack;
   validateRuntimeTransitionCheckpoints73to76: typeof validateRuntimeTransitionCheckpoints73to76;
   validateRuntimeTransitionCheckpoints77to81: typeof validateRuntimeTransitionCheckpoints77to81;
+  validateRuntimeTransitionCheckpoints84to93: typeof validateRuntimeTransitionCheckpoints84to93;
   validateApiRbacEnforcementImplementationDecision: typeof validateApiRbacEnforcementImplementationDecision;
   validateApiAuditPersistenceImplementationDecision: typeof validateApiAuditPersistenceImplementationDecision;
   validateApiDevHealthMetadataListener: typeof validateApiDevHealthMetadataListener;

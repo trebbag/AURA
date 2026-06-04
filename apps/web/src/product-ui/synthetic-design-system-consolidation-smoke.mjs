@@ -135,7 +135,8 @@ assert(
 	    currentActiveBuild.includes('explicit-start synthetic dev route pilots and event envelope persistence decisions') ||
 		    currentActiveBuild.includes('event dead-letter, replay, event-workflow correlation, and workflow-worker activation decisions') ||
 		    currentActiveBuild.includes('RBAC enforcement implementation decision') ||
-		    currentActiveBuild.includes('audit persistence implementation decision')
+		    currentActiveBuild.includes('audit persistence implementation decision') ||
+		    currentActiveBuild.includes('auth/RBAC/audit and workflow-runtime readiness decisions')
 	);
 assert(currentActiveBuild.includes('Forbidden runtime actions remain blocked') || currentActiveBuild.includes('Explicitly not active'));
 

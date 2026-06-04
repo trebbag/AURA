@@ -223,7 +223,8 @@ assert(
     currentActive.includes('Review / Runtime Transition Checkpoints 73-76 + UI/UX Completeness Audit') ||
     currentActive.includes('Review / Runtime Transition Checkpoints 77-81') ||
     currentActive.includes('Review / Runtime Transition Checkpoint 82') ||
-    currentActive.includes('Review / Runtime Transition Checkpoint 83')
+    currentActive.includes('Review / Runtime Transition Checkpoint 83') ||
+    currentActive.includes('Review / Runtime Transition Checkpoints 84-93')
   );
 assert(
   currentActive.includes('Synthetic product UI queue closure and Level 3 non-runtime frontend hardening readiness') ||
@@ -238,12 +239,13 @@ assert(
     currentActive.includes('M04 synthetic workflow/task database harness') ||
     currentActive.includes('import-only event-to-workflow correlation preview') ||
 	    currentActive.includes('M07 synthetic task DB-backed review segment') ||
-	    currentActive.includes('M04 synthetic workflow DB adapter preview segment') ||
-	    currentActive.includes('explicit-start synthetic dev route pilots and event envelope persistence decisions') ||
-	    currentActive.includes('event dead-letter, replay, event-workflow correlation, and workflow-worker activation decisions') ||
-	    currentActive.includes('RBAC enforcement implementation decision') ||
-	    currentActive.includes('audit persistence implementation decision')
-	);
+		    currentActive.includes('M04 synthetic workflow DB adapter preview segment') ||
+		    currentActive.includes('explicit-start synthetic dev route pilots and event envelope persistence decisions') ||
+		    currentActive.includes('event dead-letter, replay, event-workflow correlation, and workflow-worker activation decisions') ||
+		    currentActive.includes('RBAC enforcement implementation decision') ||
+		    currentActive.includes('audit persistence implementation decision') ||
+		    currentActive.includes('auth/RBAC/audit and workflow-runtime readiness decisions')
+		);
 assert(currentActive.includes('Forbidden runtime actions remain blocked') || currentActive.includes('Explicitly not active'));
 
 const safetySurface = [

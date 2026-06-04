@@ -128,6 +128,9 @@ import {
   runtimeTransitionCheckpoints73to76Safety,
   runtimeTransitionCheckpoints77to81Policy,
   runtimeTransitionCheckpoints77to81Safety,
+  runtimeTransitionCheckpoints84to93DecisionMatrix,
+  runtimeTransitionCheckpoints84to93Policy,
+  runtimeTransitionCheckpoints84to93Safety,
   apiRbacEnforcementImplementationDecisionPolicy,
   apiRbacEnforcementImplementationDecisionSafety,
   apiRbacEnforcementIdentityReadinessMatrix,
@@ -227,6 +230,7 @@ import {
   buildApiSyntheticRuntimeRbacAuditPredecisionReport,
   buildApiDevRouteRbacAuditMetadataHardeningReport,
   buildApiRuntimeTransitionNext20DecisionPackReport,
+  buildRuntimeTransitionCheckpoints84to93Report,
   buildM04DevSyntheticWorkflowStateHardeningReport,
   buildApiRbacEnforcementImplementationDecisionReport,
   buildApiAuditPersistenceImplementationDecisionReport,
@@ -325,6 +329,7 @@ import {
   validateApiRuntimeTransitionNext20DecisionPack,
   validateRuntimeTransitionCheckpoints73to76,
   validateRuntimeTransitionCheckpoints77to81,
+  validateRuntimeTransitionCheckpoints84to93,
   validateApiRbacEnforcementImplementationDecision,
   validateApiAuditPersistenceImplementationDecision,
   validateM04DevSyntheticWorkflowStateHardening,
@@ -4682,6 +4687,85 @@ assert.equal(auditPersistenceDecisionReport.productionExposedRouteCount, 0);
 assert.equal(auditPersistenceDecisionReport.auditRef, 'not_persisted');
 assert.equal(auditPersistenceDecisionReport.permissions.enforcesRbac, false);
 assert.deepEqual(auditPersistenceDecisionReport.forbiddenMatches, []);
+
+assert.equal(runtimeTransitionCheckpoints84to93Policy.status, 'resolved');
+assert.deepEqual(runtimeTransitionCheckpoints84to93Policy.specGapRange, [
+  'SPEC_GAP-1175',
+  'SPEC_GAP-1176',
+  'SPEC_GAP-1177',
+  'SPEC_GAP-1178',
+  'SPEC_GAP-1179',
+  'SPEC_GAP-1180',
+  'SPEC_GAP-1181',
+  'SPEC_GAP-1182',
+  'SPEC_GAP-1183',
+  'SPEC_GAP-1184'
+]);
+assert.equal(runtimeTransitionCheckpoints84to93Policy.productionExposureAuthorized, false);
+assert.equal(runtimeTransitionCheckpoints84to93DecisionMatrix.length, 10);
+assert.equal(runtimeTransitionCheckpoints84to93DecisionMatrix[0].order, 84);
+assert.equal(runtimeTransitionCheckpoints84to93DecisionMatrix[9].order, 93);
+assert(runtimeTransitionCheckpoints84to93DecisionMatrix.every((checkpoint) => checkpoint.status === 'resolved'));
+assert(runtimeTransitionCheckpoints84to93DecisionMatrix.every((checkpoint) => checkpoint.selectedOption.startsWith('metadata_only')));
+assert(runtimeTransitionCheckpoints84to93DecisionMatrix.every((checkpoint) => checkpoint.blockedRuntimeBehaviors.length >= 4));
+assert.equal(runtimeTransitionCheckpoints84to93Safety.syntheticDataOnly, true);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.checkpointPackageImplemented, true);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.runtimeReviewPackagingImplemented, true);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.authRbacAuditReadinessDecisionImplemented, true);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.identityProviderBoundaryDecisionImplemented, true);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.tokenSessionBoundaryDecisionImplemented, true);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.routeActionGuardBoundaryDecisionImplemented, true);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.deniedActionBreakGlassConsentBoundaryDecisionImplemented, true);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.auditMigrationReadinessDecisionImplemented, true);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.workflowRuntimeReadinessDecisionImplemented, true);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.workflowTransitionSemanticsDecisionImplemented, true);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.workflowSlaEscalationDecisionImplemented, true);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.identityProviderCallsAuthorized, false);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.validatesTokens, false);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.createsSessions, false);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.enforcesRbac, false);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.enforcesAbac, false);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.authorizesActions, false);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.createsAuditRecords, false);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.persistsAuditRecords, false);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.writesDeniedActionAudit, false);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.executesBreakGlass, false);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.evaluatesConsent, false);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.performsDatabaseAccess, false);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.sqlMigrationAdded, false);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.startsEventBus, false);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.emitsEvents, false);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.consumesEvents, false);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.startsWorker, false);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.registersQueueRunner, false);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.registersScheduler, false);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.performsWorkflowRouting, false);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.persistsWorkflowRecords, false);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.performsClinicalDecisioning, false);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.performsBillingCodingOrClaimActions, false);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.performsAiBehavior, false);
+assert.equal(runtimeTransitionCheckpoints84to93Safety.productBehaviorImplemented, false);
+
+const checkpoint84to93Report = buildRuntimeTransitionCheckpoints84to93Report();
+assert.equal(validateRuntimeTransitionCheckpoints84to93().ok, true);
+assert.equal(report.runtimeTransitionCheckpoints84to93.policy.status, 'resolved');
+assert.equal(checkpoint84to93Report.checkpointCount, 10);
+assert.deepEqual(checkpoint84to93Report.checkpointOrderRange, [84, 93]);
+assert.equal(checkpoint84to93Report.predecessorValidations.rbacEnforcementImplementationDecision.ok, true);
+assert.equal(checkpoint84to93Report.predecessorValidations.auditPersistenceImplementationDecision.ok, true);
+assert.equal(checkpoint84to93Report.predecessorEvidence.rbacGrantRowCount, 570);
+assert.equal(checkpoint84to93Report.predecessorEvidence.auditStorageObjectCount, 4);
+assert.equal(checkpoint84to93Report.predecessorEvidence.auditOperationCount, 30);
+assert.equal(checkpoint84to93Report.routeCount, 0);
+assert.equal(checkpoint84to93Report.explicitStartDevRouteCount, 0);
+assert.equal(checkpoint84to93Report.activeRouteCountOnImport, 0);
+assert.equal(checkpoint84to93Report.productionExposedRouteCount, 0);
+assert.equal(checkpoint84to93Report.auditRef, 'not_persisted');
+assert.equal(checkpoint84to93Report.permissions.enforcesRbac, false);
+assert.deepEqual(checkpoint84to93Report.forbiddenMatches, []);
+assert.equal(JSON.stringify(checkpoint84to93Report).includes('Jane Doe'), false);
+assert.equal(JSON.stringify(checkpoint84to93Report).includes('MRN 123'), false);
+assert.equal(JSON.stringify(checkpoint84to93Report).includes('secret token'), false);
 
 const healthStub = getApiOperationStub('getApiV61M07Health');
 assert.equal(healthStub?.operationId, 'getApiV61M07Health');

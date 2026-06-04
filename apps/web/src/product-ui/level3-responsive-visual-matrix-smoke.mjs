@@ -97,7 +97,8 @@ assert(
     activeBuild.includes('Review / Runtime Transition Checkpoints 73-76 + UI/UX Completeness Audit') ||
     activeBuild.includes('Review / Runtime Transition Checkpoints 77-81') ||
     activeBuild.includes('Review / Runtime Transition Checkpoint 82') ||
-    activeBuild.includes('Review / Runtime Transition Checkpoint 83')
+    activeBuild.includes('Review / Runtime Transition Checkpoint 83') ||
+    activeBuild.includes('Review / Runtime Transition Checkpoints 84-93')
   );
 assert(
   activeBuild.includes('No runtime lane is active.') ||
@@ -109,11 +110,12 @@ assert(
 	    activeBuild.includes('import-only event-to-workflow correlation preview') ||
 	    activeBuild.includes('M07 synthetic task DB-backed review segment') ||
 	    activeBuild.includes('M04 synthetic workflow DB adapter preview segment') ||
-	    activeBuild.includes('explicit-start synthetic dev route pilots and event envelope persistence decisions') ||
-		    activeBuild.includes('event dead-letter, replay, event-workflow correlation, and workflow-worker activation decisions') ||
-		    activeBuild.includes('RBAC enforcement implementation decision') ||
-		    activeBuild.includes('audit persistence implementation decision')
-	);
+		    activeBuild.includes('explicit-start synthetic dev route pilots and event envelope persistence decisions') ||
+			    activeBuild.includes('event dead-letter, replay, event-workflow correlation, and workflow-worker activation decisions') ||
+			    activeBuild.includes('RBAC enforcement implementation decision') ||
+			    activeBuild.includes('audit persistence implementation decision') ||
+			    activeBuild.includes('auth/RBAC/audit and workflow-runtime readiness decisions')
+		);
 assert(activeBuild.includes('Forbidden runtime actions remain blocked') || activeBuild.includes('Explicitly not active'));
 
 const visualReviewDoc = readRepo('docs/design/LEVEL_3_RESPONSIVE_VISUAL_REVIEW.md');

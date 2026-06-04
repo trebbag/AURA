@@ -133,5 +133,14 @@ These checkpoints are not module builds and do not authorize runtime behavior.
 | 80 | Event-to-workflow correlation persistence decision | Decide correlation storage, idempotency, audit, and no-advancement policy before any persisted event-workflow links | Event / Workflow Decision | Done |
 | 81 | Workflow worker activation decision | Decide prerequisites for any worker, scheduler, queue runner, workflow routing, or event-driven advancement | Workflow Runtime Decision | Done |
 | 82 | RBAC enforcement implementation decision | Decide identity integration, token validation, permission binding, and denied-action behavior before any RBAC enforcement | RBAC Decision | Done |
-| 83 | Audit persistence implementation decision | Decide audit/access-log storage, retention, redaction, tenant isolation, and failure modes before any audit persistence | Audit Decision | Review |
-| 84 | Runtime transition review packaging | Reconcile checkpoints 65-83, run QA/safety evidence, update ledger/checklist, and stop for review | Runtime Review Packaging | Queued |
+| 83 | Audit persistence implementation decision | Decide audit/access-log storage, retention, redaction, tenant isolation, and failure modes before any audit persistence | Audit Decision | Done |
+| 84 | Runtime transition review packaging | Reconcile checkpoints 65-83, run QA/safety evidence, update ledger/checklist, and preserve runtime blockers | Runtime Review Packaging | Done |
+| 85 | Level 5 auth/RBAC/audit readiness decision | Decide prerequisites before moving from metadata into enforceable identity, RBAC, denied-action, or audit runtime | RBAC / Audit Decision | Done |
+| 86 | Identity provider boundary decision | Decide Entra/OIDC/SAML provider, key discovery, claim trust, and failure-mode prerequisites before identity calls | Identity Decision | Done |
+| 87 | Token and session validation boundary decision | Decide token validation, authorization-header parsing, session creation, actor binding, and failure modes before auth runtime | Identity Decision | Done |
+| 88 | Route/action guard boundary decision | Decide route guard, action guard, permission binding, and ABAC prerequisites before enforcing access controls | RBAC Decision | Done |
+| 89 | Denied-action, break-glass, and consent boundary decision | Decide denied-action handling, break-glass, consent/ROI, audit, privacy, and healthcare-safety prerequisites before execution | RBAC / Audit Decision | Done |
+| 90 | Audit persistence migration readiness decision | Decide audit SQL migration, retention/redaction, tenant isolation, rollback, and access-log prerequisites before persistence | Audit Decision | Done |
+| 91 | Level 6 workflow runtime readiness decision | Decide workflow-runtime prerequisites before workers, queue runners, schedulers, task persistence, or event-driven advancement | Workflow Runtime Decision | Done |
+| 92 | M04 workflow transition semantics decision | Decide task state transition, owner reassignment, completion, audit, and rollback semantics before workflow mutation | Workflow Runtime Decision | Done |
+| 93 | Workflow SLA, escalation, and worker handoff decision | Decide SLA timers, escalation routing, queue runners, schedulers, worker handoff, and operations safety prerequisites | Workflow Runtime Decision | Review |
