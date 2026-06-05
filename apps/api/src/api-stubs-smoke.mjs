@@ -143,6 +143,9 @@ import {
   productionReadinessCheckpoints139to153DecisionMatrix,
   productionReadinessCheckpoints139to153Policy,
   productionReadinessCheckpoints139to153Safety,
+  productionReadinessCheckpoints154to163DecisionMatrix,
+  productionReadinessCheckpoints154to163Policy,
+  productionReadinessCheckpoints154to163Safety,
   apiRbacEnforcementImplementationDecisionPolicy,
   apiRbacEnforcementImplementationDecisionSafety,
   apiRbacEnforcementIdentityReadinessMatrix,
@@ -247,6 +250,7 @@ import {
   buildProductionReadinessCheckpoints109to123Report,
   buildProductionReadinessCheckpoints124to138Report,
   buildProductionReadinessCheckpoints139to153Report,
+  buildProductionReadinessCheckpoints154to163Report,
   buildM04DevSyntheticWorkflowStateHardeningReport,
   buildApiRbacEnforcementImplementationDecisionReport,
   buildApiAuditPersistenceImplementationDecisionReport,
@@ -350,6 +354,7 @@ import {
   validateProductionReadinessCheckpoints109to123,
   validateProductionReadinessCheckpoints124to138,
   validateProductionReadinessCheckpoints139to153,
+  validateProductionReadinessCheckpoints154to163,
   validateApiRbacEnforcementImplementationDecision,
   validateApiAuditPersistenceImplementationDecision,
   validateM04DevSyntheticWorkflowStateHardening,
@@ -5181,6 +5186,110 @@ assert.equal(JSON.stringify(checkpoint139to153Report).includes('Authorization: B
 assert.equal(JSON.stringify(checkpoint139to153Report).includes('access_token'), false);
 assert.equal(JSON.stringify(checkpoint139to153Report).includes('refresh_token'), false);
 assert.equal(JSON.stringify(checkpoint139to153Report).includes('patient payload'), false);
+
+assert.equal(productionReadinessCheckpoints154to163Policy.status, 'resolved');
+assert.deepEqual(productionReadinessCheckpoints154to163Policy.specGapRange, [
+  'SPEC_GAP-1246',
+  'SPEC_GAP-1247',
+  'SPEC_GAP-1248',
+  'SPEC_GAP-1249',
+  'SPEC_GAP-1250',
+  'SPEC_GAP-1251',
+  'SPEC_GAP-1252',
+  'SPEC_GAP-1253',
+  'SPEC_GAP-1254',
+  'SPEC_GAP-1255'
+]);
+assert.equal(productionReadinessCheckpoints154to163Policy.productionExposureAuthorized, false);
+assert.equal(productionReadinessCheckpoints154to163DecisionMatrix.length, 10);
+assert.equal(productionReadinessCheckpoints154to163DecisionMatrix[0].order, 154);
+assert.equal(productionReadinessCheckpoints154to163DecisionMatrix[9].order, 163);
+assert(productionReadinessCheckpoints154to163DecisionMatrix.every((checkpoint) => checkpoint.status === 'resolved'));
+assert(productionReadinessCheckpoints154to163DecisionMatrix.every((checkpoint) => checkpoint.runtimeImplementationStatus !== 'authorized'));
+assert(productionReadinessCheckpoints154to163DecisionMatrix.every((checkpoint) => checkpoint.requiredFutureGate));
+assert.equal(productionReadinessCheckpoints154to163Safety.syntheticDataOnly, true);
+assert.equal(productionReadinessCheckpoints154to163Safety.checkpointPackageImplemented, true);
+assert.equal(productionReadinessCheckpoints154to163Safety.aiRuntimeImplementationDecisionImplemented, true);
+assert.equal(productionReadinessCheckpoints154to163Safety.promptRegistryRuntimeDecisionImplemented, true);
+assert.equal(productionReadinessCheckpoints154to163Safety.ragSourceIngestionDecisionImplemented, true);
+assert.equal(productionReadinessCheckpoints154to163Safety.draftOnlyCopilotRuntimeDecisionImplemented, true);
+assert.equal(productionReadinessCheckpoints154to163Safety.toolApprovalRuntimeDecisionImplemented, true);
+assert.equal(productionReadinessCheckpoints154to163Safety.aiEvaluationSafetyHarnessDecisionImplemented, true);
+assert.equal(productionReadinessCheckpoints154to163Safety.aiGovernanceEvidenceDecisionImplemented, true);
+assert.equal(productionReadinessCheckpoints154to163Safety.clinicalSafetyValidationDecisionImplemented, true);
+assert.equal(productionReadinessCheckpoints154to163Safety.revenueIntegrityValidationDecisionImplemented, true);
+assert.equal(productionReadinessCheckpoints154to163Safety.infectionControlValidationDecisionImplemented, true);
+assert.equal(productionReadinessCheckpoints154to163Safety.startsServerOnImport, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.registersRuntimeHandlers, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.exposesPublicApiRoutes, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.exposesProductionListener, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.readsCredentials, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.callsExternalSystems, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.startsModelGateway, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.callsModelProvider, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.executesPrompts, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.runsRagRetrieval, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.ingestsRagSources, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.indexesRagCorpus, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.generatesAiOutput, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.createsAgentRuns, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.executesTools, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.approvesTools, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.persistsPromptRegistry, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.storesPromptVersions, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.runsAiEvaluations, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.runsBiasDriftEvaluation, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.publishesModelCards, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.opensAiGovernanceIncidents, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.persistsAiAuditRecords, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.performsClinicalDecisioning, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.diagnosesPatients, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.createsOrders, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.deniesCare, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.finalizesMedicalNecessity, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.performsBillingCodingOrClaimActions, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.finalizesCodes, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.capturesCharges, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.submitsClaims, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.performsRiskAdjustmentAutomation, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.performsInfectionControlDecisioning, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.releasesRoomsForInfectionControl, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.overridesPpeOrCleaningPolicy, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.sendsPatientCommunications, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.executesSql, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.performsDatabaseAccess, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.performsDatabaseReads, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.performsDatabaseWrites, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.persistsAuditRecords, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.startsEventBus, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.emitsEvents, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.consumesEvents, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.performsWorkflowRouting, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.executesWorkflowTransitions, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.performsWriteback, false);
+assert.equal(productionReadinessCheckpoints154to163Safety.productBehaviorImplemented, false);
+
+const checkpoint154to163Report = buildProductionReadinessCheckpoints154to163Report();
+assert.equal(validateProductionReadinessCheckpoints154to163().ok, true);
+assert.equal(report.productionReadinessCheckpoints154to163.policy.status, 'resolved');
+assert.equal(checkpoint154to163Report.checkpointCount, 10);
+assert.deepEqual(checkpoint154to163Report.checkpointOrderRange, [154, 163]);
+assert.equal(checkpoint154to163Report.routeCount, 0);
+assert.equal(checkpoint154to163Report.activeRouteCountOnImport, 0);
+assert.equal(checkpoint154to163Report.productionExposedRouteCount, 0);
+assert.equal(checkpoint154to163Report.auditRef, 'not_persisted');
+assert.equal(checkpoint154to163Report.permissions.enforcesRbac, false);
+assert.equal(checkpoint154to163Report.permissions.enforcesAbac, false);
+assert.deepEqual(checkpoint154to163Report.forbiddenMatches, []);
+assert.equal(JSON.stringify(checkpoint154to163Report).includes('Jane Doe'), false);
+assert.equal(JSON.stringify(checkpoint154to163Report).includes('MRN 123'), false);
+assert.equal(JSON.stringify(checkpoint154to163Report).includes('secret token'), false);
+assert.equal(JSON.stringify(checkpoint154to163Report).includes('Authorization: Bearer'), false);
+assert.equal(JSON.stringify(checkpoint154to163Report).includes('access_token'), false);
+assert.equal(JSON.stringify(checkpoint154to163Report).includes('refresh_token'), false);
+assert.equal(JSON.stringify(checkpoint154to163Report).includes('patient payload'), false);
+assert.equal(JSON.stringify(checkpoint154to163Report).includes('AI-generated diagnosis'), false);
+assert.equal(JSON.stringify(checkpoint154to163Report).includes('final charge'), false);
 
 const healthStub = getApiOperationStub('getApiV61M07Health');
 assert.equal(healthStub?.operationId, 'getApiV61M07Health');

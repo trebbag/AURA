@@ -207,7 +207,7 @@ The queue is planning authority only. It does not authorize executable runtime b
 Codex may not begin a later phase until the current phase gate is satisfied.
 
 Current phase gate:
-The M00-M35 synthetic product UI queue and Figma UI baseline are closed. Production-readiness checkpoints 139-153 are the active review checkpoint, and later production-readiness work remains queued in `docs/roadmap/PRODUCTION_READINESS_WORK_QUEUE.md`.
+The M00-M35 synthetic product UI queue and Figma UI baseline are closed. Production-readiness checkpoints 154-163 are the active review checkpoint, and later production-readiness work remains queued in `docs/roadmap/PRODUCTION_READINESS_WORK_QUEUE.md`.
 
 Do not continue into demo backend readiness, executable identity, RBAC enforcement, audit persistence, workflow workers, event runtime, integrations, AI runtime, backend persistence, production API exposure, production deployment, or production launch without a later explicit decision.
 

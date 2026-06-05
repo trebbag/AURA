@@ -144,7 +144,9 @@ assert(
 			    currentActiveBuild.includes('Production Readiness Workflow/Event/Integration Runtime-Boundary Decisions') ||
 			    currentActiveBuild.includes('Close items 124-138 as a combined decision/control package') ||
 			    currentActiveBuild.includes('Production Readiness Integration/Data Runtime-Boundary Decisions') ||
-			    currentActiveBuild.includes('Close items 139-153 as a combined decision/control package')
+			    currentActiveBuild.includes('Close items 139-153 as a combined decision/control package') ||
+			    currentActiveBuild.includes('Production Readiness AI/Healthcare Safety Runtime-Boundary Decisions') ||
+			    currentActiveBuild.includes('Close items 154-163 as a combined decision/control package')
 		);
 assert(currentActiveBuild.includes('Forbidden runtime actions remain blocked') || currentActiveBuild.includes('Explicitly not active'));
 

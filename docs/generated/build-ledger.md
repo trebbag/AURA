@@ -1,6 +1,6 @@
 # AURA Build Ledger
 
-Generated/updated: 2026-06-04
+Generated/updated: 2026-06-05
 
 This ledger is an operational build-control artifact for the autonomous orchestrator. It does not authorize product behavior beyond the repository source-of-truth artifacts.
 
@@ -21,9 +21,89 @@ All real runtime side effects remain disabled until later approved runtime phase
 
 The build ledger records checkpoints, but it does not override the active roadmap files.
 
-## Production Readiness Checkpoints 139-153
+## Production Readiness Checkpoints 154-163
 
 Status: Review.
+
+Branch / PR stack:
+- Current branch: `codex/aura-runtime-checkpoints-84-93-decision-pack`.
+- This change is stacked after the production-readiness checkpoints 139-153 decision package and does not merge, retarget, create release branches, or enable executable runtime behavior.
+
+Build queue evidence:
+- Production-readiness queue item 153 is marked `Done`.
+- Production-readiness queue items 154-162 are marked `Done`.
+- Production-readiness queue item 163 is marked `Review`.
+- Item 164 remains `Queued`.
+
+Changed files for this checkpoint batch:
+- `apps/api/src/production-readiness-checkpoints-154-163.mjs`
+- `apps/api/src/index.mjs`
+- `apps/api/src/index.d.ts`
+- `apps/api/src/api-stubs-smoke.mjs`
+- `apps/api/package.json`
+- `apps/web/src/product-ui/commercial-readiness-rebaseline-smoke.mjs`
+- `apps/web/src/product-ui/level3-frontend-hardening-smoke.mjs`
+- `apps/web/src/product-ui/level3-responsive-visual-matrix-smoke.mjs`
+- `apps/web/src/product-ui/synthetic-design-system-consolidation-smoke.mjs`
+- `docs/spec-gaps/SPEC_GAP-1246-ai-runtime-implementation-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1247-prompt-registry-runtime-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1248-rag-source-ingestion-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1249-draft-only-copilot-runtime-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1250-tool-approval-runtime-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1251-ai-evaluation-safety-harness-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1252-ai-governance-evidence-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1253-clinical-safety-validation-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1254-revenue-integrity-validation-decision.md`
+- `docs/spec-gaps/SPEC_GAP-1255-infection-control-validation-decision.md`
+- `docs/roadmap/PRODUCTION_READINESS_WORK_QUEUE.md`
+- `docs/roadmap/AURA_CLINICOS_MASTER_BUILD_PLAN.md`
+- `docs/roadmap/BUILD_QUEUE.md`
+- `docs/roadmap/CURRENT_ACTIVE_BUILD.md`
+- `docs/roadmap/COMMERCIAL_READINESS_CHECKLIST.md`
+- `docs/generated/build-ledger.md`
+
+Implementation evidence:
+- Added `SPEC_GAP-1246` through `SPEC_GAP-1255`, selecting Option 1 for decision/control-only checkpoint evidence from AI runtime implementation through infection-control validation prerequisites.
+- Added `apps/api/src/production-readiness-checkpoints-154-163.mjs` with `productionReadinessCheckpoints154to163Policy`, `productionReadinessCheckpoints154to163DecisionMatrix`, `buildProductionReadinessCheckpoints154to163Report()`, and `validateProductionReadinessCheckpoints154to163()`.
+- Updated the API stub registry report, declaration file, package checks, and smoke coverage to include checkpoints 154-163.
+- Updated roadmap smoke allowlists so prior frontend review gates recognize the new checkpoint label without weakening runtime-boundary checks.
+- Updated the production-readiness work queue so items 154-162 are `Done`, item 163 is `Review`, and item 164 remains `Queued`.
+
+Safety boundary:
+- This checkpoint batch is decision/report evidence only.
+- No model gateway, model-provider call, prompt execution, RAG source ingestion, RAG retrieval, vector indexing, corpus indexing, copilot response generation, AI output generation, agent run, tool approval execution, tool execution, prompt registry persistence, prompt version storage, prompt rollback, AI evaluation run, hallucination/refusal test runtime, bias/drift evaluation runtime, model-card publication, AI governance incident creation, AI audit persistence, clinical safety validation execution, diagnosis, order creation, clinical decision finalization, denial of care, supervision signoff, medical-necessity finalization, coding finalization, charge capture, claim submission, risk-adjustment automation, collections pressure, revenue integrity validation execution, infection-control validation execution, room release, PPE/cleaning policy override, exposure routing, patient messaging, SQL migration, SQL generation, SQL execution, live database access, audit write, audit persistence, event emission, event consumption, workflow routing, workflow transition execution, EHR/PM writeback, payer call, integration client, product behavior, production infrastructure deployment, production launch authorization, or production behavior was added.
+- `auditRef` remains `not_persisted`.
+- Permissions remain visible role scaffolding only.
+
+Focused and workspace tests run for this checkpoint batch:
+- `pnpm --filter @aura/api lint`
+- `pnpm --filter @aura/api typecheck`
+- `pnpm --filter @aura/api test`
+- `pnpm --filter @aura/api build`
+- `pnpm --filter @aura/web lint`
+- `pnpm --filter @aura/web typecheck`
+- `pnpm --filter @aura/web test` (126 smoke checks passed)
+- `NEXT_TELEMETRY_DISABLED=1 pnpm --filter @aura/web build`
+- `pnpm spec:index`
+- `pnpm spec:index --check`
+- `pnpm contracts:check`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm ci:security` (passes with the known moderate advisory still present under the high/critical gate)
+- `NEXT_TELEMETRY_DISABLED=1 pnpm build`
+- `git diff --check`
+
+QA / healthcare-safety review:
+- API smoke coverage proves `SPEC_GAP-1246` through `SPEC_GAP-1255`, ten checkpoint rows, zero routes, zero active routes on import, zero production exposure, `auditRef: not_persisted`, visible permission scaffolding only, no forbidden PHI/token-like report matches, and blocked AI/clinical/revenue/infection-control runtime behavior.
+- Healthcare-safety review confirms this package introduces no PHI, autonomous diagnosis, orders, coding, charges, claims, medical necessity, denial of care, patient messaging, EHR/PM writeback, payer calls, SMART/FHIR calls, RTLS live ingestion, infection-control release, care-program activation, AI execution, audit persistence, access-log persistence, RBAC enforcement, ABAC enforcement, token validation, identity-provider calls, workflow routing, workflow workers, event bus behavior, durable event persistence, event replay, SQL execution, integration runtime, data platform runtime, analytics runtime, retention/deletion runtime, or production behavior.
+
+Stop condition:
+- Stop for user review at checkpoint 163 before checkpoint 164, patient communication safety validation, supervision and scope-of-practice validation, quality/value-based care validation, security architecture review, secrets/credential management, observability, production hardening, or any executable AI/clinical/revenue/infection-control/patient-communication behavior.
+
+## Production Readiness Checkpoints 139-153
+
+Status: Done.
 
 Branch / PR stack:
 - Current branch: `codex/aura-runtime-checkpoints-84-93-decision-pack`.
@@ -31,9 +111,8 @@ Branch / PR stack:
 
 Build queue evidence:
 - Production-readiness queue item 138 is marked `Done`.
-- Production-readiness queue items 139-152 are marked `Done`.
-- Production-readiness queue item 153 is marked `Review`.
-- Item 154 remains `Queued`.
+- Production-readiness queue items 139-153 are marked `Done`.
+- Item 154 was advanced into the production-readiness checkpoints 154-163 package above.
 
 Changed files for this checkpoint batch:
 - `apps/api/src/production-readiness-checkpoints-139-153.mjs`
@@ -104,7 +183,7 @@ QA / healthcare-safety review:
 - Healthcare-safety review confirms this package introduces no PHI, autonomous diagnosis, orders, coding, charges, claims, medical necessity, denial of care, patient messaging, EHR/PM writeback, payer calls, SMART/FHIR calls, RTLS live ingestion, infection-control release, care-program activation, AI execution, audit persistence, access-log persistence, RBAC enforcement, ABAC enforcement, token validation, identity-provider calls, workflow routing, workflow workers, event bus behavior, durable event persistence, event replay, SQL execution, integration runtime, data platform runtime, analytics runtime, retention/deletion runtime, or production behavior.
 
 Stop condition:
-- Stop for user review at checkpoint 153 before checkpoint 154, AI runtime implementation decision, prompt registry runtime, RAG source ingestion, draft-only copilot runtime, tool approval runtime, AI evaluation/governance, production hardening, or any executable integration/data/analytics/retention/AI behavior.
+- Closed by the production-readiness checkpoints 154-163 review package above. Runtime blockers for AI runtime implementation, prompt registry runtime, RAG source ingestion, draft-only copilot runtime, tool approval runtime, AI evaluation/governance, clinical safety validation, revenue integrity validation, infection-control validation, production hardening, and executable production-readiness behavior remain in force.
 
 ## Production Readiness Checkpoints 124-138
 

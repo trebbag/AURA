@@ -102,7 +102,8 @@ assert(
 	    activeBuild.includes('Review / Production Readiness Checkpoints 94-108') ||
 	    activeBuild.includes('Review / Production Readiness Checkpoints 109-123') ||
 	    activeBuild.includes('Review / Production Readiness Checkpoints 124-138') ||
-	    activeBuild.includes('Review / Production Readiness Checkpoints 139-153')
+	    activeBuild.includes('Review / Production Readiness Checkpoints 139-153') ||
+	    activeBuild.includes('Review / Production Readiness Checkpoints 154-163')
 	  );
 assert(
   activeBuild.includes('No runtime lane is active.') ||
@@ -126,7 +127,9 @@ assert(
 				    activeBuild.includes('Production Readiness Workflow/Event/Integration Runtime-Boundary Decisions') ||
 				    activeBuild.includes('Close items 124-138 as a combined decision/control package') ||
 				    activeBuild.includes('Production Readiness Integration/Data Runtime-Boundary Decisions') ||
-				    activeBuild.includes('Close items 139-153 as a combined decision/control package')
+				    activeBuild.includes('Close items 139-153 as a combined decision/control package') ||
+				    activeBuild.includes('Production Readiness AI/Healthcare Safety Runtime-Boundary Decisions') ||
+				    activeBuild.includes('Close items 154-163 as a combined decision/control package')
 			);
 assert(activeBuild.includes('Forbidden runtime actions remain blocked') || activeBuild.includes('Explicitly not active'));
 

@@ -39,6 +39,8 @@ Checkpoint items 124-138 have been completed as a decision/control package only.
 
 Checkpoint items 139-153 have been completed as a decision/control package only. Items 139-153 remain blocked for executable runtime implementation until future child SPEC_GAPs authorize HL7/ADT ingestion, Records/HIE retrieval, payer APIs, prior auth/referral integrations, patient messaging, payment/estimate integrations, RTLS live ingestion, EHR/PM writeback, low-risk writeback pilots, data platform runtime, analytics ingestion, metric semantic-layer runtime, reporting/dashboard runtime, data-quality jobs, retention jobs, deletion jobs, legal hold, and restore checks.
 
+Checkpoint items 154-163 have been completed as a decision/control package only. Items 154-163 remain blocked for executable runtime implementation until future child SPEC_GAPs authorize AI model gateways, prompt registry persistence, RAG source ingestion, copilot response generation, tool approval execution, AI evaluations, AI governance evidence persistence, clinical safety validation execution, revenue integrity validation execution, and infection-control validation automation.
+
 | Order | Work task | Required output | Runtime authorization | Status |
 |---:|---|---|---|---|
 | 94 | Close runtime checkpoint 84-93 review | Human review notes, merge decision, updated ledger | None | Done |
@@ -100,17 +102,17 @@ Checkpoint items 139-153 have been completed as a decision/control package only.
 | 150 | Metric definitions and semantic layer | Revenue/quality/outcomes metric definitions, denominator rules, caveats | Requires analytics SPEC_GAP | Done |
 | 151 | Reporting and dashboard runtime | Dashboards over approved data, export rules, access controls, redaction | Requires analytics/RBAC SPEC_GAP | Done |
 | 152 | Data quality monitor | Freshness, completeness, source trust, anomaly flags, no autonomous decisions | Requires data SPEC_GAP | Done |
-| 153 | Retention and deletion runtime | Retention policy, deletion workflows, legal hold, audit, restore checks | Requires privacy/security SPEC_GAP | Review |
-| 154 | AI runtime implementation decision | Model gateway, RAG, prompt registry, tool approval, governance, evals | Decision only | Queued |
-| 155 | Prompt registry runtime | Versioned prompts, ownership, review status, source links, rollback | Requires AI governance SPEC_GAP | Queued |
-| 156 | RAG source ingestion | Approved source corpus, retrieval attribution, freshness, access filtering | Requires AI/data/privacy SPEC_GAP | Queued |
-| 157 | Draft-only copilot runtime | Draft responses, confidence, citations, refusals, human review, no finalization | Requires AI SPEC_GAP | Queued |
-| 158 | Tool approval runtime | Tool registry, approval queue, dry-run, audit, no autonomous external actions | Requires AI/security SPEC_GAP | Queued |
-| 159 | AI evaluation and safety harness | Hallucination, refusal, clinical/billing safety, bias/drift, regression evals | Requires AI governance SPEC_GAP | Queued |
-| 160 | AI governance evidence | Model cards, risk tiers, incident process, monitoring, human override evidence | Requires AI governance SPEC_GAP | Queued |
-| 161 | Clinical safety validation | Human-review workflow, no autonomous diagnosis/orders/denial, supervision review | Requires clinical governance SPEC_GAP | Queued |
-| 162 | Revenue integrity validation | Coding/charge/claim/medical-necessity human approval, anti-upcoding controls | Requires RCM compliance SPEC_GAP | Queued |
-| 163 | Infection-control validation | No room release override, PPE/cleaning policy, human approval, safety testing | Requires infection-control SPEC_GAP | Queued |
+| 153 | Retention and deletion runtime | Retention policy, deletion workflows, legal hold, audit, restore checks | Requires privacy/security SPEC_GAP | Done |
+| 154 | AI runtime implementation decision | Model gateway, RAG, prompt registry, tool approval, governance, evals | Decision only | Done |
+| 155 | Prompt registry runtime | Versioned prompts, ownership, review status, source links, rollback | Requires AI governance SPEC_GAP | Done |
+| 156 | RAG source ingestion | Approved source corpus, retrieval attribution, freshness, access filtering | Requires AI/data/privacy SPEC_GAP | Done |
+| 157 | Draft-only copilot runtime | Draft responses, confidence, citations, refusals, human review, no finalization | Requires AI SPEC_GAP | Done |
+| 158 | Tool approval runtime | Tool registry, approval queue, dry-run, audit, no autonomous external actions | Requires AI/security SPEC_GAP | Done |
+| 159 | AI evaluation and safety harness | Hallucination, refusal, clinical/billing safety, bias/drift, regression evals | Requires AI governance SPEC_GAP | Done |
+| 160 | AI governance evidence | Model cards, risk tiers, incident process, monitoring, human override evidence | Requires AI governance SPEC_GAP | Done |
+| 161 | Clinical safety validation | Human-review workflow, no autonomous diagnosis/orders/denial, supervision review | Requires clinical governance SPEC_GAP | Done |
+| 162 | Revenue integrity validation | Coding/charge/claim/medical-necessity human approval, anti-upcoding controls | Requires RCM compliance SPEC_GAP | Done |
+| 163 | Infection-control validation | No room release override, PPE/cleaning policy, human approval, safety testing | Requires infection-control SPEC_GAP | Review |
 | 164 | Patient communication safety validation | Consent, templates, opt-out, sensitive topics, escalation, audit | Requires privacy/messaging SPEC_GAP | Queued |
 | 165 | Supervision and scope-of-practice validation | NP autonomy labels, chart review, medical director workflows, state policy | Requires supervision/legal SPEC_GAP | Queued |
 | 166 | Quality/value-based care validation | Measure logic, exclusions, risk adjustment ethics, payer reporting boundaries | Requires quality/compliance SPEC_GAP | Queued |
