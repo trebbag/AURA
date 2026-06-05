@@ -262,6 +262,13 @@ import {
   validateProductionReadinessCheckpoints124to138
 } from './production-readiness-checkpoints-124-138.mjs';
 import {
+  buildProductionReadinessCheckpoints139to153Report,
+  productionReadinessCheckpoints139to153DecisionMatrix,
+  productionReadinessCheckpoints139to153Policy,
+  productionReadinessCheckpoints139to153Safety,
+  validateProductionReadinessCheckpoints139to153
+} from './production-readiness-checkpoints-139-153.mjs';
+import {
   apiRbacEnforcementDeniedActionDecisionMatrix,
   apiRbacEnforcementIdentityReadinessMatrix,
   apiRbacEnforcementImplementationDecisionPolicy,
@@ -481,6 +488,14 @@ export {
   productionReadinessCheckpoints124to138Safety,
   validateProductionReadinessCheckpoints124to138
 } from './production-readiness-checkpoints-124-138.mjs';
+
+export {
+  buildProductionReadinessCheckpoints139to153Report,
+  productionReadinessCheckpoints139to153DecisionMatrix,
+  productionReadinessCheckpoints139to153Policy,
+  productionReadinessCheckpoints139to153Safety,
+  validateProductionReadinessCheckpoints139to153
+} from './production-readiness-checkpoints-139-153.mjs';
 
 export {
   apiRbacEnforcementDeniedActionDecisionMatrix,
@@ -6922,6 +6937,7 @@ export function buildApiStubRegistryReport() {
     productionReadinessCheckpoints94to108: buildProductionReadinessCheckpoints94to108Report(),
     productionReadinessCheckpoints109to123: buildProductionReadinessCheckpoints109to123Report(),
     productionReadinessCheckpoints124to138: buildProductionReadinessCheckpoints124to138Report(),
+    productionReadinessCheckpoints139to153: buildProductionReadinessCheckpoints139to153Report(),
     rbacEnforcementImplementationDecision: buildApiRbacEnforcementImplementationDecisionReport(),
     auditPersistenceImplementationDecision: buildApiAuditPersistenceImplementationDecisionReport(),
     safety: apiStubSafety
@@ -7986,6 +8002,48 @@ export function validateApiStubRegistry() {
       report.productionReadinessCheckpoints124to138.safety.performsDatabaseAccess === false &&
       report.productionReadinessCheckpoints124to138.safety.productBehaviorImplemented === false &&
       validateProductionReadinessCheckpoints124to138().ok === true &&
+      report.productionReadinessCheckpoints139to153.policy.status === 'resolved' &&
+      report.productionReadinessCheckpoints139to153.policy.specGapRange.length === 15 &&
+      report.productionReadinessCheckpoints139to153.checkpointCount === 15 &&
+      report.productionReadinessCheckpoints139to153.checkpointOrderRange[0] === 139 &&
+      report.productionReadinessCheckpoints139to153.checkpointOrderRange[1] === 153 &&
+      report.productionReadinessCheckpoints139to153.routeCount === 0 &&
+      report.productionReadinessCheckpoints139to153.activeRouteCountOnImport === 0 &&
+      report.productionReadinessCheckpoints139to153.productionExposedRouteCount === 0 &&
+      report.productionReadinessCheckpoints139to153.auditRef === 'not_persisted' &&
+      report.productionReadinessCheckpoints139to153.permissions.enforcesRbac === false &&
+      report.productionReadinessCheckpoints139to153.permissions.enforcesAbac === false &&
+      report.productionReadinessCheckpoints139to153.forbiddenMatches.length === 0 &&
+      report.productionReadinessCheckpoints139to153.safety.checkpointPackageImplemented === true &&
+      report.productionReadinessCheckpoints139to153.safety.hl7AdtIngestionDecisionImplemented === true &&
+      report.productionReadinessCheckpoints139to153.safety.recordsHieRetrievalIntegrationDecisionImplemented === true &&
+      report.productionReadinessCheckpoints139to153.safety.eligibilityPayerApiIntegrationDecisionImplemented === true &&
+      report.productionReadinessCheckpoints139to153.safety.patientMessagingIntegrationDecisionImplemented === true &&
+      report.productionReadinessCheckpoints139to153.safety.ehrPmWritebackDecisionImplemented === true &&
+      report.productionReadinessCheckpoints139to153.safety.dataPlatformDecisionImplemented === true &&
+      report.productionReadinessCheckpoints139to153.safety.retentionDeletionRuntimeDecisionImplemented === true &&
+      report.productionReadinessCheckpoints139to153.safety.parsesHl7Messages === false &&
+      report.productionReadinessCheckpoints139to153.safety.ingestsAdtFeeds === false &&
+      report.productionReadinessCheckpoints139to153.safety.retrievesRecordsFromHie === false &&
+      report.productionReadinessCheckpoints139to153.safety.callsPayerApis === false &&
+      report.productionReadinessCheckpoints139to153.safety.submitsPriorAuthRequests === false &&
+      report.productionReadinessCheckpoints139to153.safety.sendsPatientCommunications === false &&
+      report.productionReadinessCheckpoints139to153.safety.callsPaymentProcessor === false &&
+      report.productionReadinessCheckpoints139to153.safety.ingestsLiveRtls === false &&
+      report.productionReadinessCheckpoints139to153.safety.performsWriteback === false &&
+      report.productionReadinessCheckpoints139to153.safety.startsDataPlatformRuntime === false &&
+      report.productionReadinessCheckpoints139to153.safety.runsAnalyticsIngestion === false &&
+      report.productionReadinessCheckpoints139to153.safety.computesMetricSemanticLayer === false &&
+      report.productionReadinessCheckpoints139to153.safety.startsReportingRuntime === false &&
+      report.productionReadinessCheckpoints139to153.safety.runsDataQualityJobs === false &&
+      report.productionReadinessCheckpoints139to153.safety.runsRetentionJobs === false &&
+      report.productionReadinessCheckpoints139to153.safety.runsDeletionJobs === false &&
+      report.productionReadinessCheckpoints139to153.safety.performsDatabaseAccess === false &&
+      report.productionReadinessCheckpoints139to153.safety.emitsEvents === false &&
+      report.productionReadinessCheckpoints139to153.safety.performsWorkflowRouting === false &&
+      report.productionReadinessCheckpoints139to153.safety.performsAiBehavior === false &&
+      report.productionReadinessCheckpoints139to153.safety.productBehaviorImplemented === false &&
+      validateProductionReadinessCheckpoints139to153().ok === true &&
       report.rbacEnforcementImplementationDecision.policy.status === 'resolved' &&
       report.rbacEnforcementImplementationDecision.policy.specGapId === 'SPEC_GAP-1173' &&
       report.rbacEnforcementImplementationDecision.rbacMatrixSummary.grantRowCount === 570 &&
@@ -8215,6 +8273,9 @@ export default Object.freeze({
   productionReadinessCheckpoints124to138Policy,
   productionReadinessCheckpoints124to138Safety,
   productionReadinessCheckpoints124to138DecisionMatrix,
+  productionReadinessCheckpoints139to153Policy,
+  productionReadinessCheckpoints139to153Safety,
+  productionReadinessCheckpoints139to153DecisionMatrix,
   apiRbacEnforcementImplementationDecisionPolicy,
   apiRbacEnforcementImplementationDecisionSafety,
   apiRbacEnforcementIdentityReadinessMatrix,
@@ -8335,6 +8396,7 @@ export default Object.freeze({
   buildProductionReadinessCheckpoints94to108Report,
   buildProductionReadinessCheckpoints109to123Report,
   buildProductionReadinessCheckpoints124to138Report,
+  buildProductionReadinessCheckpoints139to153Report,
   buildApiRbacEnforcementImplementationDecisionReport,
   buildApiAuditPersistenceImplementationDecisionReport,
   buildM07SyntheticTaskStateRuntimeReport,
@@ -8423,6 +8485,7 @@ export default Object.freeze({
   validateProductionReadinessCheckpoints94to108,
   validateProductionReadinessCheckpoints109to123,
   validateProductionReadinessCheckpoints124to138,
+  validateProductionReadinessCheckpoints139to153,
   validateApiRbacEnforcementImplementationDecision,
   validateApiAuditPersistenceImplementationDecision,
   validateM07SyntheticTaskStateRuntime,

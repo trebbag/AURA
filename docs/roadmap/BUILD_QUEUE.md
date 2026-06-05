@@ -35,6 +35,10 @@ Current work remains in these lanes only:
 - Event Runtime Decision
 - Event / Workflow Decision
 - RBAC / Audit Decision
+- Integration Decision
+- Writeback Decision
+- Data / Analytics Decision
+- Privacy / Security Decision
 
 Do not move any module into production Demo Backend, RBAC/Audit enforcement, executable Workflow Runtime, executable Event Runtime, Integration Runtime, AI Runtime, or Production Hardening without a later explicit decision.
 
@@ -149,6 +153,6 @@ These checkpoints are not module builds and do not authorize runtime behavior.
 
 The complete remaining work queue from checkpoint 94 through post-launch compliance evidence is maintained in `docs/roadmap/PRODUCTION_READINESS_WORK_QUEUE.md`.
 
-That queue is the active source for production-readiness work tasks after checkpoint 93 review. Items 94-137 are closed as decision/control evidence, and item 138 is the current review checkpoint for the SMART/FHIR read-only integration decision. It includes governance closure, demo backend, database, identity, RBAC, audit, workflow runtime, event runtime, integrations, data/analytics, AI governance, healthcare safety validation, security, observability, pilot readiness, production deployment, launch authorization, hypercare, and post-launch evidence.
+That queue is the active source for production-readiness work tasks after checkpoint 93 review. Items 94-152 are closed as decision/control evidence, and item 153 is the current review checkpoint for the retention and deletion runtime decision. It includes governance closure, demo backend, database, identity, RBAC, audit, workflow runtime, event runtime, integrations, data/analytics, AI governance, healthcare safety validation, security, observability, pilot readiness, production deployment, launch authorization, hypercare, and post-launch evidence.
 
 Rows in `docs/roadmap/PRODUCTION_READINESS_WORK_QUEUE.md` are planning tasks only. They do not authorize production database persistence, production API exposure, identity integration, RBAC enforcement, audit persistence, event-bus middleware, workflow workers, integrations, AI, PHI, clinical behavior, billing behavior, writeback, patient messaging, production deployment, or production launch without future explicit SPEC_GAP decisions and review evidence.

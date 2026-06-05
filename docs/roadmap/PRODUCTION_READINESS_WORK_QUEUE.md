@@ -37,6 +37,8 @@ Checkpoint items 109-123 have been completed as a decision/control package only.
 
 Checkpoint items 124-138 have been completed as a decision/control package only. Items 124-138 remain blocked for executable runtime implementation until future child SPEC_GAPs authorize task assignment/completion mutation, SLA timers, escalation routing, workflow workers, workflow observability persistence/telemetry, event bus runtime, event envelope durable storage, event producers/consumers, dead-letter/replay execution, event-to-workflow advancement, integration runtime, and SMART/FHIR calls.
 
+Checkpoint items 139-153 have been completed as a decision/control package only. Items 139-153 remain blocked for executable runtime implementation until future child SPEC_GAPs authorize HL7/ADT ingestion, Records/HIE retrieval, payer APIs, prior auth/referral integrations, patient messaging, payment/estimate integrations, RTLS live ingestion, EHR/PM writeback, low-risk writeback pilots, data platform runtime, analytics ingestion, metric semantic-layer runtime, reporting/dashboard runtime, data-quality jobs, retention jobs, deletion jobs, legal hold, and restore checks.
+
 | Order | Work task | Required output | Runtime authorization | Status |
 |---:|---|---|---|---|
 | 94 | Close runtime checkpoint 84-93 review | Human review notes, merge decision, updated ledger | None | Done |
@@ -83,22 +85,22 @@ Checkpoint items 124-138 have been completed as a decision/control package only.
 | 135 | Replay runtime | Replay authorization, dry-run, bounded replay, audit, no clinical/billing automation | Requires event/security SPEC_GAP | Done |
 | 136 | Event-to-workflow runtime | Approved event triggers, workflow correlation, no unsafe auto-advancement | Requires event/workflow SPEC_GAP | Done |
 | 137 | Integration architecture decision | Integration order, credential policy, sandbox-first approach, source freshness | Decision only | Done |
-| 138 | SMART/FHIR read-only integration | Launch context, patient/encounter read, scopes, refresh, safe failure states | Requires integration/privacy SPEC_GAP | Review |
-| 139 | HL7/ADT ingestion | ADT feed parser, validation, idempotency, quarantine, PHI-safe logs | Requires integration/event SPEC_GAP | Queued |
-| 140 | Records/HIE retrieval integration | Source freshness, document status, retrieval errors, no AI summary by default | Requires integration SPEC_GAP | Queued |
-| 141 | Eligibility and payer API integration | Eligibility checks, payer failures, no coverage/medical-necessity finalization | Requires payer/privacy SPEC_GAP | Queued |
-| 142 | Prior auth/referral integration | Status retrieval, draft requests, human approval, no payer submission automation | Requires payer SPEC_GAP | Queued |
-| 143 | Patient messaging integration | SMS/web channel, consent, templates, opt-out, human review, audit | Requires messaging/privacy SPEC_GAP | Queued |
-| 144 | Payment/estimate integration | Estimate/payment display, financial assistance routing, no coercive collection | Requires RCM/privacy SPEC_GAP | Queued |
-| 145 | RTLS simulator then live boundary | Simulator first, device identity, no staff surveillance, room/equipment safety | Requires RTLS/privacy SPEC_GAP | Queued |
-| 146 | EHR/PM writeback decision | Allowed writeback classes, human approval, audit, rollback, vendor boundaries | Decision only | Queued |
-| 147 | Low-risk writeback pilot | Approved statuses/tasks only, human approval, vendor sandbox, full audit | Requires writeback SPEC_GAP | Queued |
-| 148 | Data platform decision | Warehouse/lake/graph/search architecture, lineage, retention, tenant isolation | Decision only | Queued |
-| 149 | Analytics ingestion pipeline | Synthetic then demo data ingestion, validation, lineage, no PHI logs | Requires data SPEC_GAP | Queued |
-| 150 | Metric definitions and semantic layer | Revenue/quality/outcomes metric definitions, denominator rules, caveats | Requires analytics SPEC_GAP | Queued |
-| 151 | Reporting and dashboard runtime | Dashboards over approved data, export rules, access controls, redaction | Requires analytics/RBAC SPEC_GAP | Queued |
-| 152 | Data quality monitor | Freshness, completeness, source trust, anomaly flags, no autonomous decisions | Requires data SPEC_GAP | Queued |
-| 153 | Retention and deletion runtime | Retention policy, deletion workflows, legal hold, audit, restore checks | Requires privacy/security SPEC_GAP | Queued |
+| 138 | SMART/FHIR read-only integration | Launch context, patient/encounter read, scopes, refresh, safe failure states | Requires integration/privacy SPEC_GAP | Done |
+| 139 | HL7/ADT ingestion | ADT feed parser, validation, idempotency, quarantine, PHI-safe logs | Requires integration/event SPEC_GAP | Done |
+| 140 | Records/HIE retrieval integration | Source freshness, document status, retrieval errors, no AI summary by default | Requires integration SPEC_GAP | Done |
+| 141 | Eligibility and payer API integration | Eligibility checks, payer failures, no coverage/medical-necessity finalization | Requires payer/privacy SPEC_GAP | Done |
+| 142 | Prior auth/referral integration | Status retrieval, draft requests, human approval, no payer submission automation | Requires payer SPEC_GAP | Done |
+| 143 | Patient messaging integration | SMS/web channel, consent, templates, opt-out, human review, audit | Requires messaging/privacy SPEC_GAP | Done |
+| 144 | Payment/estimate integration | Estimate/payment display, financial assistance routing, no coercive collection | Requires RCM/privacy SPEC_GAP | Done |
+| 145 | RTLS simulator then live boundary | Simulator first, device identity, no staff surveillance, room/equipment safety | Requires RTLS/privacy SPEC_GAP | Done |
+| 146 | EHR/PM writeback decision | Allowed writeback classes, human approval, audit, rollback, vendor boundaries | Decision only | Done |
+| 147 | Low-risk writeback pilot | Approved statuses/tasks only, human approval, vendor sandbox, full audit | Requires writeback SPEC_GAP | Done |
+| 148 | Data platform decision | Warehouse/lake/graph/search architecture, lineage, retention, tenant isolation | Decision only | Done |
+| 149 | Analytics ingestion pipeline | Synthetic then demo data ingestion, validation, lineage, no PHI logs | Requires data SPEC_GAP | Done |
+| 150 | Metric definitions and semantic layer | Revenue/quality/outcomes metric definitions, denominator rules, caveats | Requires analytics SPEC_GAP | Done |
+| 151 | Reporting and dashboard runtime | Dashboards over approved data, export rules, access controls, redaction | Requires analytics/RBAC SPEC_GAP | Done |
+| 152 | Data quality monitor | Freshness, completeness, source trust, anomaly flags, no autonomous decisions | Requires data SPEC_GAP | Done |
+| 153 | Retention and deletion runtime | Retention policy, deletion workflows, legal hold, audit, restore checks | Requires privacy/security SPEC_GAP | Review |
 | 154 | AI runtime implementation decision | Model gateway, RAG, prompt registry, tool approval, governance, evals | Decision only | Queued |
 | 155 | Prompt registry runtime | Versioned prompts, ownership, review status, source links, rollback | Requires AI governance SPEC_GAP | Queued |
 | 156 | RAG source ingestion | Approved source corpus, retrieval attribution, freshness, access filtering | Requires AI/data/privacy SPEC_GAP | Queued |

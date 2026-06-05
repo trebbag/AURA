@@ -227,7 +227,8 @@ assert(
 	    currentActive.includes('Review / Runtime Transition Checkpoints 84-93') ||
 	    currentActive.includes('Review / Production Readiness Checkpoints 94-108') ||
 	    currentActive.includes('Review / Production Readiness Checkpoints 109-123') ||
-	    currentActive.includes('Review / Production Readiness Checkpoints 124-138')
+	    currentActive.includes('Review / Production Readiness Checkpoints 124-138') ||
+	    currentActive.includes('Review / Production Readiness Checkpoints 139-153')
 	  );
 assert(
   currentActive.includes('Synthetic product UI queue closure and Level 3 non-runtime frontend hardening readiness') ||
@@ -253,7 +254,9 @@ assert(
 			    currentActive.includes('Production Readiness Runtime-Boundary Decisions') ||
 			    currentActive.includes('Close items 109-123 as a combined decision/control package') ||
 			    currentActive.includes('Production Readiness Workflow/Event/Integration Runtime-Boundary Decisions') ||
-			    currentActive.includes('Close items 124-138 as a combined decision/control package')
+			    currentActive.includes('Close items 124-138 as a combined decision/control package') ||
+			    currentActive.includes('Production Readiness Integration/Data Runtime-Boundary Decisions') ||
+			    currentActive.includes('Close items 139-153 as a combined decision/control package')
 			);
 assert(currentActive.includes('Forbidden runtime actions remain blocked') || currentActive.includes('Explicitly not active'));
 
