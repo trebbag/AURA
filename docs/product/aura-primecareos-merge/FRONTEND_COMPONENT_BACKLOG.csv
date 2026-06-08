@@ -1,0 +1,17 @@
+component,where_it_appears,description
+AURAContextHeader,Top of every Flow screen,"Shows tenant/site, active role, pod/clinic, data freshness, live/degraded mode, integration status, and current operating day."
+VisitReadinessBadge,Appointment/encounter rows and cards,"Composite readiness score with blocking issue count, warning count, owner, SLA, and explanation drawer."
+FinancialClearanceBadge,"Check-in, Today, Revenue, Checkout","Eligibility status, referral/auth status, patient estimate state, copay/balance due, and financial-clearance confidence."
+RevenueAtRiskChip,"Cards, queues, revenue views","Displays estimated dollars at risk and root cause: missing auth, inactive coverage, collection risk, denial risk, underpayment risk."
+CareGapOpportunityChip,"MA, NP, check-in, checkout","Shows actionable preventive, chronic, AWV, TCM, CCM/APCM, vaccine, or value-based care opportunity tied to visit context."
+NoShowRiskPill,"Scheduling, check-in, Today","Low/medium/high risk, reason drivers, recommended reminder cadence, waitlist rescue plan."
+Patient360Drawer,"Global, check-in, tasks, revenue","Operational patient summary without leaving workflow: identity, contact, coverage, balances, appointments, tasks, gaps, referrals, messages."
+AgentRecommendationPanel,Right sidecar on all role screens,"Draft-only recommendations with confidence, source evidence, allowed action buttons, human accept/override, and audit capture."
+SourceEvidenceChips,"All AI, payer, and clinical-prep areas","Displays source system, timestamp, confidence, stale/conflict state, and link to detail."
+AuditMiniTimeline,Drawers and detail pages,"Shows who changed what, why, when, before/after summary, and correlation ID."
+HumanReviewBanner,High-risk actions,"Blocks finalization until authorized reviewer approves low-confidence, clinical, billing, patient-message, or writeback-sensitive actions."
+ServiceRecoveryBanner,"Lobby, check-in, checkout, patient detail","Flags prior complaints, long wait, billing frustration, repeated contacts, language/accessibility needs, and recommended service recovery script."
+StaffWorkloadMeter,"MA, office manager, tasks","Shows current load, task acuity, overdue count, interruptions, emotional load, and rebalance recommendation."
+PayerRulePopover,"Scheduling, check-in, revenue","Explains payer-specific referral, authorization, PCP assignment, estimate, credentialing, and documentation requirements."
+StaleIntegrationBanner,All data-dependent screens,Prevents unsafe reliance on stale EHR/PM/payer data; distinguishes cached state from verified live state.
+AutomationLevelBadge,Agent panels and admin rules,"Shows whether the action is suggest-only, draft-only, task-create, human-approved writeback, or future governed autopilot."
