@@ -28,7 +28,7 @@ jobs:
           fail-on-severity: high
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6.0.9
         with:
           version: 9.15.0
           run_install: false
